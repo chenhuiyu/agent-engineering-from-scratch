@@ -1,106 +1,69 @@
-# Guarded edits and optimistic concurrency
+<!-- landing-page -->
+# Guarded edits
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../60-file-windows/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L4 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematics
+## What you will learn
 
-A coding agent can generate an edit from stale file content. Bind the edit to the observed SHA-256 and require exactly one matching old fragment. Reject a stale revision or ambiguous match instead of overwriting unrelated changes. This is an in-memory edit proposal; filesystem writes still need atomic replace, path checks and concurrency controls.
+- How to prove a file is unchanged before editing it, with a SHA-256 content digest.
+- Why the fragment to replace must occur exactly once, and what ambiguous and absent mean.
+- Why the hash must cover the whole file, not just the line being edited.
+- How the avalanche property turns a digest into a proof, and how small the collision probability is.
+- What optimistic concurrency costs when conflicts are rare, and when a lock becomes the better design.
+- Where the teaching guard ends: atomic publication and the check-then-write race.
 
-![Guarded edits and optimistic concurrency](../../docs/diagrams/mermaid/61-guarded-edits-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Observed revision"] -->
-    B["Verify SHA"] -->
-    C["Unique match"] -->
-    D["Return proposed edit"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 59, AST index](../59-ast-index/README.md), which finds the definition, and [Lesson 60, file windows](../60-file-windows/README.md), which reads the exact lines.
+- Leads to: [Lesson 62, pass@k](../62-pass-at-k/README.md), which turns from editing code to measuring models.
+- In the textbook arc, this is the third of three chapters on code as context: finding definitions in Lesson 59, reading bounded windows in Lesson 60, and editing under a guard here (61).
 
-If the hash is from 'x=1' but content is now 'x=2', the edit must fail even when another matching fragment exists.
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can trace the three checks in order and explain why the hash comes first.
+- You can compute the collision probability for a million revisions and say why it is negligible.
+- You can explain why a line-only hash misses the collaborator's change, and what closes the check-then-write race.
+- You can state when a guarded edit, a blind replace, and a three-way merge is the right tool.
 
-Implement edit(text,expected_sha,old,new), returning new text only if version and unique nonempty old fragment match.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `edit(text, expected_sha, old, new)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 61-guarded-edits --exercise
-python scripts/check.py 61-guarded-edits
 ```
 
-## 4. Ablation and advanced study
-
-Design a three-way merge with a base revision and conflicting edits; require explicit approval for conflicts, not silent overwrite.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/2405.15793
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A guarded edit checks the expected base revision or old text before changing a file, preventing lost updates. Textual validity and successful application do not prove behavior. Validate all operations against an immutable base before applying, then test candidate output. Atomic publication avoids partial edits.
-
-### Predict before revealing the answer
-
-**Question:** Agent reads x=1, another edit changes x=2, agent proposes replacement x=1→x=3. What should happen?
-
-<details><summary>Worked answer</summary>
-
-Reject stale expected text/hash; refresh, understand concurrent change and produce a new patch. Blind replacing current line loses another edit. A no-op or mismatch must not be reported as successful change. Validate exact occurrence and path scope.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def edit(text,expected_sha,old,new):
-    import hashlib
-    if hashlib.sha256(text.encode()).hexdigest()!=expected_sha:
-        raise ValueError("stale revision")
-    first=text.find(old) if old else -1
-    if first<0 or text.find(old,first+1)!=-1:
-        raise ValueError("ambiguous or absent fragment")
-    return text[:first]+new+text[first+len(old):]
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 61-guarded-edits
-python scripts/check.py 61-guarded-edits --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 62, pass@k](../62-pass-at-k/README.md).
 
-Build temp repo fixtures with matching, stale, ambiguous and overlapping edits. Validate before any write, apply to copy and run regression tests, then atomic publish with revision check. Compare blind vs guarded on interleaved changes; report rejected edits and lost updates. OS sandbox separate from string path validation.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the guarded edit.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: atomic publication, three-way merge, and a simulated two-editor experiment.

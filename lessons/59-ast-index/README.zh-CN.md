@@ -1,113 +1,69 @@
-# Python AST 与代码符号索引
+<!-- landing-page -->
+# AST 符号索引
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../05-tool-calling/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.md) · [前置知识](../05-tool-calling/README.zh-CN.md)
+
+> **读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**——完整的教材式讲解，包括故事引入、定义、worked example、逐行代码讲解、失败模式、推导，以及带完整解答的习题 Q1–Q5。
 
 **L3 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学
+## 你会学到什么
 
-词法代码检索可能错过改名符号或把注释当定义。Python AST 提供含源码范围的结构节点。符号索引缩小到函数和类定义，嵌套函数需要限定名，语法错误需显式处理。解析不执行源码，静态 AST 无法解析动态导入或运行时分派。
+- 如何把一个 Python 文件解析成抽象语法树，而不执行其中的任何一行。
+- 如何带一个作用域栈遍历这棵树，记录带行跨度的限定名。
+- 为什么限定名能把 `A.f` 和 `B.f` 分开，而裸名字做不到。
+- 如何用精确率、召回率和 $F_1$ 分数度量一个检索机制。
+- 为什么按跨度读的成本和定义成正比，而整文件读的成本和文件成正比。
+- 索引什么时候过期，以及用什么把它绑定到构建时的文件版本上。
 
-![Python AST symbol indexing](../../docs/diagrams/mermaid/59-ast-index-1.svg)
+## 需要准备什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 或更新版本，只用标准库。
+- 不需要 GPU、API key、账号和联网。
+- 一个终端和一个文本编辑器。
+- 大约 90–180 分钟，含习题。
 
-```
-graph LR
-    A["Source text"] -->
-    B["Parse AST"] -->
-    C["Walk lexical scope"] -->
-    D["Qualified symbols"]
-```
-</details>
+## 这节课的位置
 
-## 2. 手算案例
+- 前置：[第 05 课，工具调用](../05-tool-calling/README.zh-CN.md)，它给了 agent 第一批工具；以及[第 09 课，RAG 检索](../09-rag-retrieval/README.zh-CN.md)，它问 agent 怎样找到正确的上下文。
+- 后续：[第 60 课，文件窗口](../60-file-windows/README.zh-CN.md)，它把索引返回的跨度变成一次有界的文件读取。
+- 在教材主线里，这是“代码即上下文”三章的第一章：本章找定义（59），第 60 课读有界窗口，第 61 课在保护下做编辑。
 
-类 A 及方法 run 产生 A 和 A.run；run 内 helper 为 A.run.helper。
+## 学完的标准
 
-## 3. 动手实验
+- 全部实验测试通过（见下）。
+- 你能手工追踪一个嵌套异步定义的作用域栈，并解释弹栈为什么重要。
+- 你能对同一个文件分别算出正则表达式和索引的精确率、召回率和 $F_1$。
+- 你能解释为什么过期的索引比没有索引更糟，以及用什么把索引绑定到构建时的文件版本上。
+- 你能说清 AST 索引什么时候是正确的工具、什么时候是盲的——动态定义、生成的代码、运行时补丁。
 
-实现返回限定名与行范围的索引，含 async def；语法错误向上传播。
+## 跑实验
 
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
+1. 先读 [test_lab.py](test_lab.py)：每个测试都点名了它保护的契约。
+2. 在 [exercise.py](exercise.py) 里实现 `symbols(source)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 59-ast-index --exercise
-python scripts/check.py 59-ast-index
 ```
 
-## 4. 消融与进阶研究
-
-索引固定版本公开仓库；与正则搜索比较符号命中率及检索行数，不执行不可信源码。
-
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
-
-## 5. 验收
-
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
-
-## 6. 一手阅读
-
-- https://docs.python.org/3/library/ast.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-AST 表解析结构非字符匹配，可按限定名及源 Span 索引 Python 函数类导入。AST 是语法非完整语义解析；动态定义、生成代码、运行导入仍不确定。
-
-### 先预测，再看答案
-
-**问题：** 文件 A.f/B.f 都叫 f，为何仅名字索引歧义？
-
-<details><summary>完整参考解析</summary>
-
-同非限定名；用 module/class/function 路径加文件行 Span。Scope 栈跟踪嵌套。语法错显式，非无符号；运行替换可改绑定。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def symbols(source):
-    import ast
-    out=[]
-    class Visitor(ast.NodeVisitor):
-        def __init__(self):self.scope=[]
-        def scoped(self,node):
-            self.scope.append(node.name)
-            out.append((".".join(self.scope),node.lineno,node.end_lineno))
-            self.generic_visit(node)
-            self.scope.pop()
-        visit_ClassDef=scoped
-        visit_FunctionDef=scoped
-        visit_AsyncFunctionDef=scoped
-    Visitor().visit(ast.parse(source))
-    return out
-```
-
-</details>
+4. 和参考实现对比：
 
 ```bash
 python scripts/check.py 59-ast-index
-python scripts/check.py 59-ast-index --exercise
 ```
 
-### 进阶作业：从反例到验证
+第二条命令用 [solution.py](solution.py) 跑同一套测试。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 实验之后
 
-<details><summary>参考设计、实验方案及验收</summary>
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，它是本章的进阶 companion。
+- 继续[第 60 课，文件窗口](../60-file-windows/README.zh-CN.md)。
 
-样例包嵌套/async/重名/语法错，比 regex/AST 对标注精召，记解析错。按内容哈希缓存，增量文件及导入依赖。不执行不可信代码建索引。
+## 文件
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，从这里开始。
+- [exercise.py](exercise.py)——实验：实现 AST 符号索引。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——进阶阅读：仓库级索引、模块限定键和增量重建。
