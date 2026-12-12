@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>68-dot-vs-cosine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 68-dot-vs-cosine: the dot product mixes length and direction;
+// the cosine divides length away and keeps direction alone.
+// From lessons/68-cosine-geometry/TEXTBOOK.md sections 2-3, pair 3:
+// q = [1, 0], a = [1, 1], b = [2, 2]. Dot products 1 vs 2; cosines
+// both 0.7071, angle 45 degrees. One restrained accent: deep blue (TOOL).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('68-dot-vs-cosine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '点积看长短，余弦只看方向。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'q = [1, 0]，a = [1, 1]，b = [2, 2]：b 是 a 拉长两倍。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Same direction, different dot.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'q = [1, 0], a = [1, 1], b = [2, 2]: b is a stretched 2x.', 26));
+  }
+  const S = 75; // pixels per unit
+  // Top panel — dot product: q, a, b from one dot.
+  b.push(D.T(70, 210, zh ? '点积' : 'dot product', 30, { weight: 700, fill: D.TOOL }));
+  const ox1 = 200, oy1 = 330;
+  b.push(D.arrow(R, ox1, oy1, ox1 + S, oy1, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.T(ox1 + S + 16, oy1 + 8, 'q', 28, { weight: 700 }));
+  b.push(D.arrow(R, ox1, oy1, ox1 + S, oy1 - S, { color: D.TOOL, sw: 7, head: 22 }));
+  b.push(D.T(ox1 + S - 50, oy1 - S - 15, 'a', 28, { weight: 700, fill: D.TOOL }));
+  b.push(D.arrow(R, ox1, oy1, ox1 + 2 * S, oy1 - 2 * S, { color: D.TOOL, sw: 7, head: 22 }));
+  b.push(D.T(ox1 + 2 * S + 8, oy1 - 2 * S - 8, 'b', 28, { weight: 700, fill: D.TOOL }));
+  b.push(`<circle cx="${ox1}" cy="${oy1}" r="8" fill="${D.INK}"/>`);
+  b.push(D.T(560, 300, 'q · a = 1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(560, 348, 'q · b = 2', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(560, 396, zh ? '不一样！' : 'different!', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Divider.
+  b.push(D.path(D.wline(R, 70, 460, 830, 460, 1.5), { stroke: '#8A94A6', sw: 3 }));
+  // Bottom panel — cosine: divide by the lengths, only the angle remains.
+  b.push(D.T(70, 530, zh ? '余弦：除以长度' : 'cosine: divide by the lengths', 30, { weight: 700, fill: D.TOOL }));
+  const ox2 = 200, oy2 = 700;
+  b.push(D.arrow(R, ox2, oy2, ox2 + S, oy2, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.T(ox2 + S + 16, oy2 + 8, 'q', 28, { weight: 700 }));
+  // a-hat and b-hat coincide: one solid arrow, one dashed alongside it.
+  b.push(D.arrow(R, ox2, oy2, ox2 + 53, oy2 - 53, { color: D.TOOL, sw: 7, head: 22 }));
+  b.push(D.path(D.wline(R, ox2 + 12, oy2 - 2, ox2 + 62, oy2 - 52, 1.5), { stroke: D.TOOL, sw: 5 }));
+  b.push(D.T(ox2 + 62, oy2 - 62, 'â = b̂', 28, { weight: 700, fill: D.TOOL }));
+  b.push(`<circle cx="${ox2}" cy="${oy2}" r="8" fill="${D.INK}"/>`);
+  b.push(D.T(560, 660, 'cos(q, a) = 0.7071', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(560, 708, 'cos(q, b) = 0.7071', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(560, 756, zh ? '一样！夹角都是 45°' : 'same! angle 45° both', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 880, '点积把长度和方向混在一起；余弦把长度除掉。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Dot product mixes length in. Cosine keeps direction alone.', 28, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '点积看长短，余弦只看方向' : 'Same direction, different dot';
+  const desc = zh
+    ? '长箭头和短箭头指向相同方向：点积 q·a = 1、q·b = 2，不一样；除以各自的长度后，余弦都是 0.7071、夹角都是 45°。'
+    : 'A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45 degrees.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>68-scale-flip — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 68.1: scale vs flip. Two arrows from the same dot, one short
+// (u) and one three times longer (3u), pointing the same way, with a big
+// equals sign between their angle labels; then a third arrow pointing
+// the opposite way (-u) with a minus sign over it. A weather vane.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('68-scale-flip:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '拉长：余弦不变；翻转：余弦变号。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Stretch it: same cosine.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Flip it: minus cosine.', 44, { weight: 700, fatten: true }));
+  }
+  // Origin dot at (330, 560). Direction up-right at 45 degrees.
+  const ox = 330, oy = 560;
+  const dx = Math.SQRT1_2, dy = -Math.SQRT1_2;
+  // Short arrow u: length 150 -> (436, 454). Long arrow 3u: length 450 -> (648, 242).
+  b.push(D.arrow(R, ox, oy, ox + 150 * dx, oy + 150 * dy, { color: D.INK, sw: 10, head: 30 }));
+  b.push(D.arrow(R, ox, oy, ox + 450 * dx, oy + 450 * dy, { color: D.TOOL, sw: 10, head: 30 }));
+  b.push(`<circle cx="${ox}" cy="${oy}" r="12" fill="${D.INK}"/>`);
+  // Dashed horizontal reference + two angle arcs (same angle, two radii).
+  b.push(`<line x1="${ox}" y1="${oy}" x2="580" y2="${oy}" stroke="${D.FAINT}" stroke-width="5" stroke-dasharray="10 10"/>`);
+  b.push(`<path d="M 390 ${oy} A 60 60 0 0 0 372 518" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+  b.push(`<path d="M 425 ${oy} A 95 95 0 0 0 397 493" fill="none" stroke="${D.TOOL}" stroke-width="6"/>`);
+  b.push(D.T(388, 540, 'θ', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(420, 526, 'θ', 24, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(ox + 150 * dx + 18, oy + 150 * dy - 8, 'u', 36, { weight: 700 }));
+  b.push(D.T(ox + 450 * dx + 12, oy + 450 * dy - 14, '3u', 36, { weight: 700, fill: D.TOOL }));
+  // Angle labels with a big equals sign between them.
+  b.push(D.T(560, 700, 'θ', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(660, 700, '=', 64, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(760, 700, 'θ', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(560, 750, zh ? 'u 的夹角' : 'angle of u', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(760, 750, zh ? '3u 的夹角' : 'angle of 3u', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(660, 800, zh ? '余弦相等' : 'same cosine', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Third arrow: opposite direction (-u), length 200 -> (189, 701).
+  b.push(D.arrow(R, ox, oy, ox - 200 * dx, oy - 200 * dy, { color: D.FAILURE, sw: 10, head: 30 }));
+  b.push(D.T(165, 720, '−u', 36, { weight: 700, fill: D.FAILURE, anchor: 'end' }));
+  b.push(D.T(255, 585, '−', 64, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(70, 800, zh ? '反向：余弦变号' : 'flipped: cosine flips sign', 28, { weight: 700, fill: D.FAILURE }));
+  if (zh) {
+    b.push(D.T(70, 905, '长度除掉了，方向留下了；', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 950, '翻个面，符号就反了。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, '余弦只看方向，不看长度。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 905, 'The lengths divide out; the direction stays.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 950, 'Flip it, and the sign flips.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, 'Cosine sees direction, not length.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '拉长 vs 翻转：余弦只看方向' : 'Stretch vs flip: cosine sees direction only';
+  const desc = zh
+    ? '两支箭从同一个点出发，一支短（u）、一支长三倍（3u），指向相同，夹角标注之间一个大等号；第三支箭（−u）指向相反方向，上面一个减号。'
+    : 'Two arrows from the same dot, one short (u) and one three times longer (3u), pointing the same way, with a big equals sign between their angle labels; a third arrow (-u) points the opposite way with a minus sign over it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

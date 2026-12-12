@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>68-three-pairs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 68-three-pairs: the equality cases of the cosine.
+// From lessons/68-cosine-geometry/TEXTBOOK.md section 8: cos = 1
+// exactly for positive multiples, cos = -1 for negative multiples,
+// cos = 0 exactly for perpendicular vectors. Three pairs of arrows
+// from the same dot. One restrained accent: deep blue (TOOL).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('68-three-pairs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 78, '三个夹角，三个余弦。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '从同一个点出发的三种相等情形。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Three angles, three cosines.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Three equality cases, from one dot.', 26));
+  }
+  const panels = [
+    { x: 60, cos: 'cos = 1', cap: zh ? '同向' : 'same direction',
+      arrows: [[115, -62, 1.0], [70, -38, 1.0]], color: D.TOOL },
+    { x: 320, cos: 'cos = −1', cap: zh ? '反向' : 'opposite ways',
+      arrows: [[115, -62, 1.0], [-110, 59, 1.0]], color: D.FAILURE },
+    { x: 580, cos: 'cos = 0', cap: zh ? '直角' : 'right angle',
+      arrows: [[115, 0, 1.0], [0, -140, 1.0]], color: D.SUCCESS },
+  ];
+  for (const p of panels) {
+    const cx = p.x + 130, cy = 400;
+    b.push(D.path(D.wrect(R, p.x, 180, 260, 400, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    for (const [dx, dy] of p.arrows) {
+      b.push(D.arrow(R, cx, cy, cx + dx, cy + dy, { color: p.color, sw: 7, head: 22 }));
+    }
+    b.push(`<circle cx="${cx}" cy="${cy}" r="8" fill="${D.INK}"/>`);
+    b.push(D.T(cx, 520, p.cos, 34, { weight: 700, fill: p.color, anchor: 'middle' }));
+    b.push(D.T(cx, 560, p.cap, 24, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 700, '余弦是 1 当且仅当正数倍，−1 当且仅当负数倍，0 当且仅当垂直。', 28, { weight: 700, fatten: true }));
+    b.push(D.T(70, 750, '夹角分别是 0°、180°、90°。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 700, '1 for positive multiples, −1 for negative, 0 for perpendicular.', 26, { weight: 700, fatten: true }));
+    b.push(D.T(70, 750, 'Angles: 0°, 180°, 90°.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '三个夹角，三个余弦' : 'Three angles, three cosines';
+  const desc = zh
+    ? '三对箭头从同一个点出发：同向的一对 cos = 1，反向的一对 cos = −1，直角的一对 cos = 0。'
+    : 'Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

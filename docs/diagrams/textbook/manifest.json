@@ -227,5 +227,10 @@
     "63-two-towers",
     "63-maxsim-hunt",
     "63-doc-length"
+  ],
+  "68-cosine-geometry": [
+    "68-dot-vs-cosine",
+    "68-scale-flip",
+    "68-three-pairs"
   ]
 }

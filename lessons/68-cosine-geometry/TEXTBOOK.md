@@ -32,7 +32,8 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 > **Definition — cosine similarity.** Cosine similarity is the dot product of two vectors divided by the product of their L2 norms. In symbols, $\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2}$, where $\mathbf{u} \cdot \mathbf{v}$ is the dot product and $\|\mathbf{u}\|_2$ and $\|\mathbf{v}\|_2$ are the two norms. Here $\cos(\mathbf{u}, \mathbf{v})$ is the cosine of the angle between the two arrows, and it always lies between $-1$ and $1$. The angle itself is $\theta = \arccos(\cos(\mathbf{u}, \mathbf{v}))$, where $\theta$ is the angle and $\arccos$ is the inverse cosine.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a long arrow and a short arrow pointing the same way giving different dot products, then the same two arrows divided by their lengths so only the angle remains, to show the dot product mixes length and direction while the cosine keeps direction alone. The picture should read like a weather vane, not a chart.]
+![A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45 degrees](../../docs/diagrams/textbook/68-dot-vs-cosine.svg)
+**Figure 68.1.** A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45°.
 
 Notice what is missing from these definitions. There is no mention of how the vectors are produced — no encoder, no training, no particular model. That is deliberate. Cosine similarity is a geometric operation: it takes vectors as given and returns a number. Where the vectors come from is a separate chapter, and the geometry does not depend on the answer.
 
@@ -167,7 +168,9 @@ The division removes exactly the lengths, and nothing else. It does not remove t
 
 > **Key idea.** The dot product is length times length times direction; the cosine is the dot product with the lengths divided out. Positive scaling cancels; negative scaling flips the sign. If you remember one paragraph from this chapter, remember that one.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two arrows starting at the same dot: one short, one three times longer, both pointing the same way, with a big equals sign between their angle labels; then a third arrow pointing the opposite way with a minus sign over it. The picture should read like a weather vane, not a chart.]
+![Two arrows from one dot, short u and three-times-longer 3u, plus a flipped arrow -u](../../docs/diagrams/textbook/68-scale-flip.svg)
+
+**Figure 68.2.** Stretching u to 3u leaves the angle — and the cosine — unchanged, while flipping it to −u flips the sign of the cosine. Cosine sees direction, not length.
 
 ## 7. From code to geometry
 
@@ -204,7 +207,8 @@ Here the middle term is exactly the cosine similarity. So $-1 \leq \cos(\mathbf{
 
 Now the equality case. The cosine equals $1$ exactly when the dot product equals the product of the norms, which happens exactly when the vectors are positive multiples of each other: $\mathbf{v} = c\mathbf{u}$ for some $c > 0$. Here $c$ is a positive stretching factor, and $c > 0$ is what keeps the direction the same. Pair 1 is the example: $[6, 8] = 2 \times [3, 4]$, with $c = 2$, and the cosine is exactly $1$. The cosine equals $-1$ exactly when $\mathbf{v} = c\mathbf{u}$ for some $c < 0$: the vectors are negative multiples, pointing in opposite directions. And the cosine equals $0$ exactly when the dot product is $0$: the vectors are perpendicular, sharing no component.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw three pairs of arrows from the same dot: one pair pointing the same way labelled cos = 1, one pair pointing opposite ways labelled cos = -1, and one pair at a right angle labelled cos = 0, to show the equality cases of the cosine. The picture should read like a weather vane, not a chart.]
+![Three pairs of arrows from the same dot: same direction with cos = 1, opposite ways with cos = −1, right angle with cos = 0](../../docs/diagrams/textbook/68-three-pairs.svg)
+**Figure 68.3.** Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.
 
 One more derivation, because it connects the cosine to something you already know. The law of cosines for a triangle with sides $\|\mathbf{u}\|_2$, $\|\mathbf{v}\|_2$, and $\|\mathbf{u} - \mathbf{v}\|_2$ says:
 

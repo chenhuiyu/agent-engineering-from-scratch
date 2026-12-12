@@ -26,7 +26,6 @@
   "65-bpe",
   "66-masked-nll",
   "67-information-theory",
-  "68-cosine-geometry",
   "69-stop-sequences",
   "70-value-iteration",
   "71-q-learning",
