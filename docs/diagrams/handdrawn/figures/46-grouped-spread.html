@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-spread — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 46.3: spread of test-group counts around a mean of 30. Two
+// figures at 25 and 35 are ordinary luck; one lonely figure at 20 is
+// unusual and worth checking.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-spread:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '测试组有多少？', 30));
+    b.push(D.T(70, 140, '通常 30 左右，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '有时差得很远。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'How many test groups?', 30));
+    b.push(D.T(70, 140, 'Usually about 30.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Sometimes far from it.', 44, { weight: 700, fatten: true }));
+  }
+  // Bell curve: peak (450, 340), baseline y 660. 5 units = 120 px.
+  // Tails run past the 20/40 ticks so the curve fills the canvas width.
+  const pts = [];
+  for (let x = 130; x <= 770; x += 15) {
+    const z = (x - 450) / 170;
+    pts.push([x, 660 - 320 * Math.exp(-z * z)]);
+  }
+  b.push(D.curveLine(pts, { color: D.INK, sw: 8 }));
+  // X axis and ticks: 20 at 210, 25 at 330, 30 at 450, 35 at 570, 40 at 690.
+  b.push(D.path(D.wline(R, 100, 660, 800, 660, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const [x, label] of [[210, '20'], [330, '25'], [450, '30'], [570, '35'], [690, '40']]) {
+    b.push(D.path(D.wline(R, x, 660, x, 672, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x, 700, label, 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Vertical line at 30.
+  b.push(D.path(D.wline(R, 450, 348, 450, 660, 2.0), { stroke: D.STATE, sw: 7 }));
+  b.push(D.T(430, 285, zh ? '本章：正好 30' : 'this chapter: exactly 30', 27, { weight: 700, fill: D.STATE, anchor: 'end' }));
+  b.push(D.T(140, 330, zh ? '测试组数，均值 30' : 'test groups, mean 30', 28, { weight: 700 }));
+  // Stick figures standing on the axis: at 25, 35 (ordinary), at 20 (lonely).
+  b.push(D.stick(R, 330, 560, 38, { expr: 'calm', tie: D.STATE }));
+  b.push(D.stick(R, 570, 560, 38, { expr: 'calm', tie: D.STATE }));
+  b.push(D.stick(R, 210, 560, 38, { expr: 'worried', tie: D.FAILURE }));
+  b.push(D.T(450, 745, zh ? '普通运气' : 'ordinary luck', 28, { anchor: 'middle' }));
+  b.push(D.T(210, 800, zh ? '不常见：检查组' : 'unusual: check the groups', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 920, '异常的组数是线索，不是运气。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'A weird count is a clue, not bad luck.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '测试组数围绕 30 分布' : 'Test-group counts spread around 30';
+  const desc = zh
+    ? '钟形曲线，均值 30；25 和 35 处是普通运气，20 处孤单的身影不常见，要检查组。'
+    : 'A bell curve with mean 30; figures at 25 and 35 are ordinary luck, the lonely figure at 20 is unusual and worth checking.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

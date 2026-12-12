@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-giant — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 46.4: one giant group swallows the pie. Giant slice = 50 rows
+// (300 degrees); the remaining 60 degrees are ten 1-row slivers. The giant
+// slice lands on the TRAIN plate; the TEST plate stays almost empty.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-giant:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '六十行，十一个组。', 30));
+    b.push(D.T(70, 140, '一个组', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '几乎就是整个饼。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Sixty rows. Eleven groups.', 30));
+    b.push(D.T(70, 140, 'One group is', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'almost the whole pie.', 44, { weight: 700, fatten: true }));
+  }
+  // Pie centre (300, 430), r 150. Giant slice: -90 deg to 210 deg (300 deg).
+  const cx = 300, cy = 430, r = 150;
+  const ex = cx + r * Math.cos((210 * Math.PI) / 180);
+  const ey = cy + r * Math.sin((210 * Math.PI) / 180);
+  b.push(D.path(D.wcircle(R, cx, cy, r, 3.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<path d="M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${ex.toFixed(1)} ${ey.toFixed(1)} Z" fill="#FFF0D6" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>`);
+  // Ten slivers in the remaining 60 degrees (210 to 270 deg).
+  for (let k = 1; k < 10; k++) {
+    const a = ((210 + k * 6) * Math.PI) / 180;
+    b.push(D.path(D.wline(R, cx, cy, cx + r * Math.cos(a), cy + r * Math.sin(a), 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(150, 250, zh ? '各 1 行' : '1 row each', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(520, 350, zh ? '一个巨型组：' : 'one giant group:', 30, { weight: 700, fill: D.BUDGET }));
+  b.push(D.T(520, 392, zh ? '50 行' : '50 rows', 30, { weight: 700, fill: D.BUDGET }));
+  b.push(D.arrow(R, 515, 380, 452, 415, { color: D.BUDGET, sw: 7, head: 24 }));
+  // TRAIN plate with the giant slice on it; TEST plate almost empty.
+  b.push(D.path(D.wcircle(R, 300, 770, 110, 3.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 650, 770, 110, 3.0), { stroke: D.INK, sw: 8 }));
+  // Giant wedge on the TRAIN plate: apex at plate centre, -90 to 210 deg
+  // (300 deg = 50 of 60 rows), so the giant slice fills the plate.
+  const wx = 300 + 80 * Math.cos((210 * Math.PI) / 180);
+  const wy = 770 + 80 * Math.sin((210 * Math.PI) / 180);
+  b.push(`<path d="M 300 770 L 300 690 A 80 80 0 1 1 ${wx.toFixed(1)} ${wy.toFixed(1)} Z" fill="#FFF0D6" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>`);
+  // Tiny sliver on the TEST plate.
+  b.push(`<path d="M 650 770 L 650 740 A 30 30 0 0 1 676 755 Z" fill="#DDF5F1" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>`);
+  // Labels above the plates, clear of the pie and the wedge edges.
+  b.push(D.T(300, 625, zh ? '训练' : 'TRAIN', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(650, 625, zh ? '测试' : 'TEST', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(650, 828, zh ? '几乎是空的' : 'almost empty', 24, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 940, '一个组就能吞掉测试集。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 940, 'One group can swallow the test set.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个巨型组吞掉整个饼' : 'One giant group swallows the pie';
+  const desc = zh
+    ? '饼切成大小极不相同的块：一个巨型组 50 行，其余十个组各 1 行；巨型组被放到训练盘上，测试盘几乎是空的。'
+    : 'A pie cut into very unequal slices: one giant group of 50 rows and ten groups of 1 row each; the giant slice lands on the train plate and the test plate stays almost empty.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

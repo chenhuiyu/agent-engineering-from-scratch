@@ -370,5 +370,11 @@
     "43-iceberg",
     "43-impact-graph",
     "43-river-delta"
+  ],
+  "46-grouped-eval-splits": [
+    "46-grouped-wall",
+    "46-grouped-links",
+    "46-grouped-spread",
+    "46-grouped-giant"
   ]
 }

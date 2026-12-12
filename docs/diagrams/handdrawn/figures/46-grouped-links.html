@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-links — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 46.2: links chain rows together. A1-A2 share a ticket (solid
+// line), A2-B1 share an article (dashed line); one loop around all three:
+// one component, one side.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-links:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '三行，两条链接。', 30));
+    b.push(D.T(70, 140, '链接把行', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '串成一个分量。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three rows. Two links.', 30));
+    b.push(D.T(70, 140, 'Links chain rows', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'into one component.', 44, { weight: 700, fatten: true }));
+  }
+  // Big wobbly loop around all three circles.
+  let d = '';
+  for (let i = 0; i <= 24; i++) {
+    const a = (2 * Math.PI * i) / 24;
+    const px = 450 + (310 + R.uniform(-3, 3)) * Math.cos(a);
+    const py = 430 + (150 + R.uniform(-3, 3)) * Math.sin(a);
+    d += (i === 0 ? 'M ' : ' L ') + px.toFixed(1) + ' ' + py.toFixed(1);
+  }
+  b.push(D.path(d + ' Z', { stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(450, 258, zh ? '一个分量，同一边' : 'one component, one side', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Links: solid A1-A2, dashed A2-B1.
+  b.push(D.path(D.wline(R, 272, 430, 378, 430, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push('<path d="M 522 430 L 628 430" fill="none" stroke="#111111" stroke-width="9" stroke-dasharray="16 12" stroke-linecap="round"/>');
+  b.push(D.T(325, 378, zh ? '同一张工单' : 'same ticket', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(575, 378, zh ? '同一篇文章' : 'same article', 28, { weight: 700, anchor: 'middle' }));
+  // Circles.
+  const circles = [[200, 'A1', '#DCE9FF'], [450, 'A2', '#DDF5F1'], [700, 'B1', '#F2EAFE']];
+  for (const [cx, label, fill] of circles) {
+    b.push(D.path(D.wcircle(R, cx, 430, 70, 3.0), { fill, stroke: D.INK, sw: 8 }));
+    b.push(D.T(cx, 442, label, 34, { weight: 700, anchor: 'middle' }));
+  }
+  // Worried stick figure pointing at the loop.
+  b.push(D.stick(R, 790, 640, 46, { expr: 'worried', tie: D.FAILURE }));
+  b.push(D.path(D.wline(R, 742, 700, 690, 640, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(790, 800, zh ? '糟了……' : 'uh oh…', 28, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 920, '整个分量放同一边。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Put the whole component on one side.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '链接把行串成一个分量' : 'Links chain rows into one component';
+  const desc = zh
+    ? 'A1 和 A2 同一张工单（实线），A2 和 B1 同一篇文章（虚线）；大圈把三个都圈起来：一个分量，同一边。'
+    : 'A1 and A2 share a ticket (solid line), A2 and B1 share an article (dashed line); one loop around all three: one component, one side.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

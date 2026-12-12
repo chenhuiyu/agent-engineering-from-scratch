@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-wall — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 46.1: split by group, not by row. Ten boxes in four colour
+// clusters; a brick wall down the middle; one cluster straddles the wall
+// and gets a red X.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-wall:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '十行，四组。', 30));
+    b.push(D.T(70, 140, '按组划分，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '不按行划分。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Ten rows. Four groups.', 30));
+    b.push(D.T(70, 140, 'Split by group,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'not by row.', 44, { weight: 700, fatten: true }));
+  }
+  // Ten boxes, y 340-400, w 60, x = 48 + i*74, with boxes 6-9 shifted
+  // right by 24 so the wall sits in the gap between boxes 5 and 6 and
+  // no box hides behind it.
+  const fills = ['#DCE9FF', '#DCE9FF', '#DCE9FF', '#DDF5F1', '#DDF5F1',
+                 '#FFF0D6', '#FFF0D6', '#F2EAFE', '#F2EAFE', '#F2EAFE'];
+  for (let i = 0; i < 10; i++) {
+    b.push(D.path(D.wrect(R, 48 + i * 74 + (i >= 6 ? 24 : 0), 340, 60, 60, 10, 2.0),
+      { fill: fills[i], stroke: D.INK, sw: 7 }));
+  }
+  // Brick wall in the gap between boxes 5 and 6, x 482-512, y 280-620.
+  b.push(D.path(D.wrect(R, 482, 280, 30, 340, 6, 2.0), { fill: '#DDE4EC', stroke: D.INK, sw: 8 }));
+  for (const y of [340, 400, 460, 520, 580]) {
+    b.push(D.path(D.wline(R, 484, y, 510, y, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(497, 262, zh ? '按组划分' : 'split by group', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(263, 312, zh ? '训练' : 'TRAIN', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(657, 312, zh ? '测试' : 'TEST', 33, { weight: 700, anchor: 'middle' }));
+  // Dashed loop around the straddling cluster (boxes 5-6), red X over it.
+  b.push('<path d="M 410 322 L 580 322 L 580 418 L 410 418 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>');
+  b.push(D.crossMark(R, 497, 370, 62));
+  b.push(D.T(260, 480, zh ? '全在训练侧' : 'all on TRAIN', 27, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(zh ? 700 : 690, 480, zh ? '全在测试侧' : 'all on TEST', 27, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(zh ? 575 : 560, 480, zh ? '跨墙！' : 'split!', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(70, 700, zh ? '同色 = 同一组' : 'one colour = one group', 27, { fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 920, '一组只站一边，永远如此。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'One group, one side. Always.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '按组划分，不按行划分' : 'Split by group, not by row';
+  const desc = zh
+    ? '十个方块按颜色聚成四组，中间一道砖墙；整个簇要么全在训练侧，要么全在测试侧，横跨墙的簇打红叉。'
+    : 'Ten boxes in four colour clusters with a brick wall down the middle; whole clusters sit entirely on the train side or the test side, and the cluster straddling the wall gets a red X.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

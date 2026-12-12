@@ -70,7 +70,9 @@ assert set(a) == set(c) and set(b) == set(d)
 
 The assignment is identical. The hash depends on the seed and the group ID only, never on the row's position, so reordering the data, adding rows to other groups, or re-running the split tomorrow all give the same answer. The test also checks the additivity case: append a new group `("new", 1)` and split again, and every old row keeps its old side. That is the property a real evaluation pipeline needs, because data grows and a split that reshuffles on every new arrival is a split nobody can reproduce.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a row of ten small boxes grouped into clusters by color, with a thick brick wall down the middle labeled "split by group": whole clusters sit entirely on the left "train" side or entirely on the right "test" side, and one cluster is shown straddling the wall with a big red X over it. The picture should show a wall between groups, not a chart.]
+![Ten boxes in four colour clusters split by a brick wall into train and test sides](../../docs/diagrams/textbook/46-grouped-wall.svg)
+
+**Figure 46.1.** Ten boxes in four groups: whole clusters sit entirely on the train side or the test side, and the cluster straddling the wall is marked with a red X.
 
 ## 4. Building the split
 
@@ -164,7 +166,9 @@ That rule has a cost, and it is worth naming honestly. Components can grow. One 
 
 There is a second judgment layered on top: **temporal splits answer a different question**. A grouped split asks "how will this do on new groups like the old ones?" A temporal split asks "how will this do on the future?" If the deployment is future data, the temporal question is the right one — but time and grouping can conflict, because a long-lived group can span the time boundary. When they conflict, document the intended deployment question first, then choose the split that answers it, and state what the other split would have measured. A split chosen without a stated question is a number without a meaning.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw three circles labeled A1, A2, B1 connected by two different kinds of lines: a solid line labeled "same ticket" between A1 and A2, and a dashed line labeled "same article" between A2 and B1, with a big loop drawn around all three labeled "one component, one side". A small stick figure points at the loop with a worried expression. The picture should show links chaining rows together, not a chart.]
+![Three circles A1, A2, B1 linked by a solid line and a dashed line inside one loop](../../docs/diagrams/textbook/46-grouped-links.svg)
+
+**Figure 46.2.** A1 and A2 share a ticket, A2 and B1 share an article, so all three rows are one component and must sit on the same side.
 
 ## 7. From a function to a split contract
 
@@ -200,7 +204,9 @@ $$P(\text{collision}) \approx \frac{\binom{G}{2}}{2^{64}} = \frac{G(G-1)}{2^{65}
 
 Here $\binom{G}{2}$ is the number of unordered pairs of groups and $2^{64}$ is the number of possible 64-bit prefixes. For $G = 100$, that is $4950 / 2^{64} \approx 4950 / 1.84 \times 10^{19} \approx 2.7 \times 10^{-16}$ — about one chance in four quadrillion. For a million groups it is still only about $2.7 \times 10^{-8}$. Collisions are not a practical concern at any scale this course operates at; the 64-bit prefix is far more than enough, and the eight bytes are taken because they are convenient, not because they are marginal.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a bell-shaped curve labeled "test groups, mean 30" with a vertical line at 30 marked "this chapter: exactly 30", and two small stick figures standing at 25 and 35 labeled "ordinary luck", plus one lonely figure far out at 20 labeled "unusual: check the groups". The picture should show spread around a middle, not a chart.]
+![A bell curve of test-group counts with mean 30, figures at 25 and 35, and one lonely figure at 20](../../docs/diagrams/textbook/46-grouped-spread.svg)
+
+**Figure 46.3.** Test-group counts spread around a mean of 30; counts at 25 and 35 are ordinary luck, while 20 is unusual enough to check the groups.
 
 Now the assumptions, because they matter as much as the derivation. The binomial argument assumed the buckets are independent uniform draws. A cryptographic hash is not a random number generator, but its output bits are designed to be indistinguishable from uniform, and no test in this course will ever distinguish them. It also assumed every group is equally likely to land in test, which is true of the hash but false of the rows when group sizes differ — the row-level fraction is a weighted quantity, and the weights are the group sizes. So the binomial is not a verdict on a real split. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: expect variation, quantify it before panicking, and check the group sizes before blaming the seed.
 
@@ -216,7 +222,9 @@ There is also an opportunity cost that is easy to miss. A frozen manifest means 
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-group quantity, aggregated over a dataset, becomes a structural decision. The response is also the same in both cases: do not just try harder. Change the structure — define groups by components, freeze the manifest, audit before training, and budget the test set's consultations. That is what evaluation engineering is.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a pie cut into slices of very different sizes: one huge slice labeled "one giant group: 50 rows" and many tiny slivers labeled "1 row each", with a hand lifting the huge slice onto the "train" plate and a nearly empty "test" plate beside it. The picture should show imbalance you can see at a glance, not a chart.]
+![A pie with one giant 50-row slice and ten 1-row slivers, the giant slice on the train plate](../../docs/diagrams/textbook/46-grouped-giant.svg)
+
+**Figure 46.4.** One giant group of 50 rows and ten groups of 1 row each: the giant slice fills the train plate and leaves the test plate almost empty.
 
 ## 10. Row, group, component, temporal
 
