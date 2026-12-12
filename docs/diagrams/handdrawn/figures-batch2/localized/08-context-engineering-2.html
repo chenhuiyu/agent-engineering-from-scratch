@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-context-engineering-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 08-context-engineering-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "08-context-engineering-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Required, optional, cost", "label_zh": "01  必选、可选及成本", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Check mandatory + reserve", "label_zh": "02  检查必选与输出预留", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Mandatory overflow", "label_zh": "03  必要项超限", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Stable priority sort", "label_zh": "04  优先级稳定排序", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Next item fits?", "label_zh": "05  下一项能装下？", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Include", "label_zh": "06  纳入", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Skip", "label_zh": "07  跳过", "shape": "rect", "role": "s", "sub": null}, {"id": "H", "label_en": "08  Assemble and count", "label_zh": "08  组装并计数", "shape": "rect", "role": "t", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "overflow", "label_zh": "超限", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "ok", "label_zh": "通过", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "E", "label_en": "more", "label_zh": "还有", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "E", "label_en": "more", "label_zh": "还有", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "H", "label_en": "done", "label_zh": "遍历完", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "08 context engineering (2)", "zh-CN": "08 context engineering (2)"}, "desc": {"en": "Redesigned diagram: Required, optional, cost → Check mandatory + reserve → Mandatory overflow → Stable priority sort → Next item fits? → Include → Skip → Assemble and count.", "zh-CN": "重绘示意图：必选、可选及成本 → 检查必选与输出预留 → 必要项超限 → 优先级稳定排序 → 下一项能装下？ → 纳入 → 跳过 → 组装并计数。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-context-engineering-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

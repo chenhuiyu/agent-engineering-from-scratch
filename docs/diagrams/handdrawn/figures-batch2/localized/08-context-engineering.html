@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-context-engineering — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 08-context-engineering — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "08-context-engineering", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Total window", "label_zh": "01  总窗口", "shape": "rect", "role": "b", "sub": null}, {"id": "B", "label_en": "02  Reserve output and mandatory", "label_zh": "02  预留输出与必选信息", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Reject mandatory overflow", "label_zh": "03  拒绝必选项超限", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Score optional items", "label_zh": "04  可选项评分", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Fits remaining budget?", "label_zh": "05  剩余预算装得下？", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Include", "label_zh": "06  纳入", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Skip or summarize safely", "label_zh": "07  跳过或安全摘要", "shape": "rect", "role": "s", "sub": null}, {"id": "H", "label_en": "08  Serialize and recount", "label_zh": "08  序列化并重新计数", "shape": "rect", "role": "t", "sub": null}, {"id": "I", "label_en": "09  Assemble prompt", "label_zh": "09  构建 Prompt", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "overflow", "label_zh": "超限", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "fits", "label_zh": "可容纳", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "H", "b": "I", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Context engineering and budgeting", "zh-CN": "Context Engineering 与预算分配"}, "desc": {"en": "Redesigned diagram: Total window → Reserve output and mandatory → Reject mandatory overflow → Score optional items → Fits remaining budget? → Include → Skip or summarize safely → Serialize and recount → Assemble prompt.", "zh-CN": "重绘示意图：总窗口 → 预留输出与必选信息 → 拒绝必选项超限 → 可选项评分 → 剩余预算装得下？ → 纳入 → 跳过或安全摘要 → 序列化并重新计数 → 构建 Prompt。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-context-engineering');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

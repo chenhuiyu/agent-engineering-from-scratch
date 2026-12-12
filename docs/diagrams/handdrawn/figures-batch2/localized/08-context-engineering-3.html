@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-context-engineering-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 08-context-engineering-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "08-context-engineering-3", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Priority greedy", "label_zh": "01  优先级贪心", "shape": "rect", "role": "t", "sub": null}, {"id": "B", "label_en": "02  Fast and simple", "label_zh": "02  快速简单", "shape": "rect", "role": "g", "sub": null}, {"id": "C", "label_en": "03  May waste capacity", "label_zh": "03  可能浪费容量", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Exact knapsack under assumptions", "label_zh": "04  假设下精确背包", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Optimal additive utility", "label_zh": "05  可加效用最优", "shape": "rect", "role": "g", "sub": null}, {"id": "F", "label_en": "06  O(nB) computation", "label_zh": "06  O(nB) 计算成本", "shape": "rect", "role": "b", "sub": null}, {"id": "G", "label_en": "07  Mandatory constraints", "label_zh": "07  必要约束", "shape": "rect", "role": "b", "sub": null}, {"id": "H", "label_en": "08  Never silently drop policy", "label_zh": "08  不静默删除策略", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "08 context engineering (3)", "zh-CN": "08 context engineering (3)"}, "desc": {"en": "Redesigned diagram: Priority greedy → Fast and simple → May waste capacity → Exact knapsack under assumptions → Optimal additive utility → O(nB) computation → Mandatory constraints → Never silently drop policy.", "zh-CN": "重绘示意图：优先级贪心 → 快速简单 → 可能浪费容量 → 假设下精确背包 → 可加效用最优 → O(nB) 计算成本 → 必要约束 → 不静默删除策略。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-context-engineering-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
