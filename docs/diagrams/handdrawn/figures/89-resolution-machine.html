@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>89-resolution-machine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 89-resolution-machine (Figure 89.3). R = P with l−1 components
+// removed, plus m. The dots turn a crank that knocks components off; level 3
+// against pkg.sub removes two components, leaves nothing, and jams (Section 7).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('89-resolution-machine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(67, 70, '解析器是一台小机器。', 30));
+    b.push(D.T(67, 112, 'R = P 去掉 ℓ−1 个组成部分，再接上 m。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(67, 70, 'The resolver is a little machine.', 30));
+    b.push(D.T(67, 112, 'R = P with ℓ−1 components removed, plus m.', 26, { fill: D.MUTED }));
+  }
+  // Input box: pkg.sub.
+  b.push(D.path(D.wrect(R, 60, 250, 170, 100, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(145, 312, 'pkg.sub', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.arrow(R, 240, 300, 300, 300, { color: D.INK, sw: 7, head: 24 }));
+  // Machine box.
+  b.push(D.path(D.wrect(R, 310, 200, 320, 220, 16, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 9 }));
+  // Crank: circle + handle, turned by two dots.
+  b.push(D.path(D.wcircle(R, 430, 290, 46, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 430, 290, 470, 250, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="474" cy="246" r="10" fill="${D.INK}"/>`);
+  b.push(`<circle cx="352" cy="252" r="11" fill="${D.BUDGET}"/>`);
+  b.push(`<circle cx="382" cy="252" r="11" fill="${D.BUDGET}"/>`);
+  if (zh) {
+    b.push(D.T(425, 392, '点号转动摇柄，', 24, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(425, 392, 'dots turn the crank,', 24, { weight: 700, anchor: 'middle' }));
+  }
+  // Knocked-off component falling out of the machine.
+  b.push(D.path(D.wrect(R, 540, 330, 52, 52, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(566, 366, 'sub', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 552, 398, 544, 414, 1.0), { stroke: D.MUTED, sw: 5 }));
+  b.push(D.path(D.wline(R, 580, 398, 588, 414, 1.0), { stroke: D.MUTED, sw: 5 }));
+  if (zh) {
+    b.push(D.T(566, 316, '打掉 1 个', 20, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(566, 316, 'knocks off 1', 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Output arrow + box: pkg.util.
+  b.push(D.arrow(R, 640, 300, 700, 300, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.path(D.wrect(R, 710, 250, 150, 100, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(785, 312, 'pkg.util', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  // Jam scene: level 3.
+  b.push(D.path(D.wrect(R, 150, 520, 600, 240, 16, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 300, 620, 46, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 300, 620, 340, 580, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="344" cy="576" r="10" fill="${D.INK}"/>`);
+  b.push(`<circle cx="220" cy="566" r="11" fill="${D.FAILURE}"/>`);
+  b.push(`<circle cx="250" cy="566" r="11" fill="${D.FAILURE}"/>`);
+  b.push(`<circle cx="280" cy="566" r="11" fill="${D.FAILURE}"/>`);
+  if (zh) {
+    b.push(D.T(600, 600, '层级 3：打掉 2 个，', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(600, 644, '什么都不剩！', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(450, 722, '卡住了', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(600, 600, 'level 3: knocks off 2,', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(600, 644, 'nothing left!', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(450, 722, 'JAMMED', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  }
+  b.push(D.crossMark(R, 680, 700, 60, D.FAILURE, 10));
+  if (zh) {
+    b.push(D.T(67, 860, '层级 3 爬过了包顶——机器卡住了。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 912, '去掉的比包里有的还多。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 860, 'Level 3 climbs past the top of the package —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 912, 'the machine jams.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '解析机器卡住了' : 'The resolver machine jams';
+  const desc = zh
+    ? '点号转动摇柄打掉组成部分，输出 pkg.util；层级 3 打掉两个，什么都不剩，机器卡住。'
+    : 'Dots turn the crank, knocking off components to output pkg.util; level 3 knocks off two, leaves nothing, and jams.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

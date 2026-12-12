@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>89-relative-dots — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 89-relative-dots (Figure 89.2). The file is pkg.sub.mod. One dot
+// stays in pkg.sub; two dots climb one step to pkg; then ..util resolves to
+// pkg.util (Section 6).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('89-relative-dots:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 940;
+  if (zh) {
+    b.push(D.T(67, 70, '点号爬楼梯——一个点爬一级。', 30));
+    b.push(D.T(67, 112, '文件是 pkg.sub.mod，包是 pkg.sub。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(67, 70, 'Dots climb the staircase — one step each.', 30));
+    b.push(D.T(67, 112, 'The file is pkg.sub.mod; its package is pkg.sub.', 26, { fill: D.MUTED }));
+  }
+  // Staircase boxes: pkg (bottom-left), sub (middle), mod (top-right).
+  const box = (x, y, w, h, label, fill) => {
+    b.push(D.path(D.wrect(R, x, y, w, h, 12, 2.0), { fill, stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + w / 2, y + h / 2 + 12, label, 32, { weight: 700, anchor: 'middle', fatten: true }));
+  };
+  box(120, 640, 210, 100, 'pkg', '#E1F4E6');
+  box(330, 470, 210, 100, 'sub', '#E1F4E6');
+  box(540, 300, 210, 100, 'mod', '#FFFFFF');
+  // Step connectors.
+  b.push(D.path(D.wline(R, 330, 690, 330, 570, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 540, 520, 540, 400, 1.5), { stroke: D.INK, sw: 6 }));
+  // One dot stays on the sub step: label to the left of the dot so the
+  // mod box above never covers it.
+  b.push(`<circle cx="435" cy="440" r="15" fill="${D.SUCCESS}"/>`);
+  if (zh) {
+    b.push(D.T(405, 452, '一个点：留在 pkg.sub', 26, { weight: 700, fill: D.SUCCESS, anchor: 'end' }));
+  } else {
+    b.push(D.T(405, 452, 'one dot stays: pkg.sub', 26, { weight: 700, fill: D.SUCCESS, anchor: 'end' }));
+  }
+  // Two dots climb one step down to pkg.
+  b.push(D.arrow(R, 400, 580, 300, 630, { color: D.SUCCESS, sw: 7, head: 24 }));
+  b.push(`<circle cx="372" cy="596" r="13" fill="${D.SUCCESS}"/>`);
+  b.push(`<circle cx="338" cy="614" r="13" fill="${D.SUCCESS}"/>`);
+  if (zh) {
+    b.push(D.T(225, 800, '两个点往上爬一级 → pkg', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  } else {
+    b.push(D.T(225, 800, 'two dots climb one step → pkg', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  }
+  // Arrow to the resolved name.
+  b.push(D.arrow(R, 340, 690, 560, 690, { color: D.INK, sw: 7, head: 26 }));
+  if (zh) {
+    b.push(D.T(450, 660, 'from ..util import x', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 660, 'from ..util import x', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.path(D.wrect(R, 580, 640, 260, 100, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(710, 702, 'pkg.util', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(67, 868, '一个点是“这个包”，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 912, '两个点往上爬一级。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 868, 'One dot means this package;', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 912, 'two dots climb one level.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '点号爬楼梯' : 'Dots climb the staircase';
+  const desc = zh
+    ? '一个点留在 pkg.sub，两个点爬一级到 pkg，再接上 util 得到 pkg.util。'
+    : 'One dot stays in pkg.sub; two dots climb one step to pkg, then util gives pkg.util.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

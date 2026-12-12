@@ -54,7 +54,8 @@ from .. import x
 
 第三行是 `from .. import x`。它是一个 `ast.ImportFrom` 节点，层级 $\ell = 2$，而且根本没有模块——`module` 字段是 `None`，因为这条语句在点号后面没有写模块。提取器记录的名字是 `..`：两个点号加一个空的模块部分。这看起来很怪，它也确实怪：单独的 `..` 不是一个完整的模块名。它忠实记录了语句写的内容，而把它解析成真正的包是后面的步骤，需要知道导入文件属于哪个包。第 6 节会手工算出这个解析。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑马克笔线条加一个克制的赭石色强调色，粗体大字，留白多。左边画一个小源文件，里面有三行 import，箭头从每一行指向右边一组四个名字标签：a.b、c、.utils 和 ..——被 import 的名字 f 用红色马克笔划掉，表示它不是模块。]
+![Three import lines pointing to four recorded names, f crossed out](../../docs/diagrams/textbook/89-import-names.zh-CN.svg)
+**图 89.1.** 三行 import 记录了四个名字：`a.b`、`c`、`.utils` 和 `..`。被 import 的名字 `f` 不是模块。
 
 完整结果是集合 `{"a.b", "c", ".utils", ".."}`，三条语句得到四个名字。下面用一张表给出同样的结果，附上节点类型和每个名字背后的算术：
 
@@ -159,7 +160,8 @@ assert imports("if TYPE_CHECKING:\n    import typing_only\n") == {"typing_only"}
 
 对照 [DEEP_DIVE.md](DEEP_DIVE.md) 里的例子算一遍。这个文件是 `pkg.sub.mod`，所以它的包是 $P = $ `pkg.sub`。语句是 `from ..util import x`，所以层级是 $\ell = 2$，模块部分是 $m = $ `util`。从 `pkg.sub` 去掉 $\ell - 1 = 1$ 个组成部分，得到 `pkg`；加上 `util`，得到 `pkg.util`。名字 `x` 是从 `pkg.util` 里 import 出来的东西——它可能是子模块 `pkg.util.x`，也可能是 `pkg.util` 里的属性 `x`，单凭语句定不下来。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑马克笔线条加一个克制的绿色强调色，粗体大字，留白多。画三级台阶，三个方框分别标 pkg、sub、mod；一个点号停在 sub 那级台阶上，两个点号往上爬一级到 pkg，再用箭头指向标着 pkg.util 的方框。]
+![A staircase of pkg, sub, mod with dots climbing one step](../../docs/diagrams/textbook/89-relative-dots.zh-CN.svg)
+**图 89.2.** 文件是 `pkg.sub.mod`。一个点留在 `pkg.sub`，两个点往上爬一级到 `pkg`，`from ..util import x` 解析为 `pkg.util`。
 
 对照同一个文件检查其他层级。`from .utils import f` 的层级是 $\ell = 1$，模块是 `utils`：从 `pkg.sub` 去掉 $1 - 1 = 0$ 个组成部分，加上 `utils`，得到 `pkg.sub.utils`。`from .. import x` 的层级是 $\ell = 2$，没有模块：从 `pkg.sub` 去掉一个组成部分得到 `pkg`，什么都不加，得到的就是 `pkg` 本身。`from ...deep import y` 的层级会是 $\ell = 3$：从 `pkg.sub` 去掉 $3 - 1 = 2$ 个组成部分，什么都不剩——而这在真正的包里就是一个真实错误，因为这次 import 爬过了包顶。算术把它抓住了：你不能去掉比包里有的更多的组成部分。
 
@@ -210,7 +212,8 @@ $$R = P_{[\ell]} + m$$
 
 最后一行是错误情形：层级 3 对上深度为 2 的包，要求去掉 2 个组成部分，什么都不剩，所以没有祖先可以接上 `deep`。一个悄悄把 `deep` 当作顶层模块返回的解析器是在编造名字，而算术正是阻止它的东西。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑马克笔线条加一个克制的陶土色强调色，粗体大字，留白多。把公式 R = P 去掉 l-1 个组成部分 + m 画成一台小机器：包 pkg.sub 从一端进去，点号转动摇柄打掉组成部分，解析后的名字从另一端出来；层级 3 打掉太多零件，机器卡住了。]
+![A crank machine resolving pkg.sub, jamming at level 3](../../docs/diagrams/textbook/89-resolution-machine.zh-CN.svg)
+**图 89.3.** 解析器是一台机器：点号转动摇柄，从 $P$ 上打掉 $\ell-1$ 个组成部分，再接上 $m$。层级 3 对 `pkg.sub` 打掉两个，什么都不剩，机器卡住了。
 
 现在诚实地说出保证。这个公式解析相对导入得到绝对名字，是以**已知**导入文件自己的名字为前提的。它不保证解析后的名字存在，不保证它命名了这个仓库里的某个文件，也不保证它命名的是子模块而不是属性。存在与否是文件系统的问题，子模块还是属性的问题需要包的布局。本章的提取器甚至不尝试解析，因为一段光秃秃的源代码字符串不带文件名——而一个猜文件名的函数就是在猜答案。
 

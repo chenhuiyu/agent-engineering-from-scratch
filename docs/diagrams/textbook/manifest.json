@@ -331,5 +331,10 @@
     "85-calibration-gap",
     "85-bin-split",
     "85-two-diagrams"
+  ],
+  "89-import-graph": [
+    "89-import-names",
+    "89-relative-dots",
+    "89-resolution-machine"
   ]
 }

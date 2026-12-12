@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>89-import-names — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 89-import-names (Figure 89.1). Three import lines record four
+// names: a.b, c, .utils, ... The imported name f is not a module (Section 3).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('89-import-names:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(67, 70, '三行代码，四个名字——还有一个冒牌货。', 30));
+  } else {
+    b.push(D.T(67, 70, 'Three lines, four names — and one impostor.', 30));
+  }
+  // Source file card (left).
+  b.push(D.path(D.wrect(R, 67, 140, 343, 420, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(238, 192, '源文件 pkg/sub/mod.py', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(238, 192, 'source file pkg/sub/mod.py', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.T(95, 268, 'import a.b, c', 28, { weight: 700 }));
+  b.push(D.T(95, 348, 'from .utils import f', 28, { weight: 700 }));
+  b.push(D.T(95, 428, 'from .. import x', 28, { weight: 700 }));
+  // Name tags (right column).
+  const tags = [
+    { y: 170, label: 'a.b', from: [410, 262, 580, 200], cross: false },
+    { y: 250, label: 'c', from: [410, 262, 580, 280], cross: false },
+    { y: 330, label: '.utils', from: [410, 342, 580, 360], cross: false },
+    { y: 410, label: 'f', from: [410, 342, 580, 440], cross: true },
+    { y: 490, label: '..', from: [410, 422, 580, 520], cross: false },
+  ];
+  for (const t of tags) {
+    b.push(D.path(D.wrect(R, 590, t.y, 250, 60, 12, 2.0),
+      { fill: t.cross ? '#FCE9EB' : '#FFF0D6', stroke: t.cross ? D.FAILURE : D.BUDGET, sw: 7 }));
+    if (t.cross) {
+      // Keep the name readable: "f" on the left, the red X on the right.
+      b.push(D.T(660, t.y + 40, t.label, 30, { weight: 700, anchor: 'middle' }));
+      b.push(D.crossMark(R, 790, t.y + 30, 48, D.FAILURE, 9));
+    } else {
+      b.push(D.T(715, t.y + 40, t.label, 30, { weight: 700, anchor: 'middle' }));
+    }
+    const [x1, y1, x2, y2] = t.from;
+    b.push(D.arrow(R, x1, y1, x2, y2, { color: t.cross ? D.FAILURE : D.INK, sw: 6, head: 22 }));
+  }
+  if (zh) {
+    b.push(D.T(67, 660, 'f 是从模块里 import 的东西——', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 712, '它自己不是模块。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 660, 'f is what you import from the module —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 712, 'not a module itself.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四个名字，一个冒牌货' : 'Four names, one impostor';
+  const desc = zh
+    ? '三行 import 记录了 a.b、c、.utils 和 ..；被 import 的 f 不是模块。'
+    : 'Three import lines record a.b, c, .utils, and ..; the imported name f is not a module.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
