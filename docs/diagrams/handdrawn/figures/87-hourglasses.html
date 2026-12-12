@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>87-hourglasses — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 87-hourglasses: speed drains a fixed budget.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('87-hourglasses:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '同样的预算，不同的速度。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '速度就是沙子落多快。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Same budget, different speed.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Speed is how fast the sand falls.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  function hourglass(cx, top, color) {
+    // frame: top rim, bottom rim, two glass bulbs meeting at the neck
+    const y0 = 210, yN = 400, y1 = 590, hw = 110;
+    b.push(D.path(D.wline(R, cx - hw, y0, cx + hw, y0, 1.5), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, cx - hw, y1, cx + hw, y1, 1.5), { stroke: D.INK, sw: 8 }));
+    // top bulb: wide top narrowing to neck
+    b.push(D.path(`M ${cx - hw} ${y0} L ${cx - 12} ${yN} L ${cx + 12} ${yN} L ${cx + hw} ${y0} Z`, { fill: 'none', stroke: D.INK, sw: 8 }));
+    // bottom bulb: neck widening to base
+    b.push(D.path(`M ${cx - 12} ${yN} L ${cx - hw} ${y1} L ${cx + hw} ${y1} L ${cx + 12} ${yN} Z`, { fill: 'none', stroke: D.INK, sw: 8 }));
+    return { y0, yN, y1, hw };
+  }
+  // Left: burn 1 — top bulb mostly full, thin stream, small pile.
+  const L = hourglass(250, 0, D.SUCCESS);
+  b.push(`<path d="M ${250 - 96} 226 L ${250 - 12} 396 L ${250 + 12} 396 L ${250 + 96} 226 Z" fill="#FFF0D6"/>`);
+  b.push(D.path(D.wline(R, 250, 400, 250, 500, 1.0), { stroke: D.BUDGET, sw: 5 }));
+  b.push(`<path d="M ${250 - 42} 590 L ${250} 548 L ${250 + 42} 590 Z" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="5"/>`);
+  // Right: burn 10 — top bulb nearly empty, thick fast stream, big pile.
+  const Rg = hourglass(650, 0, D.FAILURE);
+  b.push(`<path d="M ${650 - 26} 372 L ${650 - 12} 396 L ${650 + 12} 396 L ${650 + 26} 372 Z" fill="#FFF0D6"/>`);
+  for (const dx of [-14, 0, 14]) {
+    b.push(D.path(D.wline(R, 650 + dx, 400, 650 + dx, 500, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  }
+  // falling sand dots on the right stream
+  for (let i = 0; i < 6; i++) {
+    b.push(`<circle cx="${650 + R.uniform(-18, 18)}" cy="${420 + i * 14}" r="5" fill="${D.BUDGET}"/>`);
+  }
+  b.push(`<path d="M ${650 - 88} 590 L ${650} 506 L ${650 + 88} 590 Z" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="6"/>`);
+  // speed arrows on the right stream
+  b.push(D.arrow(R, 760, 420, 760, 500, { color: D.FAILURE, sw: 8, head: 24 }));
+  b.push(D.T(782, 470, '10x', 34, { weight: 700, fill: D.FAILURE }));
+
+  const labels = zh ? [
+    ['burn 1', '沙子按被授予的速度落下', '撑满整个窗口', D.SUCCESS],
+    ['burn 10', '沙子落得快十倍', '3 天就空了', D.FAILURE],
+  ] : [
+    ['burn 1', 'sand falls at the granted rate', 'lasts the whole window', D.SUCCESS],
+    ['burn 10', 'sand falls ten times faster', 'empty in 3 days', D.FAILURE],
+  ];
+  for (let i = 0; i < 2; i++) {
+    const cx = i === 0 ? 250 : 650;
+    b.push(D.T(cx, 660, labels[i][0], 36, { weight: 700, fill: labels[i][3], anchor: 'middle' }));
+    b.push(D.T(cx, 706, labels[i][1], 26, { anchor: 'middle' }));
+    b.push(D.T(cx, 744, labels[i][2], 26, { anchor: 'middle' }));
+  }
+  // Worried stick figure turning the right hourglass over.
+  b.push(D.stick(R, 650, 860, 32, { expr: 'worried', tie: D.FAILURE }));
+  if (zh) {
+    b.push(D.T(70, 860, '右边这个，', 30, { weight: 700 }));
+    b.push(D.T(70, 902, '三天就空了。', 30, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 860, 'The right one', 30, { weight: 700 }));
+    b.push(D.T(70, 902, 'is empty in 3 days.', 30, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1010, '一份固定量，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, '被不同的速度抽空。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'A fixed amount,', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, 'drained at different speeds.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '沙漏：速度抽空固定预算' : 'Hourglasses: speed drains a fixed budget';
+  const desc = zh ? 'burn 1 的沙子按授予速度落下，撑满整个窗口；burn 10 快十倍，3 天就空了。'
+    : 'At burn 1 the sand falls at the granted rate and lasts the whole window; at burn 10 it falls ten times faster and empties in 3 days.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

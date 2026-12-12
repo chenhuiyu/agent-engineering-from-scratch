@@ -79,7 +79,9 @@ Second, **the same burn rate can mean very different things**. The 10,000-reques
 
 Third, **at zero requests the burn rate is undefined, not zero**. With no traffic there is no observed error rate to divide, so the code returns `None`. That `None` is a deliberate design decision, not a missing value. A system that reports "burn 0" during an outage with no traffic has confused "no requests" with "no errors" — and an outage with no traffic is precisely when the denominator has vanished, not when the service is healthy. Section 5 returns to why that distinction matters in production.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a fuel tank labeled "monthly error budget: 1,000 failures" with the fuel level marked at different heights: a small dip labeled "10 failures: fine", a half-empty tank labeled "500 failures: half spent", and a tank below empty with a red arrow pointing down labeled "-10: over budget". A small stick figure holds a fuel nozzle and looks worried. The picture should show a tank being drained, not a chart.]
+![Error budget as a fuel tank](../../docs/diagrams/textbook/87-fuel-tank.svg)
+
+**Figure 87.1.** A monthly error budget drains like fuel: 10 failures is a small dip, 500 is half spent, and −10 means the window spent ten more failures than the SLO allows.
 
 ## 4. Building the budget
 
@@ -162,7 +164,9 @@ And here is the case that breaks the countdown entirely. Take the 10-request win
 
 This is why the chapter insists on reporting the window with the burn rate, and why Section 7 combines a fast short window with a slow long one. A single burn rate cannot distinguish a blip from a bleed. Two windows can.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a horizontal timeline of 30 days with a fuel gauge above it: a short sharp spike at the start labeled "burn 10 for 1 hour: 1.4% gone" barely moves the needle, while a long low hump labeled "burn 2 for 7 days: 46.7% gone" drains the gauge to half. A small stick figure watches the gauge, not the spike. The picture should show duration mattering more than height, not a chart.]
+![Duration matters more than height](../../docs/diagrams/textbook/87-burn-duration.svg)
+
+**Figure 87.2.** Burn 10 for one hour costs 1.4% of a 30-day budget and barely moves the needle; burn 2 for seven days costs 46.7% and drains the gauge to half. Duration, not height, is the damage.
 
 ## 7. From a burn rate to an alert
 
@@ -196,7 +200,9 @@ $$t_{\text{exhaust}} = \frac{rW}{b}$$
 
 Here $r$ is the remaining budget as a fraction of the window budget, $W$ is the window length, and $b$ is the sustained burn rate. The derivation assumes the burn rate is sustained and the traffic is constant — the granted budget per hour does not change. When traffic grows, the granted budget per hour grows with it, and a burn rate sustained under growing traffic consumes the budget more slowly in wall-clock time than the formula says. When traffic falls, the reverse holds. The formula is exact under its assumptions and approximate outside them, and the direction of the error is worth remembering: rising traffic flatters the forecast, falling traffic makes it optimistic.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw two hourglasses side by side: the left one is labeled "burn 1: sand falls at the granted rate, lasts the whole window" and the right one is labeled "burn 10: sand falls ten times faster, empty in 3 days" with sand pouring visibly faster. A small stick figure turns the right hourglass over with a worried look. The picture should show speed draining a fixed amount, not a chart.]
+![Hourglasses: speed drains a fixed budget](../../docs/diagrams/textbook/87-hourglasses.svg)
+
+**Figure 87.3.** At burn 1 the sand falls at the granted rate and lasts the whole window; at burn 10 it falls ten times faster and the hourglass is empty in 3 days.
 
 There is also a useful boundary worth memorizing. The fastest detection the multi-window pattern allows is bounded by the short window: a 1-hour window cannot detect a spike faster than an hour, however severe. And the slowest burn worth paging on is bounded by the budget: a burn rate of 1.1 sustained for a full 30-day window consumes 110% of the budget, so even a barely-over-1 burn exhausts the budget if it never stops. The alert thresholds in Section 7 — 14.4 for an hour, 6 for six hours — are not arbitrary. They are the burn rates whose damage, computed by the Section 6 formula, is 2% and 5% of the budget: large enough to matter, small enough to catch early.
 
@@ -212,7 +218,9 @@ There is also a cost that is easy to miss. A frozen budget policy — a fixed SL
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-window quantity, aggregated over a month, becomes a structural decision. The response is also the same in both cases: do not just try harder. Change the structure — define the denominator, use two windows, floor the requests, tie alerts to actions, and review the policy. That is what reliability engineering is.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a person at a desk with three ringing phones labeled "burn 10", "burn 10", "burn 10", each phone showing a tiny denominator "10 requests" underneath, and a fourth silent phone labeled "real incident: burn 2 for 7 days" that nobody is answering. The picture should show noise drowning out signal, not a chart.]
+![Noise drowns signal: three ringing phones](../../docs/diagrams/textbook/87-noisy-phones.svg)
+
+**Figure 87.4.** Three phones ring burn 10, each on only 10 requests — a single failure each — while the real incident, burn 2 for 7 days, goes unanswered. A ratio with a tiny denominator is noise.
 
 ## 10. Availability, correctness, latency
 

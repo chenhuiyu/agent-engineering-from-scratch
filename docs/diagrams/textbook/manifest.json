@@ -238,5 +238,11 @@
     "86-equal-delta",
     "86-coin-split",
     "86-tiny-evidence"
+  ],
+  "87-error-budget": [
+    "87-fuel-tank",
+    "87-burn-duration",
+    "87-hourglasses",
+    "87-noisy-phones"
   ]
 }

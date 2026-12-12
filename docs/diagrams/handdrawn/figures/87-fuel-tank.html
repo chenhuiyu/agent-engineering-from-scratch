@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>87-fuel-tank — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 87-fuel-tank: a monthly error budget is a tank being drained.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('87-fuel-tank:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '预算就是一只油箱。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '月度错误预算：1,000 次失败', 30));
+  } else {
+    b.push(D.T(70, 78, 'A budget is a tank.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'monthly error budget: 1,000 failures', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Three tanks, same outline, different fuel levels.
+  const centers = [180, 450, 720];
+  const tankTop = 240, tankBot = 540, tankW = 200;
+  // Fuel surface y, proportional to budget REMAINING (interior 248..532):
+  // 10 failures -> 990/1000 = 99% full -> y ~252; 500 -> 50% -> y 390.
+  // NOTE (verify wave 1): the old y=300 showed tank 1 only ~79% full,
+  // a 21% dip for 1% spent, contradicting "a small dip".
+  const fills = [252, 390, null]; // fuel surface y; null = empty
+  for (let i = 0; i < 3; i++) {
+    const cx = centers[i], x0 = cx - tankW / 2;
+    // fuel fill
+    if (fills[i] !== null) {
+      b.push(`<path d="M ${x0 + 8} ${fills[i]} L ${x0 + tankW - 8} ${fills[i]} L ${x0 + tankW - 8} ${tankBot - 8} L ${x0 + 8} ${tankBot - 8} Z" fill="${D.PANEL}"/>`);
+      b.push(D.path(D.wline(R, x0 + 8, fills[i], x0 + tankW - 8, fills[i], 1.5), { stroke: D.TOOL, sw: 5 }));
+    }
+    // tank outline
+    b.push(D.path(D.wrect(R, x0, tankTop, tankW, tankBot - tankTop, 22, 2.5), { stroke: D.INK, sw: 9 }));
+    // cap on top
+    b.push(D.path(D.wrect(R, cx - 26, tankTop - 26, 52, 26, 8, 1.5), { stroke: D.INK, sw: 7 }));
+    // "EMPTY" tick on the right side
+    b.push(D.path(D.wline(R, x0 + tankW - 4, tankBot - 40, x0 + tankW + 22, tankBot - 40, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x0 + tankW + 30, tankBot - 32, zh ? '空' : 'E', 22, { fill: D.MUTED }));
+  }
+  // Tank 3: below empty — red arrow pointing down out of the tank.
+  b.push(D.arrow(R, 720, tankBot + 6, 720, tankBot + 92, { color: D.FAILURE, sw: 9, head: 30 }));
+  const labels = zh ? [
+    ['10 次失败', '没事', D.SUCCESS],
+    ['500 次失败', '花了一半', D.BUDGET],
+    ['-10', '超支了', D.FAILURE],
+  ] : [
+    ['10 failures', 'fine', D.SUCCESS],
+    ['500 failures', 'half spent', D.BUDGET],
+    ['-10', 'over budget', D.FAILURE],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const cx = centers[i];
+    const y = i === 2 ? tankBot + 150 : 600;
+    b.push(D.T(cx, y, labels[i][0], 33, { weight: 700, fill: labels[i][2], anchor: 'middle' }));
+    b.push(D.T(cx, y + 44, labels[i][1], 27, { anchor: 'middle' }));
+  }
+  // Worried stick figure with a fuel nozzle, bottom left.
+  b.push(D.stick(R, 150, 800, 34, { expr: 'worried', tie: D.FAILURE }));
+  // nozzle + hose
+  b.push(D.path(D.wline(R, 212, 830, 262, 812, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 258, 796, 46, 26, 8, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 150 880 Q 90 940 170 960', { stroke: D.INK, sw: 6 }));
+  if (zh) {
+    b.push(D.T(330, 830, '油快没了，', 34, { weight: 700 }));
+    b.push(D.T(330, 880, '还在往下掉。', 34, { weight: 700 }));
+  } else {
+    b.push(D.T(330, 830, 'The tank is nearly dry,', 34, { weight: 700 }));
+    b.push(D.T(330, 880, 'and still dropping.', 34, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1010, '不能变负的预算，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, '说不清你超了多少。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'A budget that cannot go negative', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, 'cannot say how far over you are.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '错误预算油箱' : 'Error budget as a fuel tank';
+  const desc = zh ? '月度错误预算像油箱里的油：10 次没事，500 次花了一半，-10 是超支。'
+    : 'A monthly error budget drains like fuel: 10 is fine, 500 is half spent, -10 is over budget.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

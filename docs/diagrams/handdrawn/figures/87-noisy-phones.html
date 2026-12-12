@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>87-noisy-phones — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 87-noisy-phones: burn 10 on 10 requests is noise, not signal.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('87-noisy-phones:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '三个警报，一场真火。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '噪声淹没了信号。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Three alarms, one real fire.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Noise drowns the signal.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Person at a desk, left, hand to ear.
+  b.push(D.stick(R, 130, 330, 36, { expr: 'worried', tie: D.BUDGET }));
+  // desk line
+  const deskY = 560;
+  b.push(D.path(D.wline(R, 60, deskY, 860, deskY, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 90, deskY, 90, 700, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 830, deskY, 830, 700, 1.5), { stroke: D.INK, sw: 7 }));
+
+  function phone(cx, ringing, color) {
+    // phone base + handset
+    b.push(D.path(D.wrect(R, cx - 42, deskY - 58, 84, 58, 12, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, cx - 30, deskY - 58, cx - 30, deskY - 78, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 30, deskY - 58, cx + 30, deskY - 78, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx - 30, deskY - 78, cx + 30, deskY - 78, 1.5), { stroke: D.INK, sw: 7 }));
+    if (ringing) {
+      // ring arcs
+      b.push(`<path d="M ${cx - 52} ${deskY - 96} Q ${cx - 78} ${deskY - 130} ${cx - 52} ${deskY - 164}" fill="none" stroke="${color}" stroke-width="7"/>`);
+      b.push(`<path d="M ${cx + 52} ${deskY - 96} Q ${cx + 78} ${deskY - 130} ${cx + 52} ${deskY - 164}" fill="none" stroke="${color}" stroke-width="7"/>`);
+    }
+  }
+  const pxs = [300, 450, 600];
+  for (const px of pxs) {
+    phone(px, true, D.FAILURE);
+    b.push(D.T(px, deskY - 190, 'burn 10', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(px, deskY + 46, zh ? '10 次请求' : '10 requests', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Fourth phone, silent, at the far right.
+  phone(770, false, D.INK);
+  if (zh) {
+    b.push(D.T(860, deskY - 190, '真实事件', 30, { weight: 700, fill: D.SUCCESS, anchor: 'end' }));
+    b.push(D.T(860, deskY + 46, 'burn 2 · 7 天', 24, { fill: D.MUTED, anchor: 'end' }));
+    b.push(D.T(860, deskY + 82, '没人接', 24, { fill: D.FAILURE, anchor: 'end' }));
+  } else {
+    b.push(D.T(860, deskY - 190, 'real incident', 30, { weight: 700, fill: D.SUCCESS, anchor: 'end' }));
+    b.push(D.T(860, deskY + 46, 'burn 2 · 7 days', 24, { fill: D.MUTED, anchor: 'end' }));
+    b.push(D.T(860, deskY + 82, 'nobody answers', 24, { fill: D.FAILURE, anchor: 'end' }));
+  }
+  // "RING RING" above the noisy phones
+  b.push(D.T(450, 260, zh ? '叮铃铃！叮铃铃！' : 'RING RING RING!', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 800, '10 次请求里的 burn 10，', 34, { weight: 700 }));
+    b.push(D.T(70, 848, '只是一次失败。', 34, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 800, 'Burn 10 on 10 requests', 34, { weight: 700 }));
+    b.push(D.T(70, 848, 'is a single failure.', 34, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 990, '分母很小，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, '比率就是噪声。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'A tiny denominator', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, 'turns a ratio into noise.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '噪声淹没信号：三部响铃的电话' : 'Noise drowns signal: three ringing phones';
+  const desc = zh ? '三部电话都在响 burn 10，但每部下面只有 10 次请求；真正的事件 burn 2 持续 7 天，却没人接。'
+    : 'Three phones ring burn 10, each on only 10 requests; the real incident, burn 2 for 7 days, goes unanswered.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

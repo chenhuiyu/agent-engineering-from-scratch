@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>87-burn-duration — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 87-burn-duration: duration, not height, drains the budget.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('87-burn-duration:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '同样的 burn，不同的伤害。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '持续时间才是距离。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Same burn, different damage.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Duration is the distance.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Fuel gauge: arc from E (left) to F (right), centre (450, 430), r 190.
+  const cx = 450, cy = 430, r = 190;
+  const arc = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+  b.push(D.path(arc, { stroke: D.INK, sw: 9 }));
+  // tick marks E, 1/2, F
+  b.push(D.T(cx - r - 6, cy + 44, 'E', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(cx, cy - r - 18, '1/2', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(cx + r + 6, cy + 44, 'F', 30, { weight: 700, anchor: 'middle' }));
+  // Needle 1: spike barely moves it — near F (angle -25 deg from horizontal).
+  const a1 = (-25 * Math.PI) / 180;
+  b.push(D.arrow(R, cx, cy, cx + (r - 30) * Math.cos(a1), cy + (r - 30) * Math.sin(a1), { color: D.TOOL, sw: 8, head: 22 }));
+  // Needle 2: the long low burn drains it to half — straight up.
+  b.push(D.arrow(R, cx, cy, cx, cy - r + 30, { color: D.FAILURE, sw: 8, head: 22 }));
+  b.push(`<circle cx="${cx}" cy="${cy}" r="12" fill="${D.INK}"/>`);
+  if (zh) {
+    b.push(D.T(855, 250, '尖峰：只花 1.4%', 27, { weight: 700, fill: D.TOOL, anchor: 'end' }));
+    b.push(D.T(855, 288, '指针几乎不动', 27, { fill: D.TOOL, anchor: 'end' }));
+    b.push(D.T(120, 250, '7 天：花掉 46.7%', 27, { weight: 700, fill: D.FAILURE }));
+    b.push(D.T(120, 288, '抽到一半', 27, { fill: D.FAILURE }));
+  } else {
+    b.push(D.T(855, 250, 'spike: 1.4% gone', 27, { weight: 700, fill: D.TOOL, anchor: 'end' }));
+    b.push(D.T(855, 288, 'needle barely moves', 27, { fill: D.TOOL, anchor: 'end' }));
+    b.push(D.T(120, 250, '7 days: 46.7% gone', 27, { weight: 700, fill: D.FAILURE }));
+    b.push(D.T(120, 288, 'drains to half', 27, { fill: D.FAILURE }));
+  }
+
+  // Timeline of 30 days, y = 640 baseline.
+  const ty = 640;
+  b.push(D.path(D.wline(R, 70, ty, 830, ty, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 830, ty, 862, ty, { color: D.INK, sw: 7, head: 22 }));
+  for (const [x, lab] of [[70, 'day 0'], [310, 'day 7'], [830, 'day 30']]) {
+    b.push(D.path(D.wline(R, x, ty, x, ty + 12, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x, ty + 46, zh ? lab.replace('day ', '第 ') + (lab === 'day 0' ? '天' : '天') : lab, 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Short sharp spike at the start: triangle from x 90 to 150, peak y 520.
+  b.push(D.path(`M 90 ${ty} L 120 520 L 150 ${ty} Z`, { fill: D.PANEL, stroke: D.TOOL, sw: 7 }));
+  if (zh) {
+    b.push(D.T(160, 500, 'burn 10 · 1 小时', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  } else {
+    b.push(D.T(160, 500, 'burn 10 · 1 hour', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  }
+  // Long low hump: days ~3 to 10, one low wide bump.
+  b.push(D.path(`M 190 ${ty} Q 390 580 ${590} ${ty} L 590 ${ty} L 190 ${ty} Z`, { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  if (zh) {
+    b.push(D.T(390, 570, 'burn 2 · 7 天', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(390, 570, 'burn 2 · 7 days', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+  // Stick figure watching the gauge, bottom right.
+  b.push(D.stick(R, 790, 860, 32, { expr: 'worried', tie: D.TOOL }));
+  if (zh) {
+    b.push(D.T(70, 800, '看油表，', 30, { weight: 700 }));
+    b.push(D.T(70, 842, '别看尖峰。', 30, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 800, 'Watch the gauge,', 30, { weight: 700 }));
+    b.push(D.T(70, 842, 'not the spike.', 30, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1010, '按伤害报警，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, '别按速度报警。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'Page the damage,', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, 'not the speed.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '持续时间比高度更重要' : 'Duration matters more than height';
+  const desc = zh ? 'burn 10 一小时只花 1.4%，burn 2 七天花掉 46.7%。看油表，不看尖峰。'
+    : 'Burn 10 for one hour costs 1.4%; burn 2 for seven days costs 46.7%. Watch the gauge, not the spike.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
