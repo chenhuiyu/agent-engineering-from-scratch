@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1150" role="img" aria-labelledby="title desc"><title id="title">复制了列表，没复制字典</title><desc id="desc">浅拷贝：h 和 h2 指向同一个字典，把 a 改成 b 后两边都变。深拷贝：两个分开的字典，一个还是 a，一个是 b。</desc><rect width="900" height="1150" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">h[:] 看起来像复制。</text><text x="70" y="150" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">复制了列表，没复制字典。</text><text x="70" y="232" font-size="33" font-weight="700" fill="#B4233A">1 · 浅拷贝</text><path d="M 152.0 280.0 L 298.0 281.3 Q 310.0 280.0 310.0 292.0 L 309.0 348.0 Q 310.0 360.0 298.0 360.0 L 152.0 360.6 Q 140.0 360.0 140.0 348.0 L 138.6 292.0 Q 140.0 280.0 152.0 280.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="225" y="332" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">h</text><path d="M 602.0 278.4 L 748.0 279.5 Q 760.0 280.0 760.0 292.0 L 759.2 348.0 Q 760.0 360.0 748.0 360.0 L 602.0 359.7 Q 590.0 360.0 590.0 348.0 L 589.3 292.0 Q 590.0 280.0 602.0 280.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="675" y="332" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">h2</text><path d="M225.0 360.0 L251.2 376.2 L275.8 394.7 L303.6 408.4 L329.1 425.5 L354.1 443.5 L380.0 460.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 380.0 460.0 L 352.2 455.1 L 364.1 436.7 Z" fill="#111111"/><path d="M675.0 360.0 L649.8 377.6 L622.9 392.7 L597.2 409.5 L572.5 428.0 L546.0 443.6 L520.0 460.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 520.0 460.0 L 535.9 436.7 L 547.8 455.1 Z" fill="#111111"/><path d="M 342.0 471.2 L 558.0 471.8 Q 570.0 470.0 570.0 482.0 L 570.1 568.0 Q 570.0 580.0 558.0 580.0 L 342.0 578.9 Q 330.0 580.0 330.0 568.0 L 329.4 482.0 Q 330.0 470.0 342.0 470.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/><text x="395" y="540" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">"a"</text><path d="M368.0 528.0 L377.0 528.8 L386.0 528.9 L395.0 529.1 L404.0 528.2 L413.0 527.2 L422.0 528.0" fill="none" stroke="#B4233A" stroke-width="7"/><text x="470" y="540" font-size="33" font-weight="700" fill="#B4233A" text-anchor="middle">→</text><text x="520" y="540" font-size="33" font-weight="700" fill="#B4233A" text-anchor="middle">"b"</text><text x="450" y="640" font-size="28" font-weight="400" fill="#B4233A" text-anchor="middle">改一次，两边都变</text><path d="M70.0 700.0 L196.7 700.3 L323.3 700.9 L450.0 701.2 L576.7 698.7 L703.3 699.2 L830.0 700.0" fill="none" stroke="#8A94A6" stroke-width="5"/><text x="70" y="782" font-size="33" font-weight="700" fill="#177245">2 · 深拷贝</text><path d="M 152.0 831.1 L 368.0 828.6 Q 380.0 830.0 380.0 842.0 L 379.6 928.0 Q 380.0 940.0 368.0 940.0 L 152.0 941.7 Q 140.0 940.0 140.0 928.0 L 140.5 842.0 Q 140.0 830.0 152.0 830.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/><text x="260" y="900" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">"a"</text><path d="M 532.0 829.0 L 748.0 831.8 Q 760.0 830.0 760.0 842.0 L 758.7 928.0 Q 760.0 940.0 748.0 940.0 L 532.0 941.1 Q 520.0 940.0 520.0 928.0 L 520.1 842.0 Q 520.0 830.0 532.0 830.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/><text x="640" y="900" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">"b"</text><text x="260" y="1000" font-size="28" font-weight="400" fill="#111111" text-anchor="middle">h 还是看到 a</text><text x="640" y="1000" font-size="28" font-weight="400" fill="#111111" text-anchor="middle">h2 看到 b</text><text x="70" y="1100" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">浅拷贝只复制容器，不复制内容。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1150" role="img" aria-labelledby="title desc">
+<title id="title">复制了列表，没复制字典</title>
+<desc id="desc">浅拷贝：h 和 h2 指向同一个字典，把 a 改成 b 后两边都变。深拷贝：两个分开的字典，一个还是 a，一个是 b。</desc>
+<rect width="1200" height="1150" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="70" font-size="30" font-weight="400" fill="#111111">h[:] 看起来像复制。</text>
+<text x="70" y="128" font-size="46" font-weight="700" fill="#111111">复制了列表，没复制字典。</text>
+<text x="70" y="232" font-size="33" font-weight="700" fill="#B4233A">1 · 浅拷贝</text>
+<rect x="200" y="280" width="200" height="100" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="300" y="342" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">h</text>
+<rect x="800" y="280" width="200" height="100" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="900" y="342" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">h2</text>
+<line x1="300" y1="380" x2="505.2" y2="463.9" stroke="#111111" stroke-width="5"/>
+<polyline points="520,470 501.8,472.3 508.6,455.6" fill="#111111"/>
+<line x1="900" y1="380" x2="694.8" y2="463.9" stroke="#111111" stroke-width="5"/>
+<polyline points="680,470 691.4,455.6 698.2,472.3" fill="#111111"/>
+<rect x="450" y="470" width="300" height="120" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="545" y="540" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">"a"</text>
+<text x="600" y="540" font-size="33" font-weight="700" fill="#B4233A" text-anchor="middle">→</text>
+<text x="660" y="540" font-size="33" font-weight="700" fill="#B4233A" text-anchor="middle">"b"</text>
+<text x="600" y="650" font-size="28" font-weight="400" fill="#B4233A" text-anchor="middle">改一次，两边都变</text>
+<line x1="70" y1="710" x2="1130" y2="710" stroke="#8292A6" stroke-width="5"/>
+<text x="70" y="782" font-size="33" font-weight="700" fill="#177245">2 · 深拷贝</text>
+<rect x="140" y="830" width="320" height="110" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="300" y="900" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">"a"</text>
+<rect x="740" y="830" width="320" height="110" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="900" y="900" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">"b"</text>
+<text x="300" y="1000" font-size="28" font-weight="400" fill="#111111" text-anchor="middle">h 还是看到 a</text>
+<text x="900" y="1000" font-size="28" font-weight="400" fill="#111111" text-anchor="middle">h2 看到 b</text>
+<text x="70" y="1100" font-size="38" font-weight="700" fill="#111111">浅拷贝只复制容器，不复制内容。</text>
+</g>
+</svg>
