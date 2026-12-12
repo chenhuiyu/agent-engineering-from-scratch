@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-hybrid-funnel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-hybrid-funnel: one question splits into lexical (magnifying glass)
+// and dense (fishing net) retrieval, both pour into a funnel, and the reranker
+// gavel picks the best. It cannot rescue what never arrived.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-hybrid-funnel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1130;
+  if (zh) {
+    b.push(D.T(70, 78, '两个检索器，一个重排器。', 30));
+    b.push(D.T(70, 150, '没进来的，救不回来。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Two retrievers, one reranker.', 30));
+    b.push(D.T(70, 150, 'Cannot rescue what never arrived.', 44, { weight: 700, fatten: true }));
+  }
+  // The question.
+  b.push(D.path(D.wrect(R, 250, 215, 400, 84, 40, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 270, zh ? '我的订单到哪里了？' : 'Where is my order?', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 350, 299, 250, 370, { sw: 7 }));
+  b.push(D.arrow(R, 550, 299, 650, 370, { sw: 7 }));
+  // Left road: magnifying glass = exact word matching.
+  b.push(D.T(225, 420, zh ? '词法' : 'lexical', 26, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.path(D.wcircle(R, 225, 490, 48, 2.0), { stroke: D.TOOL, sw: 8 }));
+  b.push(D.path(D.wline(R, 258, 522, 300, 565, 1.5), { stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(225, 615, zh ? '精确词匹配' : 'exact words', 28, { weight: 700, anchor: 'middle' }));
+  // Right road: fishing net = meaning matching.
+  b.push(D.T(675, 420, zh ? '稠密' : 'dense', 26, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.path(D.wcircle(R, 675, 490, 48, 2.0), { stroke: D.STATE, sw: 8 }));
+  b.push(D.path(D.wline(R, 640, 455, 710, 525, 1.5), { stroke: D.STATE, sw: 5 }));
+  b.push(D.path(D.wline(R, 710, 455, 640, 525, 1.5), { stroke: D.STATE, sw: 5 }));
+  b.push(D.path(D.wline(R, 675, 442, 675, 538, 1.5), { stroke: D.STATE, sw: 5 }));
+  b.push(D.path(D.wline(R, 627, 490, 723, 490, 1.5), { stroke: D.STATE, sw: 5 }));
+  b.push(D.path(D.wline(R, 708, 522, 750, 565, 1.5), { stroke: D.STATE, sw: 8 }));
+  b.push(D.T(675, 615, zh ? '意思匹配' : 'meaning', 28, { weight: 700, anchor: 'middle' }));
+  // Both pour into the funnel.
+  b.push(D.arrow(R, 225, 640, 310, 700, { sw: 7 }));
+  b.push(D.arrow(R, 675, 640, 590, 700, { sw: 7 }));
+  const funnel = 'M 200 700 L 700 700 L 510 800 L 390 800 Z';
+  b.push(D.path(funnel, { fill: '#DCE9FF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 762, zh ? '融合' : 'fuse', 28, { weight: 700, anchor: 'middle' }));
+  // The reranker gavel picks the best.
+  b.push(D.path(D.wrect(R, 395, 840, 110, 55, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 450, 895, 450, 975, 1.5), { stroke: D.BUDGET, sw: 9 }));
+  b.push(D.T(540, 880, zh ? '最好的一篇' : 'best', 30, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.checkMark(R, 450, 1030, 46, D.SUCCESS, 10));
+  if (zh) {
+    b.push(D.T(70, 1100, '候选池是下游的天花板。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1100, 'The pool caps everything downstream.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '没进来的，救不回来' : 'Cannot rescue what never arrived';
+  const desc = zh
+    ? '一个问题分叉成两条路：放大镜是精确词匹配，渔网是意思匹配；两路倒进漏斗融合，再由重排器的小锤挑出最好的一篇。没进候选池的文档，重排器也救不回来。'
+    : 'One question splits into lexical retrieval (magnifying glass, exact words) and dense retrieval (fishing net, meaning); both pour into the fusion funnel and the reranker gavel picks the best. A document absent from the pool cannot be rescued downstream.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

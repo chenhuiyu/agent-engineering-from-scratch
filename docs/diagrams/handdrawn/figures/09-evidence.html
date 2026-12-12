@@ -33,7 +33,7 @@ function draw(locale) {
   b.push(D.crossMark(R, 395, yP + 58, 56, D.FAILURE));
   b.push(D.T(100, yP + 140, zh ? '只找到运费政策' : 'only shipping found', 27));
   b.push(D.T(100, yP + 185, zh ? '没有退货规则' : 'no return rule at all', 27));
-  b.push(D.T(100, yP + 245, zh ? '诚实回答：不知道' : 'honest answer: abstain', 27, { weight: 700 }));
+  b.push(D.T(100, yP + 245, zh ? '诚实回答：拒绝回答' : 'honest answer: abstain', 27, { weight: 700 }));
   // Generation failure (red tint).
   b.push(D.path(D.wrect(R, 460, yP, 370, 320, 14, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 8 }));
   b.push(D.T(490, yP + 70, zh ? '生成失败' : 'Generation fails', 33, { weight: 700, fill: D.FAILURE }));
