@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>60-three-designs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 60-three-designs: silent cap, raise, flag — only one tells the truth.
+// Accent: amber (BUDGET) on the flag panel; red (FAILURE) on the raise X.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('60-three-designs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 82, '三种设上限的办法。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '只有一种说了实话。', 29));
+  } else {
+    b.push(D.T(70, 82, 'Three ways to cap a read.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Only one of them tells the truth.', 29));
+  }
+  const panels = [40, 320, 600];
+  for (const x of panels) {
+    b.push(D.path(D.wrect(R, x, 200, 260, 360, 16, 2.0), { stroke: D.INK, sw: 7 }));
+  }
+  // Panel 1: window cut in half, no mark, character shrugging.
+  b.push(D.path(D.wrect(R, 90, 250, 160, 130, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 110, 285, 230, 285, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 110, 310, 230, 310, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 90, 335, 250, 315, 3.0), { stroke: D.INK, sw: 5 })); // cut edge, unmarked
+  // Shrugging stick figure below the window.
+  b.push(D.path(D.wcircle(R, 170, 445, 28, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="161" cy="442" r="4" fill="${D.INK}"/><circle cx="179" cy="442" r="4" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 170, 473, 170, 535, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 170, 495, 128, 458, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 170, 495, 212, 458, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="126" cy="456" r="8" fill="${D.INK}"/><circle cx="214" cy="456" r="8" fill="${D.INK}"/>`);
+  if (zh) {
+    b.push(D.T(170, 630, '悄悄设上限：', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(170, 672, '看起来完整', 28, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(170, 630, 'silent cap:', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(170, 672, 'looks complete', 28, { anchor: 'middle' }));
+  }
+  // Panel 2: window with a big red X over it.
+  b.push(D.path(D.wrect(R, 370, 250, 160, 130, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 390, 285, 510, 285, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 390, 310, 510, 310, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 390, 335, 510, 335, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.crossMark(R, 450, 315, 190, D.FAILURE, 12));
+  if (zh) {
+    b.push(D.T(450, 630, '抛异常：', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 672, '什么都没返回', 28, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 630, 'raise:', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 672, 'nothing returned', 28, { anchor: 'middle' }));
+  }
+  // Panel 3: window cut in half, big amber flag on the cut edge.
+  b.push(D.path(D.wrect(R, 650, 250, 160, 130, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 670, 285, 790, 285, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 670, 310, 790, 310, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 650, 335, 810, 315, 3.0), { stroke: D.INK, sw: 5 })); // cut edge
+  b.push(D.path(D.wline(R, 800, 300, 800, 400, 2.0), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wrect(R, 800, 270, 52, 44, 6, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  if (zh) {
+    b.push(D.T(730, 630, '带标志：', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(730, 672, '切了，而且说了出来', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(730, 630, 'flag:', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(730, 672, 'cut, and it says so', 26, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 800, '只有带标志的说了实话。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Only the flag tells the truth.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三种设上限的办法' : 'Three ways to cap a read';
+  const desc = zh
+    ? '三个面板：悄悄设上限看起来完整；抛异常什么都不返回；带标志的切了，而且说了出来。'
+    : 'Three panels: a silent cap looks complete; raising returns nothing; a flag says the window was cut.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

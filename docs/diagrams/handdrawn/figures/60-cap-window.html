@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>60-cap-window — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 60-cap-window: cap 5 cuts the window, cap 11 returns it whole.
+// Accent: teal (STATE) on brackets, labels and the flag.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('60-cap-window:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1280;
+  if (zh) {
+    b.push(D.T(70, 78, '上限 5 切开窗口，上限 11 没有。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Cap 5 cuts the window. Cap 11 does not.', 38, { weight: 700, fatten: true }));
+  }
+  // A vertical strip of 11 numbered boxes, 10 through 20.
+  function strip(y0, shadeFrom) {
+    for (let i = 0; i < 11; i++) {
+      const y = y0 + i * 45;
+      const fill = i >= shadeFrom ? '#DDE4EC' : 'none';
+      b.push(D.path(D.wrect(R, 90, y, 120, 40, 8, 1.5), { fill, stroke: D.INK, sw: 7 }));
+      b.push(D.T(150, y + 29, String(10 + i), 26, { weight: 700, anchor: 'middle' }));
+    }
+  }
+  // Teal bracket covering rows [first, last] (0-based) of a strip starting at y0.
+  function bracket(y0, first, last) {
+    const y1 = y0 + first * 45;
+    const y2 = y0 + last * 45 + 40;
+    b.push(D.path(D.wline(R, 255, y1, 255, y2, 2.0), { stroke: D.STATE, sw: 8 }));
+    b.push(D.path(D.wline(R, 255, y1, 278, y1, 1.5), { stroke: D.STATE, sw: 8 }));
+    b.push(D.path(D.wline(R, 255, y2, 278, y2, 1.5), { stroke: D.STATE, sw: 8 }));
+  }
+  // Strip 1: cap 5 — rows 10-14 returned, 15-20 shaded out.
+  strip(150, 5);
+  bracket(150, 0, 4);
+  if (zh) {
+    b.push(D.T(300, 250, '上限 5：已返回', 30, { weight: 700, fill: D.STATE }));
+    b.push(D.T(300, 292, '10–14 行', 27));
+  } else {
+    b.push(D.T(300, 250, 'cap 5: returned', 30, { weight: 700, fill: D.STATE }));
+    b.push(D.T(300, 292, 'lines 10–14', 27));
+  }
+  // Big flag beside the shaded-out boxes.
+  b.push(D.path(D.wline(R, 600, 380, 600, 660, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 600, 390, 280, 120, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(740, 442, 'TRUNCATED', 32, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(740, 490, '= True', 32, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Strip 2: cap 11 — all 11 boxes covered.
+  strip(720, 11);
+  bracket(720, 0, 10);
+  if (zh) {
+    b.push(D.T(300, 900, '上限 11：全部返回', 30, { weight: 700, fill: D.STATE }));
+    b.push(D.T(300, 942, 'truncated = False', 27));
+  } else {
+    b.push(D.T(300, 900, 'cap 11: all returned', 30, { weight: 700, fill: D.STATE }));
+    b.push(D.T(300, 942, 'truncated = False', 27));
+  }
+  const title = zh ? '上限 5 切开窗口，上限 11 没有' : 'Cap 5 cuts the window, cap 11 does not';
+  const desc = zh
+    ? '上面：上限 5 只返回 10–14 行，15–20 行被截掉，TRUNCATED = True。下面：上限 11 返回全部 11 行，truncated = False。'
+    : 'Above: cap 5 returns lines 10-14 only, lines 15-20 are cut off, TRUNCATED = True. Below: cap 11 returns all 11 lines, truncated = False.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

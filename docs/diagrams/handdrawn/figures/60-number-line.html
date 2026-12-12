@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>60-number-line — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 60-number-line: the same range 10-20 cut two ways.
+// Accent: red (FAILURE) on the truncated cut, green (SUCCESS) on the complete one.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('60-number-line:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 930;
+  // x(n) = 80 + (n-1)/29 * 740 ; x(10)=310, x(14)=412, x(20)=565
+  if (zh) {
+    b.push(D.T(70, 82, '同一个范围，两种切法。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Same range, cut two ways.', 44, { weight: 700, fatten: true }));
+  }
+  // Number line 1 to 30
+  b.push(D.path(D.wline(R, 80, 380, 820, 380, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 80, 380, 80, 398, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 820, 380, 820, 398, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 310, 380, 310, 398, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 565, 380, 565, 398, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(80, 432, '1', 28, { anchor: 'middle' }));
+  b.push(D.T(310, 432, '10', 28, { anchor: 'middle' }));
+  b.push(D.T(565, 432, '20', 28, { anchor: 'middle' }));
+  b.push(D.T(820, 432, '30', 28, { anchor: 'middle' }));
+  // Bracket over 10-20, above the line
+  b.push(D.path(D.wline(R, 310, 330, 310, 356, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 310, 330, 565, 330, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 565, 330, 565, 356, 1.5), { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(437, 300, '范围：11 行', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(437, 300, 'range: 11 lines', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Cap 5 bracket over 10-14, in red
+  b.push(D.path(D.wline(R, 310, 520, 310, 546, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 310, 520, 412, 520, 2.0), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 412, 520, 412, 546, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  if (zh) {
+    b.push(D.T(361, 600, '上限 5：5 行，截断', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(361, 600, 'cap 5: 5 lines, truncated', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+  // Cap 11 bracket over 10-20, in green
+  b.push(D.path(D.wline(R, 310, 680, 310, 706, 1.5), { stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.path(D.wline(R, 310, 680, 565, 680, 2.0), { stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.path(D.wline(R, 565, 680, 565, 706, 1.5), { stroke: D.SUCCESS, sw: 7 }));
+  if (zh) {
+    b.push(D.T(437, 760, '上限 11：11 行，完整', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  } else {
+    b.push(D.T(437, 760, 'cap 11: 11 lines, complete', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 880, '上限决定你看到什么，标志说出真相。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'The cap decides what you see. The flag says so.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '同一个范围，两种切法' : 'Same range, cut two ways';
+  const desc = zh
+    ? '数轴 1 到 30：范围 10–20 共 11 行；上限 5 返回 5 行且截断；上限 11 返回全部 11 行，完整。'
+    : 'Number line 1 to 30: range 10-20 holds 11 lines; cap 5 returns 5 lines, truncated; cap 11 returns all 11, complete.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

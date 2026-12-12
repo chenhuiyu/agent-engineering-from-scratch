@@ -16,7 +16,6 @@
   "56-prefix-cache",
   "58-continuous-batching",
   "59-ast-index",
-  "60-file-windows",
   "61-guarded-edits",
   "62-pass-at-k",
   "64-constrained-decoding",

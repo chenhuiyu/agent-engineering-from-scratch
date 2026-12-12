@@ -62,7 +62,8 @@ Third, notice what does not happen. The window never returns a line outside the 
 
 Now consider the unhappy version of the same read. Suppose the range is 10–20, the cap is 5, and the definition the agent needs has its signature on line 14 and its body on line 15. The window returns lines 10–14 with the flag `True`: the signature is visible, the body is not. An agent that ignores the flag will reason about the signature as if it had seen the whole definition — and it will be wrong, because the body is where the behavior lives. The flag is the only thing standing between that agent and a confident mistake. Section 6 is entirely about why the flag must be returned and checked, and what happens when it is not.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained teal accent and big bold labels. Draw a long vertical strip of 11 small numbered boxes, 10 through 20; a teal bracket covers boxes 10–14 labeled "cap 5: returned" and the remaining boxes 15–20 are shaded out with a big "TRUNCATED = True" flag beside them; below, the same strip with all 11 boxes covered by a bracket labeled "cap 11: all returned, truncated = False". The picture should show a cut window versus a full window, not a chart.]
+![A vertical strip of boxes 10 through 20: cap 5 returns 10-14 and flags TRUNCATED = True, cap 11 returns all 11 and truncated = False](../../docs/diagrams/textbook/60-cap-window.svg)
+**Figure 60.1.** A cap of 5 on lines 10–20 returns lines 10–14 and sets truncated to True; a cap of 11 returns all eleven lines and the flag is False.
 
 ## 4. Building the window
 
@@ -141,7 +142,8 @@ The third alternative is to raise an exception when the cap binds: refuse to ret
 
 The flag is the fourth alternative, and it is the only one that is both cheap and honest. It caps the cost, it reports the omission, and it leaves the decision to the caller: read the next window, widen the cap, or proceed with what was seen. The caller is the only party that knows whether the missing lines matter, so the caller is the only party that should decide.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw three small panels side by side: the first shows a window cut in half with no mark on it and a character shrugging, labeled "silent cap: looks complete"; the second shows a window with a big red X over it, labeled "raise: nothing returned"; the third shows a window cut in half with a big amber flag on the cut edge, labeled "flag: cut, and it says so". The picture should show three designs and which one tells the truth.]
+![Three designs side by side: a silent cap that looks complete, a raise that returns nothing, and a flag that says the window was cut](../../docs/diagrams/textbook/60-three-designs.svg)
+**Figure 60.2.** Three designs for a bounded read: cap silently and the caller cannot tell a partial read from a complete one; raise and nothing is returned; flag the cut and the caller decides.
 
 There is a second reason, quieter than the first. The flag makes the window **composable**: a caller that needs the whole range can loop — read a window, check the flag, read the next window starting where the last one ended — until the flag is `False`. Each iteration is bounded, each flag is checked, and the loop terminates exactly when the range is exhausted. Without the flag, the loop has no termination condition except guessing. With it, paging through a long definition is a loop with a proof of termination: the start line strictly increases on every iteration, and the range is finite. The flag is not just a warning. It is the loop condition that makes bounded reads usable for unbounded ranges.
 
@@ -189,7 +191,8 @@ Check the table from Section 3 against the formulas. For the 30-line file, the r
 
 Now the cost model. Suppose the agent makes $R$ window reads with cap $M$. Each read returns at most $M$ lines, so the total lines read is at most $R \times M$. Here $R$ is the number of reads and $M$ is the cap. That bound is the point of the cap: without it, one read could cost the whole file, and $R$ reads could cost $R$ whole files. With it, the cost of reading is bounded by the number of reads times the cap, and the agent can budget its context before it reads anything. If the windows overlap, merging from Section 7 lowers the actual cost below the bound; the bound is the worst case, and the merge is the optimization.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained red accent and big bold labels. Draw a number line from 1 to 30 with a bracket over 10–20 labeled "range: 11 lines"; below it draw two shorter brackets, one over 10–14 labeled "cap 5: 5 lines, truncated" in red and one over 10–20 labeled "cap 11: 11 lines, complete". The picture should show the same range cut two ways, not a chart.]
+![A number line from 1 to 30 with a bracket over 10-20, and two shorter brackets: cap 5 over 10-14, truncated, and cap 11 over 10-20, complete](../../docs/diagrams/textbook/60-number-line.svg)
+**Figure 60.3.** The range 10–20 holds 11 lines of a 30-line file. A cap of 5 returns 5 lines and the window is truncated; a cap of 11 returns all 11 and it is complete.
 
 There is one more piece of arithmetic, and it is the one that justifies the whole chapter. A whole-file read of the 4,000-line file from Section 1 costs 4,000 lines. A 5-line window costs 5 lines, which is $\frac{5}{4000} = 0.00125$ of the file — 0.125 percent. Three such windows cost 15 lines, or 0.375 percent. The agent that reads windows pays in proportion to what it needs; the agent that reads whole files pays in proportion to what exists. The difference is the difference between a cost that scales with the question and a cost that scales with the codebase, and only the first one stays affordable as the codebase grows.
 

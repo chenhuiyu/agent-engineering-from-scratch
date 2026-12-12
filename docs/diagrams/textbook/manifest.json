@@ -259,5 +259,10 @@
     "55-waste-last-page",
     "55-page-size-waste",
     "55-kv-glass"
+  ],
+  "60-file-windows": [
+    "60-cap-window",
+    "60-three-designs",
+    "60-number-line"
   ]
 }
