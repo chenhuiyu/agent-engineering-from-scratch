@@ -1,0 +1,278 @@
+[
+  {
+    "id": "02-http-pagination",
+    "flow": [
+      "Fetch page|获取一页",
+      "Read cursor|读取游标",
+      "Continue or stop|继续或停止"
+    ],
+    "case": [
+      "Offset repeats 20|偏移分页重复 20",
+      "Keyset misses late 5|键集分页漏读迟到的 5",
+      "Snapshot keeps original IDs|快照保留原始 ID"
+    ],
+    "labels": [
+      "Offset|偏移",
+      "Keyset|键集",
+      "Snapshot|快照"
+    ],
+    "values": [
+      1,
+      0,
+      0
+    ],
+    "metric": "Duplicate records|重复记录数",
+    "captions": [
+      "A cursor is an opaque continuation contract, not a page number.|游标是服务端续读契约，不是页码。",
+      "Insert 5 after fetching [10,20]; offset shifts, keyset cannot see behind its boundary.|读完 [10,20] 后插入 5，偏移位置改变，键集看不到边界前的新记录。",
+      "Exact duplicate counts from the deterministic list fixture; no database timings.|确定性列表样例的重复数，非数据库耗时。"
+    ],
+    "answer": "Page size 1 repeats 10; size 3 repeats 30. Both offset runs miss 5. Advance only on a valid unseen cursor, retry reads under one deadline, and reconcile late arrivals with overlap and IDs.|页长 1 重复 10，页长 3 重复 30，两种偏移均漏 5。只在有效未见游标上推进；共享 deadline 重试读取，以重叠窗口和 ID 对账迟到数据。"
+  },
+  {
+    "id": "08-context-engineering",
+    "flow": [
+      "Reserve capacity|预留容量",
+      "Rank candidates|候选项排序",
+      "Pack within budget|预算内打包"
+    ],
+    "case": [
+      "A: cost 6, value 12|A：成本 6，效用 12",
+      "B: cost 5, value 9|B：成本 5，效用 9",
+      "C: cost 5, value 9|C：成本 5，效用 9"
+    ],
+    "labels": [
+      "Ratio greedy|比率贪心",
+      "Exact DP|精确 DP"
+    ],
+    "values": [
+      12,
+      18
+    ],
+    "metric": "Teaching utility|教学效用",
+    "captions": [
+      "Subtract mandatory input and output reserve before ranking optional evidence.|可选证据排序前扣除必要输入及输出预留。",
+      "Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.|预算 10：贪心选 A，精确算法选 B+C。DP 倒序避免重复选择。",
+      "Artificial utility under an identical budget, not model answer accuracy.|相同预算下的人工效用，非模型准确率。"
+    ],
+    "answer": "Budget 11 permits A+B=21; budget 4 fits none. If total is 16, mandatory 4 and output 2, optional budget is 10. For B requiring D, charge D once and reject if D is unauthorized. Compare exhaustive oracle on small sets, answer quality separately.|预算 11 可选 A+B=21；预算 4 无项可装。总 16 减必选 4、输出 2 剩 10。B 依赖 D 时 D 仅计一次且越权则拒。小样本穷举作 oracle，回答质量独立测。"
+  },
+  {
+    "id": "09-rag-retrieval",
+    "flow": [
+      "Retrieve evidence|检索证据",
+      "Pack source spans|打包原文",
+      "Verify claims|核验事实"
+    ],
+    "case": [
+      "Query reimbursement|查询 reimbursement",
+      "Rewrite as refund|改写为 refund",
+      "Retrieve document c|检索到文档 c"
+    ],
+    "labels": [
+      "Overlap k=1|词重合 k=1",
+      "Rewrite k=1|改写 k=1",
+      "Rewrite k=2|改写 k=2"
+    ],
+    "values": [
+      0.5,
+      0.75,
+      1
+    ],
+    "metric": "All-evidence fraction|全证据覆盖比例",
+    "captions": [
+      "Retrieval and generation can fail independently.|检索与生成可能独立失败。",
+      "A handcrafted alias maps reimbursement to refund; it is not a trained embedding.|手工别名改写为 refund，并非训练所得向量模型。",
+      "Four synthetic queries; one requires two sources, so k=1 cannot cover all facts.|四个人工问题，一题需两份来源，因此 k=1 无法全覆盖。"
+    ],
+    "answer": "Repeated words do not increase set overlap. Negation can score highly but fail claim support. Add a missing-source fixture and expect abstention. Freeze qrels and compare BM25/dense/RRF on holdout; separate recall and support.|重复词不增加集合重合数。否定文档可高分却不支持结论。缺来源样例应拒答。冻结 qrels 留出集比较 BM25/dense/RRF，分报召回与支持。"
+  },
+  {
+    "id": "10-memory",
+    "flow": [
+      "Record event|记录事件",
+      "Filter eligibility|过滤有效范围",
+      "Retrieve fact|读取事实"
+    ],
+    "case": [
+      "Session s1: zh|会话 s1：中文",
+      "Session s2: en|会话 s2：英文",
+      "Delete: no saved value|删除：无保存值"
+    ],
+    "labels": [
+      "Latest only|仅最新记录",
+      "Scoped|按作用域"
+    ],
+    "values": [
+      0.8,
+      1
+    ],
+    "metric": "Fixture accuracy|样例准确率",
+    "captions": [
+      "Scope and deletion are eligibility rules, not ranking scores.|作用域与删除是资格规则而非排序分数。",
+      "Session overrides must not change permanent preferences; deletion removes eligible earlier values.|会话覆盖不修改长期偏好；删除排除旧值。",
+      "Five deterministic queries, not a live model memory benchmark.|五个确定性查询，非真实模型记忆评测。"
+    ],
+    "answer": "Use tenant,user,key,revision as identity; reject stale revisions after deletion. Store expiry and session scope, maintain tombstones, invalidate derived summaries by lineage. The toy reducer only excludes logically.|用 tenant,user,key,revision 标识，删除后拒旧版本。存过期和会话范围、维护墓碑、按血缘让摘要失效。样例仅逻辑排除。"
+  },
+  {
+    "id": "13-harness",
+    "flow": [
+      "Persist intent k|持久化意图 k",
+      "Execute effect k|执行副作用 k",
+      "Store receipt|保存回执"
+    ],
+    "case": [
+      "Before effect|副作用前崩溃",
+      "After effect, before ack|副作用后确认前崩溃",
+      "After acknowledgment|确认后崩溃"
+    ],
+    "labels": [
+      "New key|换新键",
+      "Same key|沿用键"
+    ],
+    "values": [
+      2,
+      1
+    ],
+    "metric": "External effect count|副作用次数",
+    "captions": [
+      "A local checkpoint cannot prove the external effect occurred.|本地检查点不能证明外部副作用发生。",
+      "The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication.|歧义窗口在副作用与确认之间；稳定 ID 支持服务端去重。",
+      "Fake service counts after a crash between effect and acknowledgment; no real payments.|效果后确认前崩溃的假服务计数，非真实支付。"
+    ],
+    "answer": "Bind key to canonical parameters. Persist intent before call; atomically commit dedup record and effect at service boundary. Without dedup or lookup expose UNKNOWN_EFFECT. Test crashes around actual SQLite commit.|键绑定规范参数。调用前持久意图，服务边界原子提交去重记录与效果。无去重/查询返回 UNKNOWN_EFFECT。测试 SQLite 提交前后崩溃。"
+  },
+  {
+    "id": "33-paired-evals",
+    "flow": [
+      "Freeze tasks|冻结题目",
+      "Pair results|配对结果",
+      "Resample pairs|重采样配对"
+    ],
+    "case": [
+      "77 both succeed|77 道均成功",
+      "5 improved / 3 regressed|5 道改善／3 道退步",
+      "15 both fail|15 道均失败"
+    ],
+    "labels": [
+      "Old accuracy|旧准确率",
+      "New accuracy|新准确率"
+    ],
+    "values": [
+      0.8,
+      0.82
+    ],
+    "metric": "Accuracy fraction|准确率比例",
+    "captions": [
+      "Paired evaluation preserves correlation on identical tasks.|配对评估保留同题结果的相关性。",
+      "Delta=(5−3)/100=.02. Marginal averages conceal regressions.|差值=(5−3)/100=.02，边际均值掩盖退步。",
+      "Fixture accuracies, not a significance claim.|样例准确率，不代表显著性。"
+    ],
+    "answer": "Identical per-task outcomes give zero paired delta in every resample. At fixed marginals, more discordance increases difference variance. Resample user clusters if five paraphrases share a user. Predefine meaningful effect and report interval plus regressions; zero inside CI is not equivalence.|逐题完全相同则重采样差恒零。固定边际时不一致越多差值方差越大。每用户五改写按用户簇抽样。预定最小效应并报区间和退步；含零非等价。"
+  },
+  {
+    "id": "49-ppo-objective",
+    "flow": [
+      "Old action probability|旧动作概率",
+      "Compute ratio r|计算比率 r",
+      "Clip surrogate|裁剪替代目标"
+    ],
+    "case": [
+      "A=+2, r=1.5: 2.4|正优势目标 2.4",
+      "A=−2, r=1.5: −3|负优势目标 −3",
+      "A=−2, r=.5: −1.6|负优势目标 −1.6"
+    ],
+    "labels": [],
+    "values": [],
+    "metric": "Surrogate objective|替代目标",
+    "captions": [
+      "Clipping changes the incentive, not a hard parameter constraint.|裁剪改变激励而非参数硬约束。",
+      "Multiplication by negative advantage reverses inequalities; min chooses the pessimistic objective.|乘负优势翻转不等号，min 取保守目标。",
+      "Analytic curves for ε=.2 and A=±1; not a training experiment.|ε=.2、A=±1 的解析曲线，非训练实验。"
+    ],
+    "answer": "ε=.1 thresholds .9/1.1; ε=.4 gives .6/1.4. Use exp(new_logp−old_logp) with positive old probability. Flat per-sample objective does not bound KL. Freeze rollout old log-probs, compare reward, KL and clip fraction; not full PPO without rollout/value/optimizer.|ε=.1 阈值 .9/1.1，ε=.4 为 .6/1.4。旧概率正时用 exp(new_logp−old_logp)。单样本平台不限制 KL。冻结 rollout 旧 log 概率，比回报、KL、裁剪比例；缺 rollout/value/优化器非完整 PPO。"
+  },
+  {
+    "id": "51-grpo-advantages",
+    "flow": [
+      "Sample G responses|采样 G 个回答",
+      "Compute μ and σ|计算均值与方差",
+      "Normalize advantage|归一化优势"
+    ],
+    "case": [
+      "Rewards 0,0,0,1|奖励 0,0,0,1",
+      "Mean .25, SD .433|均值 .25，标准差 .433",
+      "One positive advantage|一个正优势、三个负优势"
+    ],
+    "labels": [],
+    "values": [],
+    "metric": "Zero-signal groups (%)|零信号组比例 (%)",
+    "captions": [
+      "Group normalization compares peers rather than absolute quality.|组归一化比较同伴而非绝对质量。",
+      "All-correct and all-wrong groups both have zero relative advantages.|全对或全错组的相对优势均为零。",
+      "Analytic p^G+(1−p)^G under independent Bernoulli rewards, not LLM training uplift.|独立 Bernoulli 奖励下解析 p^G+(1−p)^G，非 LLM 训练收益。"
+    ],
+    "answer": "p=.01,G=16 gives about .8515 zero-signal probability. Fixed rollout budget B yields B/G groups. Shared latent outcome forcing agreement gives probability 1. RLOO subtracts mean of other G−1 rewards, scaling centered numerator by G/(G−1).|p=.01,G=16 零信号约 .8515。固定预算 B 有 B/G 组。共享潜变量令结果完全一致时概率为 1。RLOO 减其他 G−1 奖励均值，中心分子乘 G/(G−1)。"
+  },
+  {
+    "id": "54-online-attention",
+    "flow": [
+      "Find block maximum|求块最大值",
+      "Rescale sums|缩放求和",
+      "Merge and divide|合并再相除"
+    ],
+    "case": [
+      "Scores 1000,999|分数 1000,999",
+      "Shifted 0,−1|平移后 0,−1",
+      "Output ≈2.538|输出约 2.538"
+    ],
+    "labels": [
+      "Weight 1|权重 1",
+      "Weight 2|权重 2"
+    ],
+    "values": [
+      0.7310585786300049,
+      0.2689414213699951
+    ],
+    "metric": "Normalized softmax weights|归一化 Softmax 权重",
+    "captions": [
+      "Subtract maximum; shared exponential factor cancels.|减最大值，共同指数因子抵消。",
+      "Values 2,4 with stable weights 1,exp(−1) produce 2.538.|值 2、4 与稳定权重 1、exp(−1) 得 2.538。",
+      "Analytic two-token weights, not GPU speed or memory measurements.|两 token 解析权重，不是 GPU 速度或显存实测。"
+    ],
+    "answer": "Replace scalar u with vector weighted sums; rescale every component. Compare full stable reference with sequential/reverse/tree merges using dtype tolerance. Define all-masked policy; GPU timing requires warm-up, synchronization and measured buffers.|u 换向量加权和，各分量同尺度。稳定全量参考比串行/逆序/树合并，按 dtype 容差。定义全 Mask；GPU 需预热同步和缓冲实测。"
+  },
+  {
+    "id": "57-speculative-sampling",
+    "flow": [
+      "Draw from q|从 q 采样",
+      "Accept min(1,p/q)|按 min(1,p/q) 接受",
+      "Sample residual|否则采样残差"
+    ],
+    "case": [
+      "Accepted mass .5,.2|接受质量 .5,.2",
+      "Rejected mass .3|拒绝质量 .3",
+      "Final mass .8,.2|最终质量 .8,.2"
+    ],
+    "labels": [
+      "q₀=.8",
+      "q₀=.5",
+      "q₀=.2",
+      "q₀=0"
+    ],
+    "values": [
+      1,
+      0.7,
+      0.4,
+      0.2
+    ],
+    "metric": "Theoretical acceptance|理论接受率",
+    "captions": [
+      "Correction preserves target despite draft mismatch.|草稿偏离目标时修正仍保持目标分布。",
+      "p=[.8,.2], q=[.5,.5]; all rejected .3 mass goes to token 0.|p=[.8,.2]、q=[.5,.5]，拒绝 .3 全给 token 0。",
+      "Acceptance equals sum min(p,q)=1−TV, not hardware speedup.|接受率等于 sum min(p,q)=1−TV，不是硬件加速。"
+    ],
+    "answer": "q=[0,1] proposes token 1 and accepts .2; rejection always yields token 0, so p₀=.8. For two steps condition both models on accepted prefix; compare sequence frequencies to exact product. Include draft/target costs and batching for latency.|q=[0,1] 提议 1 接受 .2，拒绝必抽 0，所以 p₀=.8。两步按接受前缀条件化两模型，对照精确序列概率乘积。延迟需草稿、目标成本与批处理。"
+  }
+]

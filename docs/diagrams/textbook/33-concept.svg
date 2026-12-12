@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 140" role="img" aria-labelledby="title desc"><title id="title">Accuracy fraction</title><desc id="desc">Paired evaluation preserves correlation on identical tasks.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="140" fill="#FFFFFF"/><g font-family="Inter, Arial, sans-serif"><rect x="16" y="8" width="268" height="124" rx="12" fill="#DDF5F1" stroke="#087C78" stroke-width="1.6"/>
+<circle cx="41" cy="34" r="14" fill="#087C78"/>
+<text x="41" y="40" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<text x="150" y="84" font-size="22" fill="#087C78" text-anchor="middle" font-weight="700">Freeze tasks</text>
+<line x1="288" y1="70" x2="311" y2="70" stroke="#8292A6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="316" y="8" width="268" height="124" rx="12" fill="#E5F0FE" stroke="#245FBB" stroke-width="1.6"/>
+<circle cx="341" cy="34" r="14" fill="#245FBB"/>
+<text x="341" y="40" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<text x="450" y="84" font-size="22" fill="#245FBB" text-anchor="middle" font-weight="700">Pair results</text>
+<line x1="588" y1="70" x2="611" y2="70" stroke="#8292A6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="616" y="8" width="268" height="124" rx="12" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.6"/>
+<circle cx="641" cy="34" r="14" fill="#7043B8"/>
+<text x="641" y="40" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<text x="750" y="84" font-size="22" fill="#7043B8" text-anchor="middle" font-weight="700">Resample pairs</text></g></svg>

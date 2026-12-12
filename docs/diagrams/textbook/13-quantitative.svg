@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-labelledby="title desc"><title id="title">External effect count</title><desc id="desc">Fake service counts after a crash between effect and acknowledgment; no real payments.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="310" fill="#FFFFFF"/><g font-family="Inter, Arial, sans-serif"><text x="235" y="26" font-size="19" fill="#18283D" text-anchor="start" font-weight="700">External effect count</text>
+<line x1="235" y1="42" x2="235" y2="262" stroke="#DDE4EC" stroke-width="2"/>
+<text x="235" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0</text>
+<line x1="392.25" y1="42" x2="392.25" y2="262" stroke="#DDE4EC" stroke-width="2"/>
+<text x="392.25" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.5</text>
+<line x1="549.5" y1="42" x2="549.5" y2="262" stroke="#DDE4EC" stroke-width="2"/>
+<text x="549.5" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">1</text>
+<line x1="706.75" y1="42" x2="706.75" y2="262" stroke="#DDE4EC" stroke-width="2"/>
+<text x="706.75" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">1.5</text>
+<line x1="864" y1="42" x2="864" y2="262" stroke="#DDE4EC" stroke-width="2"/>
+<text x="864" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">2</text>
+<text x="223" y="76" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">New key</text>
+<rect x="235" y="51" width="629" height="37" rx="8" fill="#087C78" stroke="none" stroke-width="1.6"/>
+<text x="855" y="76" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">2</text>
+<text x="223" y="181" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">Same key</text>
+<rect x="235" y="156" width="314.5" height="37" rx="8" fill="#245FBB" stroke="none" stroke-width="1.6"/>
+<text x="540.5" y="181" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">1</text></g></svg>
