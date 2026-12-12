@@ -1,0 +1,36 @@
+name: Publish redesigned bilingual diagrams
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_localized_diagrams.py
+      - docs/diagrams/localized-spec.json
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y graphviz fonts-noto-cjk
+      - name: Render, validate and publish without overwriting concurrent edits
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/build_localized_diagrams.py
+            python scripts/build_localized_diagrams.py --check
+            python scripts/check_homepage.py
+            git add docs/diagrams/localized '**/*.md' README.md README.zh-CN.md
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'design: publish 30 redesigned diagrams in English and Chinese'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
