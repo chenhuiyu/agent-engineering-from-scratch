@@ -98,7 +98,7 @@ Submit the passing tests, at least one original counterexample, an experiment or
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

@@ -52,7 +52,7 @@ Pass tests, add one original counterexample, submit a hand derivation and reprod
 - https://www.usenix.org/conference/osdi22/presentation/yu
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

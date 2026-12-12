@@ -52,7 +52,7 @@ python scripts/check.py 75-self-consistency
 - https://arxiv.org/abs/2203.11171
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

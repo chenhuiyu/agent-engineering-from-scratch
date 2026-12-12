@@ -52,7 +52,7 @@ python scripts/check.py 87-error-budget
 - https://sre.google/workbook/alerting-on-slos/
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

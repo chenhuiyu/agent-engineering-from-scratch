@@ -92,7 +92,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

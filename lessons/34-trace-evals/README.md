@@ -87,7 +87,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://developers.openai.com/api/docs/guides/agent-evals
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

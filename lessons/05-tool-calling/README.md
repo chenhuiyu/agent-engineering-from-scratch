@@ -270,7 +270,7 @@ graph TD
 A typed schema is a protocol contract, not a capability grant. Model-generated tenant IDs are untrusted. A production executor should bind authenticated identity outside arguments and record a correlation ID across call and result.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

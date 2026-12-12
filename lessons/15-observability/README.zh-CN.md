@@ -104,7 +104,7 @@ graph TD
 两种运行方式：在仓库根目录用 `python scripts/check.py 15-observability` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示标注了 p50/p95 的延迟分布直方图，以及一次请求的追踪 span 瀑布图。
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

@@ -89,7 +89,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://arxiv.org/abs/2005.11401
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

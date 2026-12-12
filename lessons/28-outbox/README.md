@@ -92,7 +92,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://microservices.io/patterns/data/transactional-outbox.html
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

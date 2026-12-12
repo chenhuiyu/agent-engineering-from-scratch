@@ -52,7 +52,7 @@ python scripts/check.py 52-reinforce-bandit
 - https://arxiv.org/abs/2402.14740
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

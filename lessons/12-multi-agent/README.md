@@ -118,7 +118,7 @@ graph TD
 Compare against a single-agent baseline at equal token and tool budgets. Parallel subagents can reduce wall time for independent subtasks, but duplicated prompts and merging may increase cost; correlated errors invalidate independence assumptions.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

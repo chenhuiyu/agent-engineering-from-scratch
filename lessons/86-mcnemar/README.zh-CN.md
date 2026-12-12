@@ -52,7 +52,7 @@ python scripts/check.py 86-mcnemar
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

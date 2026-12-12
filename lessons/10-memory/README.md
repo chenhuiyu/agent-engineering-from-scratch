@@ -106,7 +106,7 @@ Add provenance, expiration and a consent flag. Design an eval that checks correc
 The key-value store implements last-write-wins, not factual consistency. A delayed old event can overwrite a new preference; use source timestamp or optimistic version checks and retain provenance. Deletion must cover derived artifacts according to retention policy.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

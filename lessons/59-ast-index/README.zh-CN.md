@@ -52,7 +52,7 @@ python scripts/check.py 59-ast-index
 - https://docs.python.org/3/library/ast.html
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

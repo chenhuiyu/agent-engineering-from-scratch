@@ -52,7 +52,7 @@ python scripts/check.py 54-online-attention
 - https://arxiv.org/abs/2205.14135
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

@@ -52,7 +52,7 @@ python scripts/check.py 92-path-boundary
 - https://docs.python.org/3/library/pathlib.html#pathlib.Path.resolve
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

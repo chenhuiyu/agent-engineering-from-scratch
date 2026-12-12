@@ -85,7 +85,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

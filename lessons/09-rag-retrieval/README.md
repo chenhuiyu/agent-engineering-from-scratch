@@ -246,7 +246,7 @@ Exact dense search over N d-dimensional vectors costs O(Nd) for scoring plus O(N
 Two ways to run this lesson: locally with `python scripts/check.py 09-rag-retrieval` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares BM25, dense and RRF retrieval scores for the top-5 documents side by side.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

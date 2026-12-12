@@ -256,7 +256,7 @@ graph LR
 Context packing resembles knapsack: maximize sum of utility subject to sum of token costs <= B. Greedy priority is not optimal in general; two medium-cost useful documents may beat one large high-priority item. Tokenize with the target provider before deployment.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

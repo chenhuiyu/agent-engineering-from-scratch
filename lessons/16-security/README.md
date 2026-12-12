@@ -120,7 +120,7 @@ graph TD
 A matching Python dict is only a teaching representation of approval, not proof that approval happened. In production use a trusted server-side record bound to identity, canonical action, expiry and single-use nonce, enforced atomically.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

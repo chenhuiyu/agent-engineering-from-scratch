@@ -52,7 +52,7 @@ python scripts/check.py 64-constrained-decoding
 - https://arxiv.org/abs/2312.07104
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

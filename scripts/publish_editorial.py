@@ -102,7 +102,7 @@ Follow the experiment design above, freeze comparison conditions and state the i
 </details>"""
     code = (ROOT/"lessons"/row["id"]/"solution.py").read_text(encoding="utf-8").strip()
     if zh:
-        return f"""## 补充教材：概念、手算与解题
+        return f"""## 概念、手算与解题
 
 ### 为什么需要这个机制？
 
@@ -146,7 +146,7 @@ python scripts/check.py {row["id"]} --exercise
 扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
 
 </details>"""
-    return f"""## Supplementary textbook: concepts, worked examples and solutions
+    return f"""## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

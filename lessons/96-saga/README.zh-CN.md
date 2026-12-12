@@ -52,7 +52,7 @@ python scripts/check.py 96-saga
 - https://dl.acm.org/doi/10.1145/38713.38742
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

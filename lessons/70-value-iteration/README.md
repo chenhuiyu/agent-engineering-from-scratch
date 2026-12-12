@@ -52,7 +52,7 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

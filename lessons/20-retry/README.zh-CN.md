@@ -92,7 +92,7 @@ graph TD
 - https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

@@ -222,7 +222,7 @@ python scripts/check.py 09-rag-retrieval --exercise
 两种运行方式：在仓库根目录用 `python scripts/check.py 09-rag-retrieval` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本并排对比 BM25、稠密检索与 RRF 融合在前 5 篇文档上的检索分数。
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

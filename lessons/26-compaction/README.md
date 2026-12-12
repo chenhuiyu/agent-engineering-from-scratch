@@ -89,7 +89,7 @@ Deliver passing tests, one new counterexample and a design decision record (assu
 - https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

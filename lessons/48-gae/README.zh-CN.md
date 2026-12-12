@@ -52,7 +52,7 @@ python scripts/check.py 48-gae
 - https://arxiv.org/abs/1506.02438
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

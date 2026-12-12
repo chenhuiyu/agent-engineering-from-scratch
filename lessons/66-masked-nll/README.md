@@ -52,7 +52,7 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 - https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

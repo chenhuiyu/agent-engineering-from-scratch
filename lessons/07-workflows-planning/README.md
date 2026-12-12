@@ -118,7 +118,7 @@ graph LR
 Repeatedly scanning nodes is simple but O(V²+VE) in a loose worst-case bound. Kahn scheduling with adjacency lists and a heap costs O(E+V log V). Parallel execution must still honor data dependencies and shared resource limits.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

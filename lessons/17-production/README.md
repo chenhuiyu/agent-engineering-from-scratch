@@ -108,7 +108,7 @@ Wrap the capstone in a local HTTP API; add readiness, per-request deadlines and 
 A breaker prevents repeated work against an unhealthy dependency, but may amplify correlated traffic when all instances probe at once. Add randomized recovery, bounded half-open probes and meaningful error classification. The toy state is not thread-safe.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

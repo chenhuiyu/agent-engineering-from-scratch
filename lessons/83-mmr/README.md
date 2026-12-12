@@ -52,7 +52,7 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 - https://aclanthology.org/W98-0205/
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

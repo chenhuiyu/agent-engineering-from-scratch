@@ -52,7 +52,7 @@ python scripts/check.py 67-information-theory
 - https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

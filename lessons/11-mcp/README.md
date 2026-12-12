@@ -123,7 +123,7 @@ graph LR
 JSON-RPC correlation permits out-of-order responses, so a concurrent client needs a pending-request map. Authentication, consent and tool-level authorization are separate from successful protocol negotiation.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

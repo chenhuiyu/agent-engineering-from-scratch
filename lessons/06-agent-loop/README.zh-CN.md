@@ -269,7 +269,7 @@ python scripts/check.py 06-agent-loop --exercise
 两种运行方式：在仓库根目录用 `python scripts/check.py 06-agent-loop` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出智能体循环的步骤时间线，以及每步的 token 预算消耗。
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 

@@ -125,7 +125,7 @@ A transaction gives atomicity only within its boundary. A remote payment or emai
 Two ways to run this lesson: locally with `python scripts/check.py 13-harness` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook charts retry attempts per step and the checkpoint/resume timeline around a simulated crash.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

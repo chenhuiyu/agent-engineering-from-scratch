@@ -129,7 +129,7 @@ Accuracy can improve while a critical subgroup regresses. Report denominators, p
 Two ways to run this lesson: locally with `python scripts/check.py 14-evaluation` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook shows the histogram of eval scores over 30 repeated trials and a paired A/B comparison by label.
 
 <!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+## Concepts, worked examples and solutions
 
 ### Why does this mechanism matter?
 

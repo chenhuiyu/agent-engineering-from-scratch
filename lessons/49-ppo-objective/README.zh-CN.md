@@ -52,7 +52,7 @@ python scripts/check.py 49-ppo-objective
 - https://arxiv.org/abs/1707.06347
 
 <!-- editorial-v1:start -->
-## 补充教材：概念、手算与解题
+## 概念、手算与解题
 
 ### 为什么需要这个机制？
 
