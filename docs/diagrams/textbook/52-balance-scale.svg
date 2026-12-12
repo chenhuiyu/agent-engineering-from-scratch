@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" role="img" aria-labelledby="title desc"><title id="title">One sample wobbles, the average balances</title><desc id="desc">A balance scale: the left pan holds one sampled action, the right pan the exact gradient p(1-p) as a hill peaking at p = 0.5. It balances on average but wobbles on every single sample.</desc><rect width="900" height="780" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">One sample wobbles. The average balances.</text><path d="M150.0 262.0 L266.7 259.7 L383.3 254.4 L500.1 251.5 L616.6 245.4 L733.3 241.9 L850.0 238.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M500.0 250.0 L501.2 295.0 L501.2 340.0 L501.2 385.0 L498.9 430.0 L501.5 475.0 L500.0 520.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M420.0 520.0 L446.7 518.8 L473.3 519.7 L500.0 519.6 L526.7 520.2 L553.3 518.6 L580.0 520.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 478 250 L 500 214 L 522 250 Z" fill="#FFF0D6" stroke="#111111" stroke-width="7"/><path d="M170.0 260.0 L162.2 270.5 L152.6 279.4 L146.1 290.9 L135.7 299.2 L127.9 309.6 L120.0 320.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M170.0 260.0 L177.3 270.8 L187.5 279.3 L195.9 289.3 L203.6 299.7 L211.9 309.8 L220.0 320.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 110 320 Q 170 368 230 320" fill="none" stroke="#111111" stroke-width="7"/><path d="M 150.0 271.2 L 190.0 270.1 Q 200.0 272.0 200.0 282.0 L 199.0 308.0 Q 200.0 318.0 190.0 318.0 L 150.0 316.6 Q 140.0 318.0 140.0 308.0 L 138.2 282.0 Q 140.0 272.0 150.0 272.0 Z" fill="none" stroke="#111111" stroke-width="7"/><text x="170" y="305" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">a = 1</text><path d="M60.0 290.0 L67.3 291.1 L74.7 291.6 L82.0 289.3 L89.3 290.5 L96.7 288.2 L104.0 290.0" fill="none" stroke="#9A5707" stroke-width="10"/><path d="M 104.0 290.0 L 74.0 302.6 L 74.0 277.4 Z" fill="#9A5707"/><text x="170" y="412" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">one sampled action</text><path d="M760.0 240.0 L750.6 253.5 L739.3 265.4 L729.1 278.3 L720.2 292.1 L710.8 305.7 L700.0 318.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M760.0 240.0 L769.3 253.5 L779.8 266.2 L790.6 278.5 L800.1 291.9 L811.1 304.2 L820.0 318.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 690 318 Q 760 368 830 318" fill="none" stroke="#111111" stroke-width="7"/><path d="M700.0 316.0 L712.0 300.2 L724.0 287.8 L736.0 279.0 L748.0 273.8 L760.0 272.0 L772.0 273.8 L784.0 279.0 L796.0 287.8 L808.0 300.2 L820.0 316.0" fill="none" stroke="#9A5707" stroke-width="8"/><text x="700" y="344" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">p = 0</text><text x="820" y="344" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">p = 1</text><text x="760" y="404" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">exact gradient</text><text x="760" y="444" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">p(1 − p)</text><text x="760" y="484" font-size="24" font-weight="400" fill="#9A5707" text-anchor="middle">peaks at p = 0.5</text><path d="M 66.0 561.8 L 834.0 560.5 Q 850.0 560.0 850.0 576.0 L 851.5 684.0 Q 850.0 700.0 834.0 700.0 L 66.0 701.8 Q 50.0 700.0 50.0 684.0 L 48.9 576.0 Q 50.0 560.0 66.0 560.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="618" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">On average, the scale balances.</text><text x="80" y="668" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">But it wobbles on every single sample.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc"><title id="title">One sample wobbles, the average balances</title><desc id="desc">A balance scale: the left pan holds one sampled action, the right pan the exact gradient p(1-p) as a hill peaking at p = 0.5. It balances on average but wobbles on every single sample.</desc><rect width="1200" height="760" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="82" font-size="34" font-weight="700" fill="#111111">One sample wobbles. The average balances.</text>
+<path d="M 200 262 L 1133 238" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 637 250 L 667 214 L 697 250 Z" fill="#FFF0D6" stroke="#111111" stroke-width="6"/>
+<path d="M 667 250 L 667 520" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 560 520 L 773 520" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 227 260 L 160 320" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 227 260 L 293 320" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 147 320 Q 227 368 307 320" fill="none" stroke="#111111" stroke-width="7"/>
+<rect x="187" y="271" width="80" height="47" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="227" y="305" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">a = 1</text>
+<path d="M 80 290 L 139 290" fill="none" stroke="#9A5707" stroke-width="10"/>
+<path d="M 139 290 L 109 303 L 109 278 Z" fill="#9A5707"/>
+<text x="227" y="412" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">one sampled action</text>
+<path d="M 1013 240 L 947 318" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 1013 240 L 1080 318" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 920 318 Q 1013 368 1107 318" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 933 316 L 947 300 L 960 288 L 973 280 L 987 274 L 1000 272 L 1013 274 L 1027 280 L 1040 288 L 1053 300 L 1067 316" fill="none" stroke="#9A5707" stroke-width="8"/>
+<text x="905" y="340" font-size="20" fill="#536579" text-anchor="end">p = 0</text>
+<text x="1122" y="340" font-size="20" fill="#536579">p = 1</text>
+<text x="1013" y="404" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">exact gradient</text>
+<text x="1013" y="444" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">p(1 − p)</text>
+<text x="1013" y="484" font-size="24" fill="#9A5707" text-anchor="middle">peaks at p = 0.5</text>
+<rect x="67" y="561" width="1066" height="140" rx="18" fill="#DCE9FF" stroke="#111111" stroke-width="6"/>
+<text x="107" y="618" font-size="32" font-weight="700" fill="#111111">On average, the scale balances.</text>
+<text x="107" y="668" font-size="32" font-weight="700" fill="#111111">But it wobbles on every single sample.</text>
+<path d="M 472 526 L 470 539" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 488 526 L 490 539" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="470.0" cy="541.0" rx="6.5" ry="3.0" fill="#2E2E2E"/>
+<ellipse cx="490.0" cy="541.0" rx="6.5" ry="3.0" fill="#2E2E2E"/>
+<path d="M 458 504 Q 449 491 452 479" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 502 504 Q 511 491 508 479" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="480" cy="506.0" rx="23.0" ry="25.0" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="480" cy="460" r="20.0" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 468 451 Q 472 448 476 450" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 484 450 Q 488 448 492 451" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="472.5" cy="457.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="487.5" cy="457.5" r="5.5" fill="#2E2E2E"/>
+<ellipse cx="480" cy="469.0" rx="4.0" ry="5.0" fill="#2E2E2E"/>
+<path d="M 504 446 Q 500 452 504 455 Q 508 452 504 446 Z" fill="#6FA8DC"/>
+</g></svg>

@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">Lever 1 pays, lever 0 does not</title><desc id="desc">A tiny slot machine: only lever 1 drops a coin, and theta creeps up a little after every win — from 0 to 0.05 on step 1.</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Lever 1 pays. Lever 0 does not.</text><path d="M 324.0 228.6 L 576.0 228.5 Q 600.0 230.0 600.0 254.0 L 599.0 506.0 Q 600.0 530.0 576.0 530.0 L 324.0 528.2 Q 300.0 530.0 300.0 506.0 L 300.8 254.0 Q 300.0 230.0 324.0 230.0 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M 352.0 271.0 L 548.0 269.1 Q 560.0 270.0 560.0 282.0 L 559.2 368.0 Q 560.0 380.0 548.0 380.0 L 352.0 378.4 Q 340.0 380.0 340.0 368.0 L 339.0 282.0 Q 340.0 270.0 352.0 270.0 Z" fill="none" stroke="#111111" stroke-width="7"/><text x="450" y="355" font-size="64" font-weight="700" fill="#9A5707" text-anchor="middle">1</text><text x="450" y="440" font-size="27" font-weight="400" fill="#536579" text-anchor="middle">pay line</text><path d="M330.0 530.0 L370.0 528.9 L410.0 530.8 L450.0 528.8 L490.0 529.6 L530.0 529.4 L570.0 530.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M300.0 320.0 L288.3 306.0 L277.2 291.5 L267.0 276.4 L255.9 261.9 L244.6 247.6 L235.0 232.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M250.3 228.0 L249.8 238.3 L241.6 244.6 L232.0 246.8 L221.6 246.1 L215.0 237.8 L210.4 228.0 L216.3 219.0 L222.0 210.7 L232.0 207.2 L242.6 209.7 L247.9 218.8 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="232" y="192" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">0</text><text x="150" y="240" font-size="27" font-weight="400" fill="#536579" text-anchor="end">lever 0</text><path d="M600.0 320.0 L610.7 305.2 L622.2 291.1 L632.9 276.3 L644.5 262.2 L652.8 245.7 L665.0 232.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M686.5 228.0 L684.7 237.7 L678.2 245.7 L668.0 249.8 L658.6 244.2 L650.1 238.3 L649.2 228.0 L651.4 218.4 L657.8 210.4 L668.0 208.9 L677.5 211.5 L684.3 218.6 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="8"/><text x="668" y="192" font-size="40" font-weight="700" fill="#9A5707" text-anchor="middle">1</text><text x="750" y="240" font-size="27" font-weight="400" fill="#9A5707">lever 1</text><path d="M 370.0 528.7 L 530.0 530.1 Q 540.0 530.0 540.0 540.0 L 540.3 566.0 Q 540.0 576.0 530.0 576.0 L 370.0 574.8 Q 360.0 576.0 360.0 566.0 L 359.1 540.0 Q 360.0 530.0 370.0 530.0 Z" fill="none" stroke="#111111" stroke-width="7"/><path d="M450.0 586.0 L451.0 590.3 L451.2 594.7 L450.9 599.0 L450.1 603.3 L449.5 607.7 L450.0 612.0" fill="none" stroke="#9A5707" stroke-width="7"/><path d="M 450.0 612.0 L 440.8 590.0 L 459.2 590.0 Z" fill="#9A5707"/><path d="M479.4 648.0 L476.3 663.2 L464.5 673.1 L450.0 676.2 L434.5 674.8 L425.1 662.4 L419.0 648.0 L424.2 633.1 L436.0 623.7 L450.0 616.8 L464.1 623.6 L475.1 633.5 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="8"/><text x="450" y="659" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">1</text><text x="500" y="660" font-size="27" font-weight="400" fill="#9A5707">a coin drops (r = 1)</text><path d="M 128.0 799.4 L 158.0 798.1 Q 166.0 800.0 166.0 808.0 L 166.9 818.0 Q 166.0 826.0 158.0 826.0 L 128.0 825.4 Q 120.0 826.0 120.0 818.0 L 120.9 808.0 Q 120.0 800.0 128.0 800.0 Z" fill="none" stroke="#111111" stroke-width="7"/><path d="M 180.0 771.7 L 210.0 772.9 Q 218.0 772.0 218.0 780.0 L 218.4 818.0 Q 218.0 826.0 210.0 826.0 L 180.0 825.5 Q 172.0 826.0 172.0 818.0 L 171.6 780.0 Q 172.0 772.0 180.0 772.0 Z" fill="none" stroke="#111111" stroke-width="7"/><path d="M 232.0 745.1 L 262.0 745.7 Q 270.0 744.0 270.0 752.0 L 271.7 818.0 Q 270.0 826.0 262.0 826.0 L 232.0 825.1 Q 224.0 826.0 224.0 818.0 L 223.6 752.0 Q 224.0 744.0 232.0 744.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><path d="M276.0 744.0 L281.7 736.7 L290.4 732.4 L296.9 726.0 L302.5 718.5 L309.9 712.9 L316.0 706.0" fill="none" stroke="#9A5707" stroke-width="7"/><path d="M 316.0 706.0 L 305.5 729.8 L 291.7 715.2 Z" fill="#9A5707"/><text x="330" y="720" font-size="44" font-weight="700" fill="#9A5707">θ</text><text x="372" y="726" font-size="30" font-weight="700" fill="#111111">creeps up after every win</text><text x="372" y="768" font-size="27" font-weight="400" fill="#536579">step 1: θ = 0 → 0.05</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc"><title id="title">Lever 1 pays, lever 0 does not</title><desc id="desc">A tiny slot machine: only lever 1 drops a coin, and theta creeps up a little after every win — from 0 to 0.05 on step 1.</desc><rect width="1200" height="950" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="82" font-size="34" font-weight="700" fill="#111111">Lever 1 pays. Lever 0 does not.</text>
+<rect x="400" y="228" width="400" height="300" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<rect x="453" y="271" width="293" height="110" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="355" font-size="64" font-weight="700" fill="#9A5707" text-anchor="middle">1</text>
+<text x="600" y="440" font-size="27" fill="#536579" text-anchor="middle">pay line</text>
+<path d="M 440 530 L 760 530" fill="none" stroke="#111111" stroke-width="7"/>
+<rect x="480" y="530" width="240" height="46" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<path d="M 400 320 L 313 232" fill="none" stroke="#111111" stroke-width="8"/>
+<circle cx="313" cy="228" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<text x="313" y="192" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+<text x="200" y="240" font-size="27" fill="#536579" text-anchor="end">lever 0</text>
+<path d="M 800 320 L 887 232" fill="none" stroke="#111111" stroke-width="8"/>
+<circle cx="887" cy="228" r="20" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/>
+<text x="887" y="192" font-size="40" font-weight="700" fill="#9A5707" text-anchor="middle">1</text>
+<text x="1000" y="240" font-size="27" fill="#9A5707">lever 1</text>
+<path d="M 600 586 L 600 612" fill="none" stroke="#9A5707" stroke-width="7" stroke-dasharray="7 7"/>
+<path d="M 600 612 L 590 590 L 610 590 Z" fill="#9A5707"/>
+<circle cx="600" cy="648" r="32" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/>
+<text x="600" y="659" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">1</text>
+<text x="650" y="660" font-size="27" fill="#9A5707">a coin drops (r = 1)</text>
+<rect x="170" y="799" width="62" height="27" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="240" y="772" width="62" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="310" y="745" width="62" height="81" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<path d="M 368 744 L 421 706" fill="none" stroke="#9A5707" stroke-width="7"/>
+<path d="M 421 706 L 403 728 L 389 714 Z" fill="#9A5707"/>
+<text x="440" y="726" font-size="44" font-weight="700" fill="#9A5707">θ</text>
+<text x="496" y="726" font-size="30" font-weight="700" fill="#111111">creeps up after every win</text>
+<text x="496" y="768" font-size="27" fill="#536579">step 1: θ = 0 → 0.05</text>
+<path d="M 1070 859 L 1068 875" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 1090 859 L 1092 875" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="1068.0" cy="877.2" rx="7.8" ry="3.5999999999999996" fill="#2E2E2E"/>
+<ellipse cx="1092.0" cy="877.2" rx="7.8" ry="3.5999999999999996" fill="#2E2E2E"/>
+<path d="M 1054 833 Q 1040 815 1043 797" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 1106 833 Q 1120 815 1117 797" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="1080" cy="835.2" rx="27.599999999999998" ry="30.0" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1080" cy="780" r="24.0" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1071.0" cy="777.0" r="5.5" fill="#2E2E2E"/>
+<circle cx="1089.0" cy="777.0" r="5.5" fill="#2E2E2E"/>
+<ellipse cx="1063.8" cy="786.6" rx="4.2" ry="4.2" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1096.2" cy="786.6" rx="4.2" ry="4.2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1071 788 Q 1080 796 1089 788" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+</g></svg>
