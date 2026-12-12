@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-llm-foundations — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 04-llm-foundations — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "04-llm-foundations", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Prompt", "label_zh": "01  输入 Prompt", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Model", "label_zh": "02  模型", "shape": "rect", "role": "m", "sub": null}, {"id": "C", "label_en": "03  Structured output", "label_zh": "03  结构化输出", "shape": "rect", "role": "s", "sub": null}, {"id": "D", "label_en": "04  Parse and validate", "label_zh": "04  解析并校验", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Authorize action", "label_zh": "05  独立授权", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Execute", "label_zh": "06  执行", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Refuse", "label_zh": "07  拒绝", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "allowed", "label_zh": "允许", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "denied", "label_zh": "拒绝", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "LLM foundations and application engineering", "zh-CN": "大模型原理与应用工程"}, "desc": {"en": "Redesigned diagram: Prompt → Model → Structured output → Parse and validate → Authorize action → Execute → Refuse.", "zh-CN": "重绘示意图：输入 Prompt → 模型 → 结构化输出 → 解析并校验 → 独立授权 → 执行 → 拒绝。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-llm-foundations');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

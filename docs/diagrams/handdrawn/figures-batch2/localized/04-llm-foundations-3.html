@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-llm-foundations-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 04-llm-foundations-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "04-llm-foundations-3", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Model JSON proposal", "label_zh": "01  模型 JSON 提议", "shape": "rect", "role": "m", "sub": null}, {"id": "B", "label_en": "02  Parse", "label_zh": "02  解析", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  Allowed intent?", "label_zh": "03  意图合法？", "shape": "rect", "role": "b", "sub": null}, {"id": "D", "label_en": "04  Reject", "label_zh": "04  拒绝", "shape": "rect", "role": "r", "sub": null}, {"id": "E", "label_en": "05  Finite confidence in [0,1]?", "label_zh": "05  置信度有限且在[0,1]？", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Valid output", "label_zh": "06  结构合法", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Separate authorization", "label_zh": "07  独立授权", "shape": "rect", "role": "b", "sub": null}, {"id": "H", "label_en": "08  Confidence is not permission", "label_zh": "08  高置信度不是权限", "shape": "rect", "role": "r", "sub": null}, {"id": "I", "label_en": "09  Refund needs approval", "label_zh": "09  退款需要审批", "shape": "rect", "role": "b", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "E", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "D", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "I", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Intent validation and separate authority", "zh-CN": "意图验证与权限检查"}, "desc": {"en": "Redesigned diagram: Model JSON proposal → Parse → Allowed intent? → Reject → Finite confidence in [0,1]? → Valid output → Separate authorization → Confidence is not permission → Refund needs approval.", "zh-CN": "重绘示意图：模型 JSON 提议 → 解析 → 意图合法？ → 拒绝 → 置信度有限且在[0,1]？ → 结构合法 → 独立授权 → 高置信度不是权限 → 退款需要审批。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-llm-foundations-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-llm-foundations-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 04-llm-foundations-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "04-llm-foundations-2", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Context budget", "label_zh": "01  上下文预算", "shape": "rect", "role": "b", "sub": null}, {"id": "B", "label_en": "02  System and task", "label_zh": "02  系统指令与任务", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  Conversation history", "label_zh": "03  对话历史", "shape": "rect", "role": "s", "sub": null}, {"id": "D", "label_en": "04  Retrieved facts", "label_zh": "04  检索证据", "shape": "rect", "role": "s", "sub": null}, {"id": "E", "label_en": "05  Tool schemas", "label_zh": "05  工具结构", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Output reserve", "label_zh": "06  输出预留", "shape": "rect", "role": "b", "sub": null}, {"id": "G", "label_en": "07  One model call", "label_zh": "07  一次模型调用", "shape": "rect", "role": "m", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Sources of context", "zh-CN": "一次调用的上下文来源"}, "desc": {"en": "Redesigned diagram: Context budget → System and task → Conversation history → Retrieved facts → Tool schemas → Output reserve → One model call.", "zh-CN": "重绘示意图：上下文预算 → 系统指令与任务 → 对话历史 → 检索证据 → 工具结构 → 输出预留 → 一次模型调用。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-llm-foundations-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
