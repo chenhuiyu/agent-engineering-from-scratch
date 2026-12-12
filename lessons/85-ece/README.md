@@ -1,108 +1,61 @@
-# Expected calibration error and reliability bins
+<!-- landing-page -->
+# Expected calibration error: does 90 percent mean 90 percent?
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../45-calibration-abstention/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../84-evidence-cover/) · [Course home](../../README.md) · [Next lesson](../86-mcnemar/)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Level:** Core · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 14 and 45, especially evaluation (Lesson 14) and calibration and abstention (Lesson 45)
 
-## 1. Theory and mathematical or engineering contract
+## Read the full chapter
 
-Equal-width ECE partitions confidence p into bins and computes Σ(n_b/N)|mean(p_b)−accuracy_b|. The binning estimator depends on bin count and sample size; different adaptive bins can give different ECE. p=1 belongs to the last bin. ECE is complementary to proper scoring rules like Brier, not a replacement.
+Start here: **[Textbook: Expected calibration error — does 90 percent mean 90 percent?](TEXTBOOK.md)** — the complete book-style chapter. It starts from a medical test whose 90 percent means 50 percent, defines the five ideas the chapter rests on (confidence, accuracy, bin, reliability diagram, expected calibration error), computes ECE by hand at one, two, five, and ten bins, proves why splitting a bin never decreases ECE, reads the reliability diagram, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![Expected calibration error and reliability bins](../../docs/diagrams/mermaid/85-ece-1.svg)
+After this lesson you will be able to compute ECE by hand and in code, and say exactly why the binning is part of the measurement — see Done when below. One warning up front: the same predictions score 0.1 with one bin and 0.38 with ten, so an ECE number without a bin count is meaningless.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the deep dive — the mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does.
 
-```
-graph LR
-    A["Confidence values"] -->
-    B["Fixed bins"] -->
-    C["Confidence vs accuracy"] -->
-    D["Weighted gaps"]
-```
-</details>
+## What you will learn
 
-## 2. Worked example
+- What calibration claims, and how ECE tests that claim bin by bin.
+- Why the binning is part of the measurement, not a detail of it.
+- Why splitting a bin can never decrease ECE.
+- How to read a reliability diagram, and what it shows that ECE hides.
+- What Brier score and log loss add beside ECE.
+- Why small bins make ECE noisy, and what to report next to any ECE value.
+- How equal-mass bins answer a different question from equal-width bins.
 
-Rows (.9,true),(.1,false), 2 bins: both absolute gaps .1, ECE .1.
+## Chapter map
 
-## 3. Hands-on lab
+Sections 1–4 build the measurement from five predictions; Sections 5–6 cover failure modes and the proof that splitting a bin never decreases ECE; Sections 7–9 cover the reliability diagram, perfect calibration, and the cost of small bins; Sections 10–13 compare scoring rules, list misunderstandings, work the exercises, and summarize.
 
-ece(rows,bins) returns scalar ECE and nonempty bin summaries (count,confidence,accuracy).
+The chapter is self-contained: every number in it is computed by hand first, then checked against the code.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Hands-on lab
 
-```bash
-python scripts/check.py 85-ece --exercise
-python scripts/check.py 85-ece
-```
-
-## 4. Ablation and research assignment
-
-Plot reliability diagrams with multiple bin counts and group slices; compare ECE and Brier with bootstrap uncertainty.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/1706.04599
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Expected calibration error bins predicted confidence and computes weighted absolute difference between mean confidence and accuracy. Binning choice changes estimate; coarse bins can cancel opposing errors. Finite-sample absolute deviations can be positive even under calibration. Brier and NLL provide complementary proper scores.
-
-### Predict before revealing the answer
-
-**Question:** p=[.4,.4,.6,.6], y=[1,1,0,0]. ECE with one bin vs two bins splitting .5?
-
-<details><summary>Worked answer</summary>
-
-One bin mean confidence=.5, accuracy=.5 →0. Two bins each absolute gap=.6, ECE=.6. A single coarse bin hides systematic under/overconfidence. ECE depends on sample size and binning.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def ece(rows,bins):
-    import math
-    rows=list(rows)
-    if type(bins) is not int or bins<1 or not rows:raise ValueError("invalid input")
-    groups=[[] for _ in range(bins)]
-    for p,y in rows:
-        if type(y) is not bool or not math.isfinite(p) or not 0<=p<=1:raise ValueError("invalid sample")
-        groups[min(int(p*bins),bins-1)].append((p,y))
-    summary=[(len(g),sum(p for p,_ in g)/len(g),sum(y for _,y in g)/len(g)) for g in groups if g]
-    return sum(n*abs(p-a) for n,p,a in summary)/len(rows),summary
-```
-
-</details>
+Implement `ece(rows, bins)` in [exercise.py](exercise.py), returning the ECE and the per-bin summary, with input validation. Read [test_lab.py](test_lab.py) first, implement the contract without copying the reference solution, then compare with [solution.py](solution.py). Python 3.11+ standard library only.
 
 ```bash
+# From the repository root — run the reference checks
 python scripts/check.py 85-ece
+# Check your implementation against the acceptance tests
 python scripts/check.py 85-ece --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+A confidence of exactly 1 lands in the last bin, and a confidence on a boundary belongs to the bin above it — check the edges first if your ECE moves when you reimplement the binning.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** compute ECE, Brier score, and log loss side by side on one dataset and explain which question each score answers, then add a bootstrap interval for the ECE.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Simulate calibrated Bernoulli labels and biased confidence, compare equal-width/equal-mass 5/10/20 bins with reliability curves, bootstrap intervals, Brier and NLL. Fit calibration on dev only and stratify by task. Handle empty bins and confidence endpoints.
+- [ ] I can explain why splitting a bin never decreases ECE.
+- [ ] My exercise passes the provided tests.
+- [ ] I added one original counterexample and a hand derivation with a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment.
+- [ ] I can compute ECE at four different bin counts for the same five predictions.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+- **Further reading:** [On Calibration of Modern Neural Networks (Guo et al.)](https://arxiv.org/abs/1706.04599)
+- **Further reading:** [Verified Uncertainty Calibration (Kumar et al.)](https://arxiv.org/abs/1904.01685)

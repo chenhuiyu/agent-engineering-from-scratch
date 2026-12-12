@@ -1,105 +1,61 @@
-# 熵、交叉熵与 KL 散度
+<!-- landing-page -->
+# 信息论：熵、交叉熵与 KL 散度的方向
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../66-masked-nll/README.zh-CN.md)
+[English](README.md) · [前置课](../66-masked-nll/README.zh-CN.md) · [课程首页](../../README.zh-CN.md) · [下一课](../68-cosine-geometry/README.zh-CN.md)
 
-**L1 · 90–180 分钟 · Python 3.11+ 标准库**
+**级别：** 核心 · **建议用时：** 90–180 分钟 · **前置知识：** 第 49 课和第 66 课，尤其是 PPO 目标函数（第 49 课）和掩码 NLL（第 66 课）
 
-## 1. 原理与数学或工程契约
+## 阅读完整章节
 
-离散 p,q 中 H(p)=−Σp log p，KL(p||q)=Σp log(p/q)。支持集兼容时 H(p,q)=H(p)+KL。p>0 且 q=0 的事件使 KL 无穷大，p=0 贡献零。KL 非对称且并非距离度量，自然对数单位为 nat。
+从这里开始：**[完整教材：信息论——熵、交叉熵与 KL 散度的方向](TEXTBOOK.zh-CN.md)**——完整的书式章节。从两个天气预报员出发，一个有信心、一个对冲，定义本章立足的五个概念（分布、熵、交叉熵、KL 散度、支撑集），手算熵和两个方向的 KL，证明 KL 永远不为负，走通温度和轨迹的链式法则，最后是练习与完整解答。（[English textbook](TEXTBOOK.md)）
 
-![Entropy, cross-entropy and KL divergence](../../docs/diagrams/mermaid/67-information-theory-1.svg)
+学完这一课，你能手算也能用代码算出熵和 KL 散度，并准确说出 KL 为什么不对称——见下面的“完成标准”。先提醒一句：KL 有方向，用错分布的代价取决于你用的是哪个方向。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+第一遍读 1–4 节，然后做实验；第二遍读 5–9 节，然后读进阶研读——6、8 两节的数学，是第 4 节代码长成这样的原因。
 
-```
-graph LR
-    A["Probability distributions"] -->
-    B["Entropy terms"] -->
-    C["Support check"] -->
-    D["KL divergence"]
-```
-</details>
+## 你会学到什么
 
-## 2. 手算或故障案例
+- 熵、交叉熵和 KL 散度怎么组成一个家族。
+- KL 散度为什么有方向，每个方向惩罚什么。
+- KL 为什么永远不为负，等号在哪里成立。
+- 温度对分布的作用，从熵曲线上怎么读出来。
+- 链式法则怎么把 KL 散度从单步扩展到整条轨迹。
+- 从有限样本估计的分布，为什么报告时要写上样本量。
+- nat 和 bit 之间怎么换算，又怎么避免把两者搞混。
 
-p=[.5,.5] 时熵 log2；KL(p||p)=0；KL([1,0]||[0,1])=∞。
+## 章节地图
 
-## 3. 动手实验
+1–4 节从一对分布出发搭建测量；5–6 节讲失败模式和 KL 不为负的证明；7–9 节讲温度、链式法则和从样本估计的成本；10–13 节比较各种比较分布的办法、列出误解、做练习详解、总结。
 
-information(p,q) 返回熵与 KL；校验类别概率与支持集。
+本章自成一体：每个数都是先手算，再对照代码检查。
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+## 动手实验
 
-```bash
-python scripts/check.py 67-information-theory --exercise
-python scripts/check.py 67-information-theory
-```
-
-## 4. 消融与研究作业
-
-绘制 temperature 扫描的熵，比较尖峰分布下两个方向的 KL。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-熵 H(P)=−Σp log p 衡不确定；交叉熵 H(P,Q)=−Σp log q 衡用 Q 编 P 成本；KL=交叉熵−熵≥0、非对称，P 正 Q 零则无穷；0log0 极限零。
-
-### 先预测，再看答案
-
-**问题：** P=[.5,.5]、Q=[.9,.1]，算自然单位熵与 KL。
-
-<details><summary>完整参考解析</summary>
-
-H=.6931；交叉熵=−.5ln(.09)≈1.2040；KL≈.5108，反向不同。q0 p正无穷，平滑改变分布才有限。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def information(p,q):
-    import math
-    if not p or len(p)!=len(q) or any(not math.isfinite(x) or x<0 for x in (*p,*q)) or not all(math.isclose(sum(v),1,abs_tol=1e-9) for v in (p,q)):
-        raise ValueError("invalid distributions")
-    entropy=-sum(x*math.log(x) for x in p if x>0)
-    if any(x>0 and y==0 for x,y in zip(p,q)):return entropy,math.inf
-    return entropy,sum(x*(math.log(x)-math.log(y)) for x,y in zip(p,q) if x>0)
-```
-
-</details>
+在 [exercise.py](exercise.py) 里实现 `information(p, q)`，返回熵和 KL 散度，并做输入验证。先读 [test_lab.py](test_lab.py)，不抄参考实现，自己实现契约，再对照 [solution.py](solution.py)。只用 Python 3.11+ 标准库。
 
 ```bash
+# 在仓库根目录运行参考检查
 python scripts/check.py 67-information-theory
+# 用验收测试检查你的实现
 python scripts/check.py 67-information-theory --exercise
 ```
 
-### 进阶作业：从反例到验证
+真实概率为正的地方模型概率为零，KL 散度就是无穷大——而这个无穷大是正确的答案，以值的形式返回，不是错误。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**延伸：** 在固定 Logits 上扫描温度并解释熵曲线，再按第 8 节用直接穷举算两步链式法则 KL，检查两条路是否一致。
 
-<details><summary>参考设计、实验方案及验收</summary>
+## 完成标准
 
-随机归一验均匀熵最大及 KL 恒等，测零、非法和、底。固定 logits 画温度/熵。熵为不确定非正确，校准结果独立。
+- [ ] 我能解释同一对分布的正向 KL 和反向 KL 为什么是不同的数。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了一个原创反例，以及一份手推导加可复现实验报告。
+- [ ] 我能说出部署到生产还缺什么。
+- [ ] 我能用一条对数不等式证明 KL 不为负。
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+## 链接
 
-</details>
-<!-- editorial-v1:end -->
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [进阶研读](DEEP_DIVE.zh-CN.md)
+- **延伸阅读：** [Elements of Information Theory（Cover & Thomas）](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959)
+- **延伸阅读：** [A Mathematical Theory of Communication（Shannon, 1948）](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)

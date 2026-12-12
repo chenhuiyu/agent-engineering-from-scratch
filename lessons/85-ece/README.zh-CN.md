@@ -1,108 +1,61 @@
-# ECE 与可靠性分箱
+<!-- landing-page -->
+# 期望校准误差：90% 真的是 90% 吗？
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../45-calibration-abstention/README.zh-CN.md)
+[English](README.md) · [前置课](../84-evidence-cover/README.zh-CN.md) · [课程首页](../../README.zh-CN.md) · [下一课](../86-mcnemar/README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**级别：** 核心 · **建议用时：** 90–180 分钟 · **前置知识：** 第 14 课和第 45 课，尤其是评估（第 14 课）和校准与弃答（第 45 课）
 
-## 1. 原理与数学或工程契约
+## 阅读完整章节
 
-等宽 ECE 将置信度 p 分箱，计算 Σ(n_b/N)|平均 p_b−准确率_b|。分箱估计依赖箱数及样本量，自适应箱可产生不同 ECE。p=1 属最后一箱。ECE 与 Brier 等 Proper Scoring Rule 互补，非替代。
+从这里开始：**[完整教材：期望校准误差——90% 真的是 90% 吗？](TEXTBOOK.zh-CN.md)**——完整的书式章节。从一个 90% 其实是 50% 的医学检测出发，定义本章立足的五个概念（置信度、准确率、箱子、可靠性图、期望校准误差），在 1、2、5、10 个箱子下手算 ECE，证明劈开箱子永远不会让 ECE 变小，读可靠性图，最后是练习与完整解答。（[English textbook](TEXTBOOK.md)）
 
-![Expected calibration error and reliability bins](../../docs/diagrams/mermaid/85-ece-1.svg)
+学完这一课，你能手算也能用代码算出 ECE，并准确说出分箱为什么是测量的一部分——见下面的“完成标准”。先提醒一句：同样的预测一个箱子时是 0.1、十个箱子时是 0.38，所以不带箱子数的 ECE 数字毫无意义。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+第一遍读 1–4 节，然后做实验；第二遍读 5–9 节，然后读进阶研读——6、8 两节的数学，是第 4 节代码长成这样的原因。
 
-```
-graph LR
-    A["Confidence values"] -->
-    B["Fixed bins"] -->
-    C["Confidence vs accuracy"] -->
-    D["Weighted gaps"]
-```
-</details>
+## 你会学到什么
 
-## 2. 手算或故障案例
+- 校准主张的是什么，ECE 怎么逐箱检验这个主张。
+- 分箱为什么是测量的一部分，而不是它的细节。
+- 为什么劈开箱子永远不会让 ECE 变小。
+- 怎么读可靠性图，以及它展示了 ECE 藏起来的什么。
+- Brier 分数和对数损失在 ECE 旁边还补充了什么。
+- 小箱子为什么让 ECE 变吵，任何 ECE 值旁边该报告什么。
+- 等频箱子回答的问题和等宽箱子有什么不同。
 
-(.9,true)、(.1,false)，2 箱：绝对差均 .1，ECE .1。
+## 章节地图
 
-## 3. 动手实验
+1–4 节从五个预测出发搭建测量；5–6 节讲失败模式和劈箱不减 ECE 的证明；7–9 节讲可靠性图、完美校准和小箱子的成本；10–13 节比较打分规则、列出误解、做练习详解、总结。
 
-ece 返回 ECE 标量和非空箱摘要（数量、置信度、准确率）。
+本章自成一体：每个数都是先手算，再对照代码检查。
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+## 动手实验
 
-```bash
-python scripts/check.py 85-ece --exercise
-python scripts/check.py 85-ece
-```
-
-## 4. 消融与研究作业
-
-多箱数及分组绘制可靠性图，结合 bootstrap 不确定性比较 ECE 与 Brier。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/1706.04599
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-ECE 分置信箱，按权绝对均置信与准确差。分箱改变估计，粗箱相反误差抵消；有限样绝对差校准也可正。Brier/NLL 补 Proper Score。
-
-### 先预测，再看答案
-
-**问题：** p=[.4,.4,.6,.6]、y=[1,1,0,0]，一箱与按.5两箱 ECE？
-
-<details><summary>完整参考解析</summary>
-
-一箱均.5、准.5→0；两箱差各.6、ECE=.6。粗箱掩系统高低估，ECE 依样本和分箱。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def ece(rows,bins):
-    import math
-    rows=list(rows)
-    if type(bins) is not int or bins<1 or not rows:raise ValueError("invalid input")
-    groups=[[] for _ in range(bins)]
-    for p,y in rows:
-        if type(y) is not bool or not math.isfinite(p) or not 0<=p<=1:raise ValueError("invalid sample")
-        groups[min(int(p*bins),bins-1)].append((p,y))
-    summary=[(len(g),sum(p for p,_ in g)/len(g),sum(y for _,y in g)/len(g)) for g in groups if g]
-    return sum(n*abs(p-a) for n,p,a in summary)/len(rows),summary
-```
-
-</details>
+在 [exercise.py](exercise.py) 里实现 `ece(rows, bins)`，返回 ECE 和逐箱汇总，并做输入验证。先读 [test_lab.py](test_lab.py)，不抄参考实现，自己实现契约，再对照 [solution.py](solution.py)。只用 Python 3.11+ 标准库。
 
 ```bash
+# 在仓库根目录运行参考检查
 python scripts/check.py 85-ece
+# 用验收测试检查你的实现
 python scripts/check.py 85-ece --exercise
 ```
 
-### 进阶作业：从反例到验证
+置信度恰好为 1 落在最后一个箱子里，边界上的置信度属于它上面的箱子——重写分箱后 ECE 变了，先检查边界。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**延伸：** 在一个数据集上并排算 ECE、Brier 分数和对数损失，说明每个分数回答的是哪个问题，再给 ECE 加一个 Bootstrap 区间。
 
-<details><summary>参考设计、实验方案及验收</summary>
+## 完成标准
 
-模拟校准 Bernoulli 和偏置信，比等宽等频5/10/20箱、可靠性图/Bootstrap/Brier/NLL。Dev 再校准，任务分层；空箱端点处理。
+- [ ] 我能解释为什么劈开箱子永远不会让 ECE 变小。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了一个原创反例，以及一份手推导加可复现实验报告。
+- [ ] 我能说出部署到生产还缺什么。
+- [ ] 我能对同样的五个预测算出四个不同箱子数下的 ECE。
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+## 链接
 
-</details>
-<!-- editorial-v1:end -->
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [进阶研读](DEEP_DIVE.zh-CN.md)
+- **延伸阅读：** [On Calibration of Modern Neural Networks（Guo 等）](https://arxiv.org/abs/1706.04599)
+- **延伸阅读：** [Verified Uncertainty Calibration（Kumar 等）](https://arxiv.org/abs/1904.01685)

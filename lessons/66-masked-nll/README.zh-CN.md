@@ -1,110 +1,61 @@
-# 带 Mask 的序列负对数似然
+<!-- landing-page -->
+# 掩码序列负对数似然
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../18-sampling/README.zh-CN.md)
+[English](README.md) · [前置课](../65-bpe/README.zh-CN.md) · [课程首页](../../README.zh-CN.md) · [下一课](../67-information-theory/README.zh-CN.md)
 
-**L1 · 90–180 分钟 · Python 3.11+ 标准库**
+**级别：** 核心 · **建议用时：** 90–180 分钟 · **前置知识：** 第 18 课和第 65 课，尤其是采样（第 18 课）和分词（第 65 课）
 
-## 1. 原理与数学或工程契约
+## 阅读完整章节
 
-单 token 目标 y 的 NLL=logsumexp(logits)−logit_y。监督损失仅平均有效标注位置，Padding 与 Prompt 可排除。Logsumexp 最大值平移避免溢出。输入已对齐下一 token 标签，真实因果 LM 训练需正确移位。
+从这里开始：**[完整教材：掩码负对数似然——只为你真正教的 Token 付费](TEXTBOOK.zh-CN.md)**——完整的书式章节。从一个在不该生成的提示词上训练的聊天机器人出发，定义本章立足的五个概念（Logits、Softmax、负对数似然、掩码、归约），手算掩码平均损失，逐行搭建 max-shift 的 logsumexp，推导梯度，比较 Token 均值和序列均值两种归约，最后是练习与完整解答。（[English textbook](TEXTBOOK.md)）
 
-![Masked sequence negative log-likelihood](../../docs/diagrams/mermaid/66-masked-nll-1.svg)
+学完这一课，你能手算也能用代码算出掩码平均损失，并准确说出均值数了哪些位置——见下面的“完成标准”。先提醒一句：掩码决定模型学什么，不决定模型看什么。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+第一遍读 1–4 节，然后做实验；第二遍读 5–9 节，然后读进阶研读——6、8 两节的数学，是第 4 节代码长成这样的原因。
 
-```
-graph LR
-    A["Aligned logits"] -->
-    B["Active label mask"] -->
-    C["Stable logsumexp"] -->
-    D["Mean NLL"]
-```
-</details>
+## 你会学到什么
 
-## 2. 手算或故障案例
+- 掩码平均损失数了哪些位置，又忽略了哪些位置。
+- max-shift 的 logsumexp 为什么精确，而朴素公式为什么会溢出。
+- 梯度长什么样，在被掩的位置它流向哪里。
+- Token 均值和序列均值对长回答、短回答的加权有什么不同。
+- 为什么没有任何有监督位置的 Batch 必须报错，而不是返回零。
+- 全词表下损失的成本是多少，又该怎么应对。
+- 怎么读一个训练损失，并问它是哪种均值。
 
-[1000,1000] 对任一目标损失 log(2)，被 mask 位置不贡献损失。
+## 章节地图
 
-## 3. 动手实验
+1–4 节从一个 Batch 出发搭建损失；5–6 节讲失败模式和梯度；7–9 节讲归约、logsumexp 的数学和全词表的成本；10–13 节比较归约、列出误解、做练习详解、总结。
 
-nll(logits,labels,mask) 返回有效位置平均 NLL；拒绝长度不一致、无有效标签及非法有效行。
+本章自成一体：每个数都是先手算，再对照代码检查。
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+## 动手实验
 
-```bash
-python scripts/check.py 66-masked-nll --exercise
-python scripts/check.py 66-masked-nll
-```
-
-## 4. 消融与研究作业
-
-对不等长回答比较 token 平均和序列平均，分析指令 mask 如何改变监督信号。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-NLL 罚目标 token 低概率；自回归标签移到下一位置。Mask 排除 Padding/非目标；分母有效 token 非总长。按序列均值和按 token 权重不同。
-
-### 先预测，再看答案
-
-**问题：** 三目标概率 [.5,.25,.1]、Mask[1,1,0]，平均 NLL？全0？
-
-<details><summary>完整参考解析</summary>
-
-(−ln.5−ln.25)/2≈1.03972，第三排除。全 Mask 显式 skip/错非除零；分布训练全局和 loss/有效计数再均。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def nll(logits,labels,mask):
-    import math
-    if not len(logits)==len(labels)==len(mask):raise ValueError("length mismatch")
-    out=[]
-    for row,y,keep in zip(logits,labels,mask):
-        if not keep:continue
-        if not row or type(y) is not int or not 0<=y<len(row) or not all(math.isfinite(x) for x in row):
-            raise ValueError("invalid active row")
-        m=max(row)
-        out.append(math.log(sum(math.exp(x-m) for x in row))+(m-row[y]))
-    if not out:raise ValueError("empty supervision")
-    return sum(out)/len(out)
-```
-
-</details>
+在 [exercise.py](exercise.py) 里实现 `nll(logits, labels, mask)`，只对有监督位置返回平均损失，并做输入验证。先读 [test_lab.py](test_lab.py)，不抄参考实现，自己实现契约，再对照 [solution.py](solution.py)。只用 Python 3.11+ 标准库。
 
 ```bash
+# 在仓库根目录运行参考检查
 python scripts/check.py 66-masked-nll
+# 用验收测试检查你的实现
 python scripts/check.py 66-masked-nll --exercise
 ```
 
-### 进阶作业：从反例到验证
+被掩的行在任何验证之前就被跳过，所以掩码标签 -100 从不会被检查——而一个没有任何有监督位置的 Batch 必须报错，而不是返回 0。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**延伸：** 加一个长度不一致的测试，再比较长度不等的回答上 Token 均值和序列均值的差别，说明你的数据需要哪一种。
 
-<details><summary>参考设计、实验方案及验收</summary>
+## 完成标准
 
-极 logits 比稳定 LSE 与朴素 log，测 Mask/shift/非法索引。变长展示 token/序列均；模拟分片 loss 和/count。留出 Loss 非单批。
+- [ ] 我能解释分母为什么是有监督个数，而不是 Batch 长度。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了一个原创反例，以及一份手推导加可复现实验报告。
+- [ ] 我能说出部署到生产还缺什么。
+- [ ] 我能在跑代码之前手算一个三行 Batch。
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+## 链接
 
-</details>
-<!-- editorial-v1:end -->
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [进阶研读](DEEP_DIVE.zh-CN.md)
+- **延伸阅读：** [CrossEntropyLoss（PyTorch 文档）](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
+- **延伸阅读：** [Attention Is All You Need](https://arxiv.org/abs/1706.03762)

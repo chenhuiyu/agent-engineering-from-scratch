@@ -1,110 +1,61 @@
+<!-- landing-page -->
 # Masked sequence negative log-likelihood
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../18-sampling/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../65-bpe/) · [Course home](../../README.md) · [Next lesson](../67-information-theory/)
 
-**L1 · 90–180 min · Python 3.11+ standard library**
+**Level:** Core · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 18 and 65, especially sampling (Lesson 18) and tokenization (Lesson 65)
 
-## 1. Theory and mathematical or engineering contract
+## Read the full chapter
 
-For a token target y, NLL=logsumexp(logits)−logit_y. The supervised loss averages only valid labeled positions; padding and prompt tokens may be excluded. Compute logsumexp with a maximum shift to avoid overflow. This input assumes logits already aligned with next-token labels; actual causal LM training must shift labels correctly.
+Start here: **[Textbook: Masked negative log-likelihood — pay only for the tokens you teach](TEXTBOOK.md)** — the complete book-style chapter. It starts from a chatbot trained on prompts it should never generate, defines the five ideas the chapter rests on (logits, softmax, negative log-likelihood, mask, reduction), computes a masked mean loss by hand, builds the max-shifted logsumexp line by line, derives the gradient, compares token-mean and sequence-mean reductions, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![Masked sequence negative log-likelihood](../../docs/diagrams/mermaid/66-masked-nll-1.svg)
+After this lesson you will be able to compute a masked mean loss by hand and in code, and say exactly which positions the mean counts — see Done when below. One warning up front: the mask decides what the model is taught, not what it sees.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the deep dive — the mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does.
 
-```
-graph LR
-    A["Aligned logits"] -->
-    B["Active label mask"] -->
-    C["Stable logsumexp"] -->
-    D["Mean NLL"]
-```
-</details>
+## What you will learn
 
-## 2. Worked example
+- Which positions a masked mean loss counts, and which it ignores.
+- How the max-shifted logsumexp stays exact while the naive formula overflows.
+- What the gradient looks like, and where it flows at a masked position.
+- How token-mean and sequence-mean reductions weigh long and short responses differently.
+- Why a batch with no supervised positions must raise an error instead of returning zero.
+- What the loss costs at full vocabulary size, and what to do about it.
+- How to read a training loss and ask which mean it is.
 
-[1000,1000] for either target gives log(2); a masked position contributes no loss.
+## Chapter map
 
-## 3. Hands-on lab
+Sections 1–4 build the loss from one batch; Sections 5–6 cover failure modes and the gradient; Sections 7–9 cover reductions, the logsumexp mathematics, and the cost of a full vocabulary; Sections 10–13 compare reductions, list misunderstandings, work the exercises, and summarize.
 
-nll(logits,labels,mask) returns mean valid-position NLL; reject mismatched dimensions, no valid targets, and invalid active rows.
+The chapter is self-contained: every number in it is computed by hand first, then checked against the code.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Hands-on lab
 
-```bash
-python scripts/check.py 66-masked-nll --exercise
-python scripts/check.py 66-masked-nll
-```
-
-## 4. Ablation and research assignment
-
-Compare per-token and per-sequence averaging for unequal response lengths; inspect how instruction masking changes supervision.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Negative log likelihood penalizes low probability assigned to the observed target token. For autoregressive training shift labels to the next position. A mask excludes padding or non-target positions; reduction denominator must be valid-token count, not total tensor length. Average per sequence versus per token gives different weighting.
-
-### Predict before revealing the answer
-
-**Question:** Three target probabilities [.5,.25,.1], mask [1,1,0]. Average NLL? What if all mask0?
-
-<details><summary>Worked answer</summary>
-
-(−ln.5−ln.25)/2≈1.03972. Third is excluded. All masked needs explicit defined skip/error, not divide by zero; for distributed training sum losses and valid counts globally before mean.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def nll(logits,labels,mask):
-    import math
-    if not len(logits)==len(labels)==len(mask):raise ValueError("length mismatch")
-    out=[]
-    for row,y,keep in zip(logits,labels,mask):
-        if not keep:continue
-        if not row or type(y) is not int or not 0<=y<len(row) or not all(math.isfinite(x) for x in row):
-            raise ValueError("invalid active row")
-        m=max(row)
-        out.append(math.log(sum(math.exp(x-m) for x in row))+(m-row[y]))
-    if not out:raise ValueError("empty supervision")
-    return sum(out)/len(out)
-```
-
-</details>
+Implement `nll(logits, labels, mask)` in [exercise.py](exercise.py), returning the mean loss over supervised positions only, with input validation. Read [test_lab.py](test_lab.py) first, implement the contract without copying the reference solution, then compare with [solution.py](solution.py). Python 3.11+ standard library only.
 
 ```bash
+# From the repository root — run the reference checks
 python scripts/check.py 66-masked-nll
+# Check your implementation against the acceptance tests
 python scripts/check.py 66-masked-nll --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The masked row is skipped before any validation, so a masked label of -100 is never examined — and a batch with no supervised positions must raise an error rather than return 0.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** add a length-mismatch test, then compare the token mean with the sequence mean on responses of unequal length and explain which one your data needs.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Compare stable logsumexp NLL with naive probability logs for extreme logits; test mask, label shift and invalid index. Construct unequal sequence lengths and show token vs sequence averaging; reproduce summed losses/counts across simulated shards. Use held-out loss to evaluate, not one batch.
+- [ ] I can explain why the denominator is the supervised count, not the batch length.
+- [ ] My exercise passes the provided tests.
+- [ ] I added one original counterexample and a hand derivation with a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment.
+- [ ] I can trace a three-row batch by hand before running the code.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+- **Further reading:** [CrossEntropyLoss (PyTorch docs)](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
+- **Further reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762)

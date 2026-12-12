@@ -1,105 +1,61 @@
-# Entropy, cross-entropy and KL divergence
+<!-- landing-page -->
+# Information theory: entropy, cross-entropy, and the direction of KL
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../66-masked-nll/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../66-masked-nll/) · [Course home](../../README.md) · [Next lesson](../68-cosine-geometry/)
 
-**L1 · 90–180 min · Python 3.11+ standard library**
+**Level:** Core · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 49 and 66, especially the PPO objective (Lesson 49) and masked NLL (Lesson 66)
 
-## 1. Theory and mathematical or engineering contract
+## Read the full chapter
 
-For categorical p,q, H(p)=−Σp log p and KL(p||q)=Σp log(p/q). The relation H(p,q)=H(p)+KL holds on compatible support. A p>0 event with q=0 has infinite KL; p=0 contributes zero. KL is asymmetric and cannot be used as a metric distance. Natural logs use nats.
+Start here: **[Textbook: Information theory — entropy, cross-entropy, and the direction of KL](TEXTBOOK.md)** — the complete book-style chapter. It starts from two weather forecasters, one confident and one hedging, defines the five ideas the chapter rests on (distribution, entropy, cross-entropy, KL divergence, support), computes entropy and both KL directions by hand, proves KL is never negative, works through temperature and the chain rule for trajectories, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![Entropy, cross-entropy and KL divergence](../../docs/diagrams/mermaid/67-information-theory-1.svg)
+After this lesson you will be able to compute entropy and KL divergence by hand and in code, and say exactly why KL is not symmetric — see Done when below. One warning up front: KL has a direction, and the price of using the wrong distribution depends on which way round you use it.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the deep dive — the mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does.
 
-```
-graph LR
-    A["Probability distributions"] -->
-    B["Entropy terms"] -->
-    C["Support check"] -->
-    D["KL divergence"]
-```
-</details>
+## What you will learn
 
-## 2. Worked example
+- How entropy, cross-entropy, and KL divergence fit together as one family.
+- Why KL divergence has a direction, and what each direction punishes.
+- Why KL is never negative, and where equality holds.
+- What temperature does to a distribution, read off the entropy curve.
+- How the chain rule extends KL divergence from one step to a whole trajectory.
+- Why distributions estimated from finite samples need their sample size reported.
+- How to convert between nats and bits without mixing the two up.
 
-For p=[.5,.5], H=log2; KL(p||p)=0; KL([1,0]||[0,1])=∞.
+## Chapter map
 
-## 3. Hands-on lab
+Sections 1–4 build the measurement from one pair of distributions; Sections 5–6 cover failure modes and the proof that KL is non-negative; Sections 7–9 cover temperature, the chain rule, and the cost of estimating from samples; Sections 10–13 compare ways to compare distributions, list misunderstandings, work the exercises, and summarize.
 
-information(p,q) returns entropy and KL; validate categorical probabilities and support.
+The chapter is self-contained: every number in it is computed by hand first, then checked against the code.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Hands-on lab
 
-```bash
-python scripts/check.py 67-information-theory --exercise
-python scripts/check.py 67-information-theory
-```
-
-## 4. Ablation and research assignment
-
-Plot entropy for a temperature sweep; compare KL in both directions when one distribution is sharply peaked.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Entropy H(P)=−Σp log p measures uncertainty; cross entropy H(P,Q)=−Σp log q measures coding cost using Q for P. KL(P||Q)=H(P,Q)−H(P)≥0, asymmetric and infinite if P has positive mass where Q is zero. Zero times log zero contributes zero by limit.
-
-### Predict before revealing the answer
-
-**Question:** P=[.5,.5], Q=[.9,.1]. Compute entropy and KL in nats.
-
-<details><summary>Worked answer</summary>
-
-H=ln2≈.6931; cross entropy=−.5 ln(.09)≈1.2040; KL≈.5108. Reverse KL is different. A zero q for positive p yields infinity, not a finite penalty unless smoothing changes the distributions.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def information(p,q):
-    import math
-    if not p or len(p)!=len(q) or any(not math.isfinite(x) or x<0 for x in (*p,*q)) or not all(math.isclose(sum(v),1,abs_tol=1e-9) for v in (p,q)):
-        raise ValueError("invalid distributions")
-    entropy=-sum(x*math.log(x) for x in p if x>0)
-    if any(x>0 and y==0 for x,y in zip(p,q)):return entropy,math.inf
-    return entropy,sum(x*(math.log(x)-math.log(y)) for x,y in zip(p,q) if x>0)
-```
-
-</details>
+Implement `information(p, q)` in [exercise.py](exercise.py), returning the entropy and KL divergence, with input validation. Read [test_lab.py](test_lab.py) first, implement the contract without copying the reference solution, then compare with [solution.py](solution.py). Python 3.11+ standard library only.
 
 ```bash
+# From the repository root — run the reference checks
 python scripts/check.py 67-information-theory
+# Check your implementation against the acceptance tests
 python scripts/check.py 67-information-theory --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+A model probability of zero where the true probability is positive makes the KL divergence infinite — and that infinity is the correct answer, returned as a value, not an error.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** sweep temperature on fixed logits and explain the entropy curve, then compute the two-step chain-rule KL from Section 8 by direct enumeration and check the two routes agree.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Check entropy maximum for uniform finite distribution and KL identity on random normalized inputs; test zeros, invalid sums and log base. Plot temperature vs entropy on fixed logits. Explain entropy measures uncertainty, not answer correctness, and monitor calibrated outcomes separately.
+- [ ] I can explain why forward KL and reverse KL are different numbers for the same pair.
+- [ ] My exercise passes the provided tests.
+- [ ] I added one original counterexample and a hand derivation with a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment.
+- [ ] I can prove KL is non-negative from one logarithm inequality.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+- **Further reading:** [Elements of Information Theory (Cover & Thomas)](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959)
+- **Further reading:** [A Mathematical Theory of Communication (Shannon, 1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
