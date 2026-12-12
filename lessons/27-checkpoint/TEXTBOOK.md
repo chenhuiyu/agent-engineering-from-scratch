@@ -32,7 +32,8 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — reconciliation.** Reconciliation is the act of checking what actually happened after an uncertain outcome: asking the remote service, by a stable receipt or operation ID, whether the effect took place. It is the only honest response to a crash whose effect is unknown, and it is the alternative to blindly retrying and risking a duplicate.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a crashed step with a question mark over it and a phone call to the remote service asking by operation ID whether the effect happened, with the service answering yes, no, or unknown. The picture should read like a factory line, not a flowchart.]
+![A crashed step phones the remote service and asks by operation ID op-7 whether the effect happened; the service answers yes, no, or unknown](../../docs/diagrams/textbook/27-reconcile-call.svg)
+**Figure 27.1.** A crashed step phones the remote service and asks by operation ID op-7 whether the effect happened; the service answers yes, no, or unknown — mark done, safe to run, or report unknown.
 
 Notice what is missing from these definitions. There is no mention of a database, a file system, or a distributed log. That is deliberate. Checkpointing is a state idea, not an infrastructure idea. You can understand all of it with a Python dictionary standing in for the durable store, no disk, no server, no account. That is exactly what this chapter does.
 
@@ -148,7 +149,8 @@ Work through the timeline, because the window is small and the consequences are 
 
 At moment 4, the restart sees "not done" and the truth is "done". The restart cannot distinguish moment 4 from moment 1 — in both cases the checkpoint says the same thing. That indistinguishability is the ambiguity window, and it is the reason the chapter's rule is "update state only after success": the rule narrows the window to the gap between the effect and the checkpoint write, but it cannot close it. The window is a fact of distributed systems, not a bug in the runner.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw the four-moment timeline as four frames: moment 1 not started with nothing done, moment 2 effect applied while the checkpoint still says not started, moment 3 a lightning bolt for the crash, moment 4 the restart seeing not done while the truth is done, with moments 1 and 4 circled as indistinguishable.]
+![Four frames: not started with nothing done; effect applied while the checkpoint still says not started; the crash; restart sees not done while the truth is done. Moments 1 and 4 are circled](../../docs/diagrams/textbook/27-four-moments.svg)
+**Figure 27.2.** The ambiguity window in four frames: moment 1 not started, nothing done; moment 2 effect applied while the checkpoint still says not started; moment 3 the crash; moment 4 the restart sees not done while the truth is done. Moments 1 and 4 are circled: the restart cannot tell them apart.
 
 Three responses are available, and only two of them are honest.
 
@@ -180,7 +182,9 @@ Here $\text{run}(n_i)$ means step $n_i$ executes, and $C$ is the set of names al
 
 The completed set is monotonic: once a step enters $C$, it never leaves. In symbols, if $C_t$ is the completed set at time $t$, then $C_{t+1} \supseteq C_t$, where $\supseteq$ reads as "is a superset of". Steps are only added, never removed. That monotonicity is what makes resume safe: a step skipped on the basis of the checkpoint will still be skipped by every later resume, because the checkpoint only grows.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a three-step conveyor belt: step 1 has a green check and a stamped card, step 2 has a lightning bolt and a cracked card, step 3 is empty. A small character carries the stamped card from step 1 to a fresh belt that starts at step 2. A gap between step 2 and its stamp is marked with a question mark and the words "effect? checkpoint?". The picture should read like a factory line, not a flowchart.]
+![Conveyor: step 1 stamped, step 2 crashed, step 3 empty; resume on a fresh belt at step 2](../../docs/diagrams/textbook/27-checkpoint-conveyor.svg)
+
+**Figure 27.3.** Step 1 is stamped, step 2 crashes with its effect unknown, step 3 is empty; resume carries the stamped card to a fresh belt starting at step 2.
 
 A state machine with four states captures the lifecycle of one step: `NOT_STARTED`, `PENDING` (started, outcome unknown), `DONE` (result checkpointed), and `UNKNOWN_EFFECT` (effect may or may not have happened). The transitions are:
 

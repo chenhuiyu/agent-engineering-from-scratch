@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>27-checkpoint-conveyor — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 27-checkpoint-conveyor: three-step belt, crash at step 2,
+// resume on a fresh belt from the step-1 stamp.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('27-checkpoint-conveyor:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 78, '检查点就是那张盖了章的卡片。', 30));
+    b.push(D.T(70, 138, '从章恢复，不从步骤恢复。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The checkpoint is the stamped card.', 30));
+    b.push(D.T(70, 138, 'Resume from the stamp, not the step.', 44, { weight: 700, fatten: true }));
+  }
+  // --- Top belt: three steps.
+  b.push(D.T(70, 240, zh ? '第一条传送带' : 'first belt', 26, { weight: 700, fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 60, 420, 780, 46, 12, 2.5), { stroke: D.INK, sw: 8 }));
+  for (let i = 0; i < 6; i++) {
+    const cx = 120 + i * 140;
+    b.push(`<circle cx="${cx}" cy="490" r="12" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+  }
+  // Step 1: green check + stamped card.
+  b.push(D.path(D.wrect(R, 110, 300, 140, 110, 12, 2.5), { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+  b.push(D.checkMark(R, 150, 330, 40, D.SUCCESS));
+  b.push(D.T(180, 390, zh ? '已盖章' : 'STAMPED', 22, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.T(180, 275, zh ? '第 1 步' : 'step 1', 26, { weight: 700, anchor: 'middle' }));
+  // Step 2: lightning bolt + cracked card.
+  b.push(D.path(D.wrect(R, 380, 300, 140, 110, 12, 2.5), { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+  b.push(D.path('M 430 310 L 452 345 L 440 345 L 462 380 L 428 340 L 442 340 Z', { fill: D.BUDGET, stroke: null }));
+  b.push(D.path('M 395 320 L 420 355 L 405 380 L 445 395', { stroke: D.INK, sw: 5 }));
+  b.push(D.T(450, 275, zh ? '第 2 步' : 'step 2', 26, { weight: 700, anchor: 'middle' }));
+  // Step 3: empty (dashed outline).
+  b.push(`<path d="${D.wrect(R, 650, 300, 140, 110, 12, 2.5)}" fill="none" stroke="${D.FAINT}" stroke-width="6" stroke-dasharray="14 10"/>`);
+  b.push(D.T(720, 275, zh ? '第 3 步' : 'step 3', 26, { weight: 700, anchor: 'middle', fill: D.FAINT }));
+  b.push(D.T(720, 360, zh ? '空的' : 'empty', 26, { fill: D.FAINT, anchor: 'middle' }));
+  // The gap: question mark + "effect? checkpoint?" between step 2 and its stamp.
+  b.push(D.T(585, 330, '?', 52, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(590, 372, '有效果吗？', 20, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(590, 402, '有检查点吗？', 20, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  } else {
+    b.push(D.T(590, 372, 'effect?', 20, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(590, 402, 'checkpoint?', 20, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  }
+  // --- Carrier: small character carries the stamped card to a fresh belt.
+  b.push(D.stick(R, 200, 620, 34, { expr: 'calm' }));
+  b.push(D.path(D.wrect(R, 255, 628, 90, 60, 10, 2.5), { stroke: D.SUCCESS, sw: 7, fill: '#E1F4E6' }));
+  b.push(D.checkMark(R, 273, 658, 30, D.SUCCESS));
+  b.push(D.arrow(R, 355, 658, 430, 658, { color: D.SUCCESS }));
+  // --- Fresh belt starting at step 2.
+  b.push(D.T(70, 560, zh ? '新传送带，从第 2 步开始' : 'fresh belt, starting at step 2', 26, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.path(D.wrect(R, 440, 660, 400, 46, 12, 2.5), { stroke: D.INK, sw: 8 }));
+  for (let i = 0; i < 3; i++) {
+    const cx = 500 + i * 140;
+    b.push(`<circle cx="${cx}" cy="730" r="12" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+  }
+  b.push(D.path(D.wrect(R, 490, 540, 140, 110, 12, 2.5), { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+  b.push(D.checkMark(R, 530, 570, 40, D.SUCCESS));
+  b.push(D.T(560, 630, zh ? '已盖章' : 'STAMPED', 22, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.T(560, 530, zh ? '第 2 步（重跑）' : 'step 2 (retry)', 26, { weight: 700, anchor: 'middle' }));
+  b.push(`<path d="${D.wrect(R, 690, 540, 140, 110, 12, 2.5)}" fill="none" stroke="${D.FAINT}" stroke-width="6" stroke-dasharray="14 10"/>`);
+  b.push(D.T(760, 515, zh ? '第 3 步' : 'step 3', 26, { weight: 700, anchor: 'middle', fill: D.FAINT }));
+  if (zh) {
+    b.push(D.T(70, 840, '第 1 步不用重跑；第 2 步的效果，先问再定。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 840, 'Step 1 never reruns. Step 2: reconcile first, then decide.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '传送带：崩溃与从检查点恢复' : 'Conveyor: crash and resume from checkpoint';
+  const desc = zh
+    ? '第 1 步盖章，第 2 步闪电加裂卡，第 3 步是空的；小人物把盖章卡搬到从第 2 步开始的新传送带。'
+    : 'Step 1 stamped, step 2 lightning and cracked card, step 3 empty; the stamped card moves to a fresh belt at step 2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

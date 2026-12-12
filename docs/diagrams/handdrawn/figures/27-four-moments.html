@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>27-four-moments — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 27-four-moments: the ambiguity window as four frames.
+// From lessons/27-checkpoint/TEXTBOOK.md section 6: moment 1 not
+// started, nothing done; moment 2 effect applied while the checkpoint
+// still says not started; moment 3 the crash; moment 4 the restart
+// sees not done while the truth is done. Moments 1 and 4 are circled:
+// the restart cannot tell them apart. Accent: bright orange (BUDGET).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('27-four-moments:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '四格时间线：哪两格长得一样？', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '第 1 格和第 4 格，重启看来一模一样。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Four moments — which two match?', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Moments 1 and 4 look identical to the restart.', 26));
+  }
+  const frames = [
+    { x: 60, circled: true, num: '1',
+      local: zh ? '未开始' : 'not started', remote: zh ? '什么都没做' : 'nothing done',
+      icon: 'plain' },
+    { x: 270, circled: false, num: '2',
+      local: zh ? '未开始' : 'not started', remote: zh ? '效果已发生 ✓' : 'effect applied ✓',
+      icon: 'check' },
+    { x: 480, circled: false, num: '3',
+      local: zh ? '崩溃' : 'crash', remote: zh ? '效果已发生 ✓' : 'effect applied ✓',
+      icon: 'bolt' },
+    { x: 690, circled: true, num: '4',
+      local: zh ? '写着：没做' : 'says: not done', remote: zh ? '真相：做了' : 'truth: done',
+      icon: 'eye' },
+  ];
+  for (const f of frames) {
+    const fill = f.circled ? '#FFF0D6' : '#FFFFFF';
+    b.push(D.path(D.wrect(R, f.x, 200, 190, 400, 14, 2.0), { fill, stroke: D.INK, sw: 6 }));
+    b.push(D.T(f.x + 95, 252, (zh ? '时刻 ' : 'Moment ') + f.num, 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(f.x + 95, 330, zh ? '本地检查点' : 'local checkpoint', 20, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(f.x + 95, 362, f.local, 20, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(f.x + 95, 430, zh ? '远程服务' : 'remote service', 20, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(f.x + 95, 462, f.remote, 20, { weight: 700, anchor: 'middle' }));
+    if (f.icon === 'bolt') {
+      const cx = f.x + 95;
+      b.push(D.path(`M ${cx + 10} 490 L ${cx - 15} 540 L ${cx + 3} 540 L ${cx - 10} 580 L ${cx + 30} 525 L ${cx + 10} 525 Z`, { fill: D.BUDGET, stroke: D.INK, sw: 5 }));
+    } else if (f.icon === 'check') {
+      b.push(D.checkMark(R, f.x + 95, 540, 52));
+    } else if (f.icon === 'eye') {
+      b.push(D.path(D.wcircle(R, f.x + 95, 540, 34, 2.0), { stroke: D.INK, sw: 7 }));
+      b.push(`<circle cx="${f.x + 95}" cy="540" r="10" fill="${D.INK}"/>`);
+    } else {
+      b.push(D.path(D.wcircle(R, f.x + 95, 540, 34, 2.0), { stroke: D.FAINT, sw: 6 }));
+      b.push(D.T(f.x + 95, 552, '–', 36, { fill: D.FAINT, anchor: 'middle' }));
+    }
+    if (f.circled) {
+      b.push(D.path(D.wrect(R, f.x - 14, 186, 218, 428, 22, 3.0), { fill: 'none', stroke: D.BUDGET, sw: 8 }));
+    }
+  }
+  // Equality link between the two circled frames.
+  b.push(D.T(450, 700, '1 = 4 ?', 40, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 800, '检查点写着同样的话，真相却不同。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Same checkpoint words, different truth.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四格时间线：哪两格长得一样' : 'Four moments — which two match';
+  const desc = zh
+    ? '歧义窗口的四格时间线：时刻 1 未开始、什么都没做；时刻 2 效果已发生、检查点仍说未开始；时刻 3 崩溃；时刻 4 重启看到没做、真相是做了。时刻 1 和 4 被圈出来：重启分不出来。'
+    : 'The ambiguity window in four frames: moment 1 not started, nothing done; moment 2 effect applied while the checkpoint still says not started; moment 3 the crash; moment 4 the restart sees not done while the truth is done. Moments 1 and 4 are circled: the restart cannot tell them apart.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

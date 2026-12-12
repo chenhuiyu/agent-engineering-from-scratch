@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>27-reconcile-call — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 27-reconcile-call: a crashed step phones the remote service
+// by operation ID, and the service answers yes, no, or unknown.
+// From lessons/27-checkpoint/TEXTBOOK.md section 2 (reconciliation):
+// reconcile by the original ID; never blindly retry with a new one.
+// Accent: bright orange (BUDGET).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('27-reconcile-call:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '重试之前，先问一句。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '第 3 步崩了，效果到底发生没有？', 26));
+  } else {
+    b.push(D.T(70, 78, 'Ask before you retry.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Step 3 crashed. Did the effect happen or not?', 26));
+  }
+  // Left: the crashed step.
+  b.push(D.path(D.wrect(R, 60, 200, 300, 220, 16, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 6 }));
+  b.push(D.T(210, 262, zh ? '第 3 步：扣款' : 'step 3: charge', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(210, 306, zh ? '效果未知' : 'effect unknown', 26, { anchor: 'middle' }));
+  b.push(D.T(210, 380, '?', 72, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Phone line between the two boxes.
+  b.push(D.arrow(R, 360, 310, 520, 310, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(440, 280, zh ? '凭 op-7 问' : 'ask by op-7', 22, { weight: 700, anchor: 'middle' }));
+  // Right: the remote service.
+  b.push(D.path(D.wrect(R, 540, 200, 300, 220, 16, 2.0), { fill: '#E5F0FE', stroke: D.INK, sw: 6 }));
+  b.push(D.T(690, 262, zh ? '远程服务' : 'remote service', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(690, 306, zh ? '按 ID 查收据' : 'look up the receipt', 26, { anchor: 'middle' }));
+  b.push(D.T(690, 380, 'op-7', 34, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Three answers.
+  const rows = [
+    { y: 470, fill: '#E1F4E6', ans: 'YES', ansZh: '有', color: D.SUCCESS,
+      text: zh ? '效果发生了 → 记为 DONE' : 'effect happened → mark DONE' },
+    { y: 610, fill: '#E5F0FE', ans: 'NO', ansZh: '没有', color: D.TOOL,
+      text: zh ? '什么都没发生 → 可以跑' : 'nothing happened → safe to run' },
+    { y: 750, fill: '#FCE9EB', ans: 'UNKNOWN', ansZh: '不知道', color: D.FAILURE,
+      text: zh ? '查不到 → 报告未知' : 'cannot tell → report unknown' },
+  ];
+  for (const r of rows) {
+    b.push(D.path(D.wrect(R, 60, r.y, 780, 110, 14, 2.0), { fill: r.fill, stroke: D.INK, sw: 6 }));
+    b.push(D.T(90, r.y + 70, zh ? r.ansZh : r.ans, 30, { weight: 700, fill: r.color }));
+    b.push(D.T(330, r.y + 70, r.text, 28, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 950, '换新 ID 会收两次费。按原始 ID 对账。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'A new ID charges twice. Reconcile by the original ID.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '重试之前，先问一句' : 'Ask before you retry';
+  const desc = zh
+    ? '崩溃的第 3 步打电话给远程服务，凭操作 ID op-7 问效果发生没有；服务回答有、没有或不知道，分别对应记为完成、可以重跑、报告未知。'
+    : 'A crashed step phones the remote service and asks by operation ID op-7 whether the effect happened; the service answers yes, no, or unknown — mark done, safe to run, or report unknown.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
