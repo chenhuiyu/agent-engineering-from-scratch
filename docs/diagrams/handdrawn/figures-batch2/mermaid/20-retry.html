@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-retry — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 20-retry — generated from docs/diagrams/mermaid/20-retry.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Attempt", "label_zh": "Attempt"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Success?", "label_zh": "Success?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Return", "label_zh": "Return"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Transient?", "label_zh": "Transient?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Fail fast", "label_zh": "Fail fast"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Deadline left?", "label_zh": "Deadline left?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Give up", "label_zh": "Give up"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Backoff with jitter", "label_zh": "Backoff with jitter"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "H", "b": "A", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "20-retry", "title": {"en": "Deadlines, retries and jitter — diagram"}, "desc": {"en": "Flowchart: Attempt to Give up (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-retry');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

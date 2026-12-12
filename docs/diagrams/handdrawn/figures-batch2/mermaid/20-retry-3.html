@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-retry-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 20-retry-3 — generated from docs/diagrams/mermaid/20-retry-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Failure", "label_zh": "Failure"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Transient?", "label_zh": "Transient?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Fail fast, no retry", "label_zh": "Fail fast, no retry"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Safe to repeat?", "label_zh": "Safe to repeat?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Reconcile first, do not blind-retry", "label_zh": "Reconcile first, do not blind-retry"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Deadline left?", "label_zh": "Deadline left?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Give up", "label_zh": "Give up"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Schedule delay", "label_zh": "Schedule delay"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Delay would exceed remaining?", "label_zh": "Delay would exceed remaining?"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Return None: do not schedule", "label_zh": "Return None: do not schedule"}, {"id": "M", "shape": "rect", "sub": null, "label_en": "Return wait: schedule and retry", "label_zh": "Return wait: schedule and retry"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Example", "label_zh": "Example"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "0.4s left, 0.5s wait: None", "label_zh": "0.4s left, 0.5s wait: None"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no, side effect", "label_zh": "no, side effect"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "K", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "M", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}], "subgraphs": [], "id": "20-retry-3", "title": {"en": "What not to retry \u2014 diagram"}, "desc": {"en": "Flowchart: Failure to 0.4s left, 0.5s wait: None (13 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-retry-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

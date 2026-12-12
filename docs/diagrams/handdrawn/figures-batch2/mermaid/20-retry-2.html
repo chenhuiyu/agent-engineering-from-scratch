@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-retry-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 20-retry-2 — generated from docs/diagrams/mermaid/20-retry-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Attempt 0 fails, transient", "label_zh": "Attempt 0 fails, transient"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "d0 = min 8, 0.5 x 2^0 = 0.5s", "label_zh": "d0 = min 8, 0.5 x 2^0 = 0.5s"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Full jitter: uniform 0 to d0", "label_zh": "Full jitter: uniform 0 to d0"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Attempt 1 fails", "label_zh": "Attempt 1 fails"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "d1 = min 8, 0.5 x 2^1 = 1s", "label_zh": "d1 = min 8, 0.5 x 2^1 = 1s"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Attempt 2 fails", "label_zh": "Attempt 2 fails"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "d2 = min 8, 0.5 x 2^2 = 2s", "label_zh": "d2 = min 8, 0.5 x 2^2 = 2s"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Cap 8s stops growth", "label_zh": "Cap 8s stops growth"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Jitter", "label_zh": "Jitter"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Avoids synchronized retry bursts", "label_zh": "Avoids synchronized retry bursts"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "20-retry-2", "title": {"en": "Exponential backoff with full jitter — diagram"}, "desc": {"en": "Flowchart: Attempt 0 fails, transient to Avoids synchronized retry bursts (10 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-retry-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
