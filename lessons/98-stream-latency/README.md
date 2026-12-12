@@ -1,105 +1,60 @@
-# TTFT, inter-token latency and throughput
+<!-- landing-page -->
+# The first token is a promise: stream latency
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../58-continuous-batching/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Time to first token (TTFT) measures first token timestamp minus request start. Inter-token latency measures successive gaps, not total response time divided by count. End-to-end generation throughput can be reported as tokens over last-token elapsed time, with explicit denominator. For one token inter-token average is undefined; wall-clock instrumentation must use a monotonic clock.
+**Level:** L5 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 19 and 58, especially streaming (Lesson 19) and continuous batching (Lesson 58)
 
-![TTFT, inter-token latency and throughput](../../docs/diagrams/mermaid/98-stream-latency-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What time to first token, inter-token latency, and throughput each measure, and why they are three different numbers.
+- How the three numbers are tied together by one identity, and which lever moves which number.
+- Why a mean gap can describe none of the real gaps, and what to report instead.
+- How per-token and per-request averages answer different questions, and why you must say which one you computed.
+- How batching pulls the two terms of the elapsed-time identity in opposite directions.
+- How to tell a slow start from a mid-stream stall from an overloaded queue.
+- What the measurement does not do: percentiles, goodput, and clock calibration live outside it.
+- How to test a latency measurement without any server: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Request start"] -->
-    B["Token timestamps"] -->
-    C["First and gap delays"] -->
-    D["Throughput metrics"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain TTFT, mean gap, and throughput, and compute all three for a trace by hand.
+- [ ] I can derive the chapter's key identity from the definitions.
+- [ ] I can trace the burst example and say why the mean gap misleads.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-start=0, token times [.5,.7,1.] → TTFT .5, gaps [.2,.3], mean .25, throughput 3/s.
+## Run the lab
 
-## 3. Hands-on lab
-
-latency(start,times) returns ttft, mean gap, end-to-end tokens/s; empty or zero elapsed returns appropriate None values.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 98-stream-latency --exercise
-python scripts/check.py 98-stream-latency
-```
-
-## 4. Ablation and research assignment
-
-Instrument prefill and decode separately on a real optional engine; report p50/p95 TTFT, inter-token gaps and SLO goodput by input length.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.vllm.ai/en/latest/
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-TTFT measures request start to first emitted token. Inter-token latency (ITL) uses gaps between adjacent tokens; averaging per token versus per request weights workloads differently. Throughput measures tokens/time; goodput counts successful requests meeting explicit SLOs/time. Queue, prefill, decode and transport contribute differently.
-
-### Predict before revealing the answer
-
-**Question:** Start0, emitted token times [.5,.7,1.0] seconds. TTFT and mean ITL?
-
-<details><summary>Worked answer</summary>
-
-TTFT=.5s; gaps .2,.3, mean .25s. End-to-end 3 tokens in1s is 3 tokens/s but not reciprocal mean ITL because TTFT is included. A request with one token has no ITL observations.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def latency(start,times):
-    import math
-    times=list(times)
-    if not all(math.isfinite(x) for x in [start,*times]) or times and (times[0]<start or any(b<a for a,b in zip(times,times[1:]))):raise ValueError("invalid timestamps")
-    if not times:return None,None,None
-    elapsed=times[-1]-start
-    return times[0]-start,(times[-1]-times[0])/(len(times)-1) if len(times)>1 else None,len(times)/elapsed if elapsed>0 else None
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `latency(start, times)` in [exercise.py](exercise.py): it returns `(first_latency, mean_gap, throughput)`, with `None` for quantities that are undefined.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 98-stream-latency
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 98-stream-latency --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: collect TTFTs from ten runs of your own, compute p50 and p95 by the nearest-rank method, and report the goodput against a TTFT SLO of your choice. The reference design is in the textbook, §12, Q4.
 
-Generate timestamped traces with length mixture, bursts and timeouts; report p50/p95 TTFT, token/request ITL, throughput, goodput and excluded/empty responses. Compare scheduling at identical traces; real engine pins versions/hardware/concurrency and uses synchronized measurement.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

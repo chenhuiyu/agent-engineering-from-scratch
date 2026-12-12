@@ -1,108 +1,60 @@
-# 多模态时间戳对齐
+<!-- landing-page -->
+# 把证据放到同一个时钟上：时间对齐
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../37-grounding/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、算过的例子、失败模式、数学和带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学都在教材里。先读教材章节，用本页跑实验。
 
-音频转录、图像帧及事件日志常有不同采样率。半开时间窗 [start,end) 的证据重叠长度为 max(0,min(end,b)−max(start,a))；仅边界相接不重叠。假设共享校准时钟，漂移与不确定时间戳需显式处理。
+**级别：** L5 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 37 课和第 98 课，尤其是 grounded 引用（第 37 课）和流式延迟（第 98 课）
 
-![Multimodal timestamp alignment](../../docs/diagrams/mermaid/99-temporal-alignment-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 说清窗口、事件区间和它们的重叠是什么，以及为什么碰到的边界共有零秒。
+- 说清结果按重叠排序、平局按键排序，以及为什么确定的输出是一项约定。
+- 说清重叠为什么不是相关性，时间戳为什么不是时钟。
+- 说清一秒的时钟偏差怎样把真实的零重叠变成一秒的表观重叠。
+- 说清 IoU 和覆盖率各自度量什么，以及它们和重叠之和有什么不同。
+- 说清放宽窗口一个容差要付出什么代价，以及代价为什么取决于窗口长度。
+- 说清什么时候比较跨度、什么时候比较点、什么时候放宽跨度。
+- 不用任何录音测试对齐：约定只靠代码就能检查。
 
-```
-graph LR
-    A["Aligned clocks"] -->
-    B["Time window"] -->
-    C["Interval intersection"] -->
-    D["Evidence ranking"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能解释窗口、事件区间和重叠，并徒手算出重叠。
+- [ ] 我能从定义推导本章的关键公式。
+- [ ] 我能跟时钟偏差的例子讲清公式为什么检测不出来。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情况并尝试了拓展作业。
+- [ ] 我能说清生产部署还缺什么。
 
-窗口 [2,5)，证据 [1,3) 重叠 1，[5,7) 重叠 0。
+## 跑实验
 
-## 3. 动手实验
-
-align 输入 (ID,起点,终点) 事件，返回正重叠 (ID,长度)，按重叠降序及 ID 排序。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 99-temporal-alignment --exercise
-python scripts/check.py 99-temporal-alignment
-```
-
-## 4. 消融与研究作业
-
-注入时钟偏移及抖动，扫描容忍度测证据对齐召回和下游引用错误。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/2103.00020
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-多模态流需共享时间原点尺度，区间明边界；IoU 衡时交非语义正确。音视频时钟偏移漂移抖动；保源区间和对齐不确定。
-
-### 先预测，再看答案
-
-**问题：** A=[2,5)、B=[1,3)、C=[5,7)，A/B 和 A/C 交及 IoU？
-
-<details><summary>完整参考解析</summary>
-
-A/B交1并4 IoU.25；A/C仅接触，交0 IoU0。时钟偏移可假重叠，先校时再匹配定义容忍。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def align(window,events):
-    import math
-    start,end=window
-    if not all(math.isfinite(x) for x in (start,end)) or end<=start:raise ValueError("invalid window")
-    out=[]
-    for key,a,b in events:
-        if not all(math.isfinite(x) for x in (a,b)) or b<=a:raise ValueError("invalid event")
-        overlap=min(end,b)-max(start,a)
-        if overlap>0:out.append((key,overlap))
-    return sorted(out,key=lambda x:(-x[1],x[0]))
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `align(window, events)`：返回重叠为正的 `(key, overlap)`，按重叠降序、键升序排序。
+3. 用下面带 `--exercise` 的命令对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录：对参考实现跑验收测试
 python scripts/check.py 99-temporal-alignment
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 99-temporal-alignment --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试，两条都要通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它指明了哪条约定被打破。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：拿算过的窗口和事件，两侧各放宽 1 秒容差，报告哪些事件新出现、放宽后窗口有多大比例落在原问题之外。参考设计在教材第 12 节 Q4。
 
-模拟真音视频事件偏漂抖，比最近帧/区间交/扩窗，报事件精召、时间误差错源引用；测边界重复模态，时序与语义标签分开。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

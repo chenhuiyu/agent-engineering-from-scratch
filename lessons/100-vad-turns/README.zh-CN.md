@@ -1,114 +1,60 @@
-# 语音 Agent 轮次切分与滞回
+<!-- landing-page -->
+# 用户什么时候讲完？带迟滞的语音轮次
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../99-temporal-alignment/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、算过的例子、失败模式、数学和带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学都在教材里。先读教材章节，用本页跑实验。
 
-语音 Agent 不应在一个安静帧后立即结束轮次。简单滞回 VAD 在连续 N 活跃帧后开始，连续 M 安静帧后结束。输出半开区间，保留已确认语音段的首活跃帧。输入已分类语音/非语音，并非原始音频；真实系统处理打断、ASR 不确定性与端点延迟。
+**级别：** L5 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 98 课和第 99 课，尤其是流式延迟（第 98 课）和时间对齐（第 99 课）
 
-![Voice agent turn segmentation with hysteresis](../../docs/diagrams/mermaid/100-vad-turns-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 说清帧、起始和结束阈值、迟滞、片段是什么，以及它们怎么配合。
+- 说清为什么一帧安静永远结束不了一个轮次，一帧语音永远开始不了一个轮次。
+- 说清轮次起点为什么回溯，终点为什么排除尾部静音。
+- 说清四个状态——IDLE、ARMING、ACTIVE、CLOSING——和它们的不变量怎样让检测器可以测试。
+- 说清起始和端点延迟怎样把阈值换算成毫秒，每帧要付出什么。
+- 说清端点延迟为什么加到模型的首 token 延迟上，哪一半是模型修不掉的。
+- 说清什么时候用固定阈值、ASR 证据、对话状态做端点判断。
+- 不用任何音频测试轮次检测器：约定只靠代码就能检查。
 
-```
-graph LR
-    A["Frame speech flags"] -->
-    B["Onset threshold"] -->
-    C["Offset hysteresis"] -->
-    D["Speech intervals"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能解释起始、结束、迟滞和片段，并徒手跟一串帧。
+- [ ] 我能跟 120 毫秒和 240 毫秒停顿的例子讲清为什么一个合并、一个切开。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情况并尝试了拓展作业。
+- [ ] 我能说清生产部署还缺什么。
 
-帧 [0,1,1,0,1,0,0]，onset=2、offset=2，输出 [1,5)。
+## 跑实验
 
-## 3. 动手实验
-
-segments 返回半开语音帧区间，排除确认尾部静音，未结束活跃段刷新至最后活跃帧。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 100-vad-turns --exercise
-python scripts/check.py 100-vad-turns
-```
-
-## 4. 消融与研究作业
-
-模拟停顿、背景噪声及打断，扫描阈值报告误切、漏轮次及端点延迟。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://github.com/snakers4/silero-vad
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-VAD 估声学语音存在；滞回 N 活跃启、M 静音终，抑短噪和停顿。非语义轮结束；端点延迟、Pre-roll、回声、打断需显式流态。
-
-### 先预测，再看答案
-
-**问题：** 20ms帧、start3、end10，确认延迟？120ms 停能结束？
-
-<details><summary>完整参考解析</summary>
-
-相对首活跃时间戳启动约40ms（三帧音频60ms），端点200ms静音。120ms仅6帧不够；长停仍可语义续，ASR/对话策略补。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def segments(frames,onset,offset):
-    if type(onset) is not int or type(offset) is not int or onset<1 or offset<1:raise ValueError("invalid thresholds")
-    out=[];start=None;active=quiet=0;last=-1
-    for i,flag in enumerate(frames):
-        if flag not in (0,1):raise ValueError("invalid flag")
-        if flag:
-            active+=1;quiet=0;last=i
-            if start is None and active>=onset:start=i-onset+1
-        else:
-            active=0
-            if start is not None:
-                quiet+=1
-                if quiet>=offset:
-                    out.append((start,last+1));start=None;quiet=0
-    if start is not None:out.append((start,last+1))
-    return out
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `segments(frames, onset, offset)`：返回半开 `(start, end)` 语音区间，排除确认结束用的尾部静音。
+3. 用下面带 `--exercise` 的命令对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录：对参考实现跑验收测试
 python scripts/check.py 100-vad-turns
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 100-vad-turns --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试，两条都要通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它指明了哪条约定被打破。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：给问答游戏和听写应用在 20 毫秒帧上选阈值，算每个的端点延迟，并为差别辩护。参考设计在教材第 12 节 Q4。
 
-模拟真语音标志/误报漏检/停顿/播报重叠，扫阈报假启拆合漏轮端点延迟。打断状态取消并保音频；真声学 VAD/ASR 独立录音评估。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
+- 课程 capstone：[capstone](../../capstone/README.zh-CN.md)

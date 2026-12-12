@@ -1,105 +1,60 @@
-# TTFT、Token 间延迟与吞吐
+<!-- landing-page -->
+# 第一个 token 就是一个承诺：流式延迟
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../58-continuous-batching/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、算过的例子、失败模式、数学和带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学都在教材里。先读教材章节，用本页跑实验。
 
-TTFT 为首 token 时间戳减请求起点；token 间延迟为相邻间隔，不是总响应时间除 token 数。端到端生成吞吐可定义为 token 数/末 token 已用时间，须写明分母。单 token 时平均间隔未定义；墙钟测量应使用单调时钟。
+**级别：** L5 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 19 课和第 58 课，尤其是流式传输（第 19 课）和连续批处理（第 58 课）
 
-![TTFT, inter-token latency and throughput](../../docs/diagrams/mermaid/98-stream-latency-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 说清首 token 延迟、token 间隔和吞吐量各自度量什么，以及为什么它们是三个不同的数字。
+- 说清三个数字由一个恒等式连在一起，以及哪个杠杆动哪个数字。
+- 说清平均间隔为什么可能和真实间隔哪一个都对不上，以及应该改报什么。
+- 说清按 token 平均和按请求平均回答不同的问题，以及为什么必须说清算的是哪一个。
+- 说清批处理怎样把总耗时恒等式的两项往相反方向拉。
+- 分清启动慢、流中卡顿和队列过载。
+- 说清这个度量做不到什么：百分位、goodput 和时钟校准在它之外。
+- 不用任何服务器测试延迟度量：约定只靠代码就能检查。
 
-```
-graph LR
-    A["Request start"] -->
-    B["Token timestamps"] -->
-    C["First and gap delays"] -->
-    D["Throughput metrics"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能解释 TTFT、平均间隔和吞吐量，并徒手算出一条 trace 的三个数。
+- [ ] 我能从定义推导本章的关键恒等式。
+- [ ] 我能跟突发例子讲清平均间隔为什么误导。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情况并尝试了拓展作业。
+- [ ] 我能说清生产部署还缺什么。
 
-start=0，token 时刻 [.5,.7,1.]，TTFT .5，间隔 [.2,.3]，均值 .25，吞吐 3/s。
+## 跑实验
 
-## 3. 动手实验
-
-latency 返回 TTFT、平均间隔、端到端 token/s；空或零耗时返回相应 None。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 98-stream-latency --exercise
-python scripts/check.py 98-stream-latency
-```
-
-## 4. 消融与研究作业
-
-在可选真实引擎分别埋点 prefill/decode，按输入长度报告 p50/p95 TTFT、token 间隔及 SLO Goodput。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.vllm.ai/en/latest/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-TTFT 请求起至首发 token；ITL 相邻 token 间隔，按 token/请求均值权不同。吞吐 token/时间，Goodput 满 SLO 成功请求/时间。排队/prefill/decode/传输各贡献。
-
-### 先预测，再看答案
-
-**问题：** 起0，token 时刻[.5,.7,1.0]秒，TTFT/平均 ITL？
-
-<details><summary>完整参考解析</summary>
-
-TTFT .5s，间隔.2/.3均.25s；端到端3/s非 ITL 倒数因含 TTFT。单 token 无 ITL 观测。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def latency(start,times):
-    import math
-    times=list(times)
-    if not all(math.isfinite(x) for x in [start,*times]) or times and (times[0]<start or any(b<a for a,b in zip(times,times[1:]))):raise ValueError("invalid timestamps")
-    if not times:return None,None,None
-    elapsed=times[-1]-start
-    return times[0]-start,(times[-1]-times[0])/(len(times)-1) if len(times)>1 else None,len(times)/elapsed if elapsed>0 else None
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `latency(start, times)`：返回 `(first_latency, mean_gap, throughput)`，未定义的量返回 `None`。
+3. 用下面带 `--exercise` 的命令对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录：对参考实现跑验收测试
 python scripts/check.py 98-stream-latency
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 98-stream-latency --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试，两条都要通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它指明了哪条约定被打破。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：自己跑十次收集 TTFT，用 nearest-rank 方法算 p50 和 p95，对照自选的 TTFT SLO 报告 goodput。参考设计在教材第 12 节 Q4。
 
-造混长度尖峰超时轨迹，报 TTFT p50/p95、token/请求 ITL、吞吐 Goodput 及排除空响应。同轨迹比调度；真引擎固定版本硬件并发同步测。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

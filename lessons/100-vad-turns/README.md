@@ -1,114 +1,60 @@
-# Voice agent turn segmentation with hysteresis
+<!-- landing-page -->
+# When is the user done speaking? Voice turns with hysteresis
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../99-temporal-alignment/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A voice agent should avoid ending a turn after one quiet frame. A simple hysteretic VAD turns on after N consecutive active frames and closes after M consecutive quiet frames. Emit half-open intervals and preserve the first active frame of a confirmed speech segment. The input is already classified speech/no-speech, not raw audio; real systems handle barge-in, ASR uncertainty and endpoint latency.
+**Level:** L5 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 98 and 99, especially stream latency (Lesson 98) and temporal alignment (Lesson 99)
 
-![Voice agent turn segmentation with hysteresis](../../docs/diagrams/mermaid/100-vad-turns-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What frames, onset and offset thresholds, hysteresis, and segments are, and how they fit together.
+- Why one quiet frame never ends a turn, and why one speech frame never starts one.
+- How the start of a turn is backdated, and why the end excludes the trailing silence.
+- How the four states — IDLE, ARMING, ACTIVE, CLOSING — and their invariants make the detector testable.
+- How onset and endpoint delays convert thresholds into milliseconds, and what each frame costs.
+- Why endpoint delay adds to the model's time to first token, and which half the model cannot fix.
+- When to use fixed thresholds, ASR evidence, and dialogue state for endpointing.
+- How to test a turn detector without any audio: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Frame speech flags"] -->
-    B["Onset threshold"] -->
-    C["Offset hysteresis"] -->
-    D["Speech intervals"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain onset, offset, hysteresis, and segments, and trace a frame pattern by hand.
+- [ ] I can trace the 120 ms and 240 ms pause examples and say why one merges and one splits.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Frames [0,1,1,0,1,0,0], onset=2, offset=2 → interval [1,5).
+## Run the lab
 
-## 3. Hands-on lab
-
-segments(frames,onset,offset) returns half-open speech frame intervals, exclude confirmed trailing silence, flush unfinished active segment through last active frame.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 100-vad-turns --exercise
-python scripts/check.py 100-vad-turns
-```
-
-## 4. Ablation and research assignment
-
-Simulate pauses, background noise and interruptions; sweep thresholds and report false splits, missed turns and endpoint delay.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://github.com/snakers4/silero-vad
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Voice activity detection estimates speech presence from audio. Hysteresis starts after N active frames and ends after M quiet frames to suppress brief noise and pauses. It is not semantic turn completion. Endpoint delay, pre-roll, echo and barge-in require explicit streaming state.
-
-### Predict before revealing the answer
-
-**Question:** 20ms frame, start3, end10. Confirmation delays? Can 120ms pause end turn?
-
-<details><summary>Worked answer</summary>
-
-Onset about40ms relative to first active-frame timestamp (three frames span60ms of audio); endpoint requires200ms quiet. 120ms gives6 frames, not enough. Long pause can still be a semantic continuation; ASR/dialogue policy can refine.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def segments(frames,onset,offset):
-    if type(onset) is not int or type(offset) is not int or onset<1 or offset<1:raise ValueError("invalid thresholds")
-    out=[];start=None;active=quiet=0;last=-1
-    for i,flag in enumerate(frames):
-        if flag not in (0,1):raise ValueError("invalid flag")
-        if flag:
-            active+=1;quiet=0;last=i
-            if start is None and active>=onset:start=i-onset+1
-        else:
-            active=0
-            if start is not None:
-                quiet+=1
-                if quiet>=offset:
-                    out.append((start,last+1));start=None;quiet=0
-    if start is not None:out.append((start,last+1))
-    return out
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `segments(frames, onset, offset)` in [exercise.py](exercise.py): it returns half-open `(start, end)` speech intervals, excluding the trailing silence that confirmed the ending.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 100-vad-turns
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 100-vad-turns --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: choose thresholds for a quiz game and for a dictation app on 20 ms frames, compute the endpoint delay for each, and defend the difference. The reference design is in the textbook, §12, Q4.
 
-Simulate ground-truth speech flags, false positives/negatives, pauses and playback overlap; sweep thresholds and report false starts, split/merge, missed turns and endpoint delay. Build barge-in state with cancellation and retained audio; true acoustic VAD/ASR requires separate recorded evaluation.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
+- Course capstone: [capstone](../../capstone/README.md)

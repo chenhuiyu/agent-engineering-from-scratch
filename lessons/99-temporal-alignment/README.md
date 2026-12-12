@@ -1,108 +1,60 @@
-# Multimodal timestamp alignment
+<!-- landing-page -->
+# Putting evidence on the same clock: temporal alignment
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../37-grounding/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Audio transcripts, image frames and event logs often have different sampling rates. For a half-open time window [start,end), assign evidence whose interval overlaps by max(0,min(end,b)−max(start,a)). Boundaries touching at a point do not overlap. This alignment assumes a shared calibrated clock; clock drift and uncertain timestamps need explicit treatment.
+**Level:** L5 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 37 and 98, especially grounding (Lesson 37) and stream latency (Lesson 98)
 
-![Multimodal timestamp alignment](../../docs/diagrams/mermaid/99-temporal-alignment-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a window, an event interval, and their overlap are, and why a touching boundary shares zero seconds.
+- How results sort by overlap with ties by key, and why deterministic output is a contract.
+- Why overlap is not relevance, and why a timestamp is not a clock.
+- How a one-second clock offset can turn a true non-overlap into an apparent overlap.
+- What IoU and coverage each measure, and how they differ from the sum of overlaps.
+- What widening a window by a tolerance costs, and why the price depends on the window length.
+- When to compare spans, when to compare points, and when to widen a span.
+- How to test an alignment without any recordings: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Aligned clocks"] -->
-    B["Time window"] -->
-    C["Interval intersection"] -->
-    D["Evidence ranking"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain windows, event intervals, and overlap, and compute an overlap by hand.
+- [ ] I can derive the chapter's key formula from the definitions.
+- [ ] I can trace the clock-offset example and say why the formula cannot detect it.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Window [2,5), evidence [1,3) overlaps 1, [5,7) overlaps 0.
+## Run the lab
 
-## 3. Hands-on lab
-
-align(window,events) with events=(id,start,end); return positive-overlap (id,duration) sorted by decreasing overlap then ID.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 99-temporal-alignment --exercise
-python scripts/check.py 99-temporal-alignment
-```
-
-## 4. Ablation and research assignment
-
-Inject clock offsets and jitter; measure evidence alignment recall and downstream citation errors across tolerance settings.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2103.00020
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Multimodal streams need shared time origin and scale. Intervals use explicit boundary semantics; overlap IoU measures temporal coincidence, not semantic correctness. Audio/video clocks may have offset, drift and jitter. Preserve source ranges and alignment uncertainty.
-
-### Predict before revealing the answer
-
-**Question:** A=[2,5), B=[1,3), C=[5,7). Overlap and IoU for A/B and A/C?
-
-<details><summary>Worked answer</summary>
-
-A/B overlap1, union4, IoU .25; A/C touch only, overlap0, IoU0. Clock offset can make apparent overlap without real coincidence. Align clocks before matching and define tolerance.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def align(window,events):
-    import math
-    start,end=window
-    if not all(math.isfinite(x) for x in (start,end)) or end<=start:raise ValueError("invalid window")
-    out=[]
-    for key,a,b in events:
-        if not all(math.isfinite(x) for x in (a,b)) or b<=a:raise ValueError("invalid event")
-        overlap=min(end,b)-max(start,a)
-        if overlap>0:out.append((key,overlap))
-    return sorted(out,key=lambda x:(-x[1],x[0]))
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `align(window, events)` in [exercise.py](exercise.py): it returns `(key, overlap)` pairs with positive overlap, sorted by overlap descending, then key ascending.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 99-temporal-alignment
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 99-temporal-alignment --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: take the worked window and events, widen the window by a tolerance of 1 second on both sides, and report which events newly appear and what fraction of the widened window lies outside the original question. The reference design is in the textbook, §12, Q4.
 
-Simulate true audio/video events with offsets/drift/jitter; compare nearest-frame, interval overlap and tolerance expansion. Report event precision/recall, time error and wrong-source citations. Test exact boundaries and duplicate modalities, separate temporal and semantic labels.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
