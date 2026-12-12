@@ -2,7 +2,7 @@
 import importlib.util,json,platform
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-IDS=["02-http-pagination","06-agent-loop","08-context-engineering","33-paired-evals","49-ppo-objective","51-grpo-advantages","54-online-attention","57-speculative-sampling"]
+IDS=["02-http-pagination","05-tool-calling","06-agent-loop","08-context-engineering","09-rag-retrieval","10-memory","13-harness","33-paired-evals","49-ppo-objective","51-grpo-advantages","54-online-attention","57-speculative-sampling"]
 def main():
     report={"scope":"deterministic synthetic teaching experiments, not live model or GPU results",
             "python":platform.python_version(),"experiments":{}}
