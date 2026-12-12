@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 90-c
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** A→B,B→C,C→B,D independent. Change C. Impact set?
+
+<details><summary>Reference answer</summary>
+
+{A,B,C}; B/C form SCC. D unaffected under modeled graph. A comment-only change still selects affected nodes, illustrating conservative overapproximation. Missing dynamic edge can cause false negatives.
+
+</details>
+
+**Reference research design**
+
+Implement reverse reachability and SCC condensation, test cycles, multiple changes and missing modules. Compare direct vs transitive vs coverage-assisted tests on seeded regressions, report missed failures and extra tests. Retain full release regression and document unknown dependencies.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -97,3 +97,58 @@ graph LR
 
 - [MCP specification](https://modelcontextprotocol.io/specification)
 - [JSON-RPC 2.0](https://www.jsonrpc.org/specification)
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+协议标准化客户端服务端交互。JSON-RPC 区分请求、响应、错误、通知；MCP 还含初始化、能力协商、工具/资源及传输；玩具信封非完整客户端。工具输出作为数据，独立校验服务端权限。
+
+### 先预测，再看答案
+
+**问题：** 两个请求 ID10/11，响应11先到。可用它完成请求10吗？
+
+<details><summary>完整参考解析</summary>
+
+不可。按 ID 关联待处理请求非到达顺序；通知契约无响应 ID。未知重复 ID 不应用到别请求。超时取消清待处理状态。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def request(req_id,method,params=None):
+    out = {"jsonrpc":"2.0","id":req_id,"method":method}
+    if params is not None: out["params"] = params
+    return out
+
+def result(response,req_id):
+    if not isinstance(response,dict) or response.get("jsonrpc") != "2.0" or "id" not in response or type(response["id"]) != type(req_id) or response["id"] != req_id or "error" in response or "result" not in response:
+        raise ValueError("invalid RPC response")
+    return response["result"]
+```
+
+</details>
+
+```bash
+python scripts/check.py 11-mcp
+python scripts/check.py 11-mcp --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+假传输乱序重复延迟响应；校验 result/error 恰一、版本和 ID。加入初始化/能力状态，防协商前调工具。测超时清理未知响应；真实 MCP 需规范传输和认证非样例。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

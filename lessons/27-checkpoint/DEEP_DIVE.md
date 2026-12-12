@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 27-c
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Checkpoint says step 3 pending; remote effect succeeded but response was lost. Restart can only see pending. Should it issue a new ID?
+
+<details><summary>Reference answer</summary>
+
+No. Reconcile by original ID; if the service supports deduplication, retry with the same identity and parameters. Otherwise return unknown. A local checkpoint and remote state are two separate consistency domains.
+
+</details>
+
+**Reference research design**
+
+Use a real temporary SQLite database or atomic replace with fsync appropriate to platform; inject process exits around writes and reload in a fresh process. Validate schema version, completed step monotonicity and pending operation identity. Compare replayed effects against fake receipts; report recovery and lost progress.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 66-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Three target probabilities [.5,.25,.1], mask [1,1,0]. Average NLL? What if all mask0?
+
+<details><summary>Reference answer</summary>
+
+(−ln.5−ln.25)/2≈1.03972. Third is excluded. All masked needs explicit defined skip/error, not divide by zero; for distributed training sum losses and valid counts globally before mean.
+
+</details>
+
+**Reference research design**
+
+Compare stable logsumexp NLL with naive probability logs for extreme logits; test mask, label shift and invalid index. Construct unequal sequence lengths and show token vs sequence averaging; reproduce summed losses/counts across simulated shards. Use held-out loss to evaluate, not one batch.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -127,3 +127,62 @@ Separate syntactic validity, task correctness, and authorization. If 98% of outp
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 04-llm-foundations` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook plots softmax probabilities at temperatures 0.7, 1.0 and 1.5 for one logit set, and the cost of 1,000 triage calls per model tier.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A tokenizer converts text to IDs; a model produces logits for the next token conditioned on the prefix. Softmax turns logits into a distribution, and a decoding algorithm chooses a token. Repeat until a stop condition. Structured output constrains the syntax, not the truth or authorization of the content; validation and tool execution remain outside the model.
+
+### Predict before revealing the answer
+
+**Question:** Logits [2,1] give what softmax probabilities? Does a valid JSON answer prove the returned order status?
+
+<details><summary>Worked answer</summary>
+
+Subtract 2: weights [1,e^-1]; probabilities approximately [.731,.269]. JSON only establishes that syntax parses; the value may be invented or unauthorized. Validate schema, fetch authoritative state and check evidence separately.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import json, math
+
+def parse_triage(text):
+    try:
+        obj = json.loads(text)
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid JSON") from exc
+    if not isinstance(obj, dict) or set(obj) != {"intent", "confidence"}:
+        raise ValueError("invalid schema")
+    v = obj["confidence"]
+    if obj["intent"] not in ("billing", "shipping", "other") or type(v) not in (int, float) or not 0 <= v <= 1:
+        raise ValueError("invalid values")
+    return obj
+```
+
+</details>
+
+```bash
+python scripts/check.py 04-llm-foundations
+python scripts/check.py 04-llm-foundations --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Construct fixtures for malformed JSON, valid shape but wrong value, duplicate keys and incomplete streaming arguments. Measure parsing, schema compliance and task correctness as separate denominators. A repair loop has a bounded budget; never execute partially generated JSON or use the model to grant permission.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

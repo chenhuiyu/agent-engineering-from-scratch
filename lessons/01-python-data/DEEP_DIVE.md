@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 01-p
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Why can changing a copied message change the original history? Given h=[{"role":"user","content":"a"}], h2=h[:], h2[0]["content"]="b", predict both.
+
+<details><summary>Reference answer</summary>
+
+Both now contain b because the nested dictionary is shared. A fresh validated record or deepcopy removes that alias, but copying alone is not a trust boundary. Test missing roles, unexpected keys, wrong types and a forged system role separately.
+
+</details>
+
+**Reference research design**
+
+Implement an immutable normalized message at ingress: validate the exact allowed role and content before constructing a new record, cap input bytes before decoding JSON, and keep external identity out of the record supplied by the model. Compare malformed-input rejection and valid-message round trips; reject the entire invalid record rather than silently turning it into policy.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

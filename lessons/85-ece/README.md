@@ -50,3 +50,59 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://arxiv.org/abs/1706.04599
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Expected calibration error bins predicted confidence and computes weighted absolute difference between mean confidence and accuracy. Binning choice changes estimate; coarse bins can cancel opposing errors. Finite-sample absolute deviations can be positive even under calibration. Brier and NLL provide complementary proper scores.
+
+### Predict before revealing the answer
+
+**Question:** p=[.4,.4,.6,.6], y=[1,1,0,0]. ECE with one bin vs two bins splitting .5?
+
+<details><summary>Worked answer</summary>
+
+One bin mean confidence=.5, accuracy=.5 →0. Two bins each absolute gap=.6, ECE=.6. A single coarse bin hides systematic under/overconfidence. ECE depends on sample size and binning.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def ece(rows,bins):
+    import math
+    rows=list(rows)
+    if type(bins) is not int or bins<1 or not rows:raise ValueError("invalid input")
+    groups=[[] for _ in range(bins)]
+    for p,y in rows:
+        if type(y) is not bool or not math.isfinite(p) or not 0<=p<=1:raise ValueError("invalid sample")
+        groups[min(int(p*bins),bins-1)].append((p,y))
+    summary=[(len(g),sum(p for p,_ in g)/len(g),sum(y for _,y in g)/len(g)) for g in groups if g]
+    return sum(n*abs(p-a) for n,p,a in summary)/len(rows),summary
+```
+
+</details>
+
+```bash
+python scripts/check.py 85-ece
+python scripts/check.py 85-ece --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Simulate calibrated Bernoulli labels and biased confidence, compare equal-width/equal-mass 5/10/20 bins with reliability curves, bootstrap intervals, Brier and NLL. Fit calibration on dev only and stratify by task. Handle empty bins and confidence endpoints.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

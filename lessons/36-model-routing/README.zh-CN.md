@@ -85,3 +85,53 @@ graph TD
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://developers.openai.com/cookbook/topic/agents
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+路由按任务特征约束选择模型或级联。便宜模型成功与升级行为合算才省期望成本。置信非真值；阈值需留出校准、高风险护栏。
+
+### 先预测，再看答案
+
+**问题：** 便宜成本1、贵5，便宜后30%升级。期望级联成本？与直贵比。
+
+<details><summary>完整参考解析</summary>
+
+1+.3*5=2.5 vs5，假每题先便宜升级加成本。不代表质量，错误不升级可降成功；升级题延迟含两阶段。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def frontier(options):
+    def dominates(a,b):
+        return a['quality']>=b['quality'] and a['cost']<=b['cost'] and a['latency']<=b['latency'] and (a['quality']>b['quality'] or a['cost']<b['cost'] or a['latency']<b['latency'])
+    return sorted(a['id'] for a in options if not any(dominates(b,a) for b in options))
+```
+
+</details>
+
+```bash
+python scripts/check.py 36-model-routing
+python scripts/check.py 36-model-routing --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+冻结任务及两模型结果、风险特征校准。验证扫阈值，比成本质量 Pareto/p95，保安全类别覆盖。留出报便宜误接受、升级率、真结果；不以 Test 标签路由。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

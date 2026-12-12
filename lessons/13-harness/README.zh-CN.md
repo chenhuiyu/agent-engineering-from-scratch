@@ -99,3 +99,61 @@ graph TD
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 13-harness` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出每步的重试次数，以及一次模拟崩溃前后的检查点/恢复时间线。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Harness 管模型外围：状态、检查点、工具、重试、权限、终止。幂等为重复同逻辑操作不重复效果。事务原子提交本地态；外部服务独立提交界。未知效果需对账。
+
+### 先预测，再看答案
+
+**问题：** 余额0，apply(op1,10)、apply(op1,10)、apply(op2,5)、apply(op1,20)，发生什么？
+
+<details><summary>完整参考解析</summary>
+
+余额10、10、15，最后冲突且15不变。原 lab 重复返回当前余额，经过其他操作后未必是原回执。生产回执重放需存原结果。键绑定参数。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def apply(db, op_id, delta):
+    with db:
+        db.execute("CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, delta INTEGER NOT NULL)")
+        db.execute("CREATE TABLE IF NOT EXISTS balance(id INTEGER PRIMARY KEY, points INTEGER NOT NULL)")
+        db.execute("INSERT OR IGNORE INTO balance VALUES(1,0)")
+        cur = db.execute("INSERT OR IGNORE INTO operations VALUES(?,?)",(op_id,delta))
+        if cur.rowcount == 1:
+            db.execute("UPDATE balance SET points=points+? WHERE id=1",(delta,))
+        else:
+            prior = db.execute("SELECT delta FROM operations WHERE id=?",(op_id,)).fetchone()[0]
+            if prior != delta: raise ValueError("idempotency conflict")
+        return db.execute("SELECT points FROM balance WHERE id=1").fetchone()[0]
+```
+
+</details>
+
+```bash
+python scripts/check.py 13-harness
+python scripts/check.py 13-harness --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+外调前持久意图、稳定键、效果边界原子去重。Outbox 与业务事务记录发信意图；Worker 可重复投递，消费者持久去重。测效果/确认前后崩溃。远端无查/幂等则未知不盲重试。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

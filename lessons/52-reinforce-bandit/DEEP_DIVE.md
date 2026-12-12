@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 52-r
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Bernoulli action a∈{0,1}, p=.25, reward=a, logit θ. What is exact expected reward gradient?
+
+<details><summary>Reference answer</summary>
+
+E[r(a−p)]=p(1−p)=.1875. a=1 contributes .25×.75, a=0 reward zero. For constant baseline b, E[b(a−p)]=0. Enumerating two actions gives a reference for sampled estimators.
+
+</details>
+
+**Reference research design**
+
+Freeze θ and reward table. Compare no baseline, constant and deliberately action-dependent baseline across seeds; estimate mean, bias, variance vs exact gradient. Then separately train with fixed learning rate and report return curves; training changes the policy and cannot be equated with frozen-policy variance.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

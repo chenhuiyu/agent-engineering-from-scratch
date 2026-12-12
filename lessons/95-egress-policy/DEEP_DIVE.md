@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 95-e
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Allowed origin https://api.example.com. Is https://api.example.com.evil.test allowed? What about redirect to another origin?
+
+<details><summary>Reference answer</summary>
+
+Neither automatically. Exact host differs, redirect requires independent authorization. Reject credentials and ambiguous syntax by declared contract; connection enforcement must account for resolved destination. Test only synthetic/local fixtures.
+
+</details>
+
+**Reference research design**
+
+Use pure URL parser fixtures for scheme/host/port, malformed input and redirects. Mock resolver and connection policy; compare syntax-only vs connection-enforced decisions on synthetic addresses. Do not make actual internal probes; document network proxy and redirect revalidation.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

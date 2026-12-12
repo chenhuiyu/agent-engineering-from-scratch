@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 44-t
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** 1000 requests:100 failures sampled always, 900 successes sampled at .1. Expected sample has 100 failures and90 successes. Is failure rate 52.6%?
+
+<details><summary>Reference answer</summary>
+
+No. In expectation inverse weights give failed total100, success total900, true fraction10%. The ratio of estimated totals is not exactly unbiased in finite samples; report uncertainty. Known positive probabilities and population definition are essential.
+
+</details>
+
+**Reference research design**
+
+Simulate uniform and failure-biased inclusion with fixed seed. Compare naive fraction, weighted totals/ratio and ground truth over repeated trials; report bias and variance, extreme small π and zero-inclusion limitations. Keep privacy filtering separate from sampling.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -291,3 +291,63 @@ For a horizon H with independent per-step success p, success of all steps is p^H
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 06-agent-loop` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook draws the agent-loop step timeline and the token-budget consumption per step.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+The model proposes an action, the runtime validates it, tools produce observations, and a bounded loop selects the next decision. State is task/history/budget/status; a final proposal terminates tool execution but does not prove environmental success. Keep actual state and authorization external to generated reasoning.
+
+### Predict before revealing the answer
+
+**Question:** Three polls produce pending,pending,ready. Why is detecting repeated action names wrong, and what limitation remains if pairs are used?
+
+<details><summary>Worked answer</summary>
+
+Action-only stops early despite a changing future observation. Pair-based threshold three tolerates two pending observations but falsely stops three-pending-then-ready. It is a progress heuristic, not a proof. A hard step/deadline budget is still necessary.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import copy
+
+def run(model, tool, max_steps=5):
+    events = []
+    for _ in range(max_steps):
+        action = model(copy.deepcopy(events))
+        if not isinstance(action, dict): raise RuntimeError("invalid action")
+        if set(action) == {"final"} and isinstance(action["final"], str):
+            return action["final"], events
+        if set(action) != {"tool", "args"} or not isinstance(action["tool"], str) or not isinstance(action["args"], dict):
+            raise RuntimeError("invalid action")
+        result = tool(action["tool"], action["args"])
+        events.append({"action": action, "result": result})
+    raise RuntimeError("step budget exhausted")
+```
+
+</details>
+
+```bash
+python scripts/check.py 06-agent-loop
+python scripts/check.py 06-agent-loop --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use a frozen set of fast success, slow success, permanent pending and tool failure fixtures. Compare budget-only, action-only and progress-aware loops with the same budget. Report true state success, false stops and calls; classify unknown side effects and reconcile rather than blindly retry.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

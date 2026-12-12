@@ -82,3 +82,56 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://developers.openai.com/api/docs/guides/agent-evals
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Compare versions on identical tasks. Define per-task difference d=new−old; the mean is the marginal improvement. Pairing preserves shared difficulty. Resample whole pairs with replacement to estimate uncertainty; if tasks share a user or source, resample independent clusters. A confidence interval is not proof of equivalence.
+
+### Predict before revealing the answer
+
+**Question:** 100 tasks: both correct77, only old3, only new5, both fail15. Compute delta and explain significance.
+
+<details><summary>Worked answer</summary>
+
+Old=.80,new=.82, delta=.02; three regressions and five wins. McNemar exact two-sided for 8 discordances and minority3 is 2*(1+8+28+56)/256≈.727. This small paired effect is uncertain; do not call it significant or equivalent.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math,random
+def bootstrap(base,candidate,draws=1000,seed=0):
+    if not base or len(base)!=len(candidate) or draws<1 or any(v not in (0,1) for v in [*base,*candidate]): raise ValueError('samples')
+    d=[b-a for a,b in zip(base,candidate)]; n=len(d); rng=random.Random(seed)
+    samples=sorted(sum(rng.choice(d) for _ in range(n))/n for _ in range(draws))
+    q=lambda p:samples[max(0,math.ceil(p*draws)-1)]
+    return sum(d)/n,(q(.025),q(.975))
+```
+
+</details>
+
+```bash
+python scripts/check.py 33-paired-evals
+python scripts/check.py 33-paired-evals --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use per-pair d for bootstrap, compare independent resampling only as a deliberately mismatched baseline. Freeze minimum practical effect, use clustered resampling if needed; compare CI and exact binary test, report wins/losses and safety regressions, not just p-value. Keep test holdout untouched during tuning.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

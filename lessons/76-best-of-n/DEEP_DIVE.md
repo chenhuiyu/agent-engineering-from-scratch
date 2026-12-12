@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 76-b
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Independent candidate success .3, N=4. Oracle success? If verifier always chooses first?
+
+<details><summary>Reference answer</summary>
+
+Oracle 1−.7⁴=.7599; first selection=.3. The gap .4599 is not automatically recoverable by a learned verifier. Correlated completions invalidate independent formula.
+
+</details>
+
+**Reference research design**
+
+Simulate labels and verifier score=quality+noise; sweep N/noise and compare first/random/best/majority/oracle under equal generation. Report selected accuracy, oracle regret, tokens and scoring overhead; freeze verifier on dev. Audit high-score false positives.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

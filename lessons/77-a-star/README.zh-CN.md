@@ -50,3 +50,63 @@ python scripts/check.py 77-a-star
 ## 6. 延伸阅读
 
 - https://en.wikipedia.org/wiki/A*_search_algorithm
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+A* 按 f=g+h 搜图：已知路成本+估剩。非负边，可采纳 h 不高估；不一致 h 可能需改进重开。一致支持简闭集；忽略陈旧堆项。
+
+### 先预测，再看答案
+
+**问题：** S→A4、S→B1、B→A1、A→G1，最优？h(B)=100、h(A)=0？
+
+<details><summary>完整参考解析</summary>
+
+S-B-A-G 成本3；高估可先弹经 A 的 G 成本5，失最优。h0 为 Dijkstra。弹 Goal 最优依假设及需时重开。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def astar(graph,start,goal,heuristic):
+    import heapq,itertools,math
+    if any(w<0 or not math.isfinite(w) for edges in graph.values() for _,w in edges):raise ValueError("invalid edge")
+    if heuristic.get(goal,0)!=0 or any(not math.isfinite(h) for h in heuristic.values()):raise ValueError("invalid heuristic")
+    seq=itertools.count();best={start:0};heap=[(heuristic.get(start,0),next(seq),0,(start,))]
+    while heap:
+        _,_,g,path=heapq.heappop(heap);u=path[-1]
+        if g!=best[u]:continue
+        if u==goal:return g,path
+        for v,w in graph.get(u,()):
+            n=g+w
+            if n<best.get(v,math.inf):
+                best[v]=n;heapq.heappush(heap,(n+heuristic.get(v,0),next(seq),n,path+(v,)))
+    return None
+```
+
+</details>
+
+```bash
+python scripts/check.py 77-a-star
+python scripts/check.py 77-a-star --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+带权格 Dijkstra oracle，比零、可采 Manhattan、高估。报扩展堆峰最优差；测不可达陈旧项改进重开。此实现拒负边。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

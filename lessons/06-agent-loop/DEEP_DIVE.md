@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 06-a
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Three polls produce pending,pending,ready. Why is detecting repeated action names wrong, and what limitation remains if pairs are used?
+
+<details><summary>Reference answer</summary>
+
+Action-only stops early despite a changing future observation. Pair-based threshold three tolerates two pending observations but falsely stops three-pending-then-ready. It is a progress heuristic, not a proof. A hard step/deadline budget is still necessary.
+
+</details>
+
+**Reference research design**
+
+Use a frozen set of fast success, slow success, permanent pending and tool failure fixtures. Compare budget-only, action-only and progress-aware loops with the same budget. Report true state success, false stops and calls; classify unknown side effects and reconcile rather than blindly retry.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

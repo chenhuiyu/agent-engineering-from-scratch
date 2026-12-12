@@ -50,3 +50,64 @@ python scripts/check.py 59-ast-index
 ## 6. 一手阅读
 
 - https://docs.python.org/3/library/ast.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+AST 表解析结构非字符匹配，可按限定名及源 Span 索引 Python 函数类导入。AST 是语法非完整语义解析；动态定义、生成代码、运行导入仍不确定。
+
+### 先预测，再看答案
+
+**问题：** 文件 A.f/B.f 都叫 f，为何仅名字索引歧义？
+
+<details><summary>完整参考解析</summary>
+
+同非限定名；用 module/class/function 路径加文件行 Span。Scope 栈跟踪嵌套。语法错显式，非无符号；运行替换可改绑定。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def symbols(source):
+    import ast
+    out=[]
+    class Visitor(ast.NodeVisitor):
+        def __init__(self):self.scope=[]
+        def scoped(self,node):
+            self.scope.append(node.name)
+            out.append((".".join(self.scope),node.lineno,node.end_lineno))
+            self.generic_visit(node)
+            self.scope.pop()
+        visit_ClassDef=scoped
+        visit_FunctionDef=scoped
+        visit_AsyncFunctionDef=scoped
+    Visitor().visit(ast.parse(source))
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 59-ast-index
+python scripts/check.py 59-ast-index --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+样例包嵌套/async/重名/语法错，比 regex/AST 对标注精召，记解析错。按内容哈希缓存，增量文件及导入依赖。不执行不可信代码建索引。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

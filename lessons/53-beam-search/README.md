@@ -50,3 +50,58 @@ Pass tests, add one original counterexample, submit a hand derivation and reprod
 ## 6. Primary reading
 
 - https://arxiv.org/abs/2305.10601
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Beam search keeps a fixed number of partial sequences scored by accumulated log probability. It is approximate search: a prefix with low probability may later lead to the best complete sequence. EOS, length normalization and completed hypothesis bookkeeping change selection. Greedy is beam width one.
+
+### Predict before revealing the answer
+
+**Question:** First token A=.6,B=.4. Best next completion under A=.5, under B=1. Which whole sequence is best? What does greedy choose?
+
+<details><summary>Worked answer</summary>
+
+A path probability .3, B path .4. Greedy discards B at first token, misses global optimum. Width2 preserves both in this tiny example. Log scores add instead of multiplying; EOS sequences must not be extended.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def search(tree,start,width,depth):
+    if type(width) is not int or width<1 or type(depth) is not int or depth<0:
+        raise ValueError("invalid search budget")
+    beam=[(0,(start,))]
+    for _ in range(depth):
+        candidates=[(s+w,p+(v,)) for s,p in beam for v,w in tree.get(p[-1],[])]
+        beam=sorted(candidates,key=lambda x:(-x[0],x[1]))[:width]
+        if not beam:return None
+    return beam[0]
+```
+
+</details>
+
+```bash
+python scripts/check.py 53-beam-search
+python scripts/check.py 53-beam-search --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Generate finite probability trees with exact exhaustive oracle; sweep beam width and length penalty. Track complete-sequence probability, oracle gap, nodes expanded and memory, including EOS early and ties. Model decoding quality must be evaluated independently from sequence probability; beam search is not generally a sampler.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

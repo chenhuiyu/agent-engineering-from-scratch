@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 86-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** N100, old-only2, new-only8. Delta and exact two-sided p-value?
+
+<details><summary>Reference answer</summary>
+
+Delta=(8−2)/100=.06. Discordances10, p=2*(1+10+45)/1024≈.1094. No discordance gives p=1, not equivalence. Clustered pairs need group-aware inference.
+
+</details>
+
+**Reference research design**
+
+Enumerate exact binomial tails for small tables and compare implementation; simulate matched pairs with same marginal delta but different discordance, report effect and interval. Add clustered users and contrast naive vs cluster-aware uncertainty. Predefine minimum useful effect.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

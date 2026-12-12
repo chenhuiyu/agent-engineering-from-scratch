@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 49-p
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** ε=.2, r=1.5. Compute objective for A=2 and A=−2. Then for r=.5,A=−2.
+
+<details><summary>Reference answer</summary>
+
+Positive min(3,2.4)=2.4; negative min(−3,−2.4)=−3; r=.5 negative min(−1,−1.6)=−1.6. Multiply by negative A reverses inequality. An optimizer minimizing loss must negate the maximized surrogate.
+
+</details>
+
+**Reference research design**
+
+Plot signed objectives and finite-difference slopes away from kinks for ε=.1/.2/.4. Freeze old log-probabilities and mask invalid tokens. In a toy policy update record KL, return and clip fraction across epochs; value loss, entropy and rollout are separate. Component correctness is not full PPO training reproduction.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

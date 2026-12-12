@@ -50,3 +50,56 @@ python scripts/check.py 89-import-graph
 ## 6. 延伸阅读
 
 - https://docs.python.org/3/library/ast.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+静态 Import Graph 映源模块潜依赖。解析导入语法、包身份及相对层；from 可子模块/属性。动态导入运行替换静态不可全解，显式未解析。
+
+### 先预测，再看答案
+
+**问题：** pkg.sub.mod 中 from ..util import x 指？动态 variable 可仅语法解析？
+
+<details><summary>完整参考解析</summary>
+
+常规布局 pkg.util.x，x 可属性；动态变量一般不能静态定，标未知；不按工作目录推。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def imports(source):
+    import ast
+    out=set()
+    for n in ast.walk(ast.parse(source)):
+        if isinstance(n,ast.Import):out.update(a.name for a in n.names)
+        elif isinstance(n,ast.ImportFrom):out.add("."*n.level+(n.module or ""))
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 89-import-graph
+python scripts/check.py 89-import-graph --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+样例包相对、init、TYPE_CHECKING、环动态；比语法/解析图与标注；仅可信样例运行对照。报未解析假边、增量成本包歧义。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

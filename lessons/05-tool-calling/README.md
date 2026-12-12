@@ -268,3 +268,55 @@ graph TD
 ## Advanced engineering analysis
 
 A typed schema is a protocol contract, not a capability grant. Model-generated tenant IDs are untrusted. A production executor should bind authenticated identity outside arguments and record a correlation ID across call and result.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Tool descriptions help model selection, input schemas validate shape, and trusted policy decides authority. A runtime dispatches only registered functions and never treats a generated name as arbitrary code. Distinguish absent and zero-valued records; business constraints and read/write scope are independent of input validity.
+
+### Predict before revealing the answer
+
+**Question:** An actor A proposes a well-formed read of order B1 owned by B. Should execution occur?
+
+<details><summary>Worked answer</summary>
+
+No. Schema validity is necessary but not sufficient. A protected read requires trusted actor/resource authorization; return a stable denial without leaking details. A synthetic schema-only baseline can demonstrate the failure without real data.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def dispatch(name, args, catalog):
+    if name != "lookup_stock": return {"ok": False, "error": "unknown_tool"}
+    if not isinstance(args, dict) or set(args) != {"sku"} or not isinstance(args["sku"], str) or not args["sku"]:
+        return {"ok": False, "error": "invalid_args"}
+    if args["sku"] not in catalog: return {"ok": False, "error": "not_found"}
+    return {"ok": True, "stock": catalog[args["sku"]]}
+```
+
+</details>
+
+```bash
+python scripts/check.py 05-tool-calling
+python scripts/check.py 05-tool-calling --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Compare shape-only and scoped dispatch on identical allowed and forbidden fixtures; include extra fields, forged actor, unknown tool and zero inventory. Report allowed-task success and unauthorized effects separately; never use aggregate accuracy to hide a security error. Mutations require separate parameter-bound approval and idempotency.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

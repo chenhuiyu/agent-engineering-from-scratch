@@ -87,3 +87,62 @@ graph LR
 - https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data
 
 阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+随机行拆可泄露关联任务。按用户、文档、仓库或相似连通簇分整组；未来部署可时间留出。去重可漏改写。选模前冻结 Test。
+
+### 先预测，再看答案
+
+**问题：** 三改写同源，两 Train 一 Test，为何分虚高？
+
+<details><summary>完整参考解析</summary>
+
+模型记源特定答案非泛化。三者整组；相似链 A~B~C 连通分量同侧。拆后监控簇大小和任务分布。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def split(rows, seed, test_fraction):
+    import hashlib, json, math
+    if not isinstance(seed,str) or not math.isfinite(test_fraction) or not 0 < test_fraction < 1:
+        raise ValueError("invalid split parameters")
+    train,test=[],[]
+    for row in rows:
+        group,_ = row
+        if not isinstance(group,str) or not group:
+            raise ValueError("invalid group")
+        key=json.dumps([seed,group],ensure_ascii=False,separators=(",",":")).encode()
+        bucket=int.from_bytes(hashlib.sha256(key).digest()[:8],"big")/2**64
+        (test if bucket < test_fraction else train).append(row)
+    return train,test
+```
+
+</details>
+
+```bash
+python scripts/check.py 46-grouped-eval-splits
+python scripts/check.py 46-grouped-eval-splits --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+造重复改写簇，记忆基线比行随机、整簇、时间。验无跨界、冻结 IDs/版本。报组数、类平衡、时间范围和表现。巨型簇使拆不可行则改语料或说明局限。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

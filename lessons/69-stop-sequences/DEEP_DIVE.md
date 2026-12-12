@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 69-s
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Stop="END", chunks ["abE","N","Dtail"]. What should user see?
+
+<details><summary>Reference answer</summary>
+
+Only "ab". Buffer E then EN rather than emitting them; complete END triggers stop and tail is discarded. On normal EOF without match flush buffered safe suffix; on incomplete transport failure expose incomplete state per protocol.
+
+</details>
+
+**Reference research design**
+
+Test every split position, multiple overlapping delimiters, UTF-8 boundaries and empty/invalid stop strings. Compare full concatenation oracle to incremental output, assert no delimiter leakage and bounded buffer. Test cancellation and EOS separately; matching text is not a tool authorization rule.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

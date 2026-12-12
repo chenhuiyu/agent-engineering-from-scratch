@@ -90,3 +90,55 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://www.anthropic.com/engineering
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Versioned facts separate a value from its lifecycle. An update needs a trusted revision or conflict rule; wall-clock arrival order may differ from causal order. Tombstones prevent stale records resurrecting after deletion. Version filters precede relevance ranking; history can be useful for historical questions if explicitly authorized.
+
+### Predict before revealing the answer
+
+**Question:** v1=en, v3=delete, then delayed v2=zh arrives. Should zh become current?
+
+<details><summary>Worked answer</summary>
+
+No. Compare revisions: v2<v3, so it is stale. Retain tombstone or equivalent durable deletion watermark; physical removal without metadata permits resurrection. A new valid v4 write is separate from stale replay.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def update(store,user,key,expected,value,source):
+    if not user or not key or not source: raise ValueError('provenance')
+    current=store.get((user,key),{'version':0})['version']
+    if expected!=current: raise ValueError('conflict')
+    store[(user,key)]={'version':current+1,'value':value,'source':source}
+    return current+1
+```
+
+</details>
+
+```bash
+python scripts/check.py 25-memory-versioning
+python scripts/check.py 25-memory-versioning --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Generate out-of-order updates, duplicates, deletion and re-creation. Compare arrival-last versus revision-aware reducer. Assert monotonic accepted revision per key, stale event cannot alter current view and historical queries follow explicit policy. For multiple writers define version authority or conflict resolution; do not trust arbitrary model timestamps.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

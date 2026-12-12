@@ -50,3 +50,56 @@ python scripts/check.py 98-stream-latency
 ## 6. 延伸阅读
 
 - https://docs.vllm.ai/en/latest/
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+TTFT 请求起至首发 token；ITL 相邻 token 间隔，按 token/请求均值权不同。吞吐 token/时间，Goodput 满 SLO 成功请求/时间。排队/prefill/decode/传输各贡献。
+
+### 先预测，再看答案
+
+**问题：** 起0，token 时刻[.5,.7,1.0]秒，TTFT/平均 ITL？
+
+<details><summary>完整参考解析</summary>
+
+TTFT .5s，间隔.2/.3均.25s；端到端3/s非 ITL 倒数因含 TTFT。单 token 无 ITL 观测。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def latency(start,times):
+    import math
+    times=list(times)
+    if not all(math.isfinite(x) for x in [start,*times]) or times and (times[0]<start or any(b<a for a,b in zip(times,times[1:]))):raise ValueError("invalid timestamps")
+    if not times:return None,None,None
+    elapsed=times[-1]-start
+    return times[0]-start,(times[-1]-times[0])/(len(times)-1) if len(times)>1 else None,len(times)/elapsed if elapsed>0 else None
+```
+
+</details>
+
+```bash
+python scripts/check.py 98-stream-latency
+python scripts/check.py 98-stream-latency --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+造混长度尖峰超时轨迹，报 TTFT p50/p95、token/请求 ITL、吞吐 Goodput 及排除空响应。同轨迹比调度；真引擎固定版本硬件并发同步测。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

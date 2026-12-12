@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 50-d
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Policy chosen/rejected logp −2,−3; reference −2.5,−3.5. β=.1. What is margin and loss?
+
+<details><summary>Reference answer</summary>
+
+Policy gap1, reference gap1, relative margin0. Loss −log sigmoid(0)=log2≈.6931. Raising both policy logp equally does not change this pairwise margin. Stable softplus avoids overflow for large negative logits.
+
+</details>
+
+**Reference research design**
+
+Verify analytic gradient of softplus(−βΔ) with finite differences, test β and extreme logits. Build length-balanced preference pairs; compare reference-free gap vs DPO margin on frozen examples and monitor held-out preference accuracy, length and KL. Do not infer alignment or training quality from one scalar loss.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

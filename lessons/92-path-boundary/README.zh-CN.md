@@ -50,3 +50,56 @@ python scripts/check.py 92-path-boundary
 ## 6. 延伸阅读
 
 - https://docs.python.org/3/library/pathlib.html#pathlib.Path.resolve
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+路径为组件非字符串前缀。解析符号链接比可信根祖先；词法包含不足。规范校验仍有检查使用竞态；真实沙箱需 OS 权限/挂载。
+
+### 先预测，再看答案
+
+**问题：** 根 /repo，候选 ../repo2/a 或 /repo/link 指外部，稳定 FS 稳健检查允？
+
+<details><summary>完整参考解析</summary>
+
+都不允，/repo2非后代，链接解析外部。读写独查；简单解析后还需抗竞态描述符或隔离。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def resolve_inside(root,relative):
+    from pathlib import Path
+    base=Path(root).resolve(strict=True);r=Path(relative)
+    if r.is_absolute():raise PermissionError("absolute path")
+    target=(base/r).resolve()
+    if not target.is_relative_to(base):raise PermissionError("outside root")
+    return target
+```
+
+</details>
+
+```bash
+python scripts/check.py 92-path-boundary
+python scripts/check.py 92-path-boundary --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+临时目录测兄弟相对链接缺文件，比前缀与规范祖先。仅受控样例模拟检查使用竞态；定义可信根读写政策平台限及 OS 沙箱。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

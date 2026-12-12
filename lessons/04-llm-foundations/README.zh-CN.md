@@ -103,3 +103,62 @@ graph TD
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 04-llm-foundations` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出同一组 logits 在温度 0.7、1.0、1.5 下的 softmax 概率，以及每 1,000 次分诊调用在不同模型档位的成本。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Tokenizer 将文字转 ID；模型按前缀给下 token logits。Softmax 转分布，解码算法选 token，反复直到停止。结构化输出约束语法不保证事实或授权；校验执行在模型外。
+
+### 先预测，再看答案
+
+**问题：** logits [2,1] 的 Softmax 概率是多少？合法 JSON 能证明订单状态吗？
+
+<details><summary>完整参考解析</summary>
+
+减2，权重 [1,e^-1]，概率约 [.731,.269]。JSON 仅可解析，值可虚构或越权。独立校验结构、查权威状态及证据。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import json, math
+
+def parse_triage(text):
+    try:
+        obj = json.loads(text)
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid JSON") from exc
+    if not isinstance(obj, dict) or set(obj) != {"intent", "confidence"}:
+        raise ValueError("invalid schema")
+    v = obj["confidence"]
+    if obj["intent"] not in ("billing", "shipping", "other") or type(v) not in (int, float) or not 0 <= v <= 1:
+        raise ValueError("invalid values")
+    return obj
+```
+
+</details>
+
+```bash
+python scripts/check.py 04-llm-foundations
+python scripts/check.py 04-llm-foundations --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+构造畸形 JSON、结构对值错、重复键及未完成流式参数。解析、Schema 合规、任务正确分报；修复循环有界，不执行半截 JSON 或由模型授权。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

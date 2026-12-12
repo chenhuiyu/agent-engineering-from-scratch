@@ -89,3 +89,57 @@ graph TD
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+检查点是持久进度记录非远端效果证明。原子写让本地态全有全无；崩溃可在提交前后。状态 Schema/版本和操作 ID 支持新进程恢复。未完成操作需显式 pending。
+
+### 先预测，再看答案
+
+**问题：** 检查点第3步 pending，远端成功但响应丢，重启仅见 pending。应发新 ID 吗？
+
+<details><summary>完整参考解析</summary>
+
+否。按原 ID 对账；服务支持去重才同身份同参数重试，否则未知。本地检查点与远端态为两一致域。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import copy
+def execute(steps,state):
+    names=[n for n,_ in steps]
+    if len(set(names))!=len(names): raise ValueError('duplicate step')
+    if list(state)!=names[:len(state)]: raise ValueError('invalid checkpoint prefix')
+    for name,fn in steps:
+        if name not in state: state[name]=fn(copy.deepcopy(state))
+    return copy.deepcopy(state)
+```
+
+</details>
+
+```bash
+python scripts/check.py 27-checkpoint
+python scripts/check.py 27-checkpoint --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+临时 SQLite 或适合平台的原子替换/fsync，写前后注入进程退出，fresh 进程加载。验 Schema 版本、完成步单调和 pending 身份。对假回执比较重放效果，报恢复和丢进度。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

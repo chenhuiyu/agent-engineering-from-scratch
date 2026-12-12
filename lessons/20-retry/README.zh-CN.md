@@ -90,3 +90,55 @@ graph TD
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+重试用额外时间负载换恢复概率。指数退避拉开尝试，Jitter 去同步。所有尝试共享端到端 deadline。仅分类瞬态失败重试；歧义写需幂等/对账。
+
+### 先预测，再看答案
+
+**问题：** 基延迟 .1s，上限 .5s，指数倍增。前四上限？.4s 等待前剩 .15s？
+
+<details><summary>完整参考解析</summary>
+
+.1、.2、.4、.5秒。剩 .15s 不够 .4s；仅下一尝试可有效执行才截短，否则超时。Full Jitter 在0到上限均匀抽。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import math
+def delay(attempt,remaining,random01,base=.5,cap=8):
+    if type(attempt) is not int or attempt<0 or not all(map(math.isfinite,[remaining,random01,base,cap])) or not 0<=random01<=1 or base<=0 or cap<=0: raise ValueError('policy')
+    upper=cap if attempt>=max(0, math.log2(cap)-math.log2(base)) else min(cap,math.ldexp(base,attempt))
+    wait=upper*random01
+    return wait if remaining>wait else None
+```
+
+</details>
+
+```bash
+python scripts/check.py 20-retry
+python scripts/check.py 20-retry --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+种子 RNG 假时钟同步故障比固定、指数、Jitter。报尝试、总等待、成功、重试峰。服务提示受共享 deadline，限尝试，永久错不重试，写同幂等键。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

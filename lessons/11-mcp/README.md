@@ -121,3 +121,58 @@ graph LR
 ## Advanced engineering analysis
 
 JSON-RPC correlation permits out-of-order responses, so a concurrent client needs a pending-request map. Authentication, consent and tool-level authorization are separate from successful protocol negotiation.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A protocol standardizes interactions between a client and a server. JSON-RPC messages distinguish requests, responses, errors and notifications. MCP additionally defines initialization, capability negotiation, tools/resources and transports; a toy JSON-RPC envelope is not a complete MCP client. Treat tool output as data and verify server authority separately.
+
+### Predict before revealing the answer
+
+**Question:** Two requests have IDs 10 and 11; response 11 arrives first. Can the client complete request 10 using it?
+
+<details><summary>Worked answer</summary>
+
+No. Correlate response ID to pending request, not arrival order. A notification has no response ID by contract; unknown or duplicate IDs must not be applied to another request. Timeouts and cancellation require cleanup of pending state.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def request(req_id,method,params=None):
+    out = {"jsonrpc":"2.0","id":req_id,"method":method}
+    if params is not None: out["params"] = params
+    return out
+
+def result(response,req_id):
+    if not isinstance(response,dict) or response.get("jsonrpc") != "2.0" or "id" not in response or type(response["id"]) != type(req_id) or response["id"] != req_id or "error" in response or "result" not in response:
+        raise ValueError("invalid RPC response")
+    return response["result"]
+```
+
+</details>
+
+```bash
+python scripts/check.py 11-mcp
+python scripts/check.py 11-mcp --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use a fake transport to reorder, duplicate and delay replies; validate exactly one result/error branch, version and ID. Add initialization/capability state to prevent tool calls before negotiation. Evaluate timeout cleanup and unknown response IDs. A real MCP integration needs the specified transport and auth, not just this fixture.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

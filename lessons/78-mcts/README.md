@@ -50,3 +50,74 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://arxiv.org/abs/2310.04406
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Monte Carlo tree search estimates action values through repeated selection, expansion, rollout and backup. UCT adds an exploration bonus to empirical reward. Each backup updates the selected path; unvisited children need explicit handling. Stochastic or adversarial environments require appropriate transition and value perspective.
+
+### Predict before revealing the answer
+
+**Question:** Parent N=100, A mean .8,n90, B mean .6,n10. UCT bonus sqrt(2ln100/n), which selected?
+
+<details><summary>Worked answer</summary>
+
+A≈1.12, B≈1.56, so B. Lower empirical mean can be worth exploring. A deterministic terminal tree needs only one perspective; zero-sum adversarial backup must handle whose turn/value is represented.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def mcts(tree,rewards,root,steps,seed):
+    import math,random
+    from collections import defaultdict
+    if type(steps) is not int or steps<1 or not tree.get(root):raise ValueError("invalid budget/root")
+    rng=random.Random(seed);n=defaultdict(int);total=defaultdict(float)
+    for _ in range(steps):
+        path=[root];u=root
+        while tree.get(u):
+            children=tree[u];unseen=[v for v in children if n[tuple(path+[v])]==0]
+            if unseen:
+                u=rng.choice(unseen);path.append(u)
+                leaf=u;seen=set(path)
+                while tree.get(leaf):
+                    leaf=rng.choice(tree[leaf])
+                    if leaf in seen:raise ValueError("cycle")
+                    seen.add(leaf)
+                reward=rewards[leaf];break
+            u=max(children,key=lambda v:total[tuple(path+[v])]/n[tuple(path+[v])]+math.sqrt(2*math.log(n[tuple(path)])/n[tuple(path+[v])]))
+            if u in path:raise ValueError("cycle")
+            path.append(u)
+        else:reward=rewards[u]
+        if not 0<=reward<=1:raise ValueError("invalid reward")
+        for i in range(1,len(path)+1):
+            key=tuple(path[:i]);n[key]+=1;total[key]+=reward
+    return max(tree[root],key=lambda v:(n[(root,v)],total[(root,v)]))
+```
+
+</details>
+
+```bash
+python scripts/check.py 78-mcts
+python scripts/check.py 78-mcts --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Create deceptive finite trees with exact optimal terminal branch. Compare random rollout, greedy and UCT at equal simulated calls over seeds. Sweep exploration constant, report reward, oracle gap and visits. Add stochastic terminal rewards and distinguish planning simulation from actual model reasoning.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

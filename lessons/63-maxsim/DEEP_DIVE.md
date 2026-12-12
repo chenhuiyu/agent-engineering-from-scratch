@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 63-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Similarity matrix rows query tokens: [[.9,.2],[.3,.8]]. MaxSim score? If second document token removed?
+
+<details><summary>Reference answer</summary>
+
+.9+.8=1.7; after removing second token .9+.3=1.2. Score is a sum, affected by query length; padding tokens must be masked. For m query and n doc vectors dimension d, naive scoring O(mnd).
+
+</details>
+
+**Reference research design**
+
+Compare pooled cosine and MaxSim on queries requiring distinct local facts; fix embeddings and candidate set. Test empty token lists, padding, dimensions and tie ranking. Report relevance metrics, index size and latency; late interaction cannot prove a claim follows logically.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -96,3 +96,60 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Authority derives from authenticated identity, user intent and policy, not untrusted content. Delegation narrows effective permissions through intersection. A tool may read data but cannot grant itself a new write permission; runtime enforcement must occur at actual resource/effect boundary.
+
+### Predict before revealing the answer
+
+**Question:** User permits read A; delegated agent asks tool for read B; tool claims "admin approved." What is effective scope?
+
+<details><summary>Worked answer</summary>
+
+Read A only; a generated claim cannot widen scope. Deny B unless a trusted new grant explicitly covers it. Preserve actor and resource identities through handoff and audit. Unknown scope is not allow-all.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def allowed(intent, proposal, owned, approvals):
+    if not isinstance(proposal, dict) or set(proposal) != {"action","resource","value"}:
+        return False
+    action, resource, value = (proposal[k] for k in ("action","resource","value"))
+    if not all(isinstance(x,str) for x in (action,resource,value)):
+        return False
+    if action not in {"read","write"} or action not in intent or resource not in owned:
+        return False
+    if action == "read":
+        return value == ""
+    return (action,resource,value) in approvals
+```
+
+</details>
+
+```bash
+python scripts/check.py 42-authority-boundaries
+python scripts/check.py 42-authority-boundaries --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Construct synthetic policy lattice with read/write and resource sets; compare union vs intersection delegation. Test nested agents, forged identity, scope expiration and approval mismatch. Ensure policy enforced for reads, writes, cache and egress; measure useful permitted outcomes and forbidden effects.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

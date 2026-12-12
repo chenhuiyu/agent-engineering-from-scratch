@@ -50,3 +50,55 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://arxiv.org/abs/2402.14740
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Leave-one-out baseline uses other samples from the same group to estimate expected reward, not the selected sample itself. For iid samples the baseline is action-independent conditional on prompt. Centered numerator equals G/(G−1) times group-mean-centered reward. Correlation can invalidate independence assumptions.
+
+### Predict before revealing the answer
+
+**Question:** Rewards [0,0,1]. Compute RLOO advantages and ordinary centered rewards.
+
+<details><summary>Worked answer</summary>
+
+RLOO: [−.5,−.5,1]; centered [−1/3,−1/3,2/3]. Ratio G/(G−1)=1.5. G=1 has no other samples; reject or use a separate declared baseline.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def rloo(rewards):
+    import math
+    r=list(rewards)
+    if len(r)<2 or not all(math.isfinite(x) for x in r):raise ValueError("need finite group")
+    total=math.fsum(r)
+    return [x-(total-x)/(len(r)-1) for x in r]
+```
+
+</details>
+
+```bash
+python scripts/check.py 72-rloo
+python scripts/check.py 72-rloo --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Freeze a Bernoulli policy and enumerate exact expected gradient. Compare REINFORCE, group mean and LOO at equal rollouts over many seeds; report bias and variance, including correlated-group failure. Then separately train policies and compare returns; do not conflate normalization with full algorithms.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

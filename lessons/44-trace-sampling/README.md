@@ -90,3 +90,62 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://opentelemetry.io/docs/concepts/sampling/
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Sampling reduces telemetry volume but can bias estimates. Each event has inclusion probability π_i; inverse-probability weighting estimates a total Σ observed y_i/π_i when inclusion is known and positive. Adaptive error sampling changes observed proportions. Weighting corrects expectation under design assumptions, not missing instrumentation.
+
+### Predict before revealing the answer
+
+**Question:** 1000 requests:100 failures sampled always, 900 successes sampled at .1. Expected sample has 100 failures and90 successes. Is failure rate 52.6%?
+
+<details><summary>Worked answer</summary>
+
+No. In expectation inverse weights give failed total100, success total900, true fraction10%. The ratio of estimated totals is not exactly unbiased in finite samples; report uncertainty. Known positive probabilities and population definition are essential.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def estimate_error_rate(sample, population):
+    import math
+    if type(population) is not int or population <= 0:
+        raise ValueError("positive population required")
+    total, count = 0.0, 0
+    for error, p in sample:
+        if type(error) is not bool or not math.isfinite(p) or not 0 < p <= 1:
+            raise ValueError("invalid observation")
+        count += 1
+        total += int(error) / p
+    if count > population:
+        raise ValueError("sample exceeds population")
+    return total / population
+```
+
+</details>
+
+```bash
+python scripts/check.py 44-trace-sampling
+python scripts/check.py 44-trace-sampling --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Simulate uniform and failure-biased inclusion with fixed seed. Compare naive fraction, weighted totals/ratio and ground truth over repeated trials; report bias and variance, extreme small π and zero-inclusion limitations. Keep privacy filtering separate from sampling.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

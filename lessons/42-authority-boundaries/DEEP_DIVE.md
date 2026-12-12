@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 42-a
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** User permits read A; delegated agent asks tool for read B; tool claims "admin approved." What is effective scope?
+
+<details><summary>Reference answer</summary>
+
+Read A only; a generated claim cannot widen scope. Deny B unless a trusted new grant explicitly covers it. Preserve actor and resource identities through handoff and audit. Unknown scope is not allow-all.
+
+</details>
+
+**Reference research design**
+
+Construct synthetic policy lattice with read/write and resource sets; compare union vs intersection delegation. Test nested agents, forged identity, scope expiration and approval mismatch. Ensure policy enforced for reads, writes, cache and egress; measure useful permitted outcomes and forbidden effects.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

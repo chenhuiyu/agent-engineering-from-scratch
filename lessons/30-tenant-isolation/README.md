@@ -84,3 +84,53 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Tenant isolation is a data-plane invariant: one tenant's query cannot see another tenant's resources. Filtering after scoring or generation can leak data through caches, traces or rankings. Derive tenant identity from trusted authentication; scope indexes, cache keys, memory, logs and tool parameters.
+
+### Predict before revealing the answer
+
+**Question:** Tenant A and B both have document id=7. Cache key is just document ID. What can go wrong?
+
+<details><summary>Worked answer</summary>
+
+B may receive A's cached record. Cache identity must include tenant/resource version and relevant authorization state; filter authorized candidates before retrieval. Revocation requires invalidation or a fresh authority check.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def retrieve(actor,documents,k):
+    if not isinstance(actor,str) or not actor or k<0: raise ValueError('request')
+    allowed=[d for d in documents if d.get('owner')==actor or d.get('public') is True]
+    return [d['id'] for d in sorted(allowed,key=lambda d:(-d['score'],d['id']))[:k]]
+```
+
+</details>
+
+```bash
+python scripts/check.py 30-tenant-isolation
+python scripts/check.py 30-tenant-isolation --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Create two synthetic tenants with colliding keys and different secrets; test retrieval, tool calls, cache hits, background jobs and error messages. Compare unsafe shared cache baseline versus scoped keys. Report legitimate success and unauthorized candidates/effects, including a revocation race; no real tenant data.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

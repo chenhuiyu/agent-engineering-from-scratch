@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 97-d
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Root2s, retrieval takes1.4s, cleanup reserve .1s, child local cap1s. Timeout?
+
+<details><summary>Reference answer</summary>
+
+Remaining 2−1.4−.1=.5s, use .5s. Retry must share that remaining budget; reset1s violates root. If no remaining time stop before executing. Mutation canceled after send needs reconciliation.
+
+</details>
+
+**Reference research design**
+
+Fake clock nested sequential/parallel calls compare local timeouts and shared deadline. Record late-start work, total elapsed and premature timeouts. Inject late responses, cancellation and cleanup; classify ambiguous effects. Allocate subbudgets by expected duration and reserve terminal work.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

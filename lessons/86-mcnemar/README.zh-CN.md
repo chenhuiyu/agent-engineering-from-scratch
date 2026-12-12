@@ -50,3 +50,57 @@ python scripts/check.py 86-mcnemar
 ## 6. 延伸阅读
 
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+配对二元仅不一致区分边际成功。边际相同零假设、独立对时新独成功在不一致中 Binomial(n,.5)。McNemar 精确双尾；显著与实际重要不同。
+
+### 先预测，再看答案
+
+**问题：** N100、旧独2、新独8，差与精确双侧 p？
+
+<details><summary>完整参考解析</summary>
+
+差 .06，不一致10，p=2*(1+10+45)/1024≈.1094。零不一致 p1 非等价；聚类需组感知。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def mcnemar(old,new):
+    import math
+    if not old or len(old)!=len(new) or any(type(x) is not bool for x in [*old,*new]):raise ValueError("invalid paired outcomes")
+    b=sum(x and not y for x,y in zip(old,new));c=sum(y and not x for x,y in zip(old,new));n=b+c
+    if n>10000:raise ValueError("teaching limit")
+    if not n:return b,c,1.
+    tail=sum(math.comb(n,i) for i in range(min(b,c)+1))
+    return b,c,min(1.,(2*tail)/(2**n))
+```
+
+</details>
+
+```bash
+python scripts/check.py 86-mcnemar
+python scripts/check.py 86-mcnemar --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+小表穷举二项尾验实现；同边际差不同不一致模拟报效应区间。加用户簇比朴素/簇不确定，预定最小有用效应。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

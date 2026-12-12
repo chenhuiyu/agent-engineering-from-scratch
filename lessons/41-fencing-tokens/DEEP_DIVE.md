@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 41-f
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Worker A token7 pauses, B acquires8 and writes. A resumes and writes with7. What is required?
+
+<details><summary>Reference answer</summary>
+
+Resource remembers max accepted generation8 and rejects7. A lease expiry check in A alone is insufficient because its clock or scheduling may be stale. The check and effect must be atomic at resource boundary.
+
+</details>
+
+**Reference research design**
+
+Fake lock service issues increasing generations; interleave expiry, renewal, delayed writes and crash. Compare lease-only vs resource fencing, assert no stale write after newer generation. Include duplicate same-token operations with independent idempotency keys; document unsupported downstream resources.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

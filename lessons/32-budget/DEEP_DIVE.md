@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 32-b
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Remaining money 10, two workers each reserve6 simultaneously. What should happen?
+
+<details><summary>Reference answer</summary>
+
+At most one succeeds if reservation is atomic; remaining4 cannot fund second. Later settle actual usage, release unused reservation, record failures/overages rather than hiding them. Rejected work must not start.
+
+</details>
+
+**Reference research design**
+
+Compare check-then-run versus transactional reserve/settle in a fake ledger with interleaved workers. Assert conservation (spent+reserved+available=cap under no overage), nonnegative remaining and idempotent settlement. Include cancellation, crash and estimate error; enforce hard external limits where possible.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

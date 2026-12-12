@@ -87,3 +87,62 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Random row splits can leak related tasks across training and test. Group by user, document, repository or connected similarity components; split whole groups, or use temporal holdout for future deployment. Duplicate detection alone may miss paraphrases. Freeze test before model selection.
+
+### Predict before revealing the answer
+
+**Question:** Three paraphrases share one source, two are training and one test. Why inflated score?
+
+<details><summary>Worked answer</summary>
+
+Model may memorize source-specific answer rather than generalize. Assign all three to one group; if overlap relations chain A~B~C, connected components keep all together. Monitor group size imbalance and task distribution after split.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def split(rows, seed, test_fraction):
+    import hashlib, json, math
+    if not isinstance(seed,str) or not math.isfinite(test_fraction) or not 0 < test_fraction < 1:
+        raise ValueError("invalid split parameters")
+    train,test=[],[]
+    for row in rows:
+        group,_ = row
+        if not isinstance(group,str) or not group:
+            raise ValueError("invalid group")
+        key=json.dumps([seed,group],ensure_ascii=False,separators=(",",":")).encode()
+        bucket=int.from_bytes(hashlib.sha256(key).digest()[:8],"big")/2**64
+        (test if bucket < test_fraction else train).append(row)
+    return train,test
+```
+
+</details>
+
+```bash
+python scripts/check.py 46-grouped-eval-splits
+python scripts/check.py 46-grouped-eval-splits --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Construct duplicate/paraphrase groups, compare row-random, group and temporal splits with a memorizing baseline. Assert no group crosses boundaries; freeze IDs and version. Report group counts, class balance, time range and task performance. If giant components make split impossible, revise corpus or state limitation.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

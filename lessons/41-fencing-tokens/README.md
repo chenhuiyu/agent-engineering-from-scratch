@@ -96,3 +96,75 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://redis.io/docs/latest/reference/patterns/distributed-locks/
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A lease grants temporary access, but a paused worker can resume after expiry and still issue stale writes. A fencing token is a monotonically increasing ownership generation; the resource must reject writes from older tokens. Lock service alone cannot protect an unaware downstream resource.
+
+### Predict before revealing the answer
+
+**Question:** Worker A token7 pauses, B acquires8 and writes. A resumes and writes with7. What is required?
+
+<details><summary>Worked answer</summary>
+
+Resource remembers max accepted generation8 and rejects7. A lease expiry check in A alone is insufficient because its clock or scheduling may be stale. The check and effect must be atomic at resource boundary.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+class Lease:
+    def __init__(self):
+        self.token, self.until, self.last = 0, float("-inf"), float("-inf")
+
+    def acquire(self, now, ttl):
+        import math
+        if not math.isfinite(now) or not math.isfinite(ttl) or ttl <= 0 or now < self.last:
+            raise ValueError("invalid monotonic time or ttl")
+        if not math.isfinite(now + ttl):
+            raise ValueError("invalid expiry")
+        self.last = now
+        if now < self.until:
+            return None
+        self.token += 1
+        self.until = now + ttl
+        return self.token
+
+class Sink:
+    def __init__(self):
+        self.highest, self.value = 0, None
+
+    def write(self, token, value):
+        if type(token) is not int or token <= 0 or token < self.highest:
+            return False
+        self.highest, self.value = token, value
+        return True
+```
+
+</details>
+
+```bash
+python scripts/check.py 41-fencing-tokens
+python scripts/check.py 41-fencing-tokens --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Fake lock service issues increasing generations; interleave expiry, renewal, delayed writes and crash. Compare lease-only vs resource fencing, assert no stale write after newer generation. Include duplicate same-token operations with independent idempotency keys; document unsupported downstream resources.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

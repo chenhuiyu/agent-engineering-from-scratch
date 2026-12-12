@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 73-r
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Candidate A reward10 but wrong; B reward6 but correct. Best-of-N by reward chooses A. What did optimization improve?
+
+<details><summary>Reference answer</summary>
+
+Proxy score only, not actual correctness. Measure reward and independent task success jointly, stratify length/format and false-positive reward cases. A verifier trained on the same shortcut may share error.
+
+</details>
+
+**Reference research design**
+
+Create synthetic paired answers varying content and length independently. Compare reward rank and true labels, add adversarial-but-benign formatting cases. Report reward–quality correlations, high-reward false positives and selection regret; freeze independent verifier and holdout. Mitigate via better labels/constraints, not merely larger reward.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

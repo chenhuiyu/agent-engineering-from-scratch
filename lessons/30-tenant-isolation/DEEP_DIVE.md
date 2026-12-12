@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 30-t
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Tenant A and B both have document id=7. Cache key is just document ID. What can go wrong?
+
+<details><summary>Reference answer</summary>
+
+B may receive A's cached record. Cache identity must include tenant/resource version and relevant authorization state; filter authorized candidates before retrieval. Revocation requires invalidation or a fresh authority check.
+
+</details>
+
+**Reference research design**
+
+Create two synthetic tenants with colliding keys and different secrets; test retrieval, tool calls, cache hits, background jobs and error messages. Compare unsafe shared cache baseline versus scoped keys. Report legitimate success and unauthorized candidates/effects, including a revocation race; no real tenant data.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

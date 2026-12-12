@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 36-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Cheap model costs1, expensive costs5, 30% escalate after cheap attempt. Expected cascade cost? Compare direct expensive.
+
+<details><summary>Reference answer</summary>
+
+1+.3*5=2.5 vs5, assuming every task starts cheap and escalation cost additive. This says nothing about quality; false non-escalation may reduce success. Latency distribution also includes both stages for escalated tasks.
+
+</details>
+
+**Reference research design**
+
+Freeze tasks, measure cheap/expensive outputs and calibrated risk features. Sweep threshold on validation, compare cost-quality Pareto and p95, preserve safety class overrides. Report incorrect accepted cheap answers, escalation rate and actual task outcomes on heldout. Avoid using test labels to route.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

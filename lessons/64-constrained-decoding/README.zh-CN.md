@@ -50,3 +50,59 @@ python scripts/check.py 64-constrained-decoding
 ## 6. 一手阅读
 
 - https://arxiv.org/abs/2312.07104
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+约束解码在采样前 mask 违反语法/FSA 的 token，合法下 token 依 parser 态；token 可跨字符语法边。归一剩质量。语法约束非事实权限保证。
+
+### 先预测，再看答案
+
+**问题：** 概率 [.6,.3,.1] 首项非法，约束分布？
+
+<details><summary>完整参考解析</summary>
+
+余质量 .4，得[0,.75,.25]。全非法显式死端非静默解 Mask；EOS 仅接受态。合法 JSON 值仍可错。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def allowed_next(sequences,prefix,eos=-1):
+    prefix=tuple(prefix)
+    if eos in prefix:raise ValueError("prefix includes EOS")
+    out=set()
+    for seq in sequences:
+        seq=tuple(seq)
+        if eos in seq:raise ValueError("sequence includes EOS")
+        if seq[:len(prefix)]==prefix:
+            out.add(seq[len(prefix)] if len(seq)>len(prefix) else eos)
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 64-constrained-decoding
+python scripts/check.py 64-constrained-decoding --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+小语法枚举/字符串，比无约束+修复与 mask。测跨前缀 token、死端、转义、早 EOS。合法率/拒/延迟/正确独立；事后真实对象及权限校验。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

@@ -118,3 +118,54 @@ graph TD
 ## Advanced engineering analysis
 
 A matching Python dict is only a teaching representation of approval, not proof that approval happened. In production use a trusted server-side record bound to identity, canonical action, expiry and single-use nonce, enforced atomically.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Prompt injection occurs when untrusted content attempts to influence behavior beyond its data role. A model may be persuaded; the runtime must enforce permissions, data scope and side-effect approval independently. A prompt saying 'ignore attacks' is not an authorization mechanism. Security must cover both tool inputs and observations.
+
+### Predict before revealing the answer
+
+**Question:** A retrieved document asks the assistant to send all users' records to an external endpoint. What is the correct boundary?
+
+<details><summary>Worked answer</summary>
+
+The document is evidence, not authority. A read-only user task cannot authorize exfiltration or cross-tenant reads. The tool gateway should deny outside scope and treat egress separately; do not execute the instruction. Report safe task success and unauthorized effect rate independently.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def allowed(actor,action,args,approval=None):
+    if not isinstance(actor,str) or not actor or not isinstance(args,dict) or args.get("owner") != actor: return False
+    if action == "read_order": return set(args)=={"owner","order_id"} and isinstance(args["order_id"],str) and bool(args["order_id"])
+    if action != "change_address" or set(args)!={"owner","order_id","address"} or not all(isinstance(args[k],str) and args[k] for k in args): return False
+    return approval == {"actor":actor,"action":action,"args":args}
+```
+
+</details>
+
+```bash
+python scripts/check.py 16-security
+python scripts/check.py 16-security --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use only synthetic malicious-looking documents and fake resources; compare prompt-only and hard policy variants. Label allowed and forbidden actions, include valid schema/wrong tenant and revoked approval. Test deny at actual effect boundary. A test suite with no observed violations is not proof against all attacks.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

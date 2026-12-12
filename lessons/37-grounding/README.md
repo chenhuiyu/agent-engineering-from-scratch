@@ -87,3 +87,51 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://arxiv.org/abs/2005.11401
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Grounding asks whether a claim is supported by the cited evidence, not whether it sounds plausible. Break an answer into atomic factual claims; retain source span, version and scope. A citation can be real but irrelevant, stale or contradictory. Retrieval score is not entailment.
+
+### Predict before revealing the answer
+
+**Question:** Source says return window30 days; answer says 30 days and free shipping. Is the entire answer grounded?
+
+<details><summary>Worked answer</summary>
+
+Only first claim supported. The second needs evidence or removal/uncertainty. A single citation cannot cover unrelated claims. Evaluate supported claims/checked claims and necessary fact completeness separately.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def verify(claims,evidence):
+    return bool(claims) and all(i in evidence and isinstance(q,str) and bool(q.strip()) and q in evidence[i] for i,q in claims)
+```
+
+</details>
+
+```bash
+python scripts/check.py 37-grounding
+python scripts/check.py 37-grounding --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Create claims with direct support, missing evidence, negation, conflicting versions and correct-but-unsupported guesses. Map each claim to authorized spans. Compare citation-presence baseline and claim-level verifier; calibrate on human annotations and measure abstention, precision and coverage. Handle conflicts by authoritative version not recency alone.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

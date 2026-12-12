@@ -89,3 +89,57 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A checkpoint is a durable record of progress, not proof of remote side effects. An atomic write makes the local state all-or-nothing; a crash may occur before or after commit. State schema/version and operation IDs allow a new process to resume. Checkpointing an unfinished operation requires an explicit pending state.
+
+### Predict before revealing the answer
+
+**Question:** Checkpoint says step 3 pending; remote effect succeeded but response was lost. Restart can only see pending. Should it issue a new ID?
+
+<details><summary>Worked answer</summary>
+
+No. Reconcile by original ID; if the service supports deduplication, retry with the same identity and parameters. Otherwise return unknown. A local checkpoint and remote state are two separate consistency domains.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import copy
+def execute(steps,state):
+    names=[n for n,_ in steps]
+    if len(set(names))!=len(names): raise ValueError('duplicate step')
+    if list(state)!=names[:len(state)]: raise ValueError('invalid checkpoint prefix')
+    for name,fn in steps:
+        if name not in state: state[name]=fn(copy.deepcopy(state))
+    return copy.deepcopy(state)
+```
+
+</details>
+
+```bash
+python scripts/check.py 27-checkpoint
+python scripts/check.py 27-checkpoint --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use a real temporary SQLite database or atomic replace with fsync appropriate to platform; inject process exits around writes and reload in a fresh process. Validate schema version, completed step monotonicity and pending operation identity. Compare replayed effects against fake receipts; report recovery and lost progress.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

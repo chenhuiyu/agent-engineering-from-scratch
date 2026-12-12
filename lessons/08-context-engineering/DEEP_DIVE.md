@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 08-c
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Budget 10; A costs6,value12; B/C each cost5,value9. Which packing is best?
+
+<details><summary>Reference answer</summary>
+
+Ratio greedy chooses A (2 vs 1.8), leaves four units; exact chooses B+C for18. A one-dimensional DP must iterate capacities backward to avoid reusing items. Artificial utility is not measured answer accuracy.
+
+</details>
+
+**Reference research design**
+
+Subtract mandatory and output reserve; reject overflow. Compare priority greedy, ratio greedy and DP on fixed candidates. For complementary facts use a coverage or prerequisite-closure objective, check authorization for every selected dependency. Measure evidence coverage, answer correctness and token count separately.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

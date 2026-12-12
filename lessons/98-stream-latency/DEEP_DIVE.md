@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 98-s
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Start0, emitted token times [.5,.7,1.0] seconds. TTFT and mean ITL?
+
+<details><summary>Reference answer</summary>
+
+TTFT=.5s; gaps .2,.3, mean .25s. End-to-end 3 tokens in1s is 3 tokens/s but not reciprocal mean ITL because TTFT is included. A request with one token has no ITL observations.
+
+</details>
+
+**Reference research design**
+
+Generate timestamped traces with length mixture, bursts and timeouts; report p50/p95 TTFT, token/request ITL, throughput, goodput and excluded/empty responses. Compare scheduling at identical traces; real engine pins versions/hardware/concurrency and uses synchronized measurement.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

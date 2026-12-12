@@ -124,3 +124,60 @@ Cursor traversal is sequential because the next cursor depends on the last respo
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 02-http-pagination` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook charts pages fetched vs records collected over time and the exponential-backoff retry schedule.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+An HTTP API is a contract between programs, not a database cursor implementation. A page is a bounded response; a continuation token may be opaque and may exist even when no records are returned. Position-based offsets change when earlier records are inserted or removed. Keyset continuation can be stable relative to an order but does not freeze concurrent mutations. Distinguish retrying a read from retrying an effectful write.
+
+### Predict before revealing the answer
+
+**Question:** First page [10,20], then insert 5 at the front of [10,20,30,40]. What does offset=2 return, and what does keyset >20 return?
+
+<details><summary>Worked answer</summary>
+
+Offset returns [20,30], duplicating 20. Keyset returns [30,40], missing the late 5 relative to the final collection. Snapshot isolation would read the original four IDs. Cursor cycles require a set of seen tokens and a hard page limit; an empty page with a new token is not terminal.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def collect(fetch, max_pages=100):
+    cursor, seen, out = None, set(), []
+    for _ in range(max_pages):
+        if cursor in seen:
+            raise RuntimeError("cursor cycle")
+        seen.add(cursor)
+        items, cursor = fetch(cursor)
+        out.extend(items)
+        if cursor is None:
+            return out
+    raise RuntimeError("page limit")
+```
+
+</details>
+
+```bash
+python scripts/check.py 02-http-pagination
+python scripts/check.py 02-http-pagination --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use virtual time for two 429 responses followed by success. Parse valid Retry-After, wait at most the remaining global deadline, then retry the same cursor. 401/403 require separate credential/permission handling; do not loop blindly. Record attempts, page IDs, duplicate IDs and missing original/final IDs separately. Reconcile incremental updates using stable IDs and overlap, not an assumed page count.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

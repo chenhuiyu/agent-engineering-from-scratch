@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 29-a
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** A user approves transfer amount 10 to recipient X; model changes amount to20. Can original token be reused?
+
+<details><summary>Reference answer</summary>
+
+No. Canonical parameter digest changes; request a new approval. A reused token after consumption must be rejected or mapped to the same idempotent operation receipt, never a new effect. Expiry is checked using trusted time.
+
+</details>
+
+**Reference research design**
+
+Generate fake approvals and alter one binding at a time (actor, resource, args, expiry, operation). Compare unbound approval versus exact binding, assert only authorized effect. Use a transaction for concurrent consumption; model cancellation and uncertain external result separately. Log approval reference, not sensitive credentials.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

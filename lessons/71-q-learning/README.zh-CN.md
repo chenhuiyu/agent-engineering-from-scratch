@@ -50,3 +50,57 @@ python scripts/check.py 71-q-learning
 ## 6. 延伸阅读
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Q-learning 用观测奖和最佳下一动作估值更新 Q←Q+α[r+γ maxQnext−Q]。目标贪心行为可探索，Off-policy。表格收敛需访问/LR/平稳有限环境；函数近似改保证。
+
+### 先预测，再看答案
+
+**问题：** Q=2、奖1、next max4、γ.9、α.5，新 Q？终态呢？
+
+<details><summary>完整参考解析</summary>
+
+目标4.6，更新3.3；终态目标1、新 Q1.5。跨终态 Bootstrap 泄下 Episode 奖；探索影响覆盖。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def q_update(old,reward,next_values,done,alpha,gamma):
+    import math
+    if not 0<alpha<=1 or not 0<=gamma<=1 or not all(math.isfinite(x) for x in (old,reward)):
+        raise ValueError("invalid settings")
+    if not done and (not next_values or not all(math.isfinite(x) for x in next_values)):
+        raise ValueError("missing next values")
+    target=reward if done else reward+gamma*max(next_values)
+    return old+alpha*(target-old)
+```
+
+</details>
+
+```bash
+python scripts/check.py 71-q-learning
+python scripts/check.py 71-q-learning --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+小 Gridworld 价值迭代 oracle，扫 LR/ε-greedy/种子，记访问回报 Q误差、终态 mask 随机奖。探索与贪评独立，比固定衰减，不称神经 RL 泛收敛。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

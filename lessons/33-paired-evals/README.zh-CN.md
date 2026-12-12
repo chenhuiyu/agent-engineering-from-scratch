@@ -82,3 +82,56 @@ graph TD
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://developers.openai.com/api/docs/guides/agent-evals
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+同任务比版本，逐题差 d=new−old，均值为边际改善。配对保共享难度，有放回重采样整对估不确定；同用户/源按独立簇抽。区间非等价证明。
+
+### 先预测，再看答案
+
+**问题：** 100题同对77、旧独3、新独5、同错15。算差并解释显著性。
+
+<details><summary>完整参考解析</summary>
+
+旧.80新.82，差.02，退3胜5。McNemar 8 不一致、少数3双侧 2*(1+8+28+56)/256≈.727。小效应不确定，不能称显著或等价。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import math,random
+def bootstrap(base,candidate,draws=1000,seed=0):
+    if not base or len(base)!=len(candidate) or draws<1 or any(v not in (0,1) for v in [*base,*candidate]): raise ValueError('samples')
+    d=[b-a for a,b in zip(base,candidate)]; n=len(d); rng=random.Random(seed)
+    samples=sorted(sum(rng.choice(d) for _ in range(n))/n for _ in range(draws))
+    q=lambda p:samples[max(0,math.ceil(p*draws)-1)]
+    return sum(d)/n,(q(.025),q(.975))
+```
+
+</details>
+
+```bash
+python scripts/check.py 33-paired-evals
+python scripts/check.py 33-paired-evals --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+用逐对 d Bootstrap，独立抽仅作刻意错误基线。冻结最小实际效应，按需簇抽；比 CI 与精确二元检验，报胜负安全退步非仅 p。调参不碰 Test。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

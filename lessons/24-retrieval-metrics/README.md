@@ -92,3 +92,57 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://nlp.stanford.edu/IR-book/
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Retrieval metrics measure different goals. Recall@k counts how much relevant material is found; precision counts relevant fraction of returned items; reciprocal rank emphasizes first relevant; nDCG weights graded relevance by rank. For missing judgments distinguish unknown from irrelevant according to benchmark protocol.
+
+### Predict before revealing the answer
+
+**Question:** Relevant {A,C}, retrieved [X,A,B], k=3. Compute recall, precision and RR.
+
+<details><summary>Worked answer</summary>
+
+One hit: recall=1/2, precision=1/3, RR=1/2. For binary nDCG, DCG=1/log2(3), ideal=1+1/log2(3), ratio≈.3869. A high first-hit score cannot prove multi-hop evidence complete.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+def metrics(ids,relevant,k):
+    if k<=0 or any(type(v) is not int or v<0 for v in relevant.values()): raise ValueError('labels')
+    positives={i for i,v in relevant.items() if v>0}
+    if not positives: raise ValueError('empty ground truth')
+    ids=list(dict.fromkeys(ids))[:k]; gains=[relevant.get(i,0) for i in ids]
+    dcg=lambda g:sum((2**v-1)/math.log2(j+2) for j,v in enumerate(g))
+    return {'recall':len(set(ids)&positives)/len(positives),'rr':next((1/(j+1) for j,v in enumerate(gains) if v),0),'ndcg':dcg(gains)/dcg(sorted(relevant.values(),reverse=True)[:k])}
+```
+
+</details>
+
+```bash
+python scripts/check.py 24-retrieval-metrics
+python scripts/check.py 24-retrieval-metrics --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Compute metrics per query, then macro-average; define empty-qrels policy and deduplicate predictions before ranking. Test graded relevance, k=0, ties, no relevant item and duplicate IDs. Compare task answer accuracy separately, use paired uncertainty on same queries.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

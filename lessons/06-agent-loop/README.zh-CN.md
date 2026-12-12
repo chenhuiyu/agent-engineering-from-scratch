@@ -267,3 +267,63 @@ python scripts/check.py 06-agent-loop --exercise
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 06-agent-loop` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出智能体循环的步骤时间线，以及每步的 token 预算消耗。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+模型提议动作、运行时校验、工具产观察、有界循环选下一步。状态是任务/历史/预算/终态；Final 停工具却不证明环境成功。真实状态授权置于生成推理之外。
+
+### 先预测，再看答案
+
+**问题：** 三次轮询 pending,pending,ready。只检测动作重复为何错？检测动作观察对仍有何限制？
+
+<details><summary>完整参考解析</summary>
+
+仅动作在未来观察变化前误停。动作观察对阈值3容许两次 pending，却误停三次 pending 后 ready。是进展启发式非证明，仍需硬步数/deadline。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import copy
+
+def run(model, tool, max_steps=5):
+    events = []
+    for _ in range(max_steps):
+        action = model(copy.deepcopy(events))
+        if not isinstance(action, dict): raise RuntimeError("invalid action")
+        if set(action) == {"final"} and isinstance(action["final"], str):
+            return action["final"], events
+        if set(action) != {"tool", "args"} or not isinstance(action["tool"], str) or not isinstance(action["args"], dict):
+            raise RuntimeError("invalid action")
+        result = tool(action["tool"], action["args"])
+        events.append({"action": action, "result": result})
+    raise RuntimeError("step budget exhausted")
+```
+
+</details>
+
+```bash
+python scripts/check.py 06-agent-loop
+python scripts/check.py 06-agent-loop --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+冻结快成功、慢成功、永不就绪及工具失败样例。同预算比仅预算、仅动作、进展检测。报真终态成功、误停、调用；未知副作用对账不盲重试。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

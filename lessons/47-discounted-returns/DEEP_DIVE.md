@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 47-d
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Rewards [1,0,2], γ=.5. Compute returns for each position.
+
+<details><summary>Reference answer</summary>
+
+Backwards: G2=2,G1=0+.5*2=1,G0=1+.5*1=1.5. A terminal flag resets future continuation; truncation is not always terminal. Reverse scan is O(T) vs naive all suffix sums O(T²).
+
+</details>
+
+**Reference research design**
+
+Compare reverse recurrence to direct summation on random finite sequences and γ=0,1 boundaries. Add done masks and bootstrap value for truncation; verify no reward from next episode crosses boundary. Sweep γ, report effective horizon and numerical error, not policy improvement without training.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

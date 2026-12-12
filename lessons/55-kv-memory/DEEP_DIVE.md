@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 55-k
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** 32 layers, 8 KV heads, head dim128, BF16=2 bytes, 4096 tokens, batch1. Estimate KV storage.
+
+<details><summary>Reference answer</summary>
+
+2(K,V)×32×8×128×2×4096=536,870,912 bytes =512 MiB. Doubling batch or tokens doubles this ideal storage. With 16-token pages, allocated slots round up per sequence; real GPU memory also includes metadata and workspaces.
+
+</details>
+
+**Reference research design**
+
+Sweep context lengths, batch, KV heads and dtype in formula, compare page rounding to exact tokens and report fragmentation. For hardware measure allocated/reserved peak with fixed model, engine, warm-up and synchronized runs; separate weights, KV and temporary memory. Check tenant ownership and capacity rejection.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

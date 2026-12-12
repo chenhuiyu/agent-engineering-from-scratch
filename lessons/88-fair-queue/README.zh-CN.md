@@ -50,3 +50,63 @@ python scripts/check.py 88-fair-queue
 ## 6. 延伸阅读
 
 - https://dl.acm.org/doi/10.1145/217382.217453
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+DRR 每租户配工作信用，FIFO 成本适合才服务，积压余信用保留，空队重置。工作单位公平异于请求数，变长明显；估成本准确影响实际公平。
+
+### 先预测，再看答案
+
+**问题：** A任务成本10、B1、每轮 Q2，A 首服务需几轮？请求 RR 怎样？
+
+<details><summary>完整参考解析</summary>
+
+A积5轮；B积压每轮至2。请求 RR 各一，A 每轮工作十倍。DRR 假设下近长期等工作非等等待。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def schedule(queues,quantum):
+    from collections import deque
+    if type(quantum) is not int or quantum<1 or any(type(c) is not int or c<1 for q in queues.values() for c in q):raise ValueError("invalid jobs")
+    q={k:deque(v) for k,v in queues.items()};credit=dict.fromkeys(q,0);out=[]
+    active=sorted(k for k,v in q.items() if v)
+    while active:
+        # Jump idle rounds when no head can fit after one quantum.
+        jump=max(1,min((q[k][0]-credit[k]+quantum-1)//quantum for k in active))
+        for k in active:
+            credit[k]+=jump*quantum
+            while q[k] and q[k][0]<=credit[k]:
+                c=q[k].popleft();credit[k]-=c;out.append((k,c))
+        active=[k for k in active if q[k]]
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 88-fair-queue
+python scripts/check.py 88-fair-queue --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+持续租户混尺寸到达，按实际工作比 FIFO/请求 RR/DRR/加权。报份额 Jain 尾等待饥饿；加估误差 deadline；闲租户不无限积信用。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

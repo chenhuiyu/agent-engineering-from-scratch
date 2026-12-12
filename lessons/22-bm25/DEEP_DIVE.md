@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 22-b
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Two equal-length documents contain a query term once and ten times. With k1=1.2 and length factor1, compare tf multiplier.
+
+<details><summary>Reference answer</summary>
+
+f(k1+1)/(f+k1) gives 1 for f=1 and 22/11.2≈1.964 for f=10, not 10. Rare IDs still benefit from high IDF; negated text can score highly without supporting the answer.
+
+</details>
+
+**Reference research design**
+
+Compare overlap, TF and BM25 with fixed tokenizer and qrels. Sweep k1,b on validation only; report recall/nDCG and query latency on held-out data. Add empty docs, unseen terms and length extremes. Use real corpus counts rather than invented IDF or answer accuracy.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

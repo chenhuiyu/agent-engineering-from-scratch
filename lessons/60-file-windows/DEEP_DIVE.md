@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 60-f
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Windows [5,10), [8,12), [20,22). Merge overlaps; how many unique lines?
+
+<details><summary>Reference answer</summary>
+
+Merged [5,12) and [20,22), unique7+2=9 lines. Adjacent windows can be merged by declared policy; clipping to file length must happen consistently. Preserve source file/hash and offsets for guarded editing.
+
+</details>
+
+**Reference research design**
+
+Generate targets at first/last lines, overlapping windows and long definitions. Compare fixed radius, merged intervals and AST-aware expansion under matched token budget; measure symbol/definition coverage, duplicate lines and stale-reference rejection. Read current revision before editing.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

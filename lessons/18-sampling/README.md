@@ -86,3 +86,55 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://stanford-cs336.github.io/spring2025/
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Logits are unnormalized log scores. Softmax subtracts the maximum for numerical stability; temperature rescales logit differences. Greedy selects max, top-k restricts candidate count, nucleus keeps a minimum prefix whose probability mass reaches p. These change the distribution, not model knowledge or correctness.
+
+### Predict before revealing the answer
+
+**Question:** Probabilities [.6,.3,.1], top-p=.8. Which tokens remain and how are weights normalized?
+
+<details><summary>Worked answer</summary>
+
+Keep first two since .6<.8 and .9≥.8. Divide by .9 to get [2/3,1/3]. Threshold ties require a deterministic order; invalid temperature or all masked mass needs explicit handling.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+def distribution(logits, temperature=1):
+    if not logits or not math.isfinite(temperature) or temperature <= 0 or not all(map(math.isfinite, logits)):
+        raise ValueError('invalid distribution')
+    m=max(logits); w=[math.exp((x-m)/temperature) for x in logits]; s=sum(w)
+    return [x/s for x in w]
+```
+
+</details>
+
+```bash
+python scripts/check.py 18-sampling
+python scripts/check.py 18-sampling --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Sweep temperature, k and p on frozen logits, compare analytic distribution, empirical frequencies and entropy. Use stable softmax and a fixed seed, test huge logits, invalid ranges, ties and empty candidate set. To measure task quality run a separate held-out generation evaluation.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

@@ -50,3 +50,59 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://docs.python.org/3/library/collections.html#collections.deque
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+If A depends on B, a change to B can affect A. Reverse adjacency lets BFS/DFS collect transitive dependents. Strongly connected components group cycles. Static impact is conservative only under modeled dependency completeness; use as test-selection signal, not proof of behavioral safety.
+
+### Predict before revealing the answer
+
+**Question:** A→B,B→C,C→B,D independent. Change C. Impact set?
+
+<details><summary>Worked answer</summary>
+
+{A,B,C}; B/C form SCC. D unaffected under modeled graph. A comment-only change still selects affected nodes, illustrating conservative overapproximation. Missing dynamic edge can cause false negatives.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def impact(dependencies,changed):
+    from collections import defaultdict,deque
+    reverse=defaultdict(set)
+    for module,imports in dependencies.items():
+        for target in imports:reverse[target].add(module)
+    seen=set(changed);todo=deque(seen)
+    while todo:
+        for parent in reverse[todo.popleft()]:
+            if parent not in seen:seen.add(parent);todo.append(parent)
+    return seen
+```
+
+</details>
+
+```bash
+python scripts/check.py 90-change-impact
+python scripts/check.py 90-change-impact --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Implement reverse reachability and SCC condensation, test cycles, multiple changes and missing modules. Compare direct vs transitive vs coverage-assisted tests on seeded regressions, report missed failures and extra tests. Retain full release regression and document unknown dependencies.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

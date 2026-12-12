@@ -244,3 +244,65 @@ Exact dense search over N d-dimensional vectors costs O(Nd) for scoring plus O(N
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 09-rag-retrieval` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares BM25, dense and RRF retrieval scores for the top-5 documents side by side.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Retrieval selects evidence; generation uses evidence. A dense embedding encodes a learned vector, not a guarantee of truth. Cosine compares direction after normalizing magnitude. Lexical matching can protect exact identifiers; a reranker cannot recover absent candidates. Keep provenance and authorization with the source.
+
+### Predict before revealing the answer
+
+**Question:** q=(1,0), A=(1,1), B=(2,2), C=(1,0). Which ranks first by dot product and cosine?
+
+<details><summary>Worked answer</summary>
+
+Dot: B=2, A=C=1. Cosine: C=1, A=B=.707. Unit normalization makes dot and cosine rankings equivalent. Zero vectors need explicit rejection or convention. For multi-hop, missing one required fact can make the entire answer unsupported.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+
+def norm(v):
+    n = math.sqrt(sum(x*x for x in v))
+    if not n: raise ValueError("zero vector")
+    return n
+
+def search(query, documents, k):
+    if k < 0: raise ValueError("negative k")
+    qn = norm(query)
+    scores = []
+    for doc, vec in documents.items():
+        if len(vec) != len(query): raise ValueError("dimension mismatch")
+        score = sum(a*b for a,b in zip(query,vec))/(qn*norm(vec))
+        scores.append((score,doc))
+    return [doc for _,doc in sorted(scores,key=lambda x:(-x[0],x[1]))[:k]]
+```
+
+</details>
+
+```bash
+python scripts/check.py 09-rag-retrieval
+python scripts/check.py 09-rag-retrieval --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Freeze query IDs, qrels and corpus revision. Compare lexical, dense and fused candidates at matched k; evaluate recall/nDCG, then run generation with retrieved versus oracle evidence. Track source-level support and authorization separately. Missing evidence leads to retry retrieval or abstention, not invented facts.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

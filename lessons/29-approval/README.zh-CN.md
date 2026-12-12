@@ -96,3 +96,56 @@ graph TD
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+人工审批是范围授权非通用权限。绑定审批者、身份、工具、规范参数、资源、过期及操作 ID。一次性凭证需执行时原子消费防重放。审批不绕其他策略，不授权改参。
+
+### 先预测，再看答案
+
+**问题：** 用户批准向 X 转10，模型改20，原凭证能用吗？
+
+<details><summary>完整参考解析</summary>
+
+否。规范参数摘要变，需新审批。消费后重复应拒或映射原幂等回执，非新效果。过期用可信时钟。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import math
+def accept(record,actor,action,args,now,used):
+    if not isinstance(record,dict) or not actor or not action or not isinstance(args,dict): return False
+    nonce=record.get('nonce'); expires=record.get('expires')
+    if not isinstance(nonce,str) or not nonce or nonce in used or not isinstance(expires,(int,float)) or not math.isfinite(expires) or not math.isfinite(now) or now>=expires: return False
+    if (record.get('actor'),record.get('action'),record.get('args'))!=(actor,action,args): return False
+    used.add(nonce); return True
+```
+
+</details>
+
+```bash
+python scripts/check.py 29-approval
+python scripts/check.py 29-approval --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+造假审批逐一改 actor/资源/参数/过期/操作。比未绑定与精确绑定，只合法效果。并发消费用事务，取消和未知外部结果独立建模。记审批引用非敏感凭证。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

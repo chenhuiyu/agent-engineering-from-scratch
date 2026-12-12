@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 03-a
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Four independent requests each take 100 ms; at most two active calls are allowed. What is the ideal minimum completion time, and why might measured time be larger?
+
+<details><summary>Reference answer</summary>
+
+Two waves give 200 ms, assuming identical duration and no overhead. Scheduling, queueing, connection limits and tail latency can increase it. A semaphore alone still allows many waiting tasks; use a bounded queue and fixed workers to limit backlog.
+
+</details>
+
+**Reference research design**
+
+Compare sequential, unbounded and bounded variants using identical synthetic delays and a fake concurrency counter. Assert peak active ≤ limit, all accepted jobs either finish or are canceled, and no worker survives teardown. Measure queue wait, service time, timeout and rejected work. Do not infer CPU speedup from an async sleep experiment.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

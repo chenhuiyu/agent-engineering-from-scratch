@@ -50,3 +50,56 @@ python scripts/check.py 73-reward-audit
 ## 6. 延伸阅读
 
 - https://arxiv.org/abs/2501.12948
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Reward 是目标代理，优化可利用冗长/格式捷径不提高正确。独立终态标签审计，查奖质分歧；奖励模型继承数据偏差，优化一验证器非泛质量。
+
+### 先预测，再看答案
+
+**问题：** A奖10却错、B奖6却对，按奖 Best-of-N 选 A，优化改善什么？
+
+<details><summary>完整参考解析</summary>
+
+只代理分非真正确。联合量奖/独立成功，分层长度格式及高奖错；同捷径训练验证器可共享错误。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def audit(rows,threshold):
+    import math
+    rows=list(rows)
+    if not rows or not math.isfinite(threshold) or any(type(c) is not bool or not math.isfinite(r) for r,c in rows):
+        raise ValueError("invalid audit")
+    high=[c for r,c in rows if r>=threshold]
+    return {"reward":sum(r for r,_ in rows)/len(rows),"accuracy":sum(c for _,c in rows)/len(rows),"high_reward_failure":sum(not c for c in high)/len(high) if high else None}
+```
+
+</details>
+
+```bash
+python scripts/check.py 73-reward-audit
+python scripts/check.py 73-reward-audit --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+合成成对回答独立改内容长度，比奖排序真标签，加无害格式捷径。报奖质相关、高奖错、选择 Regret，冻结独立验证/留出。改标注约束非只增奖。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

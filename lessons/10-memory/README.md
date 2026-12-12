@@ -104,3 +104,64 @@ Add provenance, expiration and a consent flag. Design an eval that checks correc
 ## Advanced engineering analysis
 
 The key-value store implements last-write-wins, not factual consistency. A delayed old event can overwrite a new preference; use source timestamp or optimistic version checks and retain provenance. Deletion must cover derived artifacts according to retention policy.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Working context lasts a call, session history records a conversation, durable memory persists facts across sessions. These have different consistency and scope rules. A composite key prevents unrelated users sharing a record; a parameterized SQL query treats input as data. An overwrite is not enough to prevent a stale replica resurrecting a deleted fact.
+
+### Predict before revealing the answer
+
+**Question:** User A stores language=en, session s1 requests zh only for now. What should new session s2 use, and what after deletion?
+
+<details><summary>Worked answer</summary>
+
+s2 should use en; s1 override must not update durable preference. Deletion means no eligible stored preference, not implicit en or zh. Preserve tombstone/revision for late arrivals and invalidate derived records. Logical exclusion and physical erasure are distinct.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import sqlite3
+
+class Memory:
+    def __init__(self, path=":memory:"):
+        self.db = sqlite3.connect(path)
+        self.db.execute("CREATE TABLE IF NOT EXISTS facts(user TEXT, key TEXT, value TEXT, PRIMARY KEY(user,key))")
+    def put(self,user,key,value):
+        with self.db:
+            self.db.execute("INSERT INTO facts VALUES(?,?,?) ON CONFLICT(user,key) DO UPDATE SET value=excluded.value",(user,key,value))
+    def get(self,user,key):
+        row = self.db.execute("SELECT value FROM facts WHERE user=? AND key=?",(user,key)).fetchone()
+        return row[0] if row else None
+    def delete(self,user,key):
+        with self.db: self.db.execute("DELETE FROM facts WHERE user=? AND key=?",(user,key))
+    def close(self): self.db.close()
+```
+
+</details>
+
+```bash
+python scripts/check.py 10-memory
+python scripts/check.py 10-memory --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Extend record identity with tenant,user,key,revision,source,expires. Read filters authorized scope and tombstone before ranking; write uses conditional revision update. Test older correction arriving after delete, same key across tenants, expired session override and derived-summary invalidation. Backups require separately documented retention/deletion behavior.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

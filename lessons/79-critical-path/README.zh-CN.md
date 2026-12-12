@@ -50,3 +50,59 @@ python scripts/check.py 79-critical-path
 ## 6. 延伸阅读
 
 - https://docs.python.org/3/library/graphlib.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+DAG 任务最早完=时长+最大父完，最长依赖路径为无限资源 Makespan 下界；有限 Worker 加 work/W 下界。排序亲和可不可达；Slack 相对假定终点。
+
+### 先预测，再看答案
+
+**问题：** A4/B3/C2独立，D5依 A/B。CP、总工作、两 Worker 下界？
+
+<details><summary>完整参考解析</summary>
+
+CP9、work14，两 Worker 界9。此图先 A/B、后 C 与 D 并可达9；差顺序延 D。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def critical_path(durations,deps):
+    from graphlib import TopologicalSorter,CycleError
+    import math
+    if set(deps)-set(durations) or any(p not in durations for ps in deps.values() for p in ps) or any(not math.isfinite(d) or d<0 for d in durations.values()):
+        raise ValueError("invalid DAG")
+    try:order=list(TopologicalSorter({v:deps.get(v,()) for v in durations}).static_order())
+    except CycleError as e:raise ValueError("cycle") from e
+    done={}
+    for v in order:done[v]=durations[v]+max((done[p] for p in deps.get(v,())),default=0)
+    return done
+```
+
+</details>
+
+```bash
+python scripts/check.py 79-critical-path
+python scripts/check.py 79-critical-path --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+拓扑最早完、逆最晚起/Slack；比 FIFO/最长/CP 优先有限调度。报实际/下界、空闲、依赖违规；注入失败后代阻塞，测环和0时长。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

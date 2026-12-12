@@ -21,3 +21,21 @@ DPO margin 为策略选/拒 log 概率差减参考差；loss=−logσ(βm)=softp
 ## 4. 设计评审与验收
 
 先不看代码推导上述机制及例子，解释哪个假设被反例破坏；提交至少一个新增失败测试、扩展实现与实验结果。写明何时不使用本机制、时间空间成本、生产缺口与故障恢复方案。模拟结果不代表生产实测。
+
+<!-- editorial-v1:start -->
+## 参考解答与研究验收
+
+**自测题：** 策略 chosen/rejected logp −2,−3；参考−2.5,−3.5；β=.1，margin/loss？
+
+<details><summary>参考答案</summary>
+
+策略差1参考差1，相对 margin0，Loss log2≈.6931。两策略 logp 同增不改该配对差。稳定 Softplus 防极负 logit 溢出。
+
+</details>
+
+**扩展研究参考方案**
+
+有限差分验 softplus(−βΔ) 梯度、β/极端 logit。构长度平衡偏好对，比无参考差与 DPO margin，留出报偏好准确/长度/KL。单标量 Loss 不推对齐或训练质量。
+
+先核验[原始参考实现](solution.py)与[测试](test_lab.py)，再独立实现扩展。记录基线、控制变量、种子、失败样本和实际结果。参考方案不是已运行的扩展实验；不要用教学数值冒充测量。
+<!-- editorial-v1:end -->

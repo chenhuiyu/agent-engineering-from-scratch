@@ -230,3 +230,58 @@ graph LR
 
 - [Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Tokenization overview](https://platform.openai.com/tokenizer)
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+上下文窗口是策略、任务、证据和输出有限预算。必要约束在可选排序前预留。优先级与价值比贪心是不同启发式；精确背包假定可加效用、整数成本。真实证据可能依赖且边际递减。
+
+### 先预测，再看答案
+
+**问题：** 预算10；A 成本6效用12；B/C 各成本5效用9。最优打包？
+
+<details><summary>完整参考解析</summary>
+
+比率贪心选 A (2 vs1.8) 剩4；精确选 B+C 得18。一维 DP 倒序容量防重复物品。人工效用非回答准确实测。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def pack(required, optional, budget, cost):
+    out = list(required)
+    left = budget - sum(cost(x) for x in out)
+    if left < 0: raise ValueError("mandatory context exceeds budget")
+    for _, text in sorted(optional, key=lambda x: -x[0]):
+        n = cost(text)
+        if n <= left:
+            out.append(text); left -= n
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 08-context-engineering
+python scripts/check.py 08-context-engineering --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+扣必选和输出预留，超限拒绝。固定候选比优先级、价值比和 DP。互补事实用覆盖或依赖闭包，每依赖均授权。独立测证据覆盖、正确和 token。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

@@ -50,3 +50,59 @@ python scripts/check.py 85-ece
 ## 6. 延伸阅读
 
 - https://arxiv.org/abs/1706.04599
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+ECE 分置信箱，按权绝对均置信与准确差。分箱改变估计，粗箱相反误差抵消；有限样绝对差校准也可正。Brier/NLL 补 Proper Score。
+
+### 先预测，再看答案
+
+**问题：** p=[.4,.4,.6,.6]、y=[1,1,0,0]，一箱与按.5两箱 ECE？
+
+<details><summary>完整参考解析</summary>
+
+一箱均.5、准.5→0；两箱差各.6、ECE=.6。粗箱掩系统高低估，ECE 依样本和分箱。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def ece(rows,bins):
+    import math
+    rows=list(rows)
+    if type(bins) is not int or bins<1 or not rows:raise ValueError("invalid input")
+    groups=[[] for _ in range(bins)]
+    for p,y in rows:
+        if type(y) is not bool or not math.isfinite(p) or not 0<=p<=1:raise ValueError("invalid sample")
+        groups[min(int(p*bins),bins-1)].append((p,y))
+    summary=[(len(g),sum(p for p,_ in g)/len(g),sum(y for _,y in g)/len(g)) for g in groups if g]
+    return sum(n*abs(p-a) for n,p,a in summary)/len(rows),summary
+```
+
+</details>
+
+```bash
+python scripts/check.py 85-ece
+python scripts/check.py 85-ece --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+模拟校准 Bernoulli 和偏置信，比等宽等频5/10/20箱、可靠性图/Bootstrap/Brier/NLL。Dev 再校准，任务分层；空箱端点处理。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

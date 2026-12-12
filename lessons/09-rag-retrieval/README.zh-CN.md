@@ -220,3 +220,65 @@ python scripts/check.py 09-rag-retrieval --exercise
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 09-rag-retrieval` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本并排对比 BM25、稠密检索与 RRF 融合在前 5 篇文档上的检索分数。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+检索选证据，生成用证据。Dense Embedding 是学习向量非真值保证。余弦归一长度比方向；词法匹配保护精确 ID；重排不能恢复遗漏候选。源保留溯源及授权。
+
+### 先预测，再看答案
+
+**问题：** q=(1,0)、A=(1,1)、B=(2,2)、C=(1,0)。点积及余弦谁第一？
+
+<details><summary>完整参考解析</summary>
+
+点积 B=2、A=C=1；余弦 C=1、A=B=.707。单位归一后排序等价。零向量显式拒绝或约定。多跳缺一个必要事实可令整答不支持。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import math
+
+def norm(v):
+    n = math.sqrt(sum(x*x for x in v))
+    if not n: raise ValueError("zero vector")
+    return n
+
+def search(query, documents, k):
+    if k < 0: raise ValueError("negative k")
+    qn = norm(query)
+    scores = []
+    for doc, vec in documents.items():
+        if len(vec) != len(query): raise ValueError("dimension mismatch")
+        score = sum(a*b for a,b in zip(query,vec))/(qn*norm(vec))
+        scores.append((score,doc))
+    return [doc for _,doc in sorted(scores,key=lambda x:(-x[0],x[1]))[:k]]
+```
+
+</details>
+
+```bash
+python scripts/check.py 09-rag-retrieval
+python scripts/check.py 09-rag-retrieval --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+冻结查询/qrels/语料版本。同 k 比词法、稠密、融合；测召回/nDCG，再比实际与 Oracle 证据生成。独立跟踪来源支持和授权。缺证据再检索或拒答不虚构。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

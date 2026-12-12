@@ -84,3 +84,68 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://docs.python.org/3/library/asyncio-queue.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A bounded queue limits waiting work; a producer must slow down, block or reject when full. Backpressure protects memory and downstream capacity. Throughput measures processed work; latency includes queue wait. A bounded queue cannot eliminate overload, it makes the response explicit.
+
+### Predict before revealing the answer
+
+**Question:** Queue capacity3, worker stalled, five jobs arrive. How many can wait if no active job counts against queue?
+
+<details><summary>Worked answer</summary>
+
+Three, two must block or reject under policy. If blocked producers themselves retain unlimited request objects, memory can still grow. Bound ingress, queue and active work and propagate cancellation.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import asyncio
+async def process(items,fn,workers=3,capacity=2):
+    if workers<1 or capacity<1: raise ValueError('bounds')
+    q=asyncio.Queue(capacity); out={}; sentinel=object()
+    async def produce():
+        for i,item in enumerate(items): await q.put((i,item))
+        for _ in range(workers): await q.put(sentinel)
+    async def work():
+        while True:
+            job=await q.get()
+            if job is sentinel: return
+            i,item=job; out[i]=await fn(item)
+    tasks=[asyncio.create_task(produce()),*[asyncio.create_task(work()) for _ in range(workers)]]
+    try: await asyncio.gather(*tasks)
+    finally:
+        for t in tasks:
+            if not t.done(): t.cancel()
+        await asyncio.gather(*tasks,return_exceptions=True)
+    return [out[i] for i in sorted(out)]
+```
+
+</details>
+
+```bash
+python scripts/check.py 38-backpressure
+python scripts/check.py 38-backpressure --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Simulate bursts and a slow consumer; compare unbounded, block, reject and deadline-aware shedding. Track queue high-water, memory objects, goodput, rejected count and p95 queue wait. Ensure canceled queued jobs do not execute and shutdown drains or marks remaining work explicitly.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

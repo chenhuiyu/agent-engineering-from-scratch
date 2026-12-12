@@ -50,3 +50,61 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Negative log likelihood penalizes low probability assigned to the observed target token. For autoregressive training shift labels to the next position. A mask excludes padding or non-target positions; reduction denominator must be valid-token count, not total tensor length. Average per sequence versus per token gives different weighting.
+
+### Predict before revealing the answer
+
+**Question:** Three target probabilities [.5,.25,.1], mask [1,1,0]. Average NLL? What if all mask0?
+
+<details><summary>Worked answer</summary>
+
+(−ln.5−ln.25)/2≈1.03972. Third is excluded. All masked needs explicit defined skip/error, not divide by zero; for distributed training sum losses and valid counts globally before mean.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def nll(logits,labels,mask):
+    import math
+    if not len(logits)==len(labels)==len(mask):raise ValueError("length mismatch")
+    out=[]
+    for row,y,keep in zip(logits,labels,mask):
+        if not keep:continue
+        if not row or type(y) is not int or not 0<=y<len(row) or not all(math.isfinite(x) for x in row):
+            raise ValueError("invalid active row")
+        m=max(row)
+        out.append(math.log(sum(math.exp(x-m) for x in row))+(m-row[y]))
+    if not out:raise ValueError("empty supervision")
+    return sum(out)/len(out)
+```
+
+</details>
+
+```bash
+python scripts/check.py 66-masked-nll
+python scripts/check.py 66-masked-nll --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Compare stable logsumexp NLL with naive probability logs for extreme logits; test mask, label shift and invalid index. Construct unequal sequence lengths and show token vs sequence averaging; reproduce summed losses/counts across simulated shards. Use held-out loss to evaluate, not one batch.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 78-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Parent N=100, A mean .8,n90, B mean .6,n10. UCT bonus sqrt(2ln100/n), which selected?
+
+<details><summary>Reference answer</summary>
+
+A≈1.12, B≈1.56, so B. Lower empirical mean can be worth exploring. A deterministic terminal tree needs only one perspective; zero-sum adversarial backup must handle whose turn/value is represented.
+
+</details>
+
+**Reference research design**
+
+Create deceptive finite trees with exact optimal terminal branch. Compare random rollout, greedy and UCT at equal simulated calls over seeds. Sweep exploration constant, report reward, oracle gap and visits. Add stochastic terminal rewards and distinguish planning simulation from actual model reasoning.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -121,3 +121,61 @@ graph LR
 ## Advanced engineering analysis
 
 A message is a trust-boundary object: validate before using it. JSON decoding is O(n) in input size; cap bytes before decoding to avoid resource exhaustion. Duplicate JSON keys need an explicit rejection policy if messages are signed or audited.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Messages are data contracts. A message is a dictionary with a role and content, while a history is an ordered list; copying the list does not copy nested dictionaries. Trusted role and identity cannot be selected by untrusted text. Validate types, required keys and size before accepting input. Count roles with a dictionary rather than repeated scans; one pass is O(n) for n messages, plus storage for distinct roles.
+
+### Predict before revealing the answer
+
+**Question:** Why can changing a copied message change the original history? Given h=[{"role":"user","content":"a"}], h2=h[:], h2[0]["content"]="b", predict both.
+
+<details><summary>Worked answer</summary>
+
+Both now contain b because the nested dictionary is shared. A fresh validated record or deepcopy removes that alias, but copying alone is not a trust boundary. Test missing roles, unexpected keys, wrong types and a forged system role separately.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import json
+
+def parse_message(raw: str) -> dict:
+    try:
+        obj = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid JSON") from exc
+    if not isinstance(obj, dict) or set(obj) != {"role", "content"}:
+        raise ValueError("invalid fields")
+    if obj["role"] != "user" or not isinstance(obj["content"], str) or not obj["content"].strip():
+        raise ValueError("invalid message")
+    return {"role": "user", "content": obj["content"].strip()}
+```
+
+</details>
+
+```bash
+python scripts/check.py 01-python-data
+python scripts/check.py 01-python-data --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Implement an immutable normalized message at ingress: validate the exact allowed role and content before constructing a new record, cap input bytes before decoding JSON, and keep external identity out of the record supplied by the model. Compare malformed-input rejection and valid-message round trips; reject the entire invalid record rather than silently turning it into policy.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

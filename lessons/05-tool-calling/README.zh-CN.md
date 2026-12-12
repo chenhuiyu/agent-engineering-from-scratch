@@ -244,3 +244,55 @@ graph TD
 
 - [Writing effective tools](https://www.anthropic.com/research/writing-tools-for-agents)
 - [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+工具描述辅助模型选择，Schema 校验结构，可信策略判权限。运行时仅分发注册函数，不把生成的名字当任意代码。区分缺失与零值；业务限制和读写范围独立于参数有效性。
+
+### 先预测，再看答案
+
+**问题：** 身份 A 提议合法结构的 read B1，但订单属于 B。应执行吗？
+
+<details><summary>完整参考解析</summary>
+
+不应。结构合法必要非充分；受保护读需可信身份与资源授权，稳定拒绝且不泄露细节。合成 Schema-only 基线可展示问题，不接真实数据。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def dispatch(name, args, catalog):
+    if name != "lookup_stock": return {"ok": False, "error": "unknown_tool"}
+    if not isinstance(args, dict) or set(args) != {"sku"} or not isinstance(args["sku"], str) or not args["sku"]:
+        return {"ok": False, "error": "invalid_args"}
+    if args["sku"] not in catalog: return {"ok": False, "error": "not_found"}
+    return {"ok": True, "stock": catalog[args["sku"]]}
+```
+
+</details>
+
+```bash
+python scripts/check.py 05-tool-calling
+python scripts/check.py 05-tool-calling --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+同允许/禁止样例比较仅结构与带权限分发；含额外键、伪造身份、未知工具、零库存。合法成功和越权副作用分报，不用总准确掩盖安全错误。写需独立参数绑定审批和幂等。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

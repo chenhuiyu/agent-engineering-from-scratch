@@ -87,3 +87,56 @@ graph LR
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Compaction 将旧历史压缩成较小表示，除非保留全部细节否则有损。区分不可变约束、待副作用、已证事实、可选叙述。摘要非权威 ledger；流畅文字仍可丢否定、版本及溯源。
+
+### 先预测，再看答案
+
+**问题：** 用户说“未经审批不得提交”，后十条无关消息，摘要说“准备提交”。能执行吗？
+
+<details><summary>完整参考解析</summary>
+
+不能，必要审批条件已丢。可信字段独立保审批态，摘要仅缩叙述。缺必要事实应恢复或明确失败，非乐观解释。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def compact(events):
+    seen=set(); kept=[]
+    for e in reversed(events):
+        k=e.get('key')
+        if e.get('pinned') or k is None: kept.append(e.copy())
+        elif k not in seen: seen.add(k); kept.append(e.copy())
+    return list(reversed(kept))
+```
+
+</details>
+
+```bash
+python scripts/check.py 26-compaction
+python scripts/check.py 26-compaction --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+构造否定更正待动作无关轮历史，同预算比 FIFO、自由摘要、结构态+摘要。用 Oracle 验约束及源 ID，多轮量漂移。必要态自身超预算拒绝。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

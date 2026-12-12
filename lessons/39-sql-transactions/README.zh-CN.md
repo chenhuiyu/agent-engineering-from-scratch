@@ -91,3 +91,70 @@ sequenceDiagram
 - https://docs.python.org/3/library/sqlite3.html
 
 阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+事务将语句成原子单元，隔离/持久由 DB 决定。无保护读后写可丢并发更新。条件 UPDATE 用当前 DB 态决定改，查影响行数。本地事务不覆盖远端。
+
+### 先预测，再看答案
+
+**问题：** 余额10，两并发提7，各读10写3，错在哪？更新条件？
+
+<details><summary>完整参考解析</summary>
+
+两者貌似成功却仅一扣体现。事务 UPDATE ... SET balance=balance−7 WHERE balance>=7 且 rowcount1；第二余额不足。忙/序列化冲突有界重试。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def debit(db, op, amount):
+    if type(amount) is not int or amount <= 0 or not op:
+        raise ValueError("invalid debit")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        old = db.execute("SELECT amount FROM operations WHERE id=?", (op,)).fetchone()
+        if old is not None:
+            if old[0] != amount:
+                raise ValueError("conflicting operation")
+            db.commit()
+            return True
+        cur = db.execute("UPDATE account SET balance=balance-? WHERE id=1 AND balance>=?", (amount, amount))
+        if cur.rowcount != 1:
+            db.rollback()
+            return False
+        db.execute("INSERT INTO operations VALUES (?,?)", (op, amount))
+        db.commit()
+        return True
+    except BaseException:
+        db.rollback()
+        raise
+```
+
+</details>
+
+```bash
+python scripts/check.py 39-sql-transactions
+python scripts/check.py 39-sql-transactions --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+临时 DB 双连接交错读写，比朴素与条件/事务。注入回滚进程中断，验余额不变量及 ID。声明隔离和忙处理，外部调用独立对账。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

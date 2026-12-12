@@ -50,3 +50,60 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Value iteration computes optimal discounted state values with Bellman max updates. V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 and bounded rewards the Bellman operator is a contraction in sup norm; synchronous updates converge to unique fixed point. The model must know transitions/rewards.
+
+### Predict before revealing the answer
+
+**Question:** One state, stay reward1 forever, γ=.9. Value? First three updates from0?
+
+<details><summary>Worked answer</summary>
+
+V=1+.9V=10; updates1,1.9,2.71. With two actions compare full immediate+future value, not immediate reward alone. γ=1 continuing positive reward has no finite value.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def value_iteration(mdp,gamma,steps):
+    import math
+    if not 0<=gamma<1 or type(steps) is not int or steps<0:raise ValueError("invalid settings")
+    for actions in mdp.values():
+        for transitions in actions.values():
+            if not transitions or not math.isclose(sum(p for p,_,_ in transitions),1,abs_tol=1e-9) or any(not math.isfinite(p) or p<0 or s not in mdp or not math.isfinite(r) for p,s,r in transitions):
+                raise ValueError("invalid transition")
+    values={s:0. for s in mdp}
+    for _ in range(steps):
+        values={s:max((sum(p*(r+gamma*values[t]) for p,t,r in tr) for tr in actions.values()),default=0.) for s,actions in mdp.items()}
+    return values
+```
+
+</details>
+
+```bash
+python scripts/check.py 70-value-iteration
+python scripts/check.py 70-value-iteration --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Build finite MDP with known analytic optimum; compare synchronous and asynchronous updates, residual and iterations for γ sweep. Validate transition probabilities, terminal and unreachable states; extract greedy policy from final V. Report convergence error vs oracle, not model training reward.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

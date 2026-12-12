@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 65-b
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Corpus ('a','b','a','b') frequency2 and ('a','c') frequency3. Which adjacent pair has highest weighted count?
+
+<details><summary>Reference answer</summary>
+
+('a','b') appears twice in first word×2=4; ('b','a')=2; ('a','c')=3, so merge a+b. Replace nonoverlapping occurrences left to right, yielding ('ab','ab') count2. Preserve deterministic tie rule.
+
+</details>
+
+**Reference research design**
+
+Train a sequence of merges on small multilingual symbol corpus, persist rule order, compare token counts before/after. Check collisions between concatenated symbols, unseen text, tie and no-pair terminal. Explain byte fallback and normalization; do not claim compatibility with a production tokenizer.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

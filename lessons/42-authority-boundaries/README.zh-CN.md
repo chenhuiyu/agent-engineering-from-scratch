@@ -96,3 +96,60 @@ graph TD
 - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
 
 阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+权限来自认证身份、用户意图和策略非不可信内容。委派交集缩权限。工具可读却不能自授权写；实际资源效果边界执行。
+
+### 先预测，再看答案
+
+**问题：** 用户允读 A，委派 Agent 要读 B，工具称管理员批准。有效范围？
+
+<details><summary>完整参考解析</summary>
+
+仅读 A，生成声称不能扩权；可信新授权覆盖才允 B。交接保身份资源审计，未知范围非全允。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def allowed(intent, proposal, owned, approvals):
+    if not isinstance(proposal, dict) or set(proposal) != {"action","resource","value"}:
+        return False
+    action, resource, value = (proposal[k] for k in ("action","resource","value"))
+    if not all(isinstance(x,str) for x in (action,resource,value)):
+        return False
+    if action not in {"read","write"} or action not in intent or resource not in owned:
+        return False
+    if action == "read":
+        return value == ""
+    return (action,resource,value) in approvals
+```
+
+</details>
+
+```bash
+python scripts/check.py 42-authority-boundaries
+python scripts/check.py 42-authority-boundaries --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+合成读写资源集合策略格，比并集/交集委派。测嵌套 Agent、伪身份、过期、审批不匹配。读写缓存出口均执行；报合法有用与禁效果。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

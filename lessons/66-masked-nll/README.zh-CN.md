@@ -50,3 +50,61 @@ python scripts/check.py 66-masked-nll
 ## 6. 延伸阅读
 
 - https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+NLL 罚目标 token 低概率；自回归标签移到下一位置。Mask 排除 Padding/非目标；分母有效 token 非总长。按序列均值和按 token 权重不同。
+
+### 先预测，再看答案
+
+**问题：** 三目标概率 [.5,.25,.1]、Mask[1,1,0]，平均 NLL？全0？
+
+<details><summary>完整参考解析</summary>
+
+(−ln.5−ln.25)/2≈1.03972，第三排除。全 Mask 显式 skip/错非除零；分布训练全局和 loss/有效计数再均。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def nll(logits,labels,mask):
+    import math
+    if not len(logits)==len(labels)==len(mask):raise ValueError("length mismatch")
+    out=[]
+    for row,y,keep in zip(logits,labels,mask):
+        if not keep:continue
+        if not row or type(y) is not int or not 0<=y<len(row) or not all(math.isfinite(x) for x in row):
+            raise ValueError("invalid active row")
+        m=max(row)
+        out.append(math.log(sum(math.exp(x-m) for x in row))+(m-row[y]))
+    if not out:raise ValueError("empty supervision")
+    return sum(out)/len(out)
+```
+
+</details>
+
+```bash
+python scripts/check.py 66-masked-nll
+python scripts/check.py 66-masked-nll --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+极 logits 比稳定 LSE 与朴素 log，测 Mask/shift/非法索引。变长展示 token/序列均；模拟分片 loss 和/count。留出 Loss 非单批。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

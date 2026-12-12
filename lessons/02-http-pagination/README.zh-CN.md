@@ -100,3 +100,60 @@ graph LR
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 02-http-pagination` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本会画出随时间变化的已抓取页数与已收集记录数，以及指数退避重试时间表。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+HTTP API 是程序间契约，不是数据库游标实现。Page 是有界响应；不透明续读 token 可在空页存在。前序插入或删除会改变 Offset。Keyset 相对排序可稳定但不会冻结并发修改。读重试与有副作用写重试不同。
+
+### 先预测，再看答案
+
+**问题：** 第一页 [10,20]，随后在 [10,20,30,40] 前插入 5。offset=2 与 keyset >20 分别返回什么？
+
+<details><summary>完整参考解析</summary>
+
+Offset 返回 [20,30] 重复 20；Keyset 返回 [30,40]，相对最终集合漏 5。快照隔离读取原始四项。游标环需 seen 集合与页数硬上限；带新游标空页非终态。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def collect(fetch, max_pages=100):
+    cursor, seen, out = None, set(), []
+    for _ in range(max_pages):
+        if cursor in seen:
+            raise RuntimeError("cursor cycle")
+        seen.add(cursor)
+        items, cursor = fetch(cursor)
+        out.extend(items)
+        if cursor is None:
+            return out
+    raise RuntimeError("page limit")
+```
+
+</details>
+
+```bash
+python scripts/check.py 02-http-pagination
+python scripts/check.py 02-http-pagination --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+用虚拟时钟模拟两次429后成功。解析合法 Retry-After，等待不超过全局 deadline 剩余量，再重试同一游标。401/403 单独认证授权处理，不盲循环。分报尝试、页 ID、重复、原始/最终漏项。增量更新用稳定 ID 和重叠对账，非假定页数。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

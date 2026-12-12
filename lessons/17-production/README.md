@@ -106,3 +106,65 @@ Wrap the capstone in a local HTTP API; add readiness, per-request deadlines and 
 ## Advanced engineering analysis
 
 A breaker prevents repeated work against an unhealthy dependency, but may amplify correlated traffic when all instances probe at once. Add randomized recovery, bounded half-open probes and meaningful error classification. The toy state is not thread-safe.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Production reliability combines bounded resources, failure isolation, health indicators and safe releases. A rate limit caps arrivals; a concurrency limit caps active work; a queue limit caps backlog. Retries can amplify overload and worsen tail latency. SLOs are explicit user-visible objectives, not generic uptime claims.
+
+### Predict before revealing the answer
+
+**Question:** Arrival rate 120/s, service capacity 100/s. What happens to an unbounded queue in 30 seconds under constant rates?
+
+<details><summary>Worked answer</summary>
+
+Backlog grows by 20/s, about 600 requests (ignoring initial transient). Waiting time grows, and retries can further overload. Bound queue, reject or shed load, propagate deadlines, and measure goodput rather than just accepted requests.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import time
+
+class Breaker:
+    def __init__(self,threshold=2,cooldown=10,clock=None):
+        if threshold<1 or cooldown<0: raise ValueError("invalid policy")
+        self.threshold,self.cooldown,self.clock=threshold,cooldown,clock or time.monotonic
+        self.failures,self.opened=0,None
+    def call(self,fn):
+        if self.opened is not None and self.clock()-self.opened < self.cooldown: raise RuntimeError("circuit open")
+        try: result=fn()
+        except Exception:
+            self.failures+=1
+            if self.failures>=self.threshold: self.opened=self.clock()
+            raise
+        self.failures,self.opened=0,None
+        return result
+```
+
+</details>
+
+```bash
+python scripts/check.py 17-production
+python scripts/check.py 17-production --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Replay normal traffic, bursts and sustained overload with a virtual clock. Compare unbounded and bounded queues with load shedding; report accepted, completed within SLO, rejected, p95, queue peak and recovery time. Roll back on a predefined error-budget burn threshold, not an ad hoc mean.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

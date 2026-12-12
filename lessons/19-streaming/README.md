@@ -94,3 +94,65 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://html.spec.whatwg.org/multipage/server-sent-events.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Streaming emits events before an entire response finishes. A transport chunk may split an event or UTF-8 sequence; a semantic token is not a network packet. Accumulate complete frames, track tool-call IDs and validate final arguments before executing. Cancellation and terminal markers are separate from connection closure.
+
+### Predict before revealing the answer
+
+**Question:** A tool's JSON arrives in two pieces: {"sku": and "A1"}. Should either piece invoke the tool?
+
+<details><summary>Worked answer</summary>
+
+No. Accumulate by call ID and wait for protocol completion, decode UTF-8 incrementally, parse once complete, validate schema and authority. A partial connection close is an incomplete response, not a success marker.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import json
+def assemble(chunks,max_line=4096):
+    buf=b''; out=[]; done=False
+    for chunk in chunks:
+        buf+=chunk
+        while b'\n' in buf:
+            line,buf=buf.split(b'\n',1)
+            if len(line)>max_line or done: raise ValueError('invalid frame')
+            event=json.loads(line.decode('utf8'))
+            if not isinstance(event,dict): raise ValueError('event')
+            if set(event)=={'delta'} and isinstance(event['delta'],str): out.append(event['delta'])
+            elif set(event)=={'done'} and event['done'] is True: done=True
+            else: raise ValueError('event')
+        if len(buf)>max_line: raise ValueError('line limit')
+    if buf or not done: raise ValueError('incomplete')
+    return ''.join(out)
+```
+
+</details>
+
+```bash
+python scripts/check.py 19-streaming
+python scripts/check.py 19-streaming --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Replay the same byte stream split at every possible boundary, interleave two tool calls, duplicate terminal events and cancel mid-message. Assert no partial execution, stable completed events, bounded buffers and cleanup. Measure first event and completion separately, not just total latency.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

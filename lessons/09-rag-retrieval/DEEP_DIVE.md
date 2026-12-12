@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 09-r
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** q=(1,0), A=(1,1), B=(2,2), C=(1,0). Which ranks first by dot product and cosine?
+
+<details><summary>Reference answer</summary>
+
+Dot: B=2, A=C=1. Cosine: C=1, A=B=.707. Unit normalization makes dot and cosine rankings equivalent. Zero vectors need explicit rejection or convention. For multi-hop, missing one required fact can make the entire answer unsupported.
+
+</details>
+
+**Reference research design**
+
+Freeze query IDs, qrels and corpus revision. Compare lexical, dense and fused candidates at matched k; evaluate recall/nDCG, then run generation with retrieved versus oracle evidence. Track source-level support and authorization separately. Missing evidence leads to retry retrieval or abstention, not invented facts.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -80,3 +80,64 @@ python scripts/check.py 10-memory --exercise
 - [SQLite Python docs](https://docs.python.org/3/library/sqlite3.html)
 - [Generative Agents paper](https://arxiv.org/abs/2304.03442)
 - [Awesome LLM Memory](https://github.com/chenhuiyu/awesome-llm-memory)
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+工作上下文单次调用，会话历史记对话，持久记忆跨会话保存事实。三者一致性及作用域不同。复合键防用户共享记录；参数 SQL 把输入当数据。单纯覆盖不足以阻止陈旧副本复活删除事实。
+
+### 先预测，再看答案
+
+**问题：** A 长期语言 en，s1 仅本轮 zh。新 s2 用什么？删除后呢？
+
+<details><summary>完整参考解析</summary>
+
+s2 用 en；s1 覆盖不得修改长期偏好。删除后无合格保存偏好，不隐含 en/zh。保墓碑版本应对迟到，失效派生记录。逻辑排除和物理清除独立。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import sqlite3
+
+class Memory:
+    def __init__(self, path=":memory:"):
+        self.db = sqlite3.connect(path)
+        self.db.execute("CREATE TABLE IF NOT EXISTS facts(user TEXT, key TEXT, value TEXT, PRIMARY KEY(user,key))")
+    def put(self,user,key,value):
+        with self.db:
+            self.db.execute("INSERT INTO facts VALUES(?,?,?) ON CONFLICT(user,key) DO UPDATE SET value=excluded.value",(user,key,value))
+    def get(self,user,key):
+        row = self.db.execute("SELECT value FROM facts WHERE user=? AND key=?",(user,key)).fetchone()
+        return row[0] if row else None
+    def delete(self,user,key):
+        with self.db: self.db.execute("DELETE FROM facts WHERE user=? AND key=?",(user,key))
+    def close(self): self.db.close()
+```
+
+</details>
+
+```bash
+python scripts/check.py 10-memory
+python scripts/check.py 10-memory --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+扩记录 tenant,user,key,revision,source,expires。读先过滤授权/墓碑再排序，写条件版本更新。测删除后旧更正、跨租户同键、过期覆盖及摘要失效。备份独立定义保留删除。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

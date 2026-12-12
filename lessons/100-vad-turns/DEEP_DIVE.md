@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 100-
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** 20ms frame, start3, end10. Confirmation delays? Can 120ms pause end turn?
+
+<details><summary>Reference answer</summary>
+
+Onset about40ms relative to first active-frame timestamp (three frames span60ms of audio); endpoint requires200ms quiet. 120ms gives6 frames, not enough. Long pause can still be a semantic continuation; ASR/dialogue policy can refine.
+
+</details>
+
+**Reference research design**
+
+Simulate ground-truth speech flags, false positives/negatives, pauses and playback overlap; sweep thresholds and report false starts, split/merge, missed turns and endpoint delay. Build barge-in state with cancellation and retained audio; true acoustic VAD/ASR requires separate recorded evaluation.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

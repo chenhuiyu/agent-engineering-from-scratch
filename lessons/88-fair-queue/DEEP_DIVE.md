@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 88-f
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** A jobs cost10,B cost1,Q=2 each round. How long before A first serves? What does request-RR do?
+
+<details><summary>Reference answer</summary>
+
+A accumulates5 rounds; B can serve up to2 per round if backlogged. Request RR alternates one each, so A receives ten times the work per turn. Long-term DRR approximates equal work under assumptions, not equal wait.
+
+</details>
+
+**Reference research design**
+
+Simulate persistent tenants, mixed sizes and arrivals; compare FIFO/request RR/DRR/weighted DRR under actual work. Report shares, Jain index, tail wait and starvation; add cost-estimation error and deadlines. Idle tenants cannot accumulate unlimited credit.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -90,3 +90,55 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Retries trade recovery probability for extra time and load. Exponential backoff spaces attempts; jitter desynchronizes clients. The same end-to-end deadline bounds all attempts. Only retry classified transient failures; an ambiguous mutation needs idempotency/reconciliation rather than blind repetition.
+
+### Predict before revealing the answer
+
+**Question:** Base delay .1s, cap .5s, exponential doubling. What are first four caps? If remaining deadline=.15s before a .4s wait?
+
+<details><summary>Worked answer</summary>
+
+.1,.2,.4,.5 seconds. A .4s sleep cannot fit .15s remaining; cap by residual only if a meaningful next attempt can still fit, otherwise return timeout. Full jitter samples uniformly from zero to each cap.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+def delay(attempt,remaining,random01,base=.5,cap=8):
+    if type(attempt) is not int or attempt<0 or not all(map(math.isfinite,[remaining,random01,base,cap])) or not 0<=random01<=1 or base<=0 or cap<=0: raise ValueError('policy')
+    upper=cap if attempt>=max(0, math.log2(cap)-math.log2(base)) else min(cap,math.ldexp(base,attempt))
+    wait=upper*random01
+    return wait if remaining>wait else None
+```
+
+</details>
+
+```bash
+python scripts/check.py 20-retry
+python scripts/check.py 20-retry --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use seeded RNG and fake clock to compare fixed, exponential and jitter delays under synchronized failures. Track attempts, total wait, success and peak retry arrivals. Honor server retry hints within shared deadline; cap attempts, avoid retries on permanent errors and verify same idempotency key for writes.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

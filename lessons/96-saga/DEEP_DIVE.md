@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 96-s
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Reserve seat, reserve funds, issue ticket times out. Should immediately release funds and seat?
+
+<details><summary>Reference answer</summary>
+
+No until issuance outcome is known. If ticket actually issued, releasing reservations could create inconsistent state. Query authoritative receipt by operation ID, then complete or compensate in reverse dependency order. Expose unknown/compensation failure for reconciliation.
+
+</details>
+
+**Reference research design**
+
+Build fake booking services and persistent event log; inject crashes before/after effect and compensation, include irreversible steps and approval. Compare naive reverse compensation with reconciliation-aware saga, assert business invariant and report duplicate compensation, unresolved effects and recovery time.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

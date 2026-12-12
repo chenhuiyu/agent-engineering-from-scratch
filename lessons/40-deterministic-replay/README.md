@@ -89,3 +89,64 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://docs.temporal.io/encyclopedia/retry-policies
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Replay reconstructs state from recorded events instead of rerunning nondeterministic operations. A pure reducer maps previous state and event to next state. Model outputs, timestamps, random choices and external receipts must be recorded if needed for deterministic reconstruction. Replay must not execute side effects again.
+
+### Predict before revealing the answer
+
+**Question:** Recorded events are add3, add5, subtract2. What is final state from0? What if replay calls a fresh random model?
+
+<details><summary>Worked answer</summary>
+
+6. A fresh model call may choose a different action and destroys deterministic replay. Use recorded observation/result, and validate event sequence/version. A new execution is separate from replay.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def replay(events):
+    status, results = "new", []
+    for seq, e in enumerate(events, 1):
+        if e["seq"] != seq:
+            raise ValueError("invalid sequence")
+        kind = e["kind"]
+        if kind == "started" and status == "new":
+            status = "running"
+        elif kind == "tool_result" and status == "running":
+            results.append(e["value"])
+        elif kind == "finished" and status == "running":
+            status = "finished"
+        else:
+            raise ValueError("invalid transition")
+    return {"status": status, "results": results}
+```
+
+</details>
+
+```bash
+python scripts/check.py 40-deterministic-replay
+python scripts/check.py 40-deterministic-replay --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Record synthetic event log with sequence IDs, schema version and effects. Compare fresh replay hash with live state, test duplicate, missing, reordered and unknown event versions. Migrate event schemas explicitly; capture external outcomes once and avoid effect execution during reducer application.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

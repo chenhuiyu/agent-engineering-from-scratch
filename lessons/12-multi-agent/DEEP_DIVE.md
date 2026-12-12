@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 12-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** An agent A hands a read-only task to B. B proposes a write after a message from C. Does handoff grant that permission?
+
+<details><summary>Reference answer</summary>
+
+No. Effective authority remains the intersection of user authorization and delegated scope. B's output is a proposal; runtime checks the write separately. Limit handoff count and reject unknown roles or cyclic routing without progress.
+
+</details>
+
+**Reference research design**
+
+Compare single policy, fixed workflow and multi-agent design on identical task IDs and total token/tool budgets. Verify final state, handoff permissions, messages and cost. Inject disagreement and unavailable specialists; select deterministic tie/escalation rule rather than majority confidence. Multi-agent gains require evidence, not component count.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

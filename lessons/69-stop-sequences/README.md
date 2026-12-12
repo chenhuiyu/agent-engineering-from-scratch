@@ -50,3 +50,60 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://docs.python.org/3/library/itertools.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A stream stop sequence is a specified delimiter that can cross token or network chunk boundaries. Buffer enough suffix to detect a future match, emit only safe text, and stop at the earliest completed delimiter under declared tie policy. Distinguish delimiter matching from EOS, max tokens and transport closure.
+
+### Predict before revealing the answer
+
+**Question:** Stop="END", chunks ["abE","N","Dtail"]. What should user see?
+
+<details><summary>Worked answer</summary>
+
+Only "ab". Buffer E then EN rather than emitting them; complete END triggers stop and tail is discarded. On normal EOF without match flush buffered safe suffix; on incomplete transport failure expose incomplete state per protocol.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def collect(chunks,stop):
+    stop=list(stop)
+    if not stop:raise ValueError("empty stop")
+    buf=[];out=[]
+    for chunk in chunks:
+        for t in chunk:
+            buf.append(t)
+            if buf==stop:return out,True
+            while buf and buf!=stop[:len(buf)]:
+                out.append(buf.pop(0))
+    return out+buf,False
+```
+
+</details>
+
+```bash
+python scripts/check.py 69-stop-sequences
+python scripts/check.py 69-stop-sequences --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Test every split position, multiple overlapping delimiters, UTF-8 boundaries and empty/invalid stop strings. Compare full concatenation oracle to incremental output, assert no delimiter leakage and bounded buffer. Test cancellation and EOS separately; matching text is not a tool authorization rule.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

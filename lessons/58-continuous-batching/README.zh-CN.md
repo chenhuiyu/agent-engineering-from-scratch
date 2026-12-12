@@ -50,3 +50,66 @@ python scripts/check.py 58-continuous-batching
 ## 6. 一手阅读
 
 - https://www.usenix.org/conference/osdi22/presentation/yu
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+静态批等最长生成；Continuous Batching 在迭代边界进退请求，部分负载提利用率却影响首/间 token 延迟。KV 容量、prefill、decode 调度、公平约束准入。
+
+### 先预测，再看答案
+
+**问题：** 槽2，A需1 decode、B需4，C首步后到需1。忽略 prefill，静态与连续何时可跑 C？
+
+<details><summary>完整参考解析</summary>
+
+静态等 B 第4步完成，C第5起；连续第1步退 A 容量够第2跑 C。Tick 为模拟非毫秒/GPU 吞吐。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def schedule(lengths,capacity,continuous):
+    if type(capacity) is not int or capacity<1 or any(type(n) is not int or n<1 for n in lengths):
+        raise ValueError("invalid workload")
+    if not continuous:
+        out=[];t=0
+        for i in range(0,len(lengths),capacity):
+            group=lengths[i:i+capacity]
+            out.extend(t+n for n in group)
+            t+=max(group)
+        return out
+    import heapq
+    slots=[0]*capacity
+    heapq.heapify(slots);out=[]
+    for n in lengths:
+        end=heapq.heappop(slots)+n
+        out.append(end);heapq.heappush(slots,end)
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 58-continuous-batching
+python scripts/check.py 58-continuous-batching --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+同到达长度轨迹/槽 KV 比静态、连续、prefill-aware。报 TTFT/ITL tick、吞吐、占用、饥饿及丢弃。真实服务固定引擎模型硬件同步墙时。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

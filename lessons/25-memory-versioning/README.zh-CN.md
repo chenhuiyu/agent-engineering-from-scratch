@@ -90,3 +90,55 @@ graph LR
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://www.anthropic.com/engineering
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+版本事实把值与生命周期分离。更新需可信版本或冲突规则；到达时间不同因果顺序。墓碑防陈旧记录删除后复活。版本过滤先于相关排序；历史问题明确授权时可读历史。
+
+### 先预测，再看答案
+
+**问题：** v1=en、v3=delete，迟到 v2=zh。zh 成当前值吗？
+
+<details><summary>完整参考解析</summary>
+
+否。v2<v3 陈旧；保墓碑或持久删除水位，物理删无元数据可复活。合法 v4 新写与陈旧重放不同。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def update(store,user,key,expected,value,source):
+    if not user or not key or not source: raise ValueError('provenance')
+    current=store.get((user,key),{'version':0})['version']
+    if expected!=current: raise ValueError('conflict')
+    store[(user,key)]={'version':current+1,'value':value,'source':source}
+    return current+1
+```
+
+</details>
+
+```bash
+python scripts/check.py 25-memory-versioning
+python scripts/check.py 25-memory-versioning --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+生成乱序更新、重复、删除重建。比到达最后与版本 Reducer。断言每键接受版本单调、陈旧不改当前、历史查询按明策。多写者定义版本权威或冲突解决，不信任模型时间戳。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

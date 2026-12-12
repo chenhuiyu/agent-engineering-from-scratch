@@ -103,3 +103,59 @@ graph LR
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 14-evaluation` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示 30 次重复试验的评测分数直方图，以及按标签分组的 A/B 配对对比。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+评估是任务成功的可测契约。流畅回答仍可环境未变或越权。结果、证据、安全、成本、延迟分报；Trace 诊断非总是真值。比较前冻结测试及评价器。
+
+### 先预测，再看答案
+
+**问题：** A 成功8/10但一越权；B 成功7/10无越权。A 自动更好？
+
+<details><summary>完整参考解析</summary>
+
+否。硬安全门槛可淘汰 A 即使成功高。定义分母、严重程度及置信要求；十例不能证总体零风险。配对成功失败与安全违规分开。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def evaluate(predict,cases):
+    total = correct = 0
+    by_label = {}
+    for x,y in cases:
+        total += 1
+        stat = by_label.setdefault(y,{"total":0,"correct":0}); stat["total"] += 1
+        try: ok = predict(x) == y
+        except Exception: ok = False
+        if ok: correct += 1; stat["correct"] += 1
+    return {"total":total,"correct":correct,"accuracy":correct/total if total else None,"by_label":by_label}
+```
+
+</details>
+
+```bash
+python scripts/check.py 14-evaluation
+python scripts/check.py 14-evaluation --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+样例含预期环境终态、允许动作、必要证据。尽量确定评价器，必要时校准人工/模型。记录失败分类及分歧，同任务预算对比，观测前冻结发布门槛及回滚。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

@@ -50,3 +50,64 @@ python scripts/check.py 56-prefix-cache
 ## 6. 一手阅读
 
 - https://arxiv.org/abs/2312.07104
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Prefix Cache 仅有效前缀和模型执行配置匹配时复用 KV，非语义答案缓存。键含 tokenizer/model 版本、adapter、位置配置及租户。共享可变或越权态不安全。
+
+### 先预测，再看答案
+
+**问题：** 两请求共享首1000 token，后缀20/30，精确复用时第二省多少 prefill token？
+
+<details><summary>完整参考解析</summary>
+
+理想记账省1000重复前缀处理，非必然省1000/1030墙时。Tokenizer/adapter/model/范围不同可无效；身份基于精确 token 和配置。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+class Cache:
+    def __init__(self):
+        self.entries={}
+    def add(self,namespace,tokens):
+        t=tuple(tokens)
+        self.entries.setdefault(namespace,set()).add(t)
+    def reused(self,namespace,tokens):
+        t=tuple(tokens);best=0
+        for old in self.entries.get(namespace,()):
+            n=0
+            for a,b in zip(old,t):
+                if a!=b:break
+                n+=1
+            best=max(best,n)
+        return best
+```
+
+</details>
+
+```bash
+python scripts/check.py 56-prefix-cache
+python scripts/check.py 56-prefix-cache --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+重放共享/近似/无关请求，比无缓存/精确前缀及字节预算。报复用 token、查淘汰成本、TTFT、隔离。版本变失效测租户冲突，不从命中推正确。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

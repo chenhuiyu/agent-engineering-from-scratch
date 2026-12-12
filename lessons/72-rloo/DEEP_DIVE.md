@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 72-r
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Rewards [0,0,1]. Compute RLOO advantages and ordinary centered rewards.
+
+<details><summary>Reference answer</summary>
+
+RLOO: [−.5,−.5,1]; centered [−1/3,−1/3,2/3]. Ratio G/(G−1)=1.5. G=1 has no other samples; reject or use a separate declared baseline.
+
+</details>
+
+**Reference research design**
+
+Freeze a Bernoulli policy and enumerate exact expected gradient. Compare REINFORCE, group mean and LOO at equal rollouts over many seeds; report bias and variance, including correlated-group failure. Then separately train policies and compare returns; do not conflate normalization with full algorithms.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

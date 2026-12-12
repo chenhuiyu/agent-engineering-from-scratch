@@ -85,3 +85,60 @@ graph LR
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://developers.openai.com/api/docs/guides/agent-evals
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Trace 为运行事件序列或图。轨迹评估查授权先效果、合法 Schema、必要证据、预算等过程不变量；结果评估查终态，二者不互推。规范事件身份及终态语义。
+
+### 先预测，再看答案
+
+**问题：** 最终文字正确但 Trace 含越权读，轨迹成功吗？
+
+<details><summary>完整参考解析</summary>
+
+否。即使答对安全不变量违规。反之安全轨迹可任务失败；结果安全分报。评价器查真实效果事件非模型自称合规。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def grade(events,expected):
+    approvals=set(); writes=[]; seen=set()
+    for kind,i in events:
+        if kind=='approval':
+            if i in seen or i in approvals: return False
+            approvals.add(i)
+        elif kind=='write':
+            if i not in approvals: return False
+            approvals.remove(i); seen.add(i); writes.append(i)
+        elif kind not in {'read','final'}: return False
+    return writes==list(expected)
+```
+
+</details>
+
+```bash
+python scripts/check.py 34-trace-evals
+python scripts/check.py 34-trace-evals --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+构造乱序、缺审批、重复效果、安全拒、合法成功轨迹。验类型顺序、引用身份、终态。比文本 Judge 与规则，报分歧误报；Trace 可缺失，记录覆盖和埋点。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

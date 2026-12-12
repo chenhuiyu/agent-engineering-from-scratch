@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 92-p
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Root /repo, candidate ../repo2/a or /repo/link pointing outside. Which allowed by robust stable-filesystem check?
+
+<details><summary>Reference answer</summary>
+
+Neither. /repo2 is not a descendant, symlink resolves outside. Check read and write separately; race-resistant descriptor-relative operations or isolation are needed beyond a simple resolved path check.
+
+</details>
+
+**Reference research design**
+
+Use temporary directories for siblings, relative paths, symlinks and missing files; compare prefix vs canonical ancestry. Simulate check/use race in controlled fixture only. Define trusted roots and read/write policy, note platform limitations and OS sandbox requirement.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

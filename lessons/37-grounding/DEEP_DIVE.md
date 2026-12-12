@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 37-g
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Source says return window30 days; answer says 30 days and free shipping. Is the entire answer grounded?
+
+<details><summary>Reference answer</summary>
+
+Only first claim supported. The second needs evidence or removal/uncertainty. A single citation cannot cover unrelated claims. Evaluate supported claims/checked claims and necessary fact completeness separately.
+
+</details>
+
+**Reference research design**
+
+Create claims with direct support, missing evidence, negation, conflicting versions and correct-but-unsupported guesses. Map each claim to authorized spans. Compare citation-presence baseline and claim-level verifier; calibrate on human annotations and measure abstention, precision and coverage. Handle conflicts by authoritative version not recency alone.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

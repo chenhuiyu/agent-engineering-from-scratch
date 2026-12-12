@@ -97,3 +97,65 @@ graph LR
 ## 运行
 
 两种运行方式：在仓库根目录用 `python scripts/check.py 03-async-resilience` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本对比串行与并发的总延迟，并画出随时间变化的在途请求数。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+并发重叠等待，Parallelism 同时做 CPU 工作。异步在 await 让出执行，慢网络调用无需阻塞另一个。无界 gather 产生过多排队请求与对象；Semaphore 限活跃而非必然限创建任务数。取消需传播子任务和清理资源，远端副作用可能继续。
+
+### 先预测，再看答案
+
+**问题：** 四个独立请求各100ms，最多两活跃调用。理想最短耗时多少？实测为何可能更大？
+
+<details><summary>完整参考解析</summary>
+
+两波共200ms，假设等时长无开销。调度、排队、连接限制及尾延迟可增加。Semaphore 单独仍可有许多等待任务；用有界队列和固定 Worker 限积压。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import asyncio
+
+async def fetch_all(items, fetch, limit=3, timeout=1):
+    if limit < 1 or timeout <= 0:
+        raise ValueError("invalid limits")
+    sem = asyncio.Semaphore(limit)
+    async def one(item):
+        async with sem:
+            return await asyncio.wait_for(fetch(item), timeout)
+    tasks = [asyncio.create_task(one(item)) for item in items]
+    try:
+        return await asyncio.gather(*tasks)
+    finally:
+        for task in tasks:
+            if not task.done(): task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+```
+
+</details>
+
+```bash
+python scripts/check.py 03-async-resilience
+python scripts/check.py 03-async-resilience --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+同合成延迟和假并发计数比较串行、无界、有界。断言活跃峰≤上限，已接收任务均完成或取消，无 Worker 残留。测排队、服务、超时和拒绝，不从 sleep 推 CPU 加速。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

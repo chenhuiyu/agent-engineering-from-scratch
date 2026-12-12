@@ -88,3 +88,63 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://scikit-learn.org/stable/modules/calibration.html
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Calibration means among cases predicted probability p, observed success is near p under the relevant distribution. Confidence and ranking quality differ; a model can rank well yet be overconfident. Abstention trades coverage for risk. Choose thresholds on validation and monitor distribution shift.
+
+### Predict before revealing the answer
+
+**Question:** Four predictions confidence [.9,.8,.6,.4], outcomes [1,0,1,0]. Threshold .8. Coverage and risk among accepted?
+
+<details><summary>Worked answer</summary>
+
+Accept first two, coverage2/4=.5, risk1/2=.5. High confidence did not guarantee correctness. If accept none, coverage0 and conditional risk undefined, not automatically safe utility. Use costs and mandatory escalation rules.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def metrics(rows, threshold):
+    import math
+    rows=list(rows)
+    if not rows or not math.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError("invalid data or threshold")
+    squared, accepted, errors = 0.0,0,0
+    for p,y in rows:
+        if type(y) is not bool or not math.isfinite(p) or not 0 <= p <= 1:
+            raise ValueError("invalid observation")
+        squared += (p-int(y))**2
+        if p >= threshold:
+            accepted += 1
+            errors += int(not y)
+    return squared/len(rows), accepted/len(rows), errors/accepted if accepted else None
+```
+
+</details>
+
+```bash
+python scripts/check.py 45-calibration-abstention
+python scripts/check.py 45-calibration-abstention --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Sweep threshold on validation, plot risk-coverage and calibration curves; compare raw and recalibrated probabilities on heldout. Report class/task strata and intervals, accept-all/abstain-all baselines, hard safety rules. Calibrate the specific correctness event, not generic model confidence.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

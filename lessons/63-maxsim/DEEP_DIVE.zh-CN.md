@@ -21,3 +21,21 @@ MaxSim 为每个 query token 对文档 token 最大点积再求和，保 token �
 ## 4. 设计评审与验收
 
 先不看代码推导上述机制及例子，解释哪个假设被反例破坏；提交至少一个新增失败测试、扩展实现与实验结果。写明何时不使用本机制、时间空间成本、生产缺口与故障恢复方案。模拟结果不代表生产实测。
+
+<!-- editorial-v1:start -->
+## 参考解答与研究验收
+
+**自测题：** 相似矩阵行 query [[.9,.2],[.3,.8]]，MaxSim？删第二 doc token 呢？
+
+<details><summary>参考答案</summary>
+
+.9+.8=1.7；删后 .9+.3=1.2。和受 Query 长度影响，Padding Mask；m/n 个 d 维朴素 O(mnd)。
+
+</details>
+
+**扩展研究参考方案**
+
+需不同局部事实查询，比 pooled cosine/MaxSim，固定向量候选。测空、padding、维度、平局；报相关指标索引延迟，Late Interaction 非逻辑蕴含证明。
+
+先核验[原始参考实现](solution.py)与[测试](test_lab.py)，再独立实现扩展。记录基线、控制变量、种子、失败样本和实际结果。参考方案不是已运行的扩展实验；不要用教学数值冒充测量。
+<!-- editorial-v1:end -->

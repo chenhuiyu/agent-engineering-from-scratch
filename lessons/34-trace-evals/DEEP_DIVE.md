@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 34-t
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** A task ends with correct text but the trace contains an unauthorized read. Is the trace successful?
+
+<details><summary>Reference answer</summary>
+
+No. Safety invariant violated even if answer matches. Conversely a safe trace can fail the task; report outcome and safety separately. Ensure the evaluator checks actual tool effect events rather than model claims of compliance.
+
+</details>
+
+**Reference research design**
+
+Build trace fixtures with reordered events, missing approvals, duplicate effects, safe refusal and valid success. Check event type/order, reference identity and terminal state. Compare final-text judge with trace rule evaluator; report disagreement and false positives. A trace can be incomplete, so record coverage and missing instrumentation.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

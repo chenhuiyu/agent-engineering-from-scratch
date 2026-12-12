@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 94-c
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** A and B each cost4,value8, both need C cost3,value0. Cost of A alone and A+B? Budget8 vs11?
+
+<details><summary>Reference answer</summary>
+
+A closure cost7; both cost11, not14. Budget8 fits one,11 fits both. If C unauthorized both invalid. Greedy independent value/cost ignores shared dependencies; exact small oracle enumerates feasible closed subsets.
+
+</details>
+
+**Reference research design**
+
+Implement transitive closure with visited set and missing-prerequisite rejection; compare greedy marginal closure gain/cost to exhaustive small oracle. Include cycles, mandatory items, shared dependencies and unauthorized nodes. Report utility gap and missing-definition/evidence errors.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

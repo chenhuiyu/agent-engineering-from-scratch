@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 74-u
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Total100, A mean.8,n90; B mean.6,n10. Bonus sqrt(2ln100/n). Which index larger?
+
+<details><summary>Reference answer</summary>
+
+A≈.8+.320=1.120; B≈.6+.960=1.560, select B despite lower mean. Bonus rewards uncertainty. Recompute after observation; nonstationarity may need windows or decay.
+
+</details>
+
+**Reference research design**
+
+Simulate Bernoulli arms with known rates, compare random, ε-greedy and UCB at equal pulls over seeds. Report cumulative regret, reward and arm counts; test initial unvisited arms and shifting probabilities. Do not apply stationary regret guarantees to drifting workload without qualification.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

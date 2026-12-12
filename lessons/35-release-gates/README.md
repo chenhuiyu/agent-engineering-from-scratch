@@ -89,3 +89,54 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://sre.google/sre-book/table-of-contents/
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A release gate combines evidence and risk policy before exposing a new system. A canary sends limited traffic to compare health and outcomes; rollbacks reduce exposure but cannot undo every effect. Predefine thresholds and evaluation windows; repeated peeking can inflate false alarms or false confidence.
+
+### Predict before revealing the answer
+
+**Question:** New model improves mean score 2 points but unauthorized action count goes from0 to1. A hard gate requires zero observed unauthorized effects. Release?
+
+<details><summary>Worked answer</summary>
+
+No. Gate fails irrespective of mean. Investigate and re-test; zero observed on small samples does not prove zero true risk. Define minimum sample, confidence or severity criteria and explicit rollback action.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+def gate(n,quality,baseline,p95,violations,min_n=100):
+    if n<0 or min_n<1 or violations<0 or not all(map(math.isfinite,[quality,baseline,p95])) or not (0<=quality<=1 and 0<=baseline<=1) or p95<0: raise ValueError('metrics')
+    if violations or quality+0.02<baseline-1e-12 or p95>2000: return 'rollback'
+    return 'hold' if n<min_n else 'promote'
+```
+
+</details>
+
+```bash
+python scripts/check.py 35-release-gates
+python scripts/check.py 35-release-gates --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Build a staged rollout simulator with healthy, quality regression, safety failure and latency spike. Check gate composition, missing-data fail-safe and rollback. Use fixed or sequentially valid statistical monitoring, record exposure and burn rate; maintain rollback compatibility of state schema and caches.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

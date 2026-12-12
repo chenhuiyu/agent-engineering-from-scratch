@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 71-q
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Q(s,a)=2, reward1, maxQnext=4, γ=.9, α=.5. New Q? If terminal?
+
+<details><summary>Reference answer</summary>
+
+Target=1+3.6=4.6, update=2+.5×2.6=3.3. Terminal target=1, Q=1.5. Bootstrapping across terminal leaks rewards from another episode. Exploration affects data coverage.
+
+</details>
+
+**Reference research design**
+
+Use small gridworld with value-iteration oracle. Sweep learning rate, ε-greedy and seeds; record visits, return and Q error, terminal masking and stochastic rewards. Separate exploration policy from greedy evaluation, compare fixed vs decaying schedules, and avoid claiming general neural RL convergence.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

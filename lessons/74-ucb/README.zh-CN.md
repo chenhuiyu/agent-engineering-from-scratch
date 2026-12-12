@@ -50,3 +50,57 @@ python scripts/check.py 74-ucb
 ## 6. 延伸阅读
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Bandit 平衡利用已知高奖与探索不确定动作。UCB 均值加探索项 ~sqrt(log总拉/臂拉)；未访问显式初始化。保证依有界平稳独立奖及变体。
+
+### 先预测，再看答案
+
+**问题：** 总100，A均.8,n90；B均.6,n10，bonus sqrt(2ln100/n)。谁大？
+
+<details><summary>完整参考解析</summary>
+
+A≈1.120、B≈1.560，选 B 尽管均低。Bonus 奖不确定，观察后重算；非平稳需窗口/衰减。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def choose(history):
+    import math
+    if not history or any(not math.isfinite(r) or not 0<=r<=1 for arm in history for r in arm):
+        raise ValueError("invalid rewards")
+    for i,arm in enumerate(history):
+        if not arm:return i
+    t=sum(map(len,history))
+    return max(range(len(history)),key=lambda i:(sum(history[i])/len(history[i])+math.sqrt(2*math.log(t)/len(history[i])),-i))
+```
+
+</details>
+
+```bash
+python scripts/check.py 74-ucb
+python scripts/check.py 74-ucb --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+模拟已知率 Bernoulli，等 pulls 多种子比随机/ε/UCB，报累 Regret、奖、臂数；测未访和变率。漂移负载不无条件套平稳保证。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

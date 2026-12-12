@@ -123,3 +123,61 @@ A transaction gives atomicity only within its boundary. A remote payment or emai
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 13-harness` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook charts retry attempts per step and the checkpoint/resume timeline around a simulated crash.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A harness manages the run around the model: state, checkpoints, tool execution, retry, permissions and termination. Idempotency means repeating the same logical operation does not duplicate its effect. A transaction commits local state atomically; external services have separate commit boundaries. Unknown effects must be reconciled.
+
+### Predict before revealing the answer
+
+**Question:** A balance starts at0. apply(op1,10), apply(op1,10), apply(op2,5), apply(op1,20). What happens?
+
+<details><summary>Worked answer</summary>
+
+Balances 10,10,15, then conflict without changing 15. The original lab returns the current balance on a duplicate, not necessarily the original receipt after intervening operations. Production receipt replay may require storing the original result. Bind key to arguments.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def apply(db, op_id, delta):
+    with db:
+        db.execute("CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, delta INTEGER NOT NULL)")
+        db.execute("CREATE TABLE IF NOT EXISTS balance(id INTEGER PRIMARY KEY, points INTEGER NOT NULL)")
+        db.execute("INSERT OR IGNORE INTO balance VALUES(1,0)")
+        cur = db.execute("INSERT OR IGNORE INTO operations VALUES(?,?)",(op_id,delta))
+        if cur.rowcount == 1:
+            db.execute("UPDATE balance SET points=points+? WHERE id=1",(delta,))
+        else:
+            prior = db.execute("SELECT delta FROM operations WHERE id=?",(op_id,)).fetchone()[0]
+            if prior != delta: raise ValueError("idempotency conflict")
+        return db.execute("SELECT points FROM balance WHERE id=1").fetchone()[0]
+```
+
+</details>
+
+```bash
+python scripts/check.py 13-harness
+python scripts/check.py 13-harness --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Persist intent before external calls, use stable key, atomically deduplicate at effect boundary. Outbox records message intent with business commit; worker may deliver twice, so consumer needs durable dedup. Test crash before/after effect and acknowledgment. If no remote lookup or idempotency, surface unknown rather than retry.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

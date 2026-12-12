@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 28-o
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** One transaction updates balance and inserts event E; worker sends E, crashes, then sends E again. How many business effects should consumer apply?
+
+<details><summary>Reference answer</summary>
+
+Once, if event ID is stable and consumer atomically commits dedup record and effect. A sent flag alone cannot bridge remote acknowledgment loss. A consumer that deduplicates before a non-atomic effect can also lose work.
+
+</details>
+
+**Reference research design**
+
+Model producer DB, queue and consumer DB as separate boundaries. Inject failure after business commit, after send, after consumer commit and before producer delivered flag. Verify one intended consumer effect per message and eventual progress under bounded retries. Add poison-message handling and replay audit; do not claim distributed exactly-once without stated guarantees.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

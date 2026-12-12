@@ -50,3 +50,54 @@ Pass tests, add one original counterexample, submit a hand derivation and reprod
 ## 6. Primary reading
 
 - https://arxiv.org/abs/2211.17192
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Speculative sampling proposes tokens from a draft q and uses target p to accept or correct them. Accepted mass is min(p,q); rejection mass is the positive residual sum. Sampling from normalized residual restores exactly the target distribution under valid probabilities. Multi-token verification needs conditional prefix handling.
+
+### Predict before revealing the answer
+
+**Question:** p=[.8,.2], q=[.5,.5]. Derive accepted, rejected and final masses.
+
+<details><summary>Worked answer</summary>
+
+Proposed token0 always accepts, token1 accepts .4. Accepted [.5,.2], R=.3, residual [.3,0], final [.8,.2]. When q(x)=0 that token is never proposed; when R=0 rejection never occurs. Acceptance=1−TV, not speedup.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def correction(p,q):
+    import math
+    if not p or len(p)!=len(q) or any(not math.isfinite(x) or x<0 for x in (*p,*q)) or not all(math.isclose(sum(x),1,abs_tol=1e-9) for x in (p,q)):
+        raise ValueError("invalid distributions")
+    return [min(a,b) for a,b in zip(p,q)],[max(0,a-b) for a,b in zip(p,q)]
+```
+
+</details>
+
+```bash
+python scripts/check.py 57-speculative-sampling
+python scripts/check.py 57-speculative-sampling --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Sweep q with fixed p, sample naive draft and corrected outputs, compare empirical frequencies with binomial uncertainty and exact acceptance. Extend two-step conditional tree and enumerate sequence oracle. To evaluate speed, specify draft cost, target verification, block length, bonus token and batching; real engine measurement separate.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

@@ -88,3 +88,63 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://www.w3.org/TR/prov-dm/
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A derived summary or embedding depends on source facts. Lineage records that relationship so updates or deletion invalidate every dependent record. A single-source delete is insufficient if stale derived artifacts remain retrievable. The dependency graph may have cycles or shared descendants; traverse with visited set.
+
+### Predict before revealing the answer
+
+**Question:** Source A feeds summary B and embedding C; B feeds answer cache D. Delete A. Which must be invalidated?
+
+<details><summary>Worked answer</summary>
+
+A,B,C,D, unless a derived artifact is recomputed without A and reauthorized. Use reverse dependency reachability and versioned source IDs. Logical invalidation must happen before retrieval, while physical removal may be asynchronous.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def affected(edges, targets):
+    from collections import defaultdict, deque
+    children = defaultdict(set)
+    for source, dependent in edges:
+        children[source].add(dependent)
+    seen = set(targets)
+    pending = deque(seen)
+    while pending:
+        node = pending.popleft()
+        for child in children[node]:
+            if child not in seen:
+                seen.add(child)
+                pending.append(child)
+    return seen
+```
+
+</details>
+
+```bash
+python scripts/check.py 43-memory-lineage
+python scripts/check.py 43-memory-lineage --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Build graph with shared dependencies and cycles; invalidate transitive dependents in O(V+E) reachable subgraph. Compare direct-only and closure invalidation, track stale retrieval and unnecessary invalidation. Test recomputation with new revision, missing lineage fail-closed policy and backup retention separately.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

@@ -92,3 +92,59 @@ graph TD
 
 - [OpenAI agent orchestration](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
 - [Agents SDK](https://openai.github.io/openai-agents-python/agents/)
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+多 Agent 为独立决策组件及显式通信权限边界，不天然优于单 Agent。交接传类型任务及相关状态，不传无限权限。协作增加消息成本、分歧及环。确定控制器执行停止和聚合。
+
+### 先预测，再看答案
+
+**问题：** A 把只读任务交 B，B 因 C 消息提写。交接授予权限吗？
+
+<details><summary>完整参考解析</summary>
+
+否。有效权限为用户授权与委派范围交集；B 输出提议，运行时另查写权限。有界交接次数，拒未知角色及无进展环路。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def handoff(start, handlers, max_hops=4):
+    seen, name = set(), start
+    for _ in range(max_hops):
+        if not isinstance(name,str) or name in seen or name not in handlers: raise RuntimeError("invalid handoff")
+        seen.add(name)
+        action = handlers[name]()
+        if isinstance(action,dict) and set(action)=={"answer"} and isinstance(action["answer"],str): return action["answer"]
+        if not isinstance(action,dict) or set(action)!={"next"}: raise RuntimeError("invalid response")
+        name = action["next"]
+    raise RuntimeError("hop budget")
+```
+
+</details>
+
+```bash
+python scripts/check.py 12-multi-agent
+python scripts/check.py 12-multi-agent --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+同任务及总 token/工具预算比较单策略、固定流、多 Agent。验证终态、交接权限、消息成本。注入分歧与专家不可用，确定平局升级规则非多数自信。多 Agent 收益须证据。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

@@ -254,3 +254,58 @@ graph LR
 ## Advanced engineering analysis
 
 Context packing resembles knapsack: maximize sum of utility subject to sum of token costs <= B. Greedy priority is not optimal in general; two medium-cost useful documents may beat one large high-priority item. Tokenize with the target provider before deployment.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A context window is a finite budget for policy, task, evidence and output. Mandatory constraints must be reserved before optional ranking. Greedy priority and ratio packing are different heuristics; exact knapsack assumes additive utilities and integer costs. Real evidence may have dependencies and diminishing returns.
+
+### Predict before revealing the answer
+
+**Question:** Budget 10; A costs6,value12; B/C each cost5,value9. Which packing is best?
+
+<details><summary>Worked answer</summary>
+
+Ratio greedy chooses A (2 vs 1.8), leaves four units; exact chooses B+C for18. A one-dimensional DP must iterate capacities backward to avoid reusing items. Artificial utility is not measured answer accuracy.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def pack(required, optional, budget, cost):
+    out = list(required)
+    left = budget - sum(cost(x) for x in out)
+    if left < 0: raise ValueError("mandatory context exceeds budget")
+    for _, text in sorted(optional, key=lambda x: -x[0]):
+        n = cost(text)
+        if n <= left:
+            out.append(text); left -= n
+    return out
+```
+
+</details>
+
+```bash
+python scripts/check.py 08-context-engineering
+python scripts/check.py 08-context-engineering --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Subtract mandatory and output reserve; reject overflow. Compare priority greedy, ratio greedy and DP on fixed candidates. For complementary facts use a coverage or prerequisite-closure objective, check authorization for every selected dependency. Measure evidence coverage, answer correctness and token count separately.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

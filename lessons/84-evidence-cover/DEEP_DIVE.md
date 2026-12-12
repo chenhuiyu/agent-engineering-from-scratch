@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 84-e
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Budget4. X costs3 covers5 facts, Y/Z each cost2 cover3 disjoint facts. Greedy ratio picks which? Optimal?
+
+<details><summary>Reference answer</summary>
+
+X ratio5/3>1.5, leaves1 so covers5. Y+Z covers6 within4, better. Coverage must be validated by source spans; document title alone is not evidence. Required facts can be hard constraints.
+
+</details>
+
+**Reference research design**
+
+Enumerate subsets on small labeled fact sets, compare largest gain, gain/cost and exact oracle. Add overlapping and multi-hop evidence, mandatory dependencies and unauthorized docs; report coverage/cost gap, unsupported claims and abstention. Use actual serialized token cost if available.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

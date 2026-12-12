@@ -116,3 +116,59 @@ graph TD
 ## Advanced engineering analysis
 
 Compare against a single-agent baseline at equal token and tool budgets. Parallel subagents can reduce wall time for independent subtasks, but duplicated prompts and merging may increase cost; correlated errors invalidate independence assumptions.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Multiple agents are separate decision components with explicit communication and authority boundaries, not inherently smarter than one agent. Handoffs transfer a typed task and relevant state, not unlimited privileges. Coordination introduces message cost, disagreement and cycles. A deterministic controller can enforce stop conditions and aggregate results.
+
+### Predict before revealing the answer
+
+**Question:** An agent A hands a read-only task to B. B proposes a write after a message from C. Does handoff grant that permission?
+
+<details><summary>Worked answer</summary>
+
+No. Effective authority remains the intersection of user authorization and delegated scope. B's output is a proposal; runtime checks the write separately. Limit handoff count and reject unknown roles or cyclic routing without progress.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def handoff(start, handlers, max_hops=4):
+    seen, name = set(), start
+    for _ in range(max_hops):
+        if not isinstance(name,str) or name in seen or name not in handlers: raise RuntimeError("invalid handoff")
+        seen.add(name)
+        action = handlers[name]()
+        if isinstance(action,dict) and set(action)=={"answer"} and isinstance(action["answer"],str): return action["answer"]
+        if not isinstance(action,dict) or set(action)!={"next"}: raise RuntimeError("invalid response")
+        name = action["next"]
+    raise RuntimeError("hop budget")
+```
+
+</details>
+
+```bash
+python scripts/check.py 12-multi-agent
+python scripts/check.py 12-multi-agent --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Compare single policy, fixed workflow and multi-agent design on identical task IDs and total token/tool budgets. Verify final state, handoff permissions, messages and cost. Inject disagreement and unavailable specialists; select deterministic tie/escalation rule rather than majority confidence. Multi-agent gains require evidence, not component count.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

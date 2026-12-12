@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 93-t
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Budget3s: smoke1s covers A,B,C but no assertions; focused3s covers A and catches bug. Which is better for bug detection?
+
+<details><summary>Reference answer</summary>
+
+Focused. Coverage greedy would favor smoke but mutation testing exposes its weakness. Select risk-critical tests first and use coverage as a heuristic for remaining budget, not proof of correctness.
+
+</details>
+
+**Reference research design**
+
+Seed mutations in a trusted toy repo; compare full, coverage-greedy and risk-weighted test sets at fixed time. Report mutation kill, false green, runtime and uncovered changed units. Simulate stale coverage; keep mandatory and full release checks.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

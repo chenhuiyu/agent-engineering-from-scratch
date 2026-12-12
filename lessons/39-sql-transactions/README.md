@@ -91,3 +91,70 @@ Submit the passing tests, at least one original counterexample, an experiment or
 - https://docs.python.org/3/library/sqlite3.html
 
 Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Transactions group statements into an atomic unit with isolation and durability properties determined by the database. A read-then-write outside a guarded transaction can lose concurrent updates. A conditional update uses current database state to decide whether to change it; check affected row count. Local transactions do not cover remote effects.
+
+### Predict before revealing the answer
+
+**Question:** Balance10, two concurrent withdrawals7. If each reads10 and writes3, what goes wrong? What condition should update use?
+
+<details><summary>Worked answer</summary>
+
+Both appear successful while only one debit is represented. Use UPDATE ... SET balance=balance−7 WHERE balance>=7 within a transaction and require rowcount1; second sees insufficient balance. Handle busy/serialization conflicts with bounded retries.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def debit(db, op, amount):
+    if type(amount) is not int or amount <= 0 or not op:
+        raise ValueError("invalid debit")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        old = db.execute("SELECT amount FROM operations WHERE id=?", (op,)).fetchone()
+        if old is not None:
+            if old[0] != amount:
+                raise ValueError("conflicting operation")
+            db.commit()
+            return True
+        cur = db.execute("UPDATE account SET balance=balance-? WHERE id=1 AND balance>=?", (amount, amount))
+        if cur.rowcount != 1:
+            db.rollback()
+            return False
+        db.execute("INSERT INTO operations VALUES (?,?)", (op, amount))
+        db.commit()
+        return True
+    except BaseException:
+        db.rollback()
+        raise
+```
+
+</details>
+
+```bash
+python scripts/check.py 39-sql-transactions
+python scripts/check.py 39-sql-transactions --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Use two connections to a temporary DB and interleave reads/updates, compare naive and conditional/transactional writes. Inject rollback and process interruption, assert balance invariant and operation IDs. State exact isolation semantics and busy handling; keep external service actions outside DB transaction and reconcile.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

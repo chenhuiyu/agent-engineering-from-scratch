@@ -116,3 +116,60 @@ graph LR
 ## Advanced engineering analysis
 
 Repeatedly scanning nodes is simple but O(V²+VE) in a loose worst-case bound. Kahn scheduling with adjacency lists and a heap costs O(E+V log V). Parallel execution must still honor data dependencies and shared resource limits.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+A workflow specifies control flow in code; a planner proposes a task decomposition whose dependencies must be checked. A DAG represents prerequisites and permits concurrent independent nodes; cycles cannot be topologically ordered. Plans are not permissions or proof of completion. A failed prerequisite may block descendants.
+
+### Predict before revealing the answer
+
+**Question:** A and B independently take 2 and 3 seconds; C takes 4 and depends on both. What is the critical path with unlimited workers?
+
+<details><summary>Worked answer</summary>
+
+max(2,3)+4=7 seconds; serial work totals 9. If A fails, C is blocked even if B succeeds. A missing dependency or a cycle is a plan error, not a reason to execute remaining nodes blindly.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def order_tasks(graph):
+    pending = {name: set(deps) for name, deps in graph.items()}
+    if any(not deps <= pending.keys() for deps in pending.values()):
+        raise ValueError("unknown dependency")
+    done, order = set(), []
+    while pending:
+        ready = sorted(name for name,deps in pending.items() if deps <= done)
+        if not ready: raise ValueError("cycle")
+        name = ready[0]
+        del pending[name]; done.add(name); order.append(name)
+    return order
+```
+
+</details>
+
+```bash
+python scripts/check.py 07-workflows-planning
+python scripts/check.py 07-workflows-planning --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Validate node IDs, dependencies, cycles and allowed tools before starting. Use Kahn topological scheduling and bounded workers; propagate failure to blocked descendants, allow independent branches to finish when policy permits. Compare serial and parallel makespan and dependency violations on identical DAGs.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

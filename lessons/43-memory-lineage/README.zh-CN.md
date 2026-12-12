@@ -88,3 +88,63 @@ graph TD
 - https://www.w3.org/TR/prov-dm/
 
 阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+派生摘要/向量依源事实，血缘记关系使更正删除失效所有依赖。单源删不足若陈旧派生可取。依赖图有环共享后代，遍历 visited。
+
+### 先预测，再看答案
+
+**问题：** A→摘要B、向量C，B→回答缓存D。删 A 哪些失效？
+
+<details><summary>完整参考解析</summary>
+
+A/B/C/D，除非派生无 A 重算并重授权。反依赖可达及源版本 ID。逻辑失效先于检索，物理清理可异步。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def affected(edges, targets):
+    from collections import defaultdict, deque
+    children = defaultdict(set)
+    for source, dependent in edges:
+        children[source].add(dependent)
+    seen = set(targets)
+    pending = deque(seen)
+    while pending:
+        node = pending.popleft()
+        for child in children[node]:
+            if child not in seen:
+                seen.add(child)
+                pending.append(child)
+    return seen
+```
+
+</details>
+
+```bash
+python scripts/check.py 43-memory-lineage
+python scripts/check.py 43-memory-lineage --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+构共享依赖环图，O(V+E) 可达子图传递失效。比仅直接与闭包，测陈旧/过多失效。测试新版重算、缺血缘闭合拒绝、备份保留独立。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

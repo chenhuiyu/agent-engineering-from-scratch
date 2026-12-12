@@ -96,3 +96,56 @@ graph TD
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Human approval is a scoped grant, not a general permission. Bind approver, actor, tool, canonical arguments, resource, expiry and operation identity. A single-use token must be consumed atomically at execution to prevent replay. An approval does not bypass other policy checks or authorize changed parameters.
+
+### Predict before revealing the answer
+
+**Question:** A user approves transfer amount 10 to recipient X; model changes amount to20. Can original token be reused?
+
+<details><summary>Worked answer</summary>
+
+No. Canonical parameter digest changes; request a new approval. A reused token after consumption must be rejected or mapped to the same idempotent operation receipt, never a new effect. Expiry is checked using trusted time.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+def accept(record,actor,action,args,now,used):
+    if not isinstance(record,dict) or not actor or not action or not isinstance(args,dict): return False
+    nonce=record.get('nonce'); expires=record.get('expires')
+    if not isinstance(nonce,str) or not nonce or nonce in used or not isinstance(expires,(int,float)) or not math.isfinite(expires) or not math.isfinite(now) or now>=expires: return False
+    if (record.get('actor'),record.get('action'),record.get('args'))!=(actor,action,args): return False
+    used.add(nonce); return True
+```
+
+</details>
+
+```bash
+python scripts/check.py 29-approval
+python scripts/check.py 29-approval --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Generate fake approvals and alter one binding at a time (actor, resource, args, expiry, operation). Compare unbound approval versus exact binding, assert only authorized effect. Use a transaction for concurrent consumption; model cancellation and uncertain external result separately. Log approval reference, not sensitive credentials.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

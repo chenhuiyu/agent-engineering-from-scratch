@@ -126,3 +126,57 @@ Percentiles are not additive: p95(A+B) generally differs from p95(A)+p95(B). Mea
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 15-observability` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook shows the latency distribution with p50/p95 marked and a trace span waterfall for one request.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Logs are events, metrics aggregate measurements, traces connect causally related spans. Each model/tool invocation should carry trace ID, parent span, duration and outcome. Avoid logging sensitive raw prompts or secrets by default. Trace sampling can bias observed error rates unless inclusion probabilities are known.
+
+### Predict before revealing the answer
+
+**Question:** An end-to-end request takes 1s and two parallel spans each take .8s. Why can their durations sum to 1.6s?
+
+<details><summary>Worked answer</summary>
+
+They overlap in wall time; sum is work, not critical-path latency. Measure start/end with a monotonic clock in one domain; across processes trace timing needs synchronization or causal interpretation. Distinguish queue and execution time.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import math
+
+def summarize(spans):
+    spans = list(spans)
+    durations = sorted(s["duration_ms"] for s in spans)
+    if any(not math.isfinite(d) or d < 0 for d in durations): raise ValueError("invalid duration")
+    n = len(durations)
+    return {"count":n,"errors":sum(not s["ok"] for s in spans),"p95_ms":durations[math.ceil(.95*n)-1] if n else None}
+```
+
+</details>
+
+```bash
+python scripts/check.py 15-observability
+python scripts/check.py 15-observability --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Emit nested spans for model, retrieval and tool with stable IDs and error class. Test parent linkage, terminal span on exception, privacy redaction and cancellation. Compare tail latency by task and tool; sample failures at known rates, not by comparing raw sampled fractions.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

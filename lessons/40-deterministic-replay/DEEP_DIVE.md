@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 40-d
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Recorded events are add3, add5, subtract2. What is final state from0? What if replay calls a fresh random model?
+
+<details><summary>Reference answer</summary>
+
+6. A fresh model call may choose a different action and destroys deterministic replay. Use recorded observation/result, and validate event sequence/version. A new execution is separate from replay.
+
+</details>
+
+**Reference research design**
+
+Record synthetic event log with sequence IDs, schema version and effects. Compare fresh replay hash with live state, test duplicate, missing, reordered and unknown event versions. Migrate event schemas explicitly; capture external outcomes once and avoid effect execution during reducer application.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

@@ -121,3 +121,65 @@ If n independent calls each take t, ideal bounded-concurrency makespan is ceil(n
 ## Run it
 
 Two ways to run this lesson: locally with `python scripts/check.py 03-async-resilience` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares sequential vs concurrent latency and plots in-flight requests over time.
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Concurrency overlaps waiting; parallelism performs CPU work simultaneously. An async task yields at await, so a slow network call need not block another. Unbounded gather creates too many queued requests and memory objects; a semaphore bounds active work, not necessarily the number of created tasks. Cancellation must propagate to children and cleanup resources, and a remote mutation can outlive cancellation.
+
+### Predict before revealing the answer
+
+**Question:** Four independent requests each take 100 ms; at most two active calls are allowed. What is the ideal minimum completion time, and why might measured time be larger?
+
+<details><summary>Worked answer</summary>
+
+Two waves give 200 ms, assuming identical duration and no overhead. Scheduling, queueing, connection limits and tail latency can increase it. A semaphore alone still allows many waiting tasks; use a bounded queue and fixed workers to limit backlog.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+import asyncio
+
+async def fetch_all(items, fetch, limit=3, timeout=1):
+    if limit < 1 or timeout <= 0:
+        raise ValueError("invalid limits")
+    sem = asyncio.Semaphore(limit)
+    async def one(item):
+        async with sem:
+            return await asyncio.wait_for(fetch(item), timeout)
+    tasks = [asyncio.create_task(one(item)) for item in items]
+    try:
+        return await asyncio.gather(*tasks)
+    finally:
+        for task in tasks:
+            if not task.done(): task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+```
+
+</details>
+
+```bash
+python scripts/check.py 03-async-resilience
+python scripts/check.py 03-async-resilience --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Compare sequential, unbounded and bounded variants using identical synthetic delays and a fake concurrency counter. Assert peak active ≤ limit, all accepted jobs either finish or are canceled, and no worker survives teardown. Measure queue wait, service time, timeout and rejected work. Do not infer CPU speedup from an async sleep experiment.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

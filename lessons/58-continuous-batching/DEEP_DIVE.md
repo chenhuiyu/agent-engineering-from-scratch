@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 58-c
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** Batch slots2; A needs1 decode step, B needs4, C arrives after first step needing1. When can C run under static vs continuous batching (ignore prefill)?
+
+<details><summary>Reference answer</summary>
+
+Static batch waits for B to finish at step4; C can start step5. Continuous retires A after step1 and admits C for step2 if capacity permits. These ticks are simulation, not milliseconds or GPU throughput.
+
+</details>
+
+**Reference research design**
+
+Replay identical arrival/length traces with fixed slot and KV budgets; compare static, continuous and prefill-aware scheduling. Report TTFT/ITL ticks, throughput, occupancy and starvation; record dropped requests. Optional real server pins engine/model/hardware and uses synchronized wall-clock measurements.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

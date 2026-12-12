@@ -90,3 +90,62 @@ graph TD
 - https://opentelemetry.io/docs/concepts/sampling/
 
 阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+采样减遥测量但可偏估计。事件纳入 π_i，Σ观测 y_i/π_i 估总量（概率已知正）。错误过采改观测比例。加权在设计假设校期望非缺埋点。
+
+### 先预测，再看答案
+
+**问题：** 1000请求100失败全采、900成功采.1，期望样100失败90成功。失败率52.6%？
+
+<details><summary>完整参考解析</summary>
+
+否。期望逆权失败100成功900，真比例10%。估总量比有限样非严格无偏，报不确定；已知正概率与总体定义必要。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def estimate_error_rate(sample, population):
+    import math
+    if type(population) is not int or population <= 0:
+        raise ValueError("positive population required")
+    total, count = 0.0, 0
+    for error, p in sample:
+        if type(error) is not bool or not math.isfinite(p) or not 0 < p <= 1:
+            raise ValueError("invalid observation")
+        count += 1
+        total += int(error) / p
+    if count > population:
+        raise ValueError("sample exceeds population")
+    return total / population
+```
+
+</details>
+
+```bash
+python scripts/check.py 44-trace-sampling
+python scripts/check.py 44-trace-sampling --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+固定种子模拟均匀/错误偏采，多轮比朴素比例、加权总/比和真值，报偏方差、极小 π、零纳入局限。隐私过滤与采样分开。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

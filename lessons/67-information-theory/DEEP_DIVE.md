@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 67-i
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** P=[.5,.5], Q=[.9,.1]. Compute entropy and KL in nats.
+
+<details><summary>Reference answer</summary>
+
+H=ln2≈.6931; cross entropy=−.5 ln(.09)≈1.2040; KL≈.5108. Reverse KL is different. A zero q for positive p yields infinity, not a finite penalty unless smoothing changes the distributions.
+
+</details>
+
+**Reference research design**
+
+Check entropy maximum for uniform finite distribution and KL identity on random normalized inputs; test zeros, invalid sums and log base. Plot temperature vs entropy on fixed logits. Explain entropy measures uncertainty, not answer correctness, and monitor calibrated outcomes separately.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

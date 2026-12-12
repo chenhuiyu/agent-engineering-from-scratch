@@ -50,3 +50,57 @@ Pass the tests, derive the core formula or invariant, add one original boundary 
 ## 6. Further reading
 
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+For paired binary outcomes, only discordant pairs distinguish marginal success rates. Under null equal marginal success and independent pairs, conditional number of new-only successes among discordances is Binomial(n,.5). McNemar exact test uses both tails; statistical significance and practical importance differ.
+
+### Predict before revealing the answer
+
+**Question:** N100, old-only2, new-only8. Delta and exact two-sided p-value?
+
+<details><summary>Worked answer</summary>
+
+Delta=(8−2)/100=.06. Discordances10, p=2*(1+10+45)/1024≈.1094. No discordance gives p=1, not equivalence. Clustered pairs need group-aware inference.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def mcnemar(old,new):
+    import math
+    if not old or len(old)!=len(new) or any(type(x) is not bool for x in [*old,*new]):raise ValueError("invalid paired outcomes")
+    b=sum(x and not y for x,y in zip(old,new));c=sum(y and not x for x,y in zip(old,new));n=b+c
+    if n>10000:raise ValueError("teaching limit")
+    if not n:return b,c,1.
+    tail=sum(math.comb(n,i) for i in range(min(b,c)+1))
+    return b,c,min(1.,(2*tail)/(2**n))
+```
+
+</details>
+
+```bash
+python scripts/check.py 86-mcnemar
+python scripts/check.py 86-mcnemar --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Enumerate exact binomial tails for small tables and compare implementation; simulate matched pairs with same marginal delta but different discordance, report effect and interval. Add clustered users and contrast naive vs cluster-aware uncertainty. Predefine minimum useful effect.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

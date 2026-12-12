@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 53-b
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** First token A=.6,B=.4. Best next completion under A=.5, under B=1. Which whole sequence is best? What does greedy choose?
+
+<details><summary>Reference answer</summary>
+
+A path probability .3, B path .4. Greedy discards B at first token, misses global optimum. Width2 preserves both in this tiny example. Log scores add instead of multiplying; EOS sequences must not be extended.
+
+</details>
+
+**Reference research design**
+
+Generate finite probability trees with exact exhaustive oracle; sweep beam width and length penalty. Track complete-sequence probability, oracle gap, nodes expanded and memory, including EOS early and ties. Model decoding quality must be evaluated independently from sequence probability; beam search is not generally a sampler.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->

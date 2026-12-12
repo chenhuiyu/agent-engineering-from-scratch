@@ -86,3 +86,55 @@ graph LR
 交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
 
 - https://stanford-cs336.github.io/spring2025/
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+Logits 是未归一 log 分数。Softmax 减最大保稳定，温度缩放差。贪心取最大、top-k 限数量、nucleus 保累计概率达 p 的最短前缀。改变分布不改变知识或正确性。
+
+### 先预测，再看答案
+
+**问题：** 概率 [.6,.3,.1]，top-p=.8 保留哪些？如何归一？
+
+<details><summary>完整参考解析</summary>
+
+保前两项，.6<.8、.9≥.8；除 .9 得 [2/3,1/3]。阈值平局确定排序，非法温度或全 Mask 显式处理。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+import math
+def distribution(logits, temperature=1):
+    if not logits or not math.isfinite(temperature) or temperature <= 0 or not all(map(math.isfinite, logits)):
+        raise ValueError('invalid distribution')
+    m=max(logits); w=[math.exp((x-m)/temperature) for x in logits]; s=sum(w)
+    return [x/s for x in w]
+```
+
+</details>
+
+```bash
+python scripts/check.py 18-sampling
+python scripts/check.py 18-sampling --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+冻结 logits 扫温度/k/p，比解析分布、经验频率、熵。稳定 Softmax 固定种子，测极大 logits、非法范围、平局空候选。任务质量另做留出生成评估。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

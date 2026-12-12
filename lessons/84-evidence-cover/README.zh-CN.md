@@ -50,3 +50,59 @@ python scripts/check.py 84-evidence-cover
 ## 6. 延伸阅读
 
 - https://en.wikipedia.org/wiki/Maximum_coverage_problem
+
+<!-- editorial-v1:start -->
+## 补充教材：概念、手算与解题
+
+### 为什么需要这个机制？
+
+证据覆盖预算内选文档支持必要原子事实。一文多事实，重叠降边际。单位成本增益贪心变成本非必最优；缺必要事实再检索或拒。
+
+### 先预测，再看答案
+
+**问题：** 预算4，X成本3覆盖5，Y/Z各2覆盖3互斥。比率贪心？最优？
+
+<details><summary>完整参考解析</summary>
+
+X比5/3>1.5，剩1覆盖5；Y+Z成本4覆盖6更优。覆盖验源 Span 非标题；必要事实可硬约束。
+
+</details>
+
+### 原始编程练习的完整参考实现
+
+先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
+
+<details><summary>展开参考实现（来自 solution.py）</summary>
+
+```python
+def cover(required,candidates,budget):
+    if type(budget) is not int or budget<0 or any(type(cost) is not int or cost<=0 for cost,_ in candidates.values()):
+        raise ValueError("invalid budget")
+    left=set(required);remaining=dict(candidates);out=[]
+    while left:
+        feasible=[d for d,(c,f) in remaining.items() if c<=budget and left&f]
+        if not feasible:break
+        best=min(feasible,key=lambda d:(-len(left&remaining[d][1])/remaining[d][0],d))
+        cost,facts=remaining.pop(best);budget-=cost;left-=facts;out.append(best)
+    return out,left
+```
+
+</details>
+
+```bash
+python scripts/check.py 84-evidence-cover
+python scripts/check.py 84-evidence-cover --exercise
+```
+
+### 进阶作业：从反例到验证
+
+**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+
+<details><summary>参考设计、实验方案及验收</summary>
+
+小标事实集枚举子集，比最大增益、单位增益、Oracle。加重叠多跳、必要依赖越权文；报覆盖/成本差、无支持、拒答。可用时真序列化 token。
+
+扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+
+</details>
+<!-- editorial-v1:end -->

@@ -90,3 +90,58 @@ graph LR
 Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
 
 - https://microservices.io/patterns/data/transactional-outbox.html
+
+<!-- editorial-v1:start -->
+## Supplementary textbook: concepts, worked examples and solutions
+
+### Why does this mechanism matter?
+
+Outbox ties an intent to publish a message to the same local transaction as a business update. A worker later sends the message; it may crash after sending and before marking delivered. Delivery is typically at least once; a consumer must deduplicate by message identity at its effect boundary.
+
+### Predict before revealing the answer
+
+**Question:** One transaction updates balance and inserts event E; worker sends E, crashes, then sends E again. How many business effects should consumer apply?
+
+<details><summary>Worked answer</summary>
+
+Once, if event ID is stable and consumer atomically commits dedup record and effect. A sent flag alone cannot bridge remote acknowledgment loss. A consumer that deduplicates before a non-atomic effect can also lose work.
+
+</details>
+
+### Complete reference implementation for the original coding exercise
+
+Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+
+<details><summary>Reveal reference implementation (from solution.py)</summary>
+
+```python
+def consume(db,event_id,delta):
+    with db:
+        db.execute('CREATE TABLE IF NOT EXISTS received(id TEXT PRIMARY KEY, delta INTEGER)')
+        db.execute('CREATE TABLE IF NOT EXISTS total(id INTEGER PRIMARY KEY, value INTEGER)')
+        db.execute('INSERT OR IGNORE INTO total VALUES(1,0)')
+        cur=db.execute('INSERT OR IGNORE INTO received VALUES(?,?)',(event_id,delta))
+        if cur.rowcount: db.execute('UPDATE total SET value=value+? WHERE id=1',(delta,))
+        elif db.execute('SELECT delta FROM received WHERE id=?',(event_id,)).fetchone()[0]!=delta: raise ValueError('conflict')
+        return db.execute('SELECT value FROM total WHERE id=1').fetchone()[0]
+```
+
+</details>
+
+```bash
+python scripts/check.py 28-outbox
+python scripts/check.py 28-outbox --exercise
+```
+
+### Advanced exercise: from counterexamples to validation
+
+**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+
+<details><summary>Reference design, experiment and acceptance criteria</summary>
+
+Model producer DB, queue and consumer DB as separate boundaries. Inject failure after business commit, after send, after consumer commit and before producer delivered flag. Verify one intended consumer effect per message and eventual progress under bounded retries. Add poison-message handling and replay audit; do not claim distributed exactly-once without stated guarantees.
+
+This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+
+</details>
+<!-- editorial-v1:end -->

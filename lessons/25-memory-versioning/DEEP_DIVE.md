@@ -21,3 +21,21 @@ Complete the original [exercise](exercise.py) with `python scripts/check.py 25-m
 ## 4. Design review and mastery
 
 Derive the mechanism and worked example without code; identify the violated assumption. Submit an original failing test, extension implementation and experiment results. Explain when not to use the technique, time/space costs, production gaps and recovery strategy. Simulated results are not production measurements.
+
+<!-- editorial-v1:start -->
+## Worked solution and research acceptance
+
+**Self-check:** v1=en, v3=delete, then delayed v2=zh arrives. Should zh become current?
+
+<details><summary>Reference answer</summary>
+
+No. Compare revisions: v2<v3, so it is stale. Retain tombstone or equivalent durable deletion watermark; physical removal without metadata permits resurrection. A new valid v4 write is separate from stale replay.
+
+</details>
+
+**Reference research design**
+
+Generate out-of-order updates, duplicates, deletion and re-creation. Compare arrival-last versus revision-aware reducer. Assert monotonic accepted revision per key, stale event cannot alter current view and historical queries follow explicit policy. For multiple writers define version authority or conflict resolution; do not trust arbitrary model timestamps.
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements.
+<!-- editorial-v1:end -->
