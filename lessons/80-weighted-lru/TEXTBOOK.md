@@ -46,7 +46,8 @@ Now read `a`. The `get` returns `b"aa"` and makes `a` the most recent entry. Not
 
 Now put `c` with the three-byte value `b"ccc"`. The new size would be $5 + 3 = 8$, which exceeds the capacity $C = 5$. The cache must evict. It removes the least recently used entry, `b`, which frees 3 bytes: $S = 5 - 3 = 2$. Now $2 + 3 = 5 \leq 5$, so `c` is stored. The final state is `a` (2 bytes) and `c` (3 bytes), size $S = 5$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw three small boxes labeled a (2 bytes) and b (3 bytes) filling a jar marked "capacity 5" to the brim, then a hand reaching in to pull b out so a bigger box c (3 bytes) can drop in. The jar must end exactly full, not overflowing.]
+![A jar marked capacity 5 holding boxes a (2 bytes) and b (3 bytes); a hand pulls b out so a bigger box c (3 bytes) can drop in, and the jar ends exactly full](../../docs/diagrams/textbook/80-eviction-jar.svg)
+**Figure 80.1.** Evicting b (3 bytes) frees exactly the room c (3 bytes) needs, so the cache ends at 2 + 3 = 5 bytes: full, not overflowing.
 
 | Step | Operation | Cache after (least recent first) | Size $S$ | Evicted |
 |---|---|---|---:|---|
@@ -146,7 +147,8 @@ So far the argument for weighted LRU has been a story about one large entry. Sto
 
 The experiment replays one fixed 99-request trace against three caches. The trace is: hot small items `a`, `b`, `c` (2 bytes each) requested 30 times, then a large item `g` (8 bytes) requested 5 times, then the hot three 30 more times, then a one-pass scan of four cold items `s1`–`s4` (2 bytes each), then the hot three 30 final times. The three caches are: byte LRU with capacity 10 bytes, count LRU with 5 entries, and count LRU with 3 entries. Each number below is a real run of the code, not a prediction.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained red accent and big bold labels. Draw three jars side by side: a byte jar labeled "10 bytes" holding a big 8-byte block plus one small block, a count jar labeled "5 entries" stuffed with five blocks of mixed sizes bursting over the rim, and a count jar labeled "3 entries" holding only three small blocks. The red accent marks the byte jar's rim as the only honest limit.]
+![Three jars: a byte jar labeled 10 bytes holding an 8-byte block plus a small block, a count jar labeled 5 entries bursting over the rim, and a count jar labeled 3 entries holding three small blocks](../../docs/diagrams/textbook/80-three-jars.svg)
+**Figure 80.2.** On the same 99-request trace the byte cache peaks at 10 bytes while the 5-entry count cache peaks at 16; only the byte rim is an honest limit.
 
 | Cache | Hits / 99 | Hit rate | Byte-hits / 228 | Evictions | Peak bytes held |
 |---|---|---:|---:|---:|---:|
@@ -193,7 +195,8 @@ Second, the cost of eviction. Each `get` costs $O(1)$: a dictionary lookup and a
 
 There is one more piece of arithmetic, and it is the reason the deep dive worries about admission. Inserting a value of size $s$ into a full cache evicts entries whose total weight is at least $s$ minus the free space — and those evicted entries may be hot. In Section 6, inserting `g` (8 bytes) evicted `a` and `b` (4 bytes of hot data) to make room. The evicted entries then had to be re-fetched, and each re-fetch cost a miss. Call that loss the **eviction regret**: the future hits destroyed by admitting one entry. For `g` the regret was 3 misses in the next hot phase (one each for `a`, `b`, and — indirectly, through the eviction chain — `c`), against 4 hits that `g` itself earned in its own phase. The trade was barely positive on this trace, and it would have been negative if `g` had been requested once instead of five times. A cache that admits every entry that fits is a cache that lets one cold, large entry destroy many hot, small ones. That is the case for an admission policy, and Section 10 compares the options.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained green accent and big bold labels. Draw a balance scale: on one side a single big block labeled "g, 8 bytes, 4 hits", on the other side three small blocks labeled "a, b, c — 3 misses to re-fetch". The scale tips only slightly toward g, with a big question mark over the pivot.]
+![A balance scale: one big block g, 8 bytes, 4 hits against three small blocks a, b, c, 3 misses to re-fetch; the scale tips only slightly toward g under a big question mark](../../docs/diagrams/textbook/80-eviction-regret.svg)
+**Figure 80.3.** Admitting g earned 4 hits but cost 3 misses to re-fetch a, b, and c — a barely positive trade that recency alone cannot see.
 
 The honest summary of the mathematics is one paragraph: the byte budget is the invariant $S \leq C$, the hit rates $H$ and $H_b$ measure different things and both must be reported, eviction is $O(1)$ amortized because each entry is evicted at most once, and admission has a regret — the hits destroyed by the entries it evicts — that recency alone cannot see. Everything else is engineering around this core, and Section 9 lists the largest gap.
 

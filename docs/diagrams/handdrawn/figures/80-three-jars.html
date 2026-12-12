@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>80-three-jars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 80-three-jars: byte jar (10 bytes) holds an 8-byte block + a
+// 2-byte block; count jar (5 entries) is stuffed with five mixed blocks
+// bursting over the rim; count jar (3 entries) holds only three small
+// blocks. The red rim marks the byte jar as the only honest limit.
+// The byte jar is drawn to scale (34 px per byte, exactly full);
+// the count jars show mixed block sizes, not a byte scale.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('80-three-jars:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 78, '三种上限，只有一个诚实。', 30));
+    b.push(D.T(70, 140, '数的是字节，不是条目。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three limits, one honest one.', 30));
+    b.push(D.T(70, 140, 'Count the bytes, not the entries.', 44, { weight: 700, fatten: true }));
+  }
+  // Open-top jar outline, top y 300, bottom y 640, width 200.
+  function jar(cx, rimColor) {
+    const x = cx - 100, top = 300, bot = 640;
+    let d = '';
+    d += D.path(D.wline(R, x, top, x, bot, 2.0), { stroke: D.INK, sw: 9 });
+    d += D.path(D.wline(R, x, bot, x + 100, bot, 2.0), { stroke: D.INK, sw: 9 });
+    d += D.path(D.wline(R, x + 100, bot, x + 200, bot, 2.0), { stroke: D.INK, sw: 9 });
+    d += D.path(D.wline(R, x + 200, bot, x + 200, top, 2.0), { stroke: D.INK, sw: 9 });
+    // Rim across the top.
+    d += D.path(D.wline(R, x - 8, top, x + 208, top, 1.5), { stroke: rimColor || D.INK, sw: rimColor ? 11 : 8 });
+    return d;
+  }
+  function block(cx, y, h, label, fill) {
+    const w = 160, x = cx - w / 2;
+    b.push(D.path(D.wrect(R, x, y, w, h, 8, 2.0), { fill: fill || '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, y + h / 2 + 11, label, 28, { weight: 700, anchor: 'middle' }));
+  }
+  // Jar 1: byte jar, 10 bytes — 8-byte block + 2-byte block, exactly full
+  // (34 px per byte: 272 + 68 = 340, the full jar interior).
+  b.push(D.T(180, 208, zh ? '10 字节' : '10 bytes', 33, { weight: 700, anchor: 'middle' }));
+  b.push(jar(180, D.FAILURE));
+  block(180, 368, 272, '8', '#FCE9EB');
+  block(180, 300, 68, '2', '#FCE9EB');
+  b.push(D.T(180, 690, zh ? '字节 LRU' : 'byte LRU', 27, { anchor: 'middle' }));
+  b.push(D.T(180, 730, zh ? '峰值 10 字节' : 'peak 10 bytes', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Jar 2: count jar, 5 entries — 2, 2, 8, 2 inside (14 bytes) + one 2-byte
+  // block bursting over the rim, tilted.
+  b.push(D.T(450, 208, zh ? '5 个条目' : '5 entries', 33, { weight: 700, anchor: 'middle' }));
+  b.push(jar(450));
+  block(450, 598, 42, '2');
+  block(450, 556, 42, '2');
+  block(450, 388, 168, '8');
+  block(450, 304, 42, '2');
+  // Tilted block above the rim (parallelogram).
+  b.push(D.path('M 392 268 L 498 238 L 522 272 L 416 302 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(457, 282, '2', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 690, zh ? '数量 LRU' : 'count LRU', 27, { anchor: 'middle' }));
+  b.push(D.T(450, 730, zh ? '峰值 16 字节' : 'peak 16 bytes', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Jar 3: count jar, 3 entries — three small 2-byte blocks, lots of air.
+  b.push(D.T(720, 208, zh ? '3 个条目' : '3 entries', 33, { weight: 700, anchor: 'middle' }));
+  b.push(jar(720));
+  block(720, 598, 42, '2');
+  block(720, 556, 42, '2');
+  block(720, 514, 42, '2');
+  b.push(D.T(720, 690, zh ? '数量 LRU' : 'count LRU', 27, { anchor: 'middle' }));
+  b.push(D.T(720, 730, zh ? '峰值 12 字节' : 'peak 12 bytes', 24, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 812, '只有字节罐口才是诚实的上限。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 812, 'Only the byte rim is an honest limit.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '数的是字节，不是条目' : 'Count the bytes, not the entries';
+  const desc = zh
+    ? '三个并排的罐子：标着 10 字节的字节罐装着一个 8 字节大方块加一个小方块；标着 5 个条目的数量罐塞着五个大小混杂的方块，满得从罐口溢出来；标着 3 个条目的数量罐只装着三个小方块。红色标出字节罐的罐口，表明只有它才是诚实的上限。'
+    : 'Three jars side by side: a byte jar labeled 10 bytes holding a big 8-byte block plus one small block, a count jar labeled 5 entries stuffed with five blocks of mixed sizes bursting over the rim, and a count jar labeled 3 entries holding only three small blocks. The red accent marks the byte jar rim as the only honest limit.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

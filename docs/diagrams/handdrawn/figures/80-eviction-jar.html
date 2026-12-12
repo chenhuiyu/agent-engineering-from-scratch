@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>80-eviction-jar — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 80-eviction-jar: capacity 5. Jar 1 holds a (2 bytes) + b (3 bytes),
+// exactly full. A hand pulls b out so c (3 bytes) can drop in; jar 2 ends
+// with a + c = 5, exactly full, not overflowing.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('80-eviction-jar:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 78, '5 字节，一点空位都没有。', 30));
+    b.push(D.T(70, 140, '赶走 b，请进 c。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Five bytes, no room to spare.', 30));
+    b.push(D.T(70, 140, 'Evict b, admit c.', 44, { weight: 700, fatten: true }));
+  }
+  // Open-top jar outline: left wall, bottom, right wall.
+  function jar(x, w) {
+    const top = 250, bot = 620;
+    let d = '';
+    d += D.path(D.wline(R, x, top, x, bot, 2.0), { stroke: D.INK, sw: 9 });
+    d += D.path(D.wline(R, x, bot, x + w, bot, 2.0), { stroke: D.INK, sw: 9 });
+    d += D.path(D.wline(R, x + w, bot, x + w, top, 2.0), { stroke: D.INK, sw: 9 });
+    return d;
+  }
+  // Jar 1: a (2 bytes) at the bottom, b (3 bytes) on top; 2:3 heights.
+  b.push(D.T(225, 215, zh ? '容量 5' : 'capacity 5', 30, { weight: 700, anchor: 'middle' }));
+  b.push(jar(120, 210));
+  b.push(D.path(D.wrect(R, 140, 472, 170, 148, 10, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(225, 552, 'a · 2', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 140, 250, 170, 222, 10, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(225, 366, 'b · 3', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(225, 682, '2 + 3 = 5, ' + (zh ? '正好装满' : 'full'), 27, { anchor: 'middle' }));
+  // Arrow between the jars.
+  b.push(D.miniArrow(R, 365, 430, D.BUDGET, 1.2));
+  // Jar 2: a stays, c drops in; b is pulled out by a hand.
+  b.push(D.T(625, 215, zh ? '容量 5' : 'capacity 5', 30, { weight: 700, anchor: 'middle' }));
+  b.push(jar(520, 210));
+  b.push(D.path(D.wrect(R, 540, 472, 170, 148, 10, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(625, 552, 'a · 2', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 540, 250, 170, 222, 10, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(625, 366, 'c · 3', 30, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Motion lines above jar 2 (c dropping in).
+  b.push(D.path(D.wline(R, 600, 224, 600, 244, 1.0), { stroke: D.BUDGET, sw: 6 }));
+  b.push(D.path(D.wline(R, 625, 218, 625, 242, 1.0), { stroke: D.BUDGET, sw: 6 }));
+  b.push(D.path(D.wline(R, 650, 224, 650, 244, 1.0), { stroke: D.BUDGET, sw: 6 }));
+  b.push(D.T(625, 682, '2 + 3 = 5, ' + (zh ? '还是正好装满' : 'exactly full'), 27, { anchor: 'middle' }));
+  // Hand pulling b out: arm from top right, palm gripping b's top edge.
+  b.push(D.path(D.wline(R, 868, 280, 800, 368, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 792, 382, 26, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 772, 398, 762, 424, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 786, 404, 780, 430, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 800, 404, 798, 430, 1.5), { stroke: D.INK, sw: 7 }));
+  // Box b, half out of the jar.
+  b.push(D.path(D.wrect(R, 748, 430, 112, 78, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(804, 480, 'b · 3', 28, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 790, '一出一进，预算纹丝不动。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 790, 'One out, one in — the budget never moves.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '赶走 b，请进 c' : 'Evict b, admit c';
+  const desc = zh
+    ? '标着容量 5 的罐子装着 a（2 字节）和 b（3 字节），正好装满；一只手把 b 抽出来，让更大的方块 c（3 字节）落进去，罐子最后正好装满，没有溢出。'
+    : 'A jar marked capacity 5 holds a (2 bytes) and b (3 bytes), filled to the brim; a hand pulls b out so a bigger box c (3 bytes) can drop in, and the jar ends exactly full, not overflowing.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

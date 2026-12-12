@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>80-eviction-regret — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 80-eviction-regret: admitting g (8 bytes, 4 hits) evicted a, b, c,
+// costing 3 misses to re-fetch. The scale tips only slightly toward g.
+// Numbers from the prose: g earned 4 hits, the regret was 3 misses.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('80-eviction-regret:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 78, '请进 g，要赔上三个热条目。', 30));
+    b.push(D.T(70, 140, 'g 到底值不值？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Admitting g costs three hot entries.', 30));
+    b.push(D.T(70, 140, 'Was g worth it?', 44, { weight: 700, fatten: true }));
+  }
+  // Big question mark over the pivot.
+  b.push(D.T(450, 440, '?', 110, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  // Beam, tilted only slightly toward g (left end lower).
+  b.push(D.path(D.wline(R, 170, 538, 730, 502, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pivot post and base.
+  b.push(D.path(D.wline(R, 450, 520, 450, 700, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 380, 700, 520, 700, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pivot triangle at the beam.
+  b.push('<path d="M 428 520 L 472 520 L 450 492 Z" fill="' + D.INK + '"/>');
+  // Left pan: wide tray, narrow block, strings outside the block.
+  b.push(D.path(D.wrect(R, 160, 520, 80, 100, 10, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(200, 572, 'g', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(200, 606, '8 bytes', 22, { anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 170, 537, 135, 618, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 230, 534, 265, 618, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 130 620 Q 200 662 270 620', { stroke: D.INK, sw: 7 }));
+  // Right pan: wide tray, strings outside the blocks; c stacked below the beam.
+  b.push(D.path(D.wrect(R, 645, 548, 52, 52, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(671, 583, 'a', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 703, 548, 52, 52, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(729, 583, 'b', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 674, 510, 52, 52, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(700, 545, 'c', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 660, 507, 622, 598, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 740, 501, 778, 598, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 620 600 Q 700 642 780 600', { stroke: D.INK, sw: 7 }));
+  // Labels under each pan.
+  b.push(D.T(200, 716, 'g, 8 bytes', 27, { anchor: 'middle' }));
+  b.push(D.T(200, 752, '4 hits', 27, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.T(700, 716, 'a, b, c', 27, { anchor: 'middle' }));
+  b.push(D.T(700, 752, zh ? '重新获取要 3 次未命中' : '3 misses to re-fetch', 27, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 832, '赚 4 次命中，赔 3 次未命中——勉强划算。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 832, '4 hits gained, 3 misses paid — barely positive.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'g 到底值不值？' : 'Was g worth it?';
+  const desc = zh
+    ? '一架天平：一边是一个大方块，标着 g，8 字节，4 次命中；另一边是三个小方块，标着 a、b、c——重新获取要 3 次未命中。天平只微微向 g 倾斜，支点上方画一个大大的问号。'
+    : 'A balance scale: on one side a single big block labeled g, 8 bytes, 4 hits; on the other side three small blocks labeled a, b, c — 3 misses to re-fetch. The scale tips only slightly toward g, with a big question mark over the pivot.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -316,5 +316,10 @@
     "79-timeline-slack",
     "79-one-worker",
     "79-four-methods"
+  ],
+  "80-weighted-lru": [
+    "80-eviction-jar",
+    "80-three-jars",
+    "80-eviction-regret"
   ]
 }
