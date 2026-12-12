@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">开头相同，房子不同</title><desc id="desc">字符串检查放过了 /repo2/a，因为它的前五个字符就是 /repo；而符号链接会悄悄把读者从 /repo 送进 /tmp。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">开头相同，房子不同</text><text x="70" y="128" font-size="26" font-weight="400" fill="#111111">“/repo2/a”.startswith(“/repo”) 是真，也是错。</text><path d="M 100.0 331.3 L 370.0 330.8 Q 380.0 330.0 380.0 340.0 L 379.1 510.0 Q 380.0 520.0 370.0 520.0 L 100.0 517.7 Q 90.0 520.0 90.0 510.0 L 92.2 340.0 Q 90.0 330.0 100.0 330.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 70 330 L 235 220 L 400 330 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="235" y="445" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">/repo</text><path d="M 530.0 332.0 L 800.0 332.2 Q 810.0 330.0 810.0 340.0 L 811.6 510.0 Q 810.0 520.0 800.0 520.0 L 530.0 517.6 Q 520.0 520.0 520.0 510.0 L 521.2 340.0 Q 520.0 330.0 530.0 330.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 500 330 L 665 220 L 830 330 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="665" y="445" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">/repo2</text><path d="M435.0 360.0 L434.5 386.7 L435.4 413.3 L433.9 440.0 L435.4 466.7 L434.5 493.3 L435.0 520.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 427 360 L 435 344 L 443 360 Z" fill="#111111"/><path d="M450.0 360.0 L450.6 386.7 L451.4 413.3 L449.7 440.0 L449.0 466.7 L450.5 493.3 L450.0 520.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 442 360 L 450 344 L 458 360 Z" fill="#111111"/><path d="M465.0 360.0 L466.4 386.7 L465.2 413.3 L466.4 440.0 L465.8 466.7 L464.6 493.3 L465.0 520.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 457 360 L 465 344 L 473 360 Z" fill="#111111"/><path d="M420.0 400.0 L430.0 400.2 L440.0 398.6 L450.0 400.6 L460.0 400.7 L470.0 400.1 L480.0 400.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M420.0 470.0 L430.0 469.7 L440.0 469.0 L450.0 469.8 L460.0 470.5 L470.0 470.8 L480.0 470.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M520.0 425.0 L497.5 424.2 L475.0 423.8 L452.5 426.1 L430.0 424.9 L407.5 425.1 L385.0 425.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 385.0 425.0 L 407.0 415.8 L 407.0 434.2 Z" fill="#111111"/><path d="M408.0 381.0 L422.6 395.7 L436.7 410.9 L453.0 424.0 L466.6 439.7 L481.3 454.4 L496.0 469.0" fill="none" stroke="#B4233A" stroke-width="10"/><path d="M496.0 381.0 L480.3 394.6 L467.0 410.7 L451.4 424.4 L438.1 440.4 L422.4 454.1 L408.0 469.0" fill="none" stroke="#B4233A" stroke-width="10"/><text x="450" y="292" font-size="22" font-weight="700" fill="#B4233A" text-anchor="middle">名字开头</text><text x="450" y="322" font-size="22" font-weight="700" fill="#B4233A" text-anchor="middle">相同</text><path d="M235.0 520.0 L234.1 533.3 L236.6 546.7 L234.8 560.0 L233.6 573.3 L234.5 586.7 L235.0 600.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 160.0 599.8 L 310.0 601.9 Q 320.0 600.0 320.0 610.0 L 321.2 650.0 Q 320.0 660.0 310.0 660.0 L 160.0 661.7 Q 150.0 660.0 150.0 650.0 L 148.0 610.0 Q 150.0 600.0 160.0 600.0 Z" fill="none" stroke="#B4233A" stroke-width="8"/><text x="235" y="640" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">symlink</text><path d="M235.0 660.0 L235.7 672.7 L233.9 685.3 L235.8 698.0 L234.7 710.7 L235.7 723.3 L235.0 736.0" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M 235.0 736.0 L 224.9 712.0 L 245.1 712.0 Z" fill="#B4233A"/><path d="M 160.0 740.4 L 310.0 738.4 Q 320.0 740.0 320.0 750.0 L 321.9 810.0 Q 320.0 820.0 310.0 820.0 L 160.0 818.8 Q 150.0 820.0 150.0 810.0 L 149.0 750.0 Q 150.0 740.0 160.0 740.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="235" y="795" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">/tmp</text><text x="70" y="900" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">先解析。字符串检查看不见符号链接。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 940" role="img" aria-labelledby="title desc">
+<title id="title">开头相同，房子不同</title>
+<desc id="desc">字符串检查放过了 /repo2/a，因为它的前五个字符就是 /repo；而符号链接会悄悄把读者从 /repo 送进 /tmp。</desc>
+<rect width="1200" height="940" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="80" font-size="44" font-weight="700" fill="#111111">开头相同，房子不同</text>
+<text x="70" y="128" font-size="26" fill="#111111">“/repo2/a”.startswith(“/repo”) 是真，也是错。</text>
+<rect x="120" y="340" width="320" height="180" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<path d="M 90 340 L 280 210 L 470 340 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<text x="280" y="450" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">/repo</text>
+<rect x="760" y="340" width="320" height="180" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<path d="M 730 340 L 920 210 L 1110 340 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<text x="920" y="450" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">/repo2</text>
+<line x1="750" y1="425" x2="462" y2="425" stroke="#111111" stroke-width="6"/>
+<path d="M 462 425 L 476.6 418.5 L 476.6 431.5 Z" fill="#111111"/>
+<line x1="545" y1="370" x2="655" y2="480" stroke="#B4233A" stroke-width="10"/>
+<line x1="655" y1="370" x2="545" y2="480" stroke="#B4233A" stroke-width="10"/>
+<text x="600" y="300" font-size="22" font-weight="700" fill="#B4233A" text-anchor="middle">名字开头</text>
+<text x="600" y="330" font-size="22" font-weight="700" fill="#B4233A" text-anchor="middle">相同</text>
+<line x1="280" y1="520" x2="280" y2="594" stroke="#111111" stroke-width="6"/>
+<rect x="190" y="600" width="180" height="60" rx="12" fill="#FFFFFF" stroke="#B4233A" stroke-width="7"/>
+<text x="280" y="640" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">symlink</text>
+<line x1="280" y1="665" x2="280" y2="730" stroke="#B4233A" stroke-width="7"/>
+<path d="M 280 730 L 273.5 715.4 L 286.5 715.4 Z" fill="#B4233A"/>
+<rect x="190" y="740" width="180" height="80" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<text x="280" y="795" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">/tmp</text>
+<path d="M 906.4 732.8 L 904.8 748.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 933.6 732.8 L 935.2 748.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="904.8" cy="750.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="935.2" cy="750.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 884.8 690.4 Q 873.6 709.6 878.4 728.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 955.2 690.4 Q 966.4 709.6 961.6 728.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="920" cy="696" rx="38.4" ry="41.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="920" cy="620" r="33.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="908" cy="616" r="5.5" fill="#2E2E2E"/>
+<circle cx="932" cy="616" r="5.5" fill="#2E2E2E"/>
+<path d="M 902.4 601.6 Q 908 596.8 913.6 600.8" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 926.4 600.8 Q 932 596.8 937.6 601.6" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<ellipse cx="920" cy="633.6" rx="6.4" ry="8" fill="#2E2E2E"/>
+<path d="M 878.4 613.6 Q 872 623.2 878.4 624.8 Q 884.8 623.2 878.4 613.6 Z" fill="#6FA8DC"/>
+<path d="M 961.6 621.6 Q 956 629.6 961.6 631.2 Q 967.2 629.6 961.6 621.6 Z" fill="#6FA8DC"/>
+<text x="70" y="880" font-size="30" font-weight="700" fill="#111111">先解析。字符串检查看不见符号链接。</text>
+</g>
+</svg>
