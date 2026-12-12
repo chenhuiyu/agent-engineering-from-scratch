@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-rag-retrieval-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 09-rag-retrieval-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "09-rag-retrieval-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Query vector and documents", "label_zh": "01  查询向量与文档", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Check dimensions and norms", "label_zh": "02  检查维度与范数", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Reject invalid vector", "label_zh": "03  拒绝无效向量", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Compute cosine score", "label_zh": "04  计算余弦分数", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Sort by score then ID", "label_zh": "05  按分数及 ID 排序", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Return top k IDs", "label_zh": "06  返回 top k ID", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Keep source provenance", "label_zh": "07  保留来源血缘", "shape": "rect", "role": "s", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "invalid", "label_zh": "非法", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "valid", "label_zh": "合法", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "09 rag retrieval (2)", "zh-CN": "09 rag retrieval (2)"}, "desc": {"en": "Redesigned diagram: Query vector and documents → Check dimensions and norms → Reject invalid vector → Compute cosine score → Sort by score then ID → Return top k IDs → Keep source provenance.", "zh-CN": "重绘示意图：查询向量与文档 → 检查维度与范数 → 拒绝无效向量 → 计算余弦分数 → 按分数及 ID 排序 → 返回 top k ID → 保留来源血缘。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-rag-retrieval-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-rag-retrieval — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 09-rag-retrieval — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "09-rag-retrieval", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  User query", "label_zh": "01  用户查询", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Authorized corpus scope", "label_zh": "02  授权语料范围", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Embed and retrieve", "label_zh": "03  向量化与检索", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Rerank candidates", "label_zh": "04  候选重排", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Pack evidence with IDs", "label_zh": "05  打包带 ID 的证据", "shape": "rect", "role": "s", "sub": null}, {"id": "F", "label_en": "06  Generate answer", "label_zh": "06  生成回答", "shape": "rect", "role": "m", "sub": null}, {"id": "G", "label_en": "07  Verify source support", "label_zh": "07  核验来源支持", "shape": "rect", "role": "t", "sub": null}, {"id": "H", "label_en": "08  Supported answer", "label_zh": "08  有依据回答", "shape": "rect", "role": "g", "sub": null}, {"id": "I", "label_en": "09  Abstain or retrieve again", "label_zh": "09  拒答或重新检索", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "supported", "label_zh": "支持", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "I", "label_en": "missing", "label_zh": "缺证据", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "09 rag retrieval", "zh-CN": "09 rag retrieval"}, "desc": {"en": "Redesigned diagram: User query → Authorized corpus scope → Embed and retrieve → Rerank candidates → Pack evidence with IDs → Generate answer → Verify source support → Supported answer → Abstain or retrieve again.", "zh-CN": "重绘示意图：用户查询 → 授权语料范围 → 向量化与检索 → 候选重排 → 打包带 ID 的证据 → 生成回答 → 核验来源支持 → 有依据回答 → 拒答或重新检索。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-rag-retrieval');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
