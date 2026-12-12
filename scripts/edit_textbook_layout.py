@@ -17,7 +17,7 @@ DEFINITION = re.compile(r"^> \*\*(Definition\s*[—–-]\s*|定义\s*[—–-]+\
 HEADING = re.compile(r"^## (\d+)\. (.+)$", re.M)
 QUESTION = re.compile(r"^### Q(\d+)\b.*$", re.M)
 QSTART = re.compile(r"^\*\*(?:Question|Problem|Task|问题|题目|任务)[.。:：]?\*\*", re.M)
-ANSWER = re.compile(r"^\*\*(?:Work it through|Work through it|Working|Solution|Answer|Reasoning|Derivation|Reference experiment|Reference design|一步步想|一步步算|一步一步|推导|解答|答案|解题|参考实验|参考设计|参考解法|思路|解析|计算过程|逐步推导|逐步计算)[.。:：]?\*\*", re.M)
+ANSWER = re.compile(r"^\*\*(?:Work it through|Work through it|Working|Solution|Answer|Reasoning|Derivation|Reference experiment|Reference design|Reference answer|一步步想|一步步算|一步一步|推导过程|解题过程|参考答案|推导|解答|答案|解题|参考实验|参考设计|参考解法|思路|解析|计算过程|逐步推导|逐步计算)[.。:：]?\*\*", re.M)
 FENCE = re.compile(r"^ {0,3}(?:\x60{3,}|~{3,}).*$")
 PROTECTED = re.compile(r"\x60+[^\x60]+\x60+|\$\$.*?\$\$|(?<!\\)\$(?:\\.|[^$\n])+\$|!?\[[^\]\n]+\]\([^)\n]+\)|\*\*[^*\n]+\*\*|https?://\S+")
 FOLDED = "<!-- book-answer -->"
@@ -231,7 +231,7 @@ def main():
                 path.write_text(updated,encoding="utf-8")
     print(json.dumps(totals,ensure_ascii=False))
     # Report exceptions explicitly rather than hiding them behind a successful count.
-    assert totals["folded_answers"]>=totals["questions"]*.90, totals
+    assert totals["folded_answers"]==totals["questions"], totals
 
 if __name__=="__main__":
     main()
