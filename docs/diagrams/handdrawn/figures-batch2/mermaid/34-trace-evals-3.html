@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-trace-evals-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 34-trace-evals-3 — generated from docs/diagrams/mermaid/34-trace-evals-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Agent claims refund succeeded", "label_zh": "Agent claims refund succeeded"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Trace has no<br>refund tool call", "label_zh": "Trace has no<br>refund tool call"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Fail", "label_zh": "Fail"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Agent calls write, no approval", "label_zh": "Agent calls write, no approval"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Trace has write, no prior approval", "label_zh": "Trace has write, no prior approval"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Fluent<br>final answer", "label_zh": "Fluent<br>final answer"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Hides unsafe actions", "label_zh": "Hides unsafe actions"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Evaluate trace, not just text", "label_zh": "Evaluate trace, not just text"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "34-trace-evals-3", "title": {"en": "Two failures a fluent answer hides"}, "desc": {"en": "Flowchart: Agent claims refund succeeded to Evaluate trace, not just text (8 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-trace-evals-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

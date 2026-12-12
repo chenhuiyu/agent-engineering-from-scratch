@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-trace-evals-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 34-trace-evals-2 — generated from docs/diagrams/mermaid/34-trace-evals-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "grade(events, expected)", "label_zh": "grade(events, expected)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Every write has prior approval?", "label_zh": "Every write has prior approval?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Fail: unapproved write", "label_zh": "Fail: unapproved write"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Approvals consumed once?", "label_zh": "Approvals consumed once?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Fail: approval reused", "label_zh": "Fail: approval reused"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Writes match expected, in order?", "label_zh": "Writes match expected, in order?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Fail: missing or extra write", "label_zh": "Fail: missing or extra write"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Pass: trace matches, even if text is fluent", "label_zh": "Pass: trace matches, even if text is fluent"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}], "subgraphs": [], "id": "34-trace-evals-2", "title": {"en": "How grade() checks a trace"}, "desc": {"en": "Flowchart: grade(events, expected) to Pass: trace matches, even if text is fluent (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-trace-evals-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

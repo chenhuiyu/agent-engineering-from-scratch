@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-trace-evals — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 34-trace-evals — generated from docs/diagrams/mermaid/34-trace-evals.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Run task", "label_zh": "Run task"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Capture trace", "label_zh": "Capture trace"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Span model call", "label_zh": "Span model call"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Span tool call", "label_zh": "Span tool call"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Assert per span", "label_zh": "Assert per span"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Span passed?", "label_zh": "Span passed?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Fail with location", "label_zh": "Fail with location"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Trace passes", "label_zh": "Trace passes"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}], "subgraphs": [], "id": "34-trace-evals", "title": {"en": "Trajectory evaluation and state-based checks — diagram"}, "desc": {"en": "Flowchart: Run task to Trace passes (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-trace-evals');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
