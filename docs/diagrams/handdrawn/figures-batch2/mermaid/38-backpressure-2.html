@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>38-backpressure-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 38-backpressure-2 — generated from docs/diagrams/mermaid/38-backpressure-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "process(items, fn, workers=3, capacity=2)", "label_zh": "process(items, fn, workers=3, capacity=2)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Bounded queue, capacity 2", "label_zh": "Bounded queue, capacity 2"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Waiting jobs never exceed 2", "label_zh": "Waiting jobs never exceed 2", "role": "g"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "3 workers", "label_zh": "3 workers"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Active jobs never exceed 3", "label_zh": "Active jobs never exceed 3", "role": "g"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Results in input order", "label_zh": "Results in input order"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Failure: propagate, cancel remaining", "label_zh": "Failure: propagate, cancel remaining"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "38-backpressure-2", "title": {"en": "Three workers, capacity 2: the bounds hold"}, "desc": {"en": "Flowchart: process(items, fn, workers=3, capacity=2) to Failure: propagate, cancel remaining (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('38-backpressure-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>38-backpressure-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 38-backpressure-3 — generated from docs/diagrams/mermaid/38-backpressure-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Littles Law: L = lambda * W", "label_zh": "Littles Law: L = lambda * W"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "In-flight work grows with arrival rate", "label_zh": "In-flight work grows with arrival rate"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Unbounded queue", "label_zh": "Unbounded queue"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Memory growth", "label_zh": "Memory growth"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Latency explosion", "label_zh": "Latency explosion"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Bounded admission + fixed workers", "label_zh": "Bounded admission + fixed workers"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Explicit rejection, cancellation", "label_zh": "Explicit rejection, cancellation"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "38-backpressure-3", "title": {"en": "Little's Law and the unbounded-queue failure"}, "desc": {"en": "Flowchart: Littles Law: L = lambda * W to Explicit rejection, cancellation (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('38-backpressure-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

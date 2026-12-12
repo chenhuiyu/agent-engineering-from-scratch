@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>38-backpressure — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 38-backpressure — generated from docs/diagrams/mermaid/38-backpressure.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Work arrives", "label_zh": "Work arrives"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Queue depth", "label_zh": "Queue depth"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Over limit?", "label_zh": "Over limit?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Accept work", "label_zh": "Accept work"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Shed load", "label_zh": "Shed load"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Reject or delay", "label_zh": "Reject or delay"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Worker processes", "label_zh": "Worker processes"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "38-backpressure", "title": {"en": "Bounded queues and backpressure — diagram"}, "desc": {"en": "Flowchart: Work arrives to Reject or delay (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('38-backpressure');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
