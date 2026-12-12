@@ -28,7 +28,8 @@ Before any formula, any code, or any trade-off, there are five words. Learn them
 
 > **Definition — inverse document frequency.** Inverse document frequency, written $IDF$, is a number that is large when a term is rare and small when it is common. In symbols, $IDF(t) = \log\left(1 + \frac{N - df(t) + 0.5}{df(t) + 0.5}\right)$, where $N$ is the number of documents, $df(t)$ is the document frequency of term $t$, and $\log$ is the natural logarithm. A term in every document has an IDF near zero; a term in one document out of a thousand has an IDF above six.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a rare term as a tall bar, a star found in only one document out of a thousand with IDF above six, next to a common term as a flat bar, a star found in every document with IDF near zero, to show that rarity is the evidence. The picture should read like a sketch on a napkin, not a chart.]
+![Rarity is the evidence: a tall bar and a flat bar](../../docs/diagrams/textbook/22-rarity.svg)
+**Figure 22.1.** A term in one document out of a thousand has an IDF above six, while a term in every document has an IDF near zero — rarity is the evidence.
 
 > **Definition — saturation.** Saturation is the property that the tenth occurrence of a term adds far less score than the first. In symbols, the term-frequency factor is $\frac{f(k_1 + 1)}{f + k_1(1 - b + b \cdot dl/avgdl)}$, where $f$ is the term frequency, $k_1$ is a parameter that sets how fast the gain flattens, $b$ is a parameter that sets how strongly length is penalized, $dl$ is the document length, and $avgdl$ is the average document length. As $f$ grows without bound, the factor approaches $k_1 + 1$ and never passes it.
 
@@ -48,8 +49,8 @@ Let us watch a tiny corpus go through the ranker. There are three documents, and
 
 The parameters are the standard ones: $k_1 = 1.2$ and $b = 0.75$. Here is the whole run, as measured by running the reference code:
 
-![BM25 worked example: SKU123](../../docs/diagrams/mermaid/22-bm25-2.svg)
-**Figure 22.1.** A short document with the exact rare term SKU123 outranks a long generic description: high IDF, plus length normalization favoring the short doc; repeated matches saturate instead of growing linearly.
+![BM25 worked example: SKU123](../../docs/diagrams/textbook/22-worked-example.svg)
+**Figure 22.2.** A short document with the exact rare term SKU123 outranks a long generic description: high IDF, plus length normalization favoring the short doc; repeated matches saturate instead of growing linearly.
 
 The corpus statistics come first. The number of documents is $N = 3$. The document lengths are $dl_a = 1$, $dl_b = 6$, $dl_c = 3$, so the average length is $avgdl = (1 + 6 + 3)/3 = 10/3 \approx 3.333$. The query has one distinct term, `sku123`, and its document frequency is $df = 2$, because docs a and c contain it and doc b does not.
 
@@ -173,12 +174,13 @@ This is the editorial question for the lesson, and the answer is the same: two e
 
 Now the other side of the trade: length. Keep $f = 1$ and double the document length, from average to twice the average. The length factor goes from 1 to $0.25 + 0.75 \times 2 = 1.75$, and the factor falls from $\frac{2.2}{1 + 1.2} = 1.000$ to $\frac{2.2}{1 + 1.2 \times 1.75} = \frac{2.2}{3.1} \approx 0.710$. The same single occurrence is worth 29% less in a document twice as long. That is the length penalty doing its job: the evidence is diluted across twice as many words.
 
-![BM25 vs dense retrieval](../../docs/diagrams/mermaid/22-bm25-3.svg)
-**Figure 22.2.** BM25 wins on exact IDs and rare terms but cannot match paraphrases; dense embeddings win on meaning but can miss exact codes; production uses an inverted index instead of scanning all documents.
+![BM25 vs dense retrieval](../../docs/diagrams/textbook/22-vs-dense.svg)
+**Figure 22.3.** BM25 wins on exact IDs and rare terms but cannot match paraphrases; dense embeddings win on meaning but can miss exact codes; production uses an inverted index instead of scanning all documents.
 
 The parameter $k_1$ sets where the ceiling sits and how fast the curve approaches it. A larger $k_1$ raises the ceiling — $k_1 = 2$ would cap the factor at 3 — and makes the curve climb more slowly toward it, so repetition keeps paying for longer. A smaller $k_1$ lowers the ceiling and flattens the curve sooner, so the second occurrence is worth almost as much as the tenth. The default $k_1 = 1.2$ is a compromise fitted decades ago on news corpora, not a law of nature. Section 12, Q4 explains how to fit it to your own corpus — on validation data, never on the test set.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a curve that rises steeply from the origin and then flattens toward a dashed horizontal ceiling, with dots at three points showing the values 1.000, 1.964, and 2.174; next to it draw a short document and a long document, both containing one star, with the short one's star drawn much bigger than the long one's. The picture should read like a sketch on a napkin, not a chart.]
+![Saturation curve: steep, then flat](../../docs/diagrams/textbook/22-saturation-curve.svg)
+**Figure 22.4.** The factor climbs steeply from the origin and flattens toward its ceiling: 1.000 at f = 1, 1.964 at f = 10, 2.174 at f = 100. A single occurrence in a short document counts for far more than the same occurrence in a long one.
 
 There is no formula that outputs the right $k_1$ and $b$, and anyone who sells you one is selling a default, not a derivation. The honest procedure is a sweep on validation data, and the editorial extension for this lesson states it: compare overlap, TF, and BM25 with a fixed tokenizer and relevance judgments; sweep $k_1$ and $b$ on validation only; report recall, nDCG, and query latency on held-out data. Add empty documents, unseen terms, and length extremes. Use real corpus counts rather than invented IDF values or answer accuracy. Section 12, Q4 turns this into a concrete design.
 
@@ -231,7 +233,8 @@ Second, $g(1) = \frac{k_1 + 1}{1 + k_1} = 1$. A single occurrence contributes ex
 
 Third, as $f$ grows without bound, $g(f)$ approaches $k_1 + 1$. Divide the numerator and the denominator by $f$: $g(f) = \frac{k_1 + 1}{1 + k_1/f}$, and as $f \to \infty$ the term $k_1/f$ vanishes, leaving $k_1 + 1$. With $k_1 = 1.2$, the ceiling is 2.2, and the table confirms it: $g(100) = 2.174$, still below 2.2, still climbing, but with almost nothing left to gain.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a saturation curve that starts at 0, passes through 1 at f = 1, and flattens toward a dashed ceiling labelled k1 + 1 = 2.2, with dots at f = 10 and f = 100 showing 1.964 and 2.174, almost nothing left to gain. The picture should read like a sketch on a napkin, not a chart.]
+![The mathematics of saturation: g(f) and its ceiling](../../docs/diagrams/textbook/22-saturation-math.svg)
+**Figure 22.5.** The saturation factor g(f) starts at 0, passes through 1 at f = 1, and flattens toward the ceiling k₁ + 1 = 2.2; at f = 10 it is 1.964 and at f = 100 it is 2.174 — almost nothing left to gain.
 
 > **Key idea.** Saturation is a ceiling, not a slope. The factor $g(f)$ starts at 0, passes through 1 at $f = 1$, and approaches $k_1 + 1$ from below, never reaching it. The tenth occurrence is worth less than the second, and the hundredth is worth almost nothing at all.
 

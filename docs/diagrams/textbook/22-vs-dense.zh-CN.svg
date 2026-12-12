@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">BM25 vs dense retrieval</title>
+<desc id="desc">BM25 wins on exact IDs and rare terms but cannot match paraphrases; dense embeddings win on meaning but can miss exact codes; production uses an inverted index instead of scanning all documents.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">两个检索器，两种证据。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">精确编号 vs 含义。</text>
+<rect x="70" y="240" width="490" height="400" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="315" y="292" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">BM25 词法</text>
+<path d="M 110 380 L 124 394 L 150 364" fill="none" stroke="#177245" stroke-width="8"/>
+<text x="165" y="388" font-size="26" fill="#111111">精确编号和罕见词赢</text>
+<path d="M 112 442 L 148 478" fill="none" stroke="#B4233A" stroke-width="9"/>
+<path d="M 148 442 L 112 478" fill="none" stroke="#B4233A" stroke-width="9"/>
+<text x="165" y="468" font-size="26" fill="#111111">匹配不了改述</text>
+<text x="315" y="560" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">SKU123</text>
+<path d="M 315 478 L 321 492 L 336 493 L 324 503 L 328 518 L 315 510 L 302 518 L 306 503 L 294 493 L 309 492 Z" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<rect x="640" y="240" width="490" height="400" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="885" y="292" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">稠密向量</text>
+<path d="M 680 380 L 694 394 L 720 364" fill="none" stroke="#177245" stroke-width="8"/>
+<text x="735" y="388" font-size="26" fill="#111111">改述和含义赢</text>
+<path d="M 682 442 L 718 478" fill="none" stroke="#B4233A" stroke-width="9"/>
+<path d="M 718 442 L 682 478" fill="none" stroke="#B4233A" stroke-width="9"/>
+<text x="735" y="468" font-size="26" fill="#111111">可能漏掉精确编号</text>
+<text x="885" y="560" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">SKU123?</text>
+<path d="M 885 478 L 891 492 L 906 493 L 894 503 L 898 518 L 885 510 L 872 518 L 876 503 L 864 493 L 879 492 Z" fill="#DDE4EC" stroke="#8292A6" stroke-width="4"/>
+<rect x="70" y="700" width="490" height="150" rx="18" fill="#DDE4EC" stroke="#8292A6" stroke-width="6"/>
+<text x="100" y="758" font-size="28" font-weight="700" fill="#111111">实验室</text>
+<text x="100" y="802" font-size="26" fill="#536579">扫描全部文档</text>
+<path d="M 471.5 810.5 L 470.5 820.5" fill="none" stroke="#2E2E2E" stroke-width="6.0"/>
+<path d="M 488.5 810.5 L 489.5 820.5" fill="none" stroke="#2E2E2E" stroke-width="6.0"/>
+<ellipse cx="470.5" cy="821.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<ellipse cx="489.5" cy="821.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<path d="M 459.5 783.5 Q 448.5 768.5 452.5 755.5" fill="none" stroke="#2E2E2E" stroke-width="5.5"/>
+<path d="M 500.5 783.5 Q 511.5 768.5 507.5 755.5" fill="none" stroke="#2E2E2E" stroke-width="5.5"/>
+<ellipse cx="480" cy="787.5" rx="24" ry="26" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="480" cy="740" r="21" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 468.0 730.0 Q 472.5 727.0 477.0 729.5" fill="none" stroke="#2E2E2E" stroke-width="2.0"/>
+<path d="M 483.0 729.5 Q 487.5 727.0 492.0 730.0" fill="none" stroke="#2E2E2E" stroke-width="2.0"/>
+<circle cx="472.5" cy="737.5" r="2.8" fill="#2E2E2E"/>
+<circle cx="487.5" cy="737.5" r="2.8" fill="#2E2E2E"/>
+<ellipse cx="480" cy="749" rx="4" ry="5" fill="#2E2E2E"/>
+<path d="M 454.0 723.0 Q 449.5 729.5 454.0 732.0 Q 458.5 729.5 454.0 723.0 Z" fill="#6FA8DC"/>
+<path d="M 506.0 720.0 Q 502.5 725.0 506.0 727.0 Q 509.5 725.0 506.0 720.0 Z" fill="#6FA8DC"/>
+<rect x="640" y="700" width="490" height="150" rx="18" fill="#E1F4E6" stroke="#177245" stroke-width="6"/>
+<text x="670" y="758" font-size="28" font-weight="700" fill="#111111">生产</text>
+<text x="670" y="802" font-size="26" fill="#177245">倒排索引，不用全扫</text>
+<path d="M 1041.5 810.5 L 1040.5 820.5" fill="none" stroke="#2E2E2E" stroke-width="6.0"/>
+<path d="M 1058.5 810.5 L 1059.5 820.5" fill="none" stroke="#2E2E2E" stroke-width="6.0"/>
+<ellipse cx="1040.5" cy="821.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<ellipse cx="1059.5" cy="821.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<path d="M 1029.5 783.5 Q 1017.0 765.0 1021.0 749.0" fill="none" stroke="#2E2E2E" stroke-width="5.5"/>
+<path d="M 1070.5 783.5 Q 1083.0 765.0 1079.0 749.0" fill="none" stroke="#2E2E2E" stroke-width="5.5"/>
+<ellipse cx="1050" cy="787.5" rx="24" ry="26" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1050" cy="740" r="21" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1046.0 720.5 Q 1050 713.5 1054.0 720.5" fill="none" stroke="#2E2E2E" stroke-width="2.0"/>
+<circle cx="1042.5" cy="737.5" r="2.8" fill="#2E2E2E"/>
+<circle cx="1057.5" cy="737.5" r="2.8" fill="#2E2E2E"/>
+<circle cx="1036.5" cy="745.5" r="3.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1063.5" cy="745.5" r="3.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1042.5 746.5 Q 1050 753.5 1057.5 746.5" fill="none" stroke="#2E2E2E" stroke-width="2.25"/>
+<text x="70" y="960" font-size="32" font-weight="700" fill="#111111">精确编号靠 BM25，改述靠稠密向量。</text>
+</g>
+</svg>

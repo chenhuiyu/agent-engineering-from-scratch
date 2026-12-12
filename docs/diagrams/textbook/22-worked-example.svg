@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">BM25 worked example: SKU123</title>
+<desc id="desc">A short document with the exact rare term SKU123 outranks a long generic description: high IDF plus length normalization favoring the short doc; repeated matches saturate instead of growing linearly.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Query `sku123`, three documents.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Short and exact wins.</text>
+<rect x="400" y="200" width="400" height="80" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="252" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">Query: SKU123</text>
+<path d="M 1008.1 318.7 L 1006.7 332.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<path d="M 1031.9 318.7 L 1033.3 332.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<ellipse cx="1006.7" cy="334.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<ellipse cx="1033.3" cy="334.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<path d="M 991.3 280.9 Q 973.8 255.0 979.4 232.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<path d="M 1048.7 280.9 Q 1066.2 255.0 1060.6 232.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<ellipse cx="1020" cy="286.5" rx="33.6" ry="36.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1020" cy="220" r="29.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1014.4 192.7 Q 1020 182.9 1025.6 192.7" fill="none" stroke="#2E2E2E" stroke-width="2.8"/>
+<circle cx="1009.5" cy="216.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1030.5" cy="216.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1001.1" cy="227.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1038.9" cy="227.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1009.5 229.1 Q 1020 238.9 1030.5 229.1" fill="none" stroke="#2E2E2E" stroke-width="3.15"/>
+<line x1="500" y1="280" x2="317" y2="344.1" stroke="#111111" stroke-width="6"/>
+<path d="M 300 350 L 320 353 L 314 335 Z" fill="#111111"/>
+<line x1="700" y1="280" x2="883" y2="344.1" stroke="#111111" stroke-width="6"/>
+<path d="M 900 350 L 886 335 L 880 353 Z" fill="#111111"/>
+<rect x="70" y="360" width="460" height="140" rx="18" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="100" y="412" font-size="26" font-weight="700" fill="#111111">Doc 1</text>
+<text x="100" y="458" font-size="28" fill="#111111">short, exact SKU123</text>
+<rect x="670" y="360" width="460" height="140" rx="18" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="700" y="412" font-size="26" font-weight="700" fill="#111111">Doc 2</text>
+<text x="700" y="458" font-size="28" fill="#111111">long generic description</text>
+<line x1="300" y1="500" x2="300" y2="544" stroke="#111111" stroke-width="6"/>
+<path d="M 300 560 L 291 544 L 309 544 Z" fill="#111111"/>
+<line x1="900" y1="500" x2="900" y2="544" stroke="#111111" stroke-width="6"/>
+<path d="M 900 560 L 891 544 L 909 544 Z" fill="#111111"/>
+<rect x="80" y="570" width="440" height="70" rx="14" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="300" y="615" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">High IDF: rare term</text>
+<rect x="680" y="570" width="440" height="70" rx="14" fill="#DDE4EC" stroke="#8292A6" stroke-width="5"/>
+<text x="900" y="615" font-size="26" font-weight="700" fill="#536579" text-anchor="middle">Low IDF: common terms</text>
+<line x1="300" y1="640" x2="300" y2="684" stroke="#111111" stroke-width="6"/>
+<path d="M 300 700 L 291 684 L 309 684 Z" fill="#111111"/>
+<line x1="900" y1="640" x2="900" y2="684" stroke="#111111" stroke-width="6"/>
+<path d="M 900 700 L 891 684 L 909 684 Z" fill="#111111"/>
+<rect x="80" y="710" width="440" height="70" rx="14" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="300" y="755" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">Length norm favors short doc</text>
+<rect x="680" y="710" width="440" height="70" rx="14" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
+<text x="900" y="755" font-size="26" font-weight="700" fill="#B4233A" text-anchor="middle">Long doc penalized</text>
+<line x1="300" y1="780" x2="300" y2="824" stroke="#111111" stroke-width="6"/>
+<path d="M 300 840 L 291 824 L 309 824 Z" fill="#111111"/>
+<rect x="70" y="850" width="1060" height="90" rx="18" fill="#E1F4E6" stroke="#177245" stroke-width="6"/>
+<path d="M 180 869 L 187 886 L 205 887 L 191 899 L 195 916 L 180 907 L 165 916 L 169 899 L 155 887 L 173 886 Z" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<text x="600" y="908" font-size="32" font-weight="700" fill="#177245" text-anchor="middle">Doc 1 ranks first</text>
+<text x="600" y="1010" font-size="24" fill="#536579" text-anchor="middle">Repeated matches → saturate, not linear growth</text>
+</g>
+</svg>

@@ -524,6 +524,13 @@
     "21-chunking-overlap",
     "21-count-windows"
   ],
+  "22-bm25": [
+    "22-rarity",
+    "22-worked-example",
+    "22-vs-dense",
+    "22-saturation-curve",
+    "22-saturation-math"
+  ],
   "31-rate-limit": [
     "31-bucket-flow",
     "31-worked-trace",
