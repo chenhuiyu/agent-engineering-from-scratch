@@ -60,6 +60,7 @@ $$\alpha = 1 - \mathrm{TV}(p, q)$$
 Here $\alpha$ is the total acceptance probability defined above, and $\mathrm{TV}(p, q)$ is the total variation distance defined above. In words: the fraction of proposals you keep equals one minus the distance between the draft and the target. A draft that is close to the target is accepted almost always; a draft that is far from the target is rejected almost always. There is no way around this — it is arithmetic, not a tuning problem.
 
 ![Three steps: draw from q, accept with min(1, p/q), sample the residual](../../docs/diagrams/textbook/57-concept.svg)
+
 **Figure 57.1.** Draw from the draft $q$, accept with probability $\min(1, p/q)$, and on rejection sample from the residual. The correction preserves the target despite the draft's mismatch.
 
 ## 3. One complete example, by hand
@@ -79,11 +80,14 @@ Here $r(x)$ is the residual probability of token $x$ (the distribution the repla
 **Step 4 — the final distribution.** The final probability of token 0 is the accepted mass plus the rejected mass times the residual: $0.5 + 0.3 \times 1 = 0.8$. For token 1: $0.2 + 0.3 \times 0 = 0.2$. The final distribution is $[0.8, 0.2]$ — exactly $p$. The draft's error has been completely removed, not approximately, but exactly.
 
 ![Three steps: accepted mass .5 and .2, rejected mass .3, final mass .8 and .2](../../docs/diagrams/textbook/57-worked.svg)
+
 **Figure 57.2.** With $p = [0.8, 0.2]$ and $q = [0.5, 0.5]$: accepted mass $0.5$ and $0.2$, rejected mass $0.3$, final mass $0.8$ and $0.2$.
 
 Now the comparison that makes the correction's value concrete. Without the correction — sampling from the draft and accepting everything — token 0 would appear with probability 0.5 instead of 0.8, an absolute error of 0.3. With the correction, the error is exactly zero. The correction does not reduce the draft's bias. It eliminates it.
 
-[FIGURE NEEDED: doodle style — draw two cups, one per token: accepted mass poured in as solid fill, then the residual repair poured on top in bright blue, until each cup reaches a dashed line labeled p(x). Big bold label: "accepted + repair = exactly the target."]
+![Two cups: accepted mass plus repair reaching the target line](../../docs/diagrams/textbook/57-cups.svg)
+
+**Figure 57.3.** Accepted mass pours in first, then the residual repair on top, until each cup reaches its dashed target line p(x): 0.5 + 0.3 = 0.8 for token 0, 0.2 + 0 = 0.2 for token 1.
 
 ## 4. The proof: accepted plus residual equals the target
 
@@ -141,7 +145,8 @@ Second, and more importantly, the observed $p_0$ is close to 0.8 in *every* row 
 The last row is worth a slow look, because it is the most extreme case. With $q = [0, 1]$, the draft always proposes token 1. The target assigns token 1 probability $0.2$, so $A(1) = \min(1, 0.2/1) = 0.2$: one proposal in five is accepted, producing token 1. The other four proposals in five are rejected, and the residual is $[1, 0]$ — every replacement is token 0. Final: token 0 arises only through rejection, with probability $R \times r(0) = 0.8 \times 1 = 0.8$, and token 1 arises only through acceptance, with probability $0.2$. The output is $[0.8, 0.2]$ even though the draft never once proposed token 0. The residual is doing all the work, and it is doing it exactly.
 
 ![Theoretical acceptance for the four drafts: 1, 0.7, 0.4, 0.2](../../docs/diagrams/textbook/57-quantitative.svg)
-**Figure 57.3.** Expected acceptance $\sum_x \min(p(x), q(x)) = 1 - \mathrm{TV}(p, q)$ for the four drafts. This is acceptance, not hardware speedup.
+
+**Figure 57.4.** Expected acceptance $\sum_x \min(p(x), q(x)) = 1 - \mathrm{TV}(p, q)$ for the four drafts. This is acceptance, not hardware speedup.
 
 Read the figure carefully: it shows the *expected acceptance* for the four drafts — $1$, $0.7$, $0.4$, $0.2$ — falling as the draft moves away from the target. It is a chart of $\alpha = 1 - \mathrm{TV}(p, q)$, not a benchmark. Nothing in this chapter measures wall-clock speedup, and the caption says so. Acceptance is a probability; speedup is a property of an engine, and Section 7 explains why the two are not the same number.
 
@@ -227,7 +232,9 @@ Here $\text{speedup}$ is the ratio of tokens per unit cost with speculative deco
 
 Three warnings keep this section honest. First, the independence assumption — each draft token accepted independently with the same $\alpha$ — is a teaching simplification. In reality, acceptance depends on context: a draft that is wrong early is often wrong late, and acceptance probabilities vary by position and by content. The formula is a model for reasoning, not a measurement. Second, the cost model ignores verification overhead, memory bandwidth, batching, and the fact that the target's forward pass on a block is not exactly the same cost as on a single token. Third, and most importantly, nothing in this chapter measures any of these numbers on real hardware. The $2.31$ above is arithmetic on a model, not a benchmark. A real speedup claim needs a real engine, a fixed draft and target, warm-up runs, and measured latency — and the measurement would still only apply to that engine on that workload.
 
-[FIGURE NEEDED: doodle style — draw three baskets collecting tokens as the draft gets longer: the α = 0.7 basket fills fast and then stops growing, the α = 0.4 basket fills halfway, the α = 0.2 basket holds barely one token. Big bold label: "longer draft, same basket."]
+![Three baskets collecting tokens as the draft gets longer](../../docs/diagrams/textbook/57-baskets.svg)
+
+**Figure 57.5.** As the draft gets longer (γ = 2 → 4 → 8), the α = 0.7 basket fills fast and then stops at E[T] ≈ 3.20, the α = 0.4 basket fills halfway (E[T] ≈ 1.67), and the α = 0.2 basket holds barely one token (E[T] ≈ 1.25).
 
 ## 8. Five misunderstandings
 

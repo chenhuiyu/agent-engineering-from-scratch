@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>57-cups — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 57.3: two cups, one per token. Accepted mass pours in as solid
+// fill (teal), then the residual repair pours on top (light blue) until
+// each cup reaches the dashed line p(x). Token 0: accepted 0.5, repair
+// 0.3, target 0.8. Token 1: accepted 0.2, no repair, target 0.2.
+// Numbers match TEXTBOOK.md §3 exactly (same as Figure 57.2).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('57-cups:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, '两个 token，两个杯子。', 30));
+    b.push(D.T(70, 134, '接受 + 修补', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '= 精确等于目标。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Two tokens, two cups.', 30));
+    b.push(D.T(70, 134, 'Accepted + repair', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '= exactly the target.', 44, { weight: 700, fatten: true }));
+  }
+  const base = 700, scale = 380;
+  const Y = (v) => base - v * scale;
+  // Cup outlines: trapezoids, slightly wider at the top.
+  function cup(cx, topW, botW, topY, botY) {
+    const d = `M ${cx - topW / 2} ${topY} L ${cx + topW / 2} ${topY} L ${cx + botW / 2} ${botY} L ${cx - botW / 2} ${botY} Z`;
+    return D.path(d, { stroke: D.INK, sw: 9 });
+  }
+  // Fill a cup segment between levels v0 and v1 (rect clipped by eye to
+  // the cup's inner width at that height — cups are near-vertical here).
+  function fillSeg(cx, w, v0, v1, fill) {
+    return `<rect x="${cx - w / 2}" y="${Y(v1)}" width="${w}" height="${(v1 - v0) * scale}" fill="${fill}"/>`;
+  }
+  // Cup 0: accepted 0.5 (teal), repair 0.3 (light blue), target 0.8.
+  const c0 = 240, c1 = 560;
+  b.push(fillSeg(c0, 150, 0, 0.5, '#DDF5F1'));
+  b.push(fillSeg(c0, 150, 0.5, 0.8, '#DCE9FF'));
+  b.push(cup(c0, 160, 160, Y(0.85), base + 6));
+  // Cup 1: accepted 0.2 (teal), no repair, target 0.2.
+  b.push(fillSeg(c1, 150, 0, 0.2, '#DDF5F1'));
+  b.push(cup(c1, 160, 160, Y(0.85), base + 6));
+  // Dashed target lines at p(0) = 0.8 and p(1) = 0.2.
+  b.push(`<path d="M 120 ${Y(0.8)} L 670 ${Y(0.8)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="14 10"/>`);
+  b.push(`<path d="M 120 ${Y(0.2)} L 670 ${Y(0.2)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="14 10"/>`);
+  b.push(D.T(685, Y(0.8) + 8, 'p(0) = 0.8', 24, { weight: 700 }));
+  b.push(D.T(685, Y(0.2) + 8, 'p(1) = 0.2', 24, { weight: 700 }));
+  // Segment labels inside the cups.
+  b.push(D.T(c0, Y(0.25) + 10, '0.5', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(c0, Y(0.65) + 10, zh ? '0.3 修补' : '0.3 repair', 24, { weight: 700, fill: D.STEEL, anchor: 'middle' }));
+  b.push(D.T(c1, Y(0.1) + 10, '0.2', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(c0, 748, 'token 0', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(c1, 748, 'token 1', 28, { weight: 700, anchor: 'middle' }));
+  // Legend.
+  b.push(`<rect x="70" y="790" width="30" height="26" fill="#DDF5F1" stroke="${D.STATE}" stroke-width="4"/>`);
+  b.push(D.T(112, 813, zh ? '接受' : 'accepted', 24));
+  b.push(`<rect x="280" y="790" width="30" height="26" fill="#DCE9FF" stroke="${D.STEEL}" stroke-width="4"/>`);
+  b.push(D.T(322, 813, zh ? '修补（残差）' : 'repair (residual)', 24));
+  b.push(`<rect x="560" y="790" width="30" height="26" fill="none" stroke="${D.INK}" stroke-width="4" stroke-dasharray="8 6"/>`);
+  b.push(D.T(602, 813, zh ? '目标 p(x)' : 'target p(x)', 24));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 860, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 922, '每个被拒绝的提议', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 972, '都被修补，从不丢弃。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 922, 'Every rejected proposal', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 972, 'is repaired, never dropped.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 1085, zh ? '最终 [0.8, 0.2] = p，精确相等，不是近似。' : 'Final [0.8, 0.2] = p. Exactly, not approximately.', 26));
+  const title = zh ? '两个杯子：接受加修补等于目标' : 'Two cups: accepted plus repair equals the target';
+  const desc = zh
+    ? '每个 token 一个杯子：接受质量打底，残差修复倒在上面，直到到达标着 p(x) 的虚线。'
+    : 'One cup per token: accepted mass poured in as solid fill, then the residual repair poured on top, until each cup reaches the dashed line labelled p(x).';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

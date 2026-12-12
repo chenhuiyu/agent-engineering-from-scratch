@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>57-baskets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 57.5: three baskets collecting tokens as the draft gets longer.
+// alpha = 0.7 fills fast then stops growing, alpha = 0.4 fills halfway,
+// alpha = 0.2 holds barely one token. E[T] at gamma = 8: 3.20, 1.67,
+// 1.25 — the basket is 1/(1 - alpha), the draft length is not.
+// Numbers match TEXTBOOK.md §7 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('57-baskets:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, '草稿越长，篮子还是那么大。', 30));
+    b.push(D.T(70, 134, '草稿再长，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '篮子就这么大。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The draft gets longer. The basket does not.', 30));
+    b.push(D.T(70, 134, 'Longer draft,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'same basket.', 44, { weight: 700, fatten: true }));
+  }
+  // Draft-length arrow across the top.
+  b.push(D.arrow(R, 120, 250, 780, 250, { color: D.MUTED, sw: 6 }));
+  b.push(D.T(450, 235, zh ? '草稿越长  γ = 2 → 4 → 8' : 'draft gets longer  γ = 2 → 4 → 8', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Basket: trapezoid with a rim, tokens (circles) stacked inside.
+  function basket(cx, topY, tokens, fill) {
+    const w = 200, h = 220, botW = 140;
+    const top = topY, bot = topY + h;
+    const d = `M ${cx - w / 2} ${top} L ${cx + w / 2} ${top} L ${cx + botW / 2} ${bot} L ${cx - botW / 2} ${bot} Z`;
+    // Tokens first (inside), then the basket outline over them.
+    tokens.forEach(([tx, ty]) => {
+      b.push(D.path(D.wcircle(R, cx + tx, topY + h - 30 - ty, 26, 2.0), { fill, stroke: D.STATE, sw: 6 }));
+    });
+    b.push(D.path(d, { stroke: D.INK, sw: 9 }));
+    b.push(D.path(D.wline(R, cx - w / 2 - 10, top, cx + w / 2 + 10, top, 2.0), { stroke: D.INK, sw: 9 }));
+  }
+  // alpha = 0.7: three tokens, basket full, stops growing.
+  basket(180, 320, [[-40, 0], [30, 0], [-5, 52]], '#DDF5F1');
+  // alpha = 0.4: two tokens, halfway.
+  basket(450, 320, [[-30, 0], [35, 0]], '#DDF5F1');
+  // alpha = 0.2: barely one token.
+  basket(720, 320, [[0, 0]], '#DDF5F1');
+  // Labels under each basket.
+  const labs = [
+    ['α = 0.7', 'E[T] ≈ 3.20', zh ? '很快装满，不再变多' : 'fills fast, then stops'],
+    ['α = 0.4', 'E[T] ≈ 1.67', zh ? '装到一半' : 'fills halfway'],
+    ['α = 0.2', 'E[T] ≈ 1.25', zh ? '只有一个 token' : 'barely one token'],
+  ];
+  const xs = [180, 450, 720];
+  labs.forEach(([a, e, note], i) => {
+    b.push(D.T(xs[i], 600, a, 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(xs[i], 640, e, 28, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(xs[i], 682, note, 24, { fill: D.MUTED, anchor: 'middle' }));
+  });
+  // Ceiling note: basket size is 1/(1 - alpha).
+  b.push(D.T(450, 740, zh ? '篮子大小 = 1 / (1 − α)，与 γ 无关。' : 'Basket size = 1 / (1 − α), independent of γ.', 26, { weight: 700, anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 800, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 862, 'α = 0.7 时，γ = 8 并不比 γ = 4 快：', 30, { weight: 700, fatten: true }));
+    b.push(D.T(80, 912, '多花的草稿成本吃掉了多出的 token。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 862, 'With α = 0.7, γ = 8 is no faster', 30, { weight: 700, fatten: true }));
+    b.push(D.T(80, 912, 'than γ = 4: the extra draft cost', 30, { weight: 700, fatten: true }));
+    b.push(D.T(80, 952, 'eats the extra tokens.', 30, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 1060, zh ? '接受率不是加速比：加速比还要除以成本。' : 'Acceptance is not speedup: speedup divides by the cost too.', 26));
+  const title = zh ? '三个篮子：草稿再长，篮子就这么大' : 'Three baskets: longer draft, same basket';
+  const desc = zh
+    ? '三个篮子随草稿变长收集 token：α = 0.7 的篮子很快装满然后不再变多，α = 0.4 的装到一半，α = 0.2 的只有一个 token。'
+    : 'Three baskets collecting tokens as the draft gets longer: the α = 0.7 basket fills fast and then stops growing, the α = 0.4 basket fills halfway, the α = 0.2 basket holds barely one token.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
