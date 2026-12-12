@@ -30,7 +30,8 @@ Before any code, there are six ideas. Learn them properly and the rest of the ch
 
 > **Definition — frame.** A frame is one complete line of the stream, ending with a newline byte. In this lab, a frame is one line of newline-delimited JSON, called NDJSON. The frame is the unit that can be parsed. Anything shorter than a frame is a partial record, and parsing it is an error, not an optimization.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a byte stream cut into uneven chunks that reassemble into complete lines only at newline boundaries, with a half-finished line left sitting in a buffer box labelled not yet a frame.]
+![A byte stream cut into uneven chunks that reassemble into complete lines only at newline boundaries, with a half-finished line sitting in a buffer box labelled not yet a frame](../../docs/diagrams/textbook/19-chunks-to-lines.svg)
+**Figure 19.1.** Uneven chunks, whole lines: the stream is cut into five uneven chunks, lines form only where a newline lands, and the half-finished tail sits in the buffer — not yet a frame. Section 2.
 
 > **Definition — event.** An event is one parsed frame, and in this lab it has exactly one of two shapes: `{"delta": "..."}` or `{"done": true}`. Here `delta` is a string, a piece of the response text, and `done` is the boolean value `true`, the explicit completion marker. Any other shape is an invalid event.
 
@@ -193,7 +194,8 @@ The assembler has four states, and every event in the code maps to exactly one t
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Buffer holds a partial line, at most `max_line` bytes" is a test: feed a sender that never sends a newline and check that the function rejects it instead of growing forever. "No event is decoded twice" is a test: feed a stream with two identical delta lines and check that both appear in the output, each exactly once. "No further event is accepted after done" is a test the lab already contains. "Incomplete is an error, never a partial success" is a test the lab already contains too. The state machine turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a conveyor belt carrying jumbled puzzle pieces labelled with bytes, a worker at a table who only picks up a piece when it is a whole line, and a big green DONE flag at the end of the belt; a half-piece stays on the belt unfinished, and a piece arriving after the flag is dropped into a reject bin.]
+![A conveyor belt carrying puzzle pieces labelled with bytes, a worker picking up whole lines, and a green DONE flag](../../docs/diagrams/textbook/19-conveyor-lines.svg)
+**Figure 19.2.** The worker picks up a piece only when it is a whole line; a half-piece stays on the belt, and a piece arriving after DONE is rejected. A delta is not done — DONE is done.
 
 A second property of the machine deserves a second look: it is deterministic in the bytes, not in the chunks. The same byte sequence always produces the same output, whatever the chunking. That is chunk-invariance, and it is the property Section 8 proves. It matters because the network is allowed to re-chunk a stream at any time: a proxy can split a chunk, a buffer can merge two, and the receiver must not care. If your implementation's output depends on where the chunk boundaries fell, the implementation is wrong.
 
@@ -215,7 +217,8 @@ The time cost is linear too. Each byte is appended to the buffer once and taken 
 
 Finally, the boundary arithmetic, because it is the third piece and it is the one the tests check most directly. A line is accepted when its length is at most `max_line`, and rejected when its length is greater than `max_line`. The first line of the worked example is 18 bytes, so the boundary is between 17 and 18: `max_line = 18` accepts the stream, and `max_line = 17` rejects it. The test checks a coarser version of the same boundary with `max_line = 3`. The two checks together pin the comparison down: it is a strict greater-than, not a greater-than-or-equal. If your implementation uses the wrong comparison, one of the two checks fails, and the failure tells you exactly which direction the boundary is off in.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a ruler of 33 bytes with a split mark between byte 17 and byte 18, one side labelled max_line = 18 accepts and the other max_line = 17 rejects, with a strict greater-than sign on the boundary to show the comparison is > and not >=.]
+![A ruler of 33 bytes with a split mark between byte 17 and byte 18, one side labelled max_line = 18 accepts and the other max_line = 17 rejects, with a strict greater-than sign on the boundary](../../docs/diagrams/textbook/19-line-limit.svg)
+**Figure 19.3.** A ruler of 33 bytes, split between byte 17 and byte 18: max_line = 18 accepts, max_line = 17 rejects — the check is a strict >, not ≥. Section 8.
 
 The honest summary of the mathematics is one paragraph: the output is a function of the byte sequence alone, because the buffer drains at fixed newline positions; the buffer is bounded by `max_line` and the output grows only with the answer; the work is linear in the bytes; and a line is accepted when its length is at most the limit. Everything else — SSE framing, tool-call accumulation, backpressure — is engineering built on these four facts.
 

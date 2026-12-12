@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-line-limit — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 19-line-limit: a ruler of 33 bytes with the boundary between byte
+// 17 and byte 18. From lessons/19-streaming/TEXTBOOK.md section 8: the
+// first line of the worked example is 18 bytes, so max_line = 18 accepts
+// the stream and max_line = 17 rejects it; the comparison is a strict
+// greater-than, not greater-than-or-equal.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-line-limit:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 78, '一个字节定胜负。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '33 个字节的尺子，分界线在第 17 和第 18 个字节之间。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'One byte decides.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'A ruler of 33 bytes, split between byte 17 and byte 18.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Ruler: 33 cells, x = 60 + i * 23.6, y = 300..360.
+  b.push(D.path(D.wrect(R, 60, 300, 780, 60, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  for (let i = 1; i < 33; i++) {
+    const x = 60 + i * (780 / 33);
+    b.push(D.path(D.wline(R, x, 302, x, 358, 1.0), { stroke: D.INK, sw: 3 }));
+  }
+  // Split mark between byte 17 and byte 18: x = 60 + 17 * 780/33 ≈ 461.8.
+  const SX = 60 + 17 * (780 / 33);
+  b.push(D.path(D.wline(R, SX, 270, SX, 430, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(SX, 258, '>', 48, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(70, 402, zh ? '字节 1' : 'byte 1', 20, { fill: D.MUTED }));
+  b.push(D.T(SX - 12, 402, zh ? '字节 17' : 'byte 17', 20, { fill: D.MUTED, anchor: 'end' }));
+  b.push(D.T(SX + 12, 402, zh ? '字节 18' : 'byte 18', 20, { fill: D.MUTED }));
+  b.push(D.T(830, 402, zh ? '字节 33' : 'byte 33', 20, { fill: D.MUTED, anchor: 'end' }));
+  // Arrows down to the two verdict boxes.
+  b.push(D.arrow(R, SX - 30, 440, 240, 475, { color: D.SUCCESS, sw: 7, head: 20 }));
+  b.push(D.arrow(R, SX + 30, 440, 660, 475, { color: D.FAILURE, sw: 7, head: 20 }));
+  b.push(D.path(D.wrect(R, 60, 480, 360, 110, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(240, 530, 'max_line = 18', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(240, 570, zh ? '接受 ✓' : 'accepts ✓', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 480, 480, 360, 110, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(660, 530, 'max_line = 17', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(660, 570, zh ? '拒绝 ✗' : 'rejects ✗', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 700, '比较是严格大于 >，不是 ≥。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 700, 'The check is a strict > — not ≥.', 34, { weight: 700, fatten: true }));
+  }
+  if (zh) {
+    b.push(D.T(70, 790, '18 进，17 出。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 790, 'One byte decides: 18 in, 17 out.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '行长边界' : 'The line-length boundary';
+  const desc = zh
+    ? '33 个字节的尺子，分界线在第 17 和第 18 个字节之间，上面标着严格大于号；max_line = 18 接受，max_line = 17 拒绝——比较是 >，不是 ≥。'
+    : 'A ruler of 33 bytes with a split mark between byte 17 and byte 18 and a strict greater-than sign on the boundary: max_line = 18 accepts and max_line = 17 rejects, because the comparison is > and not >=.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

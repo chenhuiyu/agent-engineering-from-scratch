@@ -106,5 +106,10 @@
     "18-nucleus",
     "18-temperature-hills",
     "18-four-dials"
+  ],
+  "19-streaming": [
+    "19-chunks-to-lines",
+    "19-conveyor-lines",
+    "19-line-limit"
   ]
 }

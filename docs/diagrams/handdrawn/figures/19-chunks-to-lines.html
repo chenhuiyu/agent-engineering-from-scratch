@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-chunks-to-lines — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 19-chunks-to-lines: a byte stream cut into uneven chunks
+// reassembles into complete lines only at newline boundaries; a half line
+// sits in the buffer, not yet a frame. From
+// lessons/19-streaming/TEXTBOOK.md section 2: a chunk is one delivery of
+// bytes; a frame is one complete line ending with a newline; the buffer
+// holds bytes that do not yet form a complete frame.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-chunks-to-lines:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 840;
+  if (zh) {
+    b.push(D.T(70, 78, '块有大有小，行必须完整。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '只有在换行处才能拼出完整的行。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'Uneven chunks, whole lines.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Lines form only at newline boundaries.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Byte stream bar, cut into uneven chunks.
+  b.push(D.path(D.wrect(R, 60, 280, 780, 70, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  for (const x of [120, 300, 520, 660]) {
+    b.push(D.path(D.wline(R, x, 282, x, 348, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  const chunks = zh ? ['块 1', '块 2', '块 3', '块 4', '块 5'] : ['chunk 1', 'chunk 2', 'chunk 3', 'chunk 4', 'chunk 5'];
+  const chunkX = [90, 210, 410, 590, 750];
+  for (let i = 0; i < 5; i++) b.push(D.T(chunkX[i], 258, chunks[i], 20, { fill: D.MUTED, anchor: 'middle' }));
+  // Newline marks inside chunks 2 and 3; the tail in chunk 5 is partial.
+  b.push(D.path(D.wline(R, 180, 282, 180, 348, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(180, 372, 'newline', 22, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 450, 282, 450, 348, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(450, 372, 'newline', 22, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(720, 372, zh ? '半行' : 'half a line', 20, { fill: D.BUDGET, anchor: 'middle' }));
+  // Arrows down to the reassembled lines and the buffer.
+  b.push(D.arrow(R, 180, 400, 180, 470, { color: D.SUCCESS, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 450, 400, 450, 470, { color: D.SUCCESS, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 720, 400, 720, 470, { color: D.BUDGET, sw: 7, head: 20 }));
+  b.push(D.path(D.wrect(R, 60, 480, 240, 90, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(180, 530, zh ? '行 1 ✓' : 'line 1 ✓', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(180, 610, zh ? '完整' : 'complete', 22, { fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 330, 480, 240, 90, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(450, 530, zh ? '行 2 ✓' : 'line 2 ✓', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 610, zh ? '完整' : 'complete', 22, { fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 600, 480, 240, 110, 12, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(720, 528, 'BUFFER', 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(720, 566, zh ? '还不是一帧' : 'not yet a frame', 22, { fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(720, 640, zh ? '半行先留着' : 'a half line sits here', 22, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 770, '只有换行才能成帧。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 770, 'Only newlines make frames.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '块拼成行' : 'Chunks reassemble into lines';
+  const desc = zh
+    ? '字节流被切成大小不一的五块；只有在换行处才能拼出完整的行 1 和行 2；最后一块里的半行留在缓冲区里，标注着“还不是一帧”。'
+    : 'A byte stream cut into five uneven chunks reassembles into complete lines only at newline boundaries, giving line 1 and line 2, while a half-finished line sits in a buffer box labelled not yet a frame.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

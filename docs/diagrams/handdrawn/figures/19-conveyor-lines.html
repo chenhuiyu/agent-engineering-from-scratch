@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-conveyor-lines — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 19.1: a conveyor belt carrying jumbled puzzle pieces labelled
+// with bytes; a worker only picks up a piece when it is a whole line;
+// a green DONE flag at the end; a half-piece stays on the belt; a piece
+// arriving after the flag is dropped into a reject bin.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-conveyor-lines:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 80, '只有整行才能离开传送带。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Only whole lines leave the belt.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Conveyor belt.
+  b.push(D.path(D.wrect(R, 60, 300, 780, 90, 20, 2.0), { fill: 'none', stroke: D.INK, sw: 9 }));
+  for (const rx of [140, 300, 460, 620, 780]) {
+    b.push(`<circle cx="${rx}" cy="408" r="14" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+  }
+  // Jumbled puzzle pieces on the belt, labelled with bytes.
+  const pieces = [
+    [90, 316, 'hel', false], [180, 316, 'lo\\n', true],
+    [280, 316, 'wor', false], [370, 316, 'ld\\n', true],
+    [470, 316, 'do', false], [540, 316, 'ne\\n', true],
+  ];
+  for (const [px, py, label, whole] of pieces) {
+    b.push(D.path(D.wrect(R, px, py, 66, 58, 10, 2.0), {
+      fill: whole ? '#E1F4E6' : '#FFF0D6',
+      stroke: whole ? D.SUCCESS : D.BUDGET, sw: 7,
+    }));
+    b.push(D.T(px + 33, py + 40, label, 22, { weight: 700, anchor: 'middle' }));
+  }
+  // Half-piece stays on the belt, unfinished.
+  b.push(D.path(D.wrect(R, 640, 316, 34, 58, 8, 2.0), { fill: 'none', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(657, 286, zh ? '半块——留着' : 'half — stays', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(657, 420, 'd', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // Worker at a table, picking up only whole lines.
+  b.push(D.stick(R, 250, 560, 40, { expr: 'happy', tie: D.SUCCESS }));
+  b.push(D.path(D.wrect(R, 300, 600, 240, 70, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(420, 646, zh ? '整行才拿 ✓' : 'whole line only ✓', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(250, 700, zh ? '工人' : 'worker', 26, { weight: 700, anchor: 'middle' }));
+
+  // Green DONE flag at the end of the belt.
+  b.push(D.path(D.wline(R, 800, 300, 800, 170, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<path d="M 800 170 L 862 190 L 800 212 Z" fill="${D.SUCCESS}"/>`);
+  b.push(D.T(760, 250, 'DONE', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+
+  // Reject bin: a piece arriving after the flag is dropped in.
+  b.push(D.path(D.wrect(R, 640, 780, 160, 110, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(720, 852, zh ? '拒绝箱' : 'REJECT', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 720, 700, 720, 776, { color: D.FAILURE, sw: 8, head: 22 }));
+  b.push(D.path(D.wrect(R, 688, 640, 66, 58, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(721, 678, 'la', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(430, 740, zh ? '旗之后的碎片 → 丢进来' : 'a piece after the flag → dropped in', 25, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 950, '增量不是完成，DONE 才是完成。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'A delta is not done. DONE is done.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '传送带与整行' : 'The conveyor belt and whole lines';
+  const desc = zh
+    ? '传送带上是标着字节的拼图碎片；工人只有拼成完整的一行时才拿起来；尽头是绿色 DONE 旗；没拼完的半块留在带上；旗之后到来的碎片丢进拒绝箱。'
+    : 'The belt carries jumbled puzzle pieces labelled with bytes; the worker picks one up only when it is a whole line; a green DONE flag stands at the end; a half-piece stays on the belt; a piece arriving after the flag is dropped into the reject bin.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
