@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>74-regret-stairs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 74-regret-stairs: UCB regret flattens into a logarithmic curve
+// while greedy regret climbs a straight steep line.
+// Accent: teal (state role: regret is the accumulated state of the run).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('74-regret-stairs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  const TEAL = D.STATE;
+  if (zh) {
+    b.push(D.T(70, 80, '遗憾先陡升，后变平。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Regret climbs fast, then flattens.', 44, { weight: 700, fatten: true }));
+  }
+  // Axes: x = time, y = regret.
+  b.push(D.axes(R, 140, 700, 850, 200, {
+    xticks: [{ x: 830, label: zh ? '时间 t' : 'time t' }],
+    yticks: [{ y: 220, label: zh ? '遗憾' : 'regret' }],
+  }));
+  // UCB: steep staircase at first, then a gentle logarithmic curve.
+  const ucb = [[160, 690], [220, 690], [220, 610], [290, 610], [290, 550], [360, 550],
+               [360, 510], [430, 510], [430, 485], [500, 470], [580, 460], [660, 452],
+               [740, 446], [820, 442]];
+  b.push(D.curveLine(ucb, { color: TEAL, sw: 8 }));
+  b.push(D.T(760, 412, 'UCB', 30, { weight: 700, fill: TEAL, anchor: 'middle' }));
+  // Greedy: a staircase climbing a straight steep line.
+  const gsteps = [[160, 690], [250, 690], [250, 615], [340, 615], [340, 540], [430, 540],
+                  [430, 465], [520, 465], [520, 390], [610, 390], [610, 315], [700, 315], [700, 240]];
+  b.push(D.curveLine(gsteps, { color: D.INK, sw: 7 }));
+  b.push(D.T(600, 280, zh ? '贪心' : 'greedy', 28, { anchor: 'middle' }));
+  // Flag where the curves separate.
+  b.push(D.path(D.wline(R, 390, 500, 390, 430, 1.5), { stroke: TEAL, sw: 7 }));
+  b.push(`<path d="M 390 430 L 430 443 L 390 457 Z" fill="${TEAL}"/>`);
+  if (zh) {
+    b.push(D.T(70, 830, '对数增长，不是线性——', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, '学习的代价会变平。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 830, 'Logarithmic, not linear —', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, 'the price of learning flattens.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'UCB 的遗憾变平，贪心的遗憾直线爬升' : 'UCB regret flattens; greedy regret climbs straight';
+  const desc = zh
+    ? '青色台阶先陡峭爬升，然后平缓成对数曲线（UCB）；旁边的黑色小台阶沿陡峭直线爬升（贪心）；两条曲线分开处插一面小旗。'
+    : 'The teal staircase climbs steeply at first, then flattens into a gentle logarithmic curve (UCB); the black staircase beside it climbs a straight steep line (greedy); a flag marks where they separate.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

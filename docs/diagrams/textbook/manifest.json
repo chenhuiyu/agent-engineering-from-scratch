@@ -423,5 +423,10 @@
     "70-self-loop",
     "70-contraction",
     "70-discount-tail"
+  ],
+  "74-ucb": [
+    "74-two-machines",
+    "74-regret-stairs",
+    "74-funnel"
   ]
 }

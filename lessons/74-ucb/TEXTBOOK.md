@@ -40,7 +40,8 @@ One more distinction, because it prevents a common confusion later: the UCB inde
 
 Let us compute UCB indices by hand for the two headlines from Section 1, then for the lab's test cases, so every number can be checked against the code.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw two slot machines side by side: the left one is big and well-used with a tall stack of coins and a small bonus balloon, the right one is small and dusty with a few coins and a huge bonus balloon, and a big arrow points at the dusty one.]
+![Two slot machines: busy A with a small bonus balloon and dusty B with a huge bonus balloon](../../docs/diagrams/textbook/74-two-machines.svg)
+**Figure 74.1.** A has the higher mean (0.6 from 90 pulls) but a small bonus (0.32); B has the lower mean (0.5 from 10 pulls) but a huge bonus (0.96). UCB picks B.
 
 **Case 1 — the two headlines.** Arm A has mean $0.6$ from $n_A = 90$ pulls; arm B has mean $0.5$ from $n_B = 10$ pulls; the total is $t = 100$. Here $\bar{r}$ is the empirical mean, $n$ is the pull count, and $t$ is the total pulls. The bonus for A is $\sqrt{2 \ln 100 / 90} = \sqrt{9.210 / 90} \approx 0.320$, so its index is $0.6 + 0.320 = 0.920$. The bonus for B is $\sqrt{2 \ln 100 / 10} = \sqrt{9.210 / 10} \approx 0.960$, so its index is $0.5 + 0.960 = 1.460$. UCB picks B, the arm with the lower average, because B's uncertainty bonus of $0.960$ is three times A's $0.320$. The greedy choice would pick A and never learn whether B is better. UCB pays one pull to find out.
 
@@ -127,7 +128,8 @@ A choice rule that only works when the rewards are clean is a demo. The interest
 
 So far we have used the bonus formula. Now let us derive where it comes from, because the derivation is where the logarithm stops looking like a magic constant.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw a staircase of regret climbing steeply at first and then flattening into a gentle logarithmic curve, with a small greedy staircase next to it climbing in a straight steep line, and a flag at the point where the curves separate.]
+![A UCB staircase flattening into a logarithmic curve beside a greedy staircase climbing a straight steep line](../../docs/diagrams/textbook/74-regret-stairs.svg)
+**Figure 74.2.** UCB regret climbs steeply at first, then flattens into a logarithmic curve; greedy regret keeps climbing a straight steep line. The flag marks where they separate.
 
 Start with Hoeffding's inequality, the concentration bound for bounded rewards. If an arm's true mean is $\mu_i$ and its empirical mean after $n_i$ pulls is $\bar{r}_i$, then the probability that the empirical mean overestimates the truth by more than $\epsilon$ is at most $\exp(-2 n_i \epsilon^2)$: $P(\bar{r}_i - \mu_i \geq \epsilon) \leq \exp(-2 n_i \epsilon^2)$. Here $\mu_i$ is the true mean, $\bar{r}_i$ is the empirical mean, $n_i$ is the pull count, $\epsilon$ (epsilon) is the size of the overestimate, $P$ is the probability, and $\exp$ is the exponential function. The bound says large overestimates are exponentially unlikely — but "unlikely" depends on how many chances there have been for one to happen.
 
@@ -161,7 +163,8 @@ Check the numbers. At $t = 100$ and $n = 10$, the bonus is $\sqrt{2 \ln 100 / 10
 
 Now the honest limit. Hoeffding's inequality needs independent rewards, and the inversion above treats $t$ as fixed when it is actually growing — the textbook derivation handles that growth with a union bound over all rounds, which is where the $t^4$ really comes from. The constant $2$ is not the only possible choice: UCB with a smaller constant explores less and can fail the guarantee, while a larger constant explores more and pays more regret. The value $2$ is the standard UCB1 choice, and this chapter's code uses it exactly. Anyone who tells you the bonus is "just a heuristic" is half right: the shape is forced by the inequality, but the constant is a choice, and different choices trade exploration against regret differently.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one deep red accent and big bold labels. Draw a shrinking funnel around a wobbly empirical mean line that narrows as more samples pile up at the bottom, with a wide mouth at the top labelled with one sample and a narrow neck at the bottom labelled with a hundred samples.]
+![A funnel narrowing around a wobbly empirical mean line, from one sample at the wide mouth to a hundred at the narrow neck](../../docs/diagrams/textbook/74-funnel.svg)
+**Figure 74.3.** The wobbly red line is the empirical mean; the funnel narrows as samples pile up at the bottom, from 1 sample at the wide mouth to 100 at the narrow neck. The interval shrinks like 1/√n.
 
 ## 9. The cost of counting
 

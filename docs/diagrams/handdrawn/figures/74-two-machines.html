@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>74-two-machines — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 74-two-machines: UCB picks the dusty arm B, not the busy arm A.
+// Accent: warm orange / budget (the bonus is the budget of the story).
+// A: mean 0.6, 90 pulls, bonus 0.32. B: mean 0.5, 10 pulls, bonus 0.96.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('74-two-machines:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  const AMB = D.BUDGET, AMBF = '#FFF0D6';
+  if (zh) {
+    b.push(D.T(70, 80, '落灰的那台赢了下一拉。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'The dusty machine', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'wins the next pull.', 44, { weight: 700, fatten: true }));
+  }
+  // Small bonus balloon over the big busy machine A.
+  b.push(D.path(D.wcircle(R, 240, 262, 34, 2.5), { stroke: AMB, sw: 8 }));
+  b.push(D.path(D.wline(R, 240, 296, 240, 336, 1.5), { stroke: AMB, sw: 6 }));
+  if (zh) {
+    b.push(D.T(290, 256, '奖励 0.32', 26, { weight: 700, fill: AMB }));
+  } else {
+    b.push(D.T(290, 256, 'bonus 0.32', 26, { weight: 700, fill: AMB }));
+  }
+  // Huge bonus balloon over the small dusty machine B.
+  b.push(D.path(D.wcircle(R, 660, 250, 72, 3.0), { fill: AMBF, stroke: AMB, sw: 9 }));
+  b.push(D.path(D.wline(R, 660, 322, 660, 416, 1.5), { stroke: AMB, sw: 6 }));
+  if (zh) {
+    b.push(D.T(660, 240, '奖励', 24, { weight: 700, fill: AMB, anchor: 'middle' }));
+    b.push(D.T(660, 278, '0.96', 34, { weight: 700, fill: AMB, anchor: 'middle' }));
+  } else {
+    b.push(D.T(660, 240, 'bonus', 24, { weight: 700, fill: AMB, anchor: 'middle' }));
+    b.push(D.T(660, 278, '0.96', 34, { weight: 700, fill: AMB, anchor: 'middle' }));
+  }
+  // Machine A: big and well-used.
+  b.push(D.path(D.wrect(R, 90, 340, 300, 360, 18, 2.0), { stroke: D.INK, sw: 9 }));
+  for (let i = 0; i < 3; i++) {
+    const wx = 120 + i * 95;
+    b.push(D.path(D.wrect(R, wx, 380, 70, 90, 8, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(wx + 35, 442, '7', 44, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.path(D.wline(R, 390, 420, 440, 360, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="442" cy="356" r="12" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.path(D.wrect(R, 180, 620, 120, 50, 8, 1.5), { stroke: D.INK, sw: 7 }));
+  // Tall stack of coins beside A.
+  for (let i = 0; i < 8; i++) {
+    b.push(`<ellipse cx="445" cy="${690 - i * 13}" rx="28" ry="9" fill="${AMBF}" stroke="${AMB}" stroke-width="5"/>`);
+  }
+  // Machine B: small and dusty.
+  b.push(D.path(D.wrect(R, 560, 420, 200, 260, 16, 2.0), { stroke: D.INK, sw: 9 }));
+  for (let i = 0; i < 2; i++) {
+    const wx = 585 + i * 80;
+    b.push(D.path(D.wrect(R, wx, 460, 60, 70, 8, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(wx + 30, 512, '7', 36, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.path(D.wrect(R, 620, 600, 80, 40, 8, 1.5), { stroke: D.INK, sw: 7 }));
+  // Dust on top of B.
+  for (const [dx, dy] of [[585, 408], [650, 402], [720, 410], [610, 414], [690, 406]]) {
+    b.push(`<circle cx="${dx}" cy="${dy}" r="4" fill="${D.FAINT}"/>`);
+  }
+  // A few coins beside B.
+  for (let i = 0; i < 3; i++) {
+    b.push(`<ellipse cx="800" cy="${668 - i * 13}" rx="26" ry="9" fill="${AMBF}" stroke="${AMB}" stroke-width="5"/>`);
+  }
+  // Big arrow pointing at the dusty machine.
+  b.push(D.arrow(R, 410, 500, 545, 500, { color: D.INK, sw: 10, head: 30 }));
+  if (zh) {
+    b.push(D.T(477, 468, 'UCB 选 B', 26, { weight: 700, fill: AMB, anchor: 'middle' }));
+  } else {
+    b.push(D.T(477, 468, 'UCB picks B', 26, { weight: 700, fill: AMB, anchor: 'middle' }));
+  }
+  // Labels under the machines.
+  if (zh) {
+    b.push(D.T(240, 748, 'A：均值 0.6，拉了 90 次', 26, { anchor: 'middle' }));
+    b.push(D.T(660, 748, 'B：均值 0.5，拉了 10 次', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(240, 748, 'A: mean 0.6, 90 pulls', 26, { anchor: 'middle' }));
+    b.push(D.T(660, 748, 'B: mean 0.5, 10 pulls', 26, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 862, '均值低，奖励大——', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 912, '不确定是去试的理由。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 862, 'Lower mean, bigger bonus —', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 912, 'uncertainty is a reason to try.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'UCB 选了落灰的 B，不是忙碌的 A' : 'UCB picks the dusty machine B, not the busy A';
+  const desc = zh
+    ? '左边的 A 又大又常用，均值 0.6，拉了 90 次，奖励气球很小（0.32）；右边的 B 又小又落灰，均值 0.5，只拉了 10 次，奖励气球巨大（0.96）。大箭头指向 B。'
+    : 'A, big and well-used: mean 0.6, 90 pulls, small bonus balloon (0.32). B, small and dusty: mean 0.5, 10 pulls, huge bonus balloon (0.96). The big arrow points at B.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

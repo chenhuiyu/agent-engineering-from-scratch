@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>74-funnel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 74-funnel: the confidence interval shrinks as samples pile up.
+// Accent: deep red (failure role: the interval is the doubt that must shrink).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('74-funnel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  const RED = D.FAILURE;
+  if (zh) {
+    b.push(D.T(70, 80, '样本越多，怀疑越窄。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'More samples, narrower doubt.', 44, { weight: 700, fatten: true }));
+  }
+  // Mouth label.
+  if (zh) {
+    b.push(D.T(450, 252, '1 个样本', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 252, '1 sample', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Funnel walls and rim.
+  b.push(D.path('M 120 300 Q 230 520 400 760', { stroke: D.INK, sw: 9 }));
+  b.push(D.path('M 780 300 Q 670 520 500 760', { stroke: D.INK, sw: 9 }));
+  b.push(D.path('M 120 300 Q 450 322 780 300', { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 400, 760, 500, 760, 2.0), { stroke: D.INK, sw: 8 }));
+  // Wobbly empirical mean line down the middle, in deep red.
+  b.push(D.path(D.wline(R, 450, 320, 450, 745, 6.0, 14), { stroke: RED, sw: 8 }));
+  // Samples piling up at the bottom of the funnel.
+  for (const [dx, dy] of [[425, 728], [450, 734], [472, 726], [438, 750], [462, 748]]) {
+    b.push(`<circle cx="${dx}" cy="${dy}" r="6" fill="${D.INK}"/>`);
+  }
+  // Neck label, right of the neck.
+  if (zh) {
+    b.push(D.T(530, 772, '100 个样本', 28, { weight: 700 }));
+  } else {
+    b.push(D.T(530, 772, '100 samples', 28, { weight: 700 }));
+  }
+  // Mean-line label, left of the funnel, with a leader line.
+  if (zh) {
+    b.push(D.T(70, 566, '经验均值', 28, { weight: 700, fill: RED }));
+  } else {
+    b.push(D.T(70, 566, 'empirical mean', 28, { weight: 700, fill: RED }));
+  }
+  b.push(D.path(D.wline(R, 278, 556, 436, 544, 1.5), { stroke: RED, sw: 5 }));
+  if (zh) {
+    b.push(D.T(70, 950, '区间按 1/√n 收缩。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'The interval shrinks like 1/√n.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '置信区间漏斗：样本越多越窄' : 'Confidence funnel: more samples, narrower interval';
+  const desc = zh
+    ? '红色摇摆线是经验均值，漏斗从顶部一个样本的宽口收窄到底部一百个样本的细颈，样本在底部堆起来。'
+    : 'The wobbly red line is the empirical mean; the funnel narrows from a wide mouth at one sample to a narrow neck at a hundred samples, with samples piling up at the bottom.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
