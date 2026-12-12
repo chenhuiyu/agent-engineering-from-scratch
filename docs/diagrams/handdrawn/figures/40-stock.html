@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-stock — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 40-stock: yesterday stock was 3, today it is 0 — the record is frozen, the world moves.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-stock:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+
+  if (zh) {
+    b.push(D.T(70, 78, '昨天的答案不是今天的。', 30));
+    b.push(D.T(70, 140, '记下来，别重跑。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, "Yesterday's answer is not today's.", 30));
+    b.push(D.T(70, 140, 'Recorded, not re-run.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- warehouse shelf: two compartments, yesterday 3 / today 0 ----
+  // outer frame
+  b.push(D.path(D.wrect(R, 90, 200, 720, 210, 14, 2), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 450, 200, 450, 410, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 90, 305, 810, 305, 2), { stroke: D.INK, sw: 8 }));
+  // boxes on the shelf: three yesterday (stock = 3), none today (stock = 0).
+  // NOTE (verify wave 1): the old drawing showed two boxes on each side,
+  // which contradicted both numbers — two boxes for 3, and boxes at all for 0.
+  b.push(D.path(D.wrect(R, 125, 235, 80, 62, 8, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 220, 240, 80, 57, 8, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 315, 245, 75, 52, 8, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  // big numbers + day labels
+  b.push(D.T(270, 188, zh ? '昨天' : 'yesterday', 27, { anchor: 'middle' }));
+  b.push(D.T(270, 385, '3', 64, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  b.push(D.T(630, 188, zh ? '今天' : 'today', 27, { anchor: 'middle' }));
+  b.push(D.T(630, 385, '0', 64, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(270, 470, zh ? '仓库那时说：有 3 件' : 'the warehouse said: 3', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(630, 470, zh ? '仓库现在说：0 件' : 'the warehouse says: 0', 24, { fill: D.MUTED, anchor: 'middle' }));
+
+  // ---- agent in the middle holding the recorded card ----
+  b.push(D.stick(R, 450, 600, 42, { expr: 'calm' }));
+  // recorded card in the agent's hand
+  b.push(D.path(D.wrect(R, 510, 640, 170, 80, 12, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(595, 690, 'stock = 3', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 760, zh ? '手里是记录卡' : 'holding the record', 24, { fill: D.STATE, anchor: 'middle' }));
+
+  // ---- fresh tool call behind the agent, returning 0 ----
+  b.push(D.cube(R, 745, 640, 64, D.TOOL, 8));
+  b.push(D.path(D.wrect(R, 700, 540, 110, 52, 12, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(755, 576, '0', 32, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  // red arrow pointing at the fresh call
+  b.push(D.arrow(R, 700, 820, 730, 720, { color: D.FAILURE }));
+  b.push(D.T(70, 850, zh ? '一次新的执行，不是重放' : 'a new execution, not a replay', 30, { weight: 700, fill: D.FAILURE }));
+
+  if (zh) {
+    b.push(D.T(70, 985, '记录是冻结的，世界在动。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1033, '重放读记录，重跑问世界。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 985, 'The record is frozen. The world moves.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1033, 'Replay reads the record. Re-run asks the world.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '仓库货架：昨天 3，今天 0' : 'Warehouse shelf: 3 yesterday, 0 today';
+  const desc = zh
+    ? 'Agent 手里是写着 stock = 3 的记录卡，身后一次新的工具调用返回 0：那是新的执行，不是重放。'
+    : 'The agent holds a recorded card saying stock = 3 while a fresh tool call behind it returns 0: a new execution, not a replay.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

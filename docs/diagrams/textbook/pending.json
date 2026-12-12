@@ -10,7 +10,6 @@
   "31-rate-limit",
   "38-backpressure",
   "39-sql-transactions",
-  "40-deterministic-replay",
   "41-fencing-tokens",
   "42-authority-boundaries",
   "43-memory-lineage",

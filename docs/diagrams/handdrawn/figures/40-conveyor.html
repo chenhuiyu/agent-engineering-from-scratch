@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-conveyor — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 40-conveyor: events fold the state in order; an out-of-order card is rejected.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-conveyor:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+
+  if (zh) {
+    b.push(D.T(70, 78, '三个事件，一次折叠，零次新调用。', 30));
+    b.push(D.T(70, 140, '按顺序折叠，其余拒绝。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three events, one fold, zero new calls.', 30));
+    b.push(D.T(70, 140, 'Fold in order. Reject the rest.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- top belt: three cards fold the state ----
+  const beltY1 = 295, beltY2 = 350;
+  b.push(D.path(D.wline(R, 70, beltY1, 830, beltY1, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 70, beltY2, 830, beltY2, 2), { stroke: D.INK, sw: 8 }));
+  for (const cx of [92, 808]) {
+    b.push(D.path(D.wcircle(R, cx, 322, 20, 2), { stroke: D.INK, sw: 7 }));
+    b.push(`<circle cx="${cx}" cy="322" r="5" fill="${D.INK}"/>`);
+  }
+  const cards = [
+    ['1', 'started', null],
+    ['2', 'tool_result', 'order found'],
+    ['3', 'finished', null],
+  ];
+  const cardX = [100, 360, 620];
+  for (let i = 0; i < 3; i++) {
+    const x = cardX[i];
+    b.push(D.path(D.wrect(R, x, 195, 210, 88, 12, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+    b.push(D.T(x + 105, 232, cards[i][0] + '  ' + cards[i][1], 26, { weight: 700, anchor: 'middle' }));
+    if (cards[i][2]) b.push(D.T(x + 105, 266, cards[i][2], 24, { anchor: 'middle' }));
+    if (i < 2) b.push(D.miniArrow(R, x + 212, 232, D.STATE, 0.6));
+  }
+  // state chips below the belt
+  const chips = [
+    ['new', 70, 110], ['running', 200, 140],
+    [zh ? 'running · 1 result' : 'running · 1 result', 360, 240], ['finished', 620, 140],
+  ];
+  const chipY = 430, chipH = 62;
+  for (let i = 0; i < chips.length; i++) {
+    const [label, x, w] = chips[i];
+    const last = i === chips.length - 1;
+    b.push(D.path(D.wrect(R, x, chipY, w, chipH, 12, 2), {
+      fill: last ? '#E1F4E6' : '#FFFFFF', stroke: last ? D.SUCCESS : D.INK, sw: 7,
+    }));
+    b.push(D.T(x + w / 2, chipY + 40, label, label.length > 12 ? 22 : 26, {
+      weight: 700, anchor: 'middle', fill: last ? D.SUCCESS : D.INK,
+    }));
+    if (i < chips.length - 1) b.push(D.miniArrow(R, x + w + 2, chipY + 22, D.INK, 0.45));
+  }
+  // each card stamps the state it produces
+  b.push(D.arrow(R, 205, 290, 262, 420, { color: D.STATE }));
+  b.push(D.arrow(R, 465, 290, 478, 420, { color: D.STATE }));
+  b.push(D.arrow(R, 725, 290, 700, 420, { color: D.STATE }));
+
+  // ---- bottom belt: card 2 arrives first, gets REJECTed ----
+  b.push(D.T(70, 565, zh ? '……但如果一张卡片先到了：' : '…but when a card arrives out of order:', 30));
+  const belt2Y1 = 665, belt2Y2 = 720;
+  b.push(D.path(D.wline(R, 70, belt2Y1, 830, belt2Y1, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 70, belt2Y2, 830, belt2Y2, 2), { stroke: D.INK, sw: 8 }));
+  for (const cx of [92, 808]) {
+    b.push(D.path(D.wcircle(R, cx, 692, 20, 2), { stroke: D.INK, sw: 7 }));
+    b.push(`<circle cx="${cx}" cy="692" r="5" fill="${D.INK}"/>`);
+  }
+  // tilted card 2 on the belt
+  const tilt = [[140, 600], [330, 585], [345, 655], [155, 670]];
+  b.push(`<path d="M ${tilt.map(([x, y]) => `${x} ${y}`).join(' L')} Z" fill="#DDF5F1" stroke="${D.STATE}" stroke-width="7" stroke-linejoin="round"/>`);
+  b.push(D.T(242, 632, '2  tool_result', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(242, 660, zh ? '先到了！' : 'arrives FIRST!', 22, { fill: D.FAILURE, anchor: 'middle' }));
+  // REJECT stamp, tilted, overlapping the card
+  const stamp = [[400, 585], [640, 605], [625, 675], [385, 655]];
+  b.push(`<path d="M ${stamp.map(([x, y]) => `${x} ${y}`).join(' L')} Z" fill="#FCE9EB" stroke="${D.FAILURE}" stroke-width="8" stroke-linejoin="round"/>`);
+  b.push(D.T(512, 640, 'REJECT', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // bounce arrow: the card is bounced off to the right
+  b.push(D.arrow(R, 660, 620, 800, 560, { color: D.FAILURE }));
+  b.push(D.T(70, 790, zh ? '2 号先于 1 号到——拒绝，状态不动。' : 'seq 2 before seq 1 — rejected, state untouched.', 27));
+
+  if (zh) {
+    b.push(D.T(70, 905, '顺序就是契约。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 953, '缺号、重号都不是历史。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 905, 'Order is the contract.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 953, 'A gap or a duplicate is not a history.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '传送带：按顺序折叠，乱序拒绝' : 'Conveyor: fold in order, reject out of order';
+  const desc = zh
+    ? '三张事件卡片依次折叠出状态；2 号卡片先到，被 REJECT 印章弹开，状态不动。'
+    : 'Three event cards fold the state in order; a card numbered 2 arriving first is bounced off by the REJECT stamp and the state is untouched.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

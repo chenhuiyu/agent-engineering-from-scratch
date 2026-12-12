@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-accordion — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 40-accordion: prefix states 0, 3, 8, 6 — binary-search the prefixes to find the first wrong one.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-accordion:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+
+  if (zh) {
+    b.push(D.T(70, 78, '总数第一次是在哪儿错的？', 30));
+    b.push(D.T(70, 140, '折叠前缀，二分查找。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Where did the total first go wrong?', 30));
+    b.push(D.T(70, 140, 'Fold the prefixes. Binary-search them.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- magnifying glass hovering over the strip ----
+  const gx = 660, gy = 280;
+  b.push(D.path(D.wcircle(R, gx, gy, 58, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, gx + 42, gy + 42, gx + 95, gy + 95, 2), { stroke: D.INK, sw: 10 }));
+  b.push(D.T(70, 250, zh ? '对前缀做二分查找，' : 'binary search the prefixes', 30, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(70, 292, zh ? '找出第一次出错的地方' : 'to find where it first went wrong', 30, { weight: 700, fill: D.TOOL }));
+
+  // ---- accordion strip: zigzag top edge, four panels ----
+  // strip spans x 70..830, zigzag top between y 420 and y 470, bottom y 620
+  const top = [[70, 470], [160, 420], [250, 470], [340, 420], [430, 470], [520, 420], [610, 470], [700, 420], [790, 470], [830, 470]];
+  const d = 'M ' + top.map(([x, y]) => `${x} ${y}`).join(' L') + ' L 830 620 L 70 620 Z';
+  b.push(D.path(d, { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  // fold lines at the zigzag peaks/valleys
+  for (const x of [160, 250, 340, 430, 520, 610, 700, 790]) {
+    const yTop = [160, 340, 520, 700].includes(x) ? 420 : 470;
+    b.push(D.path(D.wline(R, x, yTop, x, 620, 1.5), { stroke: D.TOOL, sw: 5 }));
+  }
+  // event labels on the folds (one per event panel)
+  const events = zh ? ['加 3', '加 5', '减 2'] : ['add 3', 'add 5', 'subtract 2'];
+  const evX = [295, 475, 655];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(evX[i], 545, events[i], 30, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(115, 545, zh ? '起点' : 'start', 26, { anchor: 'middle', fill: D.MUTED }));
+
+  // running totals under each fold
+  const totals = ['0', '3', '8', '6'];
+  const totX = [115, 295, 475, 655];
+  for (let i = 0; i < 4; i++) {
+    b.push(D.T(totX[i], 700, totals[i], 44, { weight: 700, anchor: 'middle', fill: i === 3 ? D.TOOL : D.INK }));
+    b.push(D.T(totX[i], 740, zh ? '累计' : 'total', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // step arrows between totals
+  for (let i = 0; i < 3; i++) {
+    b.push(D.miniArrow(R, totX[i] + 55, 685, D.TOOL, 0.7));
+  }
+  // the fold math, written out once
+  b.push(D.T(70, 830, '0 + 3 = 3', 30, { weight: 700 }));
+  b.push(D.T(300, 830, '3 + 5 = 8', 30, { weight: 700 }));
+  b.push(D.T(530, 830, '8 − 2 = 6', 30, { weight: 700 }));
+
+  if (zh) {
+    b.push(D.T(70, 940, '前缀性质把调试变成了搜索。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 940, 'The prefix property turns debugging into a search.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '手风琴纸条：前缀 0、3、8、6' : 'Accordion strip: prefixes 0, 3, 8, 6';
+  const desc = zh
+    ? '事件加 3、加 5、减 2 依次折叠，累计总数为 0、3、8、6；对前缀二分查找，找出第一次出错的地方。'
+    : 'Events add 3, add 5, subtract 2 fold in order to running totals 0, 3, 8, 6; binary-search the prefixes to find where it first went wrong.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -18,7 +18,9 @@ The right answer is: do not re-run the task. Rebuild it. If every step of the fi
 
 The mechanism that does this is a pure function — a reducer that folds one event at a time into a running state — plus a strict contract: sequence numbers must be contiguous from 1, and every transition must be legal from the current state. But that contract hides a distinction that confuses almost everyone the first time they meet it: replay is not recovery. Replay rebuilds what happened. Recovery decides what to do next. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright teal accent and big bold labels. Draw a crashed robot with a lightning bolt over it, and two paths out of the crash: one path loops back to the start with a tool being called a second time and a red "different answer?" warning, the other path follows a neat row of three recorded event cards — started, tool result, finished — into a rebuilt robot holding a green "same state" flag.]
+![Crashed robot: re-run loops back to a second tool call, replay rebuilds from three recorded events](../../docs/diagrams/textbook/40-replay-vs-rerun.svg)
+
+**Figure 40.1.** Re-running calls the tool again and may get a different answer; replaying rebuilds the same state from three recorded events.
 
 ## 2. Five words that do all the work
 
@@ -63,7 +65,9 @@ Third, notice what does not happen. No event is skipped, no event is applied twi
 
 Now consider the unhappy version of the same run, the one the tests in [test_lab.py](test_lab.py) actually check. Four histories are rejected, each for a different reason: a history whose first event has `seq` 2 instead of 1; a history that finishes before it starts; a history with two events both numbered 1; and a history that delivers a tool result after the task already finished. Each raises `ValueError`, and each rejection protects a different part of the contract. Section 5 is entirely about these endings.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright teal accent and big bold labels. Draw a conveyor belt with three event cards moving left to right — "1 started", "2 tool_result: order found", "3 finished" — each card stamping the state below it: new, then running, then running with one result, then finished; and a second belt underneath where a card numbered 2 arrives first and gets bounced off by a big red REJECT stamp.]
+![Conveyor belt folding three events into states, and a second belt rejecting an out-of-order card](../../docs/diagrams/textbook/40-conveyor.svg)
+
+**Figure 40.2.** Three events fold the state new → running → running with one result → finished; a card numbered 2 arriving first is rejected and the state is untouched.
 
 ## 4. Building the replay
 
@@ -152,7 +156,9 @@ The model is the same problem in a different costume. A language model asked the
 
 > **Key idea.** Wall time, randomness, and model and tool responses are nondeterministic inputs. Record them; never re-run them. Anything the reducer touches must come from the event, or the replay is not a replay.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a warehouse shelf with a big "3" on it yesterday and a big "0" on it today, and an agent in the middle holding a recorded card that says "stock = 3" while a fresh tool call behind it returns "0"; a red arrow points at the fresh call with the label "a new execution, not a replay".]
+![Warehouse shelf with stock 3 yesterday and 0 today; agent holds the recorded stock = 3](../../docs/diagrams/textbook/40-stock.svg)
+
+**Figure 40.3.** The agent holds the recorded stock = 3 while a fresh tool call returns 0: a new execution, not a replay.
 
 There is a second reason, quieter than the first but just as load-bearing: replay is cheap and safe in a way re-execution is not. Replaying 10,002 events took 1.84 milliseconds in the measurement in Section 9, and it touched no network, spent no money, and could not double-charge a customer. Re-executing the same history would repeat every tool call — every payment, every email, every external write — and each one is a chance to do twice what should have been done once. Replay separates the question "what happened?" from the question "what should happen next?", and only the second one is allowed to touch the world.
 
@@ -202,7 +208,9 @@ Two consequences follow that are worth stating plainly. First, replay is a funct
 
 The fold also has an arithmetic side, and it is the worked example the deep dive uses as a self-check. Take recorded events that add 3, add 5, and subtract 2, starting from 0. Folding them in order: $0 + 3 = 3$, then $3 + 5 = 8$, then $8 - 2 = 6$. The final state is 6. The arithmetic is trivial, and that is the point: the fold does not care what the events mean, only that they arrive in order. If replay called a fresh random model instead of folding the recorded events, the "add 5" might become "add 50" or "subtract 5", and the final state would be a different number every time. The recorded event is the state. The fresh call is a new execution.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a long strip of paper folded like an accordion, each fold labeled with one event — "add 3", "add 5", "subtract 2" — and a running total written under each fold: 0, 3, 8, 6; a magnifying glass hovers over the strip with the label "binary search the prefixes to find where it first went wrong".]
+![Accordion strip folding add 3, add 5, subtract 2 into totals 0, 3, 8, 6](../../docs/diagrams/textbook/40-accordion.svg)
+
+**Figure 40.4.** Events add 3, add 5, subtract 2 fold to running totals 0, 3, 8, 6; binary-search the prefixes to find where the total first went wrong.
 
 The determinism theorem has a sharp edge, and it is worth naming: it says nothing about whether the events are true. A history that records `stock = 3` when the warehouse actually had 0 replays deterministically to a wrong decision. Determinism is a property of the function from history to state. Truth is a property of the function from the world to history, and that function is the writer's job, not the replay's. Anyone who tells you "deterministic replay means correct recovery" is confusing the two functions.
 

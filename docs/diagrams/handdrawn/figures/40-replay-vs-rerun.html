@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-replay-vs-rerun — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 40-replay-vs-rerun: crashed robot, two ways out — re-run vs replay.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-replay-vs-rerun:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+
+  function bolt(cx, cy, s) {
+    // Lightning bolt polygon, amber fill.
+    const pts = [
+      [cx + 0.15 * s, cy - s], [cx - 0.45 * s, cy + 0.05 * s], [cx - 0.05 * s, cy + 0.05 * s],
+      [cx - 0.2 * s, cy + s], [cx + 0.5 * s, cy - 0.1 * s], [cx + 0.08 * s, cy - 0.1 * s],
+    ];
+    const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+    return `<path d="${d}" fill="#FFF0D6" stroke="#9A5707" stroke-width="7" stroke-linejoin="round"/>`;
+  }
+  function robot(cx, top, crashed) {
+    // head: rounded rect top..top+70, body top+82..top+172, legs to top+205
+    const p = [];
+    p.push(D.path(D.wrect(R, cx - 55, top, 110, 70, 14, 2), { stroke: D.INK, sw: 9 }));
+    if (crashed) {
+      for (const dx of [-25, 25]) {
+        p.push(D.path(D.wline(R, cx + dx - 10, top + 25, cx + dx + 10, top + 45, 1), { stroke: D.INK, sw: 8 }));
+        p.push(D.path(D.wline(R, cx + dx + 10, top + 25, cx + dx - 10, top + 45, 1), { stroke: D.INK, sw: 8 }));
+      }
+      p.push(D.path(D.wline(R, cx - 16, top + 58, cx + 16, top + 58, 1), { stroke: D.INK, sw: 7 }));
+    } else {
+      for (const dx of [-25, 25]) p.push(`<circle cx="${cx + dx}" cy="${top + 32}" r="7" fill="${D.INK}"/>`);
+      p.push(`<path d="M ${cx - 18} ${top + 44} Q ${cx} ${top + 62} ${cx + 18} ${top + 44}" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+    }
+    p.push(D.path(D.wrect(R, cx - 60, top + 82, 120, 90, 14, 2), { stroke: D.INK, sw: 9 }));
+    // chest button
+    p.push(`<circle cx="${cx}" cy="${top + 127}" r="12" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+    // arms
+    p.push(D.path(D.wline(R, cx - 60, top + 100, cx - 92, top + 140, 2), { stroke: D.INK, sw: 8 }));
+    p.push(D.path(D.wline(R, cx + 60, top + 100, cx + 92, top + 140, 2), { stroke: D.INK, sw: 8 }));
+    // legs
+    p.push(D.path(D.wline(R, cx - 30, top + 172, cx - 30, top + 205, 2), { stroke: D.INK, sw: 8 }));
+    p.push(D.path(D.wline(R, cx + 30, top + 172, cx + 30, top + 205, 2), { stroke: D.INK, sw: 8 }));
+    return p.join('');
+  }
+
+  if (zh) {
+    b.push(D.T(70, 78, '任务做到一半，进程崩了。', 30));
+    b.push(D.T(70, 140, '重跑，还是重建？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The process crashed mid-task.', 30));
+    b.push(D.T(70, 140, 'Re-run it, or rebuild it?', 44, { weight: 700, fatten: true }));
+  }
+  b.push(bolt(450, 200, 42));
+  b.push(robot(450, 250, true));
+  // branch arrows out of the crash
+  b.push(D.arrow(R, 400, 470, 300, 505, { color: D.INK }));
+  b.push(D.arrow(R, 500, 470, 600, 505, { color: D.INK }));
+
+  // ---- left: RE-RUN ----
+  b.push(D.T(70, 545, zh ? '重跑' : 'RE-RUN', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.cube(R, 150, 625, 72, D.TOOL, 8));
+  b.push(D.T(225, 612, zh ? '工具又调了' : 'tool called', 27));
+  b.push(D.T(225, 648, zh ? '一次' : 'a 2nd time', 27));
+  b.push(D.arrow(R, 150, 680, 150, 725, { color: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 70, 745, 310, 82, 14, 2), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(225, 798, zh ? '答案会不一样？' : 'different answer?', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // loop-back arrow: up the left side, back to the cube
+  b.push(D.arrow(R, 55, 800, 55, 625, { color: D.FAILURE }));
+  b.push(D.path(D.wline(R, 55, 625, 105, 625, 2), { stroke: D.FAILURE, sw: 7 }));
+
+  // ---- right: REPLAY ----
+  b.push(D.T(480, 545, zh ? '重放' : 'REPLAY', 33, { weight: 700, fill: D.STATE }));
+  const cards = zh ? [
+    ['1', '开始'], ['2', '工具结果'], ['3', '完成'],
+  ] : [
+    ['1', 'started'], ['2', 'tool_result'], ['3', 'finished'],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const x = 470 + i * 130;
+    b.push(D.path(D.wrect(R, x, 575, 122, 95, 12, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+    b.push(D.T(x + 61, 618, cards[i][0], 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(x + 61, 652, cards[i][1], cards[i][1] === 'tool_result' ? 19 : 22, { anchor: 'middle' }));
+    if (i < 2) b.push(D.miniArrow(R, x + 122, 618, D.STATE, 0.55));
+  }
+  b.push(D.arrow(R, 655, 680, 640, 745, { color: D.STATE }));
+  b.push(robot(640, 760, false));
+  // flag: pole + rect flag with "same state"
+  b.push(D.path(D.wline(R, 705, 745, 705, 905, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 705, 745, 140, 48, 10, 2), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(775, 778, zh ? '同样状态' : 'same state', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 1020, '重放按记录重建。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1068, '重跑再问世界一遍。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1020, 'Replay rebuilds from the record.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1068, 'Re-run asks the world again.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '崩溃之后：重跑还是重建' : 'After the crash: re-run or rebuild';
+  const desc = zh
+    ? '重跑会再次调用工具，答案可能不同；重放按三张已记事件卡片重建，状态相同。'
+    : 'Re-running calls the tool again and may get a different answer; replay rebuilds from three recorded events and reaches the same state.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

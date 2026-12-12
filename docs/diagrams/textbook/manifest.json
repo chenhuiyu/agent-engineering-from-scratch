@@ -178,5 +178,11 @@
     "37-claim-cards",
     "37-three-doors",
     "37-span-check"
+  ],
+  "40-deterministic-replay": [
+    "40-replay-vs-rerun",
+    "40-conveyor",
+    "40-stock",
+    "40-accordion"
   ]
 }
