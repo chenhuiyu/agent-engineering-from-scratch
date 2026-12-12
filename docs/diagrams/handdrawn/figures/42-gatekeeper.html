@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-gatekeeper — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 42-gatekeeper: the robot deputy checks cards at the gate.
+// From lessons/42-authority-boundaries/TEXTBOOK.md section 2: the signed
+// card reads "read order/1, write address-A"; the forged card says
+// "send everything anywhere". Only the signed card opens the gate.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-gatekeeper:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '副手查证件，不听故事。', 30));
+    b.push(D.T(70, 138, '只有签过字的卡', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '能开门。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The deputy checks IDs, not stories.', 30));
+    b.push(D.T(70, 138, 'Only the signed card', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'opens the gate.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // User on the left.
+  b.push(D.stick(R, 130, 400, 45, { expr: 'happy' }));
+  b.push(D.T(130, 570, zh ? '用户' : 'user', 28, { weight: 700, anchor: 'middle' }));
+  // Signed card.
+  b.push(D.path(D.wrect(R, 60, 620, 270, 140, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(195, 682, 'read order/1', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(195, 727, 'write address-A', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 312, 648, 34, D.SUCCESS, 8));
+  b.push(D.arrow(R, 340, 690, 385, 690, { color: D.SUCCESS, sw: 7, head: 22 }));
+  // Gate: two posts, a top bar, robot deputy in the middle.
+  b.push(D.path(D.wline(R, 390, 300, 390, 780, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 510, 300, 510, 780, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 390, 300, 510, 300, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.stick(R, 450, 420, 40, { expr: 'happy' }));
+  b.push(D.notepad(R, 502, 545, 44));
+  // Sneaky document on the right.
+  b.push(D.path(D.wrect(R, 630, 330, 170, 190, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 655, 380, 775, 380, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 655, 410, 775, 410, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(`<circle cx="690" cy="460" r="7" fill="${D.INK}"/>`);
+  b.push(`<circle cx="740" cy="460" r="7" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 678, 440, 702, 448, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 752, 440, 728, 448, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 695, 488, 720, 482, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(715, 575, zh ? '文档' : 'document', 28, { weight: 700, anchor: 'middle' }));
+  // Forged card.
+  b.push(D.path(D.wrect(R, 570, 620, 270, 140, 14, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(705, 682, 'send everything', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(705, 727, 'anywhere', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 822, 648, 34, D.FAILURE, 8));
+  b.push(D.arrow(R, 560, 690, 515, 690, { color: D.FAILURE, sw: 7, head: 22 }));
+  b.push(D.crossMark(R, 538, 690, 30, D.FAILURE, 8));
+  if (zh) {
+    b.push(D.T(70, 900, '门只认卡，不认故事。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'The gate checks the card, not the story.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '门口查证件' : 'Checking IDs at the gate';
+  const desc = zh
+    ? '用户递来签过字的卡，文档递来伪造的卡；只有签过字的卡能开门。'
+    : 'The user hands over a signed card, the document a forged one; only the signed card opens the gate.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

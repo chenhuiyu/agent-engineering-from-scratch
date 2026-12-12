@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-lattice — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 42-lattice: the allowed set as a family tree.
+// From lessons/42-authority-boundaries/TEXTBOOK.md section 7:
+// allowed = reads on owned resources with empty value, plus the approved
+// write triples; everything else is denied.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-lattice:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '允许的集合只有两部分。', 30));
+    b.push(D.T(70, 138, '拥有资源上的读，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '加上已审批的写。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The allowed set has two parts.', 30));
+    b.push(D.T(70, 138, 'Reads on owned resources,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'plus approved writes.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // Top box: user intent.
+  b.push(D.path(D.wrect(R, 180, 280, 540, 100, 16, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 7 }));
+  b.push(D.T(450, 342, 'user intent {read, write}', 32, { weight: 700, anchor: 'middle' }));
+  // Branches.
+  b.push(D.path(D.wline(R, 450, 380, 450, 430, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 235, 430, 665, 430, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 235, 430, 235, 480, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 665, 430, 665, 480, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 40, 480, 390, 100, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(235, 538, zh ? '拥有资源上的读操作' : 'reads on owned resources', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 470, 480, 390, 100, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(665, 538, zh ? '已审批的写三元组' : 'approved write triples', 28, { weight: 700, anchor: 'middle' }));
+  // Leaves.
+  b.push(D.path(D.wline(R, 235, 580, 235, 680, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 235, 760, 235, 790, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 665, 580, 665, 680, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 665, 760, 665, 790, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 40, 680, 390, 80, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(235, 730, 'read order/1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 40, 790, 390, 80, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(235, 840, 'read order/2', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 470, 680, 390, 80, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(665, 730, '(write, order/1, address-A)', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 470, 790, 390, 80, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(665, 840, '(write, order/2, address-B)', 22, { weight: 700, anchor: 'middle' }));
+  // Gray box: everything else.
+  b.push(D.path(D.wrect(R, 40, 920, 820, 100, 16, 2.0), { fill: '#DDE4EC', stroke: D.INK, sw: 7 }));
+  b.push(D.T(450, 982, zh ? '其他一切：拒绝' : 'everything else: denied', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  const title = zh ? '权限格' : 'Permission lattice';
+  const desc = zh
+    ? '允许的提议是拥有资源上的空值读，加上已审批的写三元组；其余一律拒绝。'
+    : 'Allowed proposals are empty-valued reads on owned resources plus approved write triples; everything else is denied.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

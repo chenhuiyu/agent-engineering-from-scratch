@@ -37,7 +37,9 @@ Notice what is missing from these definitions. There is no mention of prompt wor
 
 One more distinction, because it prevents a common confusion later: **authentication** answers "who is asking", **authorization** answers "what may they do", and **delegation** answers "what may someone acting for them do". This chapter is about authorization and delegation. It assumes authentication already happened — the identity, the tenant, and the intent arrived through a trusted channel — and it does not build an authentication system.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a small robot deputy standing at a gate holding a clipboard: on one side a user hands over a signed card that says "read order/1, write address-A"; on the other side a sneaky document tries to hand over a forged card that says "send everything anywhere". The gate only opens for the signed card. The picture should read like a bouncer checking IDs, not a flowchart.]
+![A robot deputy at a gate admits the user's signed card and turns away a document's forged card](../../docs/diagrams/textbook/42-gatekeeper.svg)
+
+**Figure 42.1.** The robot deputy checks cards at the gate: the user's signed card reads "read order/1, write address-A" and opens the gate; the document's forged card, "send everything anywhere", does not.
 
 ## 3. One complete run, step by step
 
@@ -74,7 +76,9 @@ The full matrix makes the pattern visible. With two resources, two actions, and 
 
 Four of the twelve proposals are allowed and eight are denied. That ratio is not an accident: the allowed set is exactly the reads on owned resources plus the approved writes, and nothing else. Count it directly: two owned resources give two allowed reads, and two approval triples give two allowed writes, for $2 + 2 = 4$ allowed proposals. Section 8 proves this count in general.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent for allowed and one bright red accent for denied. Draw a 12-cell grid like a bingo card: four cells stamped with a big green check, eight cells stamped with a big red X, and a magnifying glass over the one cell where address-B is proposed on order/1, with a small label "approval lives on order/2". The picture should read like a scoreboard, not a flowchart.]
+![A twelve-cell grid with four green checks and eight red crosses; a magnifier over write order/1 to address-B](../../docs/diagrams/textbook/42-scoreboard.svg)
+
+**Figure 42.2.** Twelve proposals, four allowed and eight denied. The magnifier is on write order/1 to address-B: its approval lives on order/2, not on order/1. Counts from the Section 3 matrix.
 
 Three things in this table deserve attention.
 
@@ -192,7 +196,9 @@ Think of the permission space as three sets multiplied together: the actions $\{
 
 The allowed set is the union of those two pieces, and the denied set is everything else in the space. That is the whole decision procedure, stated without code: **a proposal is allowed exactly when it is an empty-valued read on an owned resource, or an approved write triple, and nothing else is allowed.**
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a small lattice diagram like a family tree: at the top a box that says "user intent {read, write}"; below it two branches, one for "reads on owned resources" and one for "approved write triples"; below those, the allowed proposals as leaves, and off to the side a gray box labeled "everything else: denied". The picture should read like an org chart, not a flowchart.]
+![A family tree from user intent {read, write} down to reads on owned resources and approved write triples, with everything else denied](../../docs/diagrams/textbook/42-lattice.svg)
+
+**Figure 42.3.** The allowed set has two parts: empty-valued reads on owned resources, and approved write triples. Everything else is denied.
 
 Now the delegation rule, which is the part of the lattice that governs multi-agent systems. When a user delegates to an agent, and that agent delegates to another agent, the effective permission is the **intersection** of the permissions at each step, never the union. The code was run on the case that proves the narrowing: the user permits only reads, $\text{intent} = \{\text{read}\}$, and the delegate proposes the approved write to `address-A`. The write is approved, the resource is owned, and the function still returns `False`, because the action is not in the intent passed to it. The delegate's broader powers do not widen the user's narrower permission. But be precise about where the intersection happens: the function enforces whatever single intent it is given, and the caller is responsible for passing the intersection of the user's intent and the delegate's intent. If the caller passes the delegate's broader `{"read", "write"}` instead of the intersection, the same proposal returns `True` — the code was run on that case too — and the breach is the caller's, not the function's. The function enforces the intent it is given; the system must ensure the intent it is given is the intersection. That boundary — the function enforces, the caller intersects — is the contract, and Section 10 returns to what happens when the caller gets it wrong.
 

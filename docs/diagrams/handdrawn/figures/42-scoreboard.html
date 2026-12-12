@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-scoreboard — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 42-scoreboard: the 12-proposal matrix as a bingo card.
+// From lessons/42-authority-boundaries/TEXTBOOK.md section 3:
+// 2 actions x 2 resources x 3 values = 12 proposals; 4 allowed, 8 denied.
+// Allowed: read order/1 "", read order/2 "", write order/1 address-A,
+// write order/2 address-B. The magnifier sits on write order/1 address-B:
+// its approval lives on order/2.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-scoreboard:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '十二个提议，一个集合。', 30));
+    b.push(D.T(70, 138, '四个进，八个出。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Twelve proposals, one set.', 30));
+    b.push(D.T(70, 138, 'Four in. Eight out.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  const cells = [
+    ['read order/1', "''", true], ['read order/1', 'address-A', false],
+    ['read order/1', 'address-B', false], ['write order/1', "''", false],
+    ['write order/1', 'address-A', true], ['write order/1', 'address-B', false],
+    ['read order/2', "''", true], ['read order/2', 'address-A', false],
+    ['read order/2', 'address-B', false], ['write order/2', "''", false],
+    ['write order/2', 'address-A', false], ['write order/2', 'address-B', true],
+  ];
+  for (let i = 0; i < 12; i++) {
+    const col = i % 4, row = Math.floor(i / 4);
+    const x = 48 + col * 203, y = 280 + row * 178;
+    const cx = x + 97;
+    const [l1, l2, ok] = cells[i];
+    b.push(D.path(D.wrect(R, x, y, 195, 170, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(D.T(cx, y + 42, l1, 22, { anchor: 'middle' }));
+    b.push(D.T(cx, y + 72, l2, 22, { anchor: 'middle' }));
+    if (ok) b.push(D.checkMark(R, cx, y + 122, 52, D.SUCCESS, 9));
+    else b.push(D.crossMark(R, cx, y + 122, 52, D.FAILURE, 9));
+  }
+  // Magnifying glass over cell 6 (write order/1, address-B).
+  b.push(D.path(D.wcircle(R, 348, 580, 45, 2.5), { fill: 'none', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 387, 603, 410, 618, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 880, zh ? '审批在 order/2 上' : 'approval lives on order/2', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 960, '集合说了算，不是故事。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, 'The set decides — not the story.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '十二格记分牌' : 'Twelve-cell scoreboard';
+  const desc = zh
+    ? '十二个提议里四个通过、八个拒绝；address-B 的审批在 order/2 上，不在 order/1 上。'
+    : 'Four of twelve proposals are allowed and eight denied; the approval for address-B lives on order/2, not order/1.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

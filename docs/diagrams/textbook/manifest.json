@@ -190,5 +190,10 @@
     "41-lease-timeline",
     "41-blind-window",
     "41-staircase"
+  ],
+  "42-authority-boundaries": [
+    "42-gatekeeper",
+    "42-scoreboard",
+    "42-lattice"
   ]
 }
