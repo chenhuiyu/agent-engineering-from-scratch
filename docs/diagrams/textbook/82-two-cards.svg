@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" role="img" aria-labelledby="title desc"><title id="title">Two memory cards: only the age differs</title><desc id="desc">Old card: relevance 1, age 10, score 2.0, recency bar half full. New card: relevance 1, age 0, score 2.5, recency bar completely full. Orange marks the half-empty bar.</desc><rect width="900" height="1020" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="84" font-size="30" font-weight="400" fill="#111111">Same signals, one difference: age.</text><text x="70" y="148" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Two cards, one difference.</text><path d="M 68.0 232.4 L 412.0 230.9 Q 430.0 230.0 430.0 248.0 L 430.3 782.0 Q 430.0 800.0 412.0 800.0 L 68.0 802.1 Q 50.0 800.0 50.0 782.0 L 51.7 248.0 Q 50.0 230.0 68.0 230.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/><text x="240" y="308" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">old</text><text x="94" y="380" font-size="28" font-weight="700" fill="#111111">relevance 1</text><text x="94" y="432" font-size="28" font-weight="700" fill="#111111">age 10</text><text x="94" y="484" font-size="28" font-weight="700" fill="#111111">score 2.0</text><text x="94" y="542" font-size="27" font-weight="700" fill="#111111">recency</text><path d="M 104.0 560.7 L 376.0 560.7 Q 386.0 560.0 386.0 570.0 L 387.6 596.0 Q 386.0 606.0 376.0 606.0 L 104.0 605.0 Q 94.0 606.0 94.0 596.0 L 93.4 570.0 Q 94.0 560.0 104.0 560.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><rect x="98" y="564" width="142" height="38" rx="8" fill="#FFF0D6" stroke="none"/><path d="M 488.0 232.0 L 832.0 228.7 Q 850.0 230.0 850.0 248.0 L 850.6 782.0 Q 850.0 800.0 832.0 800.0 L 488.0 799.8 Q 470.0 800.0 470.0 782.0 L 469.9 248.0 Q 470.0 230.0 488.0 230.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/><text x="660" y="308" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">new</text><text x="514" y="380" font-size="28" font-weight="700" fill="#111111">relevance 1</text><text x="514" y="432" font-size="28" font-weight="700" fill="#111111">age 0</text><text x="514" y="484" font-size="28" font-weight="700" fill="#111111">score 2.5</text><text x="514" y="542" font-size="27" font-weight="700" fill="#111111">recency</text><path d="M 524.0 561.6 L 796.0 558.2 Q 806.0 560.0 806.0 570.0 L 807.2 596.0 Q 806.0 606.0 796.0 606.0 L 524.0 604.3 Q 514.0 606.0 514.0 596.0 L 513.3 570.0 Q 514.0 560.0 524.0 560.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><rect x="518" y="564" width="284" height="38" rx="8" fill="#E1F4E6" stroke="none"/><path d="M313.0 694.0 L311.9 682.0 L315.0 670.0 L312.5 658.0 L314.6 646.0 L311.2 634.0 L313.0 622.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 313.0 622.0 L 322.2 644.0 L 303.8 644.0 Z" fill="#9A5707"/><text x="240" y="738" font-size="27" font-weight="700" fill="#9A5707" text-anchor="middle">the only difference</text><text x="70" y="940" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Age alone flips the rank: 2.0 vs 2.5.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" role="img" aria-labelledby="title desc"><title id="title">Two memory cards: only the age differs</title><desc id="desc">Old card: relevance 1, age 10, score 2.0, recency bar half full. New card: relevance 1, age 0, score 2.5, recency bar completely full. Orange marks the half-empty bar.</desc><rect width="1200" height="1020" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="84" font-size="30" font-weight="400" fill="#111111">Same signals, one difference: age.</text>
+<text x="70" y="148" font-size="44" font-weight="700" fill="#111111">Two cards, one difference.</text>
+<rect x="70" y="250" width="500" height="550" rx="18" fill="#F7FBFF" stroke="#111111" stroke-width="9"/>
+<rect x="630" y="250" width="500" height="550" rx="18" fill="#F7FCF7" stroke="#111111" stroke-width="9"/>
+<line x1="280" y1="248" x2="266" y2="266" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="360" y1="248" x2="374" y2="266" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="306" y1="280" x2="304" y2="296" stroke="#2E2E2E" stroke-width="12"/>
+<line x1="334" y1="280" x2="336" y2="296" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="320" cy="252" rx="42" ry="36" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="320" cy="212" r="36" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<ellipse cx="304" cy="300" rx="13" ry="6" fill="#2E2E2E"/>
+<ellipse cx="336" cy="300" rx="13" ry="6" fill="#2E2E2E"/>
+<circle cx="306" cy="208" r="5.5" fill="#2E2E2E"/>
+<circle cx="334" cy="208" r="5.5" fill="#2E2E2E"/>
+<circle cx="296" cy="220" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="344" cy="220" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 306 224 Q 320 236 334 224" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<line x1="840" y1="248" x2="826" y2="266" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="920" y1="248" x2="934" y2="266" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="866" y1="280" x2="864" y2="296" stroke="#2E2E2E" stroke-width="12"/>
+<line x1="894" y1="280" x2="896" y2="296" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="880" cy="252" rx="42" ry="36" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="880" cy="212" r="36" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<ellipse cx="864" cy="300" rx="13" ry="6" fill="#2E2E2E"/>
+<ellipse cx="896" cy="300" rx="13" ry="6" fill="#2E2E2E"/>
+<circle cx="866" cy="208" r="5.5" fill="#2E2E2E"/>
+<circle cx="894" cy="208" r="5.5" fill="#2E2E2E"/>
+<circle cx="856" cy="220" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="904" cy="220" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 866 224 Q 880 236 894 224" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="320" y="356" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">old</text>
+<text x="880" y="356" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">new</text>
+<text x="114" y="420" font-size="28" font-weight="700" fill="#111111">relevance 1</text>
+<text x="114" y="472" font-size="28" font-weight="700" fill="#111111">age 10</text>
+<text x="114" y="524" font-size="28" font-weight="700" fill="#111111">score 2.0</text>
+<text x="114" y="576" font-size="27" font-weight="700" fill="#111111">recency</text>
+<text x="674" y="420" font-size="28" font-weight="700" fill="#111111">relevance 1</text>
+<text x="674" y="472" font-size="28" font-weight="700" fill="#111111">age 0</text>
+<text x="674" y="524" font-size="28" font-weight="700" fill="#111111">score 2.5</text>
+<text x="674" y="576" font-size="27" font-weight="700" fill="#111111">recency</text>
+<path d="M 124 592 L 536 592 Q 546 592 546 602 L 546 628 Q 546 638 536 638 L 124 638 Q 114 638 114 628 L 114 602 Q 114 592 124 592 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<rect x="118" y="596" width="210" height="38" rx="8" fill="#FFF0D6"/>
+<path d="M 684 592 L 1096 592 Q 1106 592 1106 602 L 1106 628 Q 1106 638 1096 638 L 684 638 Q 674 638 674 628 L 674 602 Q 674 592 684 592 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<rect x="678" y="596" width="420" height="38" rx="8" fill="#E1F4E6"/>
+<line x1="320" y1="716" x2="320" y2="668" stroke="#9A5707" stroke-width="8"/>
+<path d="M 320 650 L 331 674 L 309 674 Z" fill="#9A5707"/>
+<line x1="880" y1="716" x2="880" y2="668" stroke="#9A5707" stroke-width="8"/>
+<path d="M 880 650 L 891 674 L 869 674 Z" fill="#9A5707"/>
+<text x="320" y="760" font-size="27" font-weight="700" fill="#9A5707" text-anchor="middle">the only difference</text>
+<text x="70" y="940" font-size="34" font-weight="700" fill="#111111">Age alone flips the rank: 2.0 vs 2.5.</text>
+</g></svg>
