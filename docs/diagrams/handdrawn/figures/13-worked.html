@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 13-worked: three crash points. Data from research.py (verified):
+// before_effect -> 1 effect either way; after_effect, before ack ->
+// new key 2, same key 1; after ack -> 1 either way.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '三个崩溃点，只有一个危险。', 30));
+    b.push(D.T(70, 138, '崩溃落在了中间', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three crash points. Only one is dangerous.', 30));
+    b.push(D.T(70, 138, 'The crash landed in between', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 172, 855, 172, 2.0), { stroke: D.INK, sw: 6 }));
+  // Highlight the ambiguous middle row.
+  b.push(D.path(D.wrect(R, 40, 470, 820, 225, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  const rows = zh ? [
+    [D.SUCCESS, '01', '副作用前', '什么都没发生——重试安全', [['副作用 ×1', D.SUCCESS]]],
+    [D.FAILURE, '02', '副作用后、确认前', '服务已扣款，你还没收到回音', [['新键 ×2', D.FAILURE], ['同键 ×1', D.SUCCESS]]],
+    [D.SUCCESS, '03', '确认后', '回执已存——不用重试', [['副作用 ×1', D.SUCCESS]]],
+  ] : [
+    [D.SUCCESS, '01', 'Before effect', 'nothing happened yet — retry is safe', [['effects ×1', D.SUCCESS]]],
+    [D.FAILURE, '02', 'After effect, before ack', 'the service charged, you never heard back', [['new key ×2', D.FAILURE], ['same key ×1', D.SUCCESS]]],
+    [D.SUCCESS, '03', 'After acknowledgment', 'receipt stored — nothing to retry', [['effects ×1', D.SUCCESS]]],
+  ];
+  const y0 = 270, rh = 210;
+  for (let i = 0; i < rows.length; i++) {
+    const [color, num, label, sub, outcomes] = rows[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    b.push(D.T(70, y + 52, num, 40, { weight: 700, fill: color }));
+    b.push(D.T(150, y + 52, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(150, y + 97, sub, 27));
+    let ox = 150;
+    for (const [txt, c] of outcomes) {
+      b.push(D.T(ox, y + 142, txt, 30, { weight: 700, fill: c }));
+      // Advance by the rendered width: CJK chars count full size, latin ~0.52.
+      let w = 0;
+      for (const ch of txt) w += ch.charCodeAt(0) > 0x2e80 ? 30 : 15.6;
+      ox += w + 30;
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 930, '重试用同一个键，这就是全部办法。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 930, 'Same key on retry. That is the whole fix.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '外部副作用次数' : 'External effect count';
+  const desc = zh
+    ? '歧义窗口在副作用与确认之间；稳定 ID 支持服务端去重。'
+    : 'The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

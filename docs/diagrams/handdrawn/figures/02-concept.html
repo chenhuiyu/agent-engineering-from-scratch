@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 02-concept: a cursor is an opaque continuation contract, not a page number.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-concept:' + locale);
+  const b = [];
+  const W = 900, H = 850;
+  const zh = locale === 'zh-CN';
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  // Ribbon bookmark: rect with a V notch at the bottom.
+  function bookmark(cx, cy, w, h) {
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2;
+    const j = () => R.uniform(-2, 2);
+    const d = `M ${f1(x0 + j())} ${f1(y0)} L ${f1(x1 + j())} ${f1(y0)} ` +
+      `L ${f1(x1 + j())} ${f1(y1)} L ${f1(cx + j())} ${f1(y1 - 20)} L ${f1(x0 + j())} ${f1(y1)} Z`;
+    return D.path(d, { stroke: D.TOOL, sw: 8 });
+  }
+  if (zh) {
+    b.push(D.T(70, 72, '你点了第 2 页，列表却动了。', 30));
+    b.push(D.T(70, 140, '游标是续读契约，', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '不是页码。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'You asked for page 2. The list moved.', 30));
+    b.push(D.T(70, 140, 'A cursor is a contract,', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'not a page number.', 46, { weight: 700, fatten: true }));
+  }
+  const steps = zh ? [
+    [D.STATE, 'notepad', '1. 取一页', '一次取两条记录'],
+    [D.TOOL, 'bookmark', '2. 读游标', '服务端给的密封书签'],
+    [D.SUCCESS, 'check', '3. 继续或停下', '把书签交回去，或停下'],
+  ] : [
+    [D.STATE, 'notepad', '1. Fetch page', 'ask for two records'],
+    [D.TOOL, 'bookmark', '2. Read cursor', 'a sealed bookmark from the server'],
+    [D.SUCCESS, 'check', '3. Continue or stop', 'hand the bookmark back, or stop'],
+  ];
+  const y0 = 250, rh = 128;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else if (icon === 'bookmark') {
+      b.push(bookmark(136, cy, 72, 98));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  b.push(D.path(D.wrect(R, 50, 690, 800, 130, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 745, '页码会移位。', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 795, '下一页在哪，服务端说了算。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 745, 'Page numbers move.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 795, "The server decides where 'next' is.", 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '游标是续读契约，不是页码' : 'A cursor is a continuation contract, not a page number';
+  const desc = zh
+    ? '三步：取一页，读游标，继续或停下。游标是服务端发出的密封书签。'
+    : 'Three steps: fetch a page, read the cursor, continue or stop. The cursor is a sealed bookmark issued by the server.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

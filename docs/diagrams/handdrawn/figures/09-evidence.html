@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-evidence — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-evidence: retrieval quality is not answer quality (orphan figure).
+// The same query can fail at candidate retrieval or at evidence use.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-evidence:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+  if (zh) {
+    b.push(D.T(70, 78, '问题：\u201c退货期限是多久？\u201d', 30));
+    b.push(D.T(70, 150, '同一个问题，两种不同的失败。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Question: \u201cHow long is the return window?\u201d', 30));
+    b.push(D.T(70, 150, 'Same question, two different failures.', 42, { weight: 700, fatten: true }));
+  }
+  // Two failure panels.
+  const yP = 280;
+  // Retrieval failure (red tint).
+  b.push(D.path(D.wrect(R, 70, yP, 370, 320, 14, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 8 }));
+  b.push(D.T(100, yP + 70, zh ? '检索失败' : 'Retrieval fails', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.crossMark(R, 395, yP + 58, 56, D.FAILURE));
+  b.push(D.T(100, yP + 140, zh ? '只找到运费政策' : 'only shipping found', 27));
+  b.push(D.T(100, yP + 185, zh ? '没有退货规则' : 'no return rule at all', 27));
+  b.push(D.T(100, yP + 245, zh ? '诚实回答：不知道' : 'honest answer: abstain', 27, { weight: 700 }));
+  // Generation failure (red tint).
+  b.push(D.path(D.wrect(R, 460, yP, 370, 320, 14, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 8 }));
+  b.push(D.T(490, yP + 70, zh ? '生成失败' : 'Generation fails', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.crossMark(R, 785, yP + 58, 56, D.FAILURE));
+  b.push(D.T(490, yP + 140, zh ? '找到了 30 天' : 'found 30 days', 27));
+  b.push(D.T(490, yP + 185, zh ? '却写了 60 天' : 'still says 60 days', 27));
+  b.push(D.T(490, yP + 245, zh ? '说法没有依据' : 'unsupported claim', 27, { weight: 700 }));
+  // Grounded answer (green tint).
+  const yG = 650;
+  b.push(D.path(D.wrect(R, 70, yG, 760, 190, 14, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 8 }));
+  b.push(D.checkMark(R, 150, yG + 95, 90, D.SUCCESS));
+  b.push(D.T(225, yG + 75, zh ? '有依据的答案' : 'Grounded answer', 33, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.T(225, yG + 125, zh ? '30 天 [来源 A]' : '30 days [source A]', 30));
+  b.push(D.T(225, yG + 168, zh ? '证据支撑答案' : 'evidence supports the answer', 27));
+  if (zh) {
+    b.push(D.T(70, 930, '检索和生成，分开评判。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 930, 'Judge retrieval and generation separately.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'RAG：检索质量不等于答案质量' : 'RAG: retrieval quality is not answer quality';
+  const desc = zh
+    ? '同一个查询可能在候选检索失败，也可能在证据使用上失败。'
+    : 'The same query can fail at candidate retrieval or at evidence use.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

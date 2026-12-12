@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>57-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 57-worked: p = [0.8, 0.2], q = [0.5, 0.5] (Figure 57.2).
+// Numbers match TEXTBOOK.md §3 exactly: accepted mass 0.5 and 0.2
+// (α = 0.7), rejected mass R = 0.3, residual r = [1, 0], final 0.8 and 0.2.
+// Each bar stacks accepted (teal) + repair (light blue) up to the dashed
+// target line p(x).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('57-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1170;
+  if (zh) {
+    b.push(D.T(70, 78, '两个 token，手算一遍。', 30));
+    b.push(D.T(70, 140, '接受 + 修补', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '= 精确等于目标。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Two tokens, worked by hand.', 30));
+    b.push(D.T(70, 140, 'Accepted + repair', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '= exactly the target.', 44, { weight: 700, fatten: true }));
+  }
+  const base = 700, scale = 380;
+  const Y = (v) => base - v * scale;
+  // Token 0: accepted 0.5 (teal), repair 0.3 (light blue), target 0.8.
+  b.push(`<rect x="200" y="${Y(0.5)}" width="140" height="${0.5 * scale}" fill="#DDF5F1"/>`);
+  b.push(`<rect x="200" y="${Y(0.8)}" width="140" height="${0.3 * scale}" fill="#DCE9FF"/>`);
+  b.push(D.path(D.wrect(R, 200, Y(0.8), 140, 0.8 * scale, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 200, Y(0.5), 340, Y(0.5), 1.5), { stroke: D.INK, sw: 5 }));
+  // Token 1: accepted 0.2 (teal), no repair, target 0.2.
+  b.push(`<rect x="480" y="${Y(0.2)}" width="140" height="${0.2 * scale}" fill="#DDF5F1"/>`);
+  b.push(D.path(D.wrect(R, 480, Y(0.2), 140, 0.2 * scale, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  // Dashed target lines at p(0) = 0.8 and p(1) = 0.2.
+  b.push(`<path d="M 170 ${Y(0.8)} L 660 ${Y(0.8)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="14 10"/>`);
+  b.push(`<path d="M 170 ${Y(0.2)} L 660 ${Y(0.2)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="14 10"/>`);
+  b.push(D.T(675, Y(0.8) + 8, 'p(0) = 0.8', 24, { weight: 700 }));
+  b.push(D.T(675, Y(0.2) + 8, 'p(1) = 0.2', 24, { weight: 700 }));
+  // Segment labels.
+  b.push(D.T(270, Y(0.5) + 100, '0.5', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(270, Y(0.8) + 62, zh ? '0.3 修补' : '0.3 repair', 24, { weight: 700, fill: D.STEEL, anchor: 'middle' }));
+  b.push(D.T(550, Y(0.2) + 48, '0.2', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(270, 745, 'token 0', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(550, 745, 'token 1', 28, { weight: 700, anchor: 'middle' }));
+  // Legend.
+  b.push(`<rect x="70" y="782" width="30" height="26" fill="#DDF5F1" stroke="${D.STATE}" stroke-width="4"/>`);
+  b.push(D.T(112, 805, zh ? '接受' : 'accepted', 24));
+  b.push(`<rect x="280" y="782" width="30" height="26" fill="#DCE9FF" stroke="${D.STEEL}" stroke-width="4"/>`);
+  b.push(D.T(322, 805, zh ? '修补' : 'repair', 24));
+  const facts = zh ? [
+    '1. 接受质量：0.5 和 0.2，α = 0.7',
+    '2. 拒绝质量：R = 0.3，残差 r = [1, 0]',
+    '3. 最终质量：0.8 和 0.2',
+  ] : [
+    '1. Accepted mass: 0.5 and 0.2 — α = 0.7',
+    '2. Rejected mass: R = 0.3, residual r = [1, 0]',
+    '3. Final mass: 0.8 and 0.2',
+  ];
+  facts.forEach((s, i) => b.push(D.T(70, 868 + i * 42, s, 27)));
+  if (zh) {
+    b.push(D.path(D.wrect(R, 55, 988, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 1050, '最终 [0.8, 0.2] = p，精确相等，不是近似。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.path(D.wrect(R, 55, 988, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 1050, 'Final [0.8, 0.2] = p. Exactly, not approximately.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '算例：p = [0.8, 0.2]，q = [0.5, 0.5]' : 'Worked example: p = [0.8, 0.2], q = [0.5, 0.5]';
+  const desc = zh
+    ? '接受质量 0.5 与 0.2，拒绝质量 0.3，最终质量 0.8 与 0.2。'
+    : 'Accepted mass 0.5 and 0.2, rejected mass 0.3, final mass 0.8 and 0.2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

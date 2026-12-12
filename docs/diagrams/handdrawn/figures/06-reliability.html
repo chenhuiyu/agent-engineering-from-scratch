@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-reliability — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-reliability: analytical curves p^H for p = .90 / .95 / .99.
+// Redraw of the v1.0 docs/diagrams/textbook/06-reliability.svg concept.
+// Values are exact: p^20 = 81.8% / 35.8% / 12.2% (TEXTBOOK.md §8,
+// lessons/06-agent-loop/research.py context). Curve points are computed
+// from Math.pow and stay exact; only the axes wobble. End labels sit
+// above the .99 endpoint and below the .95 / .90 endpoints so no label
+// crosses its own curve.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-reliability:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(70, 78, '步数越多，全对越难', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'pᴴ：每步都对的概率，假设各步独立、缺一不可', 28));
+  } else {
+    b.push(D.T(70, 78, 'Longer horizons fail faster', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'pᴴ: chance every step is right (independent steps)', 26));
+  }
+  const x0 = 110, x1 = 860, yTop = 170, yBot = 580;
+  const X = (h) => x0 + (h / 20) * (x1 - x0);
+  const Y = (v) => yBot - v * (yBot - yTop);
+  // faint horizontal gridlines at 25 / 50 / 75
+  for (const v of [0.25, 0.5, 0.75]) {
+    b.push(D.path(D.wline(R, x0, Y(v), x1, Y(v), 1.5), { stroke: '#8A94A6', sw: 2 }));
+  }
+  b.push(D.axes(R, x0, yBot, x1, yTop, {
+    xticks: [0, 5, 10, 15, 20].map((h) => ({ x: X(h), label: String(h) })),
+    yticks: [0, 25, 50, 75, 100].map((v) => ({ y: Y(v / 100), label: v + '%' })),
+  }));
+  b.push(D.T(485, 652, zh ? '步数 H' : 'Steps H', 24, { weight: 700, anchor: 'middle' }));
+  const curves = [
+    [0.99, D.SUCCESS, 'above'],
+    [0.95, D.MODEL, 'below'],
+    [0.90, D.FAILURE, 'below'],
+  ];
+  for (const [p, color, side] of curves) {
+    const pts = [];
+    for (let h = 0; h <= 20; h += 0.25) pts.push([X(h), Y(Math.pow(p, h))]);
+    b.push(D.curveLine(pts, { color, sw: 7 }));
+    const ey = Y(Math.pow(p, 20));
+    b.push(`<circle cx="${X(20)}" cy="${ey.toFixed(1)}" r="7" fill="${color}"/>`);
+    const pct = (Math.pow(p, 20) * 100).toFixed(1) + '%';
+    const ly = side === 'above' ? ey - 32 : ey + 28;
+    b.push(D.T(855, ly, 'p = ' + p.toFixed(2) + ' · ' + pct, 24, { weight: 700, fill: color, anchor: 'end' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 706, 'H = 20 时：81.8% / 35.8% / 12.2%（p = .99 / .95 / .90）', 26, { weight: 700 }));
+    b.push(D.T(70, 748, '解析曲线，非实测；假设各步独立、每步都不可少。', 22, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 706, 'H = 20: 81.8% / 35.8% / 12.2% (p = .99 / .95 / .90)', 28, { weight: 700 }));
+    b.push(D.T(70, 748, 'Analytical, not measured; steps independent, all required.', 22, { fill: D.MUTED }));
+  }
+  const title = zh ? '步数越多，全对越难' : 'Longer horizons fail faster';
+  const desc = zh
+    ? '解析曲线 pᴴ：每步正确概率 p，H 步全对的概率。H = 20 时 p = .99 得 81.8%，p = .95 得 35.8%，p = .90 得 12.2%。'
+    : 'Analytical curves p^H: per-step correctness p, chance all H steps are right. At H = 20, p = .99 gives 81.8%, p = .95 gives 35.8%, p = .90 gives 12.2%.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

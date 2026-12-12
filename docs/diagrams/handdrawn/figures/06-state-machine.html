@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-state-machine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-state-machine (new; §7 had no figure): RUNNING centre box,
+// wobbly self-loop on top, three exits below.
+// Ported 1:1 from the approved Python sample
+// (~/workspace/your_files/handdrawn-samples/build_handdrawn.py,
+// fig_state_machine_zh). Accents follow the exit semantics: SUCCESS green,
+// BUDGET_EXHAUSTED amber, INVALID_ACTION red; the loop itself stays
+// black/white. Not in the manifest yet; the coordinator adds it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-state-machine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(70, 80, '循环长什么样？四个状态', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 130, '模型提议，门槛把关，观察回流。', 28));
+  } else {
+    b.push(D.T(70, 80, 'Four states, one loop', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 130, 'The model proposes, gates check, observations flow back.', 26));
+  }
+  // self-loop arc over RUNNING
+  b.push(D.path(D.wline(R, 380, 300, 380, 232, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 380, 232, 520, 232, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 520, 232, 520, 296, { color: D.INK, sw: 7, head: 22, amp: 1.5 }));
+  b.push(D.T(450, 200, zh ? '工具提议 → 把关 → 观察' : 'Tool proposes → gate → observe', 24, { anchor: 'middle' }));
+  // RUNNING box
+  b.push(D.path(D.wrect(R, 240, 300, 320, 120, 18, 2.5), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(400, 360, '运行中 RUNNING', 36, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(400, 398, '决策 · 执行 · 观察', 24, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(400, 360, 'RUNNING', 36, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(400, 398, 'decide · execute · observe', 20, { anchor: 'middle' }));
+  }
+  // valid final -> SUCCESS (right)
+  b.push(D.arrow(R, 560, 360, 668, 360, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(zh ? 614 : 645, 282, zh ? '最终答案有效' : 'Final answer valid', 22, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 672, 300, 208, 120, 18, 2.5), { stroke: D.SUCCESS, sw: 8 }));
+  if (zh) {
+    b.push(D.T(776, 352, '成功', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(776, 384, 'SUCCESS', 20, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(776, 408, '不再调用工具', 20, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(776, 352, 'Success', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(776, 384, 'SUCCESS', 20, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(776, 408, 'No more tool calls', 20, { anchor: 'middle' }));
+  }
+  // malformed -> INVALID_ACTION (bottom left)
+  b.push(D.path(D.wline(R, 400, 420, 400, 500, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 400, 500, 200, 500, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 200, 500, 200, 574, { color: D.INK, sw: 7, head: 22, amp: 1.5 }));
+  b.push(D.T(300, 490, zh ? '提议不合法' : 'Illegal proposal', 22, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 70, 580, 260, 140, 18, 2.5), { stroke: D.FAILURE, sw: 8 }));
+  if (zh) {
+    b.push(D.T(200, 632, '非法动作', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(200, 664, 'INVALID_ACTION', 19, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(200, 694, '不执行', 22, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(200, 632, 'Invalid action', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(200, 664, 'INVALID_ACTION', 19, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(200, 694, 'Not executed', 22, { anchor: 'middle' }));
+  }
+  // budget exhausted -> BUDGET_EXHAUSTED (bottom right)
+  b.push(D.path(D.wline(R, 500, 420, 500, 500, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 500, 500, 700, 500, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 700, 500, 700, 574, { color: D.INK, sw: 7, head: 22, amp: 1.5 }));
+  b.push(D.T(600, 490, zh ? '预算用完' : 'Budget exhausted', 22, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 570, 580, 260, 140, 18, 2.5), { stroke: D.BUDGET, sw: 8 }));
+  if (zh) {
+    b.push(D.T(700, 632, '预算用完', 30, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(700, 664, 'BUDGET_EXHAUSTED', 17, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(700, 694, 'H 次决策用完', 22, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(700, 632, 'Budget exhausted', 28, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(700, 664, 'BUDGET_EXHAUSTED', 17, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(700, 694, 'H decisions used up', 22, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 830, '说了“做完了”不算做完，', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, '要看实际状态和授权记录。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 830, 'Saying “done” doesn’t make it done —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, 'check the real state and the auth record.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'Agent 循环状态机' : 'Agent loop state machine';
+  const desc = zh
+    ? '运行中自循环；有效终态进成功，预算用完与非法提议各进一个失败出口。'
+    : 'RUNNING loops on itself; a valid final answer exits to success, while an exhausted budget and an illegal proposal each exit to a failure state.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

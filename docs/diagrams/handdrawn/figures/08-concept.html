@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-concept: budget arithmetic before ranking (Fig 8.1).
+// Total window 16, mandatory 4, output reserve 2, optional budget 10.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1160;
+  if (zh) {
+    b.push(D.T(70, 78, '一只行李箱，决定模型能看到什么。', 30));
+    b.push(D.T(70, 150, '先做减法，再排序。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A suitcase that decides what the model can see.', 30));
+    b.push(D.T(70, 150, 'Subtract first, rank last.', 44, { weight: 700, fatten: true }));
+  }
+  // Budget bar: 16 units over x 70..830 (47.5 px per unit).
+  // mandatory 4 (70..260), optional 10 (260..735), output 2 (735..830).
+  b.push(D.T(70, 268, zh ? '总窗口：16 格' : 'total window: 16 units', 27, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 70, 280, 190, 90, 12, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 260, 280, 475, 90, 12, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 735, 280, 95, 90, 12, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(165, 340, '4', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(497, 340, '10', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(782, 340, '2', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(165, 428, zh ? '必选' : 'mandatory', 27, { anchor: 'middle' }));
+  b.push(D.T(497, 428, zh ? '可选预算' : 'optional budget', 27, { anchor: 'middle' }));
+  b.push(D.T(782, 428, zh ? '输出' : 'output', 27, { anchor: 'middle' }));
+  // Formula B = 16 - 4 - 2 = 10.
+  b.push(D.T(70, 540, 'B = 16 \u2212 4 \u2212 2 = ', 40, { weight: 700 }));
+  b.push(D.T(395, 540, '10', 40, { weight: 700, fill: D.BUDGET }));
+  // Three numbered steps.
+  const steps = zh ? [
+    [D.BUDGET, '1', '先留位置', '必选 4 + 输出 2，先扣'],
+    [D.STATE, '2', '给候选排序', '按单位成本效用排 A、B、C'],
+    [D.TOOL, '3', '预算内打包', '只装 10 以内能放下的'],
+  ] : [
+    [D.BUDGET, '1', 'Reserve capacity', 'mandatory 4 + output 2, first'],
+    [D.STATE, '2', 'Rank candidates', 'A, B, C by value per cost'],
+    [D.TOOL, '3', 'Pack within budget', 'only what fits in 10'],
+  ];
+  const y0 = 620, rh = 130;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, num, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.path(D.wcircle(R, 120, cy, 42, 2.5), { stroke: color, sw: 8 }));
+    b.push(D.T(120, cy + 12, num, 34, { weight: 700, anchor: 'middle', fill: color }));
+    b.push(D.T(200, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(200, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.T(70, 1090, '预算是减法，不是愿望。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1090, 'The budget is subtraction, not a wish.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '先减法，再排序' : 'Budget before ranking';
+  const desc = zh
+    ? '可选证据排序前，先减去必选输入和输出预留。'
+    : 'Subtract mandatory input and output reserve before ranking optional evidence.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

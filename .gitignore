@@ -7,3 +7,7 @@ __pycache__/
 
 benchmarks/data/
 benchmarks/results/
+
+# hand-drawn figure pipeline (doodle style)
+docs/diagrams/handdrawn/node_modules/
+docs/diagrams/handdrawn/proofs/

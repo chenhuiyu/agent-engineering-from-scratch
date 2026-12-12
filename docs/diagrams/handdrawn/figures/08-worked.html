@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-worked: greedy vs exact on budget 10 (Fig 8.2).
+// A (6, 12), B (5, 9), C (5, 9). Greedy picks A -> 12, 4 wasted;
+// exact picks B + C -> 18, 0 wasted. Values from research.py.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '三件物品，一个 10 的预算。', 30));
+    b.push(D.T(70, 150, '贪心选 A，精确选 B + C。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three items, one budget of 10.', 30));
+    b.push(D.T(70, 150, 'Greedy picks A.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 202, 'Exact picks B + C.', 44, { weight: 700, fatten: true }));
+  }
+  // Item cards.
+  const items = zh ? [
+    ['A', '成本 6 · 效用 12', '比值 2.0'],
+    ['B', '成本 5 · 效用 9', '比值 1.8'],
+    ['C', '成本 5 · 效用 9', '比值 1.8'],
+  ] : [
+    ['A', 'cost 6 · value 12', 'ratio 2.0'],
+    ['B', 'cost 5 · value 9', 'ratio 1.8'],
+    ['C', 'cost 5 · value 9', 'ratio 1.8'],
+  ];
+  const yTop = zh ? 230 : 280;
+  for (let i = 0; i < 3; i++) {
+    const x = 70 + i * 260;
+    b.push(D.path(D.wrect(R, x, yTop, 240, 170, 14, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + 120, yTop + 68, items[i][0], 44, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(x + 120, yTop + 112, items[i][1], 22, { anchor: 'middle' }));
+    b.push(D.T(x + 120, yTop + 148, items[i][2], 24, { anchor: 'middle', fill: i === 0 ? D.TOOL : D.MUTED }));
+  }
+  // Two packing panels.
+  const yP = yTop + 220;
+  // Greedy panel (red tint): A fills 6 of 10, 4 wasted.
+  b.push(D.path(D.wrect(R, 70, yP, 370, 330, 14, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 8 }));
+  b.push(D.T(100, yP + 65, zh ? '贪心' : 'Greedy', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 100, yP + 100, 186, 54, 10, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 286, yP + 100, 124, 54, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(193, yP + 138, 'A', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(348, yP + 138, zh ? '空 4' : '4 wasted', 24, { anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(100, yP + 230, zh ? '效用 12' : 'utility 12', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(100, yP + 278, zh ? '4 格白白浪费' : '4 units wasted', 27));
+  // Exact panel (green tint): B + C fill all 10.
+  b.push(D.path(D.wrect(R, 460, yP, 370, 330, 14, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(490, yP + 65, zh ? '精确' : 'Exact', 33, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.path(D.wrect(R, 490, yP + 100, 155, 54, 10, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 645, yP + 100, 155, 54, 10, 2.0), { fill: '#DDF5F1', stroke: D.INK, sw: 7 }));
+  b.push(D.T(567, yP + 138, 'B', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(722, yP + 138, 'C', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(490, yP + 230, zh ? '效用 18' : 'utility 18', 33, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.T(490, yP + 278, zh ? '0 格浪费' : '0 wasted', 27));
+  if (zh) {
+    b.push(D.T(70, 920, '一次看一件，看不见一对。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'One at a time cannot see a pair.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '贪心选 A，精确选 B + C' : 'Greedy picks A, exact picks B+C';
+  const desc = zh
+    ? '预算 10：贪心选 A，精确算法选 B+C。DP 降序避免重复选取。'
+    : 'Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

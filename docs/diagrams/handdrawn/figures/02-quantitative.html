@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 02-quantitative: exact duplicate counts from the deterministic list
+// fixture (research.py collect(), page size 2): offset 1, keyset 0, snapshot 0.
+// Data points stay exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-quantitative:' + locale);
+  const b = [];
+  const W = 900, H = 1020;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '同一组数据，三种策略，数重复。', 30));
+    b.push(D.T(70, 140, '偏移：重复 1 条。', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '键集、快照：0 条。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Same fixture, three strategies. Count the duplicates.', 30));
+    b.push(D.T(70, 140, 'Offset: 1 duplicate.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Keyset, snapshot: 0.', 46, { weight: 700, fatten: true }));
+  }
+  const x0 = 130, y0 = 720, y1 = 300, x1 = 870;
+  const scale = (y0 - y1) / 1; // 420 px per duplicate
+  const yOf = (v) => y0 - v * scale;
+  b.push(D.T(70, 240, zh ? '重复记录数' : 'Duplicate records', 22, { fill: D.MUTED }));
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: yOf(v), label: String(v) })),
+  }));
+  const bars = zh ? [
+    { cx: 270, v: 1, label: '偏移', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 500, v: 0, label: '键集', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+    { cx: 730, v: 0, label: '快照', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ] : [
+    { cx: 270, v: 1, label: 'Offset', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 500, v: 0, label: 'Keyset', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+    { cx: 730, v: 0, label: 'Snapshot', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ];
+  for (const bar of bars) {
+    const top = yOf(bar.v);
+    const h = Math.max(y0 - top, 10); // zero bars get a visible stub on the baseline
+    b.push(D.path(D.wrect(R, bar.cx - 60, y0 - h, 120, h, 10, 2.0), { fill: bar.fill, stroke: bar.stroke, sw: 7 }));
+    b.push(D.T(bar.cx, (bar.v === 0 ? y0 - 26 : top - 22), String(bar.v), 40, { weight: 700, fill: bar.valColor, anchor: 'middle' }));
+    b.push(D.T(bar.cx, y0 + 45, bar.label, 27, { anchor: 'middle' }));
+  }
+  b.push(D.T(70, 825, zh ? '确定性列表数据，页长 2，第一页后插入 5。' : 'Deterministic list fixture, page size 2. 5 inserted after page 1.', 22, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 50, 870, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 925, '每插入一条记录，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 975, '就多一次重复。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 925, 'Each inserted record buys', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 975, 'exactly one duplicate.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三种策略的重复记录数' : 'Duplicate records for three pagination strategies';
+  const desc = zh
+    ? '确定性列表样例的精确重复数：偏移 1 条，键集 0 条，快照 0 条。页长 2，第一页后插入 5。'
+    : 'Exact duplicate counts from the deterministic list fixture: offset 1, keyset 0, snapshot 0. Page size 2; 5 inserted after the first page.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

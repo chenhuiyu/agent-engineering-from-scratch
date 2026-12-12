@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>57-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 57-concept: speculative sampling in three steps (Figure 57.1).
+// Formulas match TEXTBOOK.md §2: A(x) = min(1, p(x)/q(x)) and the residual
+// r(x) = max(p(x) − q(x), 0) / R, where R = 1 − α is the rejected mass.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('57-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '便宜的草稿，昂贵的裁判。', 30));
+    b.push(D.T(70, 150, '先接受，再修补。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A cheap draft, an expensive judge.', 30));
+    b.push(D.T(70, 150, 'Accept, then repair.', 44, { weight: 700, fatten: true }));
+  }
+  const rows = zh ? [
+    [D.MODEL, 'cube', '1. 从草稿 q 里抽一个', 'x ~ q(x)'],
+    [D.TOOL, 'check', '2. 按 min(1, p/q) 接受', 'A(x) = min(1, p(x) / q(x))'],
+    [D.STATE, 'notepad', '3. 否则从残差里抽', 'r(x) = max(p(x) − q(x), 0) / R'],
+  ] : [
+    [D.MODEL, 'cube', '1. Draw from the draft', 'x ~ q(x)'],
+    [D.TOOL, 'check', '2. Accept with min(1, p/q)', 'A(x) = min(1, p(x) / q(x))'],
+    [D.STATE, 'notepad', '3. Sample the residual', 'r(x) = max(p(x) − q(x), 0) / R'],
+  ];
+  const y0 = 250, rh = 210;
+  for (let i = 0; i < rows.length; i++) {
+    const [color, icon, label, sub] = rows[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'cube') {
+      b.push(D.cube(R, 136, cy, 92, D.MODEL, 8));
+    } else if (icon === 'check') {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    } else {
+      b.push(D.notepad(R, 136, cy, 92));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.path(D.wrect(R, 55, 858, 790, 160, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 920, '只拒绝不够，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 966, '还要把拒绝的质量补回来。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.path(D.wrect(R, 55, 858, 790, 160, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 920, 'Rejection alone is not enough —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 966, 'repair the rejected mass.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '推测采样：三步' : 'Speculative sampling: three steps';
+  const desc = zh
+    ? '从草稿 q 抽样，按 min(1, p/q) 接受，否则从残差抽样。'
+    : 'Draw from the draft q, accept with min(1, p/q), sample the residual.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

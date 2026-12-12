@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>54-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 54-quantitative: normalized softmax weights (Figure 54.3).
+// Values from research.py / expanded-spec.json, exact:
+// w₁ = 0.7310585786300049, w₂ = 0.2689414213699951 (shown rounded to 0.731
+// and 0.269, as in the caption). Analytic two-token weights, not a benchmark.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('54-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1070;
+  if (zh) {
+    b.push(D.T(70, 78, '算例的权重长这样。', 30));
+    b.push(D.T(70, 150, '两个权重，和为 1。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The worked example, as weights.', 30));
+    b.push(D.T(70, 150, 'Two weights, one sum.', 44, { weight: 700, fatten: true }));
+  }
+  const x0 = 140, y0 = 740, x1 = 860, y1 = 300;
+  const Y = (v) => y0 - v * 440;
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: Y(v), label: String(v) })),
+  }));
+  b.push(D.T(x0, 275, zh ? '归一化权重' : 'Normalized weight', 24, { fill: D.MUTED }));
+  const w1 = 0.7310585786300049, w2 = 0.2689414213699951;
+  b.push(D.path(D.wrect(R, 240, Y(w1), 160, y0 - Y(w1), 12, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wrect(R, 520, Y(w2), 160, y0 - Y(w2), 12, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(320, Y(w1) - 24, '0.731', 34, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  b.push(D.T(600, Y(w2) - 24, '0.269', 34, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(320, 785, 'w₁', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(600, 785, 'w₂', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(320, 818, zh ? '分数 1000' : 'score 1000', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(600, 818, zh ? '分数 999' : 'score 999', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(450, 880, 'w₁ = 1 ÷ 1.3679 · w₂ = exp(−1) ÷ 1.3679', 24, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 960, '这是权重，不是加速——', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1006, '它量的是正确性，不是速度。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, 'Weights, not speedup —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1006, 'this chart measures correctness.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '归一化 softmax 权重' : 'Normalized softmax weights';
+  const desc = zh
+    ? '两 token 解析权重，不是 GPU 速度或显存实测。'
+    : 'Analytic two-token weights, not GPU speed or memory measurements.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

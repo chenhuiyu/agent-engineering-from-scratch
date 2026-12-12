@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>49-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 49-worked: three worked cases, eps = 0.2, clip interval [0.8, 1.2].
+// Numbers from lessons/49-ppo-objective/research.py verify():
+//   objective(1.5, 2, .2) = 2.4; objective(1.5, -2, .2) = -3;
+//   objective(.5, -2, .2) = -1.6. (The fourth case, (0.5, 2) -> 1, is
+//   covered by the same formula in the text.)
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('49-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1070;
+  if (zh) {
+    b.push(D.T(70, 78, 'eps = 0.2，裁剪区间是 [0.8, 1.2]，三个例子。', 30));
+    b.push(D.T(70, 138, 'A 的符号翻转了 min。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'eps = 0.2, so the clip is [0.8, 1.2]. Three cases.', 30));
+    b.push(D.T(70, 138, 'The sign of A flips the min.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 172, 855, 172, 2.0), { stroke: D.INK, sw: 6 }));
+  const rows = zh ? [
+    [D.SUCCESS, '01', '好动作，推得太远', 'r = 1.5，A = +2：不裁剪 3，裁剪后 2.4', 'min(3, 2.4) = 2.4', '裁剪生效', D.TOOL],
+    [D.FAILURE, '02', '坏动作，推得太远', 'r = 1.5，A = -2：不裁剪 -3，裁剪后 -2.4', 'min(-3, -2.4) = -3', '裁剪救不了', D.FAILURE],
+    [D.SUCCESS, '03', '坏动作，推远了', 'r = 0.5，A = -2：不裁剪 -1，裁剪后 -1.6', 'min(-1, -1.6) = -1.6', '裁剪生效', D.TOOL],
+  ] : [
+    [D.SUCCESS, '01', 'Good action, pushed too far', 'r = 1.5, A = +2 · unclipped 3, clipped 2.4', 'min(3, 2.4) = 2.4', 'clip binds', D.TOOL],
+    [D.FAILURE, '02', 'Bad action, pushed too far', 'r = 1.5, A = -2 · unclipped -3, clipped -2.4', 'min(-3, -2.4) = -3', 'clip does NOT rescue', D.FAILURE],
+    [D.SUCCESS, '03', 'Bad action, pushed away', 'r = 0.5, A = -2 · unclipped -1, clipped -1.6', 'min(-1, -1.6) = -1.6', 'clip binds', D.TOOL],
+  ];
+  const y0 = 270, rh = 210;
+  for (let i = 0; i < rows.length; i++) {
+    const [color, num, label, detail, result, tag, tagColor] = rows[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    b.push(D.T(70, y + 52, num, 40, { weight: 700, fill: color }));
+    b.push(D.T(150, y + 52, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(150, y + 97, detail, 27));
+    b.push(D.T(150, y + 142, result, 30, { weight: 700 }));
+    b.push(D.T(860, y + 142, tag, 30, { weight: 700, fill: tagColor, anchor: 'end' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 950, 'min 取保守的那个，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1005, '负 A 会翻转比较。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'min picks the pessimistic one.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1005, 'A negative A reverses the comparison.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '替代目标' : 'Surrogate objective';
+  const desc = zh
+    ? '乘负优势翻转不等号，min 取保守目标。'
+    : 'Multiplication by negative advantage reverses inequalities; min chooses the pessimistic objective.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

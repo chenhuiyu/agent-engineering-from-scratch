@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-copy-cost — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-copy-cost: cumulative copies H(H−1)/2 vs retained events H.
+// Redraw of the v1.0 docs/diagrams/textbook/06-copy-cost.svg concept.
+// Values are exact (TEXTBOOK.md §9): at H = 20, H(H−1)/2 = 190 copies
+// to retain 20 events. Both curves are computed from the closed forms;
+// only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-copy-cost:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(70, 78, '复制是平方增长，留存只是线性', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '每步深拷贝整段历史，代价是平方增长', 28));
+  } else {
+    b.push(D.T(70, 78, 'Quadratic copying, linear storing', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Each step deep-copies the whole history', 28));
+  }
+  const x0 = 110, x1 = 860, yTop = 180, yBot = 590;
+  const X = (h) => x0 + (h / 20) * (x1 - x0);
+  const Y = (v) => yBot - (v / 200) * (yBot - yTop);
+  // faint horizontal gridlines at 50 / 100 / 150
+  for (const v of [50, 100, 150]) {
+    b.push(D.path(D.wline(R, x0, Y(v), x1, Y(v), 1.5), { stroke: '#8A94A6', sw: 2 }));
+  }
+  b.push(D.axes(R, x0, yBot, x1, yTop, {
+    xticks: [0, 5, 10, 15, 20].map((h) => ({ x: X(h), label: String(h) })),
+    yticks: [0, 50, 100, 150, 200].map((v) => ({ y: Y(v), label: String(v) })),
+  }));
+  b.push(D.T(120, 215, zh ? '累计复制次数' : 'Cumulative copies', 22, { fill: D.MUTED }));
+  b.push(D.T(485, 652, zh ? '步数 H' : 'Steps H', 24, { weight: 700, anchor: 'middle' }));
+  // copies curve: H(H-1)/2, exact integer points
+  const copyPts = [];
+  for (let h = 0; h <= 20; h++) copyPts.push([X(h), Y((h * (h - 1)) / 2)]);
+  b.push(D.curveLine(copyPts, { color: D.MODEL, sw: 7 }));
+  // stored line: H, exact
+  const storedPts = [];
+  for (let h = 0; h <= 20; h++) storedPts.push([X(h), Y(h)]);
+  b.push(D.curveLine(storedPts, { color: D.STATE, sw: 7 }));
+  const copyEndY = Y(190), storedEndY = Y(20);
+  b.push(`<circle cx="${X(20)}" cy="${copyEndY.toFixed(1)}" r="7" fill="${D.MODEL}"/>`);
+  b.push(`<circle cx="${X(20)}" cy="${storedEndY.toFixed(1)}" r="7" fill="${D.STATE}"/>`);
+  if (zh) {
+    b.push(D.T(855, copyEndY - 14, '复制 H(H−1)/2 = 190 次', 24, { weight: 700, fill: D.MODEL, anchor: 'end' }));
+    b.push(D.T(855, storedEndY - 14, '只留 H = 20 个事件', 24, { weight: 700, fill: D.STATE, anchor: 'end' }));
+    b.push(D.T(70, 706, '留 20 个事件，却复制了 190 次。', 28, { weight: 700 }));
+    b.push(D.T(70, 748, '解析值：每步追加一个事件，复制整段历史。', 22, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(855, copyEndY - 14, 'Copies: H(H−1)/2 = 190', 24, { weight: 700, fill: D.MODEL, anchor: 'end' }));
+    b.push(D.T(855, storedEndY - 14, 'Stored: H = 20', 24, { weight: 700, fill: D.STATE, anchor: 'end' }));
+    b.push(D.T(70, 706, '20 events kept, 190 copies made.', 28, { weight: 700 }));
+    b.push(D.T(70, 748, 'Analytical: one event appended per step, whole history copied.', 22, { fill: D.MUTED }));
+  }
+  const title = zh ? '复制是平方增长，留存只是线性' : 'Quadratic copying, linear storing';
+  const desc = zh
+    ? '解析值：每步追加一个事件并深拷贝整段历史，累计复制 H(H−1)/2 次；H = 20 时 190 次复制，只留下 20 个事件。'
+    : 'Analytical values: one event appended per step with the whole history deep-copied, H(H-1)/2 cumulative copies; at H = 20 that is 190 copies to retain 20 events.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-worked: the reimbursement -> refund alias (Fig 9.2).
+// Without the rewrite, "reimbursement status" overlaps no document,
+// so the tie-break returns a. With the rewrite it retrieves document c.
+// Values from research.py.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '用户说 reimbursement，手册写 refund。', 30));
+    b.push(D.T(70, 150, '一个同义词，修好一个查询。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'User: \u201creimbursement\u201d. Manual: \u201crefund\u201d.', 30));
+    b.push(D.T(70, 150, 'One synonym fixes one query.', 44, { weight: 700, fatten: true }));
+  }
+  const steps = zh ? [
+    [D.FAILURE, 'cross', '1. 查询 reimbursement', '0 个词重合，返回文档 a'],
+    [D.TOOL, 'notepad', '2. 改写为 refund', '别名：reimbursement \u2192 refund'],
+    [D.SUCCESS, 'check', '3. 取回文档 c', '\u201crefund processed after inspection\u201d'],
+  ] : [
+    [D.FAILURE, 'cross', '1. Query \u201creimbursement\u201d', '0 word overlap \u2014 retriever returns a'],
+    [D.TOOL, 'notepad', '2. Rewrite as \u201crefund\u201d', 'alias: reimbursement \u2192 refund'],
+    [D.SUCCESS, 'check', '3. Retrieve document c', '\u201crefund processed after inspection\u201d'],
+  ];
+  const y0 = 250, rh = 160;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'cross') {
+      b.push(D.crossMark(R, 136, cy, 96, D.FAILURE));
+    } else if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.path(D.wrect(R, 55, 898, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 830, '不改写：所有文档都是 0 分，按编号返回 a。', 27));
+    b.push(D.T(70, 960, '这是补丁，不是学会的检索。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.path(D.wrect(R, 55, 898, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 830, 'No rewrite: every doc scores 0,', 27));
+    b.push(D.T(70, 875, 'tie-break returns a, the lowest ID.', 27));
+    b.push(D.T(70, 960, 'A patch, not a learned retriever.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个同义词修好一个查询' : 'One synonym fixes one query';
+  const desc = zh
+    ? '手工别名把 reimbursement 映射到 refund；它不是训练出来的 embedding。别名只修好它写定的那个查询。'
+    : 'A handcrafted alias maps reimbursement to refund; it is not a trained embedding. The alias fixes exactly the query it was written for.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

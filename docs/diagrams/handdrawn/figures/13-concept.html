@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 13-concept: persist intent, execute effect, store receipt.
+// A local checkpoint cannot prove the external effect occurred.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '你点了支付，屏幕卡住了。', 30));
+    b.push(D.T(70, 138, '检查点证明不了', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '副作用真的发生了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'You press pay. The screen freezes.', 30));
+    b.push(D.T(70, 138, 'A checkpoint cannot prove', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'the effect happened.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  const steps = zh ? [
+    [D.STATE, 'notepad', '1. 持久化意图 k', '先写下来，再动手', '落盘'],
+    [D.TOOL, 'cube', '2. 执行副作用 k', '服务只执行一次', '一次'],
+    [D.SUCCESS, 'check', '3. 保存回执', '副作用发生的证据', '证据'],
+  ] : [
+    [D.STATE, 'notepad', '1. Persist intent k', 'write it down before the call', 'on disk'],
+    [D.TOOL, 'cube', '2. Execute effect k', 'the service applies it once', 'once'],
+    [D.SUCCESS, 'check', '3. Store receipt', 'proof the effect happened', 'proof'],
+  ];
+  const y0 = 270, rh = 150;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub, note] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else if (icon === 'cube') {
+      b.push(D.cube(R, 136, cy, 92, D.TOOL, 8));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+    b.push(D.T(860, y + 70, note, 27, { weight: 700, fill: color, anchor: 'end' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 850, '检查点只说本地跑完了，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, '只有回执能证明副作用发生了。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'A checkpoint says the run finished.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, 'Only a receipt says the effect happened.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '外部副作用次数' : 'External effect count';
+  const desc = zh
+    ? '本地检查点不能证明外部副作用发生。'
+    : 'A local checkpoint cannot prove the external effect occurred.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

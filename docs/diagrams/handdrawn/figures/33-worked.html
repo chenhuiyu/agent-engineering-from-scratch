@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-worked: the 100 tasks split into four groups. Numbers from
+// lessons/33-paired-evals/research.py (verified run) and the 2x2 table in
+// the text: 77 both succeed, 5 wins (new only), 3 losses (old only),
+// 15 both fail. Delta = (5 - 3) / 100 = 0.02.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(60, 78, '100 道题，分四组。', 30));
+    b.push(D.T(60, 138, '只有 8 道题说了算，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 190, '另外 92 道只是意见一致。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 78, '100 tasks, four groups.', 30));
+    b.push(D.T(60, 138, 'Only 8 tasks decide.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 190, 'The other 92 just agree.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 60, 222, 860, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  if (zh) {
+    b.push(D.T(240, 262, '新版对', 20, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(660, 262, '新版错', 20, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(240, 262, 'New correct', 20, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(660, 262, 'New wrong', 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  const boxes = zh ? [
+    [40, 280, D.PANEL, D.INK, '77', '都对'],
+    [460, 280, '#E1F4E6', D.SUCCESS, '5', '胜 · 只有新版对'],
+    [40, 450, '#FCE9EB', D.FAILURE, '3', '负 · 只有旧版对'],
+    [460, 450, '#FFFFFF', D.INK, '15', '都错'],
+  ] : [
+    [40, 280, D.PANEL, D.INK, '77', 'both succeed'],
+    [460, 280, '#E1F4E6', D.SUCCESS, '5', 'wins · new only'],
+    [40, 450, '#FCE9EB', D.FAILURE, '3', 'losses · old only'],
+    [460, 450, '#FFFFFF', D.INK, '15', 'both fail'],
+  ];
+  for (const [x, y, fill, numColor, num, label] of boxes) {
+    b.push(D.path(D.wrect(R, x, y, 400, 150, 16, 2.0), { fill, stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + 28, y + 68, num, 46, { weight: 700, fill: numColor }));
+    b.push(D.T(x + 28, y + 114, label, 27));
+  }
+  if (zh) {
+    b.push(D.T(60, 690, '旧版对：77 + 3 = 80 · 新版对：77 + 5 = 82', 27));
+    b.push(D.T(60, 780, 'Δ = (5 - 3) / 100 = 0.02', 40, { weight: 700, fatten: true }));
+    b.push(D.T(60, 900, '5 胜 3 负，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(60, 955, '均值藏起了 3 次退步。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 690, 'Old correct: 77 + 3 = 80 · New correct: 77 + 5 = 82', 27));
+    b.push(D.T(60, 780, 'Δ = (5 - 3) / 100 = 0.02', 40, { weight: 700, fatten: true }));
+    b.push(D.T(60, 900, '5 wins, 3 losses —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(60, 955, 'the average hides the regressions.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '准确率比例' : 'Accuracy fraction';
+  const desc = zh
+    ? '差值=(5-3)/100=.02，边际均值掩盖退步。'
+    : 'Delta=(5-3)/100=.02. Marginal averages conceal regressions.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

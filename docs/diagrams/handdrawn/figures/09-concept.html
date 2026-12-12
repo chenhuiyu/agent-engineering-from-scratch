@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-concept: the RAG pipeline in three steps (Fig 9.1).
+// Retrieve evidence, pack source spans, verify claims.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1030;
+  if (zh) {
+    b.push(D.T(70, 78, '\u201c退货期限是多久？\u201d', 30));
+    b.push(D.T(70, 150, '先找到证据，再凭证据回答。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, '\u201cHow long is the return window?\u201d', 30));
+    b.push(D.T(70, 150, 'Find it first. Then answer from it.', 44, { weight: 700, fatten: true }));
+  }
+  const steps = zh ? [
+    [D.STATE, 'question', '1. 检索证据', '取前 2 篇：A 和 B'],
+    [D.TOOL, 'cube', '2. 打包原文片段', '片段 + 来源编号'],
+    [D.SUCCESS, 'check', '3. 核验每条说法', '\u201c30 天\u201d在文档 A 里'],
+  ] : [
+    [D.STATE, 'question', '1. Retrieve evidence', 'top 2 docs: A + B'],
+    [D.TOOL, 'cube', '2. Pack source spans', 'span + source ID'],
+    [D.SUCCESS, 'check', '3. Verify claims', '\u201c30 days\u201d is in doc A'],
+  ];
+  const y0 = 250, rh = 150;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'question') {
+      b.push(D.path(D.wrect(R, 88, cy - 50, 96, 100, 14, 2.5), { stroke: D.INK, sw: 10 }));
+      b.push(D.T(136, cy + 18, '?', 52, { weight: 700, anchor: 'middle' }));
+    } else if (icon === 'cube') {
+      b.push(D.cube(R, 136, cy, 92, D.TOOL, 8));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.path(D.wrect(R, 55, 888, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 800, '文档编号全程跟着：分数 \u2192 片段 \u2192 引用。', 27));
+    b.push(D.T(70, 950, '检索和生成，各自都可能出错。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.path(D.wrect(R, 55, 888, 790, 110, 20, 3.0), { fill: D.PANEL }));
+    b.push(D.T(70, 800, 'Doc IDs travel the whole way:', 27));
+    b.push(D.T(70, 845, 'score \u2192 span \u2192 citation.', 27));
+    b.push(D.T(70, 950, 'Two jobs, two separate failures.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '检索、打包、核验' : 'Retrieve, pack, verify';
+  const desc = zh
+    ? '检索和生成可以各自失败。先检索证据、打包并标注来源，再用证据生成答案。'
+    : 'Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

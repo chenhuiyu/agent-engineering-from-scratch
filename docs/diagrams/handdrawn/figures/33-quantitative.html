@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-quantitative: old accuracy 0.80 vs new accuracy 0.82.
+// Data from lessons/33-paired-evals/research.py (verified run):
+// delta = 0.02, so new = 0.8 + 0.02 = 0.82. Bar tops are exact;
+// only the axes wobble.
+function bar(R, x, yTop, w, yBot, fill, stroke) {
+  const D = window.Doodle;
+  const j = () => R.uniform(-2, 2);
+  const d = `M ${x.toFixed(1)} ${yTop.toFixed(1)} L ${(x + w).toFixed(1)} ${yTop.toFixed(1)} ` +
+    `L ${(x + w + j()).toFixed(1)} ${yBot.toFixed(1)} L ${(x + j()).toFixed(1)} ${yBot.toFixed(1)} Z`;
+  return D.path(d, { fill, stroke, sw: 7 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(60, 78, '旧 0.80，新 0.82，差距就是差值。', 30));
+    b.push(D.T(60, 138, '两根柱子，一个小差距。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 78, 'Old 0.80, new 0.82. The gap is the delta.', 30));
+    b.push(D.T(60, 138, 'Two bars, one small gap.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 60, 172, 870, 172, 2.0), { stroke: D.INK, sw: 6 }));
+  // Chart: y 0..1, baseline y=760, 460 px per unit. Bars exact.
+  const x0 = 150, y0 = 760, unit = 460, x1 = 870;
+  const Y = (v) => y0 - v * unit;
+  b.push(D.path(D.wline(R, x0, y0, x1, y0, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, x0, y0, x0, 290, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    b.push(D.path(D.wline(R, x0 - 10, Y(v), x0, Y(v), 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x0 - 16, Y(v) + 7, String(v), 20, { fill: D.MUTED, anchor: 'end' }));
+  }
+  b.push(D.T(x0 + 6, 282, zh ? '准确率' : 'accuracy', 24, { fill: D.MUTED }));
+  // Old 0.80, new 0.82.
+  b.push(bar(R, 270, Y(0.8), 160, y0, D.PANEL, D.INK));
+  b.push(bar(R, 580, Y(0.82), 160, y0, '#F2EAFE', D.MODEL));
+  b.push(D.T(350, Y(0.8) - 14, '0.80', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(660, Y(0.82) - 14, '0.82', 33, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  // Delta bracket between the two bar tops.
+  b.push(D.path(D.wline(R, 430, 318, 580, 318, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 430, 318, 430, 330, 1.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 580, 318, 580, 330, 1.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(505, 300, 'Δ = 0.02', 27, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(350, 810, '旧准确率', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(660, 810, '新准确率', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(60, 880, '样例准确率，不代表显著性。', 24, { fill: D.MUTED }));
+    b.push(D.T(60, 980, '柱子藏起了胜负，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(60, 1035, '也藏起了区间。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(350, 810, 'Old accuracy', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(660, 810, 'New accuracy', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(60, 880, 'Fixture accuracies, not a significance claim.', 24, { fill: D.MUTED }));
+    b.push(D.T(60, 980, 'The bars hide the wins,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(60, 1035, 'the losses, and the interval.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '准确率比例' : 'Accuracy fraction';
+  const desc = zh
+    ? '样例准确率，不代表显著性。'
+    : 'Fixture accuracies, not a significance claim.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 02-worked: insert 5 after fetching [10,20]; offset repeats 20,
+// keyset misses late 5, snapshot keeps the original four.
+// Data: research.py collect() with page size 2.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-worked:' + locale);
+  const b = [];
+  const W = 900, H = 1000;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '列表是 [10, 20, 30, 40]，然后 5 插了进来。', 30));
+    b.push(D.T(70, 140, '一次插入，', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '三种结局。', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 242, '取完第一页 [10, 20] 后，5 插到最前面。', 27, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 72, 'The list is [10, 20, 30, 40]. Then 5 arrives.', 30));
+    b.push(D.T(70, 140, 'One insert.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Three stories.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 242, 'After the first page [10, 20], 5 is inserted at the front.', 27, { fill: D.MUTED }));
+  }
+  // One small number box.
+  function box(x, y, s, num, { fill = 'none', stroke = D.INK, color = D.INK } = {}) {
+    b.push(D.path(D.wrect(R, x, y, 64, 64, 12, 2.0), { fill, stroke, sw: 7 }));
+    b.push(D.T(x + 32, y + 42, num, 30, { weight: 700, fill: color, anchor: 'middle' }));
+  }
+  const rows = zh ? [
+    { label: '1. 偏移', color: D.FAILURE, nums: ['10', '20', '20', '30', '40'], dup: 2,
+      note: '20 读了两次，重复 1 条', noteColor: D.FAILURE },
+    { label: '2. 键集', color: D.BUDGET, nums: ['10', '20', '30', '40'], missed: true,
+      note: '5 在边界后面，漏了', noteColor: D.FAILURE },
+    { label: '3. 快照', color: D.SUCCESS, nums: ['10', '20', '30', '40'],
+      note: '原来的四条，一条不少', noteColor: D.SUCCESS },
+  ] : [
+    { label: '1. Offset', color: D.FAILURE, nums: ['10', '20', '20', '30', '40'], dup: 2,
+      note: '20 twice, 1 duplicate', noteColor: D.FAILURE },
+    { label: '2. Keyset', color: D.BUDGET, nums: ['10', '20', '30', '40'], missed: true,
+      note: '5 is behind the boundary', noteColor: D.FAILURE },
+    { label: '3. Snapshot', color: D.SUCCESS, nums: ['10', '20', '30', '40'],
+      note: 'the original four, exactly', noteColor: D.SUCCESS },
+  ];
+  const y0 = 290, rh = 180;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const y = y0 + i * rh;
+    b.push(D.miniArrow(R, 26, y + 28, row.color, 0.85));
+    b.push(D.T(70, y + 42, row.label, 33, { weight: 700, fill: row.color }));
+    let x = 70;
+    row.nums.forEach((n, j) => {
+      const isDup = row.dup === j;
+      box(x, y + 62, 0, n, isDup
+        ? { fill: '#FCE9EB', stroke: D.FAILURE, color: D.FAILURE }
+        : {});
+      x += 76;
+    });
+    if (row.missed) {
+      // Boundary line, then the late record 5, crossed out.
+      b.push(D.path(D.wline(R, x + 2, y + 62, x + 2, y + 126, 1.5), { stroke: D.FAILURE, sw: 5 }));
+      box(x + 16, y + 62, 0, '5', { fill: '#FCE9EB', stroke: D.FAILURE, color: D.FAILURE });
+      b.push(D.crossMark(R, x + 48, y + 94, 44, D.FAILURE, 8));
+      x += 92;
+    }
+    if (row.dup !== undefined) {
+      b.push(D.T(70 + 2 * 76 + 32, y + 52, 'x2', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    }
+    b.push(D.T(470, y + 104, row.note, 27, { weight: 700, fill: row.noteColor }));
+  }
+  b.push(D.path(D.wrect(R, 50, 850, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 905, '偏移会重复，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 955, '键集看不见边界后面。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 905, 'Offset repeats. Keyset is blind', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 955, 'behind its boundary.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '插入 5 之后，三种策略各读到了什么' : 'What each strategy collects after 5 is inserted';
+  const desc = zh
+    ? '取完 [10,20] 后插入 5：偏移读到 [10,20,20,30,40]，重复 1 条；键集和快照读到 [10,20,30,40]，都漏了 5。'
+    : 'Insert 5 after fetching [10,20]: offset collects [10,20,20,30,40] with 1 duplicate; keyset and snapshot collect [10,20,30,40] and both miss 5.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

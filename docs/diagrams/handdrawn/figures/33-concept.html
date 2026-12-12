@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-concept: freeze tasks, pair results, resample pairs.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '旧 80，新 82。更好了吗？别急。', 30));
+    b.push(D.T(70, 138, '同题配对，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '再数胜负。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Old 80, new 82. Better? Not so fast.', 30));
+    b.push(D.T(70, 138, 'Same tasks, paired.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'Then count wins and losses.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  const steps = zh ? [
+    [D.STATE, 'notepad', '1. 冻结题目', '同一份题单，两个版本都跑', '同一份题'],
+    [D.MODEL, 'pair', '2. 配对结果', '逐题比较，新旧一一对应', '逐题配对'],
+    [D.SUCCESS, 'check', '3. 重采样配对', '整对整对地抽，看差值晃多大', '抽 2,000 次'],
+  ] : [
+    [D.STATE, 'notepad', '1. Freeze tasks', 'one task list for both versions', 'same 100'],
+    [D.MODEL, 'pair', '2. Pair results', 'old and new, task by task', 'pairs, not totals'],
+    [D.SUCCESS, 'check', '3. Resample pairs', 'whole pairs, drawn again and again', '2,000 draws'],
+  ];
+  const y0 = 270, rh = 150;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub, note] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else if (icon === 'pair') {
+      b.push(D.path(D.wcircle(R, 112, cy, 44, 2.5), { stroke: color, sw: 9 }));
+      b.push(D.path(D.wcircle(R, 160, cy, 44, 2.5), { stroke: color, sw: 9 }));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+    b.push(D.T(860, y + 70, note, 27, { weight: 700, fill: color, anchor: 'end' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 850, '不在同题上比，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, '就等于没比。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'Compare on identical tasks,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, 'or do not compare at all.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '准确率比例' : 'Accuracy fraction';
+  const desc = zh
+    ? '配对评估保留同题结果的相关性。'
+    : 'Paired evaluation preserves correlation on identical tasks.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

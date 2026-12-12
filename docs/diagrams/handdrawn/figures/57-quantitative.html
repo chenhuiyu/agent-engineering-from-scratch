@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>57-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 57-quantitative: expected acceptance for the four drafts
+// (Figure 57.3). Values from research.py rows (expected_accept), exact:
+// q = [0.8, 0.2] → 1, q = [0.5, 0.5] → 0.7, q = [0.2, 0.8] → 0.4,
+// q = [0, 1] → 0.2. Observed over 20,000 trials each: 1.000, 0.69635,
+// 0.3978, 0.19735. α = Σ min(p, q) = 1 − TV(p, q).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('57-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1030;
+  if (zh) {
+    b.push(D.T(70, 78, '四个草稿，同一个目标 p = [0.8, 0.2]。', 30));
+    b.push(D.T(70, 150, 'α = 1 − TV(p, q)', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 196, '草稿越差，接受率越低', 28));
+  } else {
+    b.push(D.T(70, 78, 'Four drafts, one target p = [0.8, 0.2].', 30));
+    b.push(D.T(70, 150, 'α = 1 − TV(p, q)', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 196, 'the worse the draft, the lower the bar', 28));
+  }
+  const x0 = 120, y0 = 760, x1 = 860, y1 = 300;
+  const Y = (v) => y0 - v * 460;
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: Y(v), label: String(v) })),
+  }));
+  b.push(D.T(x0, 275, zh ? '期望接受率 α' : 'Expected acceptance α', 24, { fill: D.MUTED }));
+  const bars = [
+    [145, 1, '1', 'q₀ = 0.8', 'q = [0.8, 0.2]'],
+    [325, 0.7, '0.7', 'q₀ = 0.5', 'q = [0.5, 0.5]'],
+    [505, 0.4, '0.4', 'q₀ = 0.2', 'q = [0.2, 0.8]'],
+    [685, 0.2, '0.2', 'q₀ = 0', 'q = [0, 1]'],
+  ];
+  for (const [x, v, val, q0, qv] of bars) {
+    b.push(D.path(D.wrect(R, x, Y(v), 130, y0 - Y(v), 12, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+    // The first bar reaches the top of the axis, so its value goes inside.
+    const vy = v === 1 ? Y(v) + 42 : Y(v) - 20;
+    b.push(D.T(x + 65, vy, val, 34, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+    b.push(D.T(x + 65, 800, q0, 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(x + 65, 830, qv, 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 880, '实测，每种 20,000 次：1.000 · 0.696 · 0.398 · 0.197', 22, { fill: D.MUTED }));
+    b.push(D.T(70, 960, '接受率是概率，不是加速比。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Observed, 20,000 trials each: 1.000 · 0.696 · 0.398 · 0.197', 22, { fill: D.MUTED }));
+    b.push(D.T(70, 960, 'Acceptance is a probability — not a speedup.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '理论接受率' : 'Theoretical acceptance';
+  const desc = zh
+    ? '接受率等于 sum min(p,q) = 1 − TV，不是硬件加速。'
+    : 'Acceptance equals sum min(p,q) = 1 − TV, not hardware speedup.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

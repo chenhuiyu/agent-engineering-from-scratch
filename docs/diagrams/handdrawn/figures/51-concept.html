@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>51-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 51-concept: group-relative advantage pipeline (Figure 51.1).
+// Formulas match TEXTBOOK.md §2: μ = group mean, σ = group standard
+// deviation (population, divide by G), Aᵢ = (rᵢ − μ) / (σ + ε).
+function star(R, cx, cy, rO, rI) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = (i % 2 === 0 ? rO : rI) + R.uniform(-2, 2);
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('51-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '四个答案，同一道题。', 30));
+    b.push(D.T(70, 150, '一组答案，自己当裁判。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four answers, one prompt.', 30));
+    b.push(D.T(70, 150, 'The group is its own baseline.', 44, { weight: 700, fatten: true }));
+  }
+  const rows = zh ? [
+    [D.STATE, 'cards', '1. 采样 G 个回答', '同一提示，G 个完整回答'],
+    [D.TOOL, 'musigma', '2. 算均值 μ 与标准差 σ', 'μ 是 rᵢ 的均值 · σ 是 rᵢ 的离散程度'],
+    [D.MODEL, 'star', '3. 归一化优势', 'Aᵢ = (rᵢ − μ) / (σ + ε)'],
+  ] : [
+    [D.STATE, 'cards', '1. Sample G responses', 'G completions, same prompt'],
+    [D.TOOL, 'musigma', '2. Compute μ and σ', 'μ = average of rᵢ · σ = spread of rᵢ'],
+    [D.MODEL, 'star', '3. Normalize the advantage', 'Aᵢ = (rᵢ − μ) / (σ + ε)'],
+  ];
+  const y0 = 260, rh = 210;
+  for (let i = 0; i < rows.length; i++) {
+    const [color, icon, label, sub] = rows[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'cards') {
+      b.push(D.path(D.wrect(R, 88, cy - 50, 150, 100, 14, 2.5), { stroke: D.INK, sw: 8 }));
+      b.push(D.T(163, cy + 9, 'r₁ r₂ r₃ r₄', 24, { anchor: 'middle' }));
+    } else if (icon === 'musigma') {
+      b.push(D.path(D.wcircle(R, 163, cy, 52, 3.0), { stroke: D.INK, sw: 8 }));
+      b.push(D.T(163, cy + 12, 'μ σ', 34, { weight: 700, anchor: 'middle' }));
+    } else {
+      b.push(D.path(star(R, 163, cy, 56, 26), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+    }
+    b.push(D.T(265, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(265, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.T(70, 920, '不用裁判模型，组内自己比。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'No critic. The group judges itself.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '组相对优势流程' : 'Group-relative advantage pipeline';
+  const desc = zh
+    ? '采样 G 个回答，算组均值 μ 与标准差 σ，把每个奖励归一化为优势 Aᵢ。'
+    : 'Sample G responses, compute the group mean μ and standard deviation σ, normalize each reward into an advantage Aᵢ.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

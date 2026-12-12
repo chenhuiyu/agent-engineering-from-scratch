@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-quantitative: all-evidence coverage (Fig 9.3).
+// Values from research.py: no rewrite 0.5, rewrite k=1 0.75, rewrite k=2 1.0.
+// (Mean recall 0.625 / 0.875 / 1.0.) Data points stay exact; only axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '四个合成查询，一个改写开关。', 30));
+    b.push(D.T(70, 150, '覆盖率：0.5 \u2192 0.75 \u2192 1.0', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four synthetic queries, one rewrite switch.', 30));
+    b.push(D.T(70, 150, 'Coverage: 0.5 \u2192 0.75 \u2192 1.0', 44, { weight: 700, fatten: true }));
+  }
+  // Chart: x-axis y=860, y-axis x=130, top y=340; coverage 1.0 -> 520 px.
+  const x0 = 130, y0 = 860;
+  const yOf = (v) => y0 - v * 520;
+  b.push(D.T(70, 310, zh ? '全证据覆盖率' : 'All-evidence fraction', 24, { fill: D.MUTED }));
+  b.push(D.axes(R, x0, y0, 830, 340, {
+    xticks: [
+      { x: 235, label: zh ? '不改写' : 'no rewrite' },
+      { x: 450, label: zh ? '改写，k=1' : 'rewrite, k=1' },
+      { x: 665, label: zh ? '改写，k=2' : 'rewrite, k=2' },
+    ],
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: yOf(v), label: String(v) })),
+  }));
+  // Bars: 0.5 -> h 260 top 600; 0.75 -> h 390 top 470; 1.0 -> h 520 top 340.
+  b.push(D.path(D.wrect(R, 170, yOf(0.5), 130, 0.5 * 520, 10, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 385, yOf(0.75), 130, 0.75 * 520, 10, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 600, yOf(1.0), 130, 1.0 * 520, 10, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 7 }));
+  b.push(D.T(235, yOf(0.5) - 18, '0.5', 34, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(450, yOf(0.75) - 18, '0.75', 34, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(665, yOf(1.0) - 18, '1.0', 34, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  if (zh) {
+    b.push(D.T(70, 960, '那个要两个事实的查询，必须 k = 2，k = 1 永远盖不住。', 27));
+    b.push(D.T(70, 1040, '先改写，再加 k。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, 'The two-fact query needs k = 2 \u2014 k = 1 can never cover it.', 27));
+    b.push(D.T(70, 1040, 'Rewrite first, then raise k.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '全证据覆盖率' : 'All-evidence fraction';
+  const desc = zh
+    ? '四个合成查询；一个需要两个来源，所以 k=1 盖不住全部事实。不改写覆盖率 0.5，改写后 k=1 时 0.75，k=2 时 1.0。'
+    : 'Four synthetic queries; one requires two sources, so k=1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k=1, and 1.0 with the rewrite at k=2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -18,11 +18,14 @@
   ],
   "08-context-engineering": [
     "08-concept",
+    "08-budget",
     "08-worked",
     "08-quantitative"
   ],
   "09-rag-retrieval": [
+    "09-evidence",
     "09-concept",
+    "09-cosine",
     "09-worked",
     "09-quantitative"
   ],

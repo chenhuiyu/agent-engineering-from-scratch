@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 10-quantitative: fixture accuracy on five deterministic queries
+// (research.py experiment): latest only 0.8, scoped 1.0.
+// Data points stay exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-quantitative:' + locale);
+  const b = [];
+  const W = 900, H = 1010;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '五个查询，两种策略，一次泄漏。', 30));
+    b.push(D.T(70, 140, '只看最新：0.8。', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '按范围：1.0。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Five queries. Two policies. One leak.', 30));
+    b.push(D.T(70, 140, 'Latest: 0.8.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Scoped: 1.0.', 46, { weight: 700, fatten: true }));
+  }
+  const x0 = 130, y0 = 720, y1 = 300, x1 = 870;
+  const scale = (y0 - y1) / 1;
+  const yOf = (v) => y0 - v * scale;
+  b.push(D.T(70, 240, zh ? '样例准确率' : 'Fixture accuracy', 22, { fill: D.MUTED }));
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: yOf(v), label: String(v) })),
+  }));
+  const bars = zh ? [
+    { cx: 300, v: 0.8, label: '仅最新记录', val: '0.8', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 620, v: 1, label: '按作用域', val: '1.0', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ] : [
+    { cx: 300, v: 0.8, label: 'Latest only', val: '0.8', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 620, v: 1, label: 'Scoped', val: '1.0', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ];
+  for (const bar of bars) {
+    const top = yOf(bar.v);
+    const h = Math.max(y0 - top, 10);
+    b.push(D.path(D.wrect(R, bar.cx - 75, y0 - h, 150, h, 10, 2.0), { fill: bar.fill, stroke: bar.stroke, sw: 7 }));
+    b.push(D.T(bar.cx, top - 22, bar.val, 40, { weight: 700, fill: bar.valColor, anchor: 'middle' }));
+    b.push(D.T(bar.cx, y0 + 45, bar.label, 27, { anchor: 'middle' }));
+  }
+  b.push(D.T(70, 825, zh ? '唯一的错误：s1 的覆盖漏进了 s2。' : 'The single error: the s1 override leaked into s2.', 22, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 50, 860, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 915, '新近不等于范围。', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 965, '最新的事实，也可能是错的。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 915, 'Recency is not scope.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 965, 'The newest fact can be the wrong fact.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两种策略的样例准确率' : 'Fixture accuracy for two memory policies';
+  const desc = zh
+    ? '五个确定性查询的准确率：只看最新 0.8，按范围 1.0。唯一的错误是会话覆盖漏进新会话。'
+    : 'Accuracy on five deterministic queries: latest only 0.8, scoped 1.0. The single error is the session override leaking into a new session.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

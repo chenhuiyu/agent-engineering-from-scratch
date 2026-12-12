@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 13-quantitative: effect counts after a crash between effect and
+// acknowledgment. Data from lessons/13-harness/research.py (verified run):
+//   new_key after_effect -> effect_count 2; same_key after_effect -> 1.
+//   All other crash points give 1 for both policies.
+// Bar tops are exact; only the axes wobble.
+function bar(R, x, yTop, w, yBot, fill, stroke) {
+  const D = window.Doodle;
+  const j = () => R.uniform(-2, 2);
+  const d = `M ${x.toFixed(1)} ${yTop.toFixed(1)} L ${(x + w).toFixed(1)} ${yTop.toFixed(1)} ` +
+    `L ${(x + w + j()).toFixed(1)} ${yBot.toFixed(1)} L ${(x + j()).toFixed(1)} ${yBot.toFixed(1)} Z`;
+  return D.path(d, { fill, stroke, sw: 7 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1110;
+  if (zh) {
+    b.push(D.T(60, 78, '在副作用与确认之间崩溃。', 30));
+    b.push(D.T(60, 138, '新键扣两次，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 190, '同键只扣一次。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 78, 'Crash between effect and acknowledgment.', 30));
+    b.push(D.T(60, 138, 'New key charges twice.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 190, 'Same key charges once.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 60, 222, 870, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // Chart: y 0..2, baseline y=780, 230 px per unit. Bars exact.
+  const x0 = 150, y0 = 780, unit = 230, x1 = 870;
+  const Y = (v) => y0 - v * unit;
+  b.push(D.path(D.wline(R, x0, y0, x1, y0, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, x0, y0, x0, 300, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const v of [0, 0.5, 1, 1.5, 2]) {
+    b.push(D.path(D.wline(R, x0 - 10, Y(v), x0, Y(v), 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x0 - 16, Y(v) + 7, String(v), 20, { fill: D.MUTED, anchor: 'end' }));
+  }
+  b.push(D.T(x0 + 6, 292, zh ? '副作用次数' : 'effect count', 24, { fill: D.MUTED }));
+  // New key: 2. Same key: 1.
+  b.push(bar(R, 250, Y(2), 160, y0, '#FCE9EB', D.FAILURE));
+  b.push(bar(R, 560, Y(1), 160, y0, '#E1F4E6', D.SUCCESS));
+  b.push(D.T(330, Y(2) - 14, '2', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(640, Y(1) - 14, '1', 44, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(330, 830, '新键', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(330, 866, 'k-retry', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(640, 830, '同键', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(640, 866, '同一个 k', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(60, 930, '假服务计数，不是真实支付。', 24, { fill: D.MUTED }));
+    b.push(D.T(60, 990, '每次重试换新 ID，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(60, 1045, '就是一次新操作。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(330, 830, 'New key', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(330, 866, 'k-retry', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(640, 830, 'Same key', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(640, 866, 'same k', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(60, 930, 'Fake service counts; no real payments.', 24, { fill: D.MUTED }));
+    b.push(D.T(60, 990, 'A fresh ID per attempt', 32, { weight: 700, fatten: true }));
+    b.push(D.T(60, 1045, 'is a new operation.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '外部副作用次数' : 'External effect count';
+  const desc = zh
+    ? '效果后确认前崩溃的假服务计数，非真实支付。'
+    : 'Fake service counts after a crash between effect and acknowledgment; no real payments.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

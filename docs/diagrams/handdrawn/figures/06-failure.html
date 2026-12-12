@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-failure — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-failure: same observation sequence, two detectors disagree.
+// Ported 1:1 from the approved Python sample
+// (~/workspace/your_files/handdrawn-samples/build_handdrawn.py, fig_failure_zh).
+// The sentence below is the corrected wording (sample PNG is authoritative):
+// "只看动作名，轮询两次就停——明明第三次就就绪了。"
+// Accents: FAILURE red for the false early stop, SUCCESS green for the
+// correct stop. No bright blue; panels stay light blue #DCE9FF.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-failure:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = zh ? 1260 : 1280;
+  if (zh) {
+    b.push(D.T(70, 78, '重复调同一个工具，', 30));
+    b.push(D.T(70, 122, '就是卡死了吗？', 30));
+    b.push(D.T(480, 78, '不一定，', 36, { weight: 700, fatten: true }));
+    b.push(D.T(480, 126, '得看观察变没变。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Calling the same tool', 30));
+    b.push(D.T(70, 122, 'over and over — stuck?', 30));
+    b.push(D.T(480, 78, 'Not necessarily,', 36, { weight: 700, fatten: true }));
+    b.push(D.T(480, 126, 'watch what changed.', 36, { weight: 700, fatten: true }));
+  }
+  b.push(D.stick(R, 230, 300, 72, { expr: 'surprised', tie: D.INK }));
+  b.push(D.stick(R, 670, 300, 72, { expr: 'unimpressed', tie: D.INK }));
+  if (zh) {
+    b.push(D.T(70, 540, '只看动作名，轮询两次就停——明明第三次就就绪了。', 30));
+    b.push(D.T(70, 584, '看动作加观察，才分得清真卡死和假卡死。', 30));
+  } else {
+    b.push(D.T(70, 540, 'It stops after two polls — the third would be ready.', 28));
+    b.push(D.T(70, 584, 'Only action + observation tells them apart.', 28));
+  }
+  // --- left panel: action-only detector, false stop
+  b.push(D.path(D.wrect(R, 55, 620, 380, 360, 20, 3.0), { fill: D.PANEL, stroke: null }));
+  const leftRows = zh
+    ? ['轮询 1 → 等待', '轮询 2 → 等待']
+    : ['Poll 1 → pending', 'Poll 2 → pending'];
+  for (let i = 0; i < leftRows.length; i++) {
+    b.push(D.T(85, 682 + i * 40, leftRows[i], 23));
+  }
+  b.push(D.T(85, 762, zh ? '轮询 3 → 就绪' : 'Poll 3 → ready', 23, { fill: '#8A94A6' }));
+  b.push(D.arrow(R, 245, 800, 245, 872, { color: D.STEEL, sw: 9, head: 30 }));
+  b.push(D.crossMark(R, 245, 922, 52, D.FAILURE, 11));
+  if (zh) {
+    b.push(D.T(245, 988, '停早了', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(245, 1030, '只看动作名', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(245, 1072, '第三次明明就绪了，却没等到', 22, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(245, 988, 'Stopped too soon', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(245, 1030, 'Action name only', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(245, 1060, 'The third poll was ready —', 22, { anchor: 'middle' }));
+    b.push(D.T(245, 1088, 'but it never waited.', 22, { anchor: 'middle' }));
+  }
+  // --- right panel: progress-aware detector, correct stop
+  b.push(D.path(D.wrect(R, 465, 620, 380, 360, 20, 3.0), { fill: D.PANEL, stroke: null }));
+  const rightRows = zh
+    ? ['轮询 1 → 等待', '轮询 2 → 等待', '轮询 3 → 就绪']
+    : ['Poll 1 → pending', 'Poll 2 → pending', 'Poll 3 → ready'];
+  for (let i = 0; i < rightRows.length; i++) {
+    b.push(D.T(495, 682 + i * 40, rightRows[i], 23));
+  }
+  b.push(D.spiral(R, 655, 868, 82, { turns: 2.0, color: D.SUCCESS, sw: 9 }));
+  if (zh) {
+    b.push(D.T(655, 988, '✓ 就绪了', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(655, 1030, '看动作 + 观察', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(655, 1072, '三次一模一样，才停', 22, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(655, 988, '✓ Ready', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(655, 1030, 'Action + observation', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(655, 1072, 'Stop only after three identical', 22, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1168, '进展检测是启发式，不是证明；', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1218, '硬预算还是要有。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1196, 'A progress detector is a heuristic,', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1246, 'not a proof — keep a hard budget.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '重复动作不一定是卡死' : 'Repeating an action is not proof of a stall';
+  const desc = zh
+    ? '同一串观察，两种检测器给出不同结论：只看动作名会停早，看动作加观察才分得清。'
+    : 'Same observation sequence, two detectors disagree: action name alone stops too soon, action plus observation tells them apart.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

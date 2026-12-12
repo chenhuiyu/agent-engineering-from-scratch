@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>49-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 49-concept: old action probability -> ratio r -> clipped surrogate.
+// Symbols match the prose LaTeX: pi_old, pi_new, r, A, eps, L CLIP.
+// No half-LaTeX in the drawing: pi_old / pi_new are plain-text identifiers.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('49-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '一次更新就把聊天机器人搞坏了，步子太大了。', 30));
+    b.push(D.T(70, 138, '旧概率、新概率，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '再裁剪比率。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One update broke the chatbot. The step was too big.', 30));
+    b.push(D.T(70, 138, 'Old odds, new odds,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'then clip the ratio.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  const steps = zh ? [
+    [D.MODEL, 'brain', '1. 旧动作概率', 'π_old(a)——冻结的旧策略', '已冻结'],
+    [D.STATE, 'r', '2. 计算比率 r', 'r = π_new(a) / π_old(a)', '移动了多远'],
+    [D.TOOL, 'cube', '3. 裁剪替代目标', '取 min(rA, clip(r, 0.8, 1.2) × A)', '取保守值'],
+  ] : [
+    [D.MODEL, 'brain', '1. Old action probability', 'π_old(a) — the frozen copy', 'frozen'],
+    [D.STATE, 'r', '2. Compute ratio r', 'r = π_new(a) / π_old(a)', 'how far it moved'],
+    [D.TOOL, 'cube', '3. Clip surrogate', 'min(rA, clip(r, 0.8, 1.2) × A)', 'pessimistic'],
+  ];
+  const y0 = 270, rh = 150;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub, note] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'brain') {
+      b.push(D.brainFace(R, 136, cy, 96, 'calm'));
+    } else if (icon === 'r') {
+      b.push(D.path(D.wcircle(R, 136, cy, 48, 2.5), { stroke: color, sw: 9 }));
+      b.push(D.T(136, cy + 15, 'r', 42, { weight: 700, fill: color, anchor: 'middle' }));
+    } else {
+      b.push(D.cube(R, 136, cy, 92, D.TOOL, 8));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+    b.push(D.T(860, y + 70, note, 27, { weight: 700, fill: color, anchor: 'end' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 850, '拴住的是激励，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, '不是参数。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'A leash on the incentive,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 905, 'not a fence on the weights.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '替代目标' : 'Surrogate objective';
+  const desc = zh
+    ? '裁剪改变激励而非参数硬约束。'
+    : 'Clipping changes the incentive, not a hard parameter constraint.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

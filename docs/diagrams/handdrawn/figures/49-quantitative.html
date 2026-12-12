@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>49-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 49-quantitative: clipped surrogate objective against the ratio r,
+// for A = +1 and A = -1, eps = 0.2. Values from
+// lessons/49-ppo-objective/research.py (verified run):
+//   objective(r, a, eps) = min(r*a, clip(r, 1-eps, 1+eps)*a)
+//   r = 0.1..2.0 step 0.1; A = +1 rises 1:1 to 1.2, then flat at 1.2;
+//   A = -1 flat at -0.8 until r = 0.8, then falls 1:1 to -2.0.
+// Curve points are exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('49-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 78, 'eps = 0.2，A = +1 和 A = -1，r 从 0.1 到 2.0。', 30));
+    b.push(D.T(70, 138, '两条曲线，一根绳子。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'eps = 0.2. A = +1 and A = -1. r = 0.1 to 2.0.', 30));
+    b.push(D.T(70, 138, 'Two curves, one leash.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 172, 870, 172, 2.0), { stroke: D.INK, sw: 6 }));
+  // Plot: r 0..2 -> x 150..850 (350 px per unit); value -2..2 -> y 960..280.
+  const X = (r) => 150 + r * 350;
+  const Y = (v) => 620 - v * 170;
+  // Axes: x-axis is the value-0 line; y-axis spans the full value range.
+  b.push(D.path(D.wline(R, 150, 620, 860, 620, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 150, 280, 150, 980, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const r of [0, 0.5, 1, 1.5, 2]) {
+    b.push(D.path(D.wline(R, X(r), 620, X(r), 630, 1.0), { stroke: D.INK, sw: 5 }));
+    if (r === 0) {
+      b.push(D.T(X(r) + 10, 654, '0', 20, { fill: D.MUTED, anchor: 'start' }));
+    } else {
+      b.push(D.T(X(r), 654, String(r), 20, { fill: D.MUTED, anchor: 'middle' }));
+    }
+  }
+  for (const v of [-2, -1, 0, 1, 2]) {
+    b.push(D.path(D.wline(R, 140, Y(v), 150, Y(v), 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(134, Y(v) + 7, String(v), 20, { fill: D.MUTED, anchor: 'end' }));
+  }
+  b.push(D.T(156, 256, zh ? '替代目标' : 'objective', 24, { fill: D.MUTED }));
+  b.push(D.T(878, 655, 'r', 27, { weight: 700, anchor: 'middle' }));
+  // Exact curve points from research.py.
+  const pos = [], neg = [];
+  for (let i = 1; i <= 20; i++) {
+    const r = i / 10;
+    pos.push([X(r), Y(Math.min(r, 1.2))]);
+    neg.push([X(r), Y(r < 0.8 ? -0.8 : -r)]);
+  }
+  b.push(D.curveLine(pos, { color: D.MODEL, sw: 8 }));
+  b.push(D.curveLine(neg, { color: D.TOOL, sw: 8 }));
+  // Clip points: (r=1.2, 1.2) and (r=0.8, -0.8).
+  b.push(`<circle cx="${X(1.2)}" cy="${Y(1.2)}" r="9" fill="${D.INK}"/>`);
+  b.push(`<circle cx="${X(0.8)}" cy="${Y(-0.8)}" r="9" fill="${D.INK}"/>`);
+  if (zh) {
+    b.push(D.T(690, 382, 'A = +1，r = 1.2 后变平', 27, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+    b.push(D.T(350, 725, 'A = -1，r = 0.8 前变平', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+    b.push(D.T(70, 1060, '绳子只拽对的方向，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1115, '错的方向没人拦。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(690, 382, 'A = +1, flat after r = 1.2', 27, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+    b.push(D.T(350, 725, 'A = -1, flat to r = 0.8', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+    b.push(D.T(70, 1060, 'The leash pulls only on', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1115, 'the side going the right way.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '替代目标' : 'Surrogate objective';
+  const desc = zh
+    ? 'eps=.2、A=±1 的解析曲线，非训练实验。'
+    : 'Analytic curves for eps=.2 and A=±1; not a training experiment.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

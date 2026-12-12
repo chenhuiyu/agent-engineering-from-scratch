@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>54-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 54-concept: online softmax in three steps (Figure 54.1).
+// State names match TEXTBOOK.md §5 (block merge): (m, l, u) — m is the
+// block maximum, l the running sum, u the running numerator; output = u / l.
+// The rescale factor exp(m − m′) re-expresses old sums on the new scale.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('54-concept:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '分数一个一个来。', 30));
+    b.push(D.T(70, 140, '只留 (m, l, u)——', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '修，不重算。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Scores arrive one at a time.', 30));
+    b.push(D.T(70, 140, 'Keep (m, l, u) —', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, "repair, don't restart.", 44, { weight: 700, fatten: true }));
+  }
+  const y0 = 260, rh = 210;
+  // Row 1 — find the block maximum: three bars, tallest marked m.
+  let y = y0, cy = y + 55;
+  b.push(D.miniArrow(R, 26, cy - 8, D.STATE, 0.85));
+  const bars = [[100, 40, false], [150, 65, false], [200, 95, true]];
+  for (const [x, h, tall] of bars) {
+    b.push(D.path(D.wrect(R, x, cy + 50 - h, 36, h, 8, 2.0),
+      { fill: tall ? '#DCE9FF' : 'none', stroke: D.INK, sw: 7 }));
+  }
+  b.push(D.T(218, cy - 62, 'm', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '1. 求块最大值' : '1. Find the block maximum', 33, { weight: 700, fill: D.STATE }));
+  b.push(D.T(330, y + 92, 'm = max sⱼ', 27));
+  // Row 2 — rescale the old sums.
+  y = y0 + rh; cy = y + 55;
+  b.push(D.miniArrow(R, 26, cy - 8, D.TOOL, 0.85));
+  b.push(D.path(D.wrect(R, 88, cy - 50, 212, 100, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy + 9, '× exp(m − m′)', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '2. 把旧求和缩放到新尺度' : '2. Rescale the old sums', 33, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(330, y + 92, 'l′ = l · exp(m − m′)', 27));
+  b.push(D.T(330, y + 132, 'u′ = u · exp(m − m′)', 27));
+  // Row 3 — merge and divide.
+  y = y0 + 2 * rh; cy = y + 55;
+  b.push(D.miniArrow(R, 26, cy - 8, D.MODEL, 0.85));
+  b.push(D.path(D.wcircle(R, 194, cy, 58, 3.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy + 9, '(m, l, u)', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '3. 合并再相除' : '3. Merge and divide', 33, { weight: 700, fill: D.MODEL }));
+  b.push(D.T(330, y + 92, zh ? '输出 = u / l' : 'output = u / l', 27));
+  if (zh) {
+    b.push(D.T(70, 920, '每个 exp( ) 里的数都不超过 0，永远不溢出。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Every exp( ) argument stays ≤ 0. No overflow, ever.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '在线 softmax：三步' : 'Online softmax: three steps';
+  const desc = zh
+    ? '求块最大值，把旧求和缩放到新尺度，再合并相除。'
+    : 'Find the block maximum, rescale the old sums onto the new scale, then merge and divide.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

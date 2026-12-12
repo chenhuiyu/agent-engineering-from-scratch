@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>54-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 54-worked: scores [1000, 999], values [2, 4] (Figure 54.2).
+// Numbers match TEXTBOOK.md §3 exactly: m = 1000, z = 1 + exp(−1) = 1.3679,
+// w₁ = 1/1.3679 ≈ 0.731, w₂ ≈ 0.269, o = 0.731×2 + 0.269×4 ≈ 2.538.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('54-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '两个分数，手算一遍。', 30));
+    b.push(D.T(70, 140, '1000 和 999——', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '算出来还不爆炸。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Two scores, worked by hand.', 30));
+    b.push(D.T(70, 140, '1000 and 999 —', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'without exploding.', 44, { weight: 700, fatten: true }));
+  }
+  const y0 = 250, rh = 225;
+  // Row 1 — the scores, two near-equal bars.
+  let y = y0, cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.STATE, 0.85));
+  for (const x of [110, 200]) {
+    b.push(D.path(D.wrect(R, x, cy - 45, 60, 90, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  }
+  b.push(D.T(140, cy - 62, '1000', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(230, cy - 62, '999', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 296, cy - 42, 40, D.FAILURE, 9));
+  b.push(D.T(330, y + 48, zh ? '1. 分数 1000 和 999' : '1. Scores 1000 and 999', 33, { weight: 700, fill: D.STATE }));
+  b.push(D.T(330, y + 92, zh ? 'exp(1000) 会溢出，别直接算' : "exp(1000) overflows — don't do that", 27));
+  // Row 2 — shift by the maximum.
+  y = y0 + rh; cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.TOOL, 0.85));
+  b.push(D.path(D.wrect(R, 88, cy - 60, 212, 120, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy - 16, '0, −1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(194, cy + 16, 'exp(0) = 1', 22, { anchor: 'middle' }));
+  b.push(D.T(194, cy + 46, 'exp(−1) ≈ 0.3679', 22, { anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '2. 减去最大值' : '2. Shift by the maximum', 33, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(330, y + 92, 'm = 1000', 27));
+  b.push(D.T(330, y + 132, 'z = 1 + 0.3679 = 1.3679', 27));
+  // Row 3 — weighted average.
+  y = y0 + 2 * rh; cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.MODEL, 0.85));
+  b.push(D.path(D.wrect(R, 88, cy - 60, 212, 120, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy - 16, 'o ≈ 2.538', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(194, cy + 16, 'w₁ ≈ 0.731', 22, { anchor: 'middle' }));
+  b.push(D.T(194, cy + 46, 'w₂ ≈ 0.269', 22, { anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '3. 加权平均' : '3. Weighted average', 33, { weight: 700, fill: D.MODEL }));
+  b.push(D.T(330, y + 92, 'o = w₁v₁ + w₂v₂', 27));
+  b.push(D.T(330, y + 132, '0.731 × 2 + 0.269 × 4 ≈ 2.538', 27));
+  if (zh) {
+    b.push(D.T(70, 950, '结果离 2 更近——分数高的权重更大。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'Closer to 2 than to 4 — the higher score wins.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '算例：分数 1000 和 999' : 'Worked example: scores 1000 and 999';
+  const desc = zh
+    ? '平移为 0 和 −1，权重 1 与 exp(−1)，输出 2.538。'
+    : 'Shifted to 0 and −1, weights 1 and exp(−1), output 2.538.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

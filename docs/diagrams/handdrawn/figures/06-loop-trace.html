@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-loop-trace — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-loop-trace: six-step order lookup trace (ref-1 layout).
+// Ported 1:1 from the approved Python sample
+// (~/workspace/your_files/handdrawn-samples/build_handdrawn.py, fig_loop_trace_*).
+// Accent colours follow the semantic roles: task/observation teal,
+// model purple, tool deep blue, finish green. No bright blue.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-loop-trace:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = zh ? 1160 : 1210;
+  if (zh) {
+    b.push(D.T(70, 78, '一个订单查询，是怎么走完 agent loop 的？', 30));
+    b.push(D.T(70, 148, '六步，两次决策，一次工具调用', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One order lookup, through the agent loop.', 30));
+    b.push(D.T(70, 138, 'Six steps, two decisions,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'one tool call', 44, { weight: 700, fatten: true }));
+  }
+  const steps = zh ? [
+    [D.STATE, 'question', '1. 当前任务', '查询订单 A100'],
+    [D.MODEL, 'brain', '2. 模型决策', '查 lookup(A100)'],
+    [D.TOOL, 'cube', '3. 工具执行', '结果：已发货'],
+    [D.STATE, 'notepad', '4. 记录观察', '追加到历史'],
+    [D.MODEL, 'brain-smile', '5. 模型决策', '返回最终答案'],
+    [D.SUCCESS, 'check', '6. 完成任务', '不再调用工具'],
+  ] : [
+    [D.STATE, 'question', '1. Task', 'Where is order A100?'],
+    [D.MODEL, 'brain', '2. Model decides', 'lookup(A100)'],
+    [D.TOOL, 'cube', '3. Tool runs', 'Result: shipped'],
+    [D.STATE, 'notepad', '4. Observe', 'Append to history'],
+    [D.MODEL, 'brain-smile', '5. Model decides', 'Return final answer'],
+    [D.SUCCESS, 'check', '6. Finish', 'No more tools'],
+  ];
+  const y0 = zh ? 205 : 250, rh = zh ? 136 : 128; // zh rows airier so the twin fills the unified 1210 height
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'question') {
+      b.push(D.path(D.wrect(R, 88, cy - 50, 96, 100, 14, 2.5), { stroke: D.INK, sw: 10 }));
+      b.push(D.T(136, cy + 18, '?', 52, { weight: 700, anchor: 'middle' }));
+    } else if (icon === 'brain') {
+      b.push(D.brainFace(R, 136, cy, 96, 'calm'));
+    } else if (icon === 'cube') {
+      b.push(D.cube(R, 136, cy, 92, D.TOOL, 8));
+    } else if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else if (icon === 'brain-smile') {
+      b.push(D.brainFace(R, 136, cy, 96, 'smile'));
+    } else {
+      b.push(D.checkMark(R, 136, cy, 96, D.SUCCESS));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.T(70, 1080, '模型提议，程序说了算——', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1136, '预算、校验、终止都在 runtime 手里。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1108, 'The model proposes. The runtime disposes.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1158, 'Budget, checks, stopping — all in code.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一次订单查询的六步轨迹' : 'Six-step order lookup trace';
+  const desc = zh
+    ? '六个编号步骤：两次模型决策，一次工具调用，一次完成。'
+    : 'Six numbered steps: two model decisions, one tool call, one finish.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

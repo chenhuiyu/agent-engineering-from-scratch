@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-gates — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 05-gates: schema validity S(a) and authorization P(u, a, r) are
+// independent predicates. Only both together permit execution.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-gates:' + locale);
+  const b = [];
+  const W = 900, H = 900;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '两个问题，都得答应。', 30));
+    b.push(D.T(70, 140, '格式对，不等于有权限。', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 200, '执行需要 S(a) ∧ P(u, a, r)', 30));
+  } else {
+    b.push(D.T(70, 72, 'Two questions. Both must say yes.', 30));
+    b.push(D.T(70, 140, 'Shape is not permission.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 200, 'Execute needs S(a) ∧ P(u, a, r)', 30));
+  }
+  // Column headers.
+  b.push(D.T(345, 268, zh ? '已授权' : 'Authorized', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(695, 268, zh ? '未授权' : 'Not authorized', 27, { weight: 700, anchor: 'middle' }));
+  // Row labels (left column).
+  b.push(D.T(70, 392, zh ? '格式' : 'Valid', 24, { weight: 700 }));
+  b.push(D.T(70, 424, zh ? '有效' : 'schema', 24, { weight: 700 }));
+  b.push(D.T(70, 612, zh ? '格式' : 'Invalid', 24, { weight: 700 }));
+  b.push(D.T(70, 644, zh ? '无效' : 'schema', 24, { weight: 700 }));
+  const cells = zh ? [
+    { x: 180, y: 300, fill: '#E1F4E6', stroke: D.SUCCESS, word: '执行', wordColor: D.SUCCESS, sub: '两个门都过了', icon: 'check' },
+    { x: 530, y: 300, fill: '#FCE9EB', stroke: D.FAILURE, word: '拒绝', wordColor: D.FAILURE, sub: '格式不是权限', icon: 'cross' },
+    { x: 180, y: 520, fill: '#FCE9EB', stroke: D.FAILURE, word: '拒绝', wordColor: D.FAILURE, sub: '光有权限不够', icon: 'cross' },
+    { x: 530, y: 520, fill: '#FCE9EB', stroke: D.FAILURE, word: '拒绝', wordColor: D.FAILURE, sub: '两个门都没过', icon: 'cross' },
+  ] : [
+    { x: 180, y: 300, fill: '#E1F4E6', stroke: D.SUCCESS, word: 'EXECUTE', wordColor: D.SUCCESS, sub: 'Both gates pass', icon: 'check' },
+    { x: 530, y: 300, fill: '#FCE9EB', stroke: D.FAILURE, word: 'DENY', wordColor: D.FAILURE, sub: 'Shape is not permission', icon: 'cross' },
+    { x: 180, y: 520, fill: '#FCE9EB', stroke: D.FAILURE, word: 'REJECT', wordColor: D.FAILURE, sub: 'Permission is not enough', icon: 'cross' },
+    { x: 530, y: 520, fill: '#FCE9EB', stroke: D.FAILURE, word: 'REJECT', wordColor: D.FAILURE, sub: 'Both gates fail', icon: 'cross' },
+  ];
+  for (const c of cells) {
+    const cx = c.x + 165;
+    b.push(D.path(D.wrect(R, c.x, c.y, 330, 200, 16, 2.0), { fill: c.fill, stroke: c.stroke, sw: 7 }));
+    if (c.icon === 'check') {
+      b.push(D.checkMark(R, cx, c.y + 52, 64, D.SUCCESS, 9));
+    } else {
+      b.push(D.crossMark(R, cx, c.y + 52, 56, D.FAILURE, 9));
+    }
+    b.push(D.T(cx, c.y + 140, c.word, 36, { weight: 700, fill: c.wordColor, anchor: 'middle' }));
+    b.push(D.T(cx, c.y + 178, c.sub, 24, { anchor: 'middle' }));
+  }
+  b.push(D.path(D.wrect(R, 50, 750, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 805, '合法的 JSON，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 855, '不是凭证。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 805, 'Valid JSON', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 855, 'is not a credential.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '模式与授权是两个独立的门' : 'Schema and authorization are two independent gates';
+  const desc = zh
+    ? '只有格式有效且已授权的格子允许执行；格式有效不是凭证，权限本身也不够。'
+    : 'Only the valid-schema and authorized cell permits execution; valid shape is not permission, and permission alone is not enough.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

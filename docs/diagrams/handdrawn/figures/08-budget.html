@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-budget — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-budget: context is a finite budget (orphan figure from the README).
+// Total window 16: instructions 4, evidence 10, output reserve 2.
+// Reserve room for instructions and output first, then choose evidence.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-budget:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1050;
+  if (zh) {
+    b.push(D.T(70, 78, '一共 16 格，多一格都装不下。', 30));
+    b.push(D.T(70, 150, '上下文是有限预算。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Sixteen units. Nothing extra fits.', 30));
+    b.push(D.T(70, 150, 'Context is a finite budget.', 44, { weight: 700, fatten: true }));
+  }
+  // Big budget bar: 16 units over x 70..830 (47.5 px per unit).
+  // instructions 4 (70..260), evidence 10 (260..735), output 2 (735..830).
+  b.push(D.T(70, 268, zh ? '总窗口：16 格' : 'total window: 16 units', 27, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 70, 280, 190, 110, 12, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 260, 280, 475, 110, 12, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 735, 280, 95, 110, 12, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(165, 348, '4', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(497, 348, '10', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(782, 348, '2', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(165, 448, zh ? '指令' : 'instructions', 27, { anchor: 'middle' }));
+  b.push(D.T(497, 448, zh ? '证据' : 'evidence', 27, { anchor: 'middle' }));
+  b.push(D.T(782, 448, zh ? '输出' : 'output', 27, { anchor: 'middle' }));
+  // Three numbered steps.
+  const steps = zh ? [
+    [D.BUDGET, '1', '指令先占位', '必选 4 格，必须装下'],
+    [D.BUDGET, '2', '输出留位置', '留 2 格给答案'],
+    [D.TOOL, '3', '证据最后选', '在剩下的 10 格里选'],
+  ] : [
+    [D.BUDGET, '1', 'Instructions first', 'mandatory 4 \u2014 must go in'],
+    [D.BUDGET, '2', 'Output reserve', '2 units left empty for the answer'],
+    [D.TOOL, '3', 'Evidence last', 'choose what fits in 10'],
+  ];
+  const y0 = 520, rh = 120;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, num, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.path(D.wcircle(R, 120, cy, 42, 2.5), { stroke: color, sw: 8 }));
+    b.push(D.T(120, cy + 12, num, 34, { weight: 700, anchor: 'middle', fill: color }));
+    b.push(D.T(200, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(200, y + 92, sub, 27));
+  }
+  if (zh) {
+    b.push(D.T(70, 970, '不留位置，答案会被截断。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 970, 'No reserve? The answer gets cut off.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '上下文是有限预算' : 'Context is a finite budget';
+  const desc = zh
+    ? '先给指令和输出留位置，再选证据。'
+    : 'First reserve space for instructions and output; then choose evidence.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

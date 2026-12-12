@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-quantitative: greedy vs exact utility, first sample (Fig 8.3).
+// Values from research.py: example greedy 12 (A), exact 18 (B+C).
+// 100 random instances (seed 42): greedy nonoptimal 30 times, mean gap 1.09.
+// Data points stay exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '把算例画成图。', 30));
+    b.push(D.T(70, 150, '贪心 12，精确 18。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The worked example, drawn as a chart.', 30));
+    b.push(D.T(70, 150, 'Greedy 12. Exact 18.', 46, { weight: 700, fatten: true }));
+  }
+  // Chart: x-axis y=860, y-axis x=130, top y=340; 20 units -> 520 px (26/unit).
+  const x0 = 130, y0 = 860;
+  const yOf = (v) => y0 - v * 26;
+  b.push(D.T(70, 310, zh ? '教学效用' : 'Teaching utility', 24, { fill: D.MUTED }));
+  b.push(D.axes(R, x0, y0, 830, 340, {
+    xticks: [
+      { x: 330, label: zh ? '比值贪心' : 'Ratio greedy' },
+      { x: 620, label: zh ? '精确 DP' : 'Exact DP' },
+    ],
+    yticks: [0, 5, 10, 15, 20].map((v) => ({ y: yOf(v), label: String(v) })),
+  }));
+  // Bars: greedy 12 -> height 312, top 548; exact 18 -> height 468, top 392.
+  b.push(D.path(D.wrect(R, 250, yOf(12), 160, 12 * 26, 10, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 540, yOf(18), 160, 18 * 26, 10, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 7 }));
+  b.push(D.T(330, yOf(12) - 18, '12', 40, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(620, yOf(18) - 18, '18', 40, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  if (zh) {
+    b.push(D.T(70, 960, '100 组随机算例：贪心 30 次非最优，平均差距 1.09。', 27));
+    b.push(D.T(70, 1040, '通常接近正确，却常常不是最优。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, '100 random cases: greedy misses 30 times, mean gap 1.09.', 27));
+    b.push(D.T(70, 1040, 'Usually nearly right \u2014 and often not exact.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '教学效用' : 'Teaching utility';
+  const desc = zh
+    ? '相同预算下的人工效用，非模型答案准确率。'
+    : 'Artificial utility under an identical budget, not model answer accuracy.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

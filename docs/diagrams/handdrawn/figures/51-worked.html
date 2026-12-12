@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>51-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 51-worked: worked example, rewards [0, 0, 0, 1] (Figure 51.2).
+// Numbers match TEXTBOOK.md §3 exactly: μ = 0.25, σ = √0.1875 ≈ 0.433,
+// advantages −0.577 (×3) and 1.732 (×1); they sum to ≈ 0.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('51-worked:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1070;
+  if (zh) {
+    b.push(D.T(70, 78, '一组数据，手算一遍。', 30));
+    b.push(D.T(70, 140, '三个错、一个对，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '各得多少优势？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One group, worked by hand.', 30));
+    b.push(D.T(70, 140, 'Three wrong, one right —', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'what is each one worth?', 44, { weight: 700, fatten: true }));
+  }
+  const y0 = 250, rh = 225;
+  // Row 1 — rewards: three 0 boxes (red) and one 1 box (green).
+  let y = y0, cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.STATE, 0.85));
+  const vals = ['0', '0', '0', '1'];
+  for (let k = 0; k < 4; k++) {
+    const good = k === 3;
+    const x = 88 + k * 54;
+    b.push(D.path(D.wrect(R, x, cy - 32, 48, 64, 10, 2.0),
+      { fill: good ? '#E1F4E6' : '#FCE9EB', stroke: good ? D.SUCCESS : D.FAILURE, sw: 7 }));
+    b.push(D.T(x + 24, cy + 11, vals[k], 30, { weight: 700, fill: good ? D.SUCCESS : D.FAILURE, anchor: 'middle' }));
+  }
+  b.push(D.T(330, y + 48, zh ? '1. 奖励 0, 0, 0, 1' : '1. Rewards 0, 0, 0, 1', 33, { weight: 700, fill: D.STATE }));
+  b.push(D.T(330, y + 92, zh ? '三个错，一个对' : 'three wrong, one right', 27));
+  // Row 2 — mean and spread.
+  y = y0 + rh; cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.TOOL, 0.85));
+  b.push(D.path(D.wrect(R, 88, cy - 60, 212, 120, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy - 12, 'μ = 0.25', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(194, cy + 26, 'σ ≈ 0.433', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '2. 均值与离散程度' : '2. Mean and spread', 33, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(330, y + 92, 'μ = (0 + 0 + 0 + 1) / 4 = 0.25', 27));
+  b.push(D.T(330, y + 132, 'σ = √0.1875 ≈ 0.433', 27));
+  // Row 3 — advantages.
+  y = y0 + 2 * rh; cy = y + 65;
+  b.push(D.miniArrow(R, 26, cy - 8, D.MODEL, 0.85));
+  b.push(D.path(D.wrect(R, 88, cy - 60, 212, 120, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(194, cy - 12, 'A₄ = +1.732', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(194, cy + 28, 'A₁ A₂ A₃ = −0.577', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(330, y + 48, zh ? '3. 只有一个正优势' : '3. One positive advantage', 33, { weight: 700, fill: D.MODEL }));
+  b.push(D.T(330, y + 92, 'Aᵢ = (rᵢ − μ) / (σ + ε)', 27));
+  b.push(D.T(330, y + 132, zh ? '错的各 −0.577 · 对的 +1.732' : 'wrong: −0.577 each · right: +1.732', 27));
+  if (zh) {
+    b.push(D.T(70, 950, '优势之和是零：3 × (−0.577) + 1.732 ≈ 0。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1000, '[1, 1, 1, 1] 和 [0, 0, 0, 0] 的优势也全是 0。', 22, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 950, 'They sum to zero: 3 × (−0.577) + 1.732 ≈ 0.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1000, '[1, 1, 1, 1] and [0, 0, 0, 0] both give A = 0, 0, 0, 0.', 22, { fill: D.MUTED }));
+  }
+  const title = zh ? '算例：奖励 [0, 0, 0, 1]' : 'Worked example: rewards [0, 0, 0, 1]';
+  const desc = zh
+    ? '均值 μ = 0.25，标准差 σ ≈ 0.433，优势 −0.577 与 1.732。'
+    : 'Mean μ = 0.25, standard deviation σ ≈ 0.433, advantages −0.577 and 1.732.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

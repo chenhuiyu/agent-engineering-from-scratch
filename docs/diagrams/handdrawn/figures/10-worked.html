@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-worked — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 10-worked: one preference through four events (Section 3 timeline):
+// permanent en, session s1 zh, permanent zh, delete. Then what each session
+// should use: s1 zh, s2 en, after delete no saved value.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-worked:' + locale);
+  const b = [];
+  const W = 900, H = 980;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '一个偏好，四件事。', 30));
+    b.push(D.T(70, 140, '一次会话的要求，', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '不能跟你回家。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'One preference. Four events.', 30));
+    b.push(D.T(70, 140, 'A session request', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'must not follow you home.', 46, { weight: 700, fatten: true }));
+  }
+  // Horizontal pencil: eraser, outlined shaft, tip, lead dot.
+  function pencil(cx, cy) {
+    return D.path(D.wrect(R, cx - 58, cy - 11, 18, 22, 4, 1.5), { stroke: D.INK, sw: 7 }) +
+      D.path(D.wrect(R, cx - 40, cy - 11, 68, 22, 4, 1.5), { stroke: D.INK, sw: 7 }) +
+      `<path d="M ${cx + 28} ${cy - 11} L ${cx + 52} ${cy} L ${cx + 28} ${cy + 11} Z" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7"/>` +
+      `<path d="M ${cx + 43} ${cy - 4} L ${cx + 52} ${cy} L ${cx + 43} ${cy + 4} Z" fill="${D.INK}"/>`;
+  }
+  // Trash can: lid, handle, trapezoid body, two ribs.
+  function trashCan(cx, cy) {
+    return D.path(D.wline(R, cx - 40, cy - 18, cx + 40, cy - 18, 1.5), { stroke: D.FAILURE, sw: 8 }) +
+      D.path(D.wline(R, cx - 12, cy - 28, cx + 12, cy - 28, 1.0), { stroke: D.FAILURE, sw: 7 }) +
+      `<path d="M ${cx - 32} ${cy - 8} L ${cx + 32} ${cy - 8} L ${cx + 24} ${cy + 44} L ${cx - 24} ${cy + 44} Z" fill="none" stroke="${D.FAILURE}" stroke-width="8"/>` +
+      D.path(D.wline(R, cx - 11, cy + 4, cx - 13, cy + 34, 1.0), { stroke: D.FAILURE, sw: 5 }) +
+      D.path(D.wline(R, cx + 11, cy + 4, cx + 13, cy + 34, 1.0), { stroke: D.FAILURE, sw: 5 });
+  }
+  const nodes = zh ? [
+    { icon: 'notepad', val: 'en', cap: '永久设置' },
+    { icon: 'clock', val: 'zh', cap: '会话 s1' },
+    { icon: 'pencil', val: 'zh', cap: '永久设置' },
+    { icon: 'trash', val: '无', cap: '删除' },
+  ] : [
+    { icon: 'notepad', val: 'en', cap: 'Permanent' },
+    { icon: 'clock', val: 'zh', cap: 'Session s1' },
+    { icon: 'pencil', val: 'zh', cap: 'Permanent' },
+    { icon: 'trash', val: 'none', cap: 'Delete' },
+  ];
+  const cxs = [165, 375, 585, 795];
+  const iconCy = 330;
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+    const cx = cxs[i];
+    if (n.icon === 'notepad') b.push(D.notepad(R, cx, iconCy, 92));
+    else if (n.icon === 'clock') b.push(D.clock(R, cx, iconCy, 46, D.BUDGET, 8));
+    else if (n.icon === 'pencil') b.push(pencil(cx, iconCy));
+    else b.push(trashCan(cx, iconCy));
+    b.push(D.T(cx, 452, n.val, 33, { weight: 700, anchor: 'middle', fill: n.icon === 'trash' ? D.FAILURE : D.INK }));
+    b.push(D.T(cx, 488, n.cap, 24, { fill: D.MUTED, anchor: 'middle' }));
+    if (i < nodes.length - 1) {
+      b.push(D.arrow(R, cx + 62, iconCy, cxs[i + 1] - 62, iconCy, { color: D.STEEL, sw: 6, head: 20 }));
+    }
+  }
+  const rows = zh ? [
+    { num: '01', who: '会话 s1', ans: '→ 中文', note: '覆盖只留在这里' },
+    { num: '02', who: '会话 s2', ans: '→ 英语', note: '新会话读永久值' },
+    { num: '03', who: '删除后', ans: '→ 无', note: '什么都不回来' },
+  ] : [
+    { num: '01', who: 'Session s1', ans: '→ zh', note: 'the override stays here' },
+    { num: '02', who: 'Session s2', ans: '→ en', note: 'reads the permanent value' },
+    { num: '03', who: 'After delete', ans: '→ none', note: 'nothing comes back' },
+  ];
+  const y0 = 560, rh = 105;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const y = y0 + i * rh;
+    b.push(D.T(70, y, r.num, 27, { weight: 700, fill: D.MUTED }));
+    b.push(D.T(130, y, r.who, 30, { weight: 700 }));
+    b.push(D.T(360, y, r.ans, 30, { weight: 700, fill: D.STATE }));
+    b.push(D.T(480, y, r.note, 27));
+  }
+  b.push(D.path(D.wrect(R, 50, 830, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 885, '删除就是没有，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 935, '不是回到默认。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 885, 'Deletion is absence,', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 935, 'not a default.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '会话覆盖不能改变永久偏好，删除拿掉旧值' : 'Session overrides must not change permanent preferences; deletion removes earlier values';
+  const desc = zh
+    ? '时间线：永久英语，会话 s1 中文，永久中文，删除。s1 用中文，s2 用英语，删除后无保存值。'
+    : 'Timeline: permanent en, session s1 zh, permanent zh, delete. s1 uses zh, s2 uses en, after delete there is no saved value.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

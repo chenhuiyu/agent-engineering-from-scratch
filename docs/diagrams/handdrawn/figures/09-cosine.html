@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>09-cosine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 09-cosine: cosine measures direction, not length.
+// q = (1, 0), a = (1, 1), b = (2, 2), c = (0, 1).
+// ||q|| = 1; cos(q,a) = cos(q,b) = 0.707; cos(q,c) = 0.
+// Four thick black arrows from one dot: q right, a and b up-right
+// (b twice as long as a), c straight up. Cosine values in deep blue #245FBB.
+// Geometry is exact (1 unit = 200 px); only the arrow shafts wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('09-cosine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1140;
+  if (zh) {
+    b.push(D.T(70, 78, 'q = (1, 0)，a = (1, 1)，b = (2, 2)，c = (0, 1)', 30));
+    b.push(D.T(70, 150, '方向相同，余弦相同。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'q = (1, 0), a = (1, 1), b = (2, 2), c = (0, 1)', 30));
+    b.push(D.T(70, 150, 'Same direction, same cosine.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 310, zh ? '四支箭头，都从同一个点出发。' : 'All four arrows start at the same dot.', 27, { fill: D.MUTED }));
+  // Origin (230, 780), 1 unit = 200 px.
+  const ox = 230, oy = 780;
+  // q -> (430, 780); a -> (430, 580); b -> (630, 380); c -> (230, 580).
+  b.push(D.arrow(R, ox, oy, 430, oy, { color: D.INK, sw: 10, head: 30 }));
+  b.push(D.arrow(R, ox, oy, 430, 580, { color: D.INK, sw: 10, head: 30 }));
+  b.push(D.arrow(R, ox, oy, 630, 380, { color: D.INK, sw: 10, head: 30 }));
+  b.push(D.arrow(R, ox, oy, 230, 580, { color: D.INK, sw: 10, head: 30 }));
+  b.push(`<circle cx="${ox}" cy="${oy}" r="12" fill="${D.INK}"/>`);
+  // Letter labels (black, bold).
+  b.push(D.T(445, 795, 'q', 34, { weight: 700 }));
+  b.push(D.T(398, 556, 'a', 34, { weight: 700, anchor: 'end' }));
+  b.push(D.T(645, 370, 'b', 34, { weight: 700 }));
+  b.push(D.T(205, 570, 'c', 34, { weight: 700, anchor: 'end' }));
+  // Cosine values in deep blue #245FBB.
+  b.push(D.T(445, 660, '0.707', 30, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(645, 412, '0.707', 30, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(258, 572, '0', 30, { weight: 700, fill: D.TOOL }));
+  b.push(D.T(ox, 840, '||q|| = 1', 24, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 920, '点积：b 胜出，2 比 1。', 27));
+    b.push(D.T(70, 965, '余弦：a 和 b 并列 0.707，c 是 0。', 27));
+    b.push(D.T(70, 1060, '余弦量方向，不量长度。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Dot product: b wins, 2 vs 1.', 27));
+    b.push(D.T(70, 965, 'Cosine: a and b tie at 0.707; c scores 0.', 27));
+    b.push(D.T(70, 1060, 'Cosine measures direction, not length.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '余弦相似度：方向，而非长度' : 'Cosine similarity: direction rather than length';
+  const desc = zh
+    ? '二维例子让 embedding 几何看得见。||q||=1；cos(q,a)=cos(q,b)=0.707；cos(q,c)=0。'
+    : 'A two-dimensional example makes embedding geometry visible. ||q||=1; cos(q,a)=cos(q,b)=0.707; cos(q,c)=0.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

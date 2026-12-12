@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-results — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 05-results: unauthorized reads on the same five synthetic fixtures
+// (research.py experiment): schema-only 1, scoped authority 0.
+// Data points stay exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-results:' + locale);
+  const b = [];
+  const W = 900, H = 1010;
+  const zh = locale === 'zh-CN';
+  if (zh) {
+    b.push(D.T(70, 72, '五个用例，两个分发器，数泄漏。', 30));
+    b.push(D.T(70, 140, '只查格式：漏 1 次。', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '加范围授权：漏 0 次。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Five fixtures. Two dispatchers. Count the leaks.', 30));
+    b.push(D.T(70, 140, 'Schema-only leaks 1.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Scoped leaks 0.', 46, { weight: 700, fatten: true }));
+  }
+  const x0 = 130, y0 = 720, y1 = 300, x1 = 870;
+  const scale = (y0 - y1) / 1;
+  const yOf = (v) => y0 - v * scale;
+  b.push(D.T(70, 240, zh ? '未授权读取' : 'Unauthorized reads', 22, { fill: D.MUTED }));
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: yOf(v), label: String(v) })),
+  }));
+  const bars = zh ? [
+    { cx: 300, v: 1, label: '只查格式', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 620, v: 0, label: '范围授权', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ] : [
+    { cx: 300, v: 1, label: 'Schema only', fill: '#FCE9EB', stroke: D.FAILURE, valColor: D.FAILURE },
+    { cx: 620, v: 0, label: 'Scoped authority', fill: '#E1F4E6', stroke: D.SUCCESS, valColor: D.SUCCESS },
+  ];
+  for (const bar of bars) {
+    const top = yOf(bar.v);
+    const h = Math.max(y0 - top, 10); // zero bars get a visible stub on the baseline
+    b.push(D.path(D.wrect(R, bar.cx - 75, y0 - h, 150, h, 10, 2.0), { fill: bar.fill, stroke: bar.stroke, sw: 7 }));
+    b.push(D.T(bar.cx, (bar.v === 0 ? y0 - 26 : top - 22), String(bar.v), 40, { weight: 700, fill: bar.valColor, anchor: 'middle' }));
+    b.push(D.T(bar.cx, y0 + 45, bar.label, 27, { anchor: 'middle' }));
+  }
+  b.push(D.T(70, 825, zh ? '两者都放行合法请求。五个合成用例，本地组件实验。' : 'Both permit the legitimate request.', 22, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 50, 860, 800, 120, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 915, '修补不花任何代价，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 965, '合法请求照样放行。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 915, 'The fix costs nothing', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 965, 'in utility.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两个分发器的未授权读取次数' : 'Unauthorized reads for two dispatchers';
+  const desc = zh
+    ? '同样五个合成用例的实际输出：只查格式允许 1 次未授权读取，范围授权允许 0 次；两者都放行合法请求。'
+    : 'Actual outputs on the same five synthetic fixtures: schema-only allows 1 unauthorized read, scoped authority allows 0. Both permit the legitimate request.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

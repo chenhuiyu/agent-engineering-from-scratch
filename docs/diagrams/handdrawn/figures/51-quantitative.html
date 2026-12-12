@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>51-quantitative — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 51-quantitative: zero-signal fraction pᴳ + (1−p)ᴳ vs group size G
+// (Figure 51.3). Curves are the formula's exact values; hollow circles are
+// the observed fractions from research.py (4000 groups per point, seed 42).
+// Expected: p=0.5 → 0.5, 0.125, 0.0078125, 0.000030517578125;
+// p=0.1/0.9 → 0.82, 0.6562, 0.43046722, 0.18530202 at G = 2, 4, 8, 16.
+// Observed p=0.1: 0.82125, 0.64675, 0.4325, 0.18075;
+// p=0.5: 0.48125, 0.1285, 0.007, 0.0; p=0.9: 0.81, 0.65725, 0.437, 0.1815.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('51-quantitative:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '一组多常什么都教不了？', 30));
+    b.push(D.T(70, 150, 'pᴳ + (1 − p)ᴳ', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 196, '零信号组比例随组大小 G 变化', 28));
+  } else {
+    b.push(D.T(70, 78, 'How often does a group teach nothing?', 30));
+    b.push(D.T(70, 150, 'pᴳ + (1 − p)ᴳ', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 196, 'zero-signal fraction vs group size G', 28));
+  }
+  const x0 = 120, y0 = 770, x1 = 860, y1 = 260;
+  const X = (g) => 140 + (g / 16) * 680;
+  const Y = (v) => y0 - v * 500;
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    xticks: [2, 4, 8, 16].map((g) => ({ x: X(g), label: String(g) })),
+    yticks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ y: Y(v), label: String(v * 100) })),
+  }));
+  b.push(D.T(x0, 238, zh ? '零信号组比例 (%)' : 'Zero-signal groups (%)', 24, { fill: D.MUTED }));
+  b.push(D.T(490, 826, zh ? '组大小 G' : 'Group size G', 24, { fill: D.MUTED, anchor: 'middle' }));
+  const red = [[2, 0.82], [4, 0.6562], [8, 0.43046722], [16, 0.18530202]];
+  const green = [[2, 0.5], [4, 0.125], [8, 0.0078125], [16, 0.000030517578125]];
+  const redObs = [[2, 0.82125], [4, 0.64675], [8, 0.4325], [16, 0.18075],
+                  [2, 0.81], [4, 0.65725], [8, 0.437], [16, 0.1815]];
+  const greenObs = [[2, 0.48125], [4, 0.1285], [8, 0.007], [16, 0.0]];
+  b.push(D.curveLine(red.map(([g, v]) => [X(g), Y(v)]), { color: D.FAILURE, sw: 8 }));
+  b.push(D.curveLine(green.map(([g, v]) => [X(g), Y(v)]), { color: D.SUCCESS, sw: 8 }));
+  for (const [g, v] of red) b.push(`<circle cx="${X(g)}" cy="${Y(v)}" r="9" fill="${D.FAILURE}"/>`);
+  for (const [g, v] of green) b.push(`<circle cx="${X(g)}" cy="${Y(v)}" r="9" fill="${D.SUCCESS}"/>`);
+  for (const [g, v] of redObs) b.push(`<circle cx="${X(g)}" cy="${Y(v)}" r="6" fill="#FFFFFF" stroke="${D.FAILURE}" stroke-width="4"/>`);
+  for (const [g, v] of greenObs) b.push(`<circle cx="${X(g)}" cy="${Y(v)}" r="6" fill="#FFFFFF" stroke="${D.SUCCESS}" stroke-width="4"/>`);
+  b.push(D.T(560, 505, 'p = 0.1 or 0.9', 28, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(350, 655, 'p = 0.5', 28, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.T(X(2), Y(0.82) - 22, '82%', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(X(16), Y(0.18530202) - 22, '18.5%', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(X(2), Y(0.5) - 22, '50%', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(X(16) - 30, Y(0) - 24, '≈ 0%', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 872, '曲线 = 公式 pᴳ + (1 − p)ᴳ；圆圈 = 实测，每点 4000 组。', 22, { fill: D.MUTED }));
+    b.push(D.T(70, 950, 'p = 0.5 时，G = 16 几乎从不沉默；', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 996, 'p = 0.1 或 0.9 时，仍有约 18% 沉默。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 872, 'Curves = formula pᴳ + (1 − p)ᴳ. Circles = observed, 4000 groups each.', 22, { fill: D.MUTED }));
+    b.push(D.T(70, 950, 'p = 0.5: G = 16 is almost never silent.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 996, 'p = 0.1 or 0.9: still ~18% silent.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '零信号组比例 (%)' : 'Zero-signal groups (%)';
+  const desc = zh
+    ? '独立 Bernoulli 奖励下解析 p^G+(1−p)^G，非 LLM 训练收益。'
+    : 'Analytic p^G+(1−p)^G under independent Bernoulli rewards, not LLM training uplift.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

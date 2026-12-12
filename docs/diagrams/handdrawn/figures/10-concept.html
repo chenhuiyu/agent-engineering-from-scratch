@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-concept — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 10-concept: scope and deletion are eligibility rules, not ranking
+// scores. Filter first, rank later.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-concept:' + locale);
+  const b = [];
+  const W = 900, H = 830;
+  const zh = locale === 'zh-CN';
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  // A funnel: wide top, narrow stem. The eligibility filter.
+  function funnel(cx, cy, s) {
+    const j = () => R.uniform(-2, 2);
+    const d = `M ${f1(cx - s / 2 + j())} ${f1(cy - s / 2)} L ${f1(cx + s / 2 + j())} ${f1(cy - s / 2)} ` +
+      `L ${f1(cx + s * 0.16 + j())} ${f1(cy + s * 0.08)} L ${f1(cx + s * 0.16 + j())} ${f1(cy + s / 2)} ` +
+      `L ${f1(cx - s * 0.16 + j())} ${f1(cy + s / 2)} L ${f1(cx - s * 0.16 + j())} ${f1(cy + s * 0.08)} Z`;
+    return D.path(d, { stroke: D.TOOL, sw: 8 });
+  }
+  if (zh) {
+    b.push(D.T(70, 72, '记忆不是回忆，是决定什么算数。', 30));
+    b.push(D.T(70, 140, '先过滤，', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '再排序。', 46, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Memory is not recall. It is deciding what counts.', 30));
+    b.push(D.T(70, 140, 'Filter first.', 46, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'Rank later.', 46, { weight: 700, fatten: true }));
+  }
+  const steps = zh ? [
+    [D.STATE, 'notepad', '1. 记录事件', '事实，连同它的范围'],
+    [D.TOOL, 'funnel', '2. 过滤有效范围', '在范围内？没被删除？没过期？'],
+    [D.MODEL, 'brain', '3. 读取事实', '只有幸存者才是候选'],
+  ] : [
+    [D.STATE, 'notepad', '1. Record event', 'a fact, with its scope'],
+    [D.TOOL, 'funnel', '2. Filter eligibility', 'in scope? not deleted? not expired?'],
+    [D.MODEL, 'brain', '3. Retrieve fact', 'only survivors are candidates'],
+  ];
+  const y0 = 250, rh = 130;
+  for (let i = 0; i < steps.length; i++) {
+    const [color, icon, label, sub] = steps[i];
+    const y = y0 + i * rh;
+    const cy = y + 55;
+    b.push(D.miniArrow(R, 26, cy - 8, color, 0.85));
+    if (icon === 'notepad') {
+      b.push(D.notepad(R, 136, cy, 92));
+    } else if (icon === 'funnel') {
+      b.push(funnel(136, cy, 92));
+    } else {
+      b.push(D.brainFace(R, 136, cy, 96, 'smile'));
+    }
+    b.push(D.T(225, y + 48, label, 33, { weight: 700, fill: color }));
+    b.push(D.T(225, y + 92, sub, 27));
+  }
+  b.push(D.path(D.wrect(R, 50, 670, 800, 130, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(80, 725, '超出范围的，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 775, '连候选都不是。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 725, 'Out of scope is not', 34, { weight: 700, fatten: true }));
+    b.push(D.T(80, 775, 'a candidate at all.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '范围与删除是准入规则，不是排序分数' : 'Scope and deletion are eligibility rules, not ranking scores';
+  const desc = zh
+    ? '三步：记录事件，过滤有效范围，读取事实。事实只有在范围内、未过期、未被删除时才会被检索到。'
+    : 'Three steps: record an event, filter eligibility, retrieve a fact. A fact is retrieved only if it is in scope, unexpired, and not deleted.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

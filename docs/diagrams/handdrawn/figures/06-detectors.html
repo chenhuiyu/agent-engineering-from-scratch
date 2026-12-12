@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-detectors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-detectors: three detectors on the same two fixtures.
+// Redraw of the v1.0 docs/diagrams/textbook/06-detectors.svg concept.
+// Data is exact output of lessons/06-agent-loop/research.py (also in
+// docs/diagrams/textbook/sample-results.json):
+//   Budget only:     A (eventually ready) 3 calls, success;
+//                    B (never ready) 8 calls, budget.
+//   Action only:     A 2 calls, stuck; B 2 calls, stuck.
+//   Action + result: A 3 calls, success; B 3 calls, stuck.
+// Bar length is call count (55 px per call); the count sits inside the
+// bar, the outcome in a fixed right-hand column so the 8-call bar still
+// fits. Bar fills are the light tints of the outcome role.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-detectors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '三种检测器，同一串观察', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'A 总会就绪，B 永远不就绪——谁停得对？', 28));
+    b.push(D.T(70, 170, '条长 = 工具调用次数', 22, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'Three detectors, same observations', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'A gets ready eventually, B never does.', 28));
+    b.push(D.T(70, 170, 'Bar length = tool calls', 22, { fill: D.MUTED }));
+  }
+  // (name, name colour, verdict, verdict colour, rows)
+  // rows: [label, calls, outcome word, outcome colour, light fill]
+  const blocks = zh ? [
+    ['1. 只看预算', D.BUDGET, 'B 烧掉 8 次才停', D.BUDGET, [
+      ['A 总会就绪', 3, '成功', D.SUCCESS, '#E1F4E6'],
+      ['B 永远不就绪', 8, '预算用完', D.BUDGET, '#FFF0D6'],
+    ]],
+    ['2. 只看动作名', D.TOOL, 'A 明明快就绪了，却判卡死', D.FAILURE, [
+      ['A 总会就绪', 2, '判卡死', D.FAILURE, '#FCE9EB'],
+      ['B 永远不就绪', 2, '判卡死', D.FAILURE, '#FCE9EB'],
+    ]],
+    ['3. 动作 + 观察', D.STATE, 'A 保住了，B 三次就停', D.SUCCESS, [
+      ['A 总会就绪', 3, '成功', D.SUCCESS, '#E1F4E6'],
+      ['B 永远不就绪', 3, '判卡死', D.FAILURE, '#FCE9EB'],
+    ]],
+  ] : [
+    ['1. Budget only', D.BUDGET, 'B burns all 8 calls first', D.BUDGET, [
+      ['A · ready later', 3, 'success', D.SUCCESS, '#E1F4E6'],
+      ['B · never ready', 8, 'budget', D.BUDGET, '#FFF0D6'],
+    ]],
+    ['2. Action only', D.TOOL, 'A was about to be ready — false stop', D.FAILURE, [
+      ['A · ready later', 2, 'stuck', D.FAILURE, '#FCE9EB'],
+      ['B · never ready', 2, 'stuck', D.FAILURE, '#FCE9EB'],
+    ]],
+    ['3. Action + result', D.STATE, 'A saved, B stopped at 3', D.SUCCESS, [
+      ['A · ready later', 3, 'success', D.SUCCESS, '#E1F4E6'],
+      ['B · never ready', 3, 'stuck', D.FAILURE, '#FCE9EB'],
+    ]],
+  ];
+  const X0 = 300, PER = 55, BARH = 46;
+  const tops = [200, 450, 700];
+  for (let k = 0; k < blocks.length; k++) {
+    const [name, nameColor, verdict, verdictColor, rows] = blocks[k];
+    const T = tops[k];
+    b.push(D.T(70, T + 38, name, 33, { weight: 700, fill: nameColor }));
+    for (let i = 0; i < rows.length; i++) {
+      const [label, calls, outcome, oColor, fill] = rows[i];
+      const by = T + 70 + i * 70;
+      const bw = calls * PER;
+      b.push(D.path(D.wrect(R, X0, by, bw, BARH, 12, 2.0), { fill, stroke: oColor, sw: 7 }));
+      b.push(D.T(70, by + 33, label, 27));
+      b.push(D.T(X0 + bw / 2, by + 33, String(calls), 28, { weight: 700, fill: oColor, anchor: 'middle' }));
+      b.push(D.T(775, by + 33, outcome, 24, { weight: 700, fill: oColor }));
+    }
+    b.push(D.T(70, T + 228, verdict, 26, { weight: 700, fill: verdictColor }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1010, '同一串观察，三个检测器——', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1060, '只有动作 + 观察，两个都判对。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'Same observations, three detectors —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1060, 'only action + observation gets both right.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三种检测器，同一串观察' : 'Three detectors, same observations';
+  const desc = zh
+    ? 'research.py 在两个确定性样本上的实际工具调用次数与结果：A 总会就绪，B 永远不就绪。只看预算有上限但烧调用，只看动作名会误判 A，动作加观察两者都对。'
+    : 'Actual tool-call counts and outcomes from research.py on two deterministic fixtures: A eventually becomes ready, B never does. Budget-only is bounded but burns calls, action-only falsely stops A, action plus observation gets both right.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
