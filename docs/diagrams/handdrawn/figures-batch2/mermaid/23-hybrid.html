@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>23-hybrid — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 23-hybrid — generated from docs/diagrams/mermaid/23-hybrid.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Query", "label_zh": "Query"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "BM25 search", "label_zh": "BM25 search"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Dense search", "label_zh": "Dense search"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "RRF fusion", "label_zh": "RRF fusion"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Rerank top k", "label_zh": "Rerank top k"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Final ranked list", "label_zh": "Final ranked list"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "23-hybrid", "title": {"en": "Hybrid search and reciprocal rank fusion — diagram"}, "desc": {"en": "Flowchart: Query to Final ranked list (6 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('23-hybrid');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

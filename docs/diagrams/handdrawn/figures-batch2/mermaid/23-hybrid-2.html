@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>23-hybrid-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 23-hybrid-2 — generated from docs/diagrams/mermaid/23-hybrid-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Doc X: rank 2 by BM25, rank 2 by dense", "label_zh": "Doc X: rank 2 by BM25, rank 2 by dense"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "1/(60+2) + 1/(60+2) = 0.0323", "label_zh": "1/(60+2) + 1/(60+2) = 0.0323"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Doc Y: rank 1 by BM25 only", "label_zh": "Doc Y: rank 1 by BM25 only"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "1/(60+1)=0.0164", "label_zh": "1/(60+1)=0.0164"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "X beats Y", "label_zh": "X beats Y"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Rule", "label_zh": "Rule"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Ranks start at 1, c=60", "label_zh": "Ranks start at 1, c=60"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Deduplicate each list first", "label_zh": "Deduplicate each list first"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Deterministic tie-break", "label_zh": "Deterministic tie-break"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "23-hybrid-2", "title": {"en": "RRF worked example: second place twice beats first place once \u2014 diagram"}, "desc": {"en": "Flowchart: Doc X: rank 2 by BM25, rank 2 by dense to Deterministic tie-break (9 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('23-hybrid-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
