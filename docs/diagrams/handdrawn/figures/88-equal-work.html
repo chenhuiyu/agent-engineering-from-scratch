@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>88-equal-work — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 88.2: equal work, unequal waiting. The scale balances: A and B
+// each hold 10 units of work. Below it, the clock shows A waited 5 rounds
+// while B waited 0. The scheduler lives in order; the worker lives in
+// time. Numbers match TEXTBOOK.md §5 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('88-equal-work:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, '工作量相等，等待不相等。', 30));
+    b.push(D.T(70, 134, '天平平了，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '时钟没平。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Equal work, unequal waiting.', 30));
+    b.push(D.T(70, 134, 'The scale balances.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'The clock does not.', 44, { weight: 700, fatten: true }));
+  }
+  // Balance scale, level beam. Post center (450, 270), beam y 270.
+  const cx = 450, beamY = 270, half = 290;
+  b.push(D.path(D.wline(R, cx, beamY - 10, cx, beamY + 150, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, cx - 80, beamY + 150, cx + 80, beamY + 150, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, cx - half, beamY, cx + half, beamY, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, cx, beamY, 12, 1.5), { stroke: D.INK, sw: 7 }));
+  // Two pans, each holding the same stack of coins: 10 units of work.
+  for (const [px, label] of [[cx - half, 'A'], [cx + half, 'B']]) {
+    b.push(D.path(D.wline(R, px, beamY, px - 70, beamY + 90, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, px, beamY, px + 70, beamY + 90, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, px - 70, beamY + 90, px + 70, beamY + 90, 1.5), { stroke: D.INK, sw: 6 }));
+    // Stack of 10 coins, drawn side-on: ten flat ellipses piled on the pan.
+    for (let i = 0; i < 10; i++) {
+      const ccy = beamY + 90 - 6 - i * 8;
+      b.push(`<ellipse cx="${px}" cy="${ccy}" rx="34" ry="8" fill="${i % 2 ? '#FFFFFF' : '#DDF5F1'}" stroke="${D.STATE}" stroke-width="4"/>`);
+    }
+    b.push(D.T(px, beamY + 140, label, 32, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(450, 500, zh ? '各 10 个单位的工作' : '10 units of work each', 28, { weight: 700, anchor: 'middle' }));
+  // Clock below: long arrow for A (5 rounds), short arrow for B (0 rounds).
+  const ccx = 450, ccy = 660, cr = 95;
+  b.push(D.path(D.wcircle(R, ccx, ccy, cr, 2.5), { stroke: D.INK, sw: 9 }));
+  // Long arrow: from center to upper-left, labelled A waited 5 rounds.
+  b.push(D.arrow(R, ccx, ccy, ccx - 62, ccy - 62, { color: D.FAILURE, sw: 8, head: 22 }));
+  // Short arrow: a stub to the right, labelled B waited 0 rounds.
+  b.push(D.path(D.wline(R, ccx, ccy, ccx + 26, ccy - 6, 1.0), { stroke: D.SUCCESS, sw: 8 }));
+  b.push(`<circle cx="${ccx}" cy="${ccy}" r="8" fill="${D.INK}"/>`);
+  b.push(D.T(290, 560, zh ? 'A 等了 5 轮' : 'A waited 5 rounds', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(670, 560, zh ? 'B 等了 0 轮' : 'B waited 0 rounds', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 820, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 882, '调度器管顺序，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 932, '执行器管时间。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 882, 'The scheduler orders work;', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 932, 'the worker executes it.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 1080, zh ? '顺序公平不等于等待公平。' : 'Fair order is not the same as fair waiting.', 26));
+  const title = zh ? '工作量相等，等待不相等' : 'Equal work, unequal waiting';
+  const desc = zh
+    ? '天平两边各放着 10 个单位的工作，保持平衡；下面的时钟上，A 的长箭头是等了 5 轮，B 的短箭头是等了 0 轮。'
+    : 'The scale balances with 10 units of work on each pan; below it, the clock shows a long arrow for A waited 5 rounds and a short arrow for B waited 0 rounds.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

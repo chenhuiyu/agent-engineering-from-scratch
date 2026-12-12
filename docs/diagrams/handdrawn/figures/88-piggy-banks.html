@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>88-piggy-banks — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 88.1: two tenants as piggy banks, Q = 1 per round. B's bank
+// empties every round with a small job (cost 1) popping out; A's bank
+// fills for three rounds, then one big job (cost 3) pops out. Same coins,
+// different spending. Numbers match TEXTBOOK.md §3 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('88-piggy-banks:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(70, 72, '每轮每人一枚硬币，Q = 1。', 30));
+    b.push(D.T(70, 134, '同样的硬币，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '不同的花法。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'One coin per tenant per round, Q = 1.', 30));
+    b.push(D.T(70, 134, 'Same coins,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'different spending.', 44, { weight: 700, fatten: true }));
+  }
+  // Piggy bank: round body, snout, ear, legs, tail, coin slot.
+  function pig(cx, cy, s, fill) {
+    const parts = [];
+    parts.push(D.path(D.wcircle(R, cx, cy, s, 3.0), { fill, stroke: D.INK, sw: 9 }));
+    parts.push(D.path(D.wline(R, cx - s * 0.45, cy - s * 0.75, cx - s * 0.2, cy - s * 1.15, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wline(R, cx - s * 0.2, cy - s * 1.15, cx + s * 0.05, cy - s * 0.8, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wcircle(R, cx + s * 0.72, cy + s * 0.1, s * 0.28, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    parts.push(`<circle cx="${cx + s * 0.25}" cy="${cy - s * 0.3}" r="6" fill="${D.INK}"/>`);
+    for (const dx of [-0.5, 0.45]) {
+      parts.push(D.path(D.wline(R, cx + dx * s, cy + s * 0.8, cx + dx * s, cy + s * 1.15, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    // Tail: absolute Q commands (the checker parses path numbers as
+    // absolute coordinates, so relative q would read as negative points).
+    const tx = cx - s, ty = cy - s * 0.1;
+    parts.push(`<path d="M ${tx} ${ty} Q ${tx - s * 0.35} ${ty - s * 0.1} ${tx} ${ty - s * 0.35} Q ${tx + s * 0.3} ${ty - s * 0.45} ${tx + s * 0.1} ${ty - s * 0.2}" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+    parts.push(D.path(D.wline(R, cx - s * 0.3, cy - s * 0.92, cx + s * 0.3, cy - s * 0.92, 1.5), { stroke: D.INK, sw: 8 }));
+    return parts.join('');
+  }
+  function coin(cx, cy, r, label) {
+    b.push(D.path(D.wcircle(R, cx, cy, r, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+    if (label) b.push(D.T(cx, cy + 7, label, 18, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  }
+  // Tenant A, left: bank fills for three rounds, then one big job pops out.
+  b.push(D.T(200, 250, zh ? '租户 A' : 'tenant A', 30, { weight: 700, anchor: 'middle' }));
+  b.push(pig(200, 470, 95, '#DDF5F1'));
+  b.push(D.T(200, 620, 'A', 34, { weight: 700, anchor: 'middle' }));
+  coin(130, 292, 22, 'Q=1');
+  coin(200, 278, 22, 'Q=1');
+  coin(270, 292, 22, 'Q=1');
+  b.push(D.T(200, 340, zh ? '第 1、2、3 轮' : 'rounds 1, 2, 3', 22, { fill: D.MUTED, anchor: 'middle' }));
+  // Big job popping out of A's bank, to the right.
+  b.push(D.arrow(R, 305, 470, 368, 470, { color: D.STATE, sw: 7 }));
+  b.push(D.path(D.wrect(R, 380, 410, 120, 120, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(440, 462, zh ? '大任务' : 'big job', 26, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(440, 500, 'cost 3', 26, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Tenant B, right: bank empties every round, small job pops out.
+  b.push(D.T(700, 250, zh ? '租户 B' : 'tenant B', 30, { weight: 700, anchor: 'middle' }));
+  b.push(pig(700, 470, 95, '#E5F0FE'));
+  b.push(D.T(700, 620, 'B', 34, { weight: 700, anchor: 'middle' }));
+  coin(700, 278, 22, 'Q=1');
+  b.push(D.T(700, 340, zh ? '每轮一枚' : 'one coin a round', 22, { fill: D.MUTED, anchor: 'middle' }));
+  // Three small jobs popping out below B's bank, one per round.
+  for (let i = 0; i < 3; i++) {
+    const x = 585 + i * 95;
+    b.push(D.path(D.wrect(R, x, 660, 80, 44, 8, 1.5), { fill: '#E5F0FE', stroke: D.TOOL, sw: 6 }));
+    b.push(D.T(x + 40, 690, 'cost 1', 18, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  }
+  b.push(D.T(720, 745, zh ? '每轮清空' : 'empties every round', 22, { fill: D.MUTED, anchor: 'middle' }));
+  // Bottom line: total work equal.
+  b.push(D.T(450, 812, zh ? '总量相等：A 跑了 3，B 跑了 3。' : 'Equal total work: A ran 3, B ran 3.', 28, { weight: 700, anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 860, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 922, '信用把量子', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 972, '和最大任务解耦。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 922, 'Credit decouples the quantum', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 972, 'from the biggest job.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(450, 1110, zh ? 'A 两轮没花钱，攒够信用后一次跑完整个任务。' : 'A saved for two rounds, then ran its whole job in one go.', 24, { anchor: 'middle' }));
+  const title = zh ? '两个存钱罐：同样的硬币，不同的花法' : 'Two piggy banks: same coins, different spending';
+  const desc = zh
+    ? '每轮一枚 Q=1 的硬币掉进 A 和 B 的存钱罐；B 每轮清空，弹出一个小任务，A 攒三轮后弹出一个大任务。'
+    : 'Each round a coin labelled Q=1 drops into each bank; B empties every round with a small job popping out, while A fills up for three rounds and then one big job pops out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

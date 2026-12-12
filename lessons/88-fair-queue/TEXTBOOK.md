@@ -70,7 +70,9 @@ Second, **credit is what makes the waiting productive**. Without credit, A would
 
 Third, **the output order is the execution order, not a promise about time**. The list `[('b', 1), ('b', 1), ('a', 3), ('b', 1)]` says B's first job ran before A's job, and B's last job ran after it. It does not say how long anything took on a clock. The scheduler orders work; the worker executes it. Keep the two separate, or you will read latency into a list that contains no latency.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two tenants as two piggy banks labelled A and B. Each round, a coin labelled Q=1 drops into each bank. B's bank empties every round with a small job popping out, while A's bank fills up for three rounds and then one big job pops out. A caption reads "same coins, different spending".]
+![Two piggy banks, A and B, collecting one coin per round](../../docs/diagrams/textbook/88-piggy-banks.svg)
+
+**Figure 88.1.** Each round a coin (Q = 1) drops into each bank: B empties every round with a small job (cost 1), A fills for three rounds and then runs one big job (cost 3) — same coins, different spending.
 
 Now consider the unhappy version of the same run. Suppose the cost estimates are wrong: A's job was estimated at 3 but actually costs 30. The scheduler gave A 3 units of work in its turn, believing that was fair — but A actually consumed 30 units of the worker, ten times its share. The schedule was fair in estimated work and unfair in real work. Fairness is only as accurate as the cost estimates, and Section 5 is entirely about these failures.
 
@@ -214,7 +216,9 @@ Read the second invariant carefully, because it is the subtle one. After a round
 
 A schedule $S$ describes the output order for queues $q$ and quantum $Q$. Here $S$ is the schedule, $q$ is the set of tenant queues, $Q$ is the quantum, and the schedule is a list of (tenant, cost) pairs in execution order. That notation draws the boundary between the two halves of the system precisely. The scheduler lives in order: it decides which job runs next. The worker lives in time: it decides how long each job takes. When something goes wrong, that boundary tells you where to look. If the order is unfair, fix the scheduler. If a job is slow, fix the worker.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a balance scale with two pans labelled A and B, each holding the same stack of coins labelled "10 units of work". Below the scale, draw a clock with a long arrow labelled "A waited 5 rounds" and a short arrow labelled "B waited 0 rounds", with a caption saying "equal work, unequal waiting".]
+![A balance scale with 10 units of work on each pan, and a clock](../../docs/diagrams/textbook/88-equal-work.svg)
+
+**Figure 88.2.** The scale balances — 10 units of work each — but the clock does not: A waited 5 rounds while B waited 0. Equal work, unequal waiting.
 
 Production needs a few more invariants than this chapter's scheduler. A tenant's credit needs an upper bound, so that a tenant returning after a long absence cannot spend a hoarded balance all at once — the lab's reset handles the empty case, but a tenant that stays backlogged for a long time can accumulate without limit. A weighted quantum needs a weight per tenant, so that a tenant paying for twice the share receives twice the credit per round. And the schedule needs a deadline check, because a fair order is not a timely order: a job that waits five rounds for fairness may miss a deadline that arrives in three.
 
@@ -254,7 +258,9 @@ Work it out for numbers you can feel. The Section 3 schedule has $J = 4$ jobs an
 
 Memory is simpler. The scheduler holds one deque per tenant, one credit number per tenant, and one output entry per job. The deques hold $J$ job costs in total, the credits hold $n$ numbers, and the output holds $J$ pairs. The total memory is $O(J + n)$ — linear in the jobs plus the tenants, with no hidden quadratic term.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a staircase of rounds labelled 1, 2, 3, 4, 5 climbing to the right, with a small coin dropping into tenant A's piggy bank on each step and a big job labelled "cost 10" sitting at the top of the stairs, and a shortcut arrow labelled "jump: 1,000,000 rounds in one step" leaping over a huge staircase for the million-cost job.]
+![A staircase of rounds 1 to 5 and a jump over a huge staircase](../../docs/diagrams/textbook/88-staircase-jump.svg)
+
+**Figure 88.3.** One coin drops into A's bank on each of rounds 1–5, with a big job (cost 10) at the top; the jump covers 1,000,000 rounds in one step, leaping over the staircase the million-cost job would need.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost or wait, repeated across many jobs or many tenants, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — credit instead of turns, shares and waits measured separately, a jump that skips the rounds where nothing can run. That is what agent engineering is.
 

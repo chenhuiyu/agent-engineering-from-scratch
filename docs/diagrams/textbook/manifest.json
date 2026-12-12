@@ -383,5 +383,10 @@
     "48-chess-coach",
     "48-bias-variance-scale",
     "48-telescoping"
+  ],
+  "88-fair-queue": [
+    "88-piggy-banks",
+    "88-equal-work",
+    "88-staircase-jump"
   ]
 }

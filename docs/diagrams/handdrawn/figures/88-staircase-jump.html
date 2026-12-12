@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>88-staircase-jump — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 88.3: the jump. A small staircase of rounds 1-5, one coin
+// dropping into tenant A’s piggy bank on each step, a big job (cost 10)
+// at the top. The shortcut arrow jumps 1,000,000 rounds in one step,
+// leaping over the huge staircase the million-cost job would need.
+// Numbers match TEXTBOOK.md §7 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('88-staircase-jump:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 72, '跳数让轮数变小。', 30));
+    b.push(D.T(70, 134, '1 次跳跃，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '不是 1,000,000 轮。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The jump keeps the round count small.', 30));
+    b.push(D.T(70, 134, '1 jump,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'not 1,000,000 rounds.', 44, { weight: 700, fatten: true }));
+  }
+  // Small staircase, 5 steps climbing right: steps at x 90..540, y 560..300.
+  const stepW = 90, stepH = 52, baseY = 560, x0 = 90;
+  for (let i = 0; i < 5; i++) {
+    const x = x0 + i * stepW;
+    const y = baseY - (i + 1) * stepH;
+    b.push(D.path(D.wrect(R, x, y, stepW, (i + 1) * stepH, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + stepW / 2, y + 34, String(i + 1), 28, { weight: 700, anchor: 'middle' }));
+  }
+  // A coin dropping into A’s piggy bank on each step: small coin above
+  // each step top, with a tiny pig at the top of the stairs.
+  for (let i = 0; i < 5; i++) {
+    const x = x0 + i * stepW + stepW / 2;
+    const y = baseY - (i + 1) * stepH - 26;
+    b.push(D.path(D.wcircle(R, x, y, 16, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }));
+  }
+  b.push(D.T(315, 250, zh ? '每级一枚硬币，进 A 的存钱罐' : "one coin per step, into A's bank", 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Big job (cost 10) sitting at the top of the stairs.
+  b.push(D.path(D.wrect(R, 560, 240, 150, 110, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(635, 290, zh ? '大任务' : 'big job', 28, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(635, 328, 'cost 10', 28, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.arrow(R, 540, 300, 556, 300, { color: D.STATE, sw: 7 }));
+  // Huge staircase for the million-cost job: a tall faint stack of steps
+  // on the lower right, and the shortcut arrow leaping over it.
+  const hx0 = 480, hBaseY = 1000;
+  for (let i = 0; i < 14; i++) {
+    const x = hx0 + i * 26;
+    const y = hBaseY - (i + 1) * 26;
+    b.push(`<rect x="${x}" y="${y}" width="26" height="${(i + 1) * 26}" fill="none" stroke="${D.FAINT}" stroke-width="3"/>`);
+  }
+  // (The huge staircase needs no label: the jump label below names it.)
+  // Million-cost job box at the top of the huge staircase.
+  b.push(D.path(D.wrect(R, 690, 470, 160, 90, 12, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(770, 510, 'cost', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(770, 544, '1,000,000', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Shortcut arrow: dips under the small staircase, then leaps over the
+  // huge one, landing on the million-cost job.
+  b.push(D.path('M 120 620 Q 300 705 540 660 Q 650 520 762 575', { stroke: D.TOOL, sw: 9 }));
+  // Arrowhead at the end.
+  b.push(`<path d="M 762 575 L 724 560 L 730 592 Z" fill="${D.TOOL}"/>`);
+  b.push(D.T(450, 760, zh ? '跳数：1,000,000 轮一步到位' : 'jump: 1,000,000 rounds in one step', 30, { weight: 700, fill: D.TOOL, anchor: 'middle', fatten: true }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 920, 790, 130, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 972, '省下的轮数：1,000,000 − 1 = 999,999。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 972, 'Rounds saved: 1,000,000 − 1 = 999,999.', 30, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 1110, zh ? '每次跳跃都落在至少一个任务能装下的轮次上。' : 'Each jump lands on a round where at least one head job fits.', 26));
+  const title = zh ? '台阶与跳数：1,000,000 轮一步到位' : 'Stairs and the jump: 1,000,000 rounds in one step';
+  const desc = zh
+    ? '五级台阶标着 1 到 5，每级一枚硬币掉进租户 A 的存钱罐，顶上坐着成本 10 的大任务；捷径箭头越过百万成本任务的巨大台阶，一步到位。'
+    : 'A staircase of rounds 1 to 5, a coin dropping into tenant A’s bank on each step, a big job labelled cost 10 at the top; a shortcut arrow leaps over a huge staircase for the million-cost job.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
