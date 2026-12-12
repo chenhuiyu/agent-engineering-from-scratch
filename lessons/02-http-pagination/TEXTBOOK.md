@@ -8,9 +8,17 @@
 
 Imagine a service with a million orders. You cannot ask it to send every order at once. A page is a small batch, and a cursor is the server's instruction for how to continue. An API is simply a contract for asking another program for data. A response may be empty yet still include a continuation token.
 
+![Duplicate records](../../docs/diagrams/textbook/02-concept.svg)
+
+**Figure 2.1.** A cursor is an opaque continuation contract, not a page number.
+
 ## 2. Predict on paper
 
 Step 1: read the first two IDs [10,20]. Step 2: insert ID 5. Step 3: offset 2 repeats 20; keyset after 20 avoids that duplicate but misses 5. Step 4: compare both outputs against the ORIGINAL snapshot and the FINAL collection separately. The experiment below intentionally uses simple lists, not a database or actual HTTP.
+
+![Duplicate records](../../docs/diagrams/textbook/02-worked.svg)
+
+**Figure 2.2.** Insert 5 after fetching [10,20]; offset shifts, keyset cannot see behind its boundary.
 
 ## 3. Run from scratch
 
@@ -60,6 +68,10 @@ verify()
 print(experiment())
 ```
 
+![Duplicate records](../../docs/diagrams/textbook/02-quantitative.svg)
+
+**Figure 2.3.** Exact duplicate counts from the deterministic list fixture; no database timings.
+
 ## 4. Walk through the code
 
 collect starts with two lists; original stays fixed and current may change. cursor is the last ID observed, offset is a count of returned positions. The list comprehension chooses strictly larger keys. The while loop stops only when the simulated service has no remaining records. Sets measure omissions and duplicates, not order. In a real API follow its next cursor, not this empty-list termination rule.
@@ -75,6 +87,22 @@ Start with a sorted list. Offset pagination asks for items at positions o throug
 **Intermediate:** Change page_size to 1 or 3; predict duplicates before running. Add a deletion after page 1 and distinguish omitted original data from removed data. Then design an opaque-cursor client that rejects repeated cursors and bounds requests, using the existing core lab. For a production sync job, state the snapshot contract, retry policy and incremental reconciliation strategy.
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+Insert 5 after fetching [10,20]; offset shifts, keyset cannot see behind its boundary. Exact duplicate counts from the deterministic list fixture; no database timings.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+Page size 1 repeats 10; size 3 repeats 30. Both offset runs miss 5. Advance only on a valid unseen cursor, retry reads under one deadline, and reconcile late arrivals with overlap and IDs.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check and next step
 

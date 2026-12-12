@@ -8,9 +8,17 @@
 
 A harness is the surrounding software that runs the model, manages tools, stores progress and decides when work stops. Imagine ordering a ticket: pressing pay may succeed even if the browser crashes before showing confirmation. Retrying with a new payment ID can charge twice. We simulate this with a harmless counter rather than a real payment.
 
+![External effect count](../../docs/diagrams/textbook/13-concept.svg)
+
+**Figure 13.1.** A local checkpoint cannot prove the external effect occurred.
+
 ## 2. Predict on paper
 
 Record intent k. Call the fake service. It increments its count, then the runtime crashes before recording completion. On restart the checkpoint says incomplete. Naive retry with a new ID increments twice; retry with the same idempotency key returns the existing receipt and increments once. A service without idempotency or lookup must expose an uncertain result instead.
+
+![External effect count](../../docs/diagrams/textbook/13-worked.svg)
+
+**Figure 13.2.** The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication.
 
 ## 3. Run from scratch
 
@@ -57,6 +65,10 @@ verify()
 print(experiment())
 ```
 
+![External effect count](../../docs/diagrams/textbook/13-quantitative.svg)
+
+**Figure 13.3.** Fake service counts after a crash between effect and acknowledgment; no real payments.
+
 ## 4. Walk through the code
 
 Service.receipts represents a durable deduplication store at the fake effect boundary. execute uses the key to avoid repeated increments. checkpoint records local intent and done. trial models three possible crash points and restarts; it keeps both objects only to simulate persistence. In real systems both must use their own durable storage and atomic transactions. A check then increment without synchronization would race under concurrency.
@@ -72,6 +84,22 @@ A local checkpoint describes committed runtime state, not necessarily external s
 **Intermediate:** Extend the fake service to store request parameters and reject changed arguments for same key. Persist intent and receipts in SQLite and run actual process restart tests. Add a service that cannot deduplicate: return unknown after lost acknowledgement and reconcile rather than retrying blindly. Document all failure windows in a matrix.
 
 **Expert:** Submit a report with seed, revision, baseline, counterexamples, results and limits; specify production invariants and recovery. Synthetic experiments are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication. Fake service counts after a crash between effect and acknowledgment; no real payments.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+Bind key to canonical parameters. Persist intent before call; atomically commit dedup record and effect at service boundary. Without dedup or lookup expose UNKNOWN_EFFECT. Test crashes around actual SQLite commit.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check
 

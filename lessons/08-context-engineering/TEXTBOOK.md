@@ -8,9 +8,17 @@
 
 A token is a unit of text processed by a model. Its context window is a finite budget for instructions, conversation, evidence and output. More text is not automatically more useful. Start with a suitcase: items have sizes and usefulness, and some must be packed together.
 
+![Teaching utility](../../docs/diagrams/textbook/08-concept.svg)
+
+**Figure 8.1.** Subtract mandatory input and output reserve before ranking optional evidence.
+
 ## 2. Predict on paper
 
 Budget10, A costs6 and gives12, B and C each cost5 and give9. Greedy chooses A first because 12/6>9/5, leaving four units unusable. Exact search chooses B+C for value18. This is a numerical counterexample, not a claim that a particular LLM will answer 50% better.
+
+![Teaching utility](../../docs/diagrams/textbook/08-worked.svg)
+
+**Figure 8.2.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
 
 ## 3. Run from scratch
 
@@ -66,6 +74,10 @@ verify()
 print(experiment())
 ```
 
+![Teaching utility](../../docs/diagrams/textbook/08-quantitative.svg)
+
+**Figure 8.3.** Artificial utility under an identical budget, not model answer accuracy.
+
 ## 4. Walk through the code
 
 The greedy sort ranks usefulness per cost. dp[b] stores best value and names for capacity b. The descending loop is essential: ascending order would allow the same item to be chosen repeatedly. For example one item with cost2/value3 and capacity4 must have value3, not6. The experiment uses generated additive utilities, not measured model usefulness.
@@ -81,6 +93,22 @@ For each optional item i with cost c_i and utility v_i, choose x_i in {0,1} to m
 **Intermediate:** Change the token budget and compare gaps. Add a mandatory instruction cost and reserved output; reject if either cannot fit. Then add a dependency B requires D, and compare with lesson 94. Estimate actual tokens using a pinned tokenizer in an optional extension; evaluate answer accuracy separately.
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse. Artificial utility under an identical budget, not model answer accuracy.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+Budget 11 permits A+B=21; budget 4 fits none. If total is 16, mandatory 4 and output 2, optional budget is 10. For B requiring D, charge D once and reject if D is unauthorized. Compare exhaustive oracle on small sets, answer quality separately.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check and next step
 

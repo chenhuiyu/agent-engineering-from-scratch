@@ -8,9 +8,17 @@
 
 A chatbot may forget something after the conversation ends. Memory is an explicit system for deciding what to save and what to retrieve later. It is not a giant transcript pasted into every prompt. A saved preference can be permanent, temporary, corrected or deleted; these cases have different meaning.
 
+![Fixture accuracy](../../docs/diagrams/textbook/10-concept.svg)
+
+**Figure 10.1.** Scope and deletion are eligibility rules, not ranking scores.
+
 ## 2. Predict on paper
 
 At time 1 a user sets language English. At time 2 the user asks for Chinese just this session. At time 3 a new session starts: default remains English. At time 4 the user explicitly changes the permanent setting to Chinese. At time 5 deletion means no saved preference should be used. A simple latest-record policy mistakes a session override for a permanent fact.
+
+![Fixture accuracy](../../docs/diagrams/textbook/10-worked.svg)
+
+**Figure 10.2.** Session overrides must not change permanent preferences; deletion removes eligible earlier values.
 
 ## 3. Run from scratch
 
@@ -56,6 +64,10 @@ verify()
 print(experiment())
 ```
 
+![Fixture accuracy](../../docs/diagrams/textbook/10-quantitative.svg)
+
+**Figure 10.3.** Five deterministic queries, not a live model memory benchmark.
+
 ## 4. Walk through the code
 
 EVENTS is an ordered list of state changes. The prefix models observations available at each time. latest ignores scope; scoped keeps a permanent value and a mapping of session overrides. clear removes logical values in this toy state. The experiment compares predictions against a small explicit oracle; it does not measure real memory extraction accuracy.
@@ -71,6 +83,22 @@ Store events with key, value, scope, revision and type. A reducer applies events
 **Intermediate:** Add a correction arriving out of order, overlapping user IDs and a time-limited override. Decide whether revision or observation time controls each event; test deletion followed by stale replication. Compare latest, scope-aware and version-aware policies on generated multi-session traces, and measure stale use, false memory and deletion coverage separately.
 
 **Expert:** Submit a report with seed, revision, baseline, counterexamples, results and limits; specify production invariants and recovery. Synthetic experiments are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+Session overrides must not change permanent preferences; deletion removes eligible earlier values. Five deterministic queries, not a live model memory benchmark.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+Use tenant,user,key,revision as identity; reject stale revisions after deletion. Store expiry and session scope, maintain tombstones, invalidate derived summaries by lineage. The toy reducer only excludes logically.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check
 
