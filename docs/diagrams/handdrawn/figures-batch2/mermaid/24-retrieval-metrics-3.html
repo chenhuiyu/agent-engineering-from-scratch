@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>24-retrieval-metrics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 24-retrieval-metrics-3 — generated from docs/diagrams/mermaid/24-retrieval-metrics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "I", "shape": "rect", "sub": null, "label_en": "Empty ground truth", "label_zh": "Empty ground truth"}, {"id": "A", "shape": "rect", "sub": null, "label_en": "Retrieval failure", "label_zh": "Retrieval failure"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Misses relevant docs", "label_zh": "Misses relevant docs"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Relevant doc<br/>ranked low", "label_zh": "Relevant doc<br/>ranked low"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Top doc only partly relevant", "label_zh": "Top doc only partly relevant"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Recall@k drops", "label_zh": "Recall@k drops"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "MRR drops", "label_zh": "MRR drops"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "nDCG drops", "label_zh": "nDCG drops"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Report all three, per query, by slice", "label_zh": "Report all three, per query, by slice"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Declared policy: lab rejects it", "label_zh": "Declared policy: lab rejects it"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "24-retrieval-metrics-3", "title": {"en": "What each metric catches"}, "desc": {"en": "Flowchart: Empty ground truth to Declared policy: lab rejects it (10 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('24-retrieval-metrics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
