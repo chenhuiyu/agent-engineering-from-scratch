@@ -402,6 +402,10 @@ $$k_{\min} = d + 1$$
 
 **问题。** 实现 `resolve_inside(root, relative)`，并为普通文件、爬出去、绝对路径、兄弟目录和符号链接逃逸各加一个测试。
 
+<!-- book-answer -->
+<details>
+<summary>展开完整解析与代码</summary>
+
 **推导过程。** 参考实现在 [solution.py](solution.py) 中：严格解析根目录，拒绝绝对候选路径，拼接并解析候选路径，比较分量，返回规范目标。[test_lab.py](test_lab.py) 中的测试检查了爬出去、符号链接逃逸和绝对路径。自己补上缺失的两种情况：普通文件必须放行，兄弟目录必须拒绝。
 
 ```python
@@ -419,6 +423,8 @@ def test_ordinary_and_sibling(self):
 追踪兄弟目录的情况：`../repo2/a` 拼到 `/tmp/.../repo/../repo2/a`，解析后是 `/tmp/.../repo2/a`，它的前几个分量与根目录不同，所以 `is_relative_to` 是 `False`，函数抛出 `PermissionError`。
 
 **学到什么。** 兄弟目录测试是最容易被实现者漏掉的那个，因为圆点测试已经通过，作者就停手了。边界检查的测试集必须包括那种看起来被包含、实际不在里面的情况。
+
+</details>
 
 ### Q4 · 中级：检查不是打开
 

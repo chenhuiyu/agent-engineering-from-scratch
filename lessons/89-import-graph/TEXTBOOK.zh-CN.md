@@ -411,6 +411,10 @@ $$R = P_{[\ell]} + m$$
 
 **问题。** 实现 `imports(source)`，并为别名情形、字符串字面量情形和语法错误情形加上测试。
 
+<!-- book-answer -->
+<details>
+<summary>展开完整解析与代码</summary>
+
 **推导过程。** 参考实现在 [solution.py](solution.py) 里：解析源代码、遍历树、把 `ast.Import` 的名字和 `ast.ImportFrom` 的带点名字收集进集合。别名情形检查 `import a as b` 记录的是 `a`，因为 `name` 属性是模块，别名是另一个字段。
 
 字符串字面量情形检查 `x = 'import nope'` 什么都不记录，因为解析看到的是常量，不是 import 节点。语法错误情形检查 `imports("from import")` 抛出 `SyntaxError`，因为解析在遍历开始之前就失败了。
@@ -426,6 +430,8 @@ def test_bad_syntax(self):
 ```
 
 **这道题教什么。** 这三个测试钉住了让提取器成为解析器而不是文本搜索的三个决定：别名解析到模块，字符串字面量什么都不贡献，无法解析的源代码大声失败而不是返回部分答案。只检查顺利路径的测试，抓不住一个用 grep 找 `import` 这个词的实现。
+
+</details>
 
 ### Q4 · 中级：解析点号
 

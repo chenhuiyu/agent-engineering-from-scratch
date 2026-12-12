@@ -490,6 +490,10 @@ Compare BM25, dense retrieval, and RRF at matched candidate budgets, so the comp
 
 **Question.** A user reports a wrong answer from a RAG system. How do you find the cause?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Reference answer.** Record the authorized scope, the corpus revision, the required facts, the retrieved candidates, the packed spans, the answer, and the claim-to-span alignment. Then walk the pipeline backwards:
 
 - If the candidates lack the evidence, inspect chunking, the index, the query, or the retriever. The evidence was never found.
@@ -498,6 +502,8 @@ Compare BM25, dense retrieval, and RRF at matched candidate budgets, so the comp
 - If an answer is true but its cited evidence does not support it, inspect attribution: the answer is right for the wrong reason, and the next question will not be so lucky.
 
 Compare retrieved and oracle evidence on a frozen suite, and report coverage separately from correctness. Choose pre-retrieval authorization, abstention on missing evidence, and monitoring for unsupported claims, retrieval quality, cost, latency, and cross-tenant exposure. Oracle evidence does not guarantee a correct answer — it only isolates the generator as the remaining suspect.
+
+</details>
 
 <a name="chapter-section-12"></a>
 

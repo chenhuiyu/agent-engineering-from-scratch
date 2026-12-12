@@ -426,6 +426,10 @@ $$i' = i + \sum_{j} \Delta_j$$
 
 **问题。** 实现 `apply(lines, hunks)`，并为实验补丁、陈旧 hunk、重叠 hunk 和布尔起点加上测试。
 
+<!-- book-answer -->
+<details>
+<summary>展开完整解析与代码</summary>
+
 **推导过程。** 参考实现在 [solution.py](solution.py) 里：复制行、给 hunk 排序、对照原始文件验证全部 hunk，再按降序应用它们。实验补丁检查 `apply(["a", "b", "c"], [(1, ["b"], ["B", "B2"]), (2, ["c"], [])])` 返回 `["a", "B", "B2"]`。
 
 陈旧 hunk 检查 `apply(["a", "b"], [(0, ["wrong"], [])])` 抛出 `ValueError`。重叠 hunk 检查 `apply(["a", "b"], [(0, ["a", "b"], []), (1, ["b"], [])])` 抛出 `ValueError`，即使第二个 hunk 的文本是匹配的。
@@ -447,6 +451,8 @@ def test_rejects(self):
 ```
 
 **这道题教什么。** 这四个测试钉住了让补丁器正确的四个决定：实验补丁的降序应用、陈旧 hunk 的文本验证、重叠 hunk 的重叠游标、布尔起点的精确类型检查。
+
+</details>
 
 ### Q4 · 中级：升序与降序
 

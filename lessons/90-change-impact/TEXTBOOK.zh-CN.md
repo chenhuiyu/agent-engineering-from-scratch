@@ -416,6 +416,10 @@ impact 集合是 $\{util, api, db, app, cli\}$：五个里五个。在 impact �
 
 **问题。** 实现 `impact(dependencies, changed)`，并为环情形、空图情形和多变更情形加上测试。
 
+<!-- book-answer -->
+<details>
+<summary>展开完整解析与代码</summary>
+
 **推导过程。** 参考实现在 [solution.py](solution.py) 里：构建反向表，用 `changed` 给 `seen` 和 `todo` 播种，广度优先遍历，把每个新依赖者加进两者。环情形检查 `impact({"A": {"B"}, "B": {"A"}}, {"A"})` 返回 `{"A", "B"}` 并且终止： $A$ 加上 $B$， $B$ 发现 $A$ 已经被见过，队列变空。
 
 空图情形检查 `impact({}, {"new"})` 返回 `{"new"}`：图外的被改模块仍然在自己的 impact 集合里。多变更情形检查 `impact({"A": {"B"}, "B": {"C"}, "D": {"C"}}, {"B", "C"})` 返回 `{"A", "B", "C", "D"}`：同时改 $B$ 和 $C$，经过 $B$ 到达 $A$，经过 $C$ 到达 $D$。
@@ -434,6 +438,8 @@ def test_multiple_changed(self):
 ```
 
 **这道题教什么。** 这三个测试钉住了让遍历正确的三个决定：`seen` 检查终止环，用 `changed` 播种把未知模块留在自己的 impact 集合里，队列同时处理多个被改模块。只检查顺利路径的测试，抓不住一个在环上循环或丢掉新文件的实现。
+
+</details>
 
 ### Q4 · 中级：SCC 捷径
 

@@ -4,7 +4,7 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 51–52, especially GRPO advantages (Lesson 51) and REINFORCE (Lesson 52)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed leave-one-out advantages by hand, run them in code, and seen why including your own reward in the baseline shrinks the gradient. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed leave-one-out advantages by hand, run them in code, and seen why including your own reward in the baseline shrinks the gradient. Second pass: Sections 5–9, then follow the research protocol in [the deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the scaling factor will feel earned rather than imposed.
 

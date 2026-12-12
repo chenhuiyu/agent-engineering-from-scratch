@@ -4,7 +4,7 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 47–48, especially discounted returns (Lesson 47)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a policy update by hand, run it in code, and seen a baseline change what the update does. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a policy update by hand, run it in code, and seen a baseline change what the update does. Second pass: Sections 5–9, then run the research experiment in [component benchmark](../../benchmarks/components.py) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the estimator will feel earned rather than imposed.
 

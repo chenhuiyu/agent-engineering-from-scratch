@@ -488,6 +488,10 @@ $\varepsilon = 0.4$ 时区间是 $[0.6, 1.4]$：正优势在 $r > 1.4$ 时进入
 
 **问题。** 实现 `objective(ratio, advantage, epsilon)`，并为四种符号组合加一个非法输入各写一个测试。
 
+<!-- book-answer -->
+<details>
+<summary>展开完整解析与代码</summary>
+
 **推导过程。** 参考实现在 [solution.py](solution.py)：验证输入，把比率裁剪进 $[1 - \varepsilon, 1 + \varepsilon]$，返回两个乘积的 `min`。[test_lab.py](test_lab.py) 里的测试检查 Q1 的四个值和一个非法输入：`objective(-1, 1, 0.2)` 必须抛出 `ValueError`，因为 $r = -1$ 对概率的比值来说是不可能的。
 
 再自己加一个非法输入测试：`objective(1.5, 2, 1.0)` 必须抛出 `ValueError`，因为 $\varepsilon = 1.0$ 让下界 $1 - \varepsilon = 0$，而守卫要求 $\varepsilon < 1$。
@@ -499,6 +503,8 @@ def test_invalid_epsilon(self):
 ```
 
 **学到什么。** 守卫子句是契约的一部分，不是装饰。只检查正确值的测试抓不住悄悄接受不可能输入的实现。否定测试——测试某件事*必须*失败——是证明守卫起作用的方法。
+
+</details>
 
 ### Q4 · 中级：从对数概率算比率
 
