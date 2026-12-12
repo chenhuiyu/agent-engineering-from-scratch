@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>56-prune-tree — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 56-prune-tree: a radix tree under LRU eviction — the scissors cut
+// the branch untouched longest, the pinned branch is safe.
+// Accent: purple (model role: the tree is the cached structure).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('56-prune-tree:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  const PUR = D.MODEL, PURF = '#F2EAFE';
+  if (zh) {
+    b.push(D.T(70, 80, 'LRU 修剪最冷的那根枝。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'LRU prunes the coldest branch.', 44, { weight: 700, fatten: true }));
+  }
+  // Branches from the trunk top.
+  b.push(D.path(D.wline(R, 450, 390, 232, 282, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 450, 390, 450, 240, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 450, 390, 668, 282, 2.5), { stroke: D.INK, sw: 9 }));
+  // Leaves: left pointed, middle round, right pointed — different suffixes.
+  b.push(D.path('M 158 262 Q 215 206 272 262 Q 215 304 158 262 Z', { stroke: D.INK, sw: 8 }));
+  b.push(`<ellipse cx="450" cy="216" rx="58" ry="38" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.path('M 628 262 Q 685 206 742 262 Q 685 304 628 262 Z', { stroke: D.INK, sw: 8 }));
+  // Suffix labels under the leaves.
+  if (zh) {
+    b.push(D.T(215, 348, '后缀 3', 27, { anchor: 'middle' }));
+    b.push(D.T(545, 315, '后缀 4', 27, { anchor: 'middle' }));
+    b.push(D.T(762, 272, '后缀 5', 27));
+    b.push(D.T(215, 178, '最久没碰', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(215, 348, 'suffix 3', 27, { anchor: 'middle' }));
+    b.push(D.T(545, 315, 'suffix 4', 27, { anchor: 'middle' }));
+    b.push(D.T(762, 272, 'suffix 5', 27));
+    b.push(D.T(215, 178, 'untouched longest', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Trunk and ground.
+  b.push(D.path(D.wline(R, 420, 390, 420, 720, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 480, 390, 480, 720, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 140, 720, 760, 720, 2.5), { stroke: D.INK, sw: 7 }));
+  // Trunk label.
+  if (zh) {
+    b.push(D.T(70, 540, '共用主干', 33, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 540, 'shared stem', 33, { weight: 700 }));
+  }
+  // Scissors on the left branch, blades pointing up at the branch.
+  b.push(D.path(D.wline(R, 305, 338, 272, 302, 1.5), { stroke: PUR, sw: 8 }));
+  b.push(D.path(D.wline(R, 305, 338, 342, 300, 1.5), { stroke: PUR, sw: 8 }));
+  b.push(D.path(D.wline(R, 305, 338, 286, 372, 1.5), { stroke: PUR, sw: 8 }));
+  b.push(D.path(D.wline(R, 305, 338, 326, 372, 1.5), { stroke: PUR, sw: 8 }));
+  b.push(`<circle cx="305" cy="338" r="6" fill="${PUR}"/>`);
+  b.push(D.path(D.wcircle(R, 284, 380, 12, 1.5), { stroke: PUR, sw: 7 }));
+  b.push(D.path(D.wcircle(R, 328, 380, 12, 1.5), { stroke: PUR, sw: 7 }));
+  b.push(D.T(306, 428, 'LRU', 30, { weight: 700, fill: PUR, anchor: 'middle' }));
+  // Padlock on the right branch: pinned, safe from the scissors.
+  b.push(D.path('M 600 338 Q 615 308 630 338', { stroke: PUR, sw: 8 }));
+  b.push(D.path(D.wrect(R, 589, 336, 52, 44, 10, 2.0), { fill: PURF, stroke: PUR, sw: 7 }));
+  b.push(`<circle cx="615" cy="358" r="5" fill="${PUR}"/>`);
+  if (zh) {
+    b.push(D.T(615, 418, '已钉住', 28, { weight: 700, fill: PUR, anchor: 'middle' }));
+  } else {
+    b.push(D.T(615, 418, 'pinned', 28, { weight: 700, fill: PUR, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 830, 'LRU 剪最冷的枝，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, '已钉住的枝不会被剪。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 830, 'LRU cuts the coldest branch.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, 'Pinned branches are safe.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '带修剪的缓存树：LRU 剪枝，已钉住的枝安全' : 'Cache tree under pruning: LRU cuts, pinned is safe';
+  const desc = zh
+    ? '树干是共用主干，每片叶子是一个不同的后缀；标 LRU 的剪刀正要剪最久没碰的树枝，挂锁的树枝已钉住，不会被剪。'
+    : 'The trunk is the shared stem, each leaf a different suffix; the LRU scissors cut the branch untouched longest, while the padlocked branch is pinned and safe.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

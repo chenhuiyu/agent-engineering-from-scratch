@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>56-two-buckets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 56-two-buckets: a 50% request hit rate beside a 1% token saving.
+// Accent: deep blue (tool role). The two measures disagree.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('56-two-buckets:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 850;
+  const BLUE = D.TOOL, BLUEF = '#E5F0FE';
+  // Wobbly closed polygon from points [[x,y],...].
+  function poly(pts) {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], c = pts[(i + 1) % pts.length];
+      const seg = D.wline(R, a[0], a[1], c[0], c[1], 2.0);
+      d += (i === 0 ? seg : seg.replace(/^M[^L]+/, ''));
+    }
+    return d + ' Z';
+  }
+  if (zh) {
+    b.push(D.T(70, 80, '命中率 50%，只省下 1%。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, '50% hit rate, 1% saved.', 44, { weight: 700, fatten: true }));
+  }
+  // Left bucket label.
+  if (zh) {
+    b.push(D.T(250, 205, '请求命中率', 30, { anchor: 'middle' }));
+    b.push(D.T(250, 252, '2 个里命中 1 个 = 50%', 32, { weight: 700, fill: BLUE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(250, 205, 'request hit rate:', 30, { anchor: 'middle' }));
+    b.push(D.T(250, 252, '1 of 2 = 50%', 36, { weight: 700, fill: BLUE, anchor: 'middle' }));
+  }
+  // Right bucket label.
+  if (zh) {
+    b.push(D.T(650, 205, '省下的 token', 30, { anchor: 'middle' }));
+    b.push(D.T(650, 252, '1010 个里省 10 个 = 1%', 30, { weight: 700, fill: BLUE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(650, 205, 'tokens saved:', 30, { anchor: 'middle' }));
+    b.push(D.T(650, 252, '10 of 1010 = 1%', 36, { weight: 700, fill: BLUE, anchor: 'middle' }));
+  }
+  // Left bucket: full of water.
+  b.push(D.path('M 128 340 Q 190 322 250 334 T 372 340 L 350 640 L 150 640 Z', { fill: BLUEF, stroke: 'none' }));
+  b.push(D.path(poly([[120, 300], [380, 300], [350, 640], [150, 640]]), { stroke: D.INK, sw: 9 }));
+  // Right bucket: nearly empty, a thin puddle at the bottom.
+  b.push(D.path('M 548 602 Q 650 592 752 602 L 750 640 L 550 640 Z', { fill: BLUEF, stroke: 'none' }));
+  b.push(D.path(poly([[520, 300], [780, 300], [750, 640], [550, 640]]), { stroke: D.INK, sw: 9 }));
+  // Confused stick figure between the buckets, pouring a tiny cup
+  // into the right bucket while looking back at the tall left one.
+  b.push(D.path(D.wcircle(R, 455, 400, 32, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="442" cy="396" r="6" fill="${D.INK}"/>`);
+  b.push(`<circle cx="460" cy="396" r="6" fill="${D.INK}"/>`);
+  b.push(D.path('M 442 418 Q 451 410 460 418', { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 455, 432, 455, 520, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 455, 520, 420, 600, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 455, 520, 490, 600, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 455, 460, 388, 432, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="386" cy="431" r="8" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 455, 460, 522, 424, 2.0), { stroke: D.INK, sw: 8 }));
+  // Tiny cup in the right hand.
+  b.push(D.path(poly([[518, 398], [552, 398], [546, 428], [524, 428]]), { stroke: D.INK, sw: 7 }));
+  // Drops falling into the right bucket.
+  for (const [dx, dy] of [[540, 452], [546, 484], [538, 516]]) {
+    b.push(`<circle cx="${dx}" cy="${dy}" r="5" fill="${BLUE}"/>`);
+  }
+  if (zh) {
+    b.push(D.T(70, 760, '命中率数的是请求，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 810, '省下的数的是 token。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Hit rate counts requests.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 810, 'Savings count tokens.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '50% 命中率，1% 的节省' : '50% hit rate, 1% saved';
+  const desc = zh
+    ? '左桶请求命中率 2 个里命中 1 个，右桶省下的 token 只有 1010 个里的 10 个；小人往右桶倒一小杯水，困惑地看着左桶。'
+    : 'Left bucket: 1 of 2 requests hit. Right bucket: 10 of 1010 tokens saved. A small figure pours a tiny cup into the right bucket, confused by the tall left one.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

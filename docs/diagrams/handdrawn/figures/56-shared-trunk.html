@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>56-shared-trunk — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 56-shared-trunk: one shared prefix trunk splitting into two
+// branches, guarded by the namespace padlock. Accent: red (failure role:
+// a wrong namespace means no sharing at all).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('56-shared-trunk:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  const RED = D.FAILURE, REDF = '#FCE9EB';
+  if (zh) {
+    b.push(D.T(70, 80, '一根主干，两根树枝。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'One trunk, two branches.', 44, { weight: 700, fatten: true }));
+  }
+  // Branches from the trunk top.
+  b.push(D.path(D.wline(R, 450, 350, 292, 272, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 450, 350, 608, 272, 2.5), { stroke: D.INK, sw: 9 }));
+  // Leaves: left pointed, right round — different leaves.
+  b.push(D.path('M 208 252 Q 270 196 332 252 Q 270 296 208 252 Z', { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 292, 272, 270, 252, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(`<ellipse cx="630" cy="252" rx="62" ry="40" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.path(D.wline(R, 608, 272, 630, 252, 1.5), { stroke: D.INK, sw: 7 }));
+  // Branch labels.
+  b.push(D.T(352, 300, '3', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(548, 300, '4', 40, { weight: 700, anchor: 'middle' }));
+  // Trunk: two wobbly verticals.
+  b.push(D.path(D.wline(R, 418, 350, 418, 640, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 482, 350, 482, 640, 2.5), { stroke: D.INK, sw: 9 }));
+  // Ground.
+  b.push(D.path(D.wline(R, 140, 640, 760, 640, 2.5), { stroke: D.INK, sw: 7 }));
+  // Trunk label, left side.
+  if (zh) {
+    b.push(D.T(70, 430, '共用前缀', 33, { weight: 700 }));
+    b.push(D.T(70, 478, '[1, 2]', 33, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 430, 'shared prefix', 33, { weight: 700 }));
+    b.push(D.T(70, 478, '[1, 2]', 33, { weight: 700 }));
+  }
+  // Red padlock on the trunk.
+  b.push(D.path('M 428 520 Q 450 478 472 520', { stroke: RED, sw: 9 }));
+  b.push(D.path(D.wrect(R, 414, 518, 72, 58, 12, 2.0), { fill: REDF, stroke: RED, sw: 8 }));
+  b.push(`<circle cx="450" cy="544" r="7" fill="${RED}"/>`);
+  b.push(D.path(D.wline(R, 450, 551, 450, 564, 1.0), { stroke: RED, sw: 7 }));
+  // Namespace tag, right of the padlock.
+  b.push(D.path(D.wrect(R, 520, 480, 300, 100, 14, 2.0), { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(545, 525, '命名空间', 30, { weight: 700 }));
+    b.push(D.T(545, 568, '(A, v1)', 30, { weight: 700 }));
+  } else {
+    b.push(D.T(545, 525, 'namespace', 30, { weight: 700 }));
+    b.push(D.T(545, 568, '(A, v1)', 30, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 760, '同一根主干，不同的叶子。', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 810, '锁就是命名空间。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Same trunk, different leaves.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 810, 'The lock is the namespace.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一根共用前缀主干分出两根树枝' : 'One shared-prefix trunk, two branches';
+  const desc = zh
+    ? '树干是共用前缀 [1, 2]，树枝 3 和 4 各长出一片不同的叶子；红锁是命名空间 (A, v1)。'
+    : 'The trunk is the shared prefix [1, 2]; branches 3 and 4 grow different leaves; the red lock is namespace (A, v1).';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

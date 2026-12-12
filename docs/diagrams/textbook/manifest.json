@@ -388,5 +388,10 @@
     "88-piggy-banks",
     "88-equal-work",
     "88-staircase-jump"
+  ],
+  "56-prefix-cache": [
+    "56-shared-trunk",
+    "56-two-buckets",
+    "56-prune-tree"
   ]
 }

@@ -65,7 +65,8 @@ Second, **the namespace is checked before the tokens matter**. Requests 2 and 3 
 
 Third, **the cache in this chapter stores token tuples, not KV tensors**. The number it returns — 2, 0, 3 — is a count of tokens whose prefill work is skipped, in an idealized accounting. A real engine stores the keys and values themselves, and the skipped work is real compute. The counting is the same in both cases, which is why a ten-line cache over token tuples can teach the real mechanism. Section 9 returns to what the idealization leaves out.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a tree trunk that splits into two branches: the trunk is labeled "shared prefix [1, 2]" and the two branches are labeled "3" and "4", each ending in a different leaf. A big red padlock sits on the trunk next to a tag that reads "namespace (A, v1)". The picture should show sharing as one trunk with two branches, not a chart.]
+![One shared-prefix trunk splitting into two branches, guarded by the namespace padlock](../../docs/diagrams/textbook/56-shared-trunk.svg)
+**Figure 56.1.** The trunk is the shared prefix [1, 2]; branches 3 and 4 grow different leaves. The red padlock is namespace (A, v1): same tokens under a different namespace share nothing.
 
 Now scale the same idea up, because the small numbers hide how much is at stake. A two-thousand-token system prompt shared by one hundred requests is $100 \times 2000 = 200000$ tokens of prefill without a cache, and 2000 tokens with a perfect one — the first request pays for the prompt, and the other ninety-nine pay nothing for it. That is a 99% saving in prefill tokens, and it is the reason prefix caching is the first optimization a serving team builds. But it is also a 99% saving that vanishes the moment the namespace is wrong, which is why the rest of this chapter is about the key.
 
@@ -151,7 +152,8 @@ Count it two ways. By request, one of the two requests hit, so the hit rate is $
 
 Now the counterexample that breaks the naive reading. A dashboard reports a 50% hit rate, and the team concludes the cache is saving half the prefill work. It is saving 1%, because the hitting request is a hundred times shorter than the missing one. The hit rate counts requests; the savings count tokens. When requests have wildly different lengths — and in production they always do — the two numbers diverge, and the divergence can be as large as the length ratio.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two buckets side by side: the left bucket is tall and labeled "request hit rate: 1 of 2 = 50%", the right bucket is nearly empty and labeled "tokens saved: 10 of 1010 = 1%". A small stick figure pours a tiny cup of water into the right bucket while looking confused at the tall left one. The picture should show two measures disagreeing, not a chart.]
+![A tall bucket for the 50% request hit rate beside a nearly empty bucket for the 1% token saving](../../docs/diagrams/textbook/56-two-buckets.svg)
+**Figure 56.2.** One of two requests hit (50%), but only 10 of 1010 tokens were saved (1%). Hit rate counts requests; savings count tokens.
 
 Here is the same confusion in the other direction. Two requests share a 1,000-token prefix, with suffixes of 20 and 30 tokens. The second request is 1,030 tokens long and reuses 1,000 of them, so its saved fraction is $1000 / 1030 \approx 0.971$, or 97.1% of its own prefill. One request hit, one missed, so the hit rate is again 50% — the same 50% as before, describing a completely different outcome. The hit rate cannot distinguish a cache saving 1% from one saving 97%. The saved-token fraction can, and that is why it is the number to report.
 
@@ -208,7 +210,8 @@ Second, the storage. The teaching cache stores token tuples, which are small. A 
 
 Third, the eviction. A production cache has a byte budget, and when it is full something must go. The standard policy is least-recently-used: evict the prefix that has gone longest without a hit. It is simple and usually good enough, but it has a failure mode worth knowing: a scan of one-off requests, each with a long unique prefix, can flush everything valuable, one eviction at a time. The defense is pinning — a request actively using a prefix holds a reference count on it, and eviction may not remove a pinned entry — and admission: a prefix is stored only when long enough, or requested often enough, to be worth the space. Both are policies layered on the matching logic, and neither changes what a match means.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright purple accent and big bold labels. Draw a tree with one thick trunk that splits into branches: the trunk is labeled "shared stem", each branch ends in a leaf labeled with a different suffix, and a small pair of scissors labeled "LRU" is about to cut the branch that has not been touched the longest, while a branch with a padlock labeled "pinned" is safe from the scissors. The picture should show a tree with pruning, not a chart.]
+![A cache tree with LRU scissors about to cut the branch untouched longest, while the pinned branch is safe](../../docs/diagrams/textbook/56-prune-tree.svg)
+**Figure 56.3.** The trunk is the shared stem; each leaf is a different suffix. LRU cuts the branch untouched longest; the padlocked branch is pinned and safe.
 
 Notice the pattern across Sections 8 and 9. Both are the same argument: a small per-unit quantity — a shared prefix, a lookup step, a cached token — multiplied across a dimension — requests, entries, memory — becomes a structural problem. The response is the same in both cases: do not just try harder. Change the structure — a tree instead of a scan, a budget instead of unbounded growth, pinning instead of blind eviction, and a measurement in tokens instead of requests. That is what caching engineering is.
 
