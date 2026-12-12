@@ -1,1 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" role="img" aria-labelledby="title desc"><title id="title">删除只是一座冰山的水面部分</title><desc id="desc">水面之上是被删的消息；水面之下，事实、摘要、向量和缓存都由它衍生而来。</desc><rect width="900" height="1080" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">删掉一条消息，冰山还在水下。</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">你删的只是水面上的那一行。</text><path d="M 269.0 209.9 L 631.0 209.1 Q 645.0 210.0 645.0 224.0 L 647.1 266.0 Q 645.0 280.0 631.0 280.0 L 269.0 282.1 Q 255.0 280.0 255.0 266.0 L 252.9 224.0 Q 255.0 210.0 269.0 210.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/><text x="450" y="257" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">你删掉的那条消息</text><path d="M 380 300 L 430 350 L 470 320 L 520 380 L 560 300 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M40.0 400.0 L176.7 399.9 L313.3 401.5 L450.0 399.4 L586.7 401.2 L723.3 399.0 L860.0 400.0" fill="none" stroke="#6E8FB8" stroke-width="8"/><text x="820" y="380" font-size="24" font-weight="400" fill="#6E8FB8" text-anchor="end">水面</text><path d="M 260 400 L 640 400 L 700 640 L 620 900 L 330 900 L 220 640 Z" fill="#E5F0FE" stroke="#111111" stroke-width="9"/><path d="M 302.0 470.7 L 458.0 467.9 Q 470.0 470.0 470.0 482.0 L 471.9 528.0 Q 470.0 540.0 458.0 540.0 L 302.0 541.7 Q 290.0 540.0 290.0 528.0 L 290.7 482.0 Q 290.0 470.0 302.0 470.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="380" y="516" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">事实</text><path d="M 492.0 468.7 L 648.0 469.1 Q 660.0 470.0 660.0 482.0 L 661.5 528.0 Q 660.0 540.0 648.0 540.0 L 492.0 542.3 Q 480.0 540.0 480.0 528.0 L 479.1 482.0 Q 480.0 470.0 492.0 470.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="570" y="516" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">摘要</text><path d="M 302.0 579.7 L 458.0 578.1 Q 470.0 580.0 470.0 592.0 L 469.7 638.0 Q 470.0 650.0 458.0 650.0 L 302.0 650.3 Q 290.0 650.0 290.0 638.0 L 288.7 592.0 Q 290.0 580.0 302.0 580.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="380" y="626" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">向量</text><path d="M 492.0 579.7 L 648.0 581.6 Q 660.0 580.0 660.0 592.0 L 658.7 638.0 Q 660.0 650.0 648.0 650.0 L 492.0 650.4 Q 480.0 650.0 480.0 638.0 L 481.1 592.0 Q 480.0 580.0 492.0 580.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="570" y="626" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">缓存</text><path d="M380.0 468.0 L386.5 455.2 L394.4 443.2 L399.9 429.9 L405.9 416.9 L413.0 404.5 L420.0 392.0" fill="none" stroke="#6E8FB8" stroke-width="5"/><path d="M 420.0 392.0 L 417.6 420.1 L 398.2 409.9 Z" fill="#6E8FB8"/><path d="M570.0 468.0 L555.0 455.4 L539.1 443.7 L525.9 428.9 L509.2 418.3 L495.0 404.7 L480.0 392.0" fill="none" stroke="#6E8FB8" stroke-width="5"/><path d="M 480.0 392.0 L 506.9 400.4 L 492.8 417.1 Z" fill="#6E8FB8"/><path d="M380.0 578.0 L379.4 572.3 L381.5 566.7 L380.9 561.0 L378.3 555.3 L378.8 549.7 L380.0 544.0" fill="none" stroke="#6E8FB8" stroke-width="5"/><path d="M 380.0 544.0 L 390.9 570.0 L 369.1 570.0 Z" fill="#6E8FB8"/><path d="M570.0 578.0 L571.0 572.3 L568.8 566.7 L570.7 561.0 L571.8 555.3 L568.0 549.7 L570.0 544.0" fill="none" stroke="#6E8FB8" stroke-width="5"/><path d="M 570.0 544.0 L 580.9 570.0 L 559.1 570.0 Z" fill="#6E8FB8"/><text x="70" y="990" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">删掉消息，不等于删掉它变成的东西。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1242" role="img" aria-labelledby="title desc">
+<title id="title">删除只是一座冰山的水面部分</title>
+<desc id="desc">水面之上是被删的消息；水面之下，事实、摘要、向量和缓存都由它衍生而来。</desc>
+<rect width="1200" height="1242" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="337.2" y="240.5" width="525.6" height="84" fill="#FFFFFF" rx="18" stroke="#111111" stroke-width="9"/>
+<path d="M 506.7 345 L 573.3 402.5 L 626.7 368 L 693.3 437 L 746.7 345 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<path d="M 53.3 460 L 1146.7 460" fill="none" stroke="#6E8FB8" stroke-width="8"/>
+<path d="M 346.7 460 L 853.3 460 L 933.3 736 L 826.7 1035 L 440 1035 L 293.3 736 Z" fill="#E5F0FE" stroke="#111111" stroke-width="9"/>
+<rect x="386.7" y="538.1" width="242.5" height="84.9" fill="#FFFFFF" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="638.8" y="539" width="243.2" height="84.6" fill="#FFFFFF" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="384.9" y="664.8" width="241.7" height="83" fill="#FFFFFF" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="640" y="666.7" width="240" height="81.3" fill="#FFFFFF" rx="18" stroke="#111111" stroke-width="8"/>
+<path d="M 506.7 538.2 L 560 450.8" fill="none" stroke="#6E8FB8" stroke-width="5"/>
+<path d="M 560 450.8 L 556.8 483.1 L 530.9 471.4 Z" fill="#6E8FB8"/>
+<path d="M 760 538.2 L 640 450.8" fill="none" stroke="#6E8FB8" stroke-width="5"/>
+<path d="M 640 450.8 L 675.9 460.5 L 657.1 479.7 Z" fill="#6E8FB8"/>
+<path d="M 506.7 664.7 L 506.7 625.6" fill="none" stroke="#6E8FB8" stroke-width="5"/>
+<path d="M 506.7 625.6 L 521.2 655.5 L 492.1 655.5 Z" fill="#6E8FB8"/>
+<path d="M 760 664.7 L 760 625.6" fill="none" stroke="#6E8FB8" stroke-width="5"/>
+<path d="M 760 625.6 L 774.5 655.5 L 745.5 655.5 Z" fill="#6E8FB8"/>
+<path d="M 1027.2 1113.5 L 1025.8 1128.5" fill="none" stroke="#2E2E2E" stroke-width="9"/>
+<path d="M 1052.8 1113.5 L 1054.2 1128.5" fill="none" stroke="#2E2E2E" stroke-width="9"/>
+<ellipse cx="1025.8" cy="1128.5" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<ellipse cx="1054.2" cy="1128.5" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<path d="M 1009.2 1073 Q 990.5 1037.8 996.5 1013" fill="none" stroke="#2E2E2E" stroke-width="8.2"/>
+<path d="M 1070.8 1073 Q 1089.5 1037.8 1083.5 1013" fill="none" stroke="#2E2E2E" stroke-width="8.2"/>
+<ellipse cx="1040" cy="1079" rx="36" ry="39" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.8"/>
+<circle cx="1040" cy="1007.8" r="31.5" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.8"/>
+<circle cx="1028.8" cy="1004" r="4.1" fill="#2E2E2E"/>
+<circle cx="1051.2" cy="1004" r="4.1" fill="#2E2E2E"/>
+<ellipse cx="1019.8" cy="1019.8" rx="5.2" ry="5.2" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1060.2" cy="1019.8" rx="5.2" ry="5.2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1028.8 1021.2 Q 1040 1031.8 1051.2 1021.2" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">删掉一条消息，冰山还在水下。</text>
+<text x="70" y="158.7" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">你删的只是水面上的那一行。</text>
+<text x="600" y="295.5" font-size="26" fill="#111111" font-weight="700" text-anchor="middle">你删掉的那条消息</text>
+<text x="1093.3" y="437" font-size="24" fill="#6E8FB8" font-weight="400" text-anchor="end">水面</text>
+<text x="506.7" y="593.4" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">事实</text>
+<text x="760" y="593.4" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">摘要</text>
+<text x="506.7" y="719.9" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">向量</text>
+<text x="760" y="719.9" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">缓存</text>
+<text x="70" y="1138.5" font-size="30" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">删掉消息，不等于删掉它变成的东西。</text>
+</g>
+</svg>

@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" role="img" aria-labelledby="title desc"><title id="title">删除 m1 的影响集</title><desc id="desc">从 m1 出发能到达五个节点（绿圈），m2 和 s2 与它无关（灰色）。</desc><rect width="900" height="1020" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">删 m1，丢五个。</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">m2 和 s2 不受影响。</text><path d="M180.0 352.0 L180.8 369.7 L179.4 387.3 L178.4 405.0 L178.9 422.7 L178.3 440.3 L180.0 458.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 180.0 458.0 L 169.1 432.0 L 190.9 432.0 Z" fill="#111111"/><path d="M229.2 327.7 L262.2 354.3 L295.7 380.2 L329.4 405.8 L364.0 430.2 L396.0 458.0 L430.8 482.3" fill="none" stroke="#111111" stroke-width="6"/><path d="M 430.8 482.3 L 403.5 475.1 L 416.8 457.8 Z" fill="#111111"/><path d="M180.0 582.0 L181.9 599.7 L178.4 617.3 L180.9 635.0 L180.3 652.7 L180.8 670.3 L180.0 688.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 180.0 688.0 L 169.1 662.0 L 190.9 662.0 Z" fill="#111111"/><path d="M480.0 582.0 L481.4 599.7 L480.0 617.3 L479.2 635.0 L479.2 652.7 L481.6 670.3 L480.0 688.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 480.0 688.0 L 469.1 662.0 L 490.9 662.0 Z" fill="#111111"/><path d="M242.0 750.0 L271.3 748.9 L300.7 748.9 L330.0 751.9 L359.3 749.4 L388.7 750.8 L418.0 750.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 418.0 750.0 L 392.0 760.9 L 392.0 739.1 Z" fill="#111111"/><path d="M765.0 352.0 L766.1 369.7 L766.7 387.3 L765.2 405.0 L765.0 422.7 L764.5 440.3 L765.0 458.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 765.0 458.0 L 754.1 432.0 L 775.9 432.0 Z" fill="#111111"/><path d="M258.1 290.0 L248.5 329.5 L217.9 355.6 L180.0 369.7 L140.6 358.3 L112.4 329.0 L101.7 290.0 L114.3 252.1 L140.1 220.9 L180.0 212.9 L219.0 222.4 L248.0 250.8 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M240.0 290.0 L231.4 319.7 L209.0 340.3 L180.0 347.6 L151.8 338.9 L131.5 318.0 L123.2 290.0 L127.8 259.9 L150.2 238.3 L180.0 230.4 L208.9 240.0 L229.6 261.3 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="302" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">m1</text><path d="M255.7 520.0 L247.6 559.0 L219.3 588.0 L180.0 600.2 L140.7 588.0 L112.2 559.2 L100.1 520.0 L111.3 480.4 L139.9 450.6 L180.0 442.5 L218.0 454.3 L246.4 481.6 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M237.4 520.0 L230.7 549.3 L207.8 568.2 L180.0 577.6 L150.3 571.5 L128.6 549.7 L123.3 520.0 L131.0 491.7 L150.2 468.4 L180.0 462.0 L208.7 470.2 L229.6 491.4 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="532" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">f1</text><path d="M556.4 520.0 L549.4 560.1 L518.4 586.5 L480.0 595.8 L441.8 586.1 L413.0 558.7 L400.0 520.0 L413.8 481.8 L440.2 451.1 L480.0 442.2 L519.1 452.2 L545.4 482.2 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M537.6 520.0 L530.3 549.0 L509.5 571.0 L480.0 580.2 L450.8 570.5 L431.7 547.9 L423.9 520.0 L429.3 490.7 L452.2 471.8 L480.0 460.5 L509.5 468.9 L532.3 489.8 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="480" y="532" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">s1</text><path d="M259.7 750.0 L248.5 789.6 L219.1 817.8 L180.0 828.7 L140.7 818.0 L112.1 789.2 L102.5 750.0 L113.3 711.5 L139.8 680.4 L180.0 670.9 L218.5 683.2 L247.7 710.9 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M236.3 750.0 L229.1 778.4 L210.0 801.9 L180.0 808.6 L151.3 799.7 L129.7 779.0 L121.6 750.0 L128.0 720.0 L150.4 698.7 L180.0 690.6 L208.1 701.2 L230.7 720.7 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="762" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">v1</text><path d="M556.5 750.0 L549.6 790.2 L519.2 817.9 L480.0 828.1 L441.8 816.2 L412.9 788.8 L403.1 750.0 L413.1 711.4 L441.1 682.6 L480.0 673.1 L517.8 684.5 L547.8 710.9 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M537.4 750.0 L528.3 777.9 L509.0 800.3 L480.0 808.5 L450.0 802.0 L428.6 779.7 L422.6 750.0 L431.7 722.1 L451.9 701.3 L480.0 689.7 L507.9 701.6 L531.6 720.2 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="480" y="762" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">cache</text><path d="M823.3 290.0 L816.1 319.5 L793.9 340.0 L765.0 348.5 L736.0 340.3 L716.8 317.8 L706.6 290.0 L713.4 260.2 L735.2 238.4 L765.0 232.2 L793.3 241.0 L814.8 261.3 Z" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/><text x="765" y="302" font-size="30" font-weight="700" fill="#536579" text-anchor="middle">m2</text><path d="M822.0 520.0 L815.2 549.0 L794.6 571.2 L765.0 577.8 L736.0 570.2 L714.8 549.0 L709.3 520.0 L715.1 491.2 L736.0 469.7 L765.0 460.7 L794.0 469.8 L816.4 490.3 Z" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/><text x="765" y="532" font-size="30" font-weight="700" fill="#536579" text-anchor="middle">s2</text><text x="450" y="920" font-size="34" font-weight="700" fill="#177245" text-anchor="middle" paint-order="stroke" stroke="#177245" stroke-width="1.1" stroke-linejoin="round">删 m1，丢五个</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1173" role="img" aria-labelledby="title desc">
+<title id="title">删除 m1 的影响集</title>
+<desc id="desc">从 m1 出发能到达五个节点（绿圈），m2 和 s2 与它无关（灰色）。</desc>
+<rect width="1200" height="1173" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 240 404.8 L 240 526.7" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 240 526.7 L 225.5 496.8 L 254.5 496.8 Z" fill="#111111"/>
+<path d="M 305.6 376.9 L 574.4 554.6" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 574.4 554.6 L 538 546.4 L 555.7 526.5 Z" fill="#111111"/>
+<path d="M 240 669.3 L 240 791.2" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 240 791.2 L 225.5 761.3 L 254.5 761.3 Z" fill="#111111"/>
+<path d="M 640 669.3 L 640 791.2" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 640 791.2 L 625.5 761.3 L 654.5 761.3 Z" fill="#111111"/>
+<path d="M 322.7 862.5 L 557.3 862.5" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 557.3 862.5 L 522.7 875 L 522.7 850 Z" fill="#111111"/>
+<path d="M 1020 404.8 L 1020 526.7" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 1020 526.7 L 1005.5 496.8 L 1034.5 496.8 Z" fill="#111111"/>
+<circle cx="239.9" cy="335" r="104.1" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="242.1" cy="332.3" r="77.7" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="237.2" cy="599.6" r="104.3" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="240.5" cy="597.8" r="77.1" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="637.6" cy="596.8" r="103.4" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="641" cy="598.4" r="77.6" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="241.5" cy="862.3" r="104.7" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="238.6" cy="862" r="77.7" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="639.7" cy="863.2" r="103.3" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="640" cy="861.5" r="77.1" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="1019.9" cy="333.9" r="77.4" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/>
+<circle cx="1020.9" cy="597.1" r="77.3" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/>
+<path d="M 1016.4 1082.4 L 1014.8 1098.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<path d="M 1043.6 1082.4 L 1045.2 1098.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<ellipse cx="1014.8" cy="1098.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1045.2" cy="1098.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 997.2 1039.2 Q 979.6 1015.2 986 994.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<path d="M 1062.8 1039.2 Q 1080.4 1015.2 1074 994.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<ellipse cx="1030" cy="1045.6" rx="38.4" ry="41.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1030" cy="969.6" r="33.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1018" cy="965.6" r="4.4" fill="#2E2E2E"/>
+<circle cx="1042" cy="965.6" r="4.4" fill="#2E2E2E"/>
+<ellipse cx="1008.4" cy="982.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1051.6" cy="982.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1013.2 954.4 Q 1019.6 949.6 1026 953.6" fill="none" stroke="#2E2E2E" stroke-width="3.2"/>
+<path d="M 1034 953.6 Q 1040.4 949.6 1046.8 954.4" fill="none" stroke="#2E2E2E" stroke-width="3.2"/>
+<ellipse cx="1030" cy="987.2" rx="6.4" ry="8" fill="#2E2E2E"/>
+<path d="M 988.4 932 Q 981.2 942.4 988.4 946.4 Q 995.6 942.4 988.4 932 Z" fill="#6FA8DC"/>
+<path d="M 1071.6 959.2 Q 1066 967.2 1071.6 970.4 Q 1077.2 967.2 1071.6 959.2 Z" fill="#6FA8DC"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">删 m1，丢五个。</text>
+<text x="70" y="158.7" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">m2 和 s2 不受影响。</text>
+<text x="240" y="347.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">m1</text>
+<text x="240" y="611.8" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">f1</text>
+<text x="640" y="611.8" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">s1</text>
+<text x="240" y="876.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">v1</text>
+<text x="640" y="876.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">cache</text>
+<text x="1020" y="347.3" font-size="30" fill="#536579" font-weight="700" text-anchor="middle">m2</text>
+<text x="1020" y="611.8" font-size="30" fill="#536579" font-weight="700" text-anchor="middle">s2</text>
+<text x="600" y="1058" font-size="34" fill="#177245" font-weight="700" text-anchor="middle" stroke="#177245" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">删 m1，丢五个</text>
+</g>
+</svg>

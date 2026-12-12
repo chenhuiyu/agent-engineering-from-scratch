@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" role="img" aria-labelledby="title desc"><title id="title">Impact set of deleting m1</title><desc id="desc">Five nodes are reachable from m1 (green rings); m2 and s2 are unrelated (gray).</desc><rect width="900" height="1020" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">Delete m1, lose five.</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">m2 and s2 survive.</text><path d="M180.0 352.0 L178.5 369.7 L181.2 387.3 L181.8 405.0 L181.1 422.7 L181.0 440.3 L180.0 458.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 180.0 458.0 L 169.1 432.0 L 190.9 432.0 Z" fill="#111111"/><path d="M229.2 327.7 L261.9 354.7 L295.9 379.8 L330.8 403.9 L363.1 431.5 L397.6 456.0 L430.8 482.3" fill="none" stroke="#111111" stroke-width="6"/><path d="M 430.8 482.3 L 403.5 475.1 L 416.8 457.8 Z" fill="#111111"/><path d="M180.0 582.0 L181.3 599.7 L178.8 617.3 L178.9 635.0 L180.3 652.7 L178.1 670.3 L180.0 688.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 180.0 688.0 L 169.1 662.0 L 190.9 662.0 Z" fill="#111111"/><path d="M480.0 582.0 L478.4 599.7 L481.9 617.3 L480.0 635.0 L478.7 652.7 L479.3 670.3 L480.0 688.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 480.0 688.0 L 469.1 662.0 L 490.9 662.0 Z" fill="#111111"/><path d="M242.0 750.0 L271.3 750.7 L300.7 749.5 L330.0 750.7 L359.3 749.6 L388.7 748.2 L418.0 750.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 418.0 750.0 L 392.0 760.9 L 392.0 739.1 Z" fill="#111111"/><path d="M765.0 352.0 L763.4 369.7 L766.5 387.3 L766.0 405.0 L765.8 422.7 L764.2 440.3 L765.0 458.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 765.0 458.0 L 754.1 432.0 L 775.9 432.0 Z" fill="#111111"/><path d="M258.6 290.0 L248.0 329.2 L217.9 355.6 L180.0 370.0 L142.1 355.6 L111.4 329.6 L103.2 290.0 L114.3 252.0 L141.9 224.0 L180.0 211.1 L220.2 220.3 L247.7 250.9 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M235.6 290.0 L229.4 318.5 L209.7 341.5 L180.0 348.6 L152.0 338.4 L129.7 319.0 L120.2 290.0 L131.2 261.8 L150.0 238.0 L180.0 230.9 L208.9 239.9 L232.3 259.8 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="302" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">m1</text><path d="M260.2 520.0 L247.7 559.1 L219.2 587.8 L180.0 596.4 L141.4 586.9 L112.1 559.2 L99.5 520.0 L111.8 480.6 L139.9 450.5 L180.0 444.0 L219.9 450.8 L246.7 481.5 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M239.0 520.0 L228.6 548.1 L208.0 568.6 L180.0 580.5 L151.4 569.6 L128.0 550.0 L121.1 520.0 L131.8 492.2 L150.3 468.6 L180.0 459.9 L208.5 470.7 L228.6 491.9 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="532" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">f1</text><path d="M559.0 520.0 L547.6 559.1 L518.5 586.7 L480.0 598.6 L440.6 588.2 L413.0 558.7 L400.5 520.0 L410.4 479.8 L439.9 450.5 L480.0 441.7 L519.8 451.0 L549.2 480.0 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M537.8 520.0 L529.7 548.7 L508.1 568.7 L480.0 579.7 L451.6 569.2 L431.0 548.3 L423.4 520.0 L430.0 491.1 L450.0 468.0 L480.0 460.2 L508.3 471.0 L530.1 491.1 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="480" y="532" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">s1</text><path d="M255.7 750.0 L248.0 789.3 L217.8 815.4 L180.0 826.8 L140.9 817.6 L111.1 789.8 L100.5 750.0 L111.6 710.5 L141.1 682.6 L180.0 670.7 L219.1 682.3 L247.3 711.1 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M235.5 750.0 L232.1 780.1 L210.2 802.4 L180.0 809.9 L150.4 801.2 L130.3 778.7 L121.9 750.0 L128.8 720.5 L151.0 699.8 L180.0 689.7 L210.0 698.1 L230.2 721.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="180" y="762" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">v1</text><path d="M560.0 750.0 L546.8 788.6 L518.0 815.7 L480.0 829.5 L440.5 818.4 L412.9 788.7 L401.2 750.0 L413.7 711.7 L441.9 684.0 L480.0 673.0 L517.9 684.3 L545.8 712.0 Z" fill="none" stroke="#177245" stroke-width="7"/><path d="M536.6 750.0 L529.8 778.7 L510.2 802.3 L480.0 805.9 L450.0 801.9 L429.4 779.2 L420.5 750.0 L430.9 721.6 L449.9 697.9 L480.0 693.3 L509.9 698.2 L529.0 721.7 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="480" y="762" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">cache</text><path d="M822.6 290.0 L814.4 318.5 L793.7 339.7 L765.0 348.7 L736.8 338.9 L714.1 319.4 L707.7 290.0 L713.3 260.1 L736.9 241.4 L765.0 230.4 L794.4 239.1 L814.9 261.2 Z" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/><text x="765" y="302" font-size="30" font-weight="700" fill="#536579" text-anchor="middle">m2</text><path d="M822.0 520.0 L815.4 549.1 L793.9 570.1 L765.0 578.0 L735.7 570.7 L714.5 549.2 L704.9 520.0 L712.7 489.8 L735.2 468.3 L765.0 464.1 L793.6 470.5 L815.9 490.6 Z" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/><text x="765" y="532" font-size="30" font-weight="700" fill="#536579" text-anchor="middle">s2</text><text x="450" y="920" font-size="34" font-weight="700" fill="#177245" text-anchor="middle" paint-order="stroke" stroke="#177245" stroke-width="1.1" stroke-linejoin="round">delete m1, lose five</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1173" role="img" aria-labelledby="title desc">
+<title id="title">Impact set of deleting m1</title>
+<desc id="desc">Five nodes are reachable from m1 (green rings); m2 and s2 are unrelated (gray).</desc>
+<rect width="1200" height="1173" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 240 404.8 L 240 526.7" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 240 526.7 L 225.5 496.8 L 254.5 496.8 Z" fill="#111111"/>
+<path d="M 305.6 376.9 L 574.4 554.6" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 574.4 554.6 L 538 546.4 L 555.7 526.5 Z" fill="#111111"/>
+<path d="M 240 669.3 L 240 791.2" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 240 791.2 L 225.5 761.3 L 254.5 761.3 Z" fill="#111111"/>
+<path d="M 640 669.3 L 640 791.2" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 640 791.2 L 625.5 761.3 L 654.5 761.3 Z" fill="#111111"/>
+<path d="M 322.7 862.5 L 557.3 862.5" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 557.3 862.5 L 522.7 875 L 522.7 850 Z" fill="#111111"/>
+<path d="M 1020 404.8 L 1020 526.7" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 1020 526.7 L 1005.5 496.8 L 1034.5 496.8 Z" fill="#111111"/>
+<circle cx="241.2" cy="334.1" r="103.8" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="237.2" cy="333.2" r="77.6" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="239.8" cy="598.2" r="104.6" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="240.1" cy="598.2" r="77.3" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="639.7" cy="598.2" r="105.2" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="640.8" cy="597.9" r="77" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="237.5" cy="861.1" r="104" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="238.3" cy="862.3" r="78.5" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="640.8" cy="863.9" r="103.3" fill="none" stroke="#177245" stroke-width="7"/>
+<circle cx="638.1" cy="862" r="77.6" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<circle cx="1020.2" cy="333" r="77.2" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/>
+<circle cx="1017.9" cy="599.2" r="77.8" fill="#DDE4EC" stroke="#8A94A6" stroke-width="8"/>
+<path d="M 1016.4 1082.4 L 1014.8 1098.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<path d="M 1043.6 1082.4 L 1045.2 1098.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<ellipse cx="1014.8" cy="1098.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1045.2" cy="1098.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 997.2 1039.2 Q 979.6 1015.2 986 994.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<path d="M 1062.8 1039.2 Q 1080.4 1015.2 1074 994.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<ellipse cx="1030" cy="1045.6" rx="38.4" ry="41.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1030" cy="969.6" r="33.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1018" cy="965.6" r="4.4" fill="#2E2E2E"/>
+<circle cx="1042" cy="965.6" r="4.4" fill="#2E2E2E"/>
+<ellipse cx="1008.4" cy="982.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1051.6" cy="982.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1013.2 954.4 Q 1019.6 949.6 1026 953.6" fill="none" stroke="#2E2E2E" stroke-width="3.2"/>
+<path d="M 1034 953.6 Q 1040.4 949.6 1046.8 954.4" fill="none" stroke="#2E2E2E" stroke-width="3.2"/>
+<ellipse cx="1030" cy="987.2" rx="6.4" ry="8" fill="#2E2E2E"/>
+<path d="M 988.4 932 Q 981.2 942.4 988.4 946.4 Q 995.6 942.4 988.4 932 Z" fill="#6FA8DC"/>
+<path d="M 1071.6 959.2 Q 1066 967.2 1071.6 970.4 Q 1077.2 967.2 1071.6 959.2 Z" fill="#6FA8DC"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">Delete m1, lose five.</text>
+<text x="70" y="158.7" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">m2 and s2 survive.</text>
+<text x="240" y="347.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">m1</text>
+<text x="240" y="611.8" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">f1</text>
+<text x="640" y="611.8" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">s1</text>
+<text x="240" y="876.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">v1</text>
+<text x="640" y="876.3" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">cache</text>
+<text x="1020" y="347.3" font-size="30" fill="#536579" font-weight="700" text-anchor="middle">m2</text>
+<text x="1020" y="611.8" font-size="30" fill="#536579" font-weight="700" text-anchor="middle">s2</text>
+<text x="600" y="1058" font-size="34" fill="#177245" font-weight="700" text-anchor="middle" stroke="#177245" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">delete m1, lose five</text>
+</g>
+</svg>

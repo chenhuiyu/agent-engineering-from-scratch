@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" role="img" aria-labelledby="title desc"><title id="title">河口三角洲：洪水与干岛</title><desc id="desc">蓝墨水从源头顺每条水道漫向大海；旁边的小岛始终干燥。</desc><rect width="900" height="1080" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一场洪水，从一个源头漫开。</text><text x="70" y="138" font-size="40" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">每条水道都被淹了——除了一座岛。</text><path d="M500.5 240.0 L496.6 266.9 L476.9 286.7 L450.0 293.7 L423.2 286.5 L405.5 265.7 L399.9 240.0 L403.1 212.9 L423.1 193.4 L450.0 186.9 L475.8 195.4 L494.6 214.2 Z" fill="#E5F0FE" stroke="#111111" stroke-width="9"/><text x="450" y="252" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">源头</text><path d="M 450 292 L 260 470 L 200 700 L 300 880 L 600 880 L 700 700 L 640 470 Z" fill="#E5F0FE"/><path d="M 450 292 L 330 420 L 280 560 L 250 700 L 300 830" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 450 292 L 450 430 L 420 560 L 450 700 L 440 830" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 450 292 L 570 420 L 620 560 L 650 700 L 600 830" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 330 420 L 450 430" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 570 420 L 450 430" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 280 560 L 420 560" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 620 560 L 420 560" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 250 700 L 450 700" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 650 700 L 450 700" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M120.0 920.0 L230.0 917.6 L340.0 918.8 L450.0 921.6 L560.0 921.2 L670.0 918.0 L780.0 920.0" fill="none" stroke="#245FBB" stroke-width="9"/><path d="M 160 950 Q 220 930 280 950 Q 340 970 400 950 Q 460 930 520 950 Q 580 970 640 950 Q 700 930 760 950" fill="none" stroke="#245FBB" stroke-width="7"/><text x="450" y="1010" font-size="28" font-weight="700" fill="#245FBB" text-anchor="middle">大海</text><path d="M 700 560 Q 760 500 820 560 Q 850 620 800 660 Q 730 680 700 620 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M730.0 600.0 L740.0 599.7 L750.0 600.9 L760.0 601.1 L770.0 599.5 L780.0 600.1 L790.0 600.0" fill="none" stroke="#111111" stroke-width="5"/><text x="775" y="592" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">!</text><text x="775" y="730" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">从来不是由</text><text x="775" y="762" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">这个源头衍生的</text><text x="70" y="1058" font-size="26" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">下游的一切都在洪水里。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1242" role="img" aria-labelledby="title desc">
+<title id="title">河口三角洲：洪水与干岛</title>
+<desc id="desc">蓝墨水从源头顺每条水道漫向大海；旁边的小岛始终干燥。</desc>
+<rect width="1200" height="1242" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="600.3" cy="276.3" r="70.1" fill="#E5F0FE" stroke="#111111" stroke-width="9"/>
+<path d="M 600 335.8 L 346.7 540.5 L 266.7 805 L 400 1012 L 800 1012 L 933.3 805 L 853.3 540.5 Z" fill="#E5F0FE"/>
+<path d="M 600 335.8 Q 246.7 642.8 400 954.5" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 600 335.8 Q 526.7 642.8 586.7 954.5" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 600 335.8 Q 953.3 642.8 800 954.5" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 440 483 L 600 494.5" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 760 483 L 600 494.5" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 373.3 644 L 560 644" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 826.7 644 L 560 644" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 333.3 805 L 600 805" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 866.7 805 L 600 805" fill="none" stroke="#245FBB" stroke-width="10"/>
+<path d="M 160 1058 L 1040 1058" fill="none" stroke="#245FBB" stroke-width="9"/>
+<path d="M 213.3 1092.5 Q 293.3 1069.5 373.3 1092.5 Q 453.3 1115.5 533.3 1092.5 Q 613.3 1069.5 693.3 1092.5 Q 773.3 1115.5 853.3 1092.5 Q 933.3 1069.5 1013.3 1092.5" fill="none" stroke="#245FBB" stroke-width="7"/>
+<path d="M 933.3 644 Q 1013.3 575 1093.3 644 Q 1133.3 713 1066.7 759 Q 973.3 782 933.3 713 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<path d="M 973.3 690 L 1053.3 690" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 1003.6 587.9 L 1002.5 598.9" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<path d="M 1022.4 587.9 L 1023.5 598.9" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<ellipse cx="1002.5" cy="598.9" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<ellipse cx="1023.5" cy="598.9" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<path d="M 990.5 558.2 Q 976.7 532.4 981.1 514.2" fill="none" stroke="#2E2E2E" stroke-width="6.1"/>
+<path d="M 1035.5 558.2 Q 1049.3 532.4 1044.9 514.2" fill="none" stroke="#2E2E2E" stroke-width="6.1"/>
+<ellipse cx="1013" cy="562.6" rx="26.4" ry="28.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="2.8"/>
+<circle cx="1013" cy="510.4" r="23.1" fill="#FFD66B" stroke="#2E2E2E" stroke-width="2.8"/>
+<circle cx="1004.8" cy="507.6" r="3" fill="#2E2E2E"/>
+<circle cx="1021.2" cy="507.6" r="3" fill="#2E2E2E"/>
+<ellipse cx="998.1" cy="519.1" rx="3.9" ry="3.9" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1027.8" cy="519.1" rx="3.9" ry="3.9" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1004.8 520.2 Q 1013 528 1021.2 520.2" fill="none" stroke="#2E2E2E" stroke-width="2.5"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">一场洪水，从一个源头漫开。</text>
+<text x="70" y="158.7" font-size="42" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">每条水道都被淹了——除了一座岛。</text>
+<text x="600" y="289.8" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">源头</text>
+<text x="600" y="1161.5" font-size="28" fill="#245FBB" font-weight="700" text-anchor="middle">大海</text>
+<text x="1033.3" y="680.8" font-size="46" fill="#111111" font-weight="700" text-anchor="middle">!</text>
+<text x="1033.3" y="839.5" font-size="24" fill="#111111" font-weight="700" text-anchor="middle">从来不是由</text>
+<text x="1033.3" y="876.3" font-size="24" fill="#111111" font-weight="700" text-anchor="middle">这个源头衍生的</text>
+<text x="70" y="1216.7" font-size="26" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">下游的一切都在洪水里。</text>
+</g>
+</svg>
