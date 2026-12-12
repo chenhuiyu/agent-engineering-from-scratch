@@ -249,5 +249,10 @@
     "52-slot-machine",
     "52-two-dice",
     "52-balance-scale"
+  ],
+  "53-beam-search": [
+    "53-beam-tree",
+    "53-two-roads",
+    "53-domino-logs"
   ]
 }

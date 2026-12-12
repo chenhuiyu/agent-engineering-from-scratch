@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>53-domino-logs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 53-domino-logs: probabilities multiply into a speck, logs add into a readable total.
+// Accent: leaf green (SUCCESS) on the readable total.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('53-domino-logs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  // One domino: a slightly leaning rectangle with a middle line and two dots.
+  function domino(x, y) {
+    const d = `M ${x} ${y} L ${x + 92} ${y - 8} L ${x + 92} ${y + 142} L ${x} ${y + 150} Z`;
+    return D.path(d, { stroke: D.INK, sw: 8 }) +
+      D.path(D.wline(R, x + 4, y + 71, x + 88, y + 64, 1.5), { stroke: D.INK, sw: 5 }) +
+      `<circle cx="${x + 46}" cy="${y + 32}" r="9" fill="${D.INK}"/>` +
+      `<circle cx="${x + 46}" cy="${y + 108}" r="9" fill="${D.INK}"/>`;
+  }
+  if (zh) {
+    b.push(D.T(70, 82, '乘积消失了，和留了下来。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '同样的骨牌，不同的算术。', 29));
+    b.push(D.T(70, 210, '概率相乘', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 82, 'A product vanishes. A sum stays.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Same dominoes, different arithmetic.', 29));
+    b.push(D.T(70, 210, 'probabilities multiply', 26, { fill: D.MUTED }));
+  }
+  // Top row: probabilities
+  b.push(D.T(156, 245, '0.6', 36, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(326, 245, '0.5', 36, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(496, 245, '0.4', 36, { weight: 700, anchor: 'middle' }));
+  b.push(domino(110, 260));
+  b.push(D.T(245, 350, '×', 40, { weight: 700, anchor: 'middle' }));
+  b.push(domino(280, 260));
+  b.push(D.T(415, 350, '×', 40, { weight: 700, anchor: 'middle' }));
+  b.push(domino(450, 260));
+  b.push(D.arrow(R, 570, 335, 690, 335, { color: D.INK, sw: 7, head: 24 }));
+  b.push(`<circle cx="750" cy="335" r="7" fill="${D.INK}"/>`);
+  b.push(D.T(750, 395, '0.12', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(750, 435, zh ? '一个小点' : 'a speck', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Big plus between the rows
+  b.push(D.T(450, 590, '+', 90, { weight: 700, anchor: 'middle' }));
+  // Bottom row: logs
+  if (zh) b.push(D.T(70, 640, '对数相加', 26, { fill: D.MUTED }));
+  else b.push(D.T(70, 640, 'logs add', 26, { fill: D.MUTED }));
+  b.push(D.T(156, 680, '-0.51', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(326, 680, '-0.69', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(496, 680, '-0.92', 32, { weight: 700, anchor: 'middle' }));
+  b.push(domino(110, 695));
+  b.push(D.T(245, 785, '+', 40, { weight: 700, anchor: 'middle' }));
+  b.push(domino(280, 695));
+  b.push(D.T(415, 785, '+', 40, { weight: 700, anchor: 'middle' }));
+  b.push(domino(450, 695));
+  b.push(D.arrow(R, 570, 770, 660, 770, { color: D.SUCCESS, sw: 7, head: 24 }));
+  b.push(D.T(760, 782, '-2.12', 40, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(760, 825, zh ? '可读的总数' : 'readable total', 24, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 930, '对数把消失的乘积变成和。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 930, 'Logs turn a vanishing product into a sum.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '乘积消失，和留下来' : 'A product vanishes, a sum stays';
+  const desc = zh
+    ? '上面：0.6 × 0.5 × 0.4 = 0.12，缩成一个小点；下面：-0.51 + -0.69 + -0.92 = -2.12，可读的总数。'
+    : 'Above: 0.6 x 0.5 x 0.4 = 0.12, a speck. Below: -0.51 + -0.69 + -0.92 = -2.12, a readable total.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

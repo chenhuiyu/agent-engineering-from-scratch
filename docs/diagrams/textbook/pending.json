@@ -13,7 +13,6 @@
   "43-memory-lineage",
   "46-grouped-eval-splits",
   "48-gae",
-  "53-beam-search",
   "55-kv-memory",
   "56-prefix-cache",
   "58-continuous-batching",

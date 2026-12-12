@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>53-two-roads — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 53-two-roads: the wide road ends at a wall, the narrow road reaches the treasure.
+// Accent: leaf green (SUCCESS) on the treasure chest only.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('53-two-roads:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1030;
+  if (zh) {
+    b.push(D.T(70, 82, '宽阔的路撞上了墙。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '狭窄的路通向宝藏。', 29));
+  } else {
+    b.push(D.T(70, 82, 'The wide road ends at a wall.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'The narrow road reaches the treasure.', 29));
+  }
+  // Start sign
+  b.push(D.path(D.wline(R, 110, 450, 110, 620, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 55, 380, 115, 70, 10, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(112, 426, zh ? '起点' : 'START', 30, { weight: 700, anchor: 'middle' }));
+  // Upper road: wide and smooth
+  b.push(D.path(D.wline(R, 180, 330, 690, 330, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 180, 400, 690, 400, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(435, 305, zh ? '又宽又平' : 'wide & smooth', 28, { anchor: 'middle' }));
+  // Brick wall at the end of the upper road
+  b.push(D.path(D.wrect(R, 700, 300, 130, 170, 8, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 700, 342, 830, 342, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 700, 385, 830, 385, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 700, 427, 830, 427, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 765, 300, 765, 342, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 730, 342, 730, 385, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 800, 342, 800, 385, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 765, 385, 765, 427, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 730, 427, 730, 470, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 800, 427, 800, 470, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(765, 512, zh ? '死路' : 'dead end', 26, { anchor: 'middle' }));
+  // Lower road: narrow and bumpy
+  b.push(D.path(D.wline(R, 180, 620, 690, 620, 7.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 180, 665, 690, 665, 7.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(435, 600, zh ? '又窄又颠' : 'narrow & bumpy', 28, { anchor: 'middle' }));
+  // Treasure chest at the end of the lower road
+  b.push(D.path(D.wrect(R, 700, 620, 140, 100, 10, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.path('M 700 660 Q 770 590 840 660', { fill: 'none', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.path(D.wline(R, 700, 660, 840, 660, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(`<circle cx="770" cy="668" r="13" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="6"/>`);
+  b.push(D.T(770, 762, zh ? '宝藏' : 'treasure', 26, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  // Small sign at the fork
+  b.push(D.path(D.wline(R, 430, 850, 430, 920, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 290, 750, 290, 100, 10, 2.0), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(435, 792, '宽度 1 到此为止', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(435, 830, '宽度 2 继续前进', 26, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(435, 792, 'width 1 stops here', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(435, 830, 'width 2 walks on', 26, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 990, '第一步不是整条路。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'The first step is not the whole road.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '宽阔的路撞上墙' : 'The wide road ends at a wall';
+  const desc = zh
+    ? '两条路：上面又宽又平，最后撞上砖墙；下面又窄又颠，最后通向宝藏。'
+    : 'Two roads: the wide smooth one ends at a brick wall; the narrow bumpy one reaches the treasure chest.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

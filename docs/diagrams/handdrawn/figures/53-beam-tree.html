@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>53-beam-tree — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 53-beam-tree: the tall first step loses (Section 3 tree).
+// Accent: leaf green (SUCCESS) on the winning apple only.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('53-beam-tree:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 82, '看起来高的一步，输了。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'S → A 看起来更好，S → B 赢了。', 29));
+  } else {
+    b.push(D.T(70, 82, 'The tall first step loses.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'S → A looks better. S → B wins.', 29));
+  }
+  // S node
+  b.push(D.path(D.wcircle(R, 140, 480, 46, 3), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(140, 496, 'S', 46, { weight: 700, anchor: 'middle' }));
+  // Branch A: thick and tall at first
+  b.push(D.path(D.wline(R, 186, 452, 420, 320, 2.5), { stroke: D.INK, sw: 14 }));
+  b.push(D.path(D.wcircle(R, 460, 300, 42, 3), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(460, 316, 'A', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(290, 372, '4', 40, { weight: 700 }));
+  // Twig to X: thin, tiny
+  b.push(D.path(D.wline(R, 502, 278, 690, 210, 2.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wcircle(R, 725, 200, 30, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(725, 212, 'X', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(620, 178, '0', 36, { weight: 700 }));
+  // Branch B: shorter at first
+  b.push(D.path(D.wline(R, 186, 508, 420, 640, 2.5), { stroke: D.INK, sw: 10 }));
+  b.push(D.path(D.wcircle(R, 460, 660, 42, 3), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(460, 676, 'B', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(290, 648, '3', 40, { weight: 700 }));
+  // To Y: the apple
+  b.push(D.path(D.wline(R, 502, 682, 655, 765, 2.5), { stroke: D.INK, sw: 10 }));
+  b.push(D.path(D.wcircle(R, 730, 800, 58, 3), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.path(D.wline(R, 730, 742, 728, 710, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 728 712 Q 768 678 796 698 Q 762 726 728 712 Z', { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(730, 816, 'Y', 44, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(730, 908, '10', 40, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Magnifying glass hovering over the apple
+  b.push(D.path(D.wcircle(R, 730, 800, 80, 3), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 786, 744, 848, 682, 2.0), { stroke: D.INK, sw: 12 }));
+  if (zh) {
+    b.push(D.T(70, 1000, '宽度 1 返回 4，最优是 13。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1000, 'Width 1 returns 4. The optimum is 13.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '看起来高的一步输了' : 'The tall first step loses';
+  const desc = zh
+    ? '从 S 分出的两条枝：A 开头 4 分，末端 X 只值 0；B 开头 3 分，末端 Y 值 10。'
+    : 'Two branches from S: A starts at 4 but ends in X worth 0; B starts at 3 but ends in Y worth 10.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
