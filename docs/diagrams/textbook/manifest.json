@@ -523,5 +523,13 @@
     "21-tradeoffs",
     "21-chunking-overlap",
     "21-count-windows"
+  ],
+  "31-rate-limit": [
+    "31-bucket-flow",
+    "31-worked-trace",
+    "31-fixed-window-burst",
+    "31-three-gates",
+    "31-bucket-cap",
+    "31-bound-line"
   ]
 }

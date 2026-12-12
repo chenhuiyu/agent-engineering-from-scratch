@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+<title id="title">Admitted-cost bound: C + rΔt, C = 5, r = 2</title>
+<desc id="desc">The bound C + rΔt for C = 5, r = 2: a burst of 5 is possible at once, then admission grows at 2 per second.</desc>
+<rect width="1200" height="1100" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Burst 5 at once, then 2 a second.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Admitted cost</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">always has a ceiling.</text>
+<text x="150" y="236" font-size="24" fill="#536579">admitted A</text>
+<line x1="150" y1="750" x2="1050" y2="750" stroke="#111111" stroke-width="5"/>
+<line x1="150" y1="750" x2="150" y2="250" stroke="#111111" stroke-width="5"/>
+<line x1="142" y1="750" x2="158" y2="750" stroke="#111111" stroke-width="4"/>
+<text x="128" y="757" font-size="20" fill="#536579" text-anchor="end">0</text>
+<line x1="142" y1="650" x2="158" y2="650" stroke="#111111" stroke-width="4"/>
+<text x="128" y="657" font-size="20" fill="#536579" text-anchor="end">5</text>
+<line x1="142" y1="550" x2="158" y2="550" stroke="#111111" stroke-width="4"/>
+<text x="128" y="557" font-size="20" fill="#536579" text-anchor="end">10</text>
+<line x1="142" y1="450" x2="158" y2="450" stroke="#111111" stroke-width="4"/>
+<text x="128" y="457" font-size="20" fill="#536579" text-anchor="end">15</text>
+<line x1="142" y1="350" x2="158" y2="350" stroke="#111111" stroke-width="4"/>
+<text x="128" y="357" font-size="20" fill="#536579" text-anchor="end">20</text>
+<line x1="142" y1="250" x2="158" y2="250" stroke="#111111" stroke-width="4"/>
+<text x="128" y="257" font-size="20" fill="#536579" text-anchor="end">25</text>
+<line x1="150" y1="742" x2="150" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="150" y="786" font-size="20" fill="#536579" text-anchor="middle">0</text>
+<line x1="330" y1="742" x2="330" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="330" y="786" font-size="20" fill="#536579" text-anchor="middle">2</text>
+<line x1="510" y1="742" x2="510" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="510" y="786" font-size="20" fill="#536579" text-anchor="middle">4</text>
+<line x1="690" y1="742" x2="690" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="690" y="786" font-size="20" fill="#536579" text-anchor="middle">6</text>
+<line x1="870" y1="742" x2="870" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="870" y="786" font-size="20" fill="#536579" text-anchor="middle">8</text>
+<line x1="1050" y1="742" x2="1050" y2="758" stroke="#111111" stroke-width="4"/>
+<text x="1050" y="786" font-size="20" fill="#536579" text-anchor="middle">10</text>
+<text x="600" y="824" font-size="24" fill="#536579" text-anchor="middle">interval Δt (s)</text>
+<polyline points="150,650 240,610 330,570 420,530 510,490 600,450 690,410 780,370 870,330 960,290 1050,250" fill="none" stroke="#087C78" stroke-width="6"/>
+<circle cx="150" cy="650" r="12" fill="#087C78"/>
+<text x="176" y="642" font-size="30" font-weight="700" fill="#111111">5</text>
+<text x="176" y="678" font-size="24" fill="#087C78">burst of 5 at once</text>
+<circle cx="1050" cy="250" r="12" fill="#087C78"/>
+<text x="1024" y="236" font-size="30" font-weight="700" fill="#111111" text-anchor="end">25</text>
+<text x="1024" y="286" font-size="24" fill="#087C78" text-anchor="end">25 in 10 s</text>
+<rect x="150" y="880" width="900" height="64" rx="14" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<text x="600" y="922" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">Bound: admitted ≤ 5 + 2 × Δt</text>
+<text x="600" y="990" font-size="24" fill="#536579" text-anchor="middle">At Δt = 0.002 s the bound is 5.004, so at most 5.</text>
+<text x="70" y="1070" font-size="32" font-weight="700" fill="#111111">No window to straddle: the bound holds everywhere.</text>
+</g>
+</svg>

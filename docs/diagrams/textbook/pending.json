@@ -1,6 +1,5 @@
 [
   "22-bm25",
   "23-hybrid",
-  "31-rate-limit",
   "38-backpressure"
 ]

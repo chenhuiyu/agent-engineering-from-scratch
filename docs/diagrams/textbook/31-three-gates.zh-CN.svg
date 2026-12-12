@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Three gates: fixed window, token bucket, sliding window</title>
+<desc id="desc">The fixed window has a gap, the token bucket catches drops one by one, and the sliding window remembers every timestamp.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">三道门，一个问题：</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">哪道门</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">没有接缝？</text>
+<rect x="60" y="250" width="340" height="410" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="230" y="316" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<text x="230" y="366" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">固定窗口</text>
+<rect x="100" y="410" width="40" height="130" rx="8" fill="#DDE4EC" stroke="#111111" stroke-width="5"/>
+<rect x="360" y="410" width="40" height="130" rx="8" fill="#DDE4EC" stroke="#111111" stroke-width="5"/>
+<line x1="100" y1="440" x2="140" y2="440" stroke="#111111" stroke-width="5"/>
+<line x1="360" y1="440" x2="400" y2="440" stroke="#111111" stroke-width="5"/>
+<line x1="100" y1="490" x2="140" y2="490" stroke="#111111" stroke-width="5"/>
+<line x1="360" y1="490" x2="400" y2="490" stroke="#111111" stroke-width="5"/>
+<path d="M 180.24 529.48 L 179.68 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<path d="M 189.76 529.48 L 190.32 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<ellipse cx="179.7" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<ellipse cx="190.3" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<path d="M 173.52 514.36 Q 167.36 505.96 169.6 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<path d="M 196.48 514.36 Q 202.64 505.96 200.4 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<ellipse cx="185" cy="516.6" rx="13.4" ry="14.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="185" cy="490" r="11.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 182.76 479.08 Q 185 475.16 187.24 479.08" fill="none" stroke="#2E2E2E" stroke-width="1.12"/>
+<circle cx="180.8" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="189.2" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="177.4" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="192.6" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 180.8 493.64 Q 185 497.56 189.2 493.64" fill="none" stroke="#2E2E2E" stroke-width="1.2600000000000002"/>
+<path d="M 225.24 529.48 L 224.68 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<path d="M 234.76 529.48 L 235.32 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<ellipse cx="224.7" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<ellipse cx="235.3" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<path d="M 218.52 514.36 Q 212.36 505.96 214.6 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<path d="M 241.48 514.36 Q 247.64 505.96 245.4 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<ellipse cx="230" cy="516.6" rx="13.4" ry="14.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="230" cy="490" r="11.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 227.76 479.08 Q 230 475.16 232.24 479.08" fill="none" stroke="#2E2E2E" stroke-width="1.12"/>
+<circle cx="225.8" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="234.2" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="222.4" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="237.6" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 225.8 493.64 Q 230 497.56 234.2 493.64" fill="none" stroke="#2E2E2E" stroke-width="1.2600000000000002"/>
+<path d="M 270.24 529.48 L 269.68 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<path d="M 279.76 529.48 L 280.32 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<ellipse cx="269.7" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<ellipse cx="280.3" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<path d="M 263.52 514.36 Q 257.36 505.96 259.6 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<path d="M 286.48 514.36 Q 292.64 505.96 290.4 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<ellipse cx="275" cy="516.6" rx="13.4" ry="14.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="275" cy="490" r="11.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 272.76 479.08 Q 275 475.16 277.24 479.08" fill="none" stroke="#2E2E2E" stroke-width="1.12"/>
+<circle cx="270.8" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="279.2" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="267.4" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="282.6" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 270.8 493.64 Q 275 497.56 279.2 493.64" fill="none" stroke="#2E2E2E" stroke-width="1.2600000000000002"/>
+<path d="M 315.24 529.48 L 314.68 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<path d="M 324.76 529.48 L 325.32 535.08" fill="none" stroke="#2E2E2E" stroke-width="3.3600000000000003"/>
+<ellipse cx="314.7" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<ellipse cx="325.3" cy="535.6" rx="3.6" ry="1.7" fill="#2E2E2E"/>
+<path d="M 308.52 514.36 Q 302.36 505.96 304.6 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<path d="M 331.48 514.36 Q 337.64 505.96 335.4 498.68" fill="none" stroke="#2E2E2E" stroke-width="3.08"/>
+<ellipse cx="320" cy="516.6" rx="13.4" ry="14.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="320" cy="490" r="11.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 317.76 479.08 Q 320 475.16 322.24 479.08" fill="none" stroke="#2E2E2E" stroke-width="1.12"/>
+<circle cx="315.8" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="324.2" cy="488.6" r="1.5" fill="#2E2E2E"/>
+<circle cx="312.4" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="327.6" cy="493.1" r="2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 315.8 493.64 Q 320 497.56 324.2 493.64" fill="none" stroke="#2E2E2E" stroke-width="1.2600000000000002"/>
+<text x="230" y="600" font-size="26" fill="#536579" text-anchor="middle">中间有个缺口</text>
+<rect x="430" y="250" width="340" height="410" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="316" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+<text x="600" y="366" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">令牌桶</text>
+<circle cx="600" cy="430" r="10" fill="#6FA8DC"/>
+<circle cx="600" cy="465" r="10" fill="#6FA8DC"/>
+<path d="M 525.0 485 L 675.0 485 L 653.0 595 L 547.0 595 Z" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<line x1="519" y1="485" x2="681" y2="485" stroke="#111111" stroke-width="7"/>
+<circle cx="600" cy="553" r="18" fill="#FFD66B" stroke="#9A5707" stroke-width="4"/>
+<text x="600" y="642" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">一滴一滴接</text>
+<rect x="800" y="250" width="340" height="410" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="6"/>
+<text x="970" y="316" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<text x="970" y="366" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">滑动窗口</text>
+<rect x="850" y="400" width="240" height="170" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="970" y="440" font-size="22" fill="#111111" text-anchor="middle">t = 0.997</text>
+<text x="970" y="476" font-size="22" fill="#111111" text-anchor="middle">t = 0.999</text>
+<text x="970" y="512" font-size="22" fill="#111111" text-anchor="middle">t = 1.001</text>
+<text x="970" y="548" font-size="22" fill="#111111" text-anchor="middle">t = 1.003</text>
+<text x="970" y="642" font-size="26" fill="#536579" text-anchor="middle">每个时间都记着</text>
+<text x="70" y="950" font-size="32" font-weight="700" fill="#111111">令牌桶用两个数封住接缝。</text>
+<path d="M 1048.1 928.7 L 1046.7 942.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<path d="M 1071.9 928.7 L 1073.3 942.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<ellipse cx="1046.7" cy="944.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<ellipse cx="1073.3" cy="944.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<path d="M 1031.3 890.9 Q 1013.8 865.0 1019.4 842.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<path d="M 1088.7 890.9 Q 1106.2 865.0 1100.6 842.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<ellipse cx="1060" cy="896.5" rx="33.6" ry="36.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1060" cy="830" r="29.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1054.4 802.7 Q 1060 792.9 1065.6 802.7" fill="none" stroke="#2E2E2E" stroke-width="2.8"/>
+<circle cx="1049.5" cy="826.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1070.5" cy="826.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1041.1" cy="837.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1078.9" cy="837.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1049.5 839.1 Q 1060 848.9 1070.5 839.1" fill="none" stroke="#2E2E2E" stroke-width="3.15"/>
+</g>
+</svg>

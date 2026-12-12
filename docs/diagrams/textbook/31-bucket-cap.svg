@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">The bucket, the tap and the lid C</title>
+<desc id="desc">Tokens drip in from above, a hand takes them out, and the lid C stops the bucket from overflowing.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Tokens drip in. Hands take them out.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">The lid C</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">is the whole guarantee.</text>
+<rect x="540" y="250" width="120" height="34" rx="10" fill="#DDE4EC" stroke="#111111" stroke-width="5"/>
+<rect x="640" y="258" width="60" height="26" rx="8" fill="#DDE4EC" stroke="#111111" stroke-width="5"/>
+<line x1="600" y1="284" x2="600" y2="320" stroke="#111111" stroke-width="6"/>
+<circle cx="600" cy="330" r="10" fill="#6FA8DC"/>
+<circle cx="600" cy="360" r="10" fill="#6FA8DC"/>
+<circle cx="600" cy="390" r="10" fill="#6FA8DC"/>
+<text x="330" y="320" font-size="27" font-weight="700" fill="#111111">refill in</text>
+<line x1="380" y1="330" x2="502.4" y2="356.2" stroke="#087C78" stroke-width="6"/>
+<path d="M 520 360 L 504 346 L 500 366 Z" fill="#087C78"/>
+<rect x="420" y="430" width="360" height="56" rx="16" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<text x="600" y="470" font-size="40" font-weight="700" fill="#9A5707" text-anchor="middle">C</text>
+<text x="600" y="522" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">the lid blocks overflow</text>
+<path d="M 470.0 540 L 730.0 540 L 708.0 710 L 492.0 710 Z" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<line x1="464" y1="540" x2="736" y2="540" stroke="#111111" stroke-width="7"/>
+<circle cx="556" cy="668" r="18" fill="#FFD66B" stroke="#9A5707" stroke-width="4"/>
+<circle cx="600" cy="668" r="18" fill="#FFD66B" stroke="#9A5707" stroke-width="4"/>
+<circle cx="644" cy="668" r="18" fill="#FFD66B" stroke="#9A5707" stroke-width="4"/>
+<path d="M 934.7 726.9 L 932.9 744.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<path d="M 965.3 726.9 L 967.1 744.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<ellipse cx="932.9" cy="746.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<ellipse cx="967.1" cy="746.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<path d="M 913.1 678.3 Q 893.3 651.3 900.5 627.9" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<path d="M 986.9 678.3 Q 1006.7 651.3 999.5 627.9" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<ellipse cx="950" cy="685.5" rx="43.2" ry="46.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="950" cy="600" r="37.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 942.8 564.9 Q 950 552.3 957.2 564.9" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<circle cx="936.5" cy="595.5" r="5" fill="#2E2E2E"/>
+<circle cx="963.5" cy="595.5" r="5" fill="#2E2E2E"/>
+<circle cx="925.7" cy="609.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="974.3" cy="609.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 936.5 611.7 Q 950 624.3 963.5 611.7" fill="none" stroke="#2E2E2E" stroke-width="4.05"/>
+<text x="950" y="800" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">spend out</text>
+<line x1="880" y1="640" x2="798" y2="640" stroke="#111111" stroke-width="6"/>
+<path d="M 780 640 L 798 650 L 798 630 Z" fill="#111111"/>
+<text x="70" y="950" font-size="32" font-weight="700" fill="#111111">Never more than C. Never less than zero.</text>
+</g>
+</svg>
