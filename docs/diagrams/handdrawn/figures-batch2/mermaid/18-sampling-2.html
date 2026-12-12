@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-sampling-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 18-sampling-2 — generated from docs/diagrams/mermaid/18-sampling-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Logits 1000, 1001", "label_zh": "Logits 1000, 1001"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Naive<br/>exp", "label_zh": "Naive<br/>exp"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Overflow: inf", "label_zh": "Overflow: inf"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Subtract<br/>max first", "label_zh": "Subtract<br/>max first"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "exp 0, exp 1", "label_zh": "exp 0, exp 1"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Stable softmax", "label_zh": "Stable softmax"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "About 0.269, 0.731", "label_zh": "About 0.269, 0.731"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Same math", "label_zh": "Same math"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "No<br/>overflow", "label_zh": "No<br/>overflow"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Rules", "label_zh": "Rules"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Temperature positive,<br/>logits finite", "label_zh": "Temperature positive,<br/>logits finite"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "18-sampling-2", "title": {"en": "Naive vs stable softmax on logits 1000, 1001 \u2014 diagram"}, "desc": {"en": "Flowchart: Logits 1000, 1001 to Temperature positive, logits finite (11 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-sampling-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-sampling-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 18-sampling-3 — generated from docs/diagrams/mermaid/18-sampling-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "D", "shape": "rect", "sub": null, "label_en": "Nucleus top-p sampling", "label_zh": "Nucleus top-p sampling"}, {"id": "A", "shape": "rect", "sub": null, "label_en": "Greedy decoding", "label_zh": "Greedy decoding"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Most likely token each step", "label_zh": "Most likely token each step"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Reproducible", "label_zh": "Reproducible"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Sample from smallest set over p", "label_zh": "Sample from smallest set over p"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Diverse, less reproducible", "label_zh": "Diverse, less reproducible"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Temperature", "label_zh": "Temperature"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Low: sharper, near greedy", "label_zh": "Low: sharper, near greedy"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "High: flatter, more diverse", "label_zh": "High: flatter, more diverse"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Entropy H", "label_zh": "Entropy H"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Measures uncertainty, not truth", "label_zh": "Measures uncertainty, not truth"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "18-sampling-3", "title": {"en": "Greedy vs nucleus sampling \u2014 diagram"}, "desc": {"en": "Flowchart: Nucleus top-p sampling to Measures uncertainty, not truth (11 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-sampling-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

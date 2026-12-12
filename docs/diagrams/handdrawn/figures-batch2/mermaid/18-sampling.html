@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-sampling — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 18-sampling — generated from docs/diagrams/mermaid/18-sampling.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Logits", "label_zh": "Logits"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Subtract max", "label_zh": "Subtract max"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Stable softmax", "label_zh": "Stable softmax"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Temperature", "label_zh": "Temperature"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Low T, near greedy", "label_zh": "Low T, near greedy"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "High T, diverse", "label_zh": "High T, diverse"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Sample token", "label_zh": "Sample token"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "18-sampling", "title": {"en": "Numerical stability and sampling — diagram"}, "desc": {"en": "Flowchart: Logits to Sample token (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-sampling');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
