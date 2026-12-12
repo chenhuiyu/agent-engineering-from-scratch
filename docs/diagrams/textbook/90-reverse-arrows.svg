@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 920" role="img" aria-labelledby="title desc"><title id="title">Impact of changing C: reverse arrows climb to A</title><desc id="desc">Forward edges A to B, B to C, C back to B form a loop; D sits alone. C is shaded teal and reverse arrows climb from C up to B and then to A.</desc><rect width="900" height="920" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Change C — who feels it?</text><path d="M 94.0 178.1 L 236.0 181.2 Q 250.0 180.0 250.0 194.0 L 248.8 266.0 Q 250.0 280.0 236.0 280.0 L 94.0 279.0 Q 80.0 280.0 80.0 266.0 L 81.8 194.0 Q 80.0 180.0 94.0 180.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="165" y="245" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">A</text><path d="M 604.0 181.1 L 746.0 179.7 Q 760.0 180.0 760.0 194.0 L 759.1 266.0 Q 760.0 280.0 746.0 280.0 L 604.0 279.1 Q 590.0 280.0 590.0 266.0 L 590.9 194.0 Q 590.0 180.0 604.0 180.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="675" y="245" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">B</text><path d="M 604.0 560.1 L 746.0 558.1 Q 760.0 560.0 760.0 574.0 L 760.3 646.0 Q 760.0 660.0 746.0 660.0 L 604.0 660.5 Q 590.0 660.0 590.0 646.0 L 591.1 574.0 Q 590.0 560.0 604.0 560.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="9"/><text x="675" y="625" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">C</text><path d="M 94.0 558.5 L 236.0 558.9 Q 250.0 560.0 250.0 574.0 L 250.8 646.0 Q 250.0 660.0 236.0 660.0 L 94.0 661.2 Q 80.0 660.0 80.0 646.0 L 78.2 574.0 Q 80.0 560.0 94.0 560.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="165" y="625" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">D</text><path d="M258.0 230.0 L312.0 229.3 L366.0 228.6 L420.0 228.6 L474.0 231.6 L528.0 229.1 L582.0 230.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 582.0 230.0 L 558.0 240.1 L 558.0 219.9 Z" fill="#111111"/><path d="M675.0 288.0 L676.9 332.0 L675.7 376.0 L674.6 420.0 L675.8 464.0 L676.2 508.0 L675.0 552.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 675.0 552.0 L 664.9 528.0 L 685.1 528.0 Z" fill="#111111"/><path d="M625.0 552.0 L623.3 508.0 L624.4 464.0 L626.6 420.0 L623.0 376.0 L624.1 332.0 L625.0 288.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 625.0 288.0 L 635.1 312.0 L 614.9 312.0 Z" fill="#111111"/><path d="M745.0 552.0 L743.8 508.0 L745.5 464.0 L744.1 420.0 L744.0 376.0 L746.3 332.0 L745.0 288.0" fill="none" stroke="#087C78" stroke-width="10"/><path d="M 745.0 288.0 L 756.8 316.0 L 733.2 316.0 Z" fill="#087C78"/><path d="M680.0 160.0 L595.0 158.8 L510.0 160.4 L425.0 158.3 L340.0 161.1 L255.0 158.1 L170.0 160.0" fill="none" stroke="#087C78" stroke-width="10"/><path d="M 170.0 160.0 L 198.0 148.2 L 198.0 171.8 Z" fill="#087C78"/><text x="425" y="148" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">reverse</text><text x="675" y="710" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">changed</text><text x="165" y="710" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">imports nothing</text><text x="70" y="830" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Impact of changing C: {A, B, C}.</text><text x="70" y="880" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">D is untouched.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 945" role="img" aria-labelledby="title desc">
+<title id="title">Impact of changing C: reverse arrows climb to A</title>
+<desc id="desc">Forward edges A to B, B to C, C back to B form a loop; D sits alone. C is shaded teal and reverse arrows climb from C up to B and then to A.</desc>
+<rect width="1200" height="945" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="80" font-size="44" font-weight="700" fill="#111111">Change C — who feels it?</text>
+<rect x="90" y="180" width="200" height="110" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="190" y="250" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">A</text>
+<rect x="910" y="180" width="200" height="110" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="1010" y="250" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">B</text>
+<rect x="910" y="560" width="200" height="110" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="1010" y="630" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+<rect x="90" y="560" width="200" height="110" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="190" y="630" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">D</text>
+<line x1="300" y1="235" x2="900" y2="235" stroke="#111111" stroke-width="6"/>
+<path d="M 900 235 L 885.4 241.5 L 885.4 228.5 Z" fill="#111111"/>
+<line x1="1010" y1="295" x2="1010" y2="550" stroke="#111111" stroke-width="6"/>
+<path d="M 1010 550 L 1003.5 535.4 L 1016.5 535.4 Z" fill="#111111"/>
+<line x1="955" y1="550" x2="955" y2="295" stroke="#111111" stroke-width="6"/>
+<path d="M 955 295 L 961.5 309.6 L 948.5 309.6 Z" fill="#111111"/>
+<line x1="1065" y1="550" x2="1065" y2="295" stroke="#087C78" stroke-width="8"/>
+<path d="M 1065 295 L 1071.5 309.6 L 1058.5 309.6 Z" fill="#087C78"/>
+<line x1="1000" y1="150" x2="200" y2="150" stroke="#087C78" stroke-width="8"/>
+<path d="M 200 150 L 214.6 143.5 L 214.6 156.5 Z" fill="#087C78"/>
+<text x="600" y="135" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">reverse</text>
+<text x="1010" y="715" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">changed</text>
+<text x="190" y="715" font-size="24" fill="#536579" text-anchor="middle">imports nothing</text>
+<path d="M 588.1 698.7 L 586.7 712.7" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 611.9 698.7 L 613.3 712.7" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="586.7" cy="714.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<ellipse cx="613.3" cy="714.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<path d="M 569.2 661.6 Q 555.9 639.9 561.5 621.7" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 630.8 661.6 Q 644.1 639.9 638.5 621.7" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="600" cy="666.5" rx="33.6" ry="36.4" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="600" cy="600" r="29.4" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="589.5" cy="596.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="610.5" cy="596.5" r="5.5" fill="#2E2E2E"/>
+<path d="M 584.6 583.9 Q 589.5 579.7 594.4 583.2" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 605.6 583.2 Q 610.5 579.7 615.4 583.9" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<ellipse cx="600" cy="611.9" rx="5.6" ry="7" fill="#2E2E2E"/>
+<path d="M 563.6 594.4 Q 558 602.8 563.6 604.2 Q 569.2 602.8 563.6 594.4 Z" fill="#6FA8DC"/>
+<path d="M 636.4 601.4 Q 631.5 608.4 636.4 609.8 Q 641.3 608.4 636.4 601.4 Z" fill="#6FA8DC"/>
+<text x="70" y="830" font-size="34" font-weight="700" fill="#111111">Impact of changing C: {A, B, C}.</text>
+<text x="70" y="885" font-size="34" font-weight="700" fill="#111111">D is untouched.</text>
+</g>
+</svg>

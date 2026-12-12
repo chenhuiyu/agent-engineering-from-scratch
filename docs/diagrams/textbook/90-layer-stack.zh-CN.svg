@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1040" role="img" aria-labelledby="title desc"><title id="title">改 util：直接依赖 2 个，受影响 5 个</title><desc id="desc">util 在底部涂成琥珀色，db 和 api 在它上面，app 再上面，cli 在最上面；正向 import 箭头朝下，琥珀色反向箭头从 util 沿两侧往上爬到每个方框；直接依赖者一个圈，传递依赖者两个圈。</desc><rect width="900" height="1040" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">改了 util——上面全都抖。</text><path d="M 374.0 178.6 L 526.0 178.4 Q 540.0 180.0 540.0 194.0 L 539.9 238.0 Q 540.0 252.0 526.0 252.0 L 374.0 250.1 Q 360.0 252.0 360.0 238.0 L 360.1 194.0 Q 360.0 180.0 374.0 180.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="450" y="228" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">cli</text><path d="M 374.0 320.3 L 526.0 320.2 Q 540.0 320.0 540.0 334.0 L 539.7 378.0 Q 540.0 392.0 526.0 392.0 L 374.0 393.2 Q 360.0 392.0 360.0 378.0 L 361.6 334.0 Q 360.0 320.0 374.0 320.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="450" y="368" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">app</text><path d="M 214.0 460.0 L 336.0 458.6 Q 350.0 460.0 350.0 474.0 L 350.3 518.0 Q 350.0 532.0 336.0 532.0 L 214.0 533.3 Q 200.0 532.0 200.0 518.0 L 198.1 474.0 Q 200.0 460.0 214.0 460.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="275" y="508" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">db</text><path d="M 564.0 458.8 L 686.0 460.5 Q 700.0 460.0 700.0 474.0 L 699.1 518.0 Q 700.0 532.0 686.0 532.0 L 564.0 531.2 Q 550.0 532.0 550.0 518.0 L 550.5 474.0 Q 550.0 460.0 564.0 460.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="625" y="508" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">api</text><path d="M 374.0 601.0 L 526.0 599.4 Q 540.0 600.0 540.0 614.0 L 538.6 658.0 Q 540.0 672.0 526.0 672.0 L 374.0 671.8 Q 360.0 672.0 360.0 658.0 L 361.7 614.0 Q 360.0 600.0 374.0 600.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="9"/><text x="450" y="648" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">util</text><path d="M450.0 256.0 L448.7 265.3 L449.2 274.7 L449.4 284.0 L449.2 293.3 L450.2 302.7 L450.0 312.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 450.0 312.0 L 440.8 290.0 L 459.2 290.0 Z" fill="#111111"/><path d="M400.0 396.0 L386.0 404.4 L373.7 415.1 L360.7 425.0 L345.9 432.2 L334.1 443.7 L320.0 452.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 320.0 452.0 L 332.7 431.8 L 343.3 447.0 Z" fill="#111111"/><path d="M500.0 396.0 L513.6 404.9 L525.6 416.1 L540.0 424.1 L554.5 431.7 L566.2 443.3 L580.0 452.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 580.0 452.0 L 556.7 447.0 L 567.3 431.8 Z" fill="#111111"/><path d="M300.0 536.0 L314.1 544.2 L327.5 553.5 L339.4 564.9 L352.9 573.9 L367.6 581.3 L380.0 592.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 380.0 592.0 L 356.7 587.0 L 367.3 571.8 Z" fill="#111111"/><path d="M600.0 536.0 L587.5 546.6 L572.8 553.9 L559.1 562.7 L547.6 574.6 L534.2 584.0 L520.0 592.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 520.0 592.0 L 532.7 571.8 L 543.3 587.0 Z" fill="#111111"/><path d="M352.0 636.0 L316.3 636.9 L280.7 637.2 L245.0 637.6 L209.3 634.8 L173.7 634.8 L138.0 636.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 138.0 636.0 L 160.0 626.8 L 160.0 645.2 Z" fill="#9A5707"/><path d="M548.0 636.0 L583.7 636.5 L619.3 637.8 L655.0 636.0 L690.7 637.3 L726.3 637.2 L762.0 636.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 762.0 636.0 L 740.0 645.2 L 740.0 626.8 Z" fill="#9A5707"/><path d="M130.0 636.0 L131.8 566.0 L130.5 496.0 L129.6 426.0 L129.8 356.0 L128.1 286.0 L130.0 216.0" fill="none" stroke="#9A5707" stroke-width="10"/><path d="M 130.0 216.0 L 141.8 244.0 L 118.2 244.0 Z" fill="#9A5707"/><path d="M130.0 496.0 L140.3 496.9 L150.7 495.6 L161.0 495.9 L171.3 496.3 L181.7 495.1 L192.0 496.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 192.0 496.0 L 170.0 505.2 L 170.0 486.8 Z" fill="#9A5707"/><path d="M130.0 356.0 L167.0 354.6 L204.0 356.2 L241.0 355.9 L278.0 355.4 L315.0 356.7 L352.0 356.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 352.0 356.0 L 330.0 365.2 L 330.0 346.8 Z" fill="#9A5707"/><path d="M130.0 216.0 L167.0 217.1 L204.0 215.3 L241.0 215.2 L278.0 214.3 L315.0 217.0 L352.0 216.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 352.0 216.0 L 330.0 225.2 L 330.0 206.8 Z" fill="#9A5707"/><path d="M770.0 636.0 L768.8 612.7 L768.9 589.3 L771.5 566.0 L772.0 542.7 L770.7 519.3 L770.0 496.0" fill="none" stroke="#9A5707" stroke-width="10"/><path d="M 770.0 496.0 L 781.8 524.0 L 758.2 524.0 Z" fill="#9A5707"/><path d="M770.0 496.0 L759.7 495.8 L749.3 496.9 L739.0 497.9 L728.7 495.6 L718.3 495.8 L708.0 496.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 708.0 496.0 L 730.0 486.8 L 730.0 505.2 Z" fill="#9A5707"/><ellipse cx="275" cy="496" rx="96" ry="62" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="625" cy="496" rx="96" ry="62" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="450" cy="356" rx="116" ry="62" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="450" cy="356" rx="130" ry="76" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="450" cy="216" rx="116" ry="62" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="450" cy="216" rx="130" ry="76" fill="none" stroke="#9A5707" stroke-width="7"/><ellipse cx="120" cy="732" rx="34" ry="24" fill="none" stroke="#9A5707" stroke-width="6"/><text x="185" y="741" font-size="26" font-weight="400" fill="#9A5707">直接依赖</text><text x="185" y="819" font-size="26" font-weight="400" fill="#9A5707">传递依赖</text><ellipse cx="120" cy="810" rx="34" ry="24" fill="none" stroke="#9A5707" stroke-width="6"/><ellipse cx="120" cy="810" rx="46" ry="34" fill="none" stroke="#9A5707" stroke-width="6"/><text x="70" y="920" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">直接依赖只有 2 个，</text><text x="70" y="970" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">受影响的有 5 个。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1045" role="img" aria-labelledby="title desc">
+<title id="title">改 util：直接依赖 2 个，受影响 5 个</title>
+<desc id="desc">util 在底部涂成琥珀色，db 和 api 在它上面，app 再上面，cli 在最上面；正向 import 箭头朝下，琥珀色反向箭头从 util 沿两侧往上爬到每个方框；直接依赖者一个圈，传递依赖者两个圈。</desc>
+<rect width="1200" height="1045" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="80" font-size="44" font-weight="700" fill="#111111">改了 util——上面全都抖。</text>
+<rect x="480" y="150" width="240" height="80" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="200" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">cli</text>
+<rect x="480" y="290" width="240" height="80" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="340" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">app</text>
+<rect x="300" y="430" width="240" height="80" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="420" y="480" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">db</text>
+<rect x="660" y="430" width="240" height="80" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="780" y="480" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">api</text>
+<rect x="480" y="570" width="240" height="80" rx="18" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<text x="600" y="620" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">util</text>
+<line x1="600" y1="235" x2="600" y2="283" stroke="#111111" stroke-width="6"/>
+<path d="M 600 283 L 593.5 268.4 L 606.5 268.4 Z" fill="#111111"/>
+<line x1="540" y1="375" x2="455" y2="423" stroke="#111111" stroke-width="6"/>
+<path d="M 455 423 L 464.5 410.1 L 470.9 421.5 Z" fill="#111111"/>
+<line x1="660" y1="375" x2="745" y2="423" stroke="#111111" stroke-width="6"/>
+<path d="M 745 423 L 729.1 421.5 L 735.5 410.1 Z" fill="#111111"/>
+<line x1="470" y1="515" x2="545" y2="563" stroke="#111111" stroke-width="6"/>
+<path d="M 545 563 L 529.2 560.6 L 536.2 549.6 Z" fill="#111111"/>
+<line x1="730" y1="515" x2="655" y2="563" stroke="#111111" stroke-width="6"/>
+<path d="M 655 563 L 663.8 549.6 L 670.8 560.6 Z" fill="#111111"/>
+<line x1="470" y1="610" x2="158" y2="610" stroke="#9A5707" stroke-width="8"/>
+<path d="M 158 610 L 172.6 603.5 L 172.6 616.5 Z" fill="#9A5707"/>
+<line x1="150" y1="610" x2="150" y2="198" stroke="#9A5707" stroke-width="8"/>
+<path d="M 150 198 L 156.5 212.6 L 143.5 212.6 Z" fill="#9A5707"/>
+<line x1="150" y1="470" x2="288" y2="470" stroke="#9A5707" stroke-width="8"/>
+<path d="M 288 470 L 273.4 476.5 L 273.4 463.5 Z" fill="#9A5707"/>
+<line x1="150" y1="330" x2="468" y2="330" stroke="#9A5707" stroke-width="8"/>
+<path d="M 468 330 L 453.4 336.5 L 453.4 323.5 Z" fill="#9A5707"/>
+<line x1="150" y1="190" x2="468" y2="190" stroke="#9A5707" stroke-width="8"/>
+<path d="M 468 190 L 453.4 196.5 L 453.4 183.5 Z" fill="#9A5707"/>
+<line x1="730" y1="610" x2="1042" y2="610" stroke="#9A5707" stroke-width="8"/>
+<path d="M 1042 610 L 1027.4 616.5 L 1027.4 603.5 Z" fill="#9A5707"/>
+<line x1="1050" y1="610" x2="1050" y2="478" stroke="#9A5707" stroke-width="8"/>
+<path d="M 1050 478 L 1056.5 492.6 L 1043.5 492.6 Z" fill="#9A5707"/>
+<line x1="1050" y1="470" x2="912" y2="470" stroke="#9A5707" stroke-width="8"/>
+<path d="M 912 470 L 926.6 463.5 L 926.6 476.5 Z" fill="#9A5707"/>
+<ellipse cx="420" cy="470" rx="145" ry="58" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="780" cy="470" rx="145" ry="58" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="600" cy="330" rx="150" ry="55" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="600" cy="330" rx="165" ry="68" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="600" cy="190" rx="150" ry="55" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="600" cy="190" rx="165" ry="68" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="150" cy="730" rx="34" ry="24" fill="none" stroke="#9A5707" stroke-width="6"/>
+<text x="215" y="739" font-size="26" fill="#9A5707">直接依赖</text>
+<ellipse cx="150" cy="810" rx="34" ry="24" fill="none" stroke="#9A5707" stroke-width="6"/>
+<ellipse cx="150" cy="810" rx="46" ry="34" fill="none" stroke="#9A5707" stroke-width="6"/>
+<text x="215" y="819" font-size="26" fill="#9A5707">传递依赖</text>
+<path d="M 996.4 872.8 L 994.8 888.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1023.6 872.8 L 1025.2 888.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="994.8" cy="890.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1025.2" cy="890.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 974.8 830.4 Q 963.6 849.6 968.4 868.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1045.2 830.4 Q 1056.4 849.6 1051.6 868.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1010" cy="836" rx="38.4" ry="41.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1010" cy="760" r="33.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="998" cy="756" r="5.5" fill="#2E2E2E"/>
+<circle cx="1022" cy="756" r="5.5" fill="#2E2E2E"/>
+<path d="M 992.4 741.6 Q 998 736.8 1003.6 740.8" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 1016.4 740.8 Q 1022 736.8 1027.6 741.6" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<ellipse cx="1010" cy="773.6" rx="6.4" ry="8" fill="#2E2E2E"/>
+<path d="M 968.4 753.6 Q 962 763.2 968.4 764.8 Q 974.8 763.2 968.4 753.6 Z" fill="#6FA8DC"/>
+<path d="M 1051.6 761.6 Q 1046 769.6 1051.6 771.2 Q 1057.2 769.6 1051.6 761.6 Z" fill="#6FA8DC"/>
+<text x="70" y="930" font-size="34" font-weight="700" fill="#111111">直接依赖只有 2 个，</text>
+<text x="70" y="985" font-size="34" font-weight="700" fill="#111111">受影响的有 5 个。</text>
+</g>
+</svg>
