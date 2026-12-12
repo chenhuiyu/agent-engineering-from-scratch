@@ -56,6 +56,8 @@ python capstone/demo.py
 
 [LLM 数学、RL、搜索、记忆、检索、评估、Coding Agent、多模态与生产可靠性](docs/MASTERY.zh-CN.md)。课程总计 100 门；按目录与各课前置链接学习。
 
+[首批真实 Benchmark 实测结果](benchmarks/RESULTS.zh-CN.md) · [CI run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48977741397)
+
 ## 课程目录
 
 按以下顺序学习，编号为稳定 ID。[完整学习计划](docs/STUDY_GUIDE.zh-CN.md) · [参考资料](docs/RESOURCES.zh-CN.md) · [基础知识](docs/foundations/README.zh-CN.md) · [专家课题](docs/EXPERT.zh-CN.md) · [毕业项目](capstone/README.zh-CN.md)

@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Course home](../README.md)
 
+[First measured results](RESULTS.md) · [GitHub Actions](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48977741397)
+
 ## A. Public dataset: BEIR SciFact
 
 Use the official SciFact test qrels (about 300 queries, 5K scientific documents). Download URL and MD5 come from the [BEIR documentation](https://github.com/beir-cellar/beir/wiki/Datasets-available); the report records SHA-256 and Git revision. Dataset files are not redistributed in this MIT repository.

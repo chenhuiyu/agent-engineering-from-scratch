@@ -56,6 +56,8 @@ Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference imp
 
 [LLM math, RL, search, memory, retrieval, evaluation, coding agents, multimodal and production reliability](docs/MASTERY.md). 100 labs total; follow the catalogs and prerequisite links.
 
+[First measured benchmark results](benchmarks/RESULTS.md) · [CI run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48977741397)
+
 ## Catalog
 
 Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.md) · [Resources](docs/RESOURCES.md) · [Foundations](docs/foundations/README.md) · [Expert studies](docs/EXPERT.md) · [Capstones](capstone/README.md)

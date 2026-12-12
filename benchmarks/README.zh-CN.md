@@ -2,6 +2,8 @@
 
 [English](README.md) · [课程首页](../README.zh-CN.md)
 
+[首次实际运行结果](RESULTS.zh-CN.md) · [GitHub Actions](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48977741397)
+
 ## A. 真实公开数据集：BEIR SciFact
 
 使用官方 SciFact test qrels（约 300 查询、5K 科学文档）。下载地址、MD5 来自 [BEIR 官方说明](https://github.com/beir-cellar/beir/wiki/Datasets-available)，运行结果记录 SHA-256 与 Git revision。不把数据集打包进 MIT 仓库。
