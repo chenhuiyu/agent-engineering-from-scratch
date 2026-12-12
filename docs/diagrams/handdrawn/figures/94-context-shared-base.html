@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>94-context-shared-base — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 94-context-shared-base: the base is paid once, the second box rides free.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('94-context-shared-base:' + locale);
+  const b = [];
+  const W = 900, H = 820;
+  const zh = locale === 'zh-CN';
+  function giftBox(cx, y0, w, h, label, labelColor) {
+    const parts = [];
+    // Body.
+    parts.push(D.path(D.wrect(R, cx - w / 2, y0 + 22, w, h - 22, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    // Lid.
+    parts.push(D.path(D.wrect(R, cx - w / 2 - 8, y0, w + 16, 26, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    // Ribbon.
+    parts.push(D.path(D.wline(R, cx, y0, cx, y0 + h, 1.5), { stroke: D.INK, sw: 5 }));
+    // Bow: two loops.
+    parts.push(D.path(`M ${cx} ${y0 - 4} Q ${cx - 26} ${y0 - 26} ${cx - 34} ${y0 - 6} Q ${cx - 18} ${y0 + 2} ${cx} ${y0 - 4}`, { stroke: D.INK, sw: 5 }));
+    parts.push(D.path(`M ${cx} ${y0 - 4} Q ${cx + 26} ${y0 - 26} ${cx + 34} ${y0 - 6} Q ${cx + 18} ${y0 + 2} ${cx} ${y0 - 4}`, { stroke: D.INK, sw: 5 }));
+    parts.push(D.T(cx, y0 + h / 2 + 24, label, 36, { weight: 700, fill: labelColor || D.INK, anchor: 'middle', fatten: true }));
+    return parts.join('');
+  }
+  // Ground line.
+  b.push(D.path(D.wline(R, 80, 640, 820, 640, 2.0), { stroke: D.INK, sw: 6 }));
+  // Hand reaching down from the top left, gripping A's ribbon.
+  b.push(D.path(D.wline(R, 150, 90, 330, 265, 2.0), { stroke: D.INK, sw: 10 }));
+  b.push(D.path(D.wcircle(R, 345, 280, 26, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 330, 300, 352, 318, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 348, 302, 366, 322, 1.5), { stroke: D.INK, sw: 6 }));
+  // Box A, lifted.
+  b.push(giftBox(345, 320, 120, 130, 'A', D.MODEL));
+  // Shared base C, tilted, attached under A — it comes with the lift.
+  b.push(D.path('M 250 452 L 470 432 L 470 502 L 250 522 Z', { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(360, 482, 'C', 36, { weight: 700, fill: D.MODEL, anchor: 'middle', fatten: true }));
+  // Price tag of 3 hanging from the base.
+  b.push(D.path(D.wline(R, 480, 440, 480, 470, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path('M 462 470 L 500 470 L 500 512 L 462 512 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(`<circle cx="470" cy="478" r="4" fill="none" stroke="${D.INK}" stroke-width="4"/>`);
+  b.push(D.T(486, 505, '3', 26, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  // Box B, still on the ground.
+  b.push(giftBox(660, 500, 120, 140, 'B', D.MODEL));
+  b.push(D.T(660, 692, zh ? '免费搭车' : 'rides free', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(450, 752, '底座只付一次。', 32, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 796, '第二个盒子免费搭车。', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 752, 'The base is paid once.', 32, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 796, 'The second box rides free.', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '底座只付一次，第二个盒子免费搭车' : 'The base is paid once, the second box rides free';
+  const desc = zh
+    ? '两个分别标着 A 和 B 的礼物盒，都放在同一个标着 C、价签为 3 的共享底座上；一只手拿起盒子 A，底座跟着一起被拿起来。'
+    : 'Two gift boxes labelled A and B sit on the same shared base labelled C with a price tag of 3; a hand lifts box A and the base comes with it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

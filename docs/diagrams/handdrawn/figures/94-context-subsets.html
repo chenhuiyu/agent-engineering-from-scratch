@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>94-context-subsets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 94-context-subsets: eight subsets, three missing C, five feasible.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('94-context-subsets:' + locale);
+  const b = [];
+  const W = 900, H = 640;
+  const zh = locale === 'zh-CN';
+  const subsets = [
+    { label: '{}', ok: true },
+    { label: '{C}', ok: true },
+    { label: '{A, C}', ok: true },
+    { label: '{B, C}', ok: true },
+    { label: '{A, B, C}', ok: true },
+    { label: '{A}', ok: false },
+    { label: '{B}', ok: false },
+    { label: '{A, B}', ok: false },
+  ];
+  if (zh) {
+    b.push(D.T(450, 130, '三个条目 {A, B, C} 的全部 8 个子集', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 130, 'All 8 subsets of {A, B, C}', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  for (let i = 0; i < 8; i++) {
+    const x0 = 22 + i * 108, cx = x0 + 50;
+    b.push(D.path(D.wrect(R, x0, 240, 100, 150, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    const size = subsets[i].label.length > 7 ? 20 : 24;
+    b.push(D.T(cx, 285, subsets[i].label, size, { weight: 700, anchor: 'middle' }));
+    if (subsets[i].ok) {
+      b.push(D.checkMark(R, cx, 350, 36, D.SUCCESS, 9));
+    } else {
+      b.push(D.crossMark(R, cx, 345, 100, D.MODEL, 11));
+    }
+  }
+  b.push(D.T(720, 460, zh ? '缺少 C' : 'missing C', 28, { weight: 700, fill: D.MODEL, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(450, 580, '八个里面五个可行。', 36, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 580, 'Five feasible out of eight.', 36, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '八个子集里五个可行' : 'Five feasible out of eight';
+  const desc = zh
+    ? '一排八个小盒子，代表三个条目的八个子集；其中三个被打上大大的紫色叉，标着“缺少 C”；剩下的五个打上对勾。'
+    : 'Eight small boxes in a row for the eight subsets of three items; three are crossed out with big purple X marks labelled missing C; the five survivors get check marks.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

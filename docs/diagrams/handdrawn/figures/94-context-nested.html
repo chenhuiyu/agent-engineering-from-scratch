@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>94-context-nested — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 94-context-nested: mandatory first, greedy closure, exact oracle — the oracle only fits small graphs.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('94-context-nested:' + locale);
+  const b = [];
+  const W = 900, H = 780;
+  const zh = locale === 'zh-CN';
+  // Outermost box: mandatory first.
+  b.push(D.path(D.wrect(R, 60, 110, 780, 560, 18, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(450, 172, zh ? '强制优先' : 'mandatory first', 34, { weight: 700, fill: D.MODEL, anchor: 'middle', fatten: true }));
+  // Middle box: greedy closure.
+  b.push(D.path(D.wrect(R, 150, 240, 600, 360, 16, 2.0), { fill: '#FFFFFF', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(450, 302, zh ? '贪心闭包' : 'greedy closure', 32, { weight: 700, fill: D.MODEL, anchor: 'middle', fatten: true }));
+  // Innermost box: exact oracle.
+  b.push(D.path(D.wrect(R, 250, 380, 400, 170, 14, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(450, 450, zh ? '精确 oracle' : 'exact oracle', 30, { weight: 700, fill: D.MODEL, anchor: 'middle', fatten: true }));
+  // Magnifying glass over the innermost box.
+  b.push(D.path(D.wcircle(R, 620, 455, 58, 2.5), { stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wline(R, 660, 497, 712, 549, 2.0), { stroke: D.MODEL, sw: 9 }));
+  if (zh) {
+    b.push(D.T(450, 740, 'oracle 只装得下小图。', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 740, 'The oracle only fits small graphs.', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '套娃：强制优先、贪心闭包、精确 oracle' : 'Nested: mandatory first, greedy closure, exact oracle';
+  const desc = zh
+    ? '一套像俄罗斯套娃一样的嵌套盒子：最外层标着“强制优先”，中间层标着“贪心闭包”，最内层标着“精确 oracle”，一个小放大镜对着最内层的盒子。'
+    : 'A set of nested boxes like Russian dolls: the outermost labelled mandatory first, the middle labelled greedy closure, the innermost labelled exact oracle, with a small magnifying glass over the innermost box.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

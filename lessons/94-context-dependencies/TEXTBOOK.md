@@ -143,7 +143,8 @@ It is wrong twice. First, the cost is wrong: packing `A` and `B` together costs 
 
 The marginal closure density fixes both errors at once. It prices `A` at its closure: value 8 over added cost 7, density $8/7 \approx 1.14$. After `A` and `C` are packed, it prices `B` at its marginal closure $\{B\}$: value 8 over added cost 4, density $8/4 = 2.0$, because `C` is already paid for. The second item is cheaper than the first, and the densities say so — but only because they are computed against the selected set, not against the item alone.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained warm-purple accent and big bold labels. Draw two gift boxes labeled A and B, each sitting on the same shared base labeled C with a price tag of 3; a hand lifts box A and the base comes with it, and a big label reads: the base is paid once, the second box rides free.]
+![Gift boxes A and B on a shared base C costing 3; a hand lifts A and the base follows](../../docs/diagrams/textbook/94-context-shared-base.svg)
+**Figure 94.1.** A and B each need C, which costs 3. Lift A and C comes with it — the base is paid once, and the second box rides free.
 
 > **Key idea.** Independent sorting prices the text. Marginal closure density prices the use. A snippet's value is only available with its prerequisites, so the only honest price is the price of everything that arrives together. Sort the closures, not the items.
 
@@ -185,7 +186,8 @@ Next, count the feasible sets. For the three items `A`, `B`, `C` with `A` and `B
 
 But exact search does not scale. A graph with $n$ items has $2^n$ subsets to check in the worst case, where $n$ is the number of items and $2^n$ is two raised to the power $n$. For $n = 10$, that is $2^{10} = 1024$ subsets — trivial. For $n = 20$, it is $2^{20} = 1048576$ subsets — a million, still feasible. For $n = 30$, it is $2^{30} = 1073741824$ subsets — over a billion, no longer feasible on every packing. The exact optimum is an exponential search, and the greedy rule is the polynomial replacement. That trade is the reason greedy exists, and the next paragraph measures what the trade costs.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained warm-purple accent and big bold labels. Draw eight small boxes in a row for the eight subsets of three items, and cross out three of them with big purple X marks labeled missing C; the five survivors get check marks, and a big label reads: five feasible out of eight.]
+![Eight subsets of A, B, C; three crossed out as missing C, five checked](../../docs/diagrams/textbook/94-context-subsets.svg)
+**Figure 94.2.** Eight subsets of {A, B, C}, but only five are closed: the three that pack A or B without C are infeasible. The closure constraint cuts the search space from 8 to 5.
 
 The greedy rule can lose to the optimum, and the loss is measurable. Take four items: `A` costs 2 and is worth 3 and needs `P`, `B` costs 4 and is worth 5 and needs `P`, `C` costs 4 and is worth 5 and needs `P`, and `P` costs 1 and is worth 0. With a budget of $B = 9$, the greedy rule computes the first-round densities — `A` at $3/3 = 1.0$ over its closure $\{A, P\}$, `B` at $5/5 = 1.0$ over $\{B, P\}$, `C` at $5/5 = 1.0$ over $\{C, P\}$ — ties, breaks the tie by name, and picks `A`: cost 3, remaining budget 6. Then `B` at marginal density $5/4 = 1.25$ is picked: cost 4, remaining budget 2. Then `C` would add $\{C\}$ for cost 4, which no longer fits. Measured on this machine, greedy returns `{"A", "B", "P"}` with value 8 and cost 7. But the optimum is `B` and `C` with `P`: cost $4 + 4 + 1 = 9$, exactly the budget, value $5 + 5 = 10$. An exhaustive oracle over the feasible subsets confirms the optimum is 10. Greedy scores 8 where 10 was possible, a gap of 2, or a ratio of $8/10 = 0.8$. The tie-break decided the outcome: all three first-round densities were equal, and the name `A` won. No density rule can fix that, because the three candidates look identical at the first step, and only the combination reveals the difference.
 
@@ -215,7 +217,8 @@ The **greedy closure packer** in this chapter prices the marginal closure at eac
 
 These four compose in layers, not in competition: mandatory items first, greedy closure for the remaining budget, exact search as the oracle on small cases. The rule for choosing is simple, and it is worth memorizing:
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained warm-purple accent and big bold labels. Draw a set of nested boxes like Russian dolls: the outermost labeled mandatory first, the middle labeled greedy closure, the innermost labeled exact oracle, with a small magnifying glass over the innermost box and a label that reads: the oracle only fits small graphs.]
+![Nested boxes: mandatory first, greedy closure, exact oracle](../../docs/diagrams/textbook/94-context-nested.svg)
+**Figure 94.3.** Three layers, not three rivals: mandatory items first, greedy closure for the rest, and the exact oracle innermost — it only fits small graphs.
 
 > **Key idea.** Pack the mandatory closures first, then spend the remaining budget greedily by marginal density, and measure the greedy gap against the exact optimum on small graphs. A packing is a bet that the unpacked items were not needed; the oracle is where the bet is priced.
 

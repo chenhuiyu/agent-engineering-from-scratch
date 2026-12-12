@@ -7,7 +7,6 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "94-context-dependencies",
   "95-egress-policy",
   "96-saga",
   "97-deadline-propagation",

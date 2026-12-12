@@ -474,5 +474,10 @@
     "93-market-stall",
     "93-cheap-trap",
     "93-relay-race"
+  ],
+  "94-context-dependencies": [
+    "94-context-shared-base",
+    "94-context-subsets",
+    "94-context-nested"
   ]
 }
