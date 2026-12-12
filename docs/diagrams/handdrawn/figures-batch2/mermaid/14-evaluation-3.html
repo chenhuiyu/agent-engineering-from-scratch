@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>14-evaluation-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 14-evaluation-3 — generated from docs/diagrams/mermaid/14-evaluation-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "One eval run", "label_zh": "One eval run"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Task<br/>success", "label_zh": "Task<br/>success"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Tool correctness", "label_zh": "Tool correctness"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Safety", "label_zh": "Safety"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Latency", "label_zh": "Latency"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Cost", "label_zh": "Cost"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "LLM judge", "label_zh": "LLM judge"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Useful but biased", "label_zh": "Useful but biased"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Calibrate against humans", "label_zh": "Calibrate against humans"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Report", "label_zh": "Report"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Denominator and failure categories", "label_zh": "Denominator and failure categories"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "Never a single aggregate alone", "label_zh": "Never a single aggregate alone"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "K", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "14-evaluation-3", "title": {"en": "Measure five things separately \u2014 diagram"}, "desc": {"en": "Flowchart: One eval run to Never a single aggregate alone (12 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('14-evaluation-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

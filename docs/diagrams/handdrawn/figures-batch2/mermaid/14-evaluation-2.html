@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>14-evaluation-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 14-evaluation-2 — generated from docs/diagrams/mermaid/14-evaluation-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "evaluate predict, cases", "label_zh": "evaluate predict, cases"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "For each input, expected_label", "label_zh": "For each input, expected_label"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "predict raises?", "label_zh": "predict raises?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Counts as incorrect", "label_zh": "Counts as incorrect"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Match expected?", "label_zh": "Match expected?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "correct plus 1", "label_zh": "correct plus 1"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Per-label totals in by_label", "label_zh": "Per-label totals in by_label"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "accuracy = correct over total", "label_zh": "accuracy = correct over total"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Empty set: accuracy None", "label_zh": "Empty set: accuracy None"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Majority-class baseline", "label_zh": "Majority-class baseline"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Hides failure on rare intents", "label_zh": "Hides failure on rare intents"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "14-evaluation-2", "title": {"en": "evaluate: per-label counts and accuracy \u2014 diagram"}, "desc": {"en": "Flowchart: evaluate predict, cases to Hides failure on rare intents (11 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('14-evaluation-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
