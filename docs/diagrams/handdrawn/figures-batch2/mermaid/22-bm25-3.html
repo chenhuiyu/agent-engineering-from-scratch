@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>22-bm25-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 22-bm25-3 — generated from docs/diagrams/mermaid/22-bm25-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "BM25<br/>lexical", "label_zh": "BM25<br/>lexical"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Exact IDs and rare terms win", "label_zh": "Exact IDs and rare terms win"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "No paraphrase", "label_zh": "No paraphrase"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Dense<br/>embeddings", "label_zh": "Dense<br/>embeddings"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Paraphrase and meaning win", "label_zh": "Paraphrase and meaning win"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Exact codes can be missed", "label_zh": "Exact codes can be missed"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Lab", "label_zh": "Lab"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Scan all documents", "label_zh": "Scan all documents"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Production", "label_zh": "Production"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Inverted index<br/>avoids full<br/>scan", "label_zh": "Inverted index<br/>avoids full<br/>scan"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "22-bm25-3", "title": {"en": "BM25 vs dense retrieval \u2014 diagram"}, "desc": {"en": "Flowchart: BM25 lexical to Inverted index avoids full scan (10 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('22-bm25-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

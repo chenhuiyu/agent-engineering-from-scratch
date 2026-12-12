@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>22-bm25-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 22-bm25-2 — generated from docs/diagrams/mermaid/22-bm25-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Query: SKU123", "label_zh": "Query: SKU123"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Doc 1: short, exact SKU123", "label_zh": "Doc 1: short, exact SKU123"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Doc 2: long generic description", "label_zh": "Doc 2: long generic description"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "High IDF: rare term", "label_zh": "High IDF: rare term"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Low IDF: common terms", "label_zh": "Low IDF: common terms"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Length norm favors short doc", "label_zh": "Length norm favors short doc"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Long doc penalized", "label_zh": "Long doc penalized"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Doc 1 ranks first", "label_zh": "Doc 1 ranks first"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Repeated matches", "label_zh": "Repeated matches"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Saturate, not linear growth", "label_zh": "Saturate, not linear growth"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "22-bm25-2", "title": {"en": "BM25 worked example: SKU123 — diagram"}, "desc": {"en": "Flowchart: Query: SKU123 to Saturate, not linear growth (10 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('22-bm25-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
