@@ -1,151 +1,62 @@
+<!-- landing-page -->
 # Approval binding and replay protection
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-An approval is not a boolean. Bind it to actor, action, canonical arguments, expiry, and unique nonce. Enforce it outside the model. Canonical serialization avoids ordering ambiguity. This lab assumes a trusted server-side record; an in-memory consumed set is not a concurrent or durable authorization store.
+**Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 16 and 28, especially security boundaries (Lesson 16) and the transactional outbox (Lesson 28)
 
-Figure: a sensitive action waits for a bound approval — approve runs exactly that action, deny stops it, expiry voids it.
+## What you will learn
 
-![Approval binding and replay protection — diagram](../../docs/diagrams/mermaid/29-approval.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Why an approval is a scoped grant, not a general permission, and what fields bind it: actor, action, canonical arguments, expiry, and a single-use nonce.
+- How the checker accepts exactly one action, once, before expiry — and why a failed check must never consume the nonce.
+- How replay, substitution, the expiry boundary, non-finite times, and malformed records each fail, and what each failure must leave untouched.
+- Why the expiry boundary is strict — `now = 9.999` accepts and `now = 10` denies against an expiry of `10` — and why there is no grace period.
+- What canonicalization decides: why dictionary key order is safe to ignore, and why normalizing `1.00` to `1` can approve a hundredfold change.
+- How long a random 128-bit nonce takes to guess, why a 32-bit nonce falls in seconds, and why the generation method decides whether the length is real.
+- What remembering every consumed nonce costs, and why the retention window follows from the expiry.
+- When an approval beats a permission, an authentication, and an audit log — and when each of the others is the right tool.
+- What this lesson does not cover: approver authentication, signed records, atomic consumption under concurrency, or revocation — the textbook names those as the next steps.
+- How to test approval binding without any server: the contract is checkable from the return value and the `used` set alone.
 
-```
-graph TD
-    A["Sensitive action"] --> B["Approval request"]
-    B --> C["Human decides"]
-    C -->|"approve"| D["Execute exact action"]
-    C -->|"deny"| E["Blocked"]
-    B --> F["Expired?"]
-    F -->|"yes"| G["Void request"]
-    D --> H["Audit record"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace five presentations by hand, and say what each returns and what is in the `used` set.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-An approval for changing order A to address X must not authorize order B, address Y, an expired request or a second use.
+## Run the lab
 
-Figure: accept() consumes the nonce only on an exact match before expiry; a replayed nonce returns false.
-
-![Approval lifecycle: approve once, replay rejected](../../docs/diagrams/mermaid/29-approval-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant A as Agent
-    participant H as Human
-    participant S as Server record
-    A->>S: request approval, actor, action, args, nonce, expiry
-    S->>H: approval request
-    H->>S: approve
-    A->>S: accept(record, actor, action, args, now, used)
-    S->>S: exact match and now before expiry?
-    S->>S: consume nonce
-    S-->>A: true, execute exact action
-    A->>S: replay same nonce
-    S-->>A: false, nonce already used
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement accept(record,actor,action,args,now,used): return bool and consume nonce only on exact match and now<expires.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `accept(record, actor, action, args, now, used)` in [exercise.py](exercise.py): return `True` and consume the nonce only on an exact match with `now < expires`; return `False` otherwise, without consuming anything.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 29-approval --exercise
-```
-
-## 4. Advanced assignment
-
-Use a transactional database with unique nonce, trusted identity and authenticated approval event; include TOCTOU and denial tests.
-
-Figure: wrong order, wrong address, expiry, reused nonce or changed arguments all deny — only an exact match executes.
-
-![Every way an approval can fail](../../docs/diagrams/mermaid/29-approval-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Approval check"] --> B["Wrong order or address?"]
-    A --> C["Expired?"]
-    A --> D["Nonce already used?"]
-    A --> E["Args differ from record?"]
-    B -->|yes| F["Deny"]
-    C -->|yes| F
-    D -->|yes| F
-    E -->|yes| F
-    B -->|no| G["Exact match, in time, unused"]
-    C -->|no| G
-    D -->|no| G
-    E -->|no| G
-    G --> H["Execute exactly once"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Human approval is a scoped grant, not a general permission. Bind approver, actor, tool, canonical arguments, resource, expiry and operation identity. A single-use token must be consumed atomically at execution to prevent replay. An approval does not bypass other policy checks or authorize changed parameters.
-
-### Predict before revealing the answer
-
-**Question:** A user approves transfer amount 10 to recipient X; model changes amount to20. Can original token be reused?
-
-<details><summary>Worked answer</summary>
-
-No. Canonical parameter digest changes; request a new approval. A reused token after consumption must be rejected or mapped to the same idempotent operation receipt, never a new effect. Expiry is checked using trusted time.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import math
-def accept(record,actor,action,args,now,used):
-    if not isinstance(record,dict) or not actor or not action or not isinstance(args,dict): return False
-    nonce=record.get('nonce'); expires=record.get('expires')
-    if not isinstance(nonce,str) or not nonce or nonce in used or not isinstance(expires,(int,float)) or not math.isfinite(expires) or not math.isfinite(now) or now>=expires: return False
-    if (record.get('actor'),record.get('action'),record.get('args'))!=(actor,action,args): return False
-    used.add(nonce); return True
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 29-approval
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 29-approval --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: use a transactional database with a unique nonce, trusted identity, and an authenticated approval event; include TOCTOU and denial tests.
+The reference design is in the textbook, §12, Q4.
 
-Generate fake approvals and alter one binding at a time (actor, resource, args, expiry, operation). Compare unbound approval versus exact binding, assert only authorized effect. Use a transaction for concurrent consumption; model cancellation and uncertain external result separately. Log approval reference, not sensitive credentials.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

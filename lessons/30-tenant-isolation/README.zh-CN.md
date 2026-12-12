@@ -1,136 +1,62 @@
-# 多租户隔离与检索 ACL
+<!-- landing-page -->
+# 租户隔离与检索 ACL
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L4 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-租户隔离是数据平面不变量。检索排序前执行授权，不只是生成后过滤。top-k 后过滤可能结果不足，并经缓存或分数泄露。缓存键需含身份与策略版本。默认拒绝，公开数据显式标记。
+**级别：** L4 · **建议用时：** 含练习 60–120 分钟 · **前置知识：** 第 9 课和第 16 课，尤其是检索（第 9 课）和安全边界（第 16 课）
 
-图：每个请求携带租户作用域，工具与数据在执行前按作用域过滤。
+## 本课学什么
 
-![多租户隔离与检索 ACL — 图表](../../docs/diagrams/mermaid/30-tenant-isolation.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 为什么授权是一个数据层面的不变量、不是一条显示规则，以及为什么过滤器必须在排序之前运行，永远不要在它之后。
+- 怎么根据存着的 owner 字段和明确的公开标志，对照可信认证提供的 actor 来决定候选集。
+- 为什么一份得 99 分、属于另一个租户的文档是不可见的，以及为什么相关性永远压不过所有权。
+- 后置过滤怎么让结果不足——实测结果，同一个库、同一次查询，前置过滤召回率 1、后置过滤召回率 0——以及它怎么通过分数、计数和轨迹泄露。
+- 隔离不变量是什么——返回的文档是已授权文档的子集，泄露数为零——以及怎么在每一条查询路径上测试它。
+- 为什么只有明确的布尔值 `True` 才能让一份文档公开，以及为什么 `public` 标志是 `1` 不算公开。
+- 前置过滤要花多少钱，为什么它省的是排序工作、不是花排序工作，以及为什么一条共用的缓存记录是一次带命中率的泄露。
+- 前置过滤什么时候胜过后置过滤、生成时过滤、按租户分索引——以及其他每一种什么时候才是正确的工具。
+- 本课不讲什么：生产环境的索引、按租户定范围的缓存、撤销传播、跨系统的隔离——教材把这些列为下一步。
+- 怎么在没有任何索引的情况下测试隔离：契约只看返回的 ID 就能检验。
 
-```
-graph LR
-    A["Request"] --> B["Resolve tenant"]
-    B --> C["Scope tools"]
-    B --> D["Scope data query"]
-    C --> E["Execute"]
-    D --> E
-    E --> F["Tenant scoped result"]
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算两次查询，并说出每个租户看到哪些文档、为什么。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-租户 B 的私密文档更符合租户 A 查询，也不能成为候选。
+## 跑实验
 
-图：只有属于该租户或明确公开的文档才是候选，按分数降序、再按 ID 排序。
-
-![retrieve() 如何划定范围、排序并返回 top-k](../../docs/diagrams/mermaid/30-tenant-isolation-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["retrieve(actor, documents, k)"] --> B["For each document"]
-    B --> C["owner == actor?"]
-    C -->|no| D["public == True?"]
-    D -->|no| E["Exclude"]
-    C -->|yes| F["Candidate"]
-    D -->|yes| F
-    F --> G["Sort: score desc, then id"]
-    G --> H["Return top k"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 retrieve(actor,documents,k)，文档有 id、owner、score；仅 owner 等于 actor 或 public=True 可见；分数降序、ID 升序。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `retrieve(actor, documents, k)`：在 actor 自己的文档或者明确公开的文档里，返回前 `k` 个 ID，按分数降序、再按 ID 升序排。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 30-tenant-isolation --exercise
-```
-
-## 4. 进阶研究作业
-
-设计多租户缓存，测试身份混淆、删除、撤权与审计可见性。
-
-图：先取 top-k 再过滤会让结果不足，并通过缓存或分数泄漏。
-
-![先过滤再排序，而不是先排序再过滤](../../docs/diagrams/mermaid/30-tenant-isolation-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Filter AFTER ranking"] --> B["Top-k filled with tenant B docs"]
-    B --> C["Post-filter removes them"]
-    C --> D["Underfilled results"]
-    D --> E["Leakage via cache or scores"]
-    F["Filter BEFORE ranking"] --> G["Scope query by tenant"]
-    G --> H["Full top-k, no leakage"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-租户隔离是数据面不变量：一租户查询看不到另一资源。打分或生成后过滤可经缓存、Trace、排序泄露。租户身份来自可信认证；索引、缓存键、记忆、日志、工具参数均 scoped。
-
-### 先预测，再看答案
-
-**问题：** A/B 都有 doc id7，缓存键仅 ID。什么问题？
-
-<details><summary>完整参考解析</summary>
-
-B 可得 A 的缓存。键含租户/资源版本及相关权限态；检索前过滤合格候选。撤权需失效或重查权限。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def retrieve(actor,documents,k):
-    if not isinstance(actor,str) or not actor or k<0: raise ValueError('request')
-    allowed=[d for d in documents if d.get('owner')==actor or d.get('public') is True]
-    return [d['id'] for d in sorted(allowed,key=lambda d:(-d['score'],d['id']))[:k]]
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 30-tenant-isolation
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 30-tenant-isolation --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：设计一个多租户缓存，测试身份混淆、已删除的文档、撤销、审计可见性。
+参考设计在教材第 12 节 Q4。
 
-两合成租户冲突键不同秘密；测检索、工具、缓存、后台和错误。比不安全共享与 scoped key，报合法成功及越权候选/效果含撤权竞态；不使用真实数据。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Advanced reading](DEEP_DIVE.md)

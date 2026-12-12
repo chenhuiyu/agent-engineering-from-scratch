@@ -1,136 +1,62 @@
+<!-- landing-page -->
 # Tenant isolation and retrieval ACLs
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Tenant isolation is a data-plane invariant. Enforce authorization before retrieval ranking, not only after generation. Post-filtering top-k can underfill results and create leakage through caches or scores. Cache keys need identity and policy version. Deny by default; public data must be explicitly marked.
+**Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 09 and 16, especially retrieval (Lesson 09) and security boundaries (Lesson 16)
 
-Figure: every request carries its tenant scope, and tools and data are filtered by that scope before anything runs.
+## What you will learn
 
-![Tenant isolation and retrieval ACLs — diagram](../../docs/diagrams/mermaid/30-tenant-isolation.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Why authorization is a data-plane invariant, not a display rule, and why the filter must run before ranking, never after it.
+- How to decide the candidate set from the stored owner field and an explicit public flag, against an actor from trusted authentication.
+- Why a document scoring 99 that belongs to another tenant is invisible, and why relevance never overrides ownership.
+- How a postfilter underfills results — measured, a recall of 0 against 1 for the prefilter on the same store and query — and how it leaks through scores, counts, and traces.
+- What the isolation invariant is — returned documents are a subset of authorized ones, leak count zero — and how to test it on every query path.
+- Why only the explicit boolean `True` makes a document public, and why a `public` flag of `1` is not public.
+- How much prefiltering costs, why it saves ranking work instead of costing it, and why a shared cache entry is a leak with a hit rate.
+- When a prefilter beats a postfilter, a generation filter, and a separate index per tenant — and when each of the others is the right tool.
+- What this lesson does not cover: a production index, tenant-scoped caching, revocation propagation, or cross-system isolation — the textbook names those as the next steps.
+- How to test isolation without any index: the contract is checkable from the returned IDs alone.
 
-```
-graph LR
-    A["Request"] --> B["Resolve tenant"]
-    B --> C["Scope tools"]
-    B --> D["Scope data query"]
-    C --> E["Execute"]
-    D --> E
-    E --> F["Tenant scoped result"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace two queries by hand, and say which documents each tenant sees and why.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A private document belonging to tenant B matches tenant A query more closely. It must not appear among candidates.
+## Run the lab
 
-Figure: only the actor's own documents or explicitly public ones are candidates, sorted by score then ID.
-
-![How retrieve() scopes, sorts and returns top-k](../../docs/diagrams/mermaid/30-tenant-isolation-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["retrieve(actor, documents, k)"] --> B["For each document"]
-    B --> C["owner == actor?"]
-    C -->|no| D["public == True?"]
-    D -->|no| E["Exclude"]
-    C -->|yes| F["Candidate"]
-    D -->|yes| F
-    F --> G["Sort: score desc, then id"]
-    G --> H["Return top k"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement retrieve(actor,documents,k): documents are dicts id, owner, score; owner must equal actor or be explicitly public via public=True. Sort descending score then ID.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `retrieve(actor, documents, k)` in [exercise.py](exercise.py): return the top-`k` IDs among the actor's own documents or explicitly public ones, sorted by score descending, then ID ascending.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 30-tenant-isolation --exercise
-```
-
-## 4. Advanced assignment
-
-Design a multi-tenant cache and test identity confusion, deleted documents, revocation and audit visibility.
-
-Figure: post-filtering top-k underfills results and leaks through caches or scores.
-
-![Filter before ranking, not after](../../docs/diagrams/mermaid/30-tenant-isolation-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Filter AFTER ranking"] --> B["Top-k filled with tenant B docs"]
-    B --> C["Post-filter removes them"]
-    C --> D["Underfilled results"]
-    D --> E["Leakage via cache or scores"]
-    F["Filter BEFORE ranking"] --> G["Scope query by tenant"]
-    G --> H["Full top-k, no leakage"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Tenant isolation is a data-plane invariant: one tenant's query cannot see another tenant's resources. Filtering after scoring or generation can leak data through caches, traces or rankings. Derive tenant identity from trusted authentication; scope indexes, cache keys, memory, logs and tool parameters.
-
-### Predict before revealing the answer
-
-**Question:** Tenant A and B both have document id=7. Cache key is just document ID. What can go wrong?
-
-<details><summary>Worked answer</summary>
-
-B may receive A's cached record. Cache identity must include tenant/resource version and relevant authorization state; filter authorized candidates before retrieval. Revocation requires invalidation or a fresh authority check.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def retrieve(actor,documents,k):
-    if not isinstance(actor,str) or not actor or k<0: raise ValueError('request')
-    allowed=[d for d in documents if d.get('owner')==actor or d.get('public') is True]
-    return [d['id'] for d in sorted(allowed,key=lambda d:(-d['score'],d['id']))[:k]]
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 30-tenant-isolation
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 30-tenant-isolation --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: design a multi-tenant cache and test identity confusion, deleted documents, revocation, and audit visibility.
+The reference design is in the textbook, §12, Q4.
 
-Create two synthetic tenants with colliding keys and different secrets; test retrieval, tool calls, cache hits, background jobs and error messages. Compare unsafe shared cache baseline versus scoped keys. Report legitimate success and unauthorized candidates/effects, including a revocation race; no real tenant data.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

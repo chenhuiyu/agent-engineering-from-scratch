@@ -1,147 +1,62 @@
-# 事务 Outbox 与去重
+<!-- landing-page -->
+# 事务发件箱与去重
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L4 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-数据库与消息系统双写可能不一致。在一个本地事务中保存业务变更与 outbox 事件，relay 重试未发送消息。除非证明更强保证，否则至少一次投递。消费者按稳定 ID 去重，远程服务需支持自身幂等。
+**级别：** L4 · **建议用时：** 含练习 60–120 分钟 · **前置知识：** 第 13 课和第 27 课，尤其是脚手架状态（第 13 课）和检查点（第 27 课）
 
-图：副作用走 outbox——意图与投递在同一事务里，收到 ack 才算完成。
+## 本课学什么
 
-![事务 Outbox 与去重 — 图表](../../docs/diagrams/mermaid/28-outbox.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 为什么两次写操作落在两个系统里永远无法一起原子提交，以及发件箱怎么把它变成一个本地事务加一个可以安全重复的重试循环。
+- 至少一次投递、至多一次投递、效果上恰好一次分别是什么意思，以及每一个由哪个机制提供。
+- 消费者怎么按事件 ID 去重，为什么去重记录和效果必须在同一个事务里提交，以及同一个 ID 带着不同内容投递意味着什么。
+- 中继在发送之后崩溃、发送之前崩溃、消费者两次写操作之间崩溃，分别会怎么样，以及原子的一对是为防止哪一种而存在的。
+- 每次中继尝试以概率 $c$ 崩溃时，期望投递次数是多少，以及为什么正确性永远不能依赖于 $c$ 很小。
+- 停滞的中继怎么攒下 $P = R \cdot T$ 行积压，以及为什么只有当中继吞吐量 $S$ 超过写入速率 $R$ 时才能排空。
+- 记住每个事件 ID 要付出什么代价，以及为什么保留窗口和重试上界是一个决策、不是两个。
+- 发件箱什么时候胜过双写、两阶段提交和 Saga——以及其他每一种什么时候才是正确的工具。
+- 本课不讲什么：生产环境的中继、中间件一侧的重复投递、并发中继 worker、跨系统的恰好一次——教材把这些列为下一步。
+- 怎么在没有任何中间件的情况下测试去重：契约只看余额就能检验。
 
-```
-graph LR
-    A["Intent"] --> B["Write outbox row"]
-    B --> C["Commit transaction"]
-    C --> D["Deliver message"]
-    D --> E["Ack received?"]
-    E -->|"yes"| F["Mark delivered"]
-    E -->|"no"| G["Retry delivery"]
-    G --> D
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算重复投递和有冲突的投递，并说出每一种对余额做了什么。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-relay 发送后未标记即崩溃，重试不得重复增加积分。
+## 跑实验
 
-图：重试再次投递同一事件 ID；消费者只应用一次。
-
-![中继在标记已发送前崩溃：去重保住余额](../../docs/diagrams/mermaid/28-outbox-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant R as Relay
-    participant C as Consumer
-    participant DB as Balance DB
-    R->>C: deliver event e1, delta +10
-    C->>DB: apply once, record e1
-    DB-->>C: balance updated
-    Note over R: relay crashes before marking sent
-    R->>C: retry deliver e1, delta +10
-    C->>DB: e1 already seen
-    DB-->>C: skip, return balance
-    C-->>R: ack, no double credit
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 consume(db,event_id,delta)，SQLite 原子增加一次积分；相同 ID 不同 delta 拒绝，返回余额。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `consume(db, event_id, delta)`：它把 `delta` 原子地应用一次到余额上，同一个 ID 带着不同的增量时抛出 `ValueError`，返回余额。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 28-outbox --exercise
-```
-
-## 4. 进阶研究作业
-
-增加 producer outbox、relay、consumer 与 ack 前后故障模拟，解释保障范围。
-
-图：双写可能不一致；Outbox 让业务变更与事件处于同一事务中。
-
-![双写与 Outbox 对比](../../docs/diagrams/mermaid/28-outbox-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Dual write"] --> B["DB commit ok"]
-    A --> C["Broker publish fails"]
-    B --> D["Diverged state"]
-    C --> D
-    E["Outbox"] --> F["Business change + outbox row"]
-    F --> G["One local transaction"]
-    G --> H["Relay retries pending"]
-    H --> I["At-least-once delivery"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://microservices.io/patterns/data/transactional-outbox.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Outbox 把发消息意图和业务更新绑同本地事务。Worker 后续投递，可在发后标记前崩溃；通常至少一次投递，消费者按消息身份在效果边界去重。
-
-### 先预测，再看答案
-
-**问题：** 同事务更新余额并插 E，Worker 发 E 崩溃再发 E。消费者应执行几次效果？
-
-<details><summary>完整参考解析</summary>
-
-一次，前提稳定事件 ID、消费者原子提交去重和效果。sent 标志不能跨远端确认丢失；先去重后非原子执行也可丢效果。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def consume(db,event_id,delta):
-    with db:
-        db.execute('CREATE TABLE IF NOT EXISTS received(id TEXT PRIMARY KEY, delta INTEGER)')
-        db.execute('CREATE TABLE IF NOT EXISTS total(id INTEGER PRIMARY KEY, value INTEGER)')
-        db.execute('INSERT OR IGNORE INTO total VALUES(1,0)')
-        cur=db.execute('INSERT OR IGNORE INTO received VALUES(?,?)',(event_id,delta))
-        if cur.rowcount: db.execute('UPDATE total SET value=value+? WHERE id=1',(delta,))
-        elif db.execute('SELECT delta FROM received WHERE id=?',(event_id,)).fetchone()[0]!=delta: raise ValueError('conflict')
-        return db.execute('SELECT value FROM total WHERE id=1').fetchone()[0]
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 28-outbox
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 28-outbox --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：加上生产者发件箱、中继、消费者，以及确认前后的崩溃模拟；解释为什么这只保护一个本地数据库。
+参考设计在教材第 12 节 Q4。
 
-生产 DB、队列、消费 DB 分边界；注入业务提交后、发后、消费提交后、生产标记前故障。验每消息一个预期效果及有界重试最终进展。加坏消息和重放审计，不无条件声称分布式 Exactly-once。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Advanced reading](DEEP_DIVE.md)
