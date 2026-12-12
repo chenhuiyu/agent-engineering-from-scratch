@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>62-pass-at-k-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 62-pass-at-k-1 — generated from docs/diagrams/mermaid/62-pass-at-k-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Sample n completions", "label_zh": "Sample n completions"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Count c correct", "label_zh": "Count c correct"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "No-success probability", "label_zh": "No-success probability"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "One minus product", "label_zh": "One minus product"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "62-pass-at-k-1", "title": {"en": "Unbiased finite-sample pass@k"}, "desc": {"en": "Flowchart: Sample n completions to One minus product (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('62-pass-at-k-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
