@@ -25,3 +25,8 @@ Both root READMEs must be complete learning indexes. Every lesson, exercise, sol
 ## Visual standard (mandatory for new and migrated textbook chapters)
 
 Read [Visual standard / 图表视觉规范](docs/VISUAL_STYLE.md). Each migrated textbook must contain at least three distinct localized pedagogical figures with numbered adjacent captions. Reproduce experimental data, preserve SVG sources, review rendered previews and run `node scripts/build_textbook_figures.mjs --check` and `python scripts/check_visuals.py`. Legacy chapters remain in the migration backlog until they meet these requirements.
+
+
+## Editorial material and worked answers
+
+Maintain topic-specific explanations, worked questions, answers and extension designs in `editorial/`. Run `python scripts/publish_editorial.py` to insert them into the actual bilingual lesson and paper pages. Existing prose outside the marked editorial blocks is preserved. Run `python scripts/publish_editorial.py --check` to verify synchronization. The initial editorial pass does not certify long-form textbook depth, full-paper reproduction, or visual localization; open research questions have reference designs, not fabricated executable extensions.

@@ -28,6 +28,8 @@ graph LR
 
 ## Contents and learning routes
 
+[Editorial and acceptance status](docs/EDITORIAL_STATUS.md): topic-specific explanations and worked answers have been authored for 100 lessons and 50 papers; publication, full long-form depth and visual review are tracked separately.
+
 [Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). Visual design review and full long-form expansion remain separate tasks.
 
 Every learning resource is directly linked here. Read the lesson, then open the exercise, solution, tests, deeper reading, textbook and notebooks as available. Full texts remain in their dedicated files so the homepage stays navigable.
