@@ -1,174 +1,61 @@
+<!-- landing-page -->
 # Multi-agent routing and handoffs
 
-[中文讲义](README.zh-CN.md) · [Previous lesson](../11-mcp/) · [Course home](../../README.md) · [Next lesson](../13-harness/)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**Level:** Advanced · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-**Foundation reading:** [Extended notes](../../docs/foundations/05-production.md)
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-## 1. Learn the foundations
+**Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06–11, especially the agent loop (Lesson 06) and workflows (Lesson 07)
 
-A multi-agent system separates tasks across specialized roles. A router assigns work, a handoff transfers responsibility, and an orchestrator coordinates workers. More agents mean more model calls, larger attack surfaces and harder debugging. Keep shared state explicit, bound handoff count and establish a single owner for side effects. Independent parallel work can be useful; multiple personas alone are not a benefit.
+## What you will learn
 
-Figure: a router sends each task to one specialist, handoffs carry explicit state, and one agent owns each side effect.
-
-![Multi-agent routing and handoffs — diagram](../../docs/diagrams/mermaid/12-multi-agent.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["User request"] --> B["Router"]
-    B --> C["Billing agent"]
-    B --> D["Shipping agent"]
-    B --> E["Support agent"]
-    C --> F["Handoff with state"]
-    D --> F
-    E --> F
-    F --> G["Single owner acts"]
-```
-</details>
-
-## 2. Walk through a concrete example
-
-Route a support intent to a named specialist. The specialist can finish or hand off to another specialist. A visited set detects simple cycles; a hop budget bounds work. The lab models handoffs as names rather than nested model calls.
-
-Figure: the router sends a billing intent to the billing agent, which hands off with state to shipping; a visited set detects cycles and max_hops=4 bounds the work.
-
-![Handoff sequence: router to specialists — diagram](../../docs/diagrams/mermaid/12-multi-agent-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant R as Router
-    participant B as Billing agent
-    participant S as Shipping agent
-    R->>B: route billing intent
-    B-->>R: next shipping
-    R->>S: handoff with state
-    S-->>R: answer
-    Note over R,S: visited set detects cycles, max_hops 4 bounds work
-```
-</details>
-
-## 3. Read and run the example
-
-The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
-
-```bash
-# From the repository root
-python -m unittest discover -s lessons/12-multi-agent -p 'test_lab.py' -v
-```
-
-## 4. Hands-on lab
-
-Implement handoff(start, handlers, max_hops=4). Each handler returns {answer: string} or {next: name}. Return answer; reject unknown names, cycles and exhausted budget with RuntimeError.
-
-1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
-2. Run the same acceptance tests against your work:
-
-```bash
-python scripts/check.py 12-multi-agent --exercise
-```
-
-3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
-
-## 5. Stretch assignment
-
-Compare a single-agent baseline with routed specialists using task success, number of model calls and latency.
-
-Figure: an unknown name, a repeated name or an exhausted hop budget all raise RuntimeError; compare single-agent and routed setups on success, model calls and latency.
-
-![Handoff failure modes — diagram](../../docs/diagrams/mermaid/12-multi-agent-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["handoff start, handlers, max_hops 4"] --> B["Handler returns answer or next"]
-    B -->|"next unknown"| C["RuntimeError"]
-    B -->|"next visited before"| D["Cycle: RuntimeError"]
-    B -->|"hops exhausted"| E["Budget spent: RuntimeError"]
-    B -->|"answer"| F["Return answer"]
-    G["Single agent vs routed"] --> H["Compare success, model calls, latency"]
-```
-</details>
-
-## 6. Check your understanding
-
-- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
-- Which assumption does this toy implementation make that would break at production scale?
-- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
-
-## 7. Further study (primary references where possible)
-
-- [OpenAI agent orchestration](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
-- [Agents SDK](https://openai.github.io/openai-agents-python/agents/)
+- What a router, a handoff, an orchestrator, and a specialist are, and how they fit together.
+- What travels with a handoff — a typed task and the relevant state — and what never does: unlimited privileges.
+- How a visited set detects cycles and a hop budget bounds the work, and why both are needed.
+- Why exactly one agent must own each side effect, and what happens when two agents can perform the same irreversible action.
+- What multi-agent coordination costs: message cost, duplicated context, disagreement, and correlated errors.
+- How to compare a routed design against a single-agent baseline at equal token and tool budgets, and why component count is not evidence.
+- How to design a deterministic tie rule for disagreement, and what a handoff contract contains.
+- What this lesson does not cover: nested model calls, live multi-agent frameworks, or production orchestration — the textbook names those as the next steps.
+- How to test a handoff without any models: the routing contract is checkable from names and replies alone.
 
 ## Done when
 
 - [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can explain why a handoff transfers a task, not authority.
 - [ ] My exercise passes the provided tests.
 - [ ] I added edge cases and attempted the stretch assignment.
 - [ ] I can describe what is missing for production deployment.
 
-## Advanced engineering analysis
+## Run the lab
 
-Compare against a single-agent baseline at equal token and tool budgets. Parallel subagents can reduce wall time for independent subtasks, but duplicated prompts and merging may increase cost; correlated errors invalidate independence assumptions.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Multiple agents are separate decision components with explicit communication and authority boundaries, not inherently smarter than one agent. Handoffs transfer a typed task and relevant state, not unlimited privileges. Coordination introduces message cost, disagreement and cycles. A deterministic controller can enforce stop conditions and aggregate results.
-
-### Predict before revealing the answer
-
-**Question:** An agent A hands a read-only task to B. B proposes a write after a message from C. Does handoff grant that permission?
-
-<details><summary>Worked answer</summary>
-
-No. Effective authority remains the intersection of user authorization and delegated scope. B's output is a proposal; runtime checks the write separately. Limit handoff count and reject unknown roles or cyclic routing without progress.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def handoff(start, handlers, max_hops=4):
-    seen, name = set(), start
-    for _ in range(max_hops):
-        if not isinstance(name,str) or name in seen or name not in handlers: raise RuntimeError("invalid handoff")
-        seen.add(name)
-        action = handlers[name]()
-        if isinstance(action,dict) and set(action)=={"answer"} and isinstance(action["answer"],str): return action["answer"]
-        if not isinstance(action,dict) or set(action)!={"next"}: raise RuntimeError("invalid response")
-        name = action["next"]
-    raise RuntimeError("hop budget")
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `handoff(start, handlers, max_hops=4)` in [exercise.py](exercise.py): each handler returns `{"answer": string}` or `{"next": name}`; unknown names, cycles, and exhausted budgets raise `RuntimeError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 12-multi-agent
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 12-multi-agent --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: compare a single-agent baseline with routed specialists using task success, number of model calls, and latency — on identical task ids and equal total token and tool budgets.
+The reference design is in the textbook, §12, Q5.
 
-Compare single policy, fixed workflow and multi-agent design on identical task IDs and total token/tool budgets. Verify final state, handoff permissions, messages and cost. Inject disagreement and unavailable specialists; select deterministic tie/escalation rule rather than majority confidence. Multi-agent gains require evidence, not component count.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

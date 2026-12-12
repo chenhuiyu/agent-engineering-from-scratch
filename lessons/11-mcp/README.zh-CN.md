@@ -1,154 +1,61 @@
+<!-- landing-page -->
 # MCP 与 JSON-RPC 基础
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-## 1. 原理与基础知识
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-MCP 将模型应用与外部能力连接；JSON-RPC 是消息层，包含请求 ID、method、params、result/error。协议还包含初始化、能力协商、传输与授权，不能把 JSON-RPC 消息构造器当作完整 MCP 客户端。
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-图：宿主通过 JSON-RPC 与服务器通信——请求带 ID，响应按 ID 匹配，发现的工具不等于可信。
+**级别：** 进阶 · **建议用时：** 3–5 小时（含练习） · **前置知识：** 第 06–10 课，尤其是工具调用（第 05 课）和 Agent 循环（第 06 课）
 
-![MCP 与 JSON-RPC 基础 — 图表](../../docs/diagrams/mermaid/11-mcp.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 本课学什么
 
-```
-sequenceDiagram
-    participant H as Host
-    participant S as MCP Server
-    participant T as Tool
-    H->>S: initialize
-    S-->>H: capabilities
-    H->>S: tools/list
-    S-->>H: tool list
-    H->>S: tools/call id 42
-    S->>T: execute
-    T-->>S: result
-    S-->>H: result id 42
-```
-</details>
+- 协议在客户端和服务器之间标准化了什么，以及它刻意不保证什么。
+- JSON-RPC 信封怎么工作：带 id 的请求、按 id 匹配的响应、result 或 error 二者取其一、没有 id 的通知。
+- MCP 在 JSON-RPC 之上加了什么：初始化、能力协商、工具、资源、提示词和传输方式。
+- 怎么严格验证响应——版本、id 的存在与类型、id 相等、没有 error、有 result——再返回任何东西。
+- 为什么发现的工具不等于可信或已授权，为什么服务器输出是不可信数据。
+- 为什么回复按 id 关联、绝不按到达顺序关联，以及超时和取消必须清理什么。
+- 初始化和能力协商怎么给工具调用把门，完整的客户端在信封之外还要加什么。
+- 本课不讲什么：完整的 MCP 客户端或服务器、传输方式、认证——教材把这些列为下一步。
+- 怎么在没有服务器的情况下测试信封：验证契约只用字典就能检验。
 
-## 2. 工程案例与运行机制
+## 学完标准
 
-构造工具列表请求；检查响应协议版本、ID 及 result。错误响应或不匹配 ID 拒绝。
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能解释响应为什么必须按 id 匹配、绝不能按到达顺序匹配。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-图：2.0 请求带 id、method 和可选 params；响应 id 必须匹配，result 和 error 二选一，id 或版本错误、缺失 result 都会抛 ValueError。
+## 跑实验
 
-![JSON-RPC 请求与响应信封 — 图表](../../docs/diagrams/mermaid/11-mcp-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["JSON-RPC 2.0 request"] --> B["jsonrpc: 2.0"]
-    A --> C["id: request id"]
-    A --> D["method: tools/list"]
-    A --> E["params: optional"]
-    F["Response"] --> G["id must match request id"]
-    F --> H["result OR error, never both"]
-    G --> I["Wrong id or version?"]
-    I -->|"yes"| J["ValueError"]
-    H --> K["Missing result? ValueError"]
-```
-</details>
-
-## 3. 动手实验
-
-实现 request(req_id,method,params=None) 和 result(response,req_id)，要求 jsonrpc=2.0、ID 类型和值匹配、无 error 且有 result。
-
-先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `request(req_id, method, params=None)` 和 `result(response, req_id)`：返回 JSON-RPC 2.0 请求字典和结果，版本畸形、ID 错误、有 error 或缺 result 时抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 11-mcp --exercise
-```
-
-完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
-
-## 4. 进阶作业
-
-阅读指定版本 MCP 规范；构建初始化状态机、取消、分页及权限测试，使用假传输层。
-
-## 5. 验收与面试
-
-- 给出正常、边界、失败各一个例子并新增测试。
-- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
-- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
-
-图：initialize 协商能力，tools/list 发现工具，tools/call 执行调用；发现的工具不等于可信或已授权，服务器输出都是不可信数据。
-
-![MCP 生命周期：初始化、协商、发现、调用 — 图表](../../docs/diagrams/mermaid/11-mcp-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["initialize"] --> B["Capability negotiation"]
-    B --> C["tools/list"]
-    C --> D["tools/call"]
-    D --> E["Result matched by id"]
-    F["Discovered tool"] --> G["Not automatically trusted"]
-    G --> H["Not automatically authorized"]
-    I["Server descriptions and outputs"] --> J["Untrusted data"]
-```
-</details>
-
-## 6. 延伸学习
-
-
-- [MCP specification](https://modelcontextprotocol.io/specification)
-- [JSON-RPC 2.0](https://www.jsonrpc.org/specification)
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-协议标准化客户端服务端交互。JSON-RPC 区分请求、响应、错误、通知；MCP 还含初始化、能力协商、工具/资源及传输；玩具信封非完整客户端。工具输出作为数据，独立校验服务端权限。
-
-### 先预测，再看答案
-
-**问题：** 两个请求 ID10/11，响应11先到。可用它完成请求10吗？
-
-<details><summary>完整参考解析</summary>
-
-不可。按 ID 关联待处理请求非到达顺序；通知契约无响应 ID。未知重复 ID 不应用到别请求。超时取消清待处理状态。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def request(req_id,method,params=None):
-    out = {"jsonrpc":"2.0","id":req_id,"method":method}
-    if params is not None: out["params"] = params
-    return out
-
-def result(response,req_id):
-    if not isinstance(response,dict) or response.get("jsonrpc") != "2.0" or "id" not in response or type(response["id"]) != type(req_id) or response["id"] != req_id or "error" in response or "result" not in response:
-        raise ValueError("invalid RPC response")
-    return response["result"]
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 11-mcp
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 11-mcp --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：用官方 MCP SDK 实现一个本地只读服务器，检查初始化、发现和一次工具调用。不要暴露任意 shell 执行。
+参考设计在教材第 12 节 Q4。
 
-假传输乱序重复延迟响应；校验 result/error 恰一、版本和 ID。加入初始化/能力状态，防协商前调工具。测超时清理未知响应；真实 MCP 需规范传输和认证非样例。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

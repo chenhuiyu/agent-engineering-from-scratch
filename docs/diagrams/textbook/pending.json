@@ -1,1 +1,11 @@
-[]
+[
+  "01-python-data",
+  "03-async-resilience",
+  "04-llm-foundations",
+  "07-workflows-planning",
+  "11-mcp",
+  "12-multi-agent",
+  "47-discounted-returns",
+  "48-gae",
+  "50-dpo-loss"
+]
