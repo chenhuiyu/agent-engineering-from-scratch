@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>100-endpoint-delay — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 100-endpoint-delay (§8): onset delay 40 ms is cheap; the endpoint
+// delay of 200 ms is paid on every turn before the answer can begin.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('100-endpoint-delay:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 720;
+  const ACC = D.FAILURE; // coral-red accent
+  const TL = 360; // timeline y
+
+  function bracketOver(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y + 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y + 14, 1.5), { stroke: color, sw: 7 });
+  }
+  function bracketUnder(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y - 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y - 14, 1.5), { stroke: color, sw: 7 });
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '等待是确定的代价', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '起始便宜，端点等待每轮都要付。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Waiting is the price of certainty', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Onset is cheap. The endpoint wait is paid on every turn.', 26));
+  }
+  // onset bracket above the start of the speech bar
+  b.push(D.T(190, 245, zh ? '起始延迟 40 毫秒' : 'onset delay 40 ms', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(bracketOver(150, 230, 280, ACC));
+  // timeline + speech bar
+  b.push(D.path(D.wline(R, 70, TL, 830, TL, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 150, TL - 45, 450, 90, 12, 2.0), { fill: D.INK, stroke: D.INK, sw: 7 }));
+  b.push(D.T(375, TL + 10, zh ? '语音' : 'speech', 28, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  // clock face over the waiting time
+  b.push(D.path(D.wcircle(R, 700, TL, 58, 2.5), { fill: '#FFFFFF', stroke: ACC, sw: 8 }));
+  b.push(D.path(D.wline(R, 700, TL, 700, TL - 30, 1.0), { stroke: ACC, sw: 7 }));
+  b.push(D.path(D.wline(R, 700, TL, 726, TL + 12, 1.0), { stroke: ACC, sw: 7 }));
+  // answer tick at the end of the wait
+  b.push(D.path(D.wline(R, 800, TL - 30, 800, TL + 30, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(800, TL - 52, zh ? '回答' : 'answer', 24, { weight: 700, anchor: 'middle' }));
+  // endpoint bracket below the waiting interval
+  b.push(bracketUnder(600, 800, 452, ACC));
+  b.push(D.T(700, 502, zh ? '端点延迟 200 毫秒' : 'endpoint delay 200 ms', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 600, '确认起点花 40 毫秒，确认终点花 200 毫秒。', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 645, '终点靠静音确认，而静音需要时间。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 600, '40 ms to confirm the start.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 645, '200 ms to confirm the end — silence takes time.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '起始延迟与端点延迟' : 'Onset delay and endpoint delay';
+  const desc = zh
+    ? '起始只花一次确认（40 毫秒）；端点等待（200 毫秒）每轮都要付，回答才能开始。'
+    : 'Onset costs one confirmation (40 ms); the endpoint wait (200 ms) is paid on every turn before the answer can begin.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -35,6 +35,5 @@
   "95-egress-policy",
   "96-saga",
   "97-deadline-propagation",
-  "99-temporal-alignment",
-  "100-vad-turns"
+  "99-temporal-alignment"
 ]

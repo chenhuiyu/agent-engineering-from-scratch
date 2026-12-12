@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>100-state-machine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 100-state-machine (§7): IDLE -> ARMING -> ACTIVE -> CLOSING, with
+// "speech again" back to ACTIVE and "M reached" emitting the segment to IDLE.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('100-state-machine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  const ACC = D.FAILURE; // coral-red accent
+  const BOXW = 180, BOXH = 120, BY = 270;
+  const xs = [15, 245, 475, 705];
+  const cx = (i) => xs[i] + BOXW / 2;
+  const states = [
+    { en: 'IDLE', zh: 'IDLE', subEn: 'waiting', subZh: '等待' },
+    { en: 'ARMING', zh: 'ARMING', subEn: 'counting speech', subZh: '数语音帧' },
+    { en: 'ACTIVE', zh: 'ACTIVE', subEn: 'turn open', subZh: '轮次进行中' },
+    { en: 'CLOSING', zh: 'CLOSING', subEn: 'counting silence', subZh: '数静音帧' },
+  ];
+
+  if (zh) {
+    b.push(D.T(70, 80, '四个状态，一个循环', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '没有输出，直到 M 帧静音确认结束。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Four states, one loop', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Nothing is emitted until M quiet frames confirm the end.', 26));
+  }
+  // boxes
+  for (let i = 0; i < 4; i++) {
+    b.push(D.path(D.wrect(R, xs[i], BY, BOXW, BOXH, 18, 2.5), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(cx(i), BY + 58, states[i].en, 32, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(cx(i), BY + 96, zh ? states[i].subZh : states[i].subEn, 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // forward arrows + labels
+  const fwd = [
+    { en: 'speech', zh: '语音' },
+    { en: 'N reached', zh: '达到 N' },
+    { en: 'silence', zh: '静音' },
+  ];
+  for (let i = 0; i < 3; i++) {
+    const gx = (xs[i] + BOXW + xs[i + 1]) / 2;
+    b.push(D.T(gx, 250, zh ? fwd[i].zh : fwd[i].en, 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.arrow(R, xs[i] + BOXW + 3, BY + BOXH / 2, xs[i + 1] - 4, BY + BOXH / 2, { color: D.INK, sw: 7, head: 20, amp: 1.2 }));
+  }
+  // inner return arc: CLOSING -> ACTIVE ("speech again")
+  b.push(D.path(D.wline(R, cx(3), BY + BOXH, cx(3), 510, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, cx(3), 510, cx(2), 510, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, cx(2), 510, cx(2), BY + BOXH + 4, { color: D.INK, sw: 7, head: 20, amp: 1.2 }));
+  b.push(D.T((cx(2) + cx(3)) / 2, 472, zh ? '又来语音' : 'speech again', 26, { weight: 700, anchor: 'middle' }));
+  // outer return arc: CLOSING -> IDLE ("M reached", emits the segment)
+  b.push(D.path(D.wline(R, cx(3) - 45, BY + BOXH, cx(3) - 45, 590, 2.0), { stroke: ACC, sw: 7 }));
+  b.push(D.path(D.wline(R, cx(3) - 45, 590, cx(0), 590, 2.0), { stroke: ACC, sw: 7 }));
+  b.push(D.arrow(R, cx(0), 590, cx(0), BY + BOXH + 4, { color: ACC, sw: 7, head: 20, amp: 1.2 }));
+  b.push(D.T(420, 580, zh ? '达到 M · 输出片段' : 'M reached · emit segment', 26, { weight: 700, fill: ACC, anchor: 'middle' }));
+  // finish flag on the emitting arrow (planted on its horizontal leg, left end)
+  const fx = 180, fy = 540;
+  b.push(D.path(D.wline(R, fx, fy + 50, fx, fy, 1.5), { stroke: ACC, sw: 6 }));
+  b.push(`<path d="M ${fx} ${fy} L ${fx + 42} ${fy + 12} L ${fx} ${fy + 25} Z" fill="${ACC}"/>`);
+  if (zh) {
+    b.push(D.T(70, 690, '只有达到 M 的箭头输出片段，', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 735, '之前的一切都只是在计数。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 690, 'Only the M-reached arrow emits a segment.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 735, 'Everything before that is just counting.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '轮次检测状态机' : 'Turn detector state machine';
+  const desc = zh
+    ? '四个状态：语音触发待发，N 帧确认轮次，静音开始收尾，M 帧静音输出片段。'
+    : 'Four states: speech arms the detector, N frames confirm the turn, silence starts the close, and M quiet frames emit the segment.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

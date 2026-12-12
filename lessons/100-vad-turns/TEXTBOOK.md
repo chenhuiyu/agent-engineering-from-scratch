@@ -40,7 +40,8 @@ One more distinction, because it prevents the most common confusion in this chap
 
 Let us segment one stream by hand. Seven frames arrive, with flags $[0, 1, 1, 0, 1, 0, 0]$, and the thresholds are onset $N = 2$ and offset $M = 2$. Here a flag of $1$ means speech and $0$ means silence, and the thresholds mean two consecutive speech frames to start and two consecutive silence frames to end. Trace it frame by frame, because every later section refers back to this trace.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw seven boxes in a row labeled 0 to 6, filled black for speech frames and empty for silence, with a coral bracket under frames 1 to 4 labeled turn, a small 2 over the first two speech frames labeled onset, and a small 2 over the last two silence frames labeled offset.]
+![Seven frames with flags 0, 1, 1, 0, 1, 0, 0; the turn runs frames 1 to 4](../../docs/diagrams/textbook/100-turn-frames.svg)
+**Figure 100.1.** Seven frames with flags [0,1,1,0,1,0,0]: the turn runs frames 1–4, backdated to the first speech frame, and closes only after two quiet frames.
 
 Frame 0 is silence. Nothing is active, so nothing happens. Frame 1 is speech: the active count rises to $1$, which is below the onset threshold of $2$, so the turn has not started yet. Frame 2 is speech: the active count rises to $2$, which meets the threshold, so the turn starts — and it starts at frame $1$, the first speech frame, not at frame $2$. The start is backdated to the beginning of the run. Frame 3 is silence: the active count resets to $0$, but the turn is already open, so the quiet count rises to $1$, below the offset threshold of $2$. The turn stays open. Frame 4 is speech: the quiet count resets to $0$, and the last speech frame moves to $4$. Frame 5 is silence: the quiet count rises to $1$. Frame 6 is silence: the quiet count rises to $2$, which meets the offset threshold, so the turn closes at frame $5$ — one past the last speech frame, frame $4$.
 
@@ -181,7 +182,8 @@ segments([1, 1, 1] + [0] * 12 + [1, 1, 1] + [0] * 10, 3, 10)
 
 Two turns. The twelve-frame pause reached the offset threshold, so the first turn closed at frame $3$ and the second opened at frame $15$. Somewhere between $120$ and $240$ milliseconds of silence, the detector changes its mind about whether the user was thinking or finished — and that boundary is the offset threshold, expressed in milliseconds.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw two timelines, one with a short pause labeled 120 ms bridged into one turn, one with a long pause labeled 240 ms split into two turns, with a coral threshold line between them labeled offset 10 frames.]
+![A 120 ms pause is bridged into one turn; a 240 ms pause splits into two](../../docs/diagrams/textbook/100-pause-threshold.svg)
+**Figure 100.2.** A 120 ms pause is bridged into one turn; a 240 ms pause crosses the offset threshold of 10 frames and splits into two.
 
 The trade-off is now visible. A larger offset bridges longer pauses, so a thinking user is never cut off — but it also delays every answer, because the system must wait the full $M$ frames of silence before it knows the turn is over. A smaller offset answers faster, but it splits turns at every natural pause, and the agent interrupts the user mid-thought. There is no threshold that is right in general, because the threshold is a bet about how humans pause, and the two distributions overlap: wherever you draw the line, some thinking pauses will look finished and some finished pauses will look like thinking.
 
@@ -206,7 +208,8 @@ The detector has four states. **IDLE** means no turn is open and no speech run i
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Do not emit yet" is a test: feed one speech frame with onset $2$ and check that nothing is returned. "Backdate the start" is a test: feed $[0, 1, 1, 0, 1, 0, 0]$ and check that the segment starts at $1$, not $2$. "Reset the quiet count" is a test: feed a silence, then a speech frame, then two silences, and check that the turn survives. The state machine turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw four rounded boxes labeled IDLE, ARMING, ACTIVE, CLOSING, with arrows between them labeled speech, N reached, silence, speech again, M reached, and a small finish flag on the arrow that emits the segment.]
+![Turn detector state machine: IDLE, ARMING, ACTIVE, CLOSING](../../docs/diagrams/textbook/100-state-machine.svg)
+**Figure 100.3.** Four states: speech arms the detector, N frames confirm the turn, silence starts the close, and M quiet frames emit the segment.
 
 Production needs a few more states than this chapter's detector. A turn can be interrupted by the user speaking over the agent's own voice — **barge-in** — and the detector must cancel the agent's output rather than queueing behind it. And the stream-closed ending needs its own state, because a turn closed by the end of the stream was not confirmed by silence, and downstream code should treat it differently from a turn closed by $M$ quiet frames.
 
@@ -234,7 +237,8 @@ Here $P_{\text{false start}}$ is the probability that a run of silence falsely s
 
 The same reasoning does not apply cleanly to the offset side, and the asymmetry is worth stating. A false split needs $M$ consecutive speech frames misclassified as silence, which has probability $p^M$ under the same independence assumption — but real misclassifications are not independent: a cough, a breath, or a quiet syllable produces a run of misclassified frames, not isolated ones. Correlated errors defeat the $p^M$ arithmetic, which is why offset tuning is done by measuring split rates on real recordings, not by computing powers of $p$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw a timeline with a speech bar, a small coral bracket at the start labeled onset delay 40 ms, a long coral bracket at the end labeled endpoint delay 200 ms, and a clock face over the waiting time.]
+![Onset delay 40 ms and endpoint delay 200 ms on a speech timeline](../../docs/diagrams/textbook/100-endpoint-delay.svg)
+**Figure 100.4.** Onset costs one confirmation (40 ms); the endpoint wait (200 ms) is paid on every turn before the answer can begin.
 
 ## 9. The cost of remembering the turn
 

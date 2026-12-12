@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>100-pause-threshold — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 100-pause-threshold (§7): a 120 ms pause is bridged into one turn;
+// a 240 ms pause crosses the offset threshold (10 frames) and splits in two.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('100-pause-threshold:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  const ACC = D.FAILURE; // coral-red accent
+
+  function bracketUnder(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y - 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y - 14, 1.5), { stroke: color, sw: 7 });
+  }
+  function speechBar(x, y, w, h) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 12, 2.0), { fill: D.INK, stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + w / 2, y + h / 2 + 10, zh ? '语音' : 'speech', 26,
+      { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 75, '120 毫秒是在思考，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 125, '240 毫秒是说完了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 75, '120 ms is thinking.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 125, '240 ms is finished.', 44, { weight: 700, fatten: true }));
+  }
+  // --- panel A: 120 ms pause, one turn ---
+  b.push(D.T(70, 200, zh ? '停顿 120 毫秒' : 'pause 120 ms', 30, { weight: 700 }));
+  b.push(D.path(D.wline(R, 70, 280, 830, 280, 2.0), { stroke: D.INK, sw: 6 }));
+  speechBar(70, 245, 260, 70);
+  speechBar(500, 245, 260, 70);
+  b.push(D.T(415, 235, '120 ms', 32, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  b.push(bracketUnder(70, 760, 350, ACC));
+  b.push(D.T(415, 402, zh ? '一个轮次' : 'one turn', 34, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  // --- threshold line between the panels ---
+  b.push(D.T(450, 462, zh ? '结束 10 帧' : 'offset 10 frames', 30, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 70, 482, 830, 482, 2.0), { stroke: ACC, sw: 7 }));
+  // --- panel B: 240 ms pause, two turns ---
+  b.push(D.T(70, 552, zh ? '停顿 240 毫秒' : 'pause 240 ms', 30, { weight: 700 }));
+  b.push(D.path(D.wline(R, 70, 632, 830, 632, 2.0), { stroke: D.INK, sw: 6 }));
+  speechBar(70, 597, 190, 70);
+  speechBar(560, 597, 200, 70);
+  b.push(D.T(410, 587, '240 ms', 32, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  b.push(bracketUnder(70, 260, 702, ACC));
+  b.push(D.T(165, 748, zh ? '轮次 1' : 'turn 1', 30, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(bracketUnder(560, 760, 702, ACC));
+  b.push(D.T(660, 748, zh ? '轮次 2' : 'turn 2', 30, { weight: 700, fill: ACC, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 838, '阈值是一场赌：人在思考，还是说完了。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 838, 'The threshold is a bet about how humans pause.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '120 毫秒与 240 毫秒' : '120 ms versus 240 ms';
+  const desc = zh
+    ? '120 毫秒的停顿被桥接成一个轮次；240 毫秒的停顿越过 10 帧的结束阈值，切成两个轮次。'
+    : 'A 120 ms pause is bridged into one turn; a 240 ms pause crosses the offset threshold of 10 frames and splits into two turns.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

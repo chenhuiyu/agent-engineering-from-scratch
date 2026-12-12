@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>100-turn-frames — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 100-turn-frames (§3): seven frames [0,1,1,0,1,0,0], onset N=2,
+// offset M=2. Turn = frames 1-4, backdated to the first speech frame.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('100-turn-frames:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 700;
+  const ACC = D.FAILURE; // coral-red accent
+  const flags = [0, 1, 1, 0, 1, 0, 0];
+  const BX = 70, BW = 100, GAP = 14, BY = 250, BH = 90;
+  const boxX = (i) => BX + i * (BW + GAP);
+  const boxC = (i) => boxX(i) + BW / 2;
+
+  function bracketOver(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y + 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y + 14, 1.5), { stroke: color, sw: 7 });
+  }
+  function bracketUnder(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y - 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y - 14, 1.5), { stroke: color, sw: 7 });
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '七帧，一个轮次', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '标志 [0, 1, 1, 0, 1, 0, 0] · 起始 N = 2 · 结束 M = 2', 26));
+  } else {
+    b.push(D.T(70, 80, 'Seven frames, one turn', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Flags [0, 1, 1, 0, 1, 0, 0] · onset N = 2 · offset M = 2', 26));
+  }
+  // onset "2" over frames 1-2, offset "2" over frames 5-6
+  b.push(bracketOver(boxX(1), boxX(2) + BW, 222, ACC));
+  b.push(D.T(268, 205, '2', 40, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  b.push(D.T(300, 203, zh ? '起始' : 'onset', 28, { weight: 700, fill: ACC }));
+  b.push(bracketOver(boxX(5), boxX(6) + BW, 222, ACC));
+  b.push(D.T(724, 205, '2', 40, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  b.push(D.T(756, 203, zh ? '结束' : 'offset', 28, { weight: 700, fill: ACC }));
+  // boxes
+  for (let i = 0; i < 7; i++) {
+    const speech = flags[i] === 1;
+    b.push(D.path(D.wrect(R, boxX(i), BY, BW, BH, 12, 2.0),
+      { fill: speech ? D.INK : 'none', stroke: D.INK, sw: 8 }));
+    b.push(D.T(boxC(i), BY + 60, String(i), 34,
+      { weight: 700, fill: speech ? '#FFFFFF' : D.INK, anchor: 'middle' }));
+    b.push(D.T(boxC(i), BY + BH + 38, speech ? (zh ? '语音' : 'speech') : (zh ? '静音' : 'silence'),
+      20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // turn bracket under frames 1-4
+  b.push(bracketUnder(boxX(1), boxX(4) + BW, 440, ACC));
+  b.push(D.T((boxX(1) + boxX(4) + BW) / 2, 492, zh ? '轮次' : 'turn', 36,
+    { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(70, 600, '轮次是第 1–4 帧：起点往前补，终点要等两帧静音。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 590, 'Turn = frames 1–4. Start backdated,', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 632, 'end confirmed by two quiet frames.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '七帧，一个轮次' : 'Seven frames, one turn';
+  const desc = zh
+    ? '七帧标志 0、1、1、0、1、0、0：轮次是第 1 到 4 帧，起点回溯到第一个语音帧，终点要等两帧静音才关闭。'
+    : 'Seven frames with flags 0, 1, 1, 0, 1, 0, 0: the turn runs frames 1-4, backdated to the first speech frame, and closes only after two quiet frames.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -341,5 +341,11 @@
     "98-timeline",
     "98-the-stall",
     "98-elapsed-bar"
+  ],
+  "100-vad-turns": [
+    "100-turn-frames",
+    "100-pause-threshold",
+    "100-state-machine",
+    "100-endpoint-delay"
   ]
 }
