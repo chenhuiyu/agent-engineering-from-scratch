@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>31-rate-limit-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 31-rate-limit-3 — generated from docs/diagrams/mermaid/31-rate-limit-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Token bucket", "label_zh": "Token bucket"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Bursts allowed<br>up to C", "label_zh": "Bursts allowed<br>up to C"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Refills<br>at rate r", "label_zh": "Refills<br>at rate r"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Fixed constant-rate gate", "label_zh": "Fixed constant-rate gate"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "No bursts", "label_zh": "No bursts"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Steady rate only", "label_zh": "Steady rate only"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Choose bucket for bursty agents", "label_zh": "Choose bucket for bursty agents"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Distributed: coordinate or partition quota", "label_zh": "Distributed: coordinate or partition quota"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "31-rate-limit-3", "title": {"en": "Token bucket vs fixed-rate gate"}, "desc": {"en": "Flowchart: Token bucket to Distributed: coordinate or partition quota (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('31-rate-limit-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

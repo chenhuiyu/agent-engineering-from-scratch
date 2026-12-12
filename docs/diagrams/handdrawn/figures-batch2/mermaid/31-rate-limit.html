@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>31-rate-limit — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 31-rate-limit — generated from docs/diagrams/mermaid/31-rate-limit.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request arrives", "label_zh": "Request arrives"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Tokens available?", "label_zh": "Tokens available?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Spend token", "label_zh": "Spend token"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Deny", "label_zh": "Deny"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Allow request", "label_zh": "Allow request"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Refill over time", "label_zh": "Refill over time"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Retry after delay", "label_zh": "Retry after delay"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "31-rate-limit", "title": {"en": "Token bucket and admission control — diagram"}, "desc": {"en": "Flowchart: Request arrives to Retry after delay (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('31-rate-limit');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>31-rate-limit-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 31-rate-limit-2 — generated from docs/diagrams/mermaid/31-rate-limit-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Capacity 3, rate 2/s", "label_zh": "Capacity 3, rate 2/s"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "t=0: take 1, take 1, take 1", "label_zh": "t=0: take 1, take 1, take 1"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Bucket empty", "label_zh": "Bucket empty"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "t=0: take 1, reject", "label_zh": "t=0: take 1, reject"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "t=0.5: refill +1 token", "label_zh": "t=0.5: refill +1 token"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "t=0.5: take 1, allow", "label_zh": "t=0.5: take 1, allow"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "b(t) = min(C, b(t0) + r*(t-t0))", "label_zh": "b(t) = min(C, b(t0) + r*(t-t0))"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "31-rate-limit-2", "title": {"en": "Worked example: capacity 3, rate 2 per second"}, "desc": {"en": "Flowchart: Capacity 3, rate 2/s to b(t) = min(C, b(t0) + r*(t-t0)) (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('31-rate-limit-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
