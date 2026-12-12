@@ -253,7 +253,11 @@ def main():
         suffix=".zh-CN" if zh else ""
         for r in lessons:
             if r["id"] not in longform:
-                publish(ROOT/"lessons"/r["id"]/f"README{suffix}.md",block(r,zh),args.check)
+                # Landing pages are exempt: a short README pointing at
+                # TEXTBOOK.md must not get the teaching block appended.
+                readme = ROOT/"lessons"/r["id"]/f"README{suffix}.md"
+                if "<!-- landing-page -->" not in readme.read_text(encoding="utf-8"):
+                    publish(readme,block(r,zh),args.check)
             publish(ROOT/"lessons"/r["id"]/f"DEEP_DIVE{suffix}.md",advanced_block(r,zh),args.check)
         for r in papers:
             publish(ROOT/"papers"/f'{r["id"]}{suffix}.md',block(r,zh,paper=True),args.check)
