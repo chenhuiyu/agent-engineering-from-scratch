@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 880" role="img" aria-labelledby="title desc"><title id="title">Same ECE, different models</title><desc id="desc">Two reliability diagrams: dots scattered above and below the diagonal on the left, all below it on the right; both labeled ECE 0.2.</desc><rect width="900" height="880" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Same ECE. Different models.</text><path d="M120.0 620.0 L166.7 618.2 L213.3 620.2 L260.0 620.5 L306.7 620.3 L353.3 621.0 L400.0 620.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M120.0 620.0 L120.3 570.0 L120.6 520.0 L121.3 470.0 L120.9 420.0 L119.2 370.0 L120.0 320.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M120.0 620.0 L166.2 569.5 L213.0 519.7 L260.3 470.3 L306.6 419.9 L354.0 370.6 L400.0 320.0" fill="none" stroke="#111111" stroke-width="7"/><circle cx="200" cy="565" r="12" fill="#111111"/><circle cx="260" cy="400" r="12" fill="#111111"/><circle cx="320" cy="430" r="12" fill="#111111"/><circle cx="360" cy="330" r="12" fill="#111111"/><circle cx="230" cy="470" r="12" fill="#111111"/><circle cx="290" cy="400" r="12" fill="#111111"/><text x="260" y="270" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">scattered</text><text x="260" y="700" font-size="40" font-weight="700" fill="#B4233A" text-anchor="middle">ECE 0.2</text><path d="M540.0 620.0 L586.7 621.2 L633.3 619.5 L680.0 621.9 L726.7 618.0 L773.3 618.1 L820.0 620.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M540.0 620.0 L538.3 570.0 L539.6 520.0 L538.6 470.0 L540.8 420.0 L539.0 370.0 L540.0 320.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M540.0 620.0 L585.4 568.8 L632.8 519.5 L680.6 470.5 L726.7 420.0 L774.4 371.0 L820.0 320.0" fill="none" stroke="#111111" stroke-width="7"/><circle cx="600" cy="580" r="12" fill="#111111"/><circle cx="650" cy="540" r="12" fill="#111111"/><circle cx="700" cy="500" r="12" fill="#111111"/><circle cx="750" cy="460" r="12" fill="#111111"/><circle cx="790" cy="430" r="12" fill="#111111"/><circle cx="680" cy="520" r="12" fill="#111111"/><text x="680" y="270" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">all below</text><text x="680" y="700" font-size="40" font-weight="700" fill="#B4233A" text-anchor="middle">ECE 0.2</text><text x="70" y="800" font-size="36" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Which model would you trust?</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+<title id="title">Same ECE, different models</title>
+<desc id="desc">Two reliability diagrams: dots scattered above and below the diagonal on the left, all below it on the right; both labeled ECE 0.2.</desc>
+<rect width="1200" height="880" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="80" font-size="46" font-weight="700" fill="#111111">Same ECE. Different models.</text>
+<rect x="70" y="200" width="520" height="420" rx="24" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<line x1="140" y1="560" x2="540" y2="560" stroke="#111111" stroke-width="6"/>
+<line x1="140" y1="560" x2="140" y2="280" stroke="#111111" stroke-width="6"/>
+<line x1="140" y1="560" x2="540" y2="280" stroke="#111111" stroke-width="7"/>
+<circle cx="220" cy="500" r="12" fill="#111111"/>
+<circle cx="300" cy="380" r="12" fill="#111111"/>
+<circle cx="360" cy="420" r="12" fill="#111111"/>
+<circle cx="410" cy="320" r="12" fill="#111111"/>
+<circle cx="260" cy="450" r="12" fill="#111111"/>
+<circle cx="330" cy="380" r="12" fill="#111111"/>
+<text x="330" y="250" font-size="26" fill="#111111" text-anchor="middle">scattered</text>
+<rect x="610" y="200" width="520" height="420" rx="24" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<line x1="680" y1="560" x2="1080" y2="560" stroke="#111111" stroke-width="6"/>
+<line x1="680" y1="560" x2="680" y2="280" stroke="#111111" stroke-width="6"/>
+<line x1="680" y1="560" x2="1080" y2="280" stroke="#111111" stroke-width="7"/>
+<circle cx="740" cy="540" r="12" fill="#111111"/>
+<circle cx="800" cy="505" r="12" fill="#111111"/>
+<circle cx="860" cy="470" r="12" fill="#111111"/>
+<circle cx="920" cy="440" r="12" fill="#111111"/>
+<circle cx="990" cy="410" r="12" fill="#111111"/>
+<circle cx="830" cy="520" r="12" fill="#111111"/>
+<text x="870" y="250" font-size="26" fill="#111111" text-anchor="middle">all below</text>
+<text x="330" y="690" font-size="40" font-weight="700" fill="#B4233A" text-anchor="middle">ECE 0.2</text>
+<text x="870" y="690" font-size="40" font-weight="700" fill="#B4233A" text-anchor="middle">ECE 0.2</text>
+<text x="70" y="800" font-size="36" font-weight="700" fill="#111111">Which model would you trust?</text>
+<line x1="1071" y1="803" x2="1070" y2="815" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="1089" y1="803" x2="1090" y2="815" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1070" cy="817" rx="7" ry="3" fill="#2E2E2E"/>
+<ellipse cx="1090" cy="817" rx="7" ry="3" fill="#2E2E2E"/>
+<path d="M 1055 776 Q 1044 788 1048 800" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="1104" y1="777" x2="1123" y2="772" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1080" cy="780" rx="26" ry="29" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1080" cy="726" r="23" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1072" cy="724" r="6" fill="#2E2E2E"/>
+<circle cx="1088" cy="724" r="6" fill="#2E2E2E"/>
+<ellipse cx="1065" cy="733" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1095" cy="733" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1072 734 Q 1080 742 1088 734" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+</g>
+</svg>
