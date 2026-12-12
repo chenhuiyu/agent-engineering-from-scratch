@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" role="img" aria-labelledby="title desc"><title id="title">The base is paid once, the second box rides free</title><desc id="desc">Two gift boxes labelled A and B sit on the same shared base labelled C with a price tag of 3; a hand lifts box A and the base comes with it.</desc><rect width="900" height="820" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><path d="M80.0 640.0 L203.3 640.2 L326.7 638.2 L450.0 641.0 L573.3 641.8 L696.7 640.1 L820.0 640.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M150.0 90.0 L181.3 117.8 L208.9 149.4 L240.1 177.4 L270.1 206.5 L301.3 234.4 L330.0 265.0" fill="none" stroke="#111111" stroke-width="10"/><path d="M369.9 280.0 L368.1 293.3 L358.6 303.5 L345.0 304.9 L332.7 301.3 L324.2 292.0 L320.3 280.0 L321.9 266.6 L331.8 257.1 L345.0 252.0 L357.0 259.1 L368.6 266.4 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M330.0 300.0 L334.3 302.2 L336.6 306.9 L340.3 309.8 L344.9 311.7 L349.0 314.2 L352.0 318.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M348.0 302.0 L351.6 304.8 L354.7 308.0 L358.0 311.1 L360.7 314.7 L362.2 319.4 L366.0 322.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 293.0 342.7 L 397.0 340.4 Q 405.0 342.0 405.0 350.0 L 405.2 442.0 Q 405.0 450.0 397.0 450.0 L 293.0 451.5 Q 285.0 450.0 285.0 442.0 L 284.9 350.0 Q 285.0 342.0 293.0 342.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><path d="M 285.0 321.4 L 405.0 320.9 Q 413.0 320.0 413.0 328.0 L 412.0 338.0 Q 413.0 346.0 405.0 346.0 L 285.0 346.8 Q 277.0 346.0 277.0 338.0 L 278.6 328.0 Q 277.0 320.0 285.0 320.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><path d="M345.0 320.0 L343.8 341.7 L344.3 363.3 L346.1 385.0 L344.5 406.7 L346.3 428.3 L345.0 450.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M 345 316 Q 319 294 311 314 Q 327 322 345 316" fill="none" stroke="#111111" stroke-width="5"/><path d="M 345 316 Q 371 294 379 314 Q 363 322 345 316" fill="none" stroke="#111111" stroke-width="5"/><text x="345" y="409" font-size="36" font-weight="700" fill="#7043B8" text-anchor="middle" paint-order="stroke" stroke="#7043B8" stroke-width="1.1" stroke-linejoin="round">A</text><path d="M 250 452 L 470 432 L 470 502 L 250 522 Z" fill="#F2EAFE" stroke="#7043B8" stroke-width="8"/><text x="360" y="482" font-size="36" font-weight="700" fill="#7043B8" text-anchor="middle" paint-order="stroke" stroke="#7043B8" stroke-width="1.1" stroke-linejoin="round">C</text><path d="M480.0 440.0 L478.6 445.0 L480.5 450.0 L481.4 455.0 L480.9 460.0 L478.9 465.0 L480.0 470.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M 462 470 L 500 470 L 500 512 L 462 512 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><circle cx="470" cy="478" r="4" fill="none" stroke="#111111" stroke-width="4"/><text x="486" y="505" font-size="26" font-weight="700" fill="#7043B8" text-anchor="middle">3</text><path d="M 608.0 520.6 L 712.0 523.3 Q 720.0 522.0 720.0 530.0 L 718.0 632.0 Q 720.0 640.0 712.0 640.0 L 608.0 641.4 Q 600.0 640.0 600.0 632.0 L 600.8 530.0 Q 600.0 522.0 608.0 522.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><path d="M 600.0 501.7 L 720.0 499.8 Q 728.0 500.0 728.0 508.0 L 727.2 518.0 Q 728.0 526.0 720.0 526.0 L 600.0 526.2 Q 592.0 526.0 592.0 518.0 L 591.5 508.0 Q 592.0 500.0 600.0 500.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><path d="M660.0 500.0 L659.0 523.3 L659.3 546.7 L660.1 570.0 L661.1 593.3 L660.7 616.7 L660.0 640.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M 660 496 Q 634 474 626 494 Q 642 502 660 496" fill="none" stroke="#111111" stroke-width="5"/><path d="M 660 496 Q 686 474 694 494 Q 678 502 660 496" fill="none" stroke="#111111" stroke-width="5"/><text x="660" y="594" font-size="36" font-weight="700" fill="#7043B8" text-anchor="middle" paint-order="stroke" stroke="#7043B8" stroke-width="1.1" stroke-linejoin="round">B</text><text x="660" y="692" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">rides free</text><text x="450" y="752" font-size="32" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The base is paid once.</text><text x="450" y="796" font-size="32" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The second box rides free.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">The base is paid once, the second box rides free</title>
+<desc id="desc">Two gift boxes labelled A and B sit on the same shared base labelled C with a price tag of 3; a hand lifts box A and the base comes with it.</desc>
+<rect width="1200" height="780" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">The base is paid once.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">The second box rides free.</text>
+<path d="M 163.0 561.0 L 161.0 581.0" fill="none" stroke="#2E2E2E" stroke-width="12.0"/>
+<path d="M 197.0 561.0 L 199.0 581.0" fill="none" stroke="#2E2E2E" stroke-width="12.0"/>
+<ellipse cx="161" cy="583" rx="13" ry="6" fill="#2E2E2E"/>
+<ellipse cx="199" cy="583" rx="13" ry="6" fill="#2E2E2E"/>
+<path d="M 139.0 507.0 Q 117.0 477.0 125.0 451.0" fill="none" stroke="#2E2E2E" stroke-width="11.0"/>
+<path d="M 221.0 507.0 Q 258.0 490.0 276.0 464.0" fill="none" stroke="#2E2E2E" stroke-width="11.0"/>
+<ellipse cx="180" cy="515" rx="48" ry="52" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="180" cy="420" r="42" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 172.0 381.0 Q 180 367.0 188.0 381.0" fill="none" stroke="#2E2E2E" stroke-width="4.0"/>
+<circle cx="165" cy="415" r="5.5" fill="#2E2E2E"/>
+<circle cx="195" cy="415" r="5.5" fill="#2E2E2E"/>
+<circle cx="153" cy="431" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="207" cy="431" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 165.0 433.0 Q 180 447.0 195.0 433.0" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<line x1="535" y1="350" x2="535" y2="285" stroke="#087C78" stroke-width="7"/>
+<path d="M 535 278 L 543.8 294 L 526.2 294 Z" fill="#087C78"/>
+<rect x="400" y="560" width="700" height="100" rx="18" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="470" y="632" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+<circle cx="640" cy="610" r="30" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<text x="640" y="621" font-size="28" font-weight="700" fill="#9A5707" text-anchor="middle">3</text>
+<rect x="450" y="400" width="170" height="160" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="440" y="380" width="190" height="36" rx="10" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<line x1="535" y1="380" x2="535" y2="560" stroke="#B4233A" stroke-width="6"/>
+<text x="493" y="492" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">A</text>
+<rect x="830" y="400" width="170" height="160" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="820" y="380" width="190" height="36" rx="10" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<line x1="915" y1="380" x2="915" y2="560" stroke="#B4233A" stroke-width="6"/>
+<text x="873" y="492" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">B</text>
+<text x="915" y="720" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">rides free</text>
+</g>
+</svg>
