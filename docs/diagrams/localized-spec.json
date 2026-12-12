@@ -1,0 +1,2970 @@
+{
+  "version": 1,
+  "scope": "30 high-visibility diagrams; original Mermaid sources retained for comparison. Redesigned from source, with corrected teaching contracts.",
+  "diagrams": [
+    {
+      "id": "01-python-data",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "JSON text",
+          "zh": "JSON 文本"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Parse JSON",
+          "zh": "解析 JSON"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Validate schema",
+          "zh": "校验结构"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Check trusted role",
+          "zh": "检查可信角色"
+        },
+        {
+          "key": "E",
+          "role": "g",
+          "en": "Clean dictionary",
+          "zh": "返回规范字典"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "Reject",
+          "zh": "拒绝"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "privileged",
+          "zh": "特权角色"
+        },
+        {
+          "a": "C",
+          "b": "F",
+          "en": "invalid",
+          "zh": "非法"
+        }
+      ]
+    },
+    {
+      "id": "01-python-data-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Raw JSON",
+          "zh": "原始 JSON"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "json.loads",
+          "zh": "json.loads 解析"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "ValueError",
+          "zh": "ValueError 异常"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Validate shape and fields",
+          "zh": "校验字段与类型"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Normalize whitespace",
+          "zh": "清理空白"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Return new dict",
+          "zh": "返回新字典"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Original unchanged",
+          "zh": "原输入不变"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "malformed",
+          "zh": "格式错误"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "parsed",
+          "zh": "解析成功"
+        },
+        {
+          "a": "D",
+          "b": "C",
+          "en": "invalid fields",
+          "zh": "字段非法"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "01-python-data-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Untrusted JSON",
+          "zh": "不可信 JSON"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Trust boundary",
+          "zh": "信任边界"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Validate role and content",
+          "zh": "校验角色与内容"
+        },
+        {
+          "key": "D",
+          "role": "g",
+          "en": "Trusted record",
+          "zh": "可信记录"
+        },
+        {
+          "key": "E",
+          "role": "r",
+          "en": "Reject invalid",
+          "zh": "拒绝非法输入"
+        },
+        {
+          "key": "F",
+          "role": "s",
+          "en": "Type hints",
+          "zh": "类型注解"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Documentation only",
+          "zh": "仅文档约定"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "No runtime validation",
+          "zh": "不提供运行时校验"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "valid",
+          "zh": "通过"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "invalid",
+          "zh": "拒绝"
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "02-http-pagination",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "t",
+          "en": "Fetch page",
+          "zh": "获取一页"
+        },
+        {
+          "key": "B",
+          "role": "s",
+          "en": "Read records and cursor",
+          "zh": "读取记录和游标"
+        },
+        {
+          "key": "C",
+          "role": "b",
+          "en": "Continuation present?",
+          "zh": "有续读游标？"
+        },
+        {
+          "key": "D",
+          "role": "g",
+          "en": "Done",
+          "zh": "完成"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Cursor already seen?",
+          "zh": "游标是否重复？"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "Stop: cursor cycle",
+          "zh": "停止：游标环"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Dedupe and continue",
+          "zh": "去重并继续"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "G",
+          "b": "A",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "02-http-pagination-2",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "HTTP response",
+          "zh": "HTTP 响应"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Status code",
+          "zh": "状态码"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "401: authenticate",
+          "zh": "401：认证"
+        },
+        {
+          "key": "D",
+          "role": "r",
+          "en": "403: forbidden",
+          "zh": "403：禁止"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "429: retry hint",
+          "zh": "429：限流提示"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "5xx: transient policy",
+          "zh": "5xx：瞬态策略"
+        },
+        {
+          "key": "G",
+          "role": "g",
+          "en": "2xx: read body",
+          "zh": "2xx：读取响应"
+        },
+        {
+          "key": "H",
+          "role": "t",
+          "en": "Bounded backoff",
+          "zh": "有界退避"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "02-http-pagination-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "t",
+          "en": "Offset pagination",
+          "zh": "偏移分页"
+        },
+        {
+          "key": "B",
+          "role": "s",
+          "en": "Jump to a page",
+          "zh": "可跳指定页"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Writes shift positions",
+          "zh": "写入改变位置"
+        },
+        {
+          "key": "D",
+          "role": "r",
+          "en": "Duplicates or gaps",
+          "zh": "重复或漏读"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Cursor pagination",
+          "zh": "游标分页"
+        },
+        {
+          "key": "F",
+          "role": "s",
+          "en": "Opaque token",
+          "zh": "不透明游标"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Order contract, not snapshot",
+          "zh": "顺序契约非快照"
+        },
+        {
+          "key": "H",
+          "role": "b",
+          "en": "Follow continuation",
+          "zh": "沿续读凭证推进"
+        },
+        {
+          "key": "I",
+          "role": "s",
+          "en": "Client rule",
+          "zh": "客户端规则"
+        },
+        {
+          "key": "J",
+          "role": "g",
+          "en": "Empty page may continue",
+          "zh": "空页可能继续"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "I",
+          "b": "J",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "03-async-resilience",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Requests",
+          "zh": "请求集合"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Semaphore",
+          "zh": "信号量"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Run at most N",
+          "zh": "最多 N 个运行"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Timeout?",
+          "zh": "是否超时？"
+        },
+        {
+          "key": "E",
+          "role": "g",
+          "en": "Collect result",
+          "zh": "收集结果"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "Cancel local task",
+          "zh": "取消本地任务"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Reconcile possible effect",
+          "zh": "对账可能副作用"
+        },
+        {
+          "key": "H",
+          "role": "s",
+          "en": "Ordered results",
+          "zh": "按输入顺序返回"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "03-async-resilience-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Caller submits requests",
+          "zh": "调用方提交请求"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Acquire semaphore, limit 3",
+          "zh": "获取信号量，上限3"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Fetch in parallel",
+          "zh": "并发读取"
+        },
+        {
+          "key": "D",
+          "role": "g",
+          "en": "Return in input order",
+          "zh": "按输入顺序返回"
+        },
+        {
+          "key": "E",
+          "role": "r",
+          "en": "Slow call times out",
+          "zh": "慢调用超时"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "Reconcile before write retry",
+          "zh": "写重试前对账"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "completed",
+          "zh": "完成"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "timeout",
+          "zh": "超时"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "03-async-resilience-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "t",
+          "en": "Spawn all n tasks",
+          "zh": "一次创建 n 个任务"
+        },
+        {
+          "key": "B",
+          "role": "r",
+          "en": "Memory grows with n",
+          "zh": "内存随 n 增长"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Quota exceeded",
+          "zh": "超出远程配额"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Semaphore limit 3",
+          "zh": "信号量上限3"
+        },
+        {
+          "key": "E",
+          "role": "g",
+          "en": "At most 3 active calls",
+          "zh": "最多3个活跃调用"
+        },
+        {
+          "key": "F",
+          "role": "s",
+          "en": "Other tasks may still queue",
+          "zh": "其他任务仍可能排队"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Bounded admission queue",
+          "zh": "有界准入队列"
+        },
+        {
+          "key": "H",
+          "role": "g",
+          "en": "Backpressure",
+          "zh": "反压而非堆积"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "04-llm-foundations",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Prompt",
+          "zh": "输入 Prompt"
+        },
+        {
+          "key": "B",
+          "role": "m",
+          "en": "Model",
+          "zh": "模型"
+        },
+        {
+          "key": "C",
+          "role": "s",
+          "en": "Structured output",
+          "zh": "结构化输出"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Parse and validate",
+          "zh": "解析并校验"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Authorize action",
+          "zh": "独立授权"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Execute",
+          "zh": "执行"
+        },
+        {
+          "key": "G",
+          "role": "r",
+          "en": "Refuse",
+          "zh": "拒绝"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "allowed",
+          "zh": "允许"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "denied",
+          "zh": "拒绝"
+        }
+      ]
+    },
+    {
+      "id": "04-llm-foundations-2",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "b",
+          "en": "Context budget",
+          "zh": "上下文预算"
+        },
+        {
+          "key": "B",
+          "role": "s",
+          "en": "System and task",
+          "zh": "系统指令与任务"
+        },
+        {
+          "key": "C",
+          "role": "s",
+          "en": "Conversation history",
+          "zh": "对话历史"
+        },
+        {
+          "key": "D",
+          "role": "s",
+          "en": "Retrieved facts",
+          "zh": "检索证据"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Tool schemas",
+          "zh": "工具结构"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "Output reserve",
+          "zh": "输出预留"
+        },
+        {
+          "key": "G",
+          "role": "m",
+          "en": "One model call",
+          "zh": "一次模型调用"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "04-llm-foundations-3",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "m",
+          "en": "Model JSON proposal",
+          "zh": "模型 JSON 提议"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Parse",
+          "zh": "解析"
+        },
+        {
+          "key": "C",
+          "role": "b",
+          "en": "Allowed intent?",
+          "zh": "意图合法？"
+        },
+        {
+          "key": "D",
+          "role": "r",
+          "en": "Reject",
+          "zh": "拒绝"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Finite confidence in [0,1]?",
+          "zh": "置信度有限且在[0,1]？"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Valid output",
+          "zh": "结构合法"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Separate authorization",
+          "zh": "独立授权"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "Confidence is not permission",
+          "zh": "高置信度不是权限"
+        },
+        {
+          "key": "I",
+          "role": "b",
+          "en": "Refund needs approval",
+          "zh": "退款需要审批"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "E",
+          "b": "D",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "I",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "05-tool-calling",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "m",
+          "en": "Model proposal",
+          "zh": "模型提议"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Registry lookup",
+          "zh": "查工具注册表"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Unknown tool error",
+          "zh": "未知工具错误"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Validate arguments",
+          "zh": "校验参数"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Check trusted authority",
+          "zh": "校验可信权限"
+        },
+        {
+          "key": "F",
+          "role": "t",
+          "en": "Execute permitted tool",
+          "zh": "执行允许工具"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Observation",
+          "zh": "观察结果"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "Denied, no effect",
+          "zh": "拒绝，无副作用"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "unknown",
+          "zh": "未知"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "known",
+          "zh": "已知"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "D",
+          "b": "H",
+          "en": "invalid",
+          "zh": "非法"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "allowed",
+          "zh": "允许"
+        },
+        {
+          "a": "E",
+          "b": "H",
+          "en": "denied",
+          "zh": "拒绝"
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "A",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "05-tool-calling-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "m",
+          "en": "Model proposes lookup_stock",
+          "zh": "模型提议 lookup_stock"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Dispatcher checks registry",
+          "zh": "分发器查询注册表"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Registry returns handler",
+          "zh": "注册表返回处理函数"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Validate args and authority",
+          "zh": "校验参数与权限"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Execute catalog lookup",
+          "zh": "执行库存查询"
+        },
+        {
+          "key": "F",
+          "role": "s",
+          "en": "Return observation",
+          "zh": "返回观察结果"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "A",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "05-tool-calling-3",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "m",
+          "en": "Requested tool",
+          "zh": "模型请求工具"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Registered?",
+          "zh": "已注册？"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Unknown tool",
+          "zh": "未知工具"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Read or mutation?",
+          "zh": "读或写？"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Scoped read",
+          "zh": "授权范围内读取"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "Mutation approval",
+          "zh": "修改审批"
+        },
+        {
+          "key": "G",
+          "role": "g",
+          "en": "Execute if permitted",
+          "zh": "允许后执行"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "No authority, no effect",
+          "zh": "无权限，无副作用"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "read",
+          "zh": "读"
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "write",
+          "zh": "写"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "approved",
+          "zh": "已审批"
+        },
+        {
+          "a": "F",
+          "b": "H",
+          "en": "denied",
+          "zh": "拒绝"
+        }
+      ]
+    },
+    {
+      "id": "06-agent-loop",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Observe",
+          "zh": "读取观察"
+        },
+        {
+          "key": "B",
+          "role": "m",
+          "en": "Decide",
+          "zh": "模型决策"
+        },
+        {
+          "key": "C",
+          "role": "b",
+          "en": "Final answer?",
+          "zh": "最终答案？"
+        },
+        {
+          "key": "D",
+          "role": "g",
+          "en": "Stop",
+          "zh": "结束"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Budget left?",
+          "zh": "预算剩余？"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "Budget exhausted",
+          "zh": "预算耗尽"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Act through gateway",
+          "zh": "通过网关执行"
+        },
+        {
+          "key": "H",
+          "role": "s",
+          "en": "New observation",
+          "zh": "新观察"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "H",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "06-agent-loop-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Start run",
+          "zh": "开始执行"
+        },
+        {
+          "key": "B",
+          "role": "m",
+          "en": "Model decision",
+          "zh": "模型决策"
+        },
+        {
+          "key": "C",
+          "role": "b",
+          "en": "Valid final?",
+          "zh": "合法终态？"
+        },
+        {
+          "key": "D",
+          "role": "g",
+          "en": "Return answer and events",
+          "zh": "返回答案与轨迹"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Valid action and budget?",
+          "zh": "动作及预算合法？"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "RuntimeError",
+          "zh": "RuntimeError 异常"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Call tool",
+          "zh": "调用工具"
+        },
+        {
+          "key": "H",
+          "role": "s",
+          "en": "Record result",
+          "zh": "记录结果"
+        },
+        {
+          "key": "I",
+          "role": "b",
+          "en": "Progress heuristic?",
+          "zh": "停滞启发式判定？"
+        },
+        {
+          "key": "J",
+          "role": "r",
+          "en": "Stop or escalate",
+          "zh": "停止或升级处理"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "H",
+          "b": "I",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "I",
+          "b": "J",
+          "en": "stuck",
+          "zh": "停滞"
+        },
+        {
+          "a": "I",
+          "b": "B",
+          "en": "continue",
+          "zh": "继续"
+        },
+        {
+          "a": "G",
+          "b": "F",
+          "en": "exception",
+          "zh": "工具异常"
+        }
+      ]
+    },
+    {
+      "id": "07-workflows-planning",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Plan graph",
+          "zh": "任务图"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Validate dependencies",
+          "zh": "验证依赖"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Reject cycle",
+          "zh": "拒绝环"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Fetch order",
+          "zh": "读取订单"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Fetch profile",
+          "zh": "读取用户资料"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "Check policy",
+          "zh": "检查政策"
+        },
+        {
+          "key": "G",
+          "role": "m",
+          "en": "Decide refund",
+          "zh": "决定退款方案"
+        },
+        {
+          "key": "H",
+          "role": "g",
+          "en": "Notify customer",
+          "zh": "通知顾客"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "cycle",
+          "zh": "有环"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "B",
+          "b": "E",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "07-workflows-planning-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Plan dependencies",
+          "zh": "计划依赖"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "All dependencies exist?",
+          "zh": "依赖均存在？"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "ValueError",
+          "zh": "ValueError 异常"
+        },
+        {
+          "key": "D",
+          "role": "s",
+          "en": "Ready set",
+          "zh": "就绪集合"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Pick smallest task ID",
+          "zh": "选最小任务 ID"
+        },
+        {
+          "key": "F",
+          "role": "t",
+          "en": "Emit and remove edges",
+          "zh": "输出任务并删边"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Any tasks left?",
+          "zh": "仍有任务？"
+        },
+        {
+          "key": "H",
+          "role": "g",
+          "en": "Order complete",
+          "zh": "排序完成"
+        },
+        {
+          "key": "I",
+          "role": "r",
+          "en": "Cycle detected",
+          "zh": "检测到环"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "nonempty",
+          "zh": "非空"
+        },
+        {
+          "a": "D",
+          "b": "I",
+          "en": "empty with tasks",
+          "zh": "有任务却无就绪"
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "D",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "no",
+          "zh": "否"
+        }
+      ]
+    },
+    {
+      "id": "07-workflows-planning-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "t",
+          "en": "Chaining",
+          "zh": "串行链"
+        },
+        {
+          "key": "B",
+          "role": "s",
+          "en": "A then B then C",
+          "zh": "A 后 B 后 C"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Routing",
+          "zh": "条件路由"
+        },
+        {
+          "key": "D",
+          "role": "s",
+          "en": "Select one branch",
+          "zh": "选择一个分支"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Parallel fan-out",
+          "zh": "并行分发"
+        },
+        {
+          "key": "F",
+          "role": "s",
+          "en": "Independent tasks together",
+          "zh": "独立任务并行"
+        },
+        {
+          "key": "G",
+          "role": "m",
+          "en": "Evaluator and reviser",
+          "zh": "评价与修订"
+        },
+        {
+          "key": "H",
+          "role": "s",
+          "en": "Draft, critique, revise",
+          "zh": "草稿、批评、修订"
+        },
+        {
+          "key": "I",
+          "role": "m",
+          "en": "Orchestrator and workers",
+          "zh": "规划器与执行器"
+        },
+        {
+          "key": "J",
+          "role": "s",
+          "en": "Split work, run subtasks",
+          "zh": "拆任务、执行子任务"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "I",
+          "b": "J",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "08-context-engineering",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "b",
+          "en": "Total window",
+          "zh": "总窗口"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Reserve output and mandatory",
+          "zh": "预留输出与必选信息"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Reject mandatory overflow",
+          "zh": "拒绝必选项超限"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Score optional items",
+          "zh": "可选项评分"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Fits remaining budget?",
+          "zh": "剩余预算装得下？"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Include",
+          "zh": "纳入"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Skip or summarize safely",
+          "zh": "跳过或安全摘要"
+        },
+        {
+          "key": "H",
+          "role": "t",
+          "en": "Serialize and recount",
+          "zh": "序列化并重新计数"
+        },
+        {
+          "key": "I",
+          "role": "g",
+          "en": "Assemble prompt",
+          "zh": "构建 Prompt"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "overflow",
+          "zh": "超限"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "fits",
+          "zh": "可容纳"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "F",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "H",
+          "b": "I",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "08-context-engineering-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Required, optional, cost",
+          "zh": "必选、可选及成本"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Check mandatory + reserve",
+          "zh": "检查必选与输出预留"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Mandatory overflow",
+          "zh": "必要项超限"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Stable priority sort",
+          "zh": "优先级稳定排序"
+        },
+        {
+          "key": "E",
+          "role": "b",
+          "en": "Next item fits?",
+          "zh": "下一项能装下？"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Include",
+          "zh": "纳入"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Skip",
+          "zh": "跳过"
+        },
+        {
+          "key": "H",
+          "role": "t",
+          "en": "Assemble and count",
+          "zh": "组装并计数"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "overflow",
+          "zh": "超限"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "ok",
+          "zh": "通过"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "yes",
+          "zh": "是"
+        },
+        {
+          "a": "E",
+          "b": "G",
+          "en": "no",
+          "zh": "否"
+        },
+        {
+          "a": "F",
+          "b": "E",
+          "en": "more",
+          "zh": "还有"
+        },
+        {
+          "a": "G",
+          "b": "E",
+          "en": "more",
+          "zh": "还有"
+        },
+        {
+          "a": "E",
+          "b": "H",
+          "en": "done",
+          "zh": "遍历完"
+        }
+      ]
+    },
+    {
+      "id": "08-context-engineering-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "t",
+          "en": "Priority greedy",
+          "zh": "优先级贪心"
+        },
+        {
+          "key": "B",
+          "role": "g",
+          "en": "Fast and simple",
+          "zh": "快速简单"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "May waste capacity",
+          "zh": "可能浪费容量"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Exact knapsack under assumptions",
+          "zh": "假设下精确背包"
+        },
+        {
+          "key": "E",
+          "role": "g",
+          "en": "Optimal additive utility",
+          "zh": "可加效用最优"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "O(nB) computation",
+          "zh": "O(nB) 计算成本"
+        },
+        {
+          "key": "G",
+          "role": "b",
+          "en": "Mandatory constraints",
+          "zh": "必要约束"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "Never silently drop policy",
+          "zh": "不静默删除策略"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "09-rag-retrieval",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "User query",
+          "zh": "用户查询"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Authorized corpus scope",
+          "zh": "授权语料范围"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Embed and retrieve",
+          "zh": "向量化与检索"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Rerank candidates",
+          "zh": "候选重排"
+        },
+        {
+          "key": "E",
+          "role": "s",
+          "en": "Pack evidence with IDs",
+          "zh": "打包带 ID 的证据"
+        },
+        {
+          "key": "F",
+          "role": "m",
+          "en": "Generate answer",
+          "zh": "生成回答"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Verify source support",
+          "zh": "核验来源支持"
+        },
+        {
+          "key": "H",
+          "role": "g",
+          "en": "Supported answer",
+          "zh": "有依据回答"
+        },
+        {
+          "key": "I",
+          "role": "r",
+          "en": "Abstain or retrieve again",
+          "zh": "拒答或重新检索"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "supported",
+          "zh": "支持"
+        },
+        {
+          "a": "G",
+          "b": "I",
+          "en": "missing",
+          "zh": "缺证据"
+        }
+      ]
+    },
+    {
+      "id": "09-rag-retrieval-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Query vector and documents",
+          "zh": "查询向量与文档"
+        },
+        {
+          "key": "B",
+          "role": "b",
+          "en": "Check dimensions and norms",
+          "zh": "检查维度与范数"
+        },
+        {
+          "key": "C",
+          "role": "r",
+          "en": "Reject invalid vector",
+          "zh": "拒绝无效向量"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Compute cosine score",
+          "zh": "计算余弦分数"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Sort by score then ID",
+          "zh": "按分数及 ID 排序"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Return top k IDs",
+          "zh": "返回 top k ID"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Keep source provenance",
+          "zh": "保留来源血缘"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "invalid",
+          "zh": "非法"
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "valid",
+          "zh": "合法"
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "10-memory",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "New fact",
+          "zh": "新事实"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Write path",
+          "zh": "写入路径"
+        },
+        {
+          "key": "C",
+          "role": "s",
+          "en": "Session store",
+          "zh": "会话存储"
+        },
+        {
+          "key": "D",
+          "role": "s",
+          "en": "Long-term store",
+          "zh": "长期存储"
+        },
+        {
+          "key": "E",
+          "role": "s",
+          "en": "Recall request",
+          "zh": "召回请求"
+        },
+        {
+          "key": "F",
+          "role": "b",
+          "en": "Scope and revision check",
+          "zh": "检查范围及版本"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Retrieve eligible fact",
+          "zh": "读取有效事实"
+        },
+        {
+          "key": "H",
+          "role": "g",
+          "en": "Return fact with source",
+          "zh": "返回带来源事实"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "10-memory-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "User code",
+          "zh": "用户程序"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "put(user,key,value)",
+          "zh": "put 写入"
+        },
+        {
+          "key": "C",
+          "role": "s",
+          "en": "UPSERT composite key",
+          "zh": "复合键更新"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "get(user,key)",
+          "zh": "get 查询"
+        },
+        {
+          "key": "E",
+          "role": "s",
+          "en": "Value or None",
+          "zh": "值或 None"
+        },
+        {
+          "key": "F",
+          "role": "t",
+          "en": "delete(user,key)",
+          "zh": "delete 删除"
+        },
+        {
+          "key": "G",
+          "role": "g",
+          "en": "Only scoped fact removed",
+          "zh": "仅删除授权范围事实"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "interview-coding-2",
+      "dir": "TB",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "s",
+          "en": "Read the question",
+          "zh": "阅读题目"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Name tested invariant",
+          "zh": "明确考察不变量"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Explain mechanism",
+          "zh": "解释机制"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "List edge cases",
+          "zh": "列出边界条件"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Design test or replay",
+          "zh": "设计测试或重放"
+        },
+        {
+          "key": "F",
+          "role": "g",
+          "en": "Answer with trade-offs",
+          "zh": "带取舍给出答案"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "E",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "interview-coding-3",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "g",
+          "en": "Strong answer",
+          "zh": "优秀答案"
+        },
+        {
+          "key": "B",
+          "role": "s",
+          "en": "Invariant first",
+          "zh": "先说不变量"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Explain mechanism",
+          "zh": "解释机制"
+        },
+        {
+          "key": "D",
+          "role": "b",
+          "en": "Name trade-offs",
+          "zh": "明确取舍"
+        },
+        {
+          "key": "E",
+          "role": "g",
+          "en": "Edge case and test",
+          "zh": "反例与测试"
+        },
+        {
+          "key": "F",
+          "role": "r",
+          "en": "Weak answer",
+          "zh": "薄弱答案"
+        },
+        {
+          "key": "G",
+          "role": "s",
+          "en": "Restate question",
+          "zh": "复述题目"
+        },
+        {
+          "key": "H",
+          "role": "r",
+          "en": "Vague implementation",
+          "zh": "含糊实现"
+        },
+        {
+          "key": "I",
+          "role": "r",
+          "en": "No trade-off",
+          "zh": "无取舍"
+        },
+        {
+          "key": "J",
+          "role": "r",
+          "en": "No verification",
+          "zh": "无验证"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "D",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "F",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "H",
+          "b": "I",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "I",
+          "b": "J",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "id": "interview-coding-map-correctness",
+      "dir": "LR",
+      "nodes": [
+        {
+          "key": "A",
+          "role": "b",
+          "en": "Correctness under failure",
+          "zh": "故障下正确性"
+        },
+        {
+          "key": "B",
+          "role": "t",
+          "en": "Cursor pagination",
+          "zh": "游标分页"
+        },
+        {
+          "key": "C",
+          "role": "t",
+          "en": "Write timeout",
+          "zh": "写入超时"
+        },
+        {
+          "key": "D",
+          "role": "t",
+          "en": "Exactly-once effects",
+          "zh": "恰好一次副作用"
+        },
+        {
+          "key": "E",
+          "role": "t",
+          "en": "Retry policy",
+          "zh": "重试策略"
+        },
+        {
+          "key": "F",
+          "role": "t",
+          "en": "Idempotent tools",
+          "zh": "幂等工具"
+        },
+        {
+          "key": "G",
+          "role": "t",
+          "en": "Checkpoint recovery",
+          "zh": "检查点恢复"
+        }
+      ],
+      "edges": [
+        {
+          "a": "A",
+          "b": "B",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "C",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "D",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "E",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "F",
+          "en": "",
+          "zh": ""
+        },
+        {
+          "a": "A",
+          "b": "G",
+          "en": "",
+          "zh": ""
+        }
+      ]
+    }
+  ]
+}
