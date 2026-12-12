@@ -134,8 +134,6 @@ def reflow(text,zh):
     return "".join(out)
 
 def fold_answers(text,zh):
-    if FOLDED in text:
-        return text
     # Detect headings only outside fences, then wrap answer content without
     # touching the question, code fences or later sections.
     lines=text.splitlines(keepends=True)
@@ -147,6 +145,8 @@ def fold_answers(text,zh):
                   (QUESTION.match(lines[j]) or HEADING.match(lines[j]) or ANCHOR.match(lines[j].rstrip("\n")))),len(lines))
         body="".join(lines[i:end])
         # A question's first paragraph is always kept outside the answer.
+        if FOLDED in body or '<details' in body:
+            continue
         a=ANSWER.search(body)
         if a and QSTART.search(body[:a.start()]):
             prefix=body[:a.start()].rstrip()
@@ -167,7 +167,7 @@ def localize_links(text,zh):
 
 def edit(text,zh):
     if BEGIN in text:
-        return text
+        return fold_answers(text,zh)
     text=localize_links(text,zh)
     return fold_answers(reflow(glossary(navigation(text,zh)),zh),zh)
 
@@ -214,6 +214,15 @@ def main():
             qs=len(QUESTION.findall(updated))
             fs=updated.count(FOLDED)
             assert qs>=4 and fs<=qs,(path,qs,fs)
+            if fs<qs:
+                lines=updated.splitlines()
+                positions=[i for i,line in enumerate(lines) if QUESTION.match(line)]
+                for i in positions:
+                    end=next((j for j in range(i+1,len(lines)) if QUESTION.match(lines[j]) or HEADING.match(lines[j])),len(lines))
+                    block="\n".join(lines[i:end])
+                    if FOLDED not in block:
+                        labels=re.findall(r"^\*\*[^*\n]+\*\*",block,re.M)
+                        print("UNFOLDED",lesson,"zh" if zh else "en",lines[i],labels[:8])
             totals["pages"]+=1;totals["questions"]+=qs;totals["folded_answers"]+=fs
             totals["glossary_headings"]+=len(re.findall(r"^### (?!Q\d\b).+",updated,re.M))
             if args.check:
