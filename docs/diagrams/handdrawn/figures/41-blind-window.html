@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-blind-window — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 41.3: timeline 0-10; A holds token 1 until 5; B gets token 2 at 5
+// but its first write lands only at 8; the 5-8 window is blind.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-blind-window:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  const x0 = 90, x1 = 810, step = (x1 - x0) / 10;
+  const X = (t) => x0 + t * step;
+  if (zh) {
+    b.push(D.T(70, 80, '5 到 8 之间，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 134, '接收端是瞎的。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Between 5 and 8,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 134, 'the sink is blind.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Blind window shading (drawn first, behind the bars).
+  b.push(D.path(D.wrect(R, X(5), 210, X(8) - X(5), 150, 10, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 4 }));
+  b.push(D.T(X(6.5), 314, zh ? '接收端还看不见' : 'the sink cannot', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(X(6.5), 348, zh ? '令牌 2' : 'see token 2 yet', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // Lease bars.
+  b.push(D.path(D.wrect(R, X(0), 210, X(5) - X(0), 64, 14, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(X(2.5), 254, zh ? 'A：令牌 1' : 'A holds token 1', 28, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, X(5), 210, X(10) - X(5), 64, 14, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(X(7.5), 254, zh ? 'B：令牌 2' : 'B holds token 2', 28, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+
+  // Timeline with ticks.
+  b.push(D.arrow(R, x0, 400, x1 + 24, 400, { color: D.INK, sw: 7, head: 22 }));
+  for (let t = 0; t <= 10; t++) {
+    b.push(D.path(D.wline(R, X(t), 400, X(t), 414, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 444, String(t), 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.T(X(5), 444, '5', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(X(8), 444, '8', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // B's first write: dotted arrow landing at 8.
+  const dash = (x1d, y1d, x2d, y2d) => {
+    const n = 12, parts = [];
+    for (let i = 0; i < n; i += 2) {
+      const ax = x1d + ((x2d - x1d) * i) / n, ay = y1d + ((y2d - y1d) * i) / n;
+      const bx = x1d + ((x2d - x1d) * (i + 1)) / n, by = y1d + ((y2d - y1d) * (i + 1)) / n;
+      parts.push(D.path(D.wline(R, ax, ay, bx, by, 1.0), { stroke: D.STATE, sw: 7 }));
+    }
+    return parts.join('');
+  };
+  b.push(dash(X(5), 500, X(8), 500));
+  b.push(D.arrow(R, X(8) - 4, 500, X(8), 500, { color: D.STATE, sw: 7, head: 20 }));
+  b.push(`<circle cx="${X(8)}" cy="500" r="10" fill="${D.STATE}"/>`);
+  b.push(D.T(X(6.5), 470, zh ? 'B 的第一次写入，8 才落地' : "B's first write lands at 8", 26, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+
+  // A's late write slips through the window and lands at 7 (below the
+  // dotted line, so the two arrows never cross).
+  b.push(D.arrow(R, X(7), 720, X(7), 612, { color: D.FAILURE, sw: 8, head: 24 }));
+  b.push(`<circle cx="${X(7)}" cy="600" r="10" fill="${D.FAILURE}"/>`);
+  if (zh) {
+    b.push(D.T(X(7), 770, 'A 的迟到写入（令牌 1）溜进来，落地', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(X(7), 770, "A's late write (token 1)", 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(X(7), 804, 'slips through and lands', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 850, '围栏只在更新的令牌落地后才起作用。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'Fencing works only after a newer token lands.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '接收端看不见令牌 2 的窗口' : 'The window where the sink cannot see token 2';
+  const desc = zh
+    ? 'B 在 5 拿到令牌 2，但第一次写入 8 才落地；5 到 8 之间 A 的令牌 1 写入溜进来并落地。'
+    : "B gets token 2 at 5 but its first write lands only at 8; between 5 and 8, A's late write with token 1 slips through and lands.";
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

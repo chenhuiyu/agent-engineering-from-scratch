@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-lease-timeline — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 41.2: number line 0-10, lease bars token 1 (0-5) and token 2 (5-10),
+// None flag at time 4, sink memory "highest = 2".
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-lease-timeline:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  const x0 = 90, x1 = 810, step = (x1 - x0) / 10;
+  const X = (t) => x0 + t * step;
+  if (zh) {
+    b.push(D.T(70, 80, '两条租约，一条数轴。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Two leases, one number line.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Lease bars.
+  b.push(D.path(D.wrect(R, X(0), 170, X(5) - X(0), 64, 14, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(X(2.5), 214, zh ? '令牌 1' : 'token 1', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, X(5), 170, X(10) - X(5), 64, 14, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(X(7.5), 214, zh ? '令牌 2' : 'token 2', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+
+  // Number line 0-10.
+  b.push(D.arrow(R, x0, 300, x1 + 24, 300, { color: D.INK, sw: 7, head: 22 }));
+  for (let t = 0; t <= 10; t++) {
+    b.push(D.path(D.wline(R, X(t), 300, X(t), 314, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 344, String(t), 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // None flag at time 4 (below the lease bars, above the number line).
+  b.push(D.path(D.wline(R, X(4), 300, X(4), 252, 1.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(`<path d="M ${X(4)} 252 L ${X(4) + 52} 264 L ${X(4)} 276 Z" fill="${D.FAILURE}"/>`);
+  b.push(D.T(X(4) + 60, 272, 'None', 26, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(X(4), 392, zh ? '4 时再申请，被拒绝' : 'second acquire at 4: refused', 26, { weight: 700, anchor: 'middle' }));
+
+  // Sink memory box.
+  b.push(D.path(D.wrect(R, 250, 480, 400, 110, 16, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 9 }));
+  b.push(D.T(450, 550, 'highest = 2', 44, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(450, 452, zh ? '接收端的记忆' : "the sink's memory", 28, { weight: 700, anchor: 'middle' }));
+
+  // Token 1 bounces off; token 2 passes through.
+  b.push(D.arrow(R, 110, 640, 232, 640, { color: D.FAILURE, sw: 8, head: 24 }));
+  b.push(D.arrow(R, 232, 640, 150, 700, { color: D.FAILURE, sw: 8, head: 24 }));
+  b.push(D.T(150, 760, zh ? '令牌 1：弹开 ✗' : 'token 1: bounced ✗', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 790, 640, 668, 640, { color: D.SUCCESS, sw: 8, head: 24 }));
+  b.push(D.checkMark(R, 640, 640, 44, D.SUCCESS, 9));
+  b.push(D.T(750, 760, zh ? '令牌 2：通过 ✓' : 'token 2: passes ✓', 27, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(450, 640, '1 < 2', 30, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 850, '接收端只记一个数：最大值。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'The sink remembers one number: the highest.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '租约时间线与接收端的记忆' : "Lease timeline and the sink's memory";
+  const desc = zh
+    ? '令牌 1 覆盖 0 到 5，令牌 2 覆盖 5 到 10；4 时的第二次申请被拒；接收端只记 highest = 2。'
+    : 'Token 1 covers 0 to 5, token 2 covers 5 to 10; a second acquire at 4 is refused; the sink remembers only highest = 2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

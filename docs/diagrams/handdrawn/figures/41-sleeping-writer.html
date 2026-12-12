@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-sleeping-writer — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 41.1: A sleeps through its lease; B writes with token 2;
+// the sink stops A's late write with token 1.
+function oct(cx, cy, r) {
+  const pts = [];
+  for (let k = 0; k < 8; k++) {
+    const a = (22.5 + 45 * k) * Math.PI / 180;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-sleeping-writer:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(70, 80, 'A 睡过了整个租约。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 134, 'B 写完了，A 浑然不觉。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'A sleeps through the lease.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 134, 'B writes on. A never notices.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Clock above: lease ends at 5 (hand points to 5).
+  b.push(D.path(D.wcircle(R, 560, 230, 48, 2.5), { stroke: D.BUDGET, sw: 9 }));
+  b.push(D.path(D.wline(R, 560, 230, 560, 194, 1.0), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 560, 230, 580, 265, 1.0), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(620, 322, zh ? '租约在 5 过期' : 'lease ends at 5', 27, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+
+  // A asleep in bed, big red Zzz, frozen clock at 2.
+  b.push(D.T(96, 300, 'Zzz', 62, { weight: 700, fill: D.FAILURE, fatten: true }));
+  b.push(D.path(D.wcircle(R, 165, 440, 44, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<path d="M 138 432 Q 152 444 166 432" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+  b.push(`<path d="M 168 432 Q 182 444 196 432" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+  b.push(D.path(D.wrect(R, 205, 460, 140, 50, 14, 2.0), { fill: '#DDE4EC', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 90, 515, 355, 515, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 330, 330, 40, 2.5), { stroke: D.FAILURE, sw: 8 }));
+  b.push(D.path(D.wline(R, 330, 330, 330, 298, 1.0), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 330, 330, 356, 308, 1.0), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(330, 402, zh ? '冻在 2' : 'frozen at 2', 25, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(96, 566, zh ? 'A 睡着了' : 'A asleep', 30, { weight: 700 }));
+
+  // Sink in the middle, holding up a STOP sign to A's late write.
+  b.push(D.path(oct(450, 330, 56), { fill: D.FAILURE, stroke: null }));
+  b.push(D.T(450, 342, 'STOP', 30, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 392, 420, 116, 92, 14, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(450, 478, 'SINK', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 355, 466, 388, 466, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.T(300, 436, zh ? '令牌 1——迟到了' : 'token 1 — late', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 640, 466, 512, 466, { color: D.SUCCESS, sw: 7, head: 22 }));
+  b.push(D.T(576, 436, zh ? '令牌 2 ✓' : 'token 2 ✓', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+
+  // B awake, writing, big token 2 badge.
+  b.push(D.stick(R, 700, 400, 42, { expr: 'happy', tie: D.SUCCESS }));
+  b.push(D.notepad(R, 790, 470, 78));
+  b.push(D.path(D.wcircle(R, 790, 300, 38, 2.5), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 9 }));
+  b.push(D.T(790, 314, '2', 44, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(560, 566, zh ? 'B 醒着，在写字' : 'B awake — writing', 30, { weight: 700 }));
+
+  if (zh) {
+    b.push(D.T(70, 668, '决定的是接收端，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 722, '不是工作者。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 668, 'The sink decides,', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 722, 'not the worker.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '睡过租约的工作者' : 'The worker who slept through its lease';
+  const desc = zh
+    ? 'A 睡着时租约过期，B 用令牌 2 写入；A 迟到的令牌 1 写入被接收端拦下。'
+    : "A sleeps while its lease expires; B writes with token 2, and the sink stops A's late write with token 1.";
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

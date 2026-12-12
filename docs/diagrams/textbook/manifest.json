@@ -184,5 +184,11 @@
     "40-conveyor",
     "40-stock",
     "40-accordion"
+  ],
+  "41-fencing-tokens": [
+    "41-sleeping-writer",
+    "41-lease-timeline",
+    "41-blind-window",
+    "41-staircase"
   ]
 }

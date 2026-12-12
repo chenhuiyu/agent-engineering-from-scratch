@@ -20,7 +20,9 @@ That is the problem a fencing token solves, and the solution is smaller than the
 
 The mechanism that does this is two small classes — a lease coordinator that counts upward, and a sink that remembers the highest token it has seen — plus one rule: the token check and the write must be atomic. But that rule hides a distinction that confuses almost everyone the first time they meet it: fencing stops stale writes *after* a newer token has reached the resource. It does not stop them before. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw worker A asleep under a big "Zzz" with a frozen clock showing 2, worker B awake writing with a big token "2" badge, and a sink in the middle holding up a stop sign to A's late write with token "1"; a clock above shows the lease expiring at 5 while A sleeps through it.]
+![A asleep under a big Zzz while B writes with token 2 and the sink stops A's late write with token 1](../../docs/diagrams/textbook/41-sleeping-writer.svg)
+
+**Figure 41.1.** A sleeps through its lease while B writes with token 2; the sink stops A's late write with token 1. The check happens at the resource, not in the worker.
 
 ## 2. Five words that do all the work
 
@@ -69,7 +71,9 @@ Third, notice what does not happen. The sink never asks the coordinator whether 
 
 Now consider the unhappy version of the same run, the one the tests in [test_lab.py](test_lab.py) actually check. A lease acquired at time 10 is followed by an acquisition at time 9 — a clock going backwards — which raises `ValueError`. An acquisition with a TTL of 0 raises `ValueError`. And a sink write with token 0 is rejected with `False`. Each failure protects a different part of the contract. Section 5 is entirely about these endings.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright teal accent and big bold labels. Draw a number line from 0 to 10 with two lease bars: token 1 covering 0 to 5, token 2 covering 5 to 10, a small "None" flag at time 4 where a second acquire was refused, and below it the sink's memory as a single box that says "highest = 2" with A's token 1 bouncing off it and B's token 2 passing through.]
+![Number line 0 to 10 with lease bars for token 1 and token 2, a None flag at time 4, and the sink's memory highest = 2](../../docs/diagrams/textbook/41-lease-timeline.svg)
+
+**Figure 41.2.** Token 1 covers 0 to 5, token 2 covers 5 to 10, and a second acquire at time 4 is refused. The sink remembers only one number: the highest token it has accepted.
 
 ## 4. Building the lease and the sink
 
@@ -174,7 +178,9 @@ Consider the timeline. A acquires token 1 at time 0, expiring at 5. A pauses. B 
 
 If A wakes up at time 7 and writes with token 1, the sink accepts it. The token is not older than the highest accepted — it is equal to it, because the sink's highest is still 1, or 0 if A never wrote. The write lands, and B's newer ownership is violated before B ever touched the resource. **Fencing alone cannot detect expiration.** It can only detect that a newer token has already been accepted, and until that happens, the sink cannot infer anything about the lease.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a timeline from 0 to 10: A holds token 1 until 5, B gets token 2 at 5 but its first write is a dotted arrow that only lands at 8, and in the gap between 5 and 8 a shaded red window labeled "the sink cannot see token 2 yet" where A's late write with token 1 slips through and lands.]
+![Timeline 0 to 10 with a shaded window between 5 and 8 where the sink cannot see token 2](../../docs/diagrams/textbook/41-blind-window.svg)
+
+**Figure 41.3.** B gets token 2 at 5 but its first write lands only at 8; between 5 and 8 the sink cannot see token 2, so A's late write with token 1 slips through. Fencing works only after a newer token has landed.
 
 The vulnerable window is the interval between B acquiring its token and B's first write reaching the sink. Its length is not fixed by the protocol: it is the time B spends working before its first write, plus the network delay, plus any queueing at the sink. In the example above it is $8 - 5 = 3$ time units, where 8 is the time B's first write lands and 5 is the time B acquired its token. In a real system it could be milliseconds or minutes, and the longer it is, the more stale writes slip through. Nothing in the token protocol shortens it. The only thing that shortens it is B writing early — touching the sink as soon as it acquires the lease, before doing the slow work — so that the fence is raised before A can wake up.
 
@@ -242,7 +248,9 @@ $$l_{n+1} = \max(l_n, now_{n+1})$$
 
 Here $l_n$ is the largest time seen after $n$ calls, $now_{n+1}$ is the time of the next call, and $\max$ takes the larger of its two arguments. A call is accepted only if $now_{n+1} \geq l_n$ — the new time is at least the largest seen so far. In words: the coordinator's clock never goes backwards, and any caller whose clock is behind is rejected. The rule is enforced before the lease decision, so a refused call still advances the clock, and a caller cannot rewind the coordinator by failing.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a staircase climbing up and to the right, each step labeled with a token number — 1, 2, 3, 4, 5 — and a horizontal line at the top labeled "highest accepted: never goes down"; below the staircase, a small rejected arrow labeled "token 1" bounces off the step labeled 2.]
+![Staircase of tokens 1 to 5 with the highest accepted never going down and token 1 bouncing off step 2](../../docs/diagrams/textbook/41-staircase.svg)
+
+**Figure 41.4.** Tokens climb 1, 2, 3, 4, 5, and the highest accepted never goes down; token 1 bounces off step 2. Once the sink has accepted token k, no smaller token is ever accepted again.
 
 The vulnerable window from Section 6 can also be written as arithmetic, and the formula shows what controls it. If B acquires token 2 at time $t_a$ and its first write reaches the sink at time $t_w$, then the window is:
 
