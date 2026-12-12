@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc"><title id="title">Duration matters more than height</title><desc id="desc">Burn 10 for one hour costs 1.4%; burn 2 for seven days costs 46.7%. Watch the gauge, not the spike.</desc><rect width="900" height="1120" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Same burn, different damage.</text><text x="70" y="132" font-size="30" font-weight="400" fill="#111111">Duration is the distance.</text><path d="M70.0 168.0 L200.8 169.8 L331.7 169.1 L462.5 169.3 L593.3 168.1 L724.2 166.8 L855.0 168.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 260 430 A 190 190 0 0 1 640 430" fill="none" stroke="#111111" stroke-width="9"/><text x="254" y="474" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">E</text><text x="450" y="222" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1/2</text><text x="646" y="474" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">F</text><path d="M450.0 430.0 L473.4 417.1 L498.4 407.6 L522.9 397.0 L546.0 383.4 L571.1 374.3 L595.0 362.4" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M 595.0 362.4 L 579.0 380.1 L 571.2 363.3 Z" fill="#245FBB"/><path d="M450.0 430.0 L449.9 403.3 L450.7 376.7 L451.5 350.0 L450.9 323.3 L449.3 296.7 L450.0 270.0" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M 450.0 270.0 L 459.2 292.0 L 440.8 292.0 Z" fill="#B4233A"/><circle cx="450" cy="430" r="12" fill="#111111"/><text x="855" y="250" font-size="27" font-weight="700" fill="#245FBB" text-anchor="end">spike: 1.4% gone</text><text x="855" y="288" font-size="27" font-weight="400" fill="#245FBB" text-anchor="end">needle barely moves</text><text x="120" y="250" font-size="27" font-weight="700" fill="#B4233A">7 days: 46.7% gone</text><text x="120" y="288" font-size="27" font-weight="400" fill="#B4233A">drains to half</text><path d="M70.0 640.0 L196.7 641.3 L323.3 638.4 L450.0 640.6 L576.7 638.5 L703.3 640.0 L830.0 640.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M830.0 640.0 L835.3 641.8 L840.7 641.5 L846.0 639.6 L851.3 639.4 L856.7 640.2 L862.0 640.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 862.0 640.0 L 840.0 649.2 L 840.0 630.8 Z" fill="#111111"/><path d="M70.0 640.0 L70.3 642.0 L69.6 644.0 L69.4 646.0 L70.0 648.0 L69.1 650.0 L70.0 652.0" fill="none" stroke="#111111" stroke-width="5"/><text x="70" y="686" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">day 0</text><path d="M310.0 640.0 L310.7 642.0 L309.6 644.0 L309.0 646.0 L309.4 648.0 L309.7 650.0 L310.0 652.0" fill="none" stroke="#111111" stroke-width="5"/><text x="310" y="686" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">day 7</text><path d="M830.0 640.0 L830.2 642.0 L830.1 644.0 L829.2 646.0 L829.9 648.0 L830.4 650.0 L830.0 652.0" fill="none" stroke="#111111" stroke-width="5"/><text x="830" y="686" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">day 30</text><path d="M 90 640 L 120 520 L 150 640 Z" fill="#DCE9FF" stroke="#245FBB" stroke-width="7"/><text x="160" y="500" font-size="27" font-weight="700" fill="#245FBB" text-anchor="middle">burn 10 · 1 hour</text><path d="M 190 640 Q 390 580 590 640 L 590 640 L 190 640 Z" fill="#FCE9EB" stroke="#B4233A" stroke-width="7"/><text x="390" y="570" font-size="27" font-weight="700" fill="#B4233A" text-anchor="middle">burn 2 · 7 days</text><path d="M819.6 860.0 L818.4 876.4 L805.0 886.0 L790.0 890.2 L774.1 887.6 L761.2 876.6 L756.7 860.0 L764.2 845.1 L774.5 833.2 L790.0 826.1 L805.7 832.7 L818.0 843.8 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M798.0 824.0 L803.0 821.2 L806.5 816.4 L811.6 813.7 L815.6 809.6 L819.7 805.7 L824.0 802.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="764" cy="858" r="8" fill="#111111"/><path d="M748.0 838.0 L753.4 837.9 L758.7 837.2 L763.9 835.4 L769.2 834.4 L774.6 833.8 L780.0 834.0" fill="none" stroke="#111111" stroke-width="6"/><circle cx="816" cy="858" r="8" fill="#111111"/><path d="M800.0 838.0 L805.3 837.3 L810.7 837.3 L815.9 835.1 L821.4 835.9 L826.7 834.7 L832.0 834.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M774.0 894.0 L779.3 893.8 L784.7 893.5 L790.0 893.5 L795.3 894.6 L800.7 893.8 L806.0 894.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M790.0 892.0 L791.7 902.3 L791.5 912.7 L791.3 923.0 L789.1 933.3 L790.2 943.7 L790.0 954.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M790.0 910.0 L779.1 912.0 L768.8 915.9 L759.2 921.7 L748.1 922.9 L738.3 928.3 L728.0 932.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="724" cy="934" r="9" fill="#111111"/><path d="M790.0 910.0 L800.8 912.3 L810.2 918.6 L821.4 920.0 L831.5 924.3 L841.8 927.9 L852.0 932.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="856" cy="934" r="9" fill="#111111"/><path d="M 779 900 L 801 900 L 795 938 L 790 948 L 785 938 Z" fill="#245FBB"/><text x="70" y="800" font-size="30" font-weight="700" fill="#111111">Watch the gauge,</text><text x="70" y="842" font-size="30" font-weight="700" fill="#111111">not the spike.</text><text x="70" y="1010" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Page the damage,</text><text x="70" y="1062" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">not the speed.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc">
+<title id="title">Duration matters more than height</title>
+<desc id="desc">Burn 10 for one hour costs 1.4%; burn 2 for seven days costs 46.7%. Watch the gauge, not the spike.</desc>
+<rect width="1200" height="1120" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="44" font-weight="700" fill="#111111">Same burn, different damage.</text>
+<text x="70" y="132" font-size="30" fill="#111111">Duration is the distance.</text>
+<path d="M 260 430 A 190 190 0 0 1 640 430" fill="none" stroke="#111111" stroke-width="9"/>
+<text x="254" y="474" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">E</text>
+<text x="450" y="222" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1/2</text>
+<text x="646" y="474" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">F</text>
+<line x1="450" y1="430" x2="577" y2="370" stroke="#245FBB" stroke-width="8"/><path d="M 595 362 L 581 380 L 573 361 Z" fill="#245FBB"/>
+<line x1="450" y1="430" x2="450" y2="290" stroke="#B4233A" stroke-width="8"/><path d="M 450 270 L 460 290 L 440 290 Z" fill="#B4233A"/>
+<circle cx="450" cy="430" r="12" fill="#111111"/>
+<text x="1080" y="250" font-size="27" font-weight="700" fill="#245FBB" text-anchor="end">spike: 1.4% gone</text>
+<text x="1080" y="288" font-size="27" fill="#245FBB" text-anchor="end">needle barely moves</text>
+<text x="120" y="240" font-size="27" font-weight="700" fill="#B4233A">7 days: 46.7% gone</text>
+<text x="120" y="278" font-size="27" fill="#B4233A">drains to half</text>
+<line x1="70" y1="640" x2="1038" y2="640" stroke="#111111" stroke-width="7"/><path d="M 1060 640 L 1038 651 L 1038 629 Z" fill="#111111"/>
+<line x1="70" y1="640" x2="70" y2="652" stroke="#111111" stroke-width="5"/>
+<text x="70" y="686" font-size="24" fill="#536579" text-anchor="middle">day 0</text>
+<line x1="310" y1="640" x2="310" y2="652" stroke="#111111" stroke-width="5"/>
+<text x="310" y="686" font-size="24" fill="#536579" text-anchor="middle">day 7</text>
+<line x1="830" y1="640" x2="830" y2="652" stroke="#111111" stroke-width="5"/>
+<text x="830" y="686" font-size="24" fill="#536579" text-anchor="middle">day 30</text>
+<path d="M 120 640 L 160 520 L 200 640 Z" fill="#DCE9FF" stroke="#245FBB" stroke-width="7"/>
+<text x="160" y="505" font-size="27" font-weight="700" fill="#245FBB" text-anchor="middle">burn 10 · 1 hour</text>
+<path d="M 220 640 Q 450 580 680 640 Z" fill="#FCE9EB" stroke="#B4233A" stroke-width="7"/>
+<text x="450" y="570" font-size="27" font-weight="700" fill="#B4233A" text-anchor="middle">burn 2 · 7 days</text>
+<text x="70" y="800" font-size="30" font-weight="700" fill="#111111">Watch the gauge,</text>
+<text x="70" y="842" font-size="30" font-weight="700" fill="#111111">not the spike.</text>
+<line x1="1005" y1="918" x2="1003" y2="938" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="1035" y1="918" x2="1037" y2="938" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1003" cy="941" rx="12" ry="5" fill="#2E2E2E"/>
+<ellipse cx="1037" cy="941" rx="12" ry="5" fill="#2E2E2E"/>
+<path d="M 979 873 Q 961 893 968 912" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1061 873 Q 1079 893 1072 912" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1020" cy="880" rx="43" ry="47" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1020" cy="792" r="38" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 998 774 Q 1006 768 1015 774" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 1025 774 Q 1034 768 1042 774" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1006" cy="788" r="6" fill="#2E2E2E"/>
+<circle cx="1034" cy="788" r="6" fill="#2E2E2E"/>
+<ellipse cx="1020" cy="806" rx="7" ry="9" fill="#2E2E2E"/>
+<path d="M 973 767 Q 968 779 973 783 Q 979 779 973 767 Z" fill="#6FA8DC"/>
+<path d="M 1067 767 Q 1061 779 1067 783 Q 1072 779 1067 767 Z" fill="#6FA8DC"/>
+<text x="70" y="1010" font-size="38" font-weight="700" fill="#111111">Page the damage,</text>
+<text x="70" y="1062" font-size="38" font-weight="700" fill="#111111">not the speed.</text>
+</g>
+</svg>

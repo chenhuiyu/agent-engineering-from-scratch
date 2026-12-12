@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc"><title id="title">沙漏：速度抽空固定预算</title><desc id="desc">burn 1 的沙子按授予速度落下，撑满整个窗口；burn 10 快十倍，3 天就空了。</desc><rect width="900" height="1120" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">同样的预算，不同的速度。</text><text x="70" y="132" font-size="30" font-weight="400" fill="#111111">速度就是沙子落多快。</text><path d="M70.0 168.0 L200.8 168.2 L331.7 169.9 L462.5 167.8 L593.3 169.3 L724.2 166.2 L855.0 168.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M140.0 210.0 L176.7 210.6 L213.3 209.1 L250.0 210.8 L286.7 210.8 L323.3 211.3 L360.0 210.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M140.0 590.0 L176.7 588.6 L213.3 590.3 L250.0 589.0 L286.7 589.2 L323.3 590.1 L360.0 590.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 140 210 L 238 400 L 262 400 L 360 210 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 238 400 L 140 590 L 360 590 L 262 400 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 154 226 L 238 396 L 262 396 L 346 226 Z" fill="#FFF0D6"/><path d="M250.0 400.0 L249.5 416.7 L250.1 433.3 L249.2 450.0 L249.7 466.7 L249.3 483.3 L250.0 500.0" fill="none" stroke="#9A5707" stroke-width="5"/><path d="M 208 590 L 250 548 L 292 590 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/><path d="M540.0 210.0 L576.7 210.9 L613.3 209.5 L650.0 210.2 L686.7 210.2 L723.3 210.3 L760.0 210.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M540.0 590.0 L576.7 589.8 L613.3 590.4 L650.0 589.5 L686.7 589.8 L723.3 590.3 L760.0 590.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 540 210 L 638 400 L 662 400 L 760 210 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 638 400 L 540 590 L 760 590 L 662 400 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 624 372 L 638 396 L 662 396 L 676 372 Z" fill="#FFF0D6"/><path d="M636.0 400.0 L635.9 416.7 L634.9 433.3 L634.8 450.0 L634.8 466.7 L636.6 483.3 L636.0 500.0" fill="none" stroke="#9A5707" stroke-width="7"/><path d="M650.0 400.0 L650.9 416.7 L649.9 433.3 L649.5 450.0 L648.7 466.7 L651.1 483.3 L650.0 500.0" fill="none" stroke="#9A5707" stroke-width="7"/><path d="M664.0 400.0 L664.0 416.7 L662.5 433.3 L663.7 450.0 L663.9 466.7 L663.0 483.3 L664.0 500.0" fill="none" stroke="#9A5707" stroke-width="7"/><circle cx="642.1350329285488" cy="420" r="5" fill="#9A5707"/><circle cx="641.406759981066" cy="434" r="5" fill="#9A5707"/><circle cx="666.0282240826637" cy="448" r="5" fill="#9A5707"/><circle cx="654.311736159958" cy="462" r="5" fill="#9A5707"/><circle cx="667.7129320790991" cy="476" r="5" fill="#9A5707"/><circle cx="632.2677038973197" cy="490" r="5" fill="#9A5707"/><path d="M 562 590 L 650 506 L 738 590 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/><path d="M760.0 420.0 L761.2 433.3 L759.8 446.7 L759.9 460.0 L761.0 473.3 L760.4 486.7 L760.0 500.0" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M 760.0 500.0 L 749.9 476.0 L 770.1 476.0 Z" fill="#B4233A"/><text x="782" y="470" font-size="34" font-weight="700" fill="#B4233A">10x</text><text x="250" y="660" font-size="36" font-weight="700" fill="#177245" text-anchor="middle">burn 1</text><text x="250" y="706" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">沙子按被授予的速度落下</text><text x="250" y="744" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">撑满整个窗口</text><text x="650" y="660" font-size="36" font-weight="700" fill="#B4233A" text-anchor="middle">burn 10</text><text x="650" y="706" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">沙子落得快十倍</text><text x="650" y="744" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">3 天就空了</text><path d="M679.7 860.0 L677.0 875.6 L667.1 889.5 L650.0 890.4 L633.3 889.0 L621.2 876.6 L618.2 860.0 L623.1 844.5 L634.8 833.6 L650.0 827.2 L666.2 832.0 L676.9 844.4 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M658.0 824.0 L662.0 819.9 L666.2 816.2 L670.3 812.2 L674.7 808.5 L680.5 806.7 L684.0 802.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="624" cy="858" r="8" fill="#111111"/><path d="M608.0 838.0 L613.4 837.8 L618.6 836.2 L624.1 837.0 L629.4 836.1 L634.6 834.2 L640.0 834.0" fill="none" stroke="#111111" stroke-width="6"/><circle cx="676" cy="858" r="8" fill="#111111"/><path d="M660.0 838.0 L665.4 837.9 L670.7 836.6 L676.1 836.7 L681.2 834.6 L686.8 835.5 L692.0 834.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M634.0 894.0 L639.3 893.3 L644.7 893.6 L650.0 894.7 L655.3 893.3 L660.7 893.5 L666.0 894.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M650.0 892.0 L649.5 902.3 L650.7 912.7 L651.6 923.0 L648.8 933.3 L651.0 943.7 L650.0 954.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M650.0 910.0 L640.3 915.4 L629.4 917.5 L619.2 921.6 L609.1 925.9 L598.4 928.7 L588.0 932.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="584" cy="934" r="9" fill="#111111"/><path d="M650.0 910.0 L660.2 914.0 L670.6 917.6 L680.4 922.8 L691.7 923.6 L701.2 929.7 L712.0 932.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="716" cy="934" r="9" fill="#111111"/><path d="M 639 900 L 661 900 L 655 938 L 650 948 L 645 938 Z" fill="#B4233A"/><text x="70" y="860" font-size="30" font-weight="700" fill="#111111">右边这个，</text><text x="70" y="902" font-size="30" font-weight="700" fill="#111111">三天就空了。</text><text x="70" y="1010" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">一份固定量，</text><text x="70" y="1062" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">被不同的速度抽空。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc">
+<title id="title">沙漏：速度抽空固定预算</title>
+<desc id="desc">burn 1 的沙子按授予速度落下，撑满整个窗口；burn 10 快十倍，3 天就空了。</desc>
+<rect width="1200" height="1120" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="44" font-weight="700" fill="#111111">同样的预算，不同的速度。</text>
+<text x="70" y="132" font-size="30" fill="#111111">速度就是沙子落多快。</text>
+<line x1="170" y1="210" x2="430" y2="210" stroke="#111111" stroke-width="8"/>
+<line x1="170" y1="590" x2="430" y2="590" stroke="#111111" stroke-width="8"/>
+<path d="M 170 210 L 290 400 L 310 400 L 430 210 Z" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 290 400 L 170 590 L 430 590 L 310 400 Z" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 190 230 L 290 390 L 310 390 L 410 230 Z" fill="#FFF0D6"/>
+<line x1="300" y1="400" x2="300" y2="500" stroke="#9A5707" stroke-width="5"/>
+<path d="M 240 590 L 300 545 L 360 590 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<line x1="770" y1="210" x2="1030" y2="210" stroke="#111111" stroke-width="8"/>
+<line x1="770" y1="590" x2="1030" y2="590" stroke="#111111" stroke-width="8"/>
+<path d="M 770 210 L 890 400 L 910 400 L 1030 210 Z" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 890 400 L 770 590 L 1030 590 L 910 400 Z" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 874 372 L 890 396 L 910 396 L 926 372 Z" fill="#FFF0D6"/>
+<line x1="886" y1="400" x2="886" y2="500" stroke="#9A5707" stroke-width="7"/>
+<line x1="900" y1="400" x2="900" y2="500" stroke="#9A5707" stroke-width="7"/>
+<line x1="914" y1="400" x2="914" y2="500" stroke="#9A5707" stroke-width="7"/>
+<circle cx="890" cy="420" r="5" fill="#9A5707"/>
+<circle cx="906" cy="434" r="5" fill="#9A5707"/>
+<circle cx="908" cy="448" r="5" fill="#9A5707"/>
+<circle cx="899" cy="462" r="5" fill="#9A5707"/>
+<circle cx="885" cy="476" r="5" fill="#9A5707"/>
+<circle cx="886" cy="490" r="5" fill="#9A5707"/>
+<path d="M 812 590 L 900 506 L 988 590 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<line x1="1060" y1="420" x2="1060" y2="478" stroke="#B4233A" stroke-width="8"/><path d="M 1060 500 L 1049 478 L 1071 478 Z" fill="#B4233A"/>
+<text x="1082" y="470" font-size="34" font-weight="700" fill="#B4233A">10x</text>
+<text x="300" y="660" font-size="36" font-weight="700" fill="#177245" text-anchor="middle">burn 1</text>
+<text x="300" y="706" font-size="26" fill="#111111" text-anchor="middle">沙子按被授予的速度落下</text>
+<text x="300" y="744" font-size="26" fill="#111111" text-anchor="middle">撑满整个窗口</text>
+<text x="900" y="660" font-size="36" font-weight="700" fill="#B4233A" text-anchor="middle">burn 10</text>
+<text x="900" y="706" font-size="26" fill="#111111" text-anchor="middle">沙子落得快十倍</text>
+<text x="900" y="744" font-size="26" fill="#111111" text-anchor="middle">3 天就空了</text>
+<line x1="685" y1="918" x2="683" y2="938" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="715" y1="918" x2="717" y2="938" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="683" cy="941" rx="12" ry="5" fill="#2E2E2E"/>
+<ellipse cx="717" cy="941" rx="12" ry="5" fill="#2E2E2E"/>
+<path d="M 659 873 Q 641 893 648 912" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 741 873 Q 759 893 752 912" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="700" cy="880" rx="43" ry="47" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="700" cy="792" r="38" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 678 774 Q 686 768 695 774" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 705 774 Q 714 768 722 774" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="686" cy="788" r="6" fill="#2E2E2E"/>
+<circle cx="714" cy="788" r="6" fill="#2E2E2E"/>
+<ellipse cx="700" cy="806" rx="7" ry="9" fill="#2E2E2E"/>
+<path d="M 653 767 Q 648 779 653 783 Q 659 779 653 767 Z" fill="#6FA8DC"/>
+<path d="M 747 767 Q 741 779 747 783 Q 752 779 747 767 Z" fill="#6FA8DC"/>
+<text x="70" y="860" font-size="30" font-weight="700" fill="#111111">右边这个，</text>
+<text x="70" y="902" font-size="30" font-weight="700" fill="#111111">三天就空了。</text>
+<text x="70" y="1010" font-size="38" font-weight="700" fill="#111111">一份固定量，</text>
+<text x="70" y="1062" font-size="38" font-weight="700" fill="#111111">被不同的速度抽空。</text>
+</g>
+</svg>
