@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-layers — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 07-layers: harness at the bottom holding up workflow and agent loop,
+// with a planner above the workflow dropping a paper plan into it.
+// Accent: TOOL deep blue on the workflow box and the plan arrow.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-layers:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(60, 78, '计划往下流，不往上流。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '规划器出计划，工作流执行，脚手架托底。', 30));
+  } else {
+    b.push(D.T(60, 78, 'The plan flows down, not up.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'Planner proposes, workflow runs, harness holds.', 30));
+  }
+  // Planner box on top.
+  b.push(D.path(D.wrect(R, 240, 210, 420, 100, 16, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(450, 275, zh ? '规划器' : 'planner', 34, { weight: 700, anchor: 'middle' }));
+  // Paper plan dropping from the planner into the workflow.
+  b.push(D.notepad(R, 450, 385, 72));
+  b.push(D.arrow(R, 450, 425, 450, 465, { color: D.TOOL, sw: 7 }));
+  b.push(D.T(560, 392, zh ? '计划' : 'plan', 28, { weight: 700, fill: D.TOOL, anchor: 'start' }));
+  // Middle layer: workflow (left) and agent loop (right).
+  b.push(D.path(D.wrect(R, 60, 470, 380, 130, 16, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(250, 550, zh ? '工作流' : 'workflow', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 460, 470, 380, 130, 16, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(650, 550, zh ? 'Agent 循环' : 'agent loop', 34, { weight: 700, anchor: 'middle' }));
+  // Support struts from the middle layer down to the harness.
+  b.push(D.path(D.wline(R, 150, 600, 150, 680, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 750, 600, 750, 680, 2.0), { stroke: D.INK, sw: 7 }));
+  // Harness bar at the bottom, holding everything up.
+  b.push(D.path(D.wrect(R, 60, 680, 780, 110, 16, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(450, 748, zh ? '脚手架' : 'harness', 36, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(60, 890, '先写最简单的可验证工作流，再考虑规划器。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 890, 'Start with the simplest verifiable workflow.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '脚手架、工作流、Agent 循环与规划器' : 'Harness, workflow, agent loop, planner';
+  const desc = zh
+    ? '最底层是脚手架，托住中间层；中间层左边是工作流、右边是 Agent 循环；工作流上方的小规划器往下掉一张纸质计划，箭头表示计划往下流。'
+    : 'The harness at the bottom holds up the middle layer, split into workflow on the left and agent loop on the right; a small planner above the workflow drops a paper plan into it, and the arrow shows the plan flowing down.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

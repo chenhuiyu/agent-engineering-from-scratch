@@ -347,5 +347,10 @@
     "100-pause-threshold",
     "100-state-machine",
     "100-endpoint-delay"
+  ],
+  "07-workflows-planning": [
+    "07-refund-plan",
+    "07-serial-parallel",
+    "07-layers"
   ]
 }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-serial-parallel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 07-serial-parallel: A 2s + B 5s + C 3s serial (10 s) vs parallel (8 s).
+// Block widths are proportional to seconds (72 px per second).
+// Accent: TOOL deep blue on the block labels and totals.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-serial-parallel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(60, 78, '串行 10 秒，并行 8 秒。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '省下的 2 秒，来自重叠，不是来自加人。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Serial 10 s — parallel 8 s.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'The 2 s saved come from overlap.', 30));
+  }
+  function block(x, y, w, h, fill, stroke, label) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 12, 1.5), { fill, stroke, sw: 7 }));
+    b.push(D.T(x + w / 2, y + h / 2 + 11, label, 30, { weight: 700, fill: stroke, anchor: 'middle' }));
+  }
+  // --- Serial row: A 2s, B 5s, C 3s in a row ---
+  b.push(D.T(60, 268, zh ? '串行 · 10 秒' : 'SERIAL · 10 s', 30, { weight: 700, fill: D.TOOL }));
+  block(60, 300, 144, 80, '#DDF5F1', D.STATE, zh ? 'A 2秒' : 'A · 2 s');
+  block(204, 300, 360, 80, '#E5F0FE', D.TOOL, zh ? 'B · 5 秒' : 'B · 5 s');
+  block(564, 300, 216, 80, '#F2EAFE', D.MODEL, zh ? 'C · 3 秒' : 'C · 3 s');
+  b.push(D.path(D.wline(R, 60, 410, 780, 410, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(780, 448, zh ? '10 秒' : '10 s', 28, { weight: 700, anchor: 'middle' }));
+  // --- Parallel rows (true Gantt: one lane per step, same 60 px/s scale) ---
+  // Lane 1: A runs 0-2 s, then waits 2-5 s while B still runs.
+  // Lane 2: B runs 0-5 s. Lane 3: C starts when B ends, 5-8 s.
+  // Critical path B -> C = 5 + 3 = 8 s.
+  b.push(D.T(60, 528, zh ? '并行 · 8 秒' : 'PARALLEL · 8 s', 30, { weight: 700, fill: D.TOOL }));
+  block(60, 560, 144, 80, '#DDF5F1', D.STATE, zh ? 'A 2秒' : 'A · 2 s');
+  // Idle gap after A, while B still runs (2-5 s, 3 s wide).
+  b.push(D.path(D.wrect(R, 204, 560, 216, 80, 12, 1.5), { fill: D.PAPER, stroke: D.FAINT, sw: 5 }));
+  b.push(D.T(312, 609, zh ? '等待' : 'waiting', 24, { fill: D.MUTED, anchor: 'middle' }));
+  block(60, 655, 360, 80, '#E5F0FE', D.TOOL, zh ? 'B · 5 秒' : 'B · 5 s');
+  block(420, 750, 216, 80, '#F2EAFE', D.MODEL, zh ? 'C · 3 秒' : 'C · 3 s');
+  b.push(D.path(D.wline(R, 60, 850, 636, 850, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(636, 888, zh ? '8 秒' : '8 s', 28, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(60, 946, '关键路径决定下限：8 秒，不是 5 秒。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 946, 'The critical path sets the floor: 8 s, not 5 s.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '串行 10 秒，并行 8 秒' : 'Serial 10 s, parallel 8 s';
+  const desc = zh
+    ? '串行：A 2 秒、B 5 秒、C 3 秒排成一排，共 10 秒。并行：A 和 B 同时开始，A 在 2 秒后等待，C 在 B 结束的 5 秒时开始，共 8 秒。'
+    : 'Serial: A 2 s, B 5 s, C 3 s in a row, 10 s total. Parallel: A and B start together, A waits after 2 s, C starts when B ends at 5 s, 8 s total.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-refund-plan — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 07-refund-plan: the refund plan as a dependency graph — two
+// independent fetches on top, then policy, decide, notify in one column.
+// Accent: TOOL deep blue on the boxes and arrows.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-refund-plan:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(60, 78, '五步，完成一次退款。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '上面两步互不依赖，下面三步是一条链。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Five steps, one refund.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'Two independent steps on top, a chain below.', 30));
+  }
+  function box(x, y, w, h, label) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 16, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+    b.push(D.T(x + w / 2, y + h / 2 + 12, label, 32, { weight: 700, anchor: 'middle' }));
+  }
+  // Top row: two independent fetches, same height.
+  box(60, 250, 360, 110, 'fetch_order');
+  box(480, 250, 360, 110, 'fetch_profile');
+  // Arrows down into policy.
+  b.push(D.arrow(R, 240, 360, 380, 470, { color: D.TOOL, sw: 7 }));
+  b.push(D.arrow(R, 660, 360, 520, 470, { color: D.TOOL, sw: 7 }));
+  // Chain: policy -> decide -> notify, one column.
+  box(270, 470, 360, 110, 'policy');
+  b.push(D.arrow(R, 450, 580, 450, 630, { color: D.TOOL, sw: 7 }));
+  box(270, 630, 360, 110, 'decide');
+  b.push(D.arrow(R, 450, 740, 450, 790, { color: D.TOOL, sw: 7 }));
+  box(270, 790, 360, 110, 'notify');
+  if (zh) {
+    b.push(D.T(60, 990, '独立的步骤一起跑，链上的步骤按顺序跑。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 990, 'The chain runs in order.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '退款计划：两个独立获取加一条链' : 'Refund plan: two independent fetches, one chain';
+  const desc = zh
+    ? '顶部并排的 fetch_order 和 fetch_profile 一样高，表示两者独立；箭头汇入 policy，再往下是 decide 和 notify，排成一列。'
+    : 'fetch_order and fetch_profile sit side by side at the same height to show they are independent; arrows join into policy, then decide, then notify in a single column.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

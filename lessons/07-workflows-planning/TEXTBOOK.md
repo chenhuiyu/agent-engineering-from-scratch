@@ -54,7 +54,9 @@ plan = {
 
 Read it as prerequisites: `notify` needs `decide`; `decide` needs `policy`; `policy` needs both fetches; the two fetches need nothing. The two fetches are independent of each other. Everything else is a chain.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw five boxes for the refund plan: two boxes at the top labelled fetch_order and fetch_profile side by side, an arrow from each down into a box labelled policy, then decide, then notify at the bottom. The two top boxes are the same height to show they are independent; the chain below them is a single column.]
+![Refund plan dependency graph](../../docs/diagrams/textbook/07-refund-plan.svg)
+
+**Figure 7.1.** The refund plan as a dependency graph: fetch_order and fetch_profile are independent, and everything else is a chain — policy, then decide, then notify.
 
 Run it through the reference scheduler and the result is a list of five names:
 
@@ -185,7 +187,9 @@ $$T \geq \max\left(CP, \frac{W_{\text{total}}}{W}\right)$$
 
 Here $CP$ is the critical-path length and $W$ is the worker count. For the $A = 2$, $B = 5$, $C = 3$ example with $W = 2$ workers, the bounds are $CP = 8$ seconds and $\frac{W_{\text{total}}}{W} = \frac{10}{2} = 5$ seconds, so $T \geq \max(8, 5) = 8$ seconds. The critical path dominates, and the second worker is idle for much of the run: while $B$ runs for $5$ seconds, the other worker finishes $A$ in $2$ seconds and then waits $3$ seconds for $B$ before $C$ can start.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two horizontal timelines, one labelled serial 10s and one labelled parallel 8s. On the serial line, three blocks in a row labelled A 2s, B 5s, C 3s. On the parallel line, A 2s and B 5s side by side on the top row, then C 3s below them spanning the width, with a small idle gap marked waiting drawn after A.]
+![Serial 10 s vs parallel 8 s timelines](../../docs/diagrams/textbook/07-serial-parallel.svg)
+
+**Figure 7.2.** A, B, and C take 2, 5, and 3 seconds: serial they cost 10 seconds, in parallel 8 — the saving is capped by the critical path, and A leaves an idle waiting gap.
 
 Look at the numbers and notice two things. First, **the critical path is a property of the plan, not of the workforce**. If the critical path is long, the fix is to shorten the plan — split a slow step, remove an unnecessary dependency — not to add workers. Second, **failure changes the arithmetic**. If $A$ fails, $C$ is blocked even if $B$ succeeds: the critical path does not complete, and the makespan is not $8$ seconds but undefined, because the plan never finishes. Section 9 returns to failure propagation, because a schedule that assumes every step succeeds is a schedule that has not met production yet.
 
@@ -273,7 +277,9 @@ A **planner** is the middle ground, and it is also the trap. A planner proposes 
 
 A **harness** is everything around the plan and the loop: durable state, recovery from crashes, budgets, evaluation, logging. It is the difference between a scheduler that works on your laptop and a scheduler you can deploy. The harness is not glamorous, and it is where most of the real engineering goes. Lesson 13 is about the harness.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three stacked layers: the bottom layer labelled harness holding up the middle, the middle layer split into two boxes labelled workflow on the left and agent loop on the right, and a small planner box above the workflow dropping a paper plan into it. An arrow shows the plan flowing down, not up.]
+![Harness, workflow, agent loop, planner layers](../../docs/diagrams/textbook/07-layers.svg)
+
+**Figure 7.3.** The harness holds up the workflow and the agent loop, while the planner drops a plan down into the workflow — the plan flows down, never up.
 
 The decision rule, restated for this chapter:
 
