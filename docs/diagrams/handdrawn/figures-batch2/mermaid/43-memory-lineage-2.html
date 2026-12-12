@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>43-memory-lineage-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 43-memory-lineage-2 — generated from docs/diagrams/mermaid/43-memory-lineage-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "message1", "label_zh": "message1"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "fact1", "label_zh": "fact1"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "summary1", "label_zh": "summary1"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "vector1", "label_zh": "vector1"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "cached_context", "label_zh": "cached_context"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Delete message1", "label_zh": "Delete message1"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Affects: message1, fact1, summary1, vector1, cached_context", "label_zh": "Affects: message1, fact1, summary1, vector1, cached_context"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "message2", "label_zh": "message2"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Unrelated:<br/>survives", "label_zh": "Unrelated:<br/>survives"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "43-memory-lineage-2", "title": {"en": "Worked example: deleting message1 affects five nodes"}, "desc": {"en": "Flowchart: message1 to Unrelated: survives (9 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('43-memory-lineage-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>43-memory-lineage-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 43-memory-lineage-1 — generated from docs/diagrams/mermaid/43-memory-lineage-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Sources", "label_zh": "Sources"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Derived artifacts", "label_zh": "Derived artifacts"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Derivation DAG", "label_zh": "Derivation DAG"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "affected(edges, targets)", "label_zh": "affected(edges, targets)"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Transitive closure", "label_zh": "Transitive closure"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Impact set in O(V+E)", "label_zh": "Impact set in O(V+E)"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Delete target + all dependents", "label_zh": "Delete target + all dependents"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "43-memory-lineage-1", "title": {"en": "Derivation graph and the transitive impact set"}, "desc": {"en": "Flowchart: Sources to Delete target + all dependents (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('43-memory-lineage-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
