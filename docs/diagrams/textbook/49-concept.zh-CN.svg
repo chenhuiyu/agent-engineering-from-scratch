@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc"><title id="title">替代目标</title><desc id="desc">裁剪改变激励而非参数硬约束。</desc><rect width="900" height="980" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一次更新就把聊天机器人搞坏了，步子太大了。</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">旧概率、新概率，</text><text x="70" y="190" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">再裁剪比率。</text><path d="M70.0 222.0 L200.8 220.7 L331.7 222.6 L462.5 223.6 L593.3 221.7 L724.2 221.0 L855.0 222.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M26.1 307.2 L46.1 308.3 L46.6 301.7 L63.9 316.9 L46.6 333.1 L45.6 324.4 L26.2 325.5 Z" fill="#7043B8"/><path d="M 106.0 275.3 L 166.0 278.6 Q 184.0 277.0 184.0 295.0 L 183.3 355.0 Q 184.0 373.0 166.0 373.0 L 106.0 370.8 Q 88.0 373.0 88.0 355.0 L 86.4 295.0 Q 88.0 277.0 106.0 277.0 Z" fill="none" stroke="#111111" stroke-width="10"/><path d="M 100 313 Q 114 327 128 313" fill="none" stroke="#111111" stroke-width="7"/><path d="M 144 313 Q 158 327 172 313" fill="none" stroke="#111111" stroke-width="7"/><path d="M 122 349 Q 136 359 150 349" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="318" font-size="33" font-weight="700" fill="#7043B8">1. 旧动作概率</text><text x="225" y="362" font-size="27" font-weight="400" fill="#111111">π_old(a)——冻结的旧策略</text><text x="860" y="340" font-size="27" font-weight="700" fill="#7043B8" text-anchor="end">已冻结</text><path d="M26.7 459.4 L46.4 459.5 L46.7 452.8 L66.4 467.8 L46.0 483.7 L45.8 475.2 L25.2 475.3 Z" fill="#087C78"/><path d="M182.4 475.0 L179.4 500.1 L159.0 514.8 L136.0 521.9 L113.0 514.8 L96.4 497.9 L86.4 475.0 L94.1 450.8 L112.5 434.3 L136.0 425.8 L159.8 433.8 L178.1 450.7 Z" fill="none" stroke="#087C78" stroke-width="9"/><text x="136" y="490" font-size="42" font-weight="700" fill="#087C78" text-anchor="middle">r</text><text x="225" y="468" font-size="33" font-weight="700" fill="#087C78">2. 计算比率 r</text><text x="225" y="512" font-size="27" font-weight="400" fill="#111111">r = π_new(a) / π_old(a)</text><text x="860" y="490" font-size="27" font-weight="700" fill="#087C78" text-anchor="end">移动了多远</text><path d="M26.9 609.7 L45.1 607.2 L47.3 602.5 L64.0 616.6 L47.5 633.0 L47.2 624.4 L26.5 624.8 Z" fill="#245FBB"/><path d="M136.0 568.0 L186.6 599.2 L186.6 660.0 L136.0 691.2 L85.4 660.0 L85.4 599.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 599.2 L93.3 605.2 L101.3 611.0 L111.7 612.8 L118.2 621.1 L126.8 625.8 L136.0 629.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 599.2 L177.8 603.7 L168.8 607.9 L162.2 616.0 L153.8 621.0 L144.8 625.2 L136.0 629.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 629.6 L136.4 639.9 L137.8 650.1 L136.7 660.4 L137.5 670.7 L137.2 681.0 L136.0 691.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="618" font-size="33" font-weight="700" fill="#245FBB">3. 裁剪替代目标</text><text x="225" y="662" font-size="27" font-weight="400" fill="#111111">取 min(rA, clip(r, 0.8, 1.2) × A)</text><text x="860" y="640" font-size="27" font-weight="700" fill="#245FBB" text-anchor="end">取保守值</text><text x="70" y="850" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">拴住的是激励，</text><text x="70" y="905" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">不是参数。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" role="img" aria-labelledby="title desc">
+<title id="title">替代目标</title>
+<desc id="desc">裁剪改变激励而非参数硬约束。</desc>
+<rect width="1200" height="1300" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="30" fill="#111111">一次更新就把聊天机器人搞坏了，步子太大了。</text>
+<text x="70" y="138" font-size="46" font-weight="700" fill="#111111">旧概率、新概率，</text>
+<text x="70" y="190" font-size="46" font-weight="700" fill="#111111">再裁剪比率。</text>
+<path d="M 70 222 L 300 224 L 530 221 L 760 224 L 990 221 L 1130 222" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 33 415 L 62 415 L 62 405 L 90 432 L 62 459 L 62 449 L 33 449 Z" fill="#7043B8"/>
+<rect x="118" y="367" width="126" height="130" rx="16" fill="none" stroke="#7043B8" stroke-width="6"/>
+<path d="M 140 415 Q 152 429 164 415" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 188 415 Q 200 429 212 415" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 158 460 Q 181 474 204 460" fill="none" stroke="#111111" stroke-width="7"/>
+<text x="300" y="424" font-size="44" font-weight="700" fill="#7043B8">1. 旧动作概率</text>
+<text x="300" y="478" font-size="36" fill="#111111">π_old(a)——冻结的旧策略</text>
+<text x="1147" y="452" font-size="36" font-weight="700" fill="#7043B8" text-anchor="end">已冻结</text>
+<path d="M 33 616 L 62 616 L 62 606 L 90 633 L 62 660 L 62 650 L 33 650 Z" fill="#087C78"/>
+<circle cx="181" cy="633" r="65" fill="none" stroke="#087C78" stroke-width="6"/>
+<text x="181" y="652" font-size="56" font-weight="700" fill="#087C78" text-anchor="middle">r</text>
+<text x="300" y="624" font-size="44" font-weight="700" fill="#087C78">2. 计算比率 r</text>
+<text x="300" y="678" font-size="36" fill="#111111">r = π_new(a) / π_old(a)</text>
+<text x="1147" y="652" font-size="36" font-weight="700" fill="#087C78" text-anchor="end">移动了多远</text>
+<path d="M 33 828 L 62 828 L 62 818 L 90 845 L 62 872 L 62 862 L 33 862 Z" fill="#245FBB"/>
+<path d="M 181 785 L 232 815 L 232 875 L 181 905 L 130 875 L 130 815 Z" fill="none" stroke="#245FBB" stroke-width="6"/>
+<path d="M 148 845 L 166 830 L 184 860 L 202 838" fill="none" stroke="#245FBB" stroke-width="6"/>
+<text x="300" y="824" font-size="44" font-weight="700" fill="#245FBB">3. 裁剪替代目标</text>
+<text x="300" y="878" font-size="36" fill="#111111">取 min(rA, clip(r, 0.8, 1.2) × A)</text>
+<text x="1147" y="852" font-size="36" font-weight="700" fill="#245FBB" text-anchor="end">取保守值</text>
+<text x="70" y="1125" font-size="42" font-weight="700" fill="#111111">拴住的是激励，</text>
+<text x="70" y="1185" font-size="42" font-weight="700" fill="#111111">不是参数。</text>
+</g>
+</svg>
