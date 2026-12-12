@@ -393,5 +393,10 @@
     "56-shared-trunk",
     "56-two-buckets",
     "56-prune-tree"
+  ],
+  "58-continuous-batching": [
+    "58-static-vs-continuous",
+    "58-same-schedule",
+    "58-aging"
   ]
 }

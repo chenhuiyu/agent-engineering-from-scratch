@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>58-static-vs-continuous — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 58-static-vs-continuous: the empty slot, filled.
+// Accent: success green on the idle gap and the bars that fill it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('58-static-vs-continuous:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 670;
+  const x0 = 170, tw = 105; // tick 0..6 -> 170..800
+  const tickX = (i) => x0 + i * tw;
+
+  function bar(x, y, w, fill, stroke) {
+    b.push(D.path(D.wrect(R, x, y, w, 44, 10, 2.0), { fill: fill || '#FFFFFF', stroke: stroke || D.INK, sw: 8 }));
+  }
+  function axis(y) {
+    b.push(D.path(D.wline(R, x0, y, tickX(6), y, 2.0), { stroke: D.INK, sw: 6 }));
+    for (let i = 0; i <= 6; i++) {
+      b.push(D.path(D.wline(R, tickX(i), y, tickX(i), y + 10, 1.0), { stroke: D.INK, sw: 5 }));
+      b.push(D.T(tickX(i), y - 10, String(i), 20, { fill: D.MUTED, anchor: 'middle' }));
+    }
+  }
+  function slotLabel(text, y) { b.push(D.T(60, y, text, 27)); }
+
+  // --- static timeline ---
+  b.push(D.T(60, 64, zh ? '静态' : 'static', 36, { weight: 700, fatten: true }));
+  axis(118);
+  slotLabel(zh ? '槽位 1' : 'slot 1', 170);
+  slotLabel(zh ? '槽位 2' : 'slot 2', 240);
+  // row 1: short bar, big empty green gap, next batch
+  bar(tickX(0), 140, tw, '#FFFFFF');
+  b.push(D.path(D.wrect(R, tickX(1), 140, 4 * tw, 44, 10, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(tickX(1) + 2 * tw, 172, zh ? '空闲' : 'empty', 30, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  bar(tickX(5), 140, tw, '#FFFFFF');
+  // row 2: the long bar
+  bar(tickX(0), 210, 5 * tw, D.PANEL);
+  b.push(D.T(tickX(0) + 2.5 * tw, 242, zh ? '长请求' : 'long request', 28, { weight: 700, anchor: 'middle' }));
+
+  // --- continuous timeline ---
+  b.push(D.T(60, 330, zh ? '连续' : 'continuous', 36, { weight: 700, fatten: true }));
+  axis(384);
+  slotLabel(zh ? '槽位 1' : 'slot 1', 436);
+  slotLabel(zh ? '槽位 2' : 'slot 2', 506);
+  bar(tickX(0), 406, tw, '#FFFFFF');
+  bar(tickX(1), 406, tw, '#E1F4E6', D.SUCCESS);
+  bar(tickX(2), 406, tw, '#E1F4E6', D.SUCCESS);
+  bar(tickX(3), 406, tw, '#FFFFFF');
+  bar(tickX(4), 406, tw, '#FFFFFF');
+  bar(tickX(5), 406, tw, '#FFFFFF');
+  bar(tickX(0), 476, 5 * tw, D.PANEL);
+  b.push(D.T(tickX(0) + 2.5 * tw, 508, zh ? '长请求' : 'long request', 28, { weight: 700, anchor: 'middle' }));
+
+  b.push(D.T(60, 620, zh ? '空槽位立刻开工。' : 'The empty slot gets to work.', 32, { weight: 700, fatten: true }));
+  const title = zh ? '静态与连续批处理：空槽位被填满' : 'Static vs continuous batching: the empty slot gets filled';
+  const desc = zh
+    ? '静态调度里槽位 1 从 tick 1 空到 tick 5；连续调度里短请求在 tick 1 和 2 就把它填满。'
+    : 'Under static batching slot 1 sits empty from tick 1 to tick 5; under continuous batching short requests fill it at ticks 1 and 2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

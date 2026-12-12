@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>58-aging — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 58-aging: a short job waits behind a long one; aging lifts the patient one.
+// Accent: failure red on the aging arrow.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('58-aging:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 660;
+
+  // slot 1: the long request
+  b.push(D.T(40, 134, zh ? '槽位 1' : 'slot 1', 27));
+  b.push(D.path(D.wrect(R, 150, 96, 680, 56, 10, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 8 }));
+  b.push(D.T(490, 134, zh ? '100 token 的请求' : '100-token request', 30, { weight: 700, anchor: 'middle' }));
+
+  // slot 2: a small bar squeezes in, the rest free
+  b.push(D.T(40, 278, zh ? '槽位 2' : 'slot 2', 27));
+  b.push(D.path(D.wrect(R, 150, 240, 130, 56, 10, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(215, 278, '1 token', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 290, 240, 500, 56, 10, 2.0), { fill: 'none', stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(540, 278, zh ? '空闲' : 'free', 26, { fill: D.FAINT, anchor: 'middle' }));
+
+  // arrow: first waiting bar moves up into slot 2
+  b.push(D.arrow(R, 207, 412, 207, 304, { color: D.INK, sw: 7, head: 24 }));
+
+  // queue of small bars
+  b.push(D.T(290, 400, zh ? '排队的 1 token 请求' : '1-token requests waiting', 30, { weight: 700 }));
+  const qx = [150, 295, 440, 585];
+  for (const x of qx) {
+    b.push(D.path(D.wrect(R, x, 420, 115, 56, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  }
+  b.push(D.T(207, 451, '1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(352, 451, '1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(497, 451, '1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(642, 451, '1', 28, { weight: 700, anchor: 'middle' }));
+
+  // aging arrow: lifts the long-waiting last bar to the front.
+  // Routed as an elbow above the queue label so it never crosses text.
+  b.push(D.path(D.wline(R, 690, 412, 690, 355, 1.5), { stroke: D.FAILURE, sw: 8 }));
+  b.push(D.path(D.wline(R, 690, 355, 290, 355, 1.5), { stroke: D.FAILURE, sw: 8 }));
+  b.push(D.path('M 262 355 L 290 341 L 290 369 Z', { fill: D.FAILURE }));
+  b.push(D.T(450, 342, zh ? '老化' : 'aging', 30, { fill: D.FAILURE, weight: 700, fatten: true, anchor: 'middle' }));
+
+  b.push(D.T(40, 580, zh ? '短任务在长任务后面等，' : 'Short jobs wait behind long ones.', 30, { weight: 700, fatten: true }));
+  b.push(D.T(40, 630, zh ? '老化把等最久的往前推。' : 'Aging lifts the ones that waited longest.', 30, { weight: 700, fatten: true }));
+  const title = zh ? '老化：短任务等在长任务后面' : 'Aging: short jobs wait behind a long one';
+  const desc = zh
+    ? '100 token 的请求占住槽位 1，1 token 的请求在下面排队；第一根挤进空出的槽位 2，老化把等最久的那根推到队首。'
+    : 'A 100-token request holds slot 1 while 1-token requests queue below; the first squeezes into the freed slot 2, and aging lifts the longest-waiting bar to the front.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

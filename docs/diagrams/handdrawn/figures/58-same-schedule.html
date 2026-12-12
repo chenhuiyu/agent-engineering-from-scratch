@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>58-same-schedule — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 58-same-schedule: two schedules that look exactly alike.
+// Accent: budget ochre on the equals sign and the speech bubble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('58-same-schedule:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 550;
+
+  function panel(xStart, label) {
+    b.push(D.T(xStart + 143, 80, label, 36, { weight: 700, fatten: true, anchor: 'middle' }));
+    for (const y of [140, 220]) {
+      for (let i = 0; i < 3; i++) {
+        const x = xStart + i * 100;
+        b.push(D.path(D.wrect(R, x, y, 86, 44, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+      }
+    }
+  }
+  panel(87, zh ? '静态' : 'static');
+  panel(527, zh ? '连续' : 'continuous');
+
+  // big orange equals sign between the panels
+  b.push(D.T(450, 252, '=', 110, { fill: D.BUDGET, weight: 700, fatten: true, anchor: 'middle' }));
+
+  // speech bubble under the right panel
+  b.push(D.path(D.wrect(R, 540, 310, 310, 80, 26, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path('M 620 310 L 660 268 L 690 310 Z', { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(695, 364, zh ? '一样！' : 'same!', 40, { fill: D.BUDGET, weight: 700, fatten: true, anchor: 'middle' }));
+
+  b.push(D.T(60, 490, zh ? '槽位相同，条块相同，完工也相同。' : 'Same slots, same bars, same finish.', 32, { weight: 700, fatten: true }));
+  const title = zh ? '静态与连续：完全相同的调度' : 'Static and continuous: an identical schedule';
+  const desc = zh
+    ? '两条时间线每行三根等长条块，完全相同：没有可填的空槽位时，两种规则给出同一份调度。'
+    : 'Two timelines of three equal bars each, exactly alike: with no idle slot to fill, both rules produce the same schedule.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
