@@ -8,9 +8,17 @@
 
 A tool is an ordinary function a model can ask your program to run. The model does not execute Python directly. Imagine a library assistant requesting a book: the desk checks the request, the borrower's identity and the book's availability before handing it over. JSON is just a message format.
 
+![Four numbered stages and separate failure exits](../../docs/diagrams/textbook/05-authority.svg)
+
+**Figure 5.1.** Four stages of the tool-call boundary. Purple: model proposal; blue: runtime validation; amber: authorization gate; green: permitted execution; rose: rejection. Neither rejected path may cause a protected effect.
+
 ## 2. Predict on paper
 
 A user with owner ID A is allowed to read order A1, not order B1. The proposal {'name':'read','args':{'order':'B1'}} is syntactically correct yet unauthorized. A write proposal is out of scope for a read-only task. The program must enforce these checks even if the policy returns a fluent justification.
+
+![Two-by-two matrix of schema and authority](../../docs/diagrams/textbook/05-gates.svg)
+
+**Figure 5.2.** Schema validity and authorization are independent predicates. Only the upper-left cell permits execution; valid JSON is not a credential.
 
 ## 3. Run from scratch
 
@@ -56,6 +64,10 @@ def verify():
 verify()
 print(experiment())
 ```
+
+![Unauthorized read counts for two dispatchers](../../docs/diagrams/textbook/05-results.svg)
+
+**Figure 5.3.** Actual outputs on the same five synthetic fixtures: schema-only allows one unauthorized read, scoped authority allows zero. Both permit the legitimate request. This is a local component experiment, not a production security certification.
 
 ## 4. Walk through the code
 

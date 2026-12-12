@@ -47,7 +47,7 @@ function build(data){
  const grid=[["success",L("EXECUTE","允许执行"),L("Both gates pass","两个条件都满足")],["failure",L("DENY","拒绝权限"),L("Shape is not permission","结构合法不代表授权")],["failure",L("REJECT","拒绝结构"),L("Permission is not enough","有权限也需合法参数")],["failure",L("REJECT","拒绝结构"),L("Both gates fail","两个条件都不满足")]];
  grid.forEach((a,i)=>box(gx+i%2*(cw+10),gy+Math.floor(i/2)*(ch+12),cw,ch,a[0],a[1],a[2]));
  save("05-gates",L("Two independent gates","两道独立门槛"),L("Only valid shape and trusted authorization together permit execution.","仅结构和授权同时满足才允许执行。"));
- start(270);
+ start(252);
  txt(245,28,L("Unauthorized reads (count)","越权读取次数"),20,C.ink,"start",700);
  const bx=250, by=52, span=605;
  for(let i=0;i<=1;i++){let x=bx+i*span;line(x,45,x,212,false,C.grid,1);txt(x,240,i,18,C.muted,"middle")}
@@ -70,7 +70,7 @@ function build(data){
  line(236,72,336,72,true);line(562,72,662,72,true);line(776,132,776,146,true);line(662,208,564,208,true);line(336,208,238,208,true);
  save("06-loop-trace",L("Agent execution trace","Agent 执行轨迹"),L("Six numbered stages; two decisions and one invocation.","六个编号步骤，两次模型决策，一次工具调用。"));
  // two aligned timelines, no detached branches
- start(270);
+ start(250);
  const cx=[220,400,580,760];
  const labels=[L("Poll 1","轮询 1"),L("Poll 2","轮询 2"),L("Poll 3","轮询 3"),L("Outcome","终态")];
  labels.forEach((v,i)=>txt(cx[i]+62,30,v,18,C.muted,"middle",600));
