@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>14-shop-counter — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 14-shop-counter: beautiful words, unshipped order.
+// From lessons/14-evaluation/TEXTBOOK.md section 3: the fixture has
+// total 2, correct 1, accuracy 0.5; label "b" has 0 correct.
+// Task success (the order state) is not answer quality (the words).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('14-shop-counter:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 78, '话说得很漂亮。', 30));
+    b.push(D.T(70, 138, '订单根本没取消。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The words were perfect.', 30));
+    b.push(D.T(70, 138, 'The order never shipped.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Customer on the left, agent on the right.
+  b.push(D.stick(R, 150, 400, 45, { expr: 'happy' }));
+  b.push(D.T(150, 570, zh ? '顾客' : 'customer', 26, { anchor: 'middle' }));
+  b.push(D.stick(R, 750, 400, 45, { expr: 'happy' }));
+  b.push(D.T(750, 570, zh ? 'Agent' : 'agent', 26, { anchor: 'middle' }));
+  // Speech bubble: "Cancelled!"
+  b.push(D.path(D.wrect(R, 590, 220, 280, 110, 24, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 700 330 L 762 330 L 745 388 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(730, 292, zh ? '已取消！' : 'Cancelled!', 40, { weight: 700, anchor: 'middle' }));
+  // Order box behind the counter, still sealed, stamped SHIPPING.
+  b.push(D.path(D.wrect(R, 380, 350, 140, 120, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  b.push(D.path(D.wline(R, 450, 350, 450, 470, 1.5), { stroke: D.BUDGET, sw: 5 }));
+  b.push(D.path(D.wrect(R, 392, 392, 116, 40, 6, 1.5), { fill: '#FFFFFF', stroke: D.FAILURE, sw: 5 }));
+  b.push(D.T(450, 422, 'SHIPPING', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Counter.
+  b.push(D.path(D.wrect(R, 280, 480, 340, 220, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  // Checklist below.
+  b.push(D.path(D.wrect(R, 230, 760, 440, 310, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  const rows = zh ? ['总数 2', '正确 1', '准确率 0.5'] : ['total 2', 'correct 1', 'accuracy 0.5'];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(270, 830 + i * 65, rows[i], 30, { weight: 700 }));
+    b.push(D.checkMark(R, 625, 818 + i * 65, 30, D.SUCCESS, 8));
+  }
+  b.push(D.T(270, 1025, zh ? '标签 b：0 正确' : 'label b: 0 correct', 30, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 250, 990, 400, 52, 20, 2.0), { fill: 'none', stroke: D.FAILURE, sw: 6 }));
+  if (zh) {
+    b.push(D.T(70, 1140, '看状态，不看句子。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1140, 'Score the state, not the sentence.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '商店柜台' : 'Shop counter';
+  const desc = zh
+    ? 'Agent 说“已取消！”，订单箱子却还封着、盖着 SHIPPING；总数 2、正确 1、准确率 0.5，标签 b 全错。'
+    : 'The agent says "Cancelled!" while the order box is still sealed and stamped SHIPPING; total 2, correct 1, accuracy 0.5, label b all wrong.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

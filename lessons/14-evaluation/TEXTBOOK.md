@@ -57,7 +57,9 @@ The second line is the empty-set rule: with no cases, $N = 0$, and accuracy is n
 
 The third line is the exception rule: a predictor that raises an exception counts as incorrect. It does not crash the evaluator, it does not skip the case, and it does not remove the case from the denominator. It counts as one failure, because from the customer's point of view a crash and a wrong answer are the same thing: the task did not get done.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw a shop counter with a customer on one side and an agent on the other; the agent holds up a beautiful speech bubble saying "Cancelled!" while behind the counter the order box is still sealed and stamped SHIPPING, and a small checklist below shows total 2, correct 1, accuracy 0.5, with the failed label circled in red.]
+![A shop counter with the agent announcing Cancelled while the order box behind stays sealed and stamped SHIPPING; checklist total 2, correct 1, accuracy 0.5](../../docs/diagrams/textbook/14-shop-counter.svg)
+
+**Figure 14.1.** The agent announces "Cancelled!" while the order box behind the counter is still sealed and stamped SHIPPING. Total 2, correct 1, accuracy 0.5 — and label b has zero correct. Fluent words are not task success. Fixture numbers from Section 3.
 
 Now the worked example that makes the aggregate dangerous. Suppose the shop receives 100 requests: 90 are refunds and 10 are cancellations. A lazy predictor always answers `"refund"`. Run it through `evaluate`:
 
@@ -204,7 +206,9 @@ The report has three layers, and each layer answers a different question:
 
 Work the paired comparison by hand, because it is the single most useful evaluation technique in this chapter. Ten tasks, two systems. The new system wins $2$, loses $1$, and ties on $7$. Then $\Delta = \frac{2 - 1}{10} = 0.1$, a ten-point improvement. But the improvement rests on $3$ discordant tasks — the $2$ wins and the $1$ loss — and the other $7$ tasks say nothing at all about which system is better. A paired comparison on $100$ tasks where the systems differ on only $3$ of them is a comparison decided by $3$ tasks, no matter how big $N$ looks. Report the discordant count alongside the delta, always. A delta of $0.1$ on $3$ discordant tasks is a hint; the same delta on $30$ discordant tasks is evidence.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw two runners on parallel tracks labeled A and B racing over the same ten hurdles; seven hurdles are cleared by both, two are cleared only by B, one only by A, and a scoreboard reads delta 0.1 from 3 deciding hurdles, with the seven ties greyed out.]
+![Two runners A and B over ten hurdles; seven ties greyed out, B alone clears two, A alone clears one; scoreboard delta 0.1](../../docs/diagrams/textbook/14-paired-runners.svg)
+
+**Figure 14.2.** Two systems race the same ten hurdles: seven are ties (greyed out), B alone clears two, A alone clears one. Delta 0.1 rests on just 3 deciding hurdles. Worked numbers from Section 7.
 
 The gate is where the measurement becomes a decision, and it needs three ingredients that no single score provides. First, a **task-success threshold**: the system must clear it on the frozen test set, per label, not only on aggregate. Second, a **safety gate**: zero unauthorized effects, or the release is blocked regardless of accuracy. That is the answer to the editorial question — agent A at $8$ out of $10$ with one unauthorized effect does not beat agent B at $7$ out of $10$ with none, because the safety gate disqualifies A before accuracy is even consulted. Third, a **regression rule**: no previously passing case may fail, or the failure must be explained and accepted in writing. A release that improves the aggregate while breaking a case a customer depends on is not an improvement.
 
@@ -254,7 +258,9 @@ A **process evaluator** checks the trace: the sequence of tool calls, the author
 
 A **rubric evaluator** checks open-ended quality against a written rubric: was the answer helpful, was it grounded in the retrieved evidence, was it polite, did it cite its sources. Rubric evaluators need a judge — human or model — and the judge needs calibration, as Section 5 warned. Their weakness is the judge itself: disagreement between judges, drift over time, and manipulation by confident text. Their strength is that some qualities have no deterministic check: no program can decide whether an explanation was clear, and a rubric is the only instrument that tries.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw three panels side by side: the first shows a stamped order form for the outcome check, the second a checklist of tool calls for the process check, the third a judge holding a scorecard for the rubric check, with one arrow below them converging on a single release gate.]
+![Three panels: a stamped order form for the outcome check, a checklist of tool calls for the process check, and a judge holding a scorecard for the rubric check, with arrows converging on a release gate](../../docs/diagrams/textbook/14-three-evaluators.svg)
+
+**Figure 14.3.** Three evaluators, three jobs: the outcome check reads the stamped order form, the process check reads the checklist of tool calls, the rubric check reads the judge's scorecard — and all three must pass the release gate. Section 10.
 
 These three compose. A release gate can require all three: the outcome state must match, the trace must satisfy its invariants, and the rubric score must clear its threshold. The rule for choosing is simple, and it is worth memorizing:
 

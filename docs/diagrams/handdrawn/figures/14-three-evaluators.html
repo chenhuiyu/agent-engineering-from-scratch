@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>14-three-evaluators — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 14-three-evaluators: outcome, process, and rubric checks converge
+// on one release gate. From lessons/14-evaluation/TEXTBOOK.md section 10:
+// the outcome evaluator checks the final state (stamped order form), the
+// process evaluator checks the trace (checklist of tool calls), the rubric
+// evaluator checks quality against a rubric (judge with a scorecard).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('14-three-evaluators:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '三项检查，一道放行门。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three checks, one gate.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const panels = zh ? [
+    { x: 40, name: '结果检查', cap: '看最终状态' },
+    { x: 320, name: '过程检查', cap: '看调用轨迹' },
+    { x: 600, name: '量表检查', cap: '看开放质量' },
+  ] : [
+    { x: 40, name: 'OUTCOME', cap: 'the final state' },
+    { x: 320, name: 'PROCESS', cap: 'the trace' },
+    { x: 600, name: 'RUBRIC', cap: 'the quality' },
+  ];
+  for (const p of panels) {
+    b.push(D.T(p.x + 130, 200, p.name, 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, p.x, 230, 260, 400, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(p.x + 130, 590, p.cap, 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Panel 1: stamped order form.
+  b.push(D.path(D.wrect(R, 70, 300, 200, 150, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(150, 350, zh ? '订单' : 'ORDER', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(170, 400, zh ? '已取消 ✓' : 'cancelled ✓', 26, { anchor: 'middle' }));
+  b.push(D.path(D.wcircle(R, 235, 325, 30, 2.0), { fill: 'none', stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(235, 335, '✓', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Panel 2: checklist of tool calls.
+  const rows = zh ? ['调工具', '有审批', '预算内'] : ['tool call', 'approval', 'budget'];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.checkMark(R, 360, 318 + i * 62, 24, D.SUCCESS, 7));
+    b.push(D.T(395, 328 + i * 62, rows[i], 26, { weight: 700 }));
+  }
+  // Panel 3: judge with a scorecard.
+  b.push(D.stick(R, 680, 340, 32, { expr: 'happy' }));
+  b.push(D.T(680, 470, zh ? '评委' : 'judge', 24, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 730, 300, 110, 110, 10, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 7 }));
+  b.push(D.T(785, 368, '8/10', 32, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  // Arrows converging on the release gate.
+  b.push(D.arrow(R, 170, 635, 390, 785, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 450, 635, 450, 785, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 730, 635, 510, 785, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.path(D.wrect(R, 330, 790, 240, 100, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(450, 830, zh ? '放行门' : 'RELEASE', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(450, 868, zh ? 'GATE' : 'GATE', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 1010, '三项都通过，才能放行。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'All three must pass before release.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三项检查，一道放行门' : 'Three evaluators, one release gate';
+  const desc = zh
+    ? '结果检查看盖章的订单（最终状态），过程检查看工具调用的清单（轨迹），量表检查看评委手里的打分卡（开放质量）；三支箭汇到一道放行门。'
+    : 'The outcome check looks at a stamped order form (the final state), the process check at a checklist of tool calls (the trace), the rubric check at a judge holding a scorecard (open-ended quality); one arrow below each converges on a single release gate.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

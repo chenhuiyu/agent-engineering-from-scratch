@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>14-paired-runners — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 14-paired-runners: two systems over the same ten tasks.
+// From lessons/14-evaluation/TEXTBOOK.md section 7: new wins 2, loses 1,
+// ties on 7, so delta = (2 - 1) / 10 = 0.1 rests on 3 discordant tasks.
+function hurdle(R, D, x, ground, color) {
+  const parts = [
+    D.path(D.wline(R, x, ground, x, ground - 42, 1.5), { stroke: color, sw: 6 }),
+    D.path(D.wline(R, x + 26, ground, x + 26, ground - 42, 1.5), { stroke: color, sw: 6 }),
+    D.path(D.wline(R, x, ground - 42, x + 26, ground - 42, 1.5), { stroke: color, sw: 6 }),
+  ];
+  return parts.join('');
+}
+function fallen(R, D, x, ground) {
+  return D.crossMark(R, x + 13, ground - 20, 30, D.FAILURE, 7) +
+    D.path(D.wline(R, x - 6, ground - 4, x + 34, ground - 30, 1.5), { stroke: D.FAILURE, sw: 6 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('14-paired-runners:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '十个栏架，两人一样。', 30));
+    b.push(D.T(70, 138, '只有三个能定胜负。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Ten hurdles, same for both.', 30));
+    b.push(D.T(70, 138, 'Only three decide anything.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Two tracks.
+  b.push(D.T(45, 435, 'A', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 80, 420, 850, 420, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(45, 615, 'B', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 80, 600, 850, 600, 2.0), { stroke: D.INK, sw: 6 }));
+  // Hurdles 0-6: ties (greyed out). 7-8: B only. 9: A only.
+  for (let i = 0; i < 10; i++) {
+    const x = 120 + i * 64;
+    if (i <= 6) {
+      b.push(hurdle(R, D, x, 420, D.FAINT));
+      b.push(hurdle(R, D, x, 600, D.FAINT));
+    } else if (i <= 8) {
+      b.push(fallen(R, D, x, 420));
+      b.push(hurdle(R, D, x, 600, D.INK));
+    } else {
+      b.push(hurdle(R, D, x, 420, D.INK));
+      b.push(fallen(R, D, x, 600));
+    }
+  }
+  // Runners at the finish.
+  b.push(D.stick(R, 810, 350, 38, { expr: 'happy' }));
+  b.push(D.stick(R, 810, 530, 38, { expr: 'happy' }));
+  // Scoreboard.
+  b.push(D.path(D.wrect(R, 180, 700, 540, 200, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(450, 775, 'Δ = 0.1', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 825, zh ? '来自 3 个决定性栏架' : 'from 3 deciding hurdles', 28, { anchor: 'middle' }));
+  b.push(D.T(450, 870, zh ? '7 个平局什么也没说' : '7 ties say nothing', 28, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 980, '报差距时，连同决定性场次数一起报。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 980, 'Report the discordant count with the delta.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '配对赛跑' : 'Paired race';
+  const desc = zh
+    ? '十个栏架里七个平局（灰色），B 独赢两个，A 独赢一个；差距 0.1 来自 3 个决定性栏架。'
+    : 'Seven of ten hurdles are ties (greyed out), B alone clears two, A alone clears one; delta 0.1 rests on 3 deciding hurdles.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
