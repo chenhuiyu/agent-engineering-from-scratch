@@ -173,7 +173,9 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 ![Coding drills map: retrieval and ranking (3 questions)](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
 
-![Coding drills map: agent runtime (7 questions)](docs/diagrams/mermaid/interview-coding-map-runtime.svg)
+![Coding drills map: agent runtime — loop and context (4 questions)](docs/diagrams/mermaid/interview-coding-map-runtime-loop.svg)
+
+![Coding drills map: agent runtime — tools and streaming (3 questions)](docs/diagrams/mermaid/interview-coding-map-runtime-tools.svg)
 
 ![Coding drills map: evaluation and observability (4 questions)](docs/diagrams/mermaid/interview-coding-map-eval.svg)
 

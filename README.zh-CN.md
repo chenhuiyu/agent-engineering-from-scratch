@@ -173,7 +173,9 @@ python capstone/demo.py
 
 ![Coding 题库地图：检索与排序（3 道）](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
 
-![Coding 题库地图：Agent 运行时（7 道）](docs/diagrams/mermaid/interview-coding-map-runtime.svg)
+![Coding 题库地图：Agent 运行时——循环与上下文（4 道）](docs/diagrams/mermaid/interview-coding-map-runtime-loop.svg)
+
+![Coding 题库地图：Agent 运行时——工具与流式（3 道）](docs/diagrams/mermaid/interview-coding-map-runtime-tools.svg)
 
 ![Coding 题库地图：评测与可观测性（4 道）](docs/diagrams/mermaid/interview-coding-map-eval.svg)
 

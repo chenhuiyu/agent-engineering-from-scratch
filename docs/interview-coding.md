@@ -33,19 +33,28 @@ flowchart TD
 ```
 </details>
 
-![Coding drills map: agent runtime (7 questions)](diagrams/mermaid/interview-coding-map-runtime.svg)
+![Coding drills map: agent runtime — loop and context (4 questions)](diagrams/mermaid/interview-coding-map-runtime-loop.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
 ```
 flowchart TD
-    D["Agent runtime"] --> D1["Q4 stop the agent loop"]
+    D["Agent runtime: loop and context"] --> D1["Q4 stop the agent loop"]
     D --> D2["Q12 minimal agent loop"]
-    D --> D3["Q13 MCP client over JSON-RPC"]
-    D --> D4["Q14 timeouts and concurrency"]
-    D --> D5["Q20 streaming with tool calls"]
-    D --> D6["Q19 compaction"]
-    D --> D7["Q7 stale memory"]
+    D --> D3["Q19 compaction"]
+    D --> D4["Q7 stale memory"]
+```
+</details>
+
+![Coding drills map: agent runtime — tools and streaming (3 questions)](diagrams/mermaid/interview-coding-map-runtime-tools.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    D["Agent runtime: tools and streaming"] --> D1["Q13 MCP client over JSON-RPC"]
+    D --> D2["Q14 timeouts and concurrency"]
+    D --> D3["Q20 streaming with tool calls"]
 ```
 </details>
 

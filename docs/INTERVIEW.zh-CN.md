@@ -18,7 +18,9 @@ Coding：从主页任选 3 题，60 分钟闭卷实现；设计：45 分钟说�
 
 ![Coding 题目按主题分组——检索与排序（3 道）。](diagrams/mermaid/interview-coding-map-retrieval.svg)
 
-![Coding 题目按主题分组——Agent 运行时（7 道）。](diagrams/mermaid/interview-coding-map-runtime.svg)
+![Coding 题目按主题分组——Agent 运行时、循环与上下文（4 道）。](diagrams/mermaid/interview-coding-map-runtime-loop.svg)
+
+![Coding 题目按主题分组——Agent 运行时、工具与流式（3 道）。](diagrams/mermaid/interview-coding-map-runtime-tools.svg)
 
 ![Coding 题目按主题分组——评测与可观测性（4 道）。](diagrams/mermaid/interview-coding-map-eval.svg)
 
