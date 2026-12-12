@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc"><title id="title">窗口、容差与擦边的事件</title><desc id="desc">事件碰到了窗口原来的边缘，却落在虚线容差带里，所以仍然算对上。</desc><rect width="900" height="650" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="130" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">差一点，也算对上。</text><path d="M 302.0 239.4 L 403.0 239.4 Q 415.0 240.0 415.0 252.0 L 414.6 288.0 Q 415.0 300.0 403.0 300.0 L 302.0 301.5 Q 290.0 300.0 290.0 288.0 L 291.7 252.0 Q 290.0 240.0 302.0 240.0 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="12 10"/><path d="M 677.0 240.8 L 778.0 241.4 Q 790.0 240.0 790.0 252.0 L 791.2 288.0 Q 790.0 300.0 778.0 300.0 L 677.0 301.4 Q 665.0 300.0 665.0 288.0 L 664.1 252.0 Q 665.0 240.0 677.0 240.0 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="12 10"/><text x="352.5" y="205" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">容差</text><text x="727.5" y="205" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">容差</text><path d="M 427.0 239.7 L 653.0 238.4 Q 665.0 240.0 665.0 252.0 L 666.0 288.0 Q 665.0 300.0 653.0 300.0 L 427.0 298.4 Q 415.0 300.0 415.0 288.0 L 416.7 252.0 Q 415.0 240.0 427.0 240.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/><text x="540" y="205" font-size="33" font-weight="700" fill="#087C78" text-anchor="middle">窗口</text><path d="M665.0 305.0 L666.5 318.3 L663.9 331.7 L666.0 345.0 L663.8 358.3 L663.8 371.7 L665.0 385.0" fill="none" stroke="#111111" stroke-width="5" stroke-dasharray="10 8"/><path d="M 705 312 L 665 362 L 745 362 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="7" stroke-linejoin="round"/><text x="705" y="354" font-size="36" font-weight="700" fill="#087C78" text-anchor="middle">!</text><path d="M 677.0 440.9 L 733.0 439.1 Q 745.0 440.0 745.0 452.0 L 743.6 488.0 Q 745.0 500.0 733.0 500.0 L 677.0 499.9 Q 665.0 500.0 665.0 488.0 L 665.9 452.0 Q 665.0 440.0 677.0 440.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="763" y="480" font-size="33" font-weight="700" fill="#111111">事件</text><text x="70" y="630" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">落在容差里，就算对上。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc"><title id="title">窗口、容差与擦边的事件</title><desc id="desc">事件碰到了窗口原来的边缘，却落在虚线容差带里，所以仍然算对上。</desc><rect width="1200" height="700" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="110" font-size="40" font-weight="700" fill="#111111">差一点，也算对上。</text>
+<path d="M 192 240 L 368 240 Q 380 240 380 252 L 380 288 Q 380 300 368 300 L 192 300 Q 180 300 180 288 L 180 252 Q 180 240 192 240 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="12 10"/>
+<path d="M 832 240 L 1008 240 Q 1020 240 1020 252 L 1020 288 Q 1020 300 1008 300 L 832 300 Q 820 300 820 288 L 820 252 Q 820 240 832 240 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="12 10"/>
+<rect x="380" y="240" width="440" height="60" rx="14" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/>
+<text x="280" y="205" font-size="27" fill="#111111" text-anchor="middle">容差</text>
+<text x="600" y="205" font-size="33" font-weight="700" fill="#087C78" text-anchor="middle">窗口</text>
+<text x="920" y="205" font-size="27" fill="#111111" text-anchor="middle">容差</text>
+<line x1="820" y1="305" x2="820" y2="385" stroke="#111111" stroke-width="5" stroke-dasharray="10 8"/>
+<path d="M 860 312 L 820 362 L 900 362 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="7"/>
+<text x="860" y="354" font-size="36" font-weight="700" fill="#087C78" text-anchor="middle">!</text>
+<rect x="820" y="440" width="90" height="60" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<text x="928" y="480" font-size="33" font-weight="700" fill="#111111">事件</text>
+<path d="M 1000 600 L 1018 620 L 1045 582" fill="none" stroke="#177245" stroke-width="10"/>
+<line x1="1075.7" y1="647.9" x2="1074.5" y2="658.9" stroke="#2E2E2E" stroke-width="7"/>
+<line x1="1094.3" y1="647.9" x2="1095.5" y2="658.9" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="1074.5" cy="660" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<ellipse cx="1095.5" cy="660" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<ellipse cx="1085" cy="622.6" rx="26.4" ry="28.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1062.5 618.2 Q 1050.3 601.7 1054.8 587.4" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<path d="M 1107.5 618.2 Q 1119.7 601.7 1115.2 587.4" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="1085" cy="570.4" r="23.1" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1076.8" cy="569.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="1093.2" cy="569.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="1070.2" cy="578" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1099.8" cy="578" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1076.8 577.5 Q 1085 585.2 1093.2 577.5" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="640" font-size="34" font-weight="700" fill="#111111">落在容差里，就算对上。</text>
+</g></svg>
