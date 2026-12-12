@@ -376,5 +376,10 @@
     "46-grouped-links",
     "46-grouped-spread",
     "46-grouped-giant"
+  ],
+  "48-gae": [
+    "48-chess-coach",
+    "48-bias-variance-scale",
+    "48-telescoping"
   ]
 }

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>48-chess-coach — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 48.1: the chess coach. A coach points at a board with three
+// moves in a row; each move has a surprise bubble above it (+, -, +).
+// A lambda slider underneath runs from one bubble (lambda = 0) to the
+// whole row of bubbles (lambda = 1).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('48-chess-coach:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '每步一个意外。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One surprise per move.', 44, { weight: 700, fatten: true }));
+  }
+  // Coach stick figure at left, pointing at the board.
+  b.push(D.stick(R, 130, 330, 34, { expr: 'happy' }));
+  b.push(D.path(D.wline(R, 130, 400, 250, 380, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(130, 540, zh ? '教练' : 'coach', 26, { anchor: 'middle', fill: D.MUTED }));
+  // Board: 3 columns x 1 row of squares with three moves.
+  const bx = 300, by = 330, s = 150;
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, bx + i * s, by, s, s, 8, 2.0), { fill: i % 2 ? '#DCE9FF' : '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(`<circle cx="${bx + i * s + 75}" cy="${by + 65}" r="30" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7"/>`);
+    b.push(D.T(bx + i * s + 75, by + 78, String(i + 1), 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Moves run left to right across the board.
+  // Surprise bubbles above each move.
+  const bubbles = ['+', '−', '+'];
+  for (let i = 0; i < 3; i++) {
+    const cx = bx + i * s + 75;
+    b.push(D.path(D.wcircle(R, cx, 210, 42, 2.5), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(cx, 224, bubbles[i], 40, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+    b.push(D.path(D.wline(R, cx, 252, cx, 322, 1.5), { stroke: D.TOOL, sw: 5 }));
+  }
+  b.push(D.T(450, 160, zh ? '意外 δ：这步比预期好还是差？' : 'surprise δ: better or worse than expected?', 28, { weight: 700, anchor: 'middle' }));
+  // Lambda slider underneath.
+  b.push(D.path(D.wline(R, 150, 640, 750, 640, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 600, 'λ', 40, { weight: 700, anchor: 'middle' }));
+  b.push(`<circle cx="150" cy="640" r="14" fill="${D.TOOL}"/>`);
+  b.push(`<circle cx="750" cy="640" r="14" fill="${D.TOOL}"/>`);
+  // One bubble at the left end, whole row at the right end.
+  b.push(D.path(D.wcircle(R, 150, 720, 26, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 6 }));
+  b.push(D.T(150, 731, '+', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wcircle(R, 690 + i * 34, 720, 18, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 5 }));
+  }
+  b.push(D.T(150, 790, 'λ = 0', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(750, 790, 'λ = 1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 790, zh ? '加起几个意外？' : 'how many surprises to add?', 28, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 900, 'λ = 0 只信一步意外，λ = 1 把整排都加起来。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, 'λ 决定加起几个意外。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'λ = 0 trusts one surprise; λ = 1 adds up the whole row.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, 'λ chooses how many surprises to add up.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '象棋教练：每步一个意外' : 'The chess coach: one surprise per move';
+  const desc = zh
+    ? '教练指着棋盘上的连续三步棋，每步上方一个意外气泡（+、−、+）；下面的 λ 滑杆从一个气泡滑到整排气泡。'
+    : 'A coach points at three moves in a row; each has a surprise bubble above it (+, -, +); the lambda slider below runs from one bubble to the whole row.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

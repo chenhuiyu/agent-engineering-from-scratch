@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>48-telescoping — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 48.3: telescoping collapse. A row of value signposts V0, V1,
+// V2, V3 with arrows between them; each cancelling pair gets a big X,
+// leaving only the first signpost and a pile of reward coins:
+// A = G - V at lambda = 1.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('48-telescoping:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '中间的全都抵消了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Everything in the middle cancels.', 44, { weight: 700, fatten: true }));
+  }
+  // Signposts: posts at x = 120, 330, 540, 750; board y 300-370.
+  const posts = [120, 330, 540, 750];
+  const labels = ['V0', 'V1', 'V2', 'V3'];
+  for (let i = 0; i < 4; i++) {
+    const cx = posts[i];
+    b.push(D.path(D.wline(R, cx, 370, cx, 560, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wrect(R, cx - 62, 290, 124, 80, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(cx, 348, labels[i], 40, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  }
+  // Arrows between posts, labelled with the cancelling terms.
+  const terms = ['+γV1', '−γV1', '+γV2', '−γV2', '+γV3', '−γV3'];
+  // Three gaps; each gap carries a + term (upper) and a - term (lower).
+  const gaps = [[195, 255], [405, 465], [615, 675]];
+  for (let g = 0; g < 3; g++) {
+    const [x0, x1] = gaps[g];
+    const mx = (x0 + x1) / 2;
+    b.push(D.arrow(R, x0, 330, x1, 330, { color: D.INK, sw: 6, head: 18 }));
+    b.push(D.T(mx, 285, terms[2 * g], 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(mx, 420, terms[2 * g + 1], 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.crossMark(R, mx, 355, 90, D.FAILURE, 10));
+  }
+  b.push(D.T(450, 640, zh ? '每一对正负相抵，只剩两头。' : 'Each pair cancels; only the ends survive.', 30, { anchor: 'middle', fill: D.MUTED }));
+  // What remains: -V0 signpost + pile of reward coins, i.e. A = G - V0.
+  b.push(D.path(D.wline(R, 250, 760, 250, 900, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 188, 700, 124, 80, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(250, 758, '−V0', 40, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(250, 940, zh ? '只剩 −V0' : '−V0 survives', 28, { weight: 700, anchor: 'middle' }));
+  // Coin pile.
+  const coin = (cx, cy) => {
+    b.push(`<ellipse cx="${cx}" cy="${cy}" rx="42" ry="15" fill="#FFF0D6" stroke="${D.INK}" stroke-width="6"/>`);
+    b.push(D.T(cx, cy + 7, '$', 22, { weight: 700, anchor: 'middle' }));
+  };
+  coin(560, 860); coin(640, 860); coin(600, 830); coin(560, 800); coin(640, 800); coin(600, 770);
+  b.push(D.T(600, 940, zh ? '加上一堆奖励 G' : 'plus the rewards G', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(430, 700, '=', 44, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 1030, 'λ = 1 时，优势 = 回报 − 价值。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1030, 'At λ = 1, advantage = return − value.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '望远镜坍缩：中间项抵消' : 'Telescoping: the middle terms cancel';
+  const desc = zh
+    ? '路标 V0、V1、V2、V3 之间每对箭头互相抵消、打个大叉，只剩第一个路标 V0 和一堆奖励金币，即 A = G − V。'
+    : 'Signposts V0, V1, V2, V3 with arrows between them; each cancelling pair gets a big X, leaving only V0 and a pile of reward coins: A = G - V.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

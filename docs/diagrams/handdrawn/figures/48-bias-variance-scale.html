@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>48-bias-variance-scale — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 48.2: lambda as a bias-variance dial. Balance scale: left pan
+// a crystal ball (value guess) with a small tight cloud of dots;
+// right pan a long winding road of reward coins with a big spread-out
+// cloud of dots. The lambda slider underneath tips the scale.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('48-bias-variance-scale:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 78, '信猜测，还是信走过的路？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Trust the guess, or trust the road?', 44, { weight: 700, fatten: true }));
+  }
+  // Scale post and beam (level: the slider below does the tipping).
+  b.push(D.path(D.wline(R, 450, 300, 450, 620, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 190, 360, 710, 360, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 380, 620, 520, 620, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pans.
+  const pan = (cx, yTop, yPan) => {
+    b.push(D.path(D.wline(R, cx - 95, yPan, cx, yTop, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 95, yPan, cx, yTop, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx - 100, yPan, cx + 100, yPan, 2.0), { stroke: D.INK, sw: 8 }));
+  };
+  pan(200, 362, 500);
+  pan(700, 362, 500);
+  // Left pan: crystal ball (value guess) + tight cloud of dots.
+  b.push(D.path(D.wcircle(R, 200, 445, 48, 2.5), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(200, 432, 'V', 34, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(200, 462, '?', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  const tight = [[185, 385], [205, 378], [220, 392], [195, 400], [212, 382]];
+  for (const [x, y] of tight) b.push(`<circle cx="${x}" cy="${y}" r="7" fill="${D.TOOL}"/>`);
+  b.push(D.T(200, 620, zh ? '价值猜测' : 'value guess', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(200, 655, zh ? '点很集中：' : 'tight cloud:', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(200, 688, zh ? '偏差大，方差小' : 'biased, low variance', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Right pan: winding road of coins + spread-out cloud of dots.
+  const road = [[640, 460], [665, 478], [690, 462], [715, 480], [740, 464], [760, 482]];
+  b.push(D.curveLine(road, { color: D.INK, sw: 7 }));
+  for (const [x, y] of [[640, 442], [690, 444], [740, 446]]) {
+    b.push(`<circle cx="${x}" cy="${y - 18}" r="13" fill="#FFF0D6" stroke="${D.INK}" stroke-width="5"/>`);
+    b.push(D.T(x, y - 11, '$', 18, { weight: 700, anchor: 'middle' }));
+  }
+  const spread = [[620, 385], [665, 372], [710, 390], [755, 375], [785, 395], [640, 400], [730, 398]];
+  for (const [x, y] of spread) b.push(`<circle cx="${x}" cy="${y}" r="7" fill="${D.TOOL}"/>`);
+  b.push(D.T(700, 620, zh ? '奖励之路' : 'reward road', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(700, 655, zh ? '点很分散：' : 'spread cloud:', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(700, 688, zh ? '无偏，方差大' : 'unbiased, high variance', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Lambda slider underneath, knob at the middle, arrows both ways.
+  b.push(D.path(D.wline(R, 180, 780, 720, 780, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 425, 748, 50, 64, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(450, 830, 'λ', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 410, 780, 220, 780, { color: D.TOOL, sw: 6, head: 20 }));
+  b.push(D.arrow(R, 490, 780, 680, 780, { color: D.TOOL, sw: 6, head: 20 }));
+  b.push(D.T(180, 830, 'λ = 0', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(720, 830, 'λ = 1', 26, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '滑杆向左，天平倒向猜测；', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 945, '向右，倒向实测的奖励。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, 'λ = 0 信猜测，λ = 1 信数据。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Slide left: the scale tips to the guess.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 945, 'Slide right: it tips to the rewards.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1050, 'λ = 0 trusts the guess; λ = 1 trusts the data.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'λ 天平：猜测 vs 实测' : 'The lambda scale: guess vs sampled future';
+  const desc = zh
+    ? '左盘是水晶球（价值猜测）加一小团紧密的点；右盘是弯曲的奖励金币路加一大团散开的点；下面的 λ 滑杆把天平从一边拨到另一边。'
+    : 'Left pan: a crystal ball (value guess) with a small tight cloud of dots; right pan: a winding road of reward coins with a big spread-out cloud; the lambda slider below tips the scale.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -7,7 +7,6 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "48-gae",
   "56-prefix-cache",
   "58-continuous-batching",
   "59-ast-index",

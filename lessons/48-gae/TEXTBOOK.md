@@ -18,7 +18,9 @@ The alternative is to guess. A value function looks at a position and estimates 
 
 The mechanism that computes it is one short function, and it fits in eleven lines. But those eleven lines hide three mistakes that confuse almost everyone the first time they meet them: forgetting that the values list is one longer than the rewards list, forgetting the terminal mask and letting the next episode's value leak in, and believing that $\lambda = 1$ is always best. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a chess coach pointing at a board with three moves in a row; each move has a small surprise bubble above it (a plus or a minus), and a slider underneath labeled lambda runs from a single bubble on the left to the whole row of bubbles on the right.]
+![Chess coach pointing at three moves, each with a surprise bubble, and a lambda slider](../../docs/diagrams/textbook/48-chess-coach.svg)
+
+**Figure 48.1.** The coach judges one surprise per move (+, −, +); the λ slider runs from a single surprise (λ = 0) to the whole row (λ = 1).
 
 ## 2. Five words that do all the work
 
@@ -176,7 +178,9 @@ Check the $\lambda = 0.5$ row by hand: $\gamma \lambda = 0.45$, so $A_0 = 1 + 0.
 
 > **Key idea.** $\lambda$ is a dial between trusting the value function and trusting the sampled future. $\lambda = 0$ trusts the guess completely; $\lambda = 1$ trusts the data completely. The right setting depends on which one is more wrong on your task, and the only way to know is to measure — Section 12's experiment is designed for exactly that.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a balance scale: on the left pan a crystal ball labeled value guess with a small tight cloud of dots, on the right pan a long winding road of reward coins with a big spread-out cloud of dots; the lambda slider underneath tips the scale from one side to the other.]
+![Balance scale weighing the value guess against the sampled reward road](../../docs/diagrams/textbook/48-bias-variance-scale.svg)
+
+**Figure 48.2.** λ is a dial between the value guess (tight cloud: biased, low variance) and the sampled rewards (spread cloud: unbiased, high variance); λ = 0 trusts the guess, λ = 1 trusts the data.
 
 ## 7. From code to numbers
 
@@ -226,7 +230,9 @@ The same telescoping argument explains the intermediate values of $\lambda$. Wit
 
 There is one more identity worth carrying out of this section, because it is the check you will actually run. The residual recursion and the explicit sum compute the same numbers — the recursion and the sum are the same object, as in Lesson 47 — and the telescoping identity gives a third way to check them: compute the return with Lesson 47's function, subtract the value, and compare against $\lambda = 1$. On the worked example: Lesson 47's function gives $G = [2.8, 2]$ for rewards $[1, 2]$ with $\gamma = 0.9$ and no bootstrap past the terminal step, and subtracting $V = [0.5, 1]$ gives $[2.3, 1]$, which is exactly what this chapter's function returns for $\lambda = 1$. Three computations, one answer. When they disagree, one of them has a mask wrong.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a row of value signposts V0, V1, V2, V3 with arrows between them; each arrow pair cancels out with a big X, leaving only the first signpost and a pile of reward coins, showing the telescoping collapse.]
+![Value signposts V0 to V3 with cancelling arrow pairs, leaving V0 and the rewards](../../docs/diagrams/textbook/48-telescoping.svg)
+
+**Figure 48.3.** Every intermediate value appears once positive and once negative and cancels, leaving only V0 and the rewards: at λ = 1, advantage = return − value (A = G − V).
 
 ## 9. The cost of a wrong value function
 
