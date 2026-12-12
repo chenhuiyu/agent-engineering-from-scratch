@@ -48,7 +48,8 @@ For `"new"`: the relevance term is $1 \times 1 = 1$. The importance term is $1 \
 
 The ranker returns `["new", "old"]`: the newer memory wins, 2.5 against 2.0, on recency alone, because the other two signals are tied. The test in [test_lab.py](test_lab.py) checks exactly this — and it also checks that the same order holds with weights $[1, 1, 0]$, where the recency term is switched off entirely. With $w_t = 0$ both scores are $1 + 0.5 + 0 = 1.5$, a tie, and the tie is broken by identifier: `"new"` comes before `"old"` alphabetically. Section 5 returns to that tie-break, because it is not the rule most people expect.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained orange accent and big bold labels. Draw two memory cards side by side: an old card labeled "old, relevance 1, age 10, score 2.0" with its recency bar half full, and a new card labeled "new, relevance 1, age 0, score 2.5" with its recency bar completely full. The orange accent marks the half-empty bar as the only difference between them.]
+![Two memory cards: only the age differs](../../docs/diagrams/textbook/82-two-cards.svg)
+**Figure 82.1.** Old and new differ only in age: the half-empty recency bar is the whole 0.5-point gap.
 
 | Memory | $r$ | $i$ | age | Decay $2^{-\text{age}/10}$ | Score |
 |---|---|---|---|---|---|
@@ -130,7 +131,8 @@ So far the argument for the weighted score has been a story about one old decisi
 
 The experiment fixes the hard case from Section 3: an old memory with relevance $r = 0.9$ and age 30, and a new memory with relevance $r = 0.7$ and age 0. Both have importance 0.5, and the weights are $[1, 1, 1]$. The only variable is the half-life $T$. Each number below is a real run of the code, not a prediction.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained blue accent and big bold labels. Draw two curves crossing: a flat line labeled "new, score 2.2" and a rising curve labeled "old" that starts low and climbs past the flat line, with a big star at the crossing marked "half-life about 93". The blue accent marks the crossing point.]
+![Old and new scores cross](../../docs/diagrams/textbook/82-crossing-curves.svg)
+**Figure 82.2.** As the half-life grows, the old memory’s score climbs past the new one’s; they cross at a half-life of about 93.
 
 | Half-life $T$ | Old score | New score | Winner |
 |---:|---:|---:|---|
@@ -192,7 +194,8 @@ $$\frac{d}{d\text{age}} w_t 2^{-\text{age}/T} = -w_t \frac{\ln 2}{T} 2^{-\text{a
 
 Here $w_t$ is the recency weight, $T$ is the half-life, $\text{age}$ is the memory's age, and $\ln 2 \approx 0.693$ is the natural logarithm of 2. The minus sign says the term falls as age grows, which is the direction of decay. The factor $2^{-\text{age}/T}$ says the fall is fastest when the memory is fresh and slowest when it is old: at age 0 with $w_t = 1$ and $T = 10$, the slope is $-\frac{0.693}{10} \times 1 \approx -0.069$ per time unit, so one more unit of age costs about 0.069 of score; at age 30 the slope is $-0.069 \times 0.125 \approx -0.0087$, so one more unit costs less than a hundredth. A fresh memory loses score quickly; an old memory has almost nothing left to lose. That is why the flip in Section 6 happens where it does: the old memory's score is still climbing steeply with the half-life at $T = 30$, and nearly flat by $T = 100$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained green accent and big bold labels. Draw a curve starting at 1.0 and halving at each tick mark labeled T, 2T, 3T, with a steep slope at the start and an almost flat tail, and a straight dashed line falling to zero at 2T labeled "linear — hits zero, then nonsense". The green accent marks the halving points.]
+![Exponential decay vs a straight line](../../docs/diagrams/textbook/82-decay-halving.svg)
+**Figure 82.3.** Exponential decay halves every half-life and never reaches zero; a straight line hits zero at 2T and then goes negative.
 
 The honest summary of the mathematics is one paragraph: the score is the weighted sum $S = w_r r + w_i i + w_t 2^{-\text{age}/T}$, the decay halves every half-life and never reaches zero, the flip between two memories is a computable inequality in the weights or the half-life, and the sensitivity of the score to age is greatest when the memory is fresh. Everything else is engineering around this core, and Section 9 lists the largest gap.
 

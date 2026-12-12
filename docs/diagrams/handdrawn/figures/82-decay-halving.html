@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>82-decay-halving — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 82-decay-halving: exponential decay halves every half-life and
+// never reaches zero; a straight line hits zero at 2T and then goes negative.
+// Curve points are exact: value = 2^(-age/T). Green accent (success role)
+// marks the halving points at T, 2T, 3T.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('82-decay-halving:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 84, '指数衰减：每次减半，永不到零。', 30));
+    b.push(D.T(70, 148, '一直减半，胜过直线。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'Exponential decay halves, and never reaches zero.', 30));
+    b.push(D.T(70, 148, 'Halving forever beats a line.', 44, { weight: 700, fatten: true }));
+  }
+  const x0 = 130, y0 = 640, x1 = 860, y1 = 170;
+  const X = (a) => x0 + (a / 3) * (x1 - x0); // a in units of T, 0..3
+  const Y = (v) => y0 - v * (y0 - y1); // v in 0..1
+  // Axes with ticks at 0, T, 2T, 3T and 0, 0.5, 1.0.
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    xticks: [0, 1, 2, 3].map((a) => ({ x: X(a), label: a === 0 ? '0' : a === 1 ? 'T' : `${a}T` })),
+    yticks: [0, 0.5, 1.0].map((v) => ({ y: Y(v), label: v === 0 ? '0' : v.toFixed(1) })),
+  }));
+  b.push(D.T(x0 + (x1 - x0) / 2, y0 + 78, zh ? '年龄' : 'age', 27, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(30, y1 + 90, zh ? '新鲜度' : 'recency', 27, { fill: D.MUTED }));
+  // Straight dashed line: from (0, 1.0) to (2T, 0) — then nonsense.
+  const dash = `<path d="${D.wline(R, X(0), Y(1.0), X(2), Y(0), 2.0)}" fill="none" stroke="${D.INK}" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>`;
+  b.push(dash);
+  b.push(D.T(870, Y(0.42), zh ? '线性——到零，' : 'linear — hits zero,', 27, { weight: 700, anchor: 'end' }));
+  b.push(D.T(870, Y(0.42) + 38, zh ? '之后就是无稽之谈' : 'then nonsense', 27, { weight: 700, anchor: 'end' }));
+  // Exponential curve: exact halving points.
+  const curvePts = [];
+  for (const a of [0, 0.5, 1, 1.5, 2, 2.5, 3]) {
+    curvePts.push([X(a), Y(Math.pow(2, -a))]);
+  }
+  b.push(D.curveLine(curvePts, { color: D.INK, sw: 8 }));
+  // Green dots at the halving points T, 2T, 3T.
+  for (const a of [1, 2, 3]) {
+    b.push(`<circle cx="${X(a)}" cy="${Y(Math.pow(2, -a))}" r="11" fill="${D.SUCCESS}"/>`);
+  }
+  b.push(D.T(X(1) - 24, Y(0.5) + 10, zh ? '每 T 减半' : 'halves every T', 27, { weight: 700, anchor: 'end', fill: D.SUCCESS }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 840, '直线 2T 到零；指数衰减永远到不了零。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 840, 'The line hits zero at 2T; decay never does.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '指数衰减 vs 直线' : 'Exponential decay vs a straight line';
+  const desc = zh
+    ? '曲线从 1.0 出发，在 T、2T、3T 处每次减半、尾巴几乎平坦；直线虚线在 2T 处落到零，之后就是无稽之谈。'
+    : 'The curve starts at 1.0 and halves at T, 2T and 3T, flattening into a long tail; the dashed straight line falls to zero at 2T and then goes negative.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

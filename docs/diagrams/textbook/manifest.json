@@ -321,5 +321,10 @@
     "80-eviction-jar",
     "80-three-jars",
     "80-eviction-regret"
+  ],
+  "82-memory-ranking": [
+    "82-two-cards",
+    "82-crossing-curves",
+    "82-decay-halving"
   ]
 }

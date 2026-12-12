@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>82-two-cards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 82-two-cards: old vs new memory, same relevance, different age.
+// The old card's recency bar is half full; the new card's is full.
+// Restrained orange accent (budget role) marks the half-empty bar —
+// the only difference between the two cards.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('82-two-cards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 84, '信号相同，只差年龄。', 30));
+    b.push(D.T(70, 148, '新旧两张卡，一处不同。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'Same signals, one difference: age.', 30));
+    b.push(D.T(70, 148, 'Two cards, one difference.', 44, { weight: 700, fatten: true }));
+  }
+  const card = (x, title, rows, barFill, barStroke, barFrac) => {
+    const w = 380, y = 230, h = 570;
+    b.push(D.path(D.wrect(R, x, y, w, h, 18, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+    b.push(D.T(x + w / 2, y + 78, title, 40, { weight: 700, anchor: 'middle' }));
+    rows.forEach((r, i) => {
+      b.push(D.T(x + 44, y + 150 + i * 52, r, 28, { weight: 700 }));
+    });
+    // Recency bar.
+    const bx = x + 44, bw = w - 88, by = y + 330, bh = 46;
+    b.push(D.T(bx, by - 18, zh ? '新鲜度' : 'recency', 27, { weight: 700 }));
+    b.push(D.path(D.wrect(R, bx, by, bw, bh, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    if (barFrac > 0) {
+      b.push(`<rect x="${bx + 4}" y="${by + 4}" width="${(bw - 8) * barFrac}" height="${bh - 8}" rx="8" fill="${barFill}" stroke="none"/>`);
+    }
+    return { bx, bw, by, bh };
+  };
+  const rowsOld = zh
+    ? ['相关性 1', '年龄 10', '分数 2.0']
+    : ['relevance 1', 'age 10', 'score 2.0'];
+  const rowsNew = zh
+    ? ['相关性 1', '年龄 0', '分数 2.5']
+    : ['relevance 1', 'age 0', 'score 2.5'];
+  const oldBar = card(50, zh ? '旧' : 'old', rowsOld, '#FFF0D6', D.BUDGET, 0.5);
+  const newBar = card(470, zh ? '新' : 'new', rowsNew, '#E1F4E6', D.SUCCESS, 1.0);
+  void newBar;
+  // Orange arrow + label: the half-empty bar is the only difference.
+  const ax = oldBar.bx + oldBar.bw * 0.75;
+  b.push(D.arrow(R, ax, oldBar.by + oldBar.bh + 88, ax, oldBar.by + oldBar.bh + 16, { color: D.BUDGET, sw: 8, head: 22 }));
+  b.push(D.T(oldBar.bx + oldBar.bw / 2, oldBar.by + oldBar.bh + 132, zh ? '唯一的区别' : 'the only difference', 27, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 940, '只差年龄，排名就翻了：2.0 对 2.5。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 940, 'Age alone flips the rank: 2.0 vs 2.5.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两张记忆卡：只差年龄' : 'Two memory cards: only the age differs';
+  const desc = zh
+    ? '旧卡片相关性 1、年龄 10、分数 2.0，新鲜度条只满一半；新卡片相关性 1、年龄 0、分数 2.5，新鲜度条全满。橙色标出半空的条。'
+    : 'Old card: relevance 1, age 10, score 2.0, recency bar half full. New card: relevance 1, age 0, score 2.5, recency bar completely full. Orange marks the half-empty bar.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
