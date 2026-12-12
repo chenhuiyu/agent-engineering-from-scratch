@@ -1,0 +1,177 @@
+[
+  {
+    "id": "51-grpo-advantages",
+    "concept": "Group-relative learning samples several responses for the same prompt and compares their rewards. Normalizing by group mean and standard deviation centers advantages, but a group with identical rewards has no relative signal. Group size affects sample cost and informative-group probability. The objective, reference KL, clipping and token weighting are separate components.|组相对学习同一 Prompt 采多个回答比奖励。按组均值标准差归一使优势中心化，但同奖组无相对信号。组大小影响样本成本和有效组概率。策略目标、参考 KL、裁剪及 Token 加权独立。",
+    "question": "Rewards [0,0,0,1]. Compute mean, population standard deviation and relative advantages (ignore tiny epsilon).|奖励 [0,0,0,1]，算均值、总体标准差和优势（忽略微小 epsilon）。",
+    "answer": "μ=.25, σ=sqrt(.1875)=.433; advantages [−.577,−.577,−.577,1.732]. Sum is zero. All-correct and all-wrong groups both have zero relative advantage. For independent success p, zero-signal probability p^G+(1−p)^G.|μ=.25、σ=sqrt(.1875)=.433；优势[−.577,−.577,−.577,1.732]，和零。全对全错均零；独立成功 p 时零信号概率 p^G+(1−p)^G。",
+    "extension": "Sweep G and p with fixed total rollouts, report informative groups, gradient variance and cost separately. Population variance divides G, sample variance G−1; changing choice changes scale. Add correlated completions and show independence formula failure. Compare RLOO and group normalization with frozen policy; do not label scalar normalization full GRPO.|固定 rollout 总数扫 G/p，分报有效组、梯度方差、成本。总体除 G、样本除 G−1，尺度不同；加相关回答证独立式失效。冻结策略比 RLOO 与组归一；标量归一非完整 GRPO。"
+  },
+  {
+    "id": "52-reinforce-bandit",
+    "concept": "Policy gradient learns from sampled actions by weighting the score gradient ∇logπ(a) with reward or return. The score has mean zero under a normalized policy, so subtracting an action-independent baseline does not change expected gradient. It may reduce variance, but action-dependent baselines can introduce bias.|策略梯度按奖/回报加权采样动作 score 梯度 ∇logπ(a)。归一策略下 score 期望零，减与动作独立基线不改梯度期望，可降方差；依动作基线可引偏。",
+    "question": "Bernoulli action a∈{0,1}, p=.25, reward=a, logit θ. What is exact expected reward gradient?|Bernoulli a∈{0,1}、p=.25、奖=a、logit θ，精确期望奖励梯度？",
+    "answer": "E[r(a−p)]=p(1−p)=.1875. a=1 contributes .25×.75, a=0 reward zero. For constant baseline b, E[b(a−p)]=0. Enumerating two actions gives a reference for sampled estimators.|E[r(a−p)]=p(1−p)=.1875；a1贡献 .25×.75，a0奖零；常基线 b 期望项零。枚举两动作为采样估计 oracle。",
+    "extension": "Freeze θ and reward table. Compare no baseline, constant and deliberately action-dependent baseline across seeds; estimate mean, bias, variance vs exact gradient. Then separately train with fixed learning rate and report return curves; training changes the policy and cannot be equated with frozen-policy variance.|冻结 θ/奖表，多种子比无基线、常数和刻意依动作基线，估均偏方差对精确梯度。再独立固定 LR 训练报回报曲线；训练改变策略，不等同固定策略方差。"
+  },
+  {
+    "id": "53-beam-search",
+    "concept": "Beam search keeps a fixed number of partial sequences scored by accumulated log probability. It is approximate search: a prefix with low probability may later lead to the best complete sequence. EOS, length normalization and completed hypothesis bookkeeping change selection. Greedy is beam width one.|Beam Search 保固定数量按累计 log 概率评分的前缀，是近似搜索。低概率前缀后来可成最佳完整序列。EOS、长度归一及完成候选记账影响选取。贪心为宽1。",
+    "question": "First token A=.6,B=.4. Best next completion under A=.5, under B=1. Which whole sequence is best? What does greedy choose?|首 token A=.6、B=.4，A 后最佳完成.5，B 后1。哪整序列最优？贪心选？",
+    "answer": "A path probability .3, B path .4. Greedy discards B at first token, misses global optimum. Width2 preserves both in this tiny example. Log scores add instead of multiplying; EOS sequences must not be extended.|A 路 .3、B 路 .4；贪心首步丢 B 漏最优，宽2在小例保二者。log 分相加，EOS 不再扩。",
+    "extension": "Generate finite probability trees with exact exhaustive oracle; sweep beam width and length penalty. Track complete-sequence probability, oracle gap, nodes expanded and memory, including EOS early and ties. Model decoding quality must be evaluated independently from sequence probability; beam search is not generally a sampler.|造有限概率树精确穷举 oracle，扫宽/长度罚；报完整序列概率、差、扩节点、内存含早 EOS/平局。模型质量独立，Beam 非一般采样器。"
+  },
+  {
+    "id": "54-online-attention",
+    "concept": "Attention is a normalized weighted sum. Direct exponentials overflow on large logits. Subtracting a common maximum preserves ratios. Online attention keeps state (m,z,u), rescales old sums when a new maximum arrives, then adds new contributions. A block merge is associative in exact arithmetic, not bitwise identical in floating point.|Attention 是归一加权和；大 logits 直接指数溢出，减共同最大值保比率。在线维护(m,z,u)，新最大到来缩旧和再加新贡献。块合并实数结合但浮点不逐位相同。",
+    "question": "Scores [1000,999], scalar values [2,4]. Compute stable output and explain why naive exp fails.|分数[1000,999]、标量值[2,4]，算稳定输出，朴素 exp 为何失败？",
+    "answer": "Weights proportional [1,e^-1], normalized [.7311,.2689]; output≈2.53788. Direct exp(1000) exceeds ordinary floating range. For vector values, u is a vector and uses the same rescale factor componentwise.|权比例[1,e^-1]，归一[.7311,.2689]，输出≈2.53788；exp1000 超常浮点范围。向量值 u 为向量，各分量同缩放。",
+    "extension": "Compare dense stable reference, streaming recurrence and tiled merges over fixed random shapes and extreme scores; test empty/all-masked input policy and dimensions. Check sequential/reverse/tree reduction tolerance by dtype. GPU IO/latency requires real kernel and synchronized profiling, not a CPU loop inference.|固定随机 shape 极分比稳定 Dense、流式、分块；测空/全 Mask 策略及维度。按 dtype 验串逆树容差。GPU IO/延迟需真实 Kernel 同步 Profile，非 CPU 循环推断。"
+  },
+  {
+    "id": "55-kv-memory",
+    "concept": "Autoregressive decoding caches key/value vectors for previously processed tokens. KV bytes depend on layers, sequence length, key-value heads, head dimension, batch and dtype. Grouped-query attention reduces KV head count relative to query heads. Cache storage differs from model weights, temporary activations and allocator overhead.|自回归解码缓存已处理 token 的 K/V 向量。KV 字节依层数、序长、KV 头、头维、批及 dtype；GQA 相对 Query 头减 KV 头。缓存与权重、临时激活、分配器开销不同。",
+    "question": "32 layers, 8 KV heads, head dim128, BF16=2 bytes, 4096 tokens, batch1. Estimate KV storage.|32层、8 KV头、头维128、BF16 2字节、4096 token、batch1，估 KV。",
+    "answer": "2(K,V)×32×8×128×2×4096=536,870,912 bytes =512 MiB. Doubling batch or tokens doubles this ideal storage. With 16-token pages, allocated slots round up per sequence; real GPU memory also includes metadata and workspaces.|2(K/V)×32×8×128×2×4096=536870912字节=512MiB。批或 token 翻倍理想缓存翻倍。16 token 页按序列向上取整；实际显存另有元数据/工作区。",
+    "extension": "Sweep context lengths, batch, KV heads and dtype in formula, compare page rounding to exact tokens and report fragmentation. For hardware measure allocated/reserved peak with fixed model, engine, warm-up and synchronized runs; separate weights, KV and temporary memory. Check tenant ownership and capacity rejection.|扫序长/批/KV头/dtype公式，比页取整与真 token 报碎片。硬件固定模型引擎预热同步，测 allocated/reserved 峰，分权重 KV 临时；检查租户所有权及容量拒。"
+  },
+  {
+    "id": "56-prefix-cache",
+    "concept": "Prefix caching reuses intermediate KV states only when the effective prefix and model execution configuration match. It is not semantic response caching. Cache identity may include tokenizer/model revisions, adapter, positional configuration, and tenant scope. Sharing mutable or unauthorized state is unsafe.|Prefix Cache 仅有效前缀和模型执行配置匹配时复用 KV，非语义答案缓存。键含 tokenizer/model 版本、adapter、位置配置及租户。共享可变或越权态不安全。",
+    "question": "Requests share first 1000 tokens, then suffix lengths 20 and 30. Assuming exact prefix reuse, how many prefill tokens are avoided on second?|两请求共享首1000 token，后缀20/30，精确复用时第二省多少 prefill token？",
+    "answer": "1000 tokens of repeated prefix processing in the idealized accounting, not necessarily 1000/1030 of wall-clock time. If tokenizer, adapter, model or scope differ, reuse may be invalid. Prefix identity is based on exact token sequence and configuration.|理想记账省1000重复前缀处理，非必然省1000/1030墙时。Tokenizer/adapter/model/范围不同可无效；身份基于精确 token 和配置。",
+    "extension": "Replay shared-prefix, near-match and disjoint requests, compare no cache and exact-prefix cache with byte budget. Measure reused tokens, lookup/eviction cost, TTFT and isolation. Invalidate version changes and test tenant collision; do not infer correctness from cache-hit rate.|重放共享/近似/无关请求，比无缓存/精确前缀及字节预算。报复用 token、查淘汰成本、TTFT、隔离。版本变失效测租户冲突，不从命中推正确。"
+  },
+  {
+    "id": "57-speculative-sampling",
+    "concept": "Speculative sampling proposes tokens from a draft q and uses target p to accept or correct them. Accepted mass is min(p,q); rejection mass is the positive residual sum. Sampling from normalized residual restores exactly the target distribution under valid probabilities. Multi-token verification needs conditional prefix handling.|推测采样草稿 q 提议，目标 p 接受或修正。接受质量 min(p,q)，拒绝质量为正残差和。合法分布下归一残差抽样恢复目标分布。多 token 验证需条件前缀。",
+    "question": "p=[.8,.2], q=[.5,.5]. Derive accepted, rejected and final masses.|p=[.8,.2]、q=[.5,.5]，推接受、拒绝及最终质量。",
+    "answer": "Proposed token0 always accepts, token1 accepts .4. Accepted [.5,.2], R=.3, residual [.3,0], final [.8,.2]. When q(x)=0 that token is never proposed; when R=0 rejection never occurs. Acceptance=1−TV, not speedup.|提0必接受、1接受.4；接受[.5,.2]、R=.3、残差[.3,0]、最终[.8,.2]。q(x)=0不提，R0不拒。接受率=1−TV非加速。",
+    "extension": "Sweep q with fixed p, sample naive draft and corrected outputs, compare empirical frequencies with binomial uncertainty and exact acceptance. Extend two-step conditional tree and enumerate sequence oracle. To evaluate speed, specify draft cost, target verification, block length, bonus token and batching; real engine measurement separate.|固定 p 扫 q，朴素和修正采样比经验频率、二项不确定与精确接受。扩两步条件树枚举序列 oracle。加速需草稿成本、目标验证、块长、bonus、批；真实引擎另测。"
+  },
+  {
+    "id": "58-continuous-batching",
+    "concept": "Static batches wait for the longest generation; continuous batching admits and retires requests at iteration boundaries. This improves utilization in some workloads but may affect first-token and inter-token latency. KV capacity, prefill cost, decode scheduling and fairness constrain admissions.|静态批等最长生成；Continuous Batching 在迭代边界进退请求，部分负载提利用率却影响首/间 token 延迟。KV 容量、prefill、decode 调度、公平约束准入。",
+    "question": "Batch slots2; A needs1 decode step, B needs4, C arrives after first step needing1. When can C run under static vs continuous batching (ignore prefill)?|槽2，A需1 decode、B需4，C首步后到需1。忽略 prefill，静态与连续何时可跑 C？",
+    "answer": "Static batch waits for B to finish at step4; C can start step5. Continuous retires A after step1 and admits C for step2 if capacity permits. These ticks are simulation, not milliseconds or GPU throughput.|静态等 B 第4步完成，C第5起；连续第1步退 A 容量够第2跑 C。Tick 为模拟非毫秒/GPU 吞吐。",
+    "extension": "Replay identical arrival/length traces with fixed slot and KV budgets; compare static, continuous and prefill-aware scheduling. Report TTFT/ITL ticks, throughput, occupancy and starvation; record dropped requests. Optional real server pins engine/model/hardware and uses synchronized wall-clock measurements.|同到达长度轨迹/槽 KV 比静态、连续、prefill-aware。报 TTFT/ITL tick、吞吐、占用、饥饿及丢弃。真实服务固定引擎模型硬件同步墙时。"
+  },
+  {
+    "id": "59-ast-index",
+    "concept": "An abstract syntax tree represents parsed program structure rather than raw character patterns. Python functions, classes and imports can be indexed by qualified names and source spans. AST is syntactic, not a complete semantic resolution engine; dynamic definitions, generated code and runtime imports remain uncertain.|AST 表解析结构非字符匹配，可按限定名及源 Span 索引 Python 函数类导入。AST 是语法非完整语义解析；动态定义、生成代码、运行导入仍不确定。",
+    "question": "File defines A.f and B.f, both named f. Why is a name-only index ambiguous?|文件 A.f/B.f 都叫 f，为何仅名字索引歧义？",
+    "answer": "Both symbols share unqualified name; use module/class/function path plus file and line span. Scope stack tracks nested definitions. Syntax error should be surfaced, not interpreted as no symbols. Runtime monkey-patching may alter actual binding.|同非限定名；用 module/class/function 路径加文件行 Span。Scope 栈跟踪嵌套。语法错显式，非无符号；运行替换可改绑定。",
+    "extension": "Build fixture package with nested functions, async defs, duplicate names and syntax errors. Compare regex versus AST index precision/recall against annotated symbols; record parse errors. Cache by content hash, update affected files and link import dependencies. Do not execute untrusted code to build index.|样例包嵌套/async/重名/语法错，比 regex/AST 对标注精召，记解析错。按内容哈希缓存，增量文件及导入依赖。不执行不可信代码建索引。"
+  },
+  {
+    "id": "60-file-windows",
+    "concept": "A coding agent reads bounded windows around relevant lines to fit context. Half-open ranges simplify boundaries, overlap may preserve definitions but wastes tokens. Line numbering must map to the current file revision; a byte or character limit is not model token count. Avoid dropping required imports or surrounding scopes.|Coding Agent 读相关行有界窗口适配上下文。半开区间简边界，重叠保定义但耗 token。行号映当前版本；字节字符非 token 数。避免丢必要导入/Scope。",
+    "question": "Windows [5,10), [8,12), [20,22). Merge overlaps; how many unique lines?|窗[5,10)、[8,12)、[20,22)，合重叠及唯一行数？",
+    "answer": "Merged [5,12) and [20,22), unique7+2=9 lines. Adjacent windows can be merged by declared policy; clipping to file length must happen consistently. Preserve source file/hash and offsets for guarded editing.|合[5,12)、[20,22)，7+2=9行。相邻按政策合；一致裁文件长，保源文件/hash/偏移用于保护编辑。",
+    "extension": "Generate targets at first/last lines, overlapping windows and long definitions. Compare fixed radius, merged intervals and AST-aware expansion under matched token budget; measure symbol/definition coverage, duplicate lines and stale-reference rejection. Read current revision before editing.|造首尾行、重叠、长定义目标，同 token 比固定半径、合区间、AST 扩。报符号覆盖、重复行、陈旧引用拒；编辑前读当前版。"
+  },
+  {
+    "id": "61-guarded-edits",
+    "concept": "A guarded edit checks the expected base revision or old text before changing a file, preventing lost updates. Textual validity and successful application do not prove behavior. Validate all operations against an immutable base before applying, then test candidate output. Atomic publication avoids partial edits.|保护编辑先查预期基版本/旧文再改，防丢更新。文本合法/应用成功非行为正确。所有操作对不可变基验证再应用，测试候选；原子发布防部分改。",
+    "question": "Agent reads x=1, another edit changes x=2, agent proposes replacement x=1→x=3. What should happen?|Agent读 x=1，别人改 x=2，提 x=1→3。应怎样？",
+    "answer": "Reject stale expected text/hash; refresh, understand concurrent change and produce a new patch. Blind replacing current line loses another edit. A no-op or mismatch must not be reported as successful change. Validate exact occurrence and path scope.|拒陈旧预期文本/hash；刷新理解并发改再产补丁。盲改丢他人更新。无操作/不匹配非成功；验精确出现及路径范围。",
+    "extension": "Build temp repo fixtures with matching, stale, ambiguous and overlapping edits. Validate before any write, apply to copy and run regression tests, then atomic publish with revision check. Compare blind vs guarded on interleaved changes; report rejected edits and lost updates. OS sandbox separate from string path validation.|临时库匹配/陈旧/歧义/重叠编辑；写前验、复制应用测试、版本检查原子发布。交错比较盲/保护，报拒/丢更新。OS Sandbox 独立于字符串路径。"
+  },
+  {
+    "id": "62-pass-at-k",
+    "concept": "pass@k estimates probability that at least one of k samples is correct. With n generated samples and c successes, unbiased estimator under uniform subset sampling is 1−C(n−c,k)/C(n,k), with zero numerator if k exceeds failures. It measures candidate availability, not verifier selection or deployment success.|pass@k 估 k 样本至少一对概率。n样c成功，均匀子集估 1−C(n−c,k)/C(n,k)，k超失败数分子零。测候选可用性非验证器选择/部署成功。",
+    "question": "n=5,c=2,k=2. Compute estimate. Compare selecting one uniformly.|n5,c2,k2，估计值？与随机选一个比。",
+    "answer": "1−C(3,2)/C(5,2)=1−3/10=.7; random one success2/5=.4. Oracle best-of-two does not guarantee a learned verifier achieves .7. Avoid naive 1−(1−c/n)^k when computing finite-sample estimator.|1−C(3,2)/C(5,2)=.7，随机一个 .4。Oracle best-of-two 非验证器保证 .7；有限样估计勿直接套独立近似。",
+    "extension": "Enumerate all k-subsets for small n and compare formula, test c=0,c=n,k=n and invalid k>n. Evaluate fixed candidate pools with actual verifier, report oracle availability, selected correctness and generation budget. Group uncertainty by task, not treating all completions as independent tasks.|小 n 枚举 k 子集验式，测 c0/cn/kn/k>n非法。固定池测真验证器，报 oracle、选择正确及生成预算。按任务不确定非所有回答独立题。"
+  },
+  {
+    "id": "63-maxsim",
+    "concept": "Late interaction keeps multiple vectors per document and query instead of compressing each into one. MaxSim sums each query token's best similarity to any document token. It preserves local term matches but can reuse the same document token for several query tokens and has greater storage/scoring cost.|Late Interaction 为文档/查询保多向量非单压缩。MaxSim 对每 query token 取文档 token 最大相似再和。保局部匹配却可多 query 共用 doc token，存算成本高。",
+    "question": "Similarity matrix rows query tokens: [[.9,.2],[.3,.8]]. MaxSim score? If second document token removed?|相似矩阵行 query [[.9,.2],[.3,.8]]，MaxSim？删第二 doc token 呢？",
+    "answer": ".9+.8=1.7; after removing second token .9+.3=1.2. Score is a sum, affected by query length; padding tokens must be masked. For m query and n doc vectors dimension d, naive scoring O(mnd).|.9+.8=1.7；删后 .9+.3=1.2。和受 Query 长度影响，Padding Mask；m/n 个 d 维朴素 O(mnd)。",
+    "extension": "Compare pooled cosine and MaxSim on queries requiring distinct local facts; fix embeddings and candidate set. Test empty token lists, padding, dimensions and tie ranking. Report relevance metrics, index size and latency; late interaction cannot prove a claim follows logically.|需不同局部事实查询，比 pooled cosine/MaxSim，固定向量候选。测空、padding、维度、平局；报相关指标索引延迟，Late Interaction 非逻辑蕴含证明。"
+  },
+  {
+    "id": "64-constrained-decoding",
+    "concept": "Constrained decoding masks tokens that would violate a grammar or finite-state language before sampling. Valid next tokens depend on current parser state; token boundaries may span several grammar characters. Renormalize remaining probability mass. Syntax constraints cannot ensure factual correctness or authority.|约束解码在采样前 mask 违反语法/FSA 的 token，合法下 token 依 parser 态；token 可跨字符语法边。归一剩质量。语法约束非事实权限保证。",
+    "question": "Probabilities [.6,.3,.1], first token illegal. What is constrained distribution?|概率 [.6,.3,.1] 首项非法，约束分布？",
+    "answer": "Remaining mass .4 gives [0,.75,.25]. If every candidate is invalid, report explicit dead end, not silently unmask. EOS allowed only at accepting state. A generated valid JSON object can still have wrong values.|余质量 .4，得[0,.75,.25]。全非法显式死端非静默解 Mask；EOS 仅接受态。合法 JSON 值仍可错。",
+    "extension": "Build a tiny grammar for fixed enumerations and strings, compare unconstrained generation plus parser repair vs masking. Test prefix-spanning tokens, dead ends, escapes and premature EOS. Report validity, rejection, latency and task correctness independently. Validate actual structured object and authority afterward.|小语法枚举/字符串，比无约束+修复与 mask。测跨前缀 token、死端、转义、早 EOS。合法率/拒/延迟/正确独立；事后真实对象及权限校验。"
+  },
+  {
+    "id": "65-bpe",
+    "concept": "Byte-pair encoding builds a vocabulary by repeatedly merging frequent adjacent symbol pairs. Corpus word frequency weights counts. Training learns merge rules; inference applies those learned rules deterministically under tokenizer conventions. This toy word-symbol variant is not a full Unicode/byte tokenizer.|BPE 反复合频繁相邻符号对建词表，语料词频加权计数。训练学合并规则，推理按 Tokenizer 规则确定应用。玩具词符号版非完整 Unicode/字节。",
+    "question": "Corpus ('a','b','a','b') frequency2 and ('a','c') frequency3. Which adjacent pair has highest weighted count?|语料 ('a','b','a','b')频2、('a','c')频3，最高加权对？",
+    "answer": "('a','b') appears twice in first word×2=4; ('b','a')=2; ('a','c')=3, so merge a+b. Replace nonoverlapping occurrences left to right, yielding ('ab','ab') count2. Preserve deterministic tie rule.|('a','b')首词出现2×频2=4；('b','a')=2、('a','c')=3，合 a+b。左到右非重叠得 ('ab','ab')频2，平局确定。",
+    "extension": "Train a sequence of merges on small multilingual symbol corpus, persist rule order, compare token counts before/after. Check collisions between concatenated symbols, unseen text, tie and no-pair terminal. Explain byte fallback and normalization; do not claim compatibility with a production tokenizer.|小多语符号训练多步、持规则顺序，比前后 token。测拼接碰撞、未见字、平局无对终止；解释字节回退归一，不称生产兼容。"
+  },
+  {
+    "id": "66-masked-nll",
+    "concept": "Negative log likelihood penalizes low probability assigned to the observed target token. For autoregressive training shift labels to the next position. A mask excludes padding or non-target positions; reduction denominator must be valid-token count, not total tensor length. Average per sequence versus per token gives different weighting.|NLL 罚目标 token 低概率；自回归标签移到下一位置。Mask 排除 Padding/非目标；分母有效 token 非总长。按序列均值和按 token 权重不同。",
+    "question": "Three target probabilities [.5,.25,.1], mask [1,1,0]. Average NLL? What if all mask0?|三目标概率 [.5,.25,.1]、Mask[1,1,0]，平均 NLL？全0？",
+    "answer": "(−ln.5−ln.25)/2≈1.03972. Third is excluded. All masked needs explicit defined skip/error, not divide by zero; for distributed training sum losses and valid counts globally before mean.|(−ln.5−ln.25)/2≈1.03972，第三排除。全 Mask 显式 skip/错非除零；分布训练全局和 loss/有效计数再均。",
+    "extension": "Compare stable logsumexp NLL with naive probability logs for extreme logits; test mask, label shift and invalid index. Construct unequal sequence lengths and show token vs sequence averaging; reproduce summed losses/counts across simulated shards. Use held-out loss to evaluate, not one batch.|极 logits 比稳定 LSE 与朴素 log，测 Mask/shift/非法索引。变长展示 token/序列均；模拟分片 loss 和/count。留出 Loss 非单批。"
+  },
+  {
+    "id": "67-information-theory",
+    "concept": "Entropy H(P)=−Σp log p measures uncertainty; cross entropy H(P,Q)=−Σp log q measures coding cost using Q for P. KL(P||Q)=H(P,Q)−H(P)≥0, asymmetric and infinite if P has positive mass where Q is zero. Zero times log zero contributes zero by limit.|熵 H(P)=−Σp log p 衡不确定；交叉熵 H(P,Q)=−Σp log q 衡用 Q 编 P 成本；KL=交叉熵−熵≥0、非对称，P 正 Q 零则无穷；0log0 极限零。",
+    "question": "P=[.5,.5], Q=[.9,.1]. Compute entropy and KL in nats.|P=[.5,.5]、Q=[.9,.1]，算自然单位熵与 KL。",
+    "answer": "H=ln2≈.6931; cross entropy=−.5 ln(.09)≈1.2040; KL≈.5108. Reverse KL is different. A zero q for positive p yields infinity, not a finite penalty unless smoothing changes the distributions.|H=.6931；交叉熵=−.5ln(.09)≈1.2040；KL≈.5108，反向不同。q0 p正无穷，平滑改变分布才有限。",
+    "extension": "Check entropy maximum for uniform finite distribution and KL identity on random normalized inputs; test zeros, invalid sums and log base. Plot temperature vs entropy on fixed logits. Explain entropy measures uncertainty, not answer correctness, and monitor calibrated outcomes separately.|随机归一验均匀熵最大及 KL 恒等，测零、非法和、底。固定 logits 画温度/熵。熵为不确定非正确，校准结果独立。"
+  },
+  {
+    "id": "68-cosine-geometry",
+    "concept": "Dot products combine direction and length; cosine divides by both norms. Unit-normalized embeddings give dot=cos and squared Euclidean distance=2−2cos. Cosine is undefined for zero vectors. Choice must match the embedding training and indexing contract.|点积含方向长度，余弦除范数；单位向量 dot=cos、平方欧距=2−2cos。零向量余弦未定义；指标匹配训练索引契约。",
+    "question": "a=(3,4), b=(6,8), q=(1,0). Compute cosines and dot ranking.|a=(3,4)、b=(6,8)、q=(1,0)，算余弦点积排序。",
+    "answer": "Both cosines=.6; dots3 and6 favor b. Normalized a and b coincide, distance0. Magnitude might encode useful signal for some models; do not normalize blindly if training expects dot product.|余弦均.6，点积3/6偏 b；归一 a/b 同、距离0。某模型长度有信息，训练期望点积不盲归一。",
+    "extension": "Test unit normalization, scale invariance, opposite/perpendicular vectors, zero and extreme values with stable norms. Compare rankings of dot and cosine on a frozen labeled corpus, report retrieval and numerical errors. Avoid interpreting similarity as probability without calibration.|测单位归一、尺度不变、反向/正交、零极值稳定范数。冻结标注语料比点/余弦排名，报检索及数误。相似非概率除非校准。"
+  },
+  {
+    "id": "69-stop-sequences",
+    "concept": "A stream stop sequence is a specified delimiter that can cross token or network chunk boundaries. Buffer enough suffix to detect a future match, emit only safe text, and stop at the earliest completed delimiter under declared tie policy. Distinguish delimiter matching from EOS, max tokens and transport closure.|流 Stop Sequence 为可跨 token/网络块的分隔符。缓足后缀查未来匹配，仅发安全文本，按政策最早完整匹配停。与 EOS、max tokens、断连不同。",
+    "question": "Stop=\"END\", chunks [\"abE\",\"N\",\"Dtail\"]. What should user see?|Stop=\"END\"，块[\"abE\",\"N\",\"Dtail\"]，用户看到？",
+    "answer": "Only \"ab\". Buffer E then EN rather than emitting them; complete END triggers stop and tail is discarded. On normal EOF without match flush buffered safe suffix; on incomplete transport failure expose incomplete state per protocol.|仅 ab；缓 E 再 EN 不发，完整 END 停且丢 tail。正常 EOF 无匹配 flush 安全后缀；异常断连按协议不完整态。",
+    "extension": "Test every split position, multiple overlapping delimiters, UTF-8 boundaries and empty/invalid stop strings. Compare full concatenation oracle to incremental output, assert no delimiter leakage and bounded buffer. Test cancellation and EOS separately; matching text is not a tool authorization rule.|测每切分、多重叠 delimiter、UTF8 边界、空非法 Stop。全拼 Oracle 比增量，验无泄露缓冲有界。独立测取消/EOS；文字匹配非工具授权。"
+  },
+  {
+    "id": "70-value-iteration",
+    "concept": "Value iteration computes optimal discounted state values with Bellman max updates. V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 and bounded rewards the Bellman operator is a contraction in sup norm; synchronous updates converge to unique fixed point. The model must know transitions/rewards.|价值迭代 Bellman max 算最优折扣状态价值。V=max_a ΣP[r+γVnext]；γ<1有界奖时 sup 范数压缩收敛唯一点。需知转移/奖。",
+    "question": "One state, stay reward1 forever, γ=.9. Value? First three updates from0?|单状态 stay 每步奖1、γ=.9，值？从0前三更新？",
+    "answer": "V=1+.9V=10; updates1,1.9,2.71. With two actions compare full immediate+future value, not immediate reward alone. γ=1 continuing positive reward has no finite value.|V=10；更新1、1.9、2.71。两动作比即时+未来非仅即时；γ1持续正奖无有限值。",
+    "extension": "Build finite MDP with known analytic optimum; compare synchronous and asynchronous updates, residual and iterations for γ sweep. Validate transition probabilities, terminal and unreachable states; extract greedy policy from final V. Report convergence error vs oracle, not model training reward.|有限 MDP 真解析最优，比同步/异步、扫γ残差/迭代；验概率终态不可达，V取贪心策略。报收敛误差非模型训练收益。"
+  },
+  {
+    "id": "71-q-learning",
+    "concept": "Q-learning updates an action value using observed reward and best next action estimate: Q←Q+α[r+γ max Qnext−Q]. It is off-policy because target is greedy while behavior may explore. Tabular convergence requires conditions on visits, learning rates and stationary finite environment; function approximation changes guarantees.|Q-learning 用观测奖和最佳下一动作估值更新 Q←Q+α[r+γ maxQnext−Q]。目标贪心行为可探索，Off-policy。表格收敛需访问/LR/平稳有限环境；函数近似改保证。",
+    "question": "Q(s,a)=2, reward1, maxQnext=4, γ=.9, α=.5. New Q? If terminal?|Q=2、奖1、next max4、γ.9、α.5，新 Q？终态呢？",
+    "answer": "Target=1+3.6=4.6, update=2+.5×2.6=3.3. Terminal target=1, Q=1.5. Bootstrapping across terminal leaks rewards from another episode. Exploration affects data coverage.|目标4.6，更新3.3；终态目标1、新 Q1.5。跨终态 Bootstrap 泄下 Episode 奖；探索影响覆盖。",
+    "extension": "Use small gridworld with value-iteration oracle. Sweep learning rate, ε-greedy and seeds; record visits, return and Q error, terminal masking and stochastic rewards. Separate exploration policy from greedy evaluation, compare fixed vs decaying schedules, and avoid claiming general neural RL convergence.|小 Gridworld 价值迭代 oracle，扫 LR/ε-greedy/种子，记访问回报 Q误差、终态 mask 随机奖。探索与贪评独立，比固定衰减，不称神经 RL 泛收敛。"
+  },
+  {
+    "id": "72-rloo",
+    "concept": "Leave-one-out baseline uses other samples from the same group to estimate expected reward, not the selected sample itself. For iid samples the baseline is action-independent conditional on prompt. Centered numerator equals G/(G−1) times group-mean-centered reward. Correlation can invalidate independence assumptions.|留一基线用同组其他样本估期望奖，不含自身。IID 样本在给定 Prompt 下基线独立动作。中心分子是组均中心值 G/(G−1) 倍；相关可破独立。",
+    "question": "Rewards [0,0,1]. Compute RLOO advantages and ordinary centered rewards.|奖[0,0,1]，算 RLOO 与普通中心奖。",
+    "answer": "RLOO: [−.5,−.5,1]; centered [−1/3,−1/3,2/3]. Ratio G/(G−1)=1.5. G=1 has no other samples; reject or use a separate declared baseline.|RLOO=[−.5,−.5,1]；中心[−1/3,−1/3,2/3]，倍1.5。G1无他样，拒或另定义基线。",
+    "extension": "Freeze a Bernoulli policy and enumerate exact expected gradient. Compare REINFORCE, group mean and LOO at equal rollouts over many seeds; report bias and variance, including correlated-group failure. Then separately train policies and compare returns; do not conflate normalization with full algorithms.|冻结 Bernoulli 枚举真期望梯度，等 rollout 多种子比 REINFORCE/组均/LOO，报偏方差含相关失效。再独立训练比较回报，归一非完整算法。"
+  },
+  {
+    "id": "73-reward-audit",
+    "concept": "A reward is a proxy for desired behavior. Optimizing it can exploit shortcuts such as verbosity or formatting without improving task correctness. Audit independent outcome labels and inspect reward/quality disagreement. Reward models can inherit data biases; optimizing one verifier is not evidence of general quality.|Reward 是目标代理，优化可利用冗长/格式捷径不提高正确。独立终态标签审计，查奖质分歧；奖励模型继承数据偏差，优化一验证器非泛质量。",
+    "question": "Candidate A reward10 but wrong; B reward6 but correct. Best-of-N by reward chooses A. What did optimization improve?|A奖10却错、B奖6却对，按奖 Best-of-N 选 A，优化改善什么？",
+    "answer": "Proxy score only, not actual correctness. Measure reward and independent task success jointly, stratify length/format and false-positive reward cases. A verifier trained on the same shortcut may share error.|只代理分非真正确。联合量奖/独立成功，分层长度格式及高奖错；同捷径训练验证器可共享错误。",
+    "extension": "Create synthetic paired answers varying content and length independently. Compare reward rank and true labels, add adversarial-but-benign formatting cases. Report reward–quality correlations, high-reward false positives and selection regret; freeze independent verifier and holdout. Mitigate via better labels/constraints, not merely larger reward.|合成成对回答独立改内容长度，比奖排序真标签，加无害格式捷径。报奖质相关、高奖错、选择 Regret，冻结独立验证/留出。改标注约束非只增奖。"
+  },
+  {
+    "id": "74-ucb",
+    "concept": "A bandit balances exploitation of known high reward and exploration of uncertain actions. UCB adds an exploration bonus to sample mean, typically proportional to sqrt(log(total pulls)/arm pulls). Initialize unvisited arms explicitly. Guarantees depend on bounded stationary independent rewards and the specific UCB variant.|Bandit 平衡利用已知高奖与探索不确定动作。UCB 均值加探索项 ~sqrt(log总拉/臂拉)；未访问显式初始化。保证依有界平稳独立奖及变体。",
+    "question": "Total100, A mean.8,n90; B mean.6,n10. Bonus sqrt(2ln100/n). Which index larger?|总100，A均.8,n90；B均.6,n10，bonus sqrt(2ln100/n)。谁大？",
+    "answer": "A≈.8+.320=1.120; B≈.6+.960=1.560, select B despite lower mean. Bonus rewards uncertainty. Recompute after observation; nonstationarity may need windows or decay.|A≈1.120、B≈1.560，选 B 尽管均低。Bonus 奖不确定，观察后重算；非平稳需窗口/衰减。",
+    "extension": "Simulate Bernoulli arms with known rates, compare random, ε-greedy and UCB at equal pulls over seeds. Report cumulative regret, reward and arm counts; test initial unvisited arms and shifting probabilities. Do not apply stationary regret guarantees to drifting workload without qualification.|模拟已知率 Bernoulli，等 pulls 多种子比随机/ε/UCB，报累 Regret、奖、臂数；测未访和变率。漂移负载不无条件套平稳保证。"
+  },
+  {
+    "id": "75-self-consistency",
+    "concept": "Self-consistency samples several reasoning outputs and aggregates normalized final answers, often by majority vote. It exploits disagreement when correct solutions appear consistently, but correlated mistakes or answer-normalization errors reduce benefit. It consumes additional generation and does not verify evidence.|Self-consistency 采多个推理回答聚合规范最终答案，常多数投票。正确稳定出现时利用分歧，但相关错及归一错误减益；增加生成，不验证证据。",
+    "question": "Five independent binary answers each correct with p=.6. Probability majority correct?|五独立二元答正确 p=.6，多数正确概率？",
+    "answer": "Σ_{j=3..5} C(5,j).6^j.4^(5−j)=.68256. If all answers share a perfectly correlated error, majority correct remains .6. With multiclass answers, plurality differs from binary majority.|Σ j3..5 二项=.68256。若完全相关错，多数仍.6。多类时相对多数不同二元绝对多数。",
+    "extension": "Freeze candidate pools and answer normalizer; compare first, plurality, verifier and oracle at matched samples. Sweep sample count and correlation using latent error model, report accuracy, ties, tokens and uncertainty. Do not expose private reasoning as a requirement; evaluate final answers and evidence.|冻结候选及答案规范，比首选/相对多数/验证/Oracle 等样。潜错扫样本相关，报准确平局 token 不确定。不要求暴露私推理，评价最终答案及证据。"
+  }
+]
