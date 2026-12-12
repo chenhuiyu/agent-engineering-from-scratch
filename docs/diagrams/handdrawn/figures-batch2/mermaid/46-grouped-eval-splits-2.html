@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-eval-splits-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 46-grouped-eval-splits-2 — generated from docs/diagrams/mermaid/46-grouped-eval-splits-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Ticket A: 3 paraphrase variants", "label_zh": "Ticket A: 3 paraphrase variants"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Same group_id", "label_zh": "Same group_id"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "All three land in one split, even shuffled", "label_zh": "All three land in one split, even shuffled"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "New ticket B", "label_zh": "New ticket B"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Hash assigns B independently", "label_zh": "Hash assigns B independently"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Existing groups do not move", "label_zh": "Existing groups do not move"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Validation and test stay independent", "label_zh": "Validation and test stay independent"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "46-grouped-eval-splits-2", "title": {"en": "Worked example: ticket A's three variants stay together"}, "desc": {"en": "Flowchart: Ticket A: 3 paraphrase variants to Validation and test stay independent (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-eval-splits-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>46-grouped-eval-splits-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 46-grouped-eval-splits-1 — generated from docs/diagrams/mermaid/46-grouped-eval-splits-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Rows: (group_id, item)", "label_zh": "Rows: (group_id, item)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Hash: SHA-256(seed, group_id)", "label_zh": "Hash: SHA-256(seed, group_id)"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Deterministic assignment", "label_zh": "Deterministic assignment"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "All rows of a group share one split", "label_zh": "All rows of a group share one split"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Train and test, order preserved", "label_zh": "Train and test, order preserved"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Balances groups only in expectation", "label_zh": "Balances groups only in expectation"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Temporal drift", "label_zh": "Temporal drift"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Hold out later groups chronologically", "label_zh": "Hold out later groups chronologically"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "46-grouped-eval-splits-1", "title": {"en": "Split by group, not by row"}, "desc": {"en": "Flowchart: Rows: (group_id, item) to Hold out later groups chronologically (8 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('46-grouped-eval-splits-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
