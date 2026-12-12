@@ -79,7 +79,8 @@ First, **tokens are not words**. `"unbelievable!"` becomes five tokens, and `"A1
 
 Second, **the same characters cost different amounts in different languages**. Measured with GPT-2, an English sentence of 66 characters takes 15 tokens, while a Chinese sentence of 33 characters takes 63 tokens — roughly 0.23 tokens per English character against 1.9 tokens per Chinese character. A 14-character Chinese sentence, "你好，请问我的订单到哪里了？", takes 31 tokens. Any budget that counts characters is mispricing Chinese text by nearly an order of magnitude. Count tokens with the actual tokenizer, or do not count at all.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw the word "unbelievable!" being snipped by scissors into five little pieces labeled un, bel, iev, able, !, next to a short Chinese sentence being snipped into a long pile of many tiny pieces, with a price tag on each pile showing how many tokens it costs. The picture should read like cutting paper into pieces, not a tokenizer diagram.]
+![Scissors cutting "unbelievable!" into five pieces and a Chinese sentence into 31 tiny pieces](../../docs/diagrams/textbook/04-tokenizer-scissors.svg)
+**Figure 4.1.** Tokenization cuts text into pieces, and the price is per piece, not per character. "unbelievable!" costs 5 GPT-2 tokens; the 14-character Chinese sentence costs 31, because GPT-2 cuts each Chinese character into about 2–3 byte-level tokens. Counts measured with the GPT-2 tokenizer.
 
 Third, **the JSON wrapper costs tokens too**. The message `{"role":"user","content":"Where is my order?"}` is 13 tokens, of which only 5 are the question itself. The other 8 are structure: braces, quotes, field names, punctuation. Structured output is not free, and its cost grows with the schema.
 
@@ -221,7 +222,8 @@ Consider the four layers of correctness. Each layer asks a different question, a
 | Semantics | Correct task interpretation? | Shipping classified as billing | Labeled evaluation |
 | Authority | Is the action permitted? | Refund without approval | Authorization, separately |
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw four stacked sieves or strainers labeled Syntax, Schema, Semantics, Authority, with a little JSON ball dropping through the top two sieves but getting caught in the third one, and a hand holding a key next to the fourth. The picture should read like a filter that catches different things at different levels, not a flowchart.]
+![Four stacked sieves with a JSON ball caught in the third and a key beside the fourth](../../docs/diagrams/textbook/04-validation-sieves.svg)
+**Figure 4.2.** Four layers of correctness, each catching its own failure: syntax and schema are checked by the decoder and the validator, semantics needs labeled evaluation, and authority needs a separate permission check — the key. A ball that passes the first two sieves can still be caught by the third.
 
 Read the last column as a list of evidence. The decoder proves syntax. The validator proves schema. Nothing in this chapter proves semantics — that needs labeled data, an independent judge, and a measured accuracy. And nothing in this chapter proves authority — that needs a permission check against the actor, the action, and the current state. **Each layer's evidence comes from outside the layer.** A validator cannot prove semantics by reading the JSON more carefully, and a confidence number cannot prove authority by being larger.
 
@@ -271,7 +273,8 @@ Measured on logits $[2, 1, 0]$:
 
 At $T = 0.5$, the top token holds 86.7% of the probability. At $T = 2.0$, it holds 50.6%, and the bottom token has risen from 1.6% to 18.6%. The extremes confirm the shape: at $T = 0.1$, the distribution is $[1.0, 0.0, 0.0]$ to three decimals — nearly deterministic — and at $T = 10$, it is $[0.3672, 0.3322, 0.3006]$ — nearly uniform over three candidates. Temperature is a knob on concentration, not on correctness. A low temperature does not guarantee factual accuracy; it may consistently reproduce the same mistake.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three bar charts side by side for the same three tokens, labeled cold, warm, and hot: in the cold one the first bar towers over the others, in the warm one the bars are closer, and in the hot one the three bars are almost level, like ice melting into a flat puddle. The picture should read like ice melting as it gets hotter, not a statistics chart.]
+![Three bar charts for the same three tokens at cold, warm, and hot temperatures, melting flat](../../docs/diagrams/textbook/04-temperature-bars.svg)
+**Figure 4.3.** The same three tokens (logits [2, 1, 0]) at T = 0.5, 1.0, 2.0. The top token falls from 86.7% to 66.5% to 50.6% as the bars melt flat. Values computed analytically from the softmax formula in Section 8, not measured from a live model.
 
 For the deep dive's two-logit example, logits $[2, 0]$ give a first-token probability of 0.881 at $T = 1$ and 0.731 at $T = 2$ — measured as $0.8807970779778823$ and $0.7310585786300049$. The same pair of numbers, the same formula, the same direction: hotter means flatter.
 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-validation-sieves — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 04-validation-sieves: four stacked sieves. A JSON ball drops through
+// Syntax and Schema, gets caught in Semantics; Authority needs a key.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-validation-sieves:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '四层筛子，四种不同的拦截。', 30));
+    b.push(D.T(70, 150, '每层拦住自己的错。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four layers, four different catches.', 30));
+    b.push(D.T(70, 150, 'Each layer catches its own failure.', 44, { weight: 700, fatten: true }));
+  }
+  const layers = zh
+    ? ['1 · 语法', '2 · 模式', '3 · 语义', '4 · 权限']
+    : ['1 · Syntax', '2 · Schema', '3 · Semantics', '4 · Authority'];
+  const tops = [235, 405, 575, 745];
+  for (let i = 0; i < 4; i++) {
+    const y = tops[i];
+    // Trapezoid sieve: wide top, narrow bottom.
+    const d = `M 250 ${y} L 730 ${y} L 640 ${y + 90} L 340 ${y + 90} Z`;
+    b.push(D.path(d, { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    // Mesh lines.
+    b.push(D.path(D.wline(R, 280, y + 30, 700, y + 30, 1.5), { stroke: D.INK, sw: 5 }));
+    b.push(D.path(D.wline(R, 310, y + 60, 670, y + 60, 1.5), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(60, y + 55, layers[i], 28, { weight: 700 }));
+  }
+  // JSON ball dropping through the top two sieves, caught in the third.
+  const ball = (cx, cy) => {
+    b.push(D.path(D.wcircle(R, cx, cy, 30, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(cx, cy + 10, '{}', 26, { weight: 700, anchor: 'middle' }));
+  };
+  ball(490, 195);
+  ball(490, 368);
+  ball(490, 622);
+  b.push(D.T(755, 640, zh ? '拦住了！' : 'caught!', 28, { weight: 700, fill: D.FAILURE }));
+  // Key next to the Authority sieve.
+  b.push(D.path(D.wcircle(R, 775, 775, 20, 2.0), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, 795, 775, 850, 775, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, 825, 775, 825, 800, 1.5), { stroke: D.BUDGET, sw: 6 }));
+  b.push(D.path(D.wline(R, 843, 775, 843, 795, 1.5), { stroke: D.BUDGET, sw: 6 }));
+  b.push(D.T(810, 835, zh ? '钥匙' : 'key', 24, { anchor: 'middle', fill: D.BUDGET }));
+  if (zh) {
+    b.push(D.T(70, 1050, '每层都需要自己的证据。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1050, 'Each layer needs its own proof.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '每层拦住自己的错' : 'Each layer catches its own failure';
+  const desc = zh
+    ? 'JSON 小球漏过语法和模式两层筛子，却被语义层拦住；权限层旁边是一把钥匙——权限需要单独的授权检查，不是更大的数字。'
+    : 'A JSON ball drops through the Syntax and Schema sieves but is caught in Semantics; the Authority sieve needs a key — a separate permission check, not a bigger number.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

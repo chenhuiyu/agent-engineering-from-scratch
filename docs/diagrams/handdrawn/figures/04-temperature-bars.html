@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-temperature-bars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 04-temperature-bars: same three tokens at T = 0.5, 1.0, 2.0.
+// Measured probabilities: [0.867, 0.117, 0.016], [0.665, 0.245, 0.090],
+// [0.506, 0.307, 0.186]. Cold towers, warm closes up, hot melts flat.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-temperature-bars:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '同样的 logits，三种温度。', 30));
+    b.push(D.T(70, 150, '越热，柱子化得越平。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same logits, three temperatures.', 30));
+    b.push(D.T(70, 150, 'Hotter melts the bars flat.', 44, { weight: 700, fatten: true }));
+  }
+  const base = 820;
+  const scale = 380; // 1.0 probability = 380 px.
+  const groups = zh
+    ? [['冷', 'T = 0.5', [0.867, 0.117, 0.016]], ['温', 'T = 1.0', [0.665, 0.245, 0.090]], ['热', 'T = 2.0', [0.506, 0.307, 0.186]]]
+    : [['cold', 'T = 0.5', [0.867, 0.117, 0.016]], ['warm', 'T = 1.0', [0.665, 0.245, 0.090]], ['hot', 'T = 2.0', [0.506, 0.307, 0.186]]];
+  const starts = [95, 365, 635];
+  const labels = ['A', 'B', 'C'];
+  for (let g = 0; g < 3; g++) {
+    const [name, t, probs] = groups[g];
+    const x0 = starts[g];
+    const cx = x0 + 92;
+    b.push(D.T(cx, 268, name, 32, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(cx, 306, t, 26, { anchor: 'middle', fill: D.MUTED }));
+    for (let i = 0; i < 3; i++) {
+      const h = Math.max(probs[i] * scale, 14);
+      const x = x0 + i * 65;
+      b.push(D.path(D.wrect(R, x, base - h, 55, h, 8, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+      b.push(D.T(x + 27, base - h - 14, (probs[i] * 100).toFixed(1) + '%', 22, { anchor: 'middle' }));
+      b.push(D.T(x + 27, base + 38, labels[i], 27, { weight: 700, anchor: 'middle' }));
+    }
+  }
+  // Baseline.
+  b.push(D.path(D.wline(R, 70, base, 830, base, 2.0), { stroke: D.INK, sw: 7 }));
+  // Ice cube over the cold group, melting puddle under the hot group.
+  b.push(D.cube(R, 187, 205, 28, D.TOOL, 7));
+  b.push(`<ellipse cx="727" cy="892" rx="95" ry="20" fill="#DCE9FF" stroke="${D.INK}" stroke-width="6"/>`);
+  b.push(D.T(727, 950, zh ? '化成一滩水' : 'melted flat', 24, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 1030, '温度只会摊平，不会纠错。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1030, 'Temperature flattens; it does not correct.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '越热，柱子化得越平' : 'Hotter melts the bars flat';
+  const desc = zh
+    ? '同一个三个 token 在 T = 0.5、1.0、2.0 下的概率：冷时首位占 86.7%，温时 66.5%，热时只剩 50.6%，三根柱子几乎一样高。温度调的是集中程度，不是正确性。'
+    : 'The same three tokens at T = 0.5, 1.0, 2.0: the top token holds 86.7%, then 66.5%, then 50.6% as the bars melt flat. Temperature is a knob on concentration, not on correctness.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -511,5 +511,10 @@
     "12-handoff-chain",
     "12-token-cost",
     "12-pattern-tree"
+  ],
+  "04-llm-foundations": [
+    "04-tokenizer-scissors",
+    "04-validation-sieves",
+    "04-temperature-bars"
   ]
 }

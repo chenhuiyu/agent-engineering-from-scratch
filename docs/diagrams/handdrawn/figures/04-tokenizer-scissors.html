@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>04-tokenizer-scissors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 04-tokenizer-scissors: tokenization is cutting text into pieces; the same
+// meaning costs 5 tokens in English and 31 tokens in Chinese (measured with GPT-2,
+// verified with tiktoken's gpt2 encoding: "unbelievable!" -> 5 tokens, the 14-character
+// Chinese sentence -> 31 tokens). GPT-2 cuts each Chinese character into ~2-3 byte-level
+// tokens, so the Chinese pile is drawn as 31 small blank pieces — one per token, NOT
+// one per character. Do not "fix" the pile back to 14 pieces.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('04-tokenizer-scissors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, 'token 不是单词。', 30));
+    b.push(D.T(70, 150, '剪成碎片，按堆计价。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Tokens are not words.', 30));
+    b.push(D.T(70, 150, 'Cut into pieces, priced by the pile.', 44, { weight: 700, fatten: true }));
+  }
+  const scissors = (cx, cy) => {
+    b.push(D.path(D.wcircle(R, cx - 22, cy - 18, 16, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wcircle(R, cx + 22, cy - 18, 16, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx - 12, cy - 4, cx + 42, cy + 52, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 12, cy - 4, cx - 42, cy + 52, 1.5), { stroke: D.INK, sw: 7 }));
+  };
+  const tag = (x, y, w, label) => {
+    b.push(D.path(D.wrect(R, x, y, w, 80, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+    b.push(D.path(D.wcircle(R, x + 26, y + 40, 9, 1.5), { stroke: D.BUDGET, sw: 6 }));
+    b.push(D.T(x + w / 2 + 12, y + 53, label, 32, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  };
+  // Left: English "unbelievable!" -> 5 pieces.
+  b.push(D.T(70, 222, zh ? '英文' : 'English', 24, { fill: D.MUTED }));
+  b.push(D.T(70, 272, 'unbelievable!', 40, { weight: 700 }));
+  scissors(245, 330);
+  const pieces = [['un', 60], ['bel', 60], ['iev', 60], ['able', 90], ['!', 40]];
+  let px = 70;
+  for (const [t, w] of pieces) {
+    b.push(D.path(D.wrect(R, px, 470, w, 70, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(px + w / 2, 518, t, 30, { weight: 700, anchor: 'middle' }));
+    px += w + 10;
+  }
+  tag(120, 610, 220, zh ? '5 个 token' : '5 tokens');
+  // Right: Chinese sentence -> a pile of many tiny pieces, 31 tokens.
+  b.push(D.T(470, 222, zh ? '中文' : 'Chinese', 24, { fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(470, 272, '你好，请问我的', 30, { weight: 700 }));
+    b.push(D.T(470, 312, '订单到哪里了？', 30, { weight: 700 }));
+  } else {
+    b.push(D.T(470, 272, '你好，请问我的', 30, { weight: 700 }));
+    b.push(D.T(470, 312, '订单到哪里了？', 30, { weight: 700 }));
+  }
+  scissors(650, 360);
+  // 31 pieces: GPT-2 splits each of the 14 Chinese characters into ~2-3 byte-level
+  // tokens, so the pile has 31 pieces (7 per row x 4 rows + 3), one per token.
+  // Pieces are blank on purpose: a token here is a byte fragment, not a character.
+  for (let i = 0; i < 31; i++) {
+    const cx = 470 + (i % 7) * 56;
+    const cy = 440 + Math.floor(i / 7) * 56;
+    b.push(D.path(D.wrect(R, cx, cy, 46, 46, 8, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 6 }));
+  }
+  tag(520, 760, 240, zh ? '31 个 token' : '31 tokens');
+  b.push(D.T(640, 905, zh ? '14 个汉字 → 31 个字节级碎片' : '14 characters → 31 byte-level pieces', 22, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 1010, '意思一样，价格不同。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'Same meaning, different price.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '剪成碎片，按堆计价' : 'Cut into pieces, priced by the pile';
+  const desc = zh
+    ? '英文 unbelievable! 被剪成 5 个 token；14 个汉字的中文句子被剪成 31 个碎片，要 31 个 token——GPT-2 把每个汉字切成约 2–3 个字节级 token，所以碎片数多于汉字数。按字符数算成本会严重低估中文。'
+    : '"unbelievable!" snips into 5 tokens; a 14-character Chinese sentence snips into a pile of 31 tiny pieces costing 31 tokens — GPT-2 cuts each Chinese character into about 2–3 byte-level tokens, so there are more pieces than characters. Counting characters misprices Chinese text badly.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
