@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-http-pagination-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 02-http-pagination-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "02-http-pagination-3", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Offset pagination", "label_zh": "01  偏移分页", "shape": "rect", "role": "t", "sub": null}, {"id": "B", "label_en": "02  Jump to a page", "label_zh": "02  可跳指定页", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  Writes shift positions", "label_zh": "03  写入改变位置", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Duplicates or gaps", "label_zh": "04  重复或漏读", "shape": "rect", "role": "r", "sub": null}, {"id": "E", "label_en": "05  Cursor pagination", "label_zh": "05  游标分页", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Opaque token", "label_zh": "06  不透明游标", "shape": "rect", "role": "s", "sub": null}, {"id": "G", "label_en": "07  Order contract, not snapshot", "label_zh": "07  顺序契约非快照", "shape": "rect", "role": "b", "sub": null}, {"id": "H", "label_en": "08  Follow continuation", "label_zh": "08  沿续读凭证推进", "shape": "rect", "role": "b", "sub": null}, {"id": "I", "label_en": "09  Client rule", "label_zh": "09  客户端规则", "shape": "rect", "role": "s", "sub": null}, {"id": "J", "label_en": "10  Empty page may continue", "label_zh": "10  空页可能继续", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "I", "b": "J", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Offset versus cursor pagination", "zh-CN": "Offset 与 Cursor 对比"}, "desc": {"en": "Redesigned diagram: Offset pagination → Jump to a page → Writes shift positions → Duplicates or gaps → Cursor pagination → Opaque token → Order contract, not snapshot → Follow continuation → Client rule → Empty page may continue.", "zh-CN": "重绘示意图：偏移分页 → 可跳指定页 → 写入改变位置 → 重复或漏读 → 游标分页 → 不透明游标 → 顺序契约非快照 → 沿续读凭证推进 → 客户端规则 → 空页可能继续。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-http-pagination-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

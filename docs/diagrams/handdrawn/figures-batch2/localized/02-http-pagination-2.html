@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-http-pagination-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 02-http-pagination-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "02-http-pagination-2", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  HTTP response", "label_zh": "01  HTTP 响应", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Status code", "label_zh": "02  状态码", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  401: authenticate", "label_zh": "03  401：认证", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  403: forbidden", "label_zh": "04  403：禁止", "shape": "rect", "role": "r", "sub": null}, {"id": "E", "label_en": "05  429: retry hint", "label_zh": "05  429：限流提示", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  5xx: transient policy", "label_zh": "06  5xx：瞬态策略", "shape": "rect", "role": "b", "sub": null}, {"id": "G", "label_en": "07  2xx: read body", "label_zh": "07  2xx：读取响应", "shape": "rect", "role": "g", "sub": null}, {"id": "H", "label_en": "08  Bounded backoff", "label_zh": "08  有界退避", "shape": "rect", "role": "t", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "HTTP status and recovery decisions", "zh-CN": "HTTP 状态码与处理策略"}, "desc": {"en": "Redesigned diagram: HTTP response → Status code → 401: authenticate → 403: forbidden → 429: retry hint → 5xx: transient policy → 2xx: read body → Bounded backoff.", "zh-CN": "重绘示意图：HTTP 响应 → 状态码 → 401：认证 → 403：禁止 → 429：限流提示 → 5xx：瞬态策略 → 2xx：读取响应 → 有界退避。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-http-pagination-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

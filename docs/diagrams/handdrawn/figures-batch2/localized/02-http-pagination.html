@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-http-pagination — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 02-http-pagination — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "02-http-pagination", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Fetch page", "label_zh": "01  获取一页", "shape": "rect", "role": "t", "sub": null}, {"id": "B", "label_en": "02  Read records and cursor", "label_zh": "02  读取记录和游标", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  Continuation present?", "label_zh": "03  有续读游标？", "shape": "rect", "role": "b", "sub": null}, {"id": "D", "label_en": "04  Done", "label_zh": "04  完成", "shape": "rect", "role": "g", "sub": null}, {"id": "E", "label_en": "05  Cursor already seen?", "label_zh": "05  游标是否重复？", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Stop: cursor cycle", "label_zh": "06  停止：游标环", "shape": "rect", "role": "r", "sub": null}, {"id": "G", "label_en": "07  Dedupe and continue", "label_zh": "07  去重并继续", "shape": "rect", "role": "t", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "E", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "A", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Cursor control flow", "zh-CN": "游标分页控制流程"}, "desc": {"en": "Redesigned diagram: Fetch page → Read records and cursor → Continuation present? → Done → Cursor already seen? → Stop: cursor cycle → Dedupe and continue.", "zh-CN": "重绘示意图：获取一页 → 读取记录和游标 → 有续读游标？ → 完成 → 游标是否重复？ → 停止：游标环 → 去重并继续。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-http-pagination');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
