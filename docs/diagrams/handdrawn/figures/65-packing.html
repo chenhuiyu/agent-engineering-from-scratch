@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>65-packing — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 65-packing (§6): four a's pack at most two merges (1-2 and 3-4);
+// a merge covering 2-3 would reuse a tile and is forbidden.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('65-packing:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 840;
+  const ACC = D.TOOL; // muted blue accent
+  const TY = 290, TS = 140;
+  const tx = [80, 280, 480, 680];
+
+  function bracketUnder(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y - 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y - 14, 1.5), { stroke: color, sw: 7 });
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '像拼积木一样排合并', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '四个 a，最多两次合并：⌊4 / 2⌋ = 2。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Pack the merges like a puzzle', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, "Four a's, at most two merges — ⌊4 / 2⌋ = 2.", 26));
+  }
+  // four a tiles
+  for (let i = 0; i < 4; i++) {
+    b.push(D.path(D.wrect(R, tx[i], TY, TS, TS, 14, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(tx[i] + TS / 2, TY + 96, 'a', 64, { weight: 700, anchor: 'middle' }));
+  }
+  // two good brackets: 1-2 and 3-4
+  b.push(bracketUnder(tx[0], tx[1] + TS, 470, ACC));
+  b.push(D.T(250, 520, zh ? '一次合并' : 'one merge', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(bracketUnder(tx[2], tx[3] + TS, 470, ACC));
+  b.push(D.T(650, 520, zh ? '一次合并' : 'one merge', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  // crossed-out bracket over 2-3
+  b.push(bracketUnder(tx[1], tx[2] + TS, 580, ACC));
+  b.push(D.crossMark(R, 450, 580, 110, ACC, 10));
+  b.push(D.T(450, 668, zh ? '重叠，不行' : 'overlap — not allowed', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 748, '两次合并不能共用一个方块。', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 793, '从左往右贪心，排得最多。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 748, 'No two merges may share a tile.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 793, 'Greedy left-to-right packs the most.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '像拼积木一样排合并' : 'Pack the merges like a puzzle';
+  const desc = zh
+    ? '四个 a 最多排两次合并：第 1–2 位和第 3–4 位。盖住第 2–3 位的合并会重用方块，不允许。'
+    : 'Four a\'s pack at most two merges: positions 1-2 and 3-4. A merge covering 2-3 would reuse a tile and is forbidden.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

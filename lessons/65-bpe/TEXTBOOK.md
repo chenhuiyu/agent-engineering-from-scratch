@@ -67,7 +67,8 @@ Now the case that trips people up. Take the corpus `{("a", "a", "a"): 1}`: one w
 
 But the merge produces `("aa", "a")`, not `("aaa",)`. Here is why. The scan moves left to right: at position $0$ it sees the pair `("a", "a")`, merges it into `"aa"`, and advances by two positions, landing on position $2$. The symbol at position $2$ is the last `a`, and there is nothing after it to pair with, so it stays as `"a"`. The two occurrences of the pair overlap — they share the middle `a` — and one `a` cannot be merged twice in the same pass. The pair count said $2$; the number of merges performed is $1$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted red accent and big bold labels. Draw three letter a tiles in a row; circle the first two with a bracket labelled merge, and draw a big X over a second bracket that tries to circle the last two, with the middle a marked as already used. The picture should read like one tile cannot be spent twice, not a chart.]
+![Three a tiles: the first two merge, the second pair is blocked](../../docs/diagrams/textbook/65-overlap-merge.svg)
+**Figure 65.1.** In (a, a, a) the pair (a, a) occurs twice, but the middle a is spent by the first merge, so only one merge happens.
 
 That gap between the count and the merges is the most important detail in this chapter. The count measures how often the pair occurs; the merge measures how often it can be replaced without overlapping. For a pair like `("a", "b")` in `("a", "b", "a", "b")`, the occurrences do not overlap, so both merge: the word becomes `("ab", "ab")`. For `("a", "a")` in `("a", "a", "a")`, they do overlap, so only one merges. Section 6 derives the general rule.
 
@@ -180,7 +181,8 @@ Why is the greedy choice optimal? Because taking the leftmost available occurren
 
 There is a second consequence worth stating plainly. The number of merges in a word is at most $\lfloor k / 2 \rfloor$, where $k$ is the word length and $\lfloor \cdot \rfloor$ is the floor function, the greatest integer less than or equal to its argument. A word of length $3$ merges at most once; a word of length $4$ at most twice. The pair count has no such bound: in `("a", "a", "a", "a")`, the pair `("a", "a")` occurs $3$ times, but at most $2$ merges happen. The count and the merge count diverge exactly when occurrences overlap, and the divergence grows with repetition — which is why the most repetitive words in a corpus are the ones where the distinction matters most.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted blue accent and big bold labels. Draw a row of four letter a tiles; draw two brackets underneath, one covering tiles 1-2 and one covering tiles 3-4, each labelled one merge, and show a crossed-out bracket trying to cover tiles 2-3. The picture should read like a packing puzzle, not a chart.]
+![Four a tiles packed into two merges; a merge over tiles 2-3 is forbidden](../../docs/diagrams/textbook/65-packing.svg)
+**Figure 65.2.** Four a's pack at most two merges: positions 1–2 and 3–4. A merge covering 2–3 would reuse a tile and is forbidden.
 
 One more consequence deserves a line of its own. The merge is deterministic given the winning pair: the same word always merges the same way, because the scan always moves left to right and always jumps two after a merge. There is no choice to make during the scan, and therefore no randomness to control. The only choices in a merge step are which pair wins — decided by the count and the tie-break — and the scan itself is forced. That determinism is what makes the vocabulary reproducible, and reproducibility is what makes the encoder's replay possible.
 
@@ -220,7 +222,8 @@ Work it out for numbers you can feel. Take a corpus with $P = 1{,}000{,}000$ pai
 
 There is a second cost, paid at encoding time rather than training time. Encoding a word of length $k$ with a merge list of $M$ merges costs at most $M$ passes over the word in the naive replay — one pass per merge — which is $O(M \times k)$ operations. For $M = 10{,}000$ merges and a word of $k = 20$ characters, that is $200{,}000$ operations per word, which is far too slow for a tokenizer that runs on every word of every input. Production encoders avoid this by applying merges in a single pass driven by a priority queue, or by caching the tokenization of frequent words: the first time a word is seen it is tokenized slowly, and every later occurrence is a dictionary lookup. The cache is the reason a tokenizer can be fast in practice while its worst-case analysis looks slow — most text is made of words the tokenizer has already seen.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted green accent and big bold labels. Draw a tall stack of papers labelled rescan every step next to a short stack labelled update only the changed words, with a big arrow showing the same merge list coming out of both. The picture should read like doing less work for the same result, not a chart.]
+![A tall stack rescanned every step and a short stack updated only where changed, both yielding the same merge list](../../docs/diagrams/textbook/65-rescan.svg)
+**Figure 65.3.** Rescanning the whole corpus every step and updating only the changed words produce the identical merge list; the second just does less work.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-step cost, repeated across merges and a corpus, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — incremental counts instead of rescans, a cache instead of a replay. That is what tokenizer engineering is.
 

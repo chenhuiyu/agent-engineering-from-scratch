@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>65-overlap-merge — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 65-overlap-merge (§5): in (a, a, a) the pair (a, a) occurs twice,
+// but the middle a is spent by the first merge, so only one merge happens.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('65-overlap-merge:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 770;
+  const ACC = D.FAILURE; // muted red accent
+  const TY = 300, TS = 150;
+  const tx = [130, 375, 620];
+
+  function bracketUnder(x1, x2, y, color) {
+    return D.path(D.wline(R, x1, y - 14, x1, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x1, y, x2, y, 1.5), { stroke: color, sw: 7 })
+      + D.path(D.wline(R, x2, y, x2, y - 14, 1.5), { stroke: color, sw: 7 });
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '一个方块不能花两次', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '这对 (a, a) 出现两次，但只合并一次。', 26));
+  } else {
+    b.push(D.T(70, 80, 'One tile cannot be spent twice', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'The pair (a, a) occurs twice — but only one merge happens.', 26));
+  }
+  // "already used" over the middle tile
+  b.push(D.T(450, 232, zh ? '已被使用' : 'already used', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(D.arrow(R, 450, 246, 450, 292, { color: ACC, sw: 7, head: 18, amp: 1.2 }));
+  // three a tiles
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, tx[i], TY, TS, TS, 14, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(tx[i] + TS / 2, TY + 96, 'a', 64, { weight: 700, anchor: 'middle' }));
+  }
+  // merge bracket under tiles 1-2
+  b.push(bracketUnder(tx[0], tx[1] + TS, 480, ACC));
+  b.push(D.T(327, 530, zh ? '合并' : 'merge', 34, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  // second bracket under tiles 2-3, crossed out
+  b.push(bracketUnder(tx[1], tx[2] + TS, 570, ACC));
+  b.push(D.crossMark(R, 572, 570, 110, ACC, 10));
+  b.push(D.T(572, 668, zh ? '不行' : 'blocked', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 738, '这对出现两次，合并只出现一次。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 738, 'The pair count says 2. The merge count says 1.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个方块不能花两次' : 'One tile cannot be spent twice';
+  const desc = zh
+    ? '在 (a, a, a) 里，(a, a) 出现两次，但中间的 a 已被第一次合并用掉，所以只合并一次。'
+    : 'In (a, a, a) the pair (a, a) occurs twice, but the middle a is spent by the first merge, so only one merge happens.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

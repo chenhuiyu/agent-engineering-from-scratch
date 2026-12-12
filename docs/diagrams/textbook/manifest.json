@@ -408,5 +408,10 @@
     "64-renormalize",
     "64-guardrail",
     "64-scan-vs-trie"
+  ],
+  "65-bpe": [
+    "65-overlap-merge",
+    "65-packing",
+    "65-rescan"
   ]
 }

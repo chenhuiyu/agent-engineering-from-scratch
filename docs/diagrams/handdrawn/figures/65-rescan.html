@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>65-rescan — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 65-rescan (§9): rescanning the whole corpus every step and updating
+// only the changed words produce the identical merge list.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('65-rescan:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  const ACC = D.SUCCESS; // muted green accent
+
+  function stack(x, sheets) {
+    // sheets drawn bottom-first so the top sheet stays on top
+    for (let i = 0; i < sheets; i++) {
+      const y = 360 - i * 16;
+      b.push(D.path(D.wrect(R, x, y, 220, 46, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    }
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '同样的合并列表，更少的工作', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '朴素的训练器每步都重扫，增量的不重扫。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Same merge list, less work', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Naive rescans everything.', 26));
+  }
+  // tall stack (left) vs short stack (right)
+  stack(110, 8);
+  stack(570, 3);
+  if (zh) {
+    b.push(D.T(220, 470, '每步都重扫描', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(220, 510, 'M × P 次配对访问', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(680, 470, '只更新变了的词', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(680, 510, '只动受影响的词', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(220, 470, 'rescan every step', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(220, 510, 'M × P pair visits', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(680, 470, 'update only the changed words', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(680, 510, 'only affected words', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // converging arrows into one merge list
+  b.push(D.arrow(R, 220, 545, 385, 640, { color: ACC, sw: 8, head: 26, amp: 1.5 }));
+  b.push(D.arrow(R, 680, 545, 515, 640, { color: ACC, sw: 8, head: 26, amp: 1.5 }));
+  b.push(D.path(D.wrect(R, 330, 650, 240, 140, 12, 2.0), { stroke: ACC, sw: 8 }));
+  b.push(D.T(450, 700, zh ? '同一张合并列表' : 'same merge list', 26, { weight: 700, fill: ACC, anchor: 'middle' }));
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wline(R, 360, 722 + i * 18, 540, 722 + i * 18, 1.2), { stroke: D.INK, sw: 5 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 868, '改结构，不改力气。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 868, 'Change the structure, not the effort.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '同样的合并列表，更少的工作' : 'Same merge list, less work';
+  const desc = zh
+    ? '每步重扫整个语料和只更新变了的词，得到同一张合并列表；后者只是少做了很多工作。'
+    : 'Rescanning the whole corpus every step and updating only the changed words produce the identical merge list; the second just does less work.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
