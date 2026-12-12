@@ -48,8 +48,8 @@ function build(data){
  grid.forEach((a,i)=>box(gx+i%2*(cw+10),gy+Math.floor(i/2)*(ch+12),cw,ch,a[0],a[1],a[2]));
  save("05-gates",L("Two independent gates","两道独立门槛"),L("Only valid shape and trusted authorization together permit execution.","仅结构和授权同时满足才允许执行。"));
  start(252);
- txt(245,28,L("Unauthorized reads (count)","越权读取次数"),20,C.ink,"start",700);
- const bx=250, by=52, span=605;
+ txt(210,28,L("Unauthorized reads (count)","越权读取次数"),20,C.ink,"start",700);
+ const bx=210, by=52, span=645;
  for(let i=0;i<=1;i++){let x=bx+i*span;line(x,45,x,212,false,C.grid,1);txt(x,240,i,18,C.muted,"middle")}
  for(const [i,k,lab,role] of [[0,"schema_only",L("Schema only","仅结构校验"),"failure"],[1,"scoped",L("Scoped authority","独立权限校验"),"success"]]){
   const y=70+i*75,v=data.tool[k];txt(bx-18,y+31,lab,20,C.ink,"end",600);
