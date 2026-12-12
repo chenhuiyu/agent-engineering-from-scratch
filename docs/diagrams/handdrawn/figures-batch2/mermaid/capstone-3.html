@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>capstone-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// capstone-3 — generated from docs/diagrams/mermaid/capstone-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "P1", "shape": "rect", "sub": null, "label_en": "Project 1: customer support agent baseline<br/>6 automated tests pass", "label_zh": "Project 1: customer support agent baseline<br/>6 automated tests pass"}, {"id": "P2", "shape": "rect", "sub": null, "label_en": "Project 2: knowledge assistant<br/>recall at k plus citation eval", "label_zh": "Project 2: knowledge assistant<br/>recall at k plus citation eval"}, {"id": "P3", "shape": "rect", "sub": null, "label_en": "Project 3: durable research workflow<br/>crash before and after checkpoint, resume", "label_zh": "Project 3: durable research workflow<br/>crash before and after checkpoint, resume"}, {"id": "P4", "shape": "rect", "sub": null, "label_en": "Project 4: production-style agent<br/>SLOs, rollback, threat model", "label_zh": "Project 4: production-style agent<br/>SLOs, rollback, threat model"}, {"id": "P5", "shape": "rect", "sub": null, "label_en": "Projects 5 to 7: memory, eval cascade, voice<br/>compare variants on held-out tasks", "label_zh": "Projects 5 to 7: memory, eval cascade, voice<br/>compare variants on held-out tasks"}, {"id": "P8", "shape": "rect", "sub": null, "label_en": "Project 8: enterprise FDE architecture defense<br/>ADRs, risk register, rollback plan", "label_zh": "Project 8: enterprise FDE architecture defense<br/>ADRs, risk register, rollback plan"}], "edges": [{"a": "P1", "b": "P2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P2", "b": "P3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P3", "b": "P4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P4", "b": "P5", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P5", "b": "P8", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "capstone-3", "title": {"en": "Capstone build order: Projects 1-8"}, "desc": {"en": "Flowchart: Project 1: customer support agent baseline to Project 8: enterprise FDE architecture defense (6 steps, 5 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('capstone-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

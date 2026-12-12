@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>capstone — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// capstone — generated from docs/diagrams/mermaid/capstone.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "U", "label": "User"}, {"id": "R", "label": "Runtime"}, {"id": "M", "label": "Decision function"}, {"id": "T", "label": "Order tool"}], "messages": [{"a": "U", "b": "R", "label": "Where is A100?", "reply": false, "self": false}, {"a": "R", "b": "M", "label": "Question and history", "reply": false, "self": false}, {"a": "M", "b": "R", "label": "lookup_order(A100)", "reply": false, "self": false}, {"a": "R", "b": "T", "label": "Actor + validated arguments", "reply": false, "self": false}, {"a": "T", "b": "R", "label": "Authorized status or generic error", "reply": false, "self": false}, {"a": "R", "b": "M", "label": "Tool result", "reply": false, "self": false}, {"a": "M", "b": "R", "label": "Final answer", "reply": false, "self": false}, {"a": "R", "b": "U", "label": "Answer and trace", "reply": false, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "U", "b": "R", "label": "Where is A100?", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "M", "label": "Question and history", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "M", "b": "R", "label": "lookup_order(A100)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "T", "label": "Actor + validated arguments", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "T", "b": "R", "label": "Authorized status or generic error", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "M", "label": "Tool result", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "M", "b": "R", "label": "Final answer", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "U", "label": "Answer and trace", "reply": false, "self": false}}], "id": "capstone", "title": {"en": "Capstone: a customer support agent"}, "desc": {"en": "Sequence diagram: User, Runtime, Decision function, Order tool exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('capstone');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

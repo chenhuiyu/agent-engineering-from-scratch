@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>capstone-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// capstone-2 — generated from docs/diagrams/mermaid/capstone-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "U", "shape": "rect", "sub": null, "label_en": "User", "label_zh": "User"}, {"id": "R", "shape": "rect", "sub": null, "label_en": "Runtime", "label_zh": "Runtime"}, {"id": "M", "shape": "rect", "sub": null, "label_en": "Decision function: deterministic simulator", "label_zh": "Decision function: deterministic simulator"}, {"id": "T1", "shape": "rect", "sub": null, "label_en": "Order tool: tenant authorization", "label_zh": "Order tool: tenant authorization"}, {"id": "S", "shape": "rect", "sub": null, "label_en": "Synthetic order store: read-only", "label_zh": "Synthetic order store: read-only"}, {"id": "T2", "shape": "rect", "sub": null, "label_en": "Shipping policy tool: Project 1", "label_zh": "Shipping policy tool: Project 1"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Knowledge retrieval and citations: Project 2", "label_zh": "Knowledge retrieval and citations: Project 2"}, {"id": "W", "shape": "rect", "sub": null, "label_en": "Durable workflow and checkpoint: Project 3", "label_zh": "Durable workflow and checkpoint: Project 3"}, {"id": "A", "shape": "rect", "sub": null, "label_en": "Localhost API, rate limits, trace IDs: Project 4", "label_zh": "Localhost API, rate limits, trace IDs: Project 4"}, {"id": "MEM", "shape": "rect", "sub": null, "label_en": "Versioned memory: Project 5", "label_zh": "Versioned memory: Project 5"}, {"id": "EV", "shape": "rect", "sub": null, "label_en": "Eval harness and model cascade: Project 6", "label_zh": "Eval harness and model cascade: Project 6"}, {"id": "V", "shape": "rect", "sub": null, "label_en": "Voice and multimodal: Project 7", "label_zh": "Voice and multimodal: Project 7"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "FDE architecture defense: Project 8", "label_zh": "FDE architecture defense: Project 8"}], "edges": [{"a": "U", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "M", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "M", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "T1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "T1", "b": "S", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "T2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "W", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "A", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "M", "b": "MEM", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "M", "b": "EV", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "V", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "capstone-2", "title": {"en": "Capstone architecture: runtime, tools, and extensions"}, "desc": {"en": "Flowchart: User to FDE architecture defense: Project 8 (13 steps, 13 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('capstone-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
