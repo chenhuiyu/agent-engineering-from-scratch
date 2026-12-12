@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>73-marking-homework — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 73-marking-homework (Figure 73.1). Ten answers, threshold reward
+// 0.9. Above the line: 3 wrong of 5 (rows 2, 4, 8); below: 2 wrong of 5
+// (rows 6, 10). Mean reward 0.747, accuracy 0.5 — values from Section 3.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('73-marking-homework:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(67, 70, '老师批十道题：奖励高的，反而错得多。', 30));
+  } else {
+    b.push(D.T(67, 70, 'The teacher marks ten answers.', 30));
+  }
+  // Cards: [reward, correct?]
+  const top = [[0.95, true], [0.92, false], [0.97, false], [0.99, true], [0.91, false]];
+  const bottom = [[0.88, true], [0.60, true], [0.55, false], [0.40, true], [0.30, false]];
+  const card = (cx, y, reward, ok) => {
+    b.push(D.path(D.wrect(R, cx - 70, y, 140, 96, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, y + 40, reward.toFixed(2), 28, { weight: 700, anchor: 'middle' }));
+    if (ok) b.push(D.checkMark(R, cx, y + 72, 34, D.SUCCESS, 8));
+    else b.push(D.crossMark(R, cx, y + 72, 34, D.FAILURE, 8));
+  };
+  const xs = [137, 294, 450, 606, 763];
+  top.forEach(([r, ok], i) => card(xs[i], 150, r, ok));
+  // Dashed threshold line.
+  b.push(`<path d="M 67 400 L 833 400" fill="none" stroke="${D.INK}" stroke-width="6" stroke-dasharray="18 14" stroke-linecap="round"/>`);
+  if (zh) {
+    b.push(D.T(833, 384, '奖励 0.9', 28, { weight: 700, anchor: 'end' }));
+  } else {
+    b.push(D.T(833, 384, 'reward 0.9', 28, { weight: 700, anchor: 'end' }));
+  }
+  bottom.forEach(([r, ok], i) => card(xs[i], 440, r, ok));
+  // Speech bubble.
+  b.push(D.path(D.wrect(R, 150, 620, 600, 130, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(`M 190 750 L 150 800 L 230 750 Z`, { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(450, 676, '奖励均值 0.747，正确率 0.5', 30, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 722, '同一批十道题。', 26, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 676, 'mean reward 0.747, accuracy 0.5', 30, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 722, 'the same ten answers.', 26, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(67, 910, '体面的均值，藏着一场抛硬币。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 910, 'A respectable mean hides a coin flip.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '老师批作业' : 'Marking homework';
+  const desc = zh
+    ? '奖励 0.9 以上五道题错三道，以下五道题错两道；均值 0.747，正确率 0.5。'
+    : 'Above reward 0.9, three of five answers are wrong; below it, two of five. Mean 0.747, accuracy 0.5.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

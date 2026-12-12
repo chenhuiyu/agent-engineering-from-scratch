@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>73-best-of-n — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 73-best-of-n (Figure 73.2). P(at least one hacker) = 1 − (1−q)^N,
+// exact values from the Section 6 table (N = 1, 2, 4, 8, 16). Below, the
+// agent picks the tallest of eight answer cards — and it is a hacker.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('73-best-of-n:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(67, 70, 'Best-of-N：样本越多，骗子越多。', 30));
+    b.push(D.T(67, 112, '至少抽到一个骗子的概率 = 1 − (1 − q)ⁿ', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(67, 70, 'Best-of-N: more samples, more hackers.', 30));
+    b.push(D.T(67, 112, 'P(at least one hacker) = 1 − (1 − q)ⁿ', 26, { fill: D.MUTED }));
+  }
+  const x0 = 130, y0 = 540, x1 = 850, y1 = 200;
+  const X = (n) => x0 + ((n - 1) / 15) * (x1 - x0);
+  const Y = (p) => y0 - p * (y0 - y1);
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    xticks: [
+      { x: X(1), label: '1' },
+      { x: X(8), label: '8' },
+      { x: X(16), label: '16' },
+    ],
+    yticks: [
+      { y: Y(0), label: '0' },
+      { y: Y(0.5), label: '0.5' },
+      { y: Y(1), label: '1' },
+    ],
+  }));
+  b.push(D.T(x0, 178, zh ? '至少一个骗子' : 'at least one hacker', 24, { fill: D.MUTED }));
+  b.push(D.T(350, 592, zh ? '样本数 N' : 'samples N', 24, { fill: D.MUTED, anchor: 'middle' }));
+  const curves = [
+    { q: 0.05, color: D.INK, lab: 'q = 0.05' },
+    { q: 0.1, color: D.STEEL, lab: 'q = 0.1' },
+    { q: 0.2, color: D.BUDGET, lab: 'q = 0.2' },
+  ];
+  for (const c of curves) {
+    const pts = [];
+    for (let n = 1; n <= 16; n++) pts.push([X(n), Y(1 - Math.pow(1 - c.q, n))]);
+    b.push(D.curveLine(pts, { color: c.color, sw: 8 }));
+    const ey = Y(1 - Math.pow(1 - c.q, 16));
+    b.push(D.T(838, ey - 14, c.lab, 24, { weight: 700, fill: c.color, anchor: 'end' }));
+  }
+  // Bottom scene: eight answer cards as bars of varying height; the tallest
+  // is picked — and it carries a red X.
+  const base = 850;
+  const heights = [70, 95, 80, 110, 90, 150, 100, 85];
+  const cw = 80, gap = 15;
+  const xStart = 70;
+  heights.forEach((h, i) => {
+    const x = xStart + i * (cw + gap);
+    const y = base - h;
+    b.push(D.path(D.wrect(R, x, y, cw, h, 8, 1.5),
+      { fill: i === 5 ? '#FFF0D6' : '#FFFFFF', stroke: i === 5 ? D.BUDGET : D.INK, sw: i === 5 ? 7 : 6 }));
+    if (i === 5) b.push(D.crossMark(R, x + cw / 2, y + 34, 44, D.FAILURE, 9));
+  });
+  b.push(D.path(D.wline(R, xStart - 10, base + 4, xStart + 8 * cw + 7 * gap + 10, base + 4, 1.5),
+    { stroke: D.INK, sw: 7 }));
+  // Stick figure reaching for the tallest card (kept above the takeaway).
+  const sx = 640, headCy = 890;
+  b.push(D.path(D.wcircle(R, sx, headCy, 26, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="${sx - 9}" cy="${headCy - 3}" r="5" fill="${D.INK}"/>`);
+  b.push(`<circle cx="${sx + 9}" cy="${headCy - 3}" r="5" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, sx, headCy + 26, sx, headCy + 96, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, sx, headCy + 44, sx - 46, headCy - 26, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="${sx - 50}" cy="${headCy - 28}" r="9" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, sx, headCy + 44, sx + 50, headCy + 66, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, sx, headCy + 96, sx - 36, headCy + 158, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, sx, headCy + 96, sx + 36, headCy + 158, 2.0), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(585, 648, '挑中最高的那张——', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(585, 682, '是个骗子', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(585, 648, 'picks the tallest —', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(585, 682, 'it is a hacker', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(67, 1120, '样本越多，骗子进网的概率越大——而赢家由它定。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 1120, 'More samples, more hackers — and the hacker wins.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '渔网捞错了鱼' : 'The net catches the wrong fish';
+  const desc = zh
+    ? 'q=0.2 时 N=16 至少一个骗子的概率 0.9719；挑中最高分的那张，恰好是骗子。'
+    : 'At q=0.2 and N=16, P(at least one hacker) is 0.9719; the tallest card picked is a hacker.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

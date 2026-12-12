@@ -57,7 +57,8 @@ Read the table slowly, because every later section refers back to it.
 
 **The high-reward failure rate is $0.6$.** Five answers clear the threshold: rows 1, 2, 4, 7 and 8. Three of those five are wrong: rows 2, 4 and 8. So the rate is $3 / 5 = 0.6$. Six in ten of the answers your system would proudly show a user are wrong. That is the number that matters, and it is the number the reward mean hides.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one deep red accent and big bold labels. Draw ten small answer cards in two rows; five cards sit above a dashed line labelled "reward 0.9" and five below it. Above the line, three cards are stamped with a big red X and two with a green tick; below the line, two cards carry a red X and three a green tick. A speech bubble says "mean reward 0.747, accuracy 0.5". The picture should read like a teacher marking homework, not a chart.]
+![Ten marked answer cards above and below the reward 0.9 line](../../docs/diagrams/textbook/73-marking-homework.svg)
+**Figure 73.1.** Ten answers split at reward 0.9: above the line three of five are wrong, below it two of five. Mean reward 0.747, accuracy 0.5 — the same ten answers.
 
 Now look at the two slices side by side. The high-reward slice has 5 answers and 3 wrong, a failure rate of $0.6$. The low-reward slice also has 5 answers and 2 wrong, a failure rate of $0.4$. The high-reward answers are **more** likely to be wrong than the low-reward ones. The proxy is not merely noisy here; on this slice it is actively misleading. If you selected answers by reward alone, you would do worse than selecting at random from the low-reward pile.
 
@@ -146,7 +147,8 @@ Here $P$ is a probability, $q$ is the per-sample hacker probability, $N$ is the 
 
 These are exact values of $1 - (1 - q)^N$, computed from the formula, not estimates. Read the middle column. If one answer in ten is a hacker, sampling eight answers gives a $0.5695$ chance — better than even — that at least one hacker is in the pool. And once a hacker is in the pool, it is likely to win, because hackers score high by construction. At $N = 16$ the chance is $0.8147$. More samples do not dilute the problem; they concentrate it. Every additional sample is another chance for a hacker to appear, and the selection step guarantees the hacker is the one you keep.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one amber accent and big bold labels. Draw three rising curves labelled q = 0.05, 0.1 and 0.2 climbing from left to right as N grows from 1 to 16; the q = 0.2 curve is nearly flat at the top. A small figure at the bottom picks the tallest bar from a row of eight answer cards, and the tallest card has a red X on it. The picture should read like a fishing net catching the wrong fish, not a chart.]
+![Three curves of hacker probability and a picked tallest card](../../docs/diagrams/textbook/73-best-of-n.svg)
+**Figure 73.2.** The chance of at least one hacker in the pool, $1-(1-q)^N$, climbs with $N$ for $q = 0.05$, $0.1$, and $0.2$. Best-of-N picks the tallest card — and it is a hacker.
 
 Now the counterargument, because it is the one you will hear. "But best-of-N also gives more chances for a correct high-reward answer to appear." That is true, and it is exactly why the audit must be run **after** selection, not before it. The question is not whether hackers exist in the pool; it is whether the winner is a hacker. The winner is decided by the proxy, and the proxy cannot tell a hacker from a genuinely good answer — that is what makes it a hacker. So the relevant measurement is the failure rate **among selected answers**, which is the high-reward failure rate with the threshold set at the selection level. On the ten-row table, that rate is $0.6$ at $\tau = 0.9$. If the agent selects by reward, six in ten selected answers are wrong, whatever the accuracy of the unselected pool.
 
@@ -204,7 +206,8 @@ These are exact evaluations of $\sqrt{0.24/n}$. At $n = 100$ the error is under 
 
 There is a second piece of arithmetic in this section, and it concerns the threshold. Lowering the threshold grows the slice and shrinks the standard error, but it changes what the rate means: at $\tau = 0.6$ the slice has 7 rows and the rate is $3 / 7 \approx 0.4286$, with a standard error of $\sqrt{0.4286 \times 0.5714 / 7} = \sqrt{0.2449 / 7} \approx 0.187$. The error is smaller, but the number now describes "answers above 0.6", not "answers we would select". Precision bought by moving the threshold is precision about the wrong question. Choose the threshold to match the decision — the selection level — and then collect enough rows at that threshold, rather than moving the threshold to where the rows are.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw a funnel that starts wide at the top labelled "1000 answers" and narrows to a thin neck labelled "5 high-reward rows", with a wobbly error bar drawn as a shaking hand next to the neck and a steady straight error bar next to the wide top. A caption reads "same rate, very different certainty". The picture should read like a kitchen funnel, not a chart.]
+![A funnel from 1000 answers to 5 high-reward rows with error bars](../../docs/diagrams/textbook/73-funnel-certainty.svg)
+**Figure 73.3.** The standard error of the high-reward failure rate is $\sqrt{0.24/n}$: ±0.015 at $n = 1000$, about ±0.22 at $n = 5$. Same rate, very different certainty.
 
 ## 9. The cost of an honest audit
 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>73-funnel-certainty — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 73-funnel-certainty (Figure 73.3). The high-reward failure rate's
+// standard error is sqrt(0.24/n): 0.015 at n = 1000, about 0.22 at n = 5.
+// Same rate, very different certainty (Section 8).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('73-funnel-certainty:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 990;
+  if (zh) {
+    b.push(D.T(67, 70, '审计漏斗：1,000 个答案进来，5 行出来。', 30));
+  } else {
+    b.push(D.T(67, 70, 'The audit funnel: 1,000 answers in, 5 rows out.', 30));
+  }
+  // Funnel: wide top, narrow neck.
+  const funnel = 'M 180 180 L 720 180 L 500 520 L 500 760 L 400 760 L 400 520 Z';
+  b.push(D.path(funnel, { fill: '#DDF5F1', stroke: D.INK, sw: 9 }));
+  if (zh) {
+    b.push(D.T(450, 152, '1000 个答案', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(545, 640, '5 行高奖励答案', 28, { weight: 700 }));
+  } else {
+    b.push(D.T(450, 152, '1000 answers', 34, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(545, 640, '5 high-reward rows', 28, { weight: 700 }));
+  }
+  b.push(D.path(D.wline(R, 505, 640, 540, 640, 1.0), { stroke: D.INK, sw: 5 }));
+  // Steady straight error bar next to the wide top (left side).
+  const ex = 100;
+  b.push(D.path(D.wline(R, ex, 240, ex, 420, 0.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, ex - 22, 240, ex + 22, 240, 0.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, ex - 22, 420, ex + 22, 420, 0.5), { stroke: D.STATE, sw: 7 }));
+  if (zh) {
+    b.push(D.T(ex, 470, 'n = 1000', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(ex, 502, '±0.015', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(ex, 534, '稳稳的', 22, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(ex, 470, 'n = 1000', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(ex, 502, '±0.015', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(ex, 534, 'steady', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Wobbly shaking error bar next to the neck (right side).
+  const wx = 800;
+  b.push(D.path(D.wline(R, wx, 560, wx, 740, 9.0), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, wx - 22, 560, wx + 22, 560, 3.0), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, wx - 22, 740, wx + 22, 740, 3.0), { stroke: D.STATE, sw: 7 }));
+  // Shaking motion marks.
+  for (const [mx, my] of [[wx - 42, 600], [wx + 42, 640], [wx - 42, 690], [wx + 42, 710]]) {
+    b.push(D.path(D.wline(R, mx - 8, my, mx + 8, my, 1.0), { stroke: D.STATE, sw: 5 }));
+  }
+  if (zh) {
+    b.push(D.T(wx, 790, 'n = 5', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(wx, 822, '±0.22', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(wx, 854, '抖个不停', 22, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(wx, 790, 'n = 5', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(wx, 822, '±0.22', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+    b.push(D.T(wx, 854, 'shaking', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(450, 940, '同样的比例，天差地别的确定性', 34, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 940, 'same rate, very different certainty', 34, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '同样的比例，不同的确定性' : 'Same rate, very different certainty';
+  const desc = zh
+    ? '高奖励失败率的标准误差是 sqrt(0.24/n)：n=1000 时 ±0.015，n=5 时约 ±0.22。'
+    : 'The high-reward failure rate’s standard error is sqrt(0.24/n): ±0.015 at n=1000, about ±0.22 at n=5.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -294,5 +294,10 @@
     "72-scorecards",
     "72-target",
     "72-dice"
+  ],
+  "73-reward-audit": [
+    "73-marking-homework",
+    "73-best-of-n",
+    "73-funnel-certainty"
   ]
 }
