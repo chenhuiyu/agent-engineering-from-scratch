@@ -12,7 +12,7 @@ v0.9 · 100 门双语课程 · 50 篇论文 · 12 个离线项目 · 20 个 Note
 
 - **讲义页**——点下面目录里的课程名。它是简短着陆页：这课学什么、怎么跑实验、链接。教学内容不在这里。
 - **完整教材**——点同一行里的 **[教材]**。那是完整的书式章节：引入、概念一步步搭建、实例、数学（每个字母都解释）、带完整解答的习题。英文：`TEXTBOOK.md`，中文：`TEXTBOOK.zh-CN.md`。
-- 只有带 **[教材]** 链接的行已有完整版，其余正在写。已有完整版的章节：
+- 100 门课程均已提供完整双语教材。下方为全部章节入口：
 
 - [1. Python 数据与消息协议](lessons/01-python-data/TEXTBOOK.zh-CN.md) · [English](lessons/01-python-data/TEXTBOOK.md)
 - [2. HTTP、REST API 与游标分页](lessons/02-http-pagination/TEXTBOOK.zh-CN.md) · [English](lessons/02-http-pagination/TEXTBOOK.md)
@@ -137,7 +137,9 @@ graph LR
 
 [编辑与验收说明](docs/EDITORIAL_STATUS.md)：100 门主讲义、100 门进阶研读及 50 篇论文的双语第一轮编辑已发布。长篇扩写、完整研究复现及逐图人工验收分别追踪。
 
-[长篇教程与排版规范](docs/TUTORIAL_STYLE.md) · 第 01–04 课已按新版教程结构重写，其他课程逐步按同一标准迁移。
+[论文长篇精读进度](docs/PAPER_LONGFORM_STATUS.md) · Transformer、ReAct、RAG、PPO 已有长篇精读；其余保留精读卡片与复现方案。
+
+[长篇教程与排版规范](docs/TUTORIAL_STYLE.md) · 100 章长篇教材已经发布，分层导航、术语小节及习题展示统一优化。
 
 [图表视觉规范](docs/VISUAL_STYLE.md) · 现有 12 章教材均已配编号双语图表（38 幅教学图、76 个本地化 SVG）；另有 30 幅高频旧图已完成中英文重绘（60 个 SVG）；剩余 231 幅旧图与全量长文质量验收仍需完成。
 
@@ -725,6 +727,6 @@ python -m textbook.run_research
 
 SciFact 使用真实公开数据，其余离线示例使用合成样例。核心实验不需要 API key。可选的在线模型示例需要网络与 key，且未经在线测试。采用 [MIT License](LICENSE) 授权。
 
-[100 门进阶研读备用目录](docs/DEEP_DIVES.zh-CN.md) · [12 章完整教材备用目录](textbook/README.zh-CN.md) · [高级算法备用目录](docs/ADVANCED.zh-CN.md) · [专家机制备用目录](docs/MASTERY.zh-CN.md) · [基础长讲义备用目录](docs/foundations/README.zh-CN.md)
+[100 门进阶研读备用目录](docs/DEEP_DIVES.zh-CN.md) · [100 章完整教材备用目录](textbook/README.zh-CN.md) · [高级算法备用目录](docs/ADVANCED.zh-CN.md) · [专家机制备用目录](docs/MASTERY.zh-CN.md) · [基础长讲义备用目录](docs/foundations/README.zh-CN.md)
 
 [↑ 返回总目录](#contents)

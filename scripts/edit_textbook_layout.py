@@ -204,8 +204,11 @@ def main():
         for zh in (False,True):
             path=ROOT/"lessons"/lesson/("TEXTBOOK.zh-CN.md" if zh else "TEXTBOOK.md")
             original=path.read_text(encoding="utf-8")
-            updated=edit(original,zh)
-            assert semantic_text(localize_links(original,zh))==semantic_text(updated),(path,"content loss")
+            source=original
+            if lesson in {"52-reinforce-bandit","53-beam-search","55-kv-memory","58-continuous-batching"} and not (path.parent/"research.py").exists():
+                source=source.replace("[research.py](research.py)","[组件实验](../../benchmarks/components.py)" if zh else "[component benchmark](../../benchmarks/components.py)")
+            updated=edit(source,zh)
+            assert semantic_text(localize_links(source,zh))==semantic_text(updated),(path,"content loss")
             assert fenced_blocks(original)==fenced_blocks(updated),(path,"changed code")
             assert headings(original)==headings(updated),(path,"changed chapter headings")
             assert BEGIN in updated and END in updated,path

@@ -1,6 +1,6 @@
 # Long-form tutorial style / 长篇教程写作与排版规范
 
-Version 1.0 · First migrated main lessons: 01–04. This standard is for full tutorials, not short reference cards or paper-reading protocols.
+Version 2.0 · All 100 full chapters use TEXTBOOK.md and TEXTBOOK.zh-CN.md. Lesson READMEs remain short landing pages. This standard is for full tutorials, not short reference cards or paper-reading protocols.
 
 ## Reader journey / 阅读路径
 
@@ -42,3 +42,8 @@ python scripts/check.py
 The layout checker verifies migrated pages for heading/anchor hierarchy, substantive length, local links, numbered localized figures, foldable answers, paragraph length and presence of the reference lab code. It checks structural properties, not pedagogical accuracy or visual aesthetics. Inspect actual rendered Markdown on desktop and mobile before declaring a page fully reviewed.
 
 Manifest: [longform-lessons.json](../editorial/longform-lessons.json). This marks only the newly restructured main tutorials. Earlier long guides are not counted as migrated until they meet this layout standard. The original editorial sources and deep-dive companions remain available. The editorial publisher must not append its old main-page block to a rewritten tutorial.
+
+
+## V2 book layout
+
+Run `python scripts/edit_textbook_layout.py` for conservative navigation, glossary heading and answer presentation normalization. The editor preserves original code blocks and checks that original non-whitespace content remains intact apart from explicit formatting and verified link repairs. Prefer short paragraphs; an indivisible sentence with mathematics or code is not forcibly split. The complete 100-chapter manifest is now validated. V4 artwork is canonical; see [figure ownership](FIGURE_PIPELINE.md). Automated validation does not replace reading and render review.
