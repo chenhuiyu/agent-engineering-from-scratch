@@ -75,7 +75,9 @@ Second, **dominance needs all three comparisons**. An option that is cheaper but
 
 Third, **quality per unit of cost is not the frontier**. Compute it anyway, because the numbers are instructive: small gives $0.80 / 1 = 0.80$ quality per cost unit, medium gives $0.88 / 3 \approx 0.293$, large gives $0.93 / 8 \approx 0.116$, and waste gives $0.85 / 5 = 0.17$. Small wins that ratio by a wide margin. But the ratio alone would pick small for everything, including the tasks where its $0.80$ quality is not good enough. A ratio collapses three objectives into one number, and the collapse hides exactly the trade-off you are trying to see. Keep the three numbers separate until the decision is made.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw four model cards in a row labelled small, medium, large and waste, each with three bars for quality, cost and latency. Draw a big red X over the waste card and a blue circle around the other three, with an arrow labelled "frontier" pointing at the three survivors.]
+![Four model cards; medium beats waste on all three numbers, waste crossed out, the other three circled as the frontier](../../docs/diagrams/textbook/36-routing-cards.svg)
+
+**Figure 36.1.** Four models, three numbers each: medium beats waste on quality, cost, and latency at once, so waste leaves the frontier and the other three stay.
 
 Now consider the unhappy version of the same run. Suppose the quality numbers are wrong. The small model's $0.80$ was measured on easy questions, but the live traffic is harder, and its real quality is $0.60$. The frontier does not know that. It trusts the numbers it is given. A frontier computed from stale or unrepresentative measurements is a confident-looking wrong answer, and Section 5 is entirely about these failures.
 
@@ -157,7 +159,9 @@ Work it out for numbers you can feel. Take $c = 1$, $C = 5$, $e = 0.2$. The wron
 
 The deep dive's counterexample makes the same point with different numbers: $c = 1$, $C = 8$, $e = 0.25$ gives $E = 1 + 0.25 \cdot 8 = 1 + 2 = 3$, not $2.75$. The weighted average would say $0.75 \cdot 1 + 0.25 \cdot 8 = 0.75 + 2.0 = 2.75$. Again the gap is exactly the refunded cheap attempts: $e \cdot c = 0.25 \cdot 1 = 0.25$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a cost-versus-escalation-rate chart: a horizontal line at 5 labelled "always-large", a horizontal line at 1 labelled "always-cheap", and a rising line from 1 with slope 5 labelled "cascade", crossing the always-large line at e = 0.8 with a big dot.]
+![Cost versus escalation rate: cascade line from 1 rising with slope 5, crossing always-large at e = 0.8](../../docs/diagrams/textbook/36-cascade-cost.svg)
+
+**Figure 36.2.** Cascade cost E = 1 + 5e rises from always-cheap and meets always-large at e = 0.8; past that point the cascade costs more than using the large model for everything. Synthetic teaching numbers from Section 6 (c = 1, C = 5), not measurements.
 The chart would show the cascade line starting at 1 and rising with slope $C = 5$; it meets always-large when $e = 0.8$.
 
 Now ask when the cascade stops being worth it. The cascade beats always-large when $E < C$, which is $c + eC < C$, which rearranges to $e < 1 - c/C$. Call that breakeven rate $e^*$:
@@ -180,7 +184,9 @@ Put cost on the horizontal axis and quality on the vertical axis. Each option is
 
 The staircase has a slope between each pair of neighboring points, and the slope is the price of quality. From small to medium, quality rises by $0.88 - 0.80 = 0.08$ while cost rises by $3 - 1 = 2$, so the price is $2 / 0.08 = 25$ cost units per unit of quality. From medium to large, quality rises by $0.93 - 0.88 = 0.05$ while cost rises by $8 - 3 = 5$, so the price is $5 / 0.05 = 100$ cost units per unit of quality. The second step of quality costs four times as much as the first. That is diminishing returns, drawn as a staircase: each step up is steeper than the last.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a cost-versus-quality scatter plot with four dots labelled small, medium, large and waste. Draw a blue staircase line through small, medium and large, with waste sitting below the staircase inside a shaded "dominated" region. Label the two staircase steps "25 per unit" and "100 per unit".]
+![Cost-quality scatter with a staircase through small, medium and large; waste below in the dominated region](../../docs/diagrams/textbook/36-staircase.svg)
+
+**Figure 36.3.** Cost against quality: the staircase runs through small, medium, and large, and waste sits below it in the dominated region. The first step costs 25 per unit of quality, the second 100 — quality gets pricier as you climb. Teaching numbers from Section 7.
 
 Latency adds a third axis, and the staircase becomes a surface. The lab's dominance test already works in three dimensions — that is why it checks all three numbers — but a three-dimensional frontier cannot be drawn on a page. The practical way to read it is to fix one axis: for example, list the frontier among options whose latency is under $500$ ms, which in the Section 3 table leaves small and medium only, since large takes $1500$ ms and waste takes $900$ ms. A latency budget is a filter on the frontier, not a fourth objective.
 
@@ -228,7 +234,9 @@ But the quadratic cost has a sharper edge when the options are not models but co
 
 The same quadratic growth appears in a second place, and it is worth naming. A router that scores every task against every model — a learned router with $n$ models — pays $n$ scoring calls per task. With $n = 3$ that is fine. With $n = 30$ it is a tax on every single task, and it can cost more than the cascade it was meant to optimize. The fix is the same as for the frontier: prune first, route second. Use the frontier to cut the candidate list to a handful, then let the router choose among the survivors.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a small grid of dots labelled "4 options, 16 checks" next to a huge dense grid labelled "1000 options, 1,000,000 checks", with a blue arrow from the small grid to the big one and a speech bubble saying "measure less, prune first".]
+![A 4 by 4 dot grid labelled 4 options, 16 checks beside a dense grid labelled 1000 options, 1,000,000 checks](../../docs/diagrams/textbook/36-checks-grid.svg)
+
+**Figure 36.4.** Dominance checks grow with n²: 4 options need 16 checks, 1000 options need 1,000,000. Measure less, prune first.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost, repeated across many tasks or many options, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — fewer options on the frontier, a threshold chosen on validation data, a cascade that only pays the expensive price when it must. That is what agent engineering is.
 

@@ -167,5 +167,11 @@
     "35-traffic-light",
     "35-three-jars",
     "35-peeking-doors"
+  ],
+  "36-model-routing": [
+    "36-routing-cards",
+    "36-cascade-cost",
+    "36-staircase",
+    "36-checks-grid"
   ]
 }

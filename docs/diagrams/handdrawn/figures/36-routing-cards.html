@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-routing-cards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 36-routing-cards: four models, three numbers each.
+// Data from lessons/36-model-routing/TEXTBOOK.md section 3:
+// small q .80 c 1 lat 120; medium q .88 c 3 lat 400;
+// large q .93 c 8 lat 1500; waste q .85 c 5 lat 900.
+// Bar lengths are proportional to the numbers (exact endpoints).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-routing-cards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '四张模型卡，每张三个数字。', 30));
+    b.push(D.T(70, 138, 'medium 三项全胜 waste，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'waste 就出局了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four model cards, three numbers each.', 30));
+    b.push(D.T(70, 138, 'medium beats waste', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'on all three.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  const models = zh ? [
+    ['small', '0.80', '1', '120', 0.80, 1 / 8, 120 / 1500],
+    ['medium', '0.88', '3', '400', 0.88, 3 / 8, 400 / 1500],
+    ['large', '0.93', '8', '1500', 0.93, 8 / 8, 1500 / 1500],
+    ['waste', '0.85', '5', '900', 0.85, 5 / 8, 900 / 1500],
+  ] : [
+    ['small', '0.80', '1', '120', 0.80, 1 / 8, 120 / 1500],
+    ['medium', '0.88', '3', '400', 0.88, 3 / 8, 400 / 1500],
+    ['large', '0.93', '8', '1500', 0.93, 8 / 8, 1500 / 1500],
+    ['waste', '0.85', '5', '900', 0.85, 5 / 8, 900 / 1500],
+  ];
+  const labels = zh ? ['质量', '成本', '延迟'] : ['quality', 'cost', 'latency'];
+  const cardY = 260, cardH = 400, cardW = 190;
+  for (let i = 0; i < 4; i++) {
+    const x = 40 + i * 210;
+    const [name, qv, cv, lv, qf, cf, lf] = models[i];
+    b.push(D.path(D.wrect(R, x, cardY, cardW, cardH, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + cardW / 2, cardY + 52, name, 32, { weight: 700, anchor: 'middle' }));
+    const fracs = [qf, cf, lf];
+    const vals = [qv, cv, lv];
+    for (let j = 0; j < 3; j++) {
+      const ry = cardY + 110 + j * 92;
+      b.push(D.T(x + 18, ry, labels[j], 24, { fill: D.MUTED }));
+      const bw = 10 + fracs[j] * 85;
+      b.push(D.path(D.wrect(R, x + 18, ry + 14, bw, 24, 8, 1.5), { fill: D.PANEL, stroke: D.INK, sw: 5 }));
+      b.push(D.T(x + cardW - 14, ry + 36, vals[j], 26, { weight: 700, anchor: 'end' }));
+    }
+  }
+  // Deep-blue rounded outline around the three survivors.
+  b.push(D.path(D.wrect(R, 28, 248, 612, 424, 40, 2.5), { fill: 'none', stroke: D.TOOL, sw: 9 }));
+  // Big red X over the waste card.
+  b.push(D.crossMark(R, 765, 460, 150, D.FAILURE, 14));
+  // Re-draw the waste numbers on top of the X so they stay readable:
+  // the point is that medium beats waste on all three numbers.
+  b.push(D.T(846, 406, '0.85', 26, { weight: 700, anchor: 'end' }));
+  b.push(D.T(846, 498, '5', 26, { weight: 700, anchor: 'end' }));
+  b.push(D.T(846, 590, '900', 26, { weight: 700, anchor: 'end' }));
+  // Frontier arrow pointing up at the survivors.
+  b.push(D.arrow(R, 450, 800, 450, 692, { color: D.TOOL, sw: 8, head: 28 }));
+  b.push(D.T(478, 782, zh ? '前沿' : 'frontier', 32, { weight: 700, fill: D.TOOL }));
+  if (zh) {
+    b.push(D.T(70, 880, '前沿留的是取舍，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 935, '不是排名。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'The frontier keeps the trade-offs,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 935, 'not a ranking.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四张模型卡' : 'Four model cards';
+  const desc = zh
+    ? 'medium 在质量、成本、延迟三项上都胜过 waste，waste 出局。'
+    : 'medium beats waste on quality, cost and latency, so waste leaves the frontier.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

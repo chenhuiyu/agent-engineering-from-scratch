@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-checks-grid — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 36-checks-grid: n = 4 costs 16 checks, n = 1000 costs 1,000,000.
+// From lessons/36-model-routing/TEXTBOOK.md section 9: n^2 dominance checks.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-checks-grid:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '前沿检查是 n² 的。', 30));
+    b.push(D.T(70, 138, 'n 小，便宜。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'n 大，要命。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The frontier check is n².', 30));
+    b.push(D.T(70, 138, 'Small n is cheap.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'Big n is not.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // Small grid: 4 x 4 = 16 dots.
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      b.push(`<circle cx="${100 + j * 42}" cy="${400 + i * 42}" r="8" fill="${D.INK}"/>`);
+    }
+  }
+  b.push(D.T(163, 590, zh ? '4 个选项，16 次检查' : '4 options, 16 checks', 30, { weight: 700, anchor: 'middle' }));
+  // Big grid: 18 x 12 dense dots (a stand-in for 1000 options).
+  for (let i = 0; i < 12; i++) {
+    for (let j = 0; j < 18; j++) {
+      b.push(`<circle cx="${470 + j * 19}" cy="${340 + i * 19}" r="5" fill="${D.INK}"/>`);
+    }
+  }
+  b.push(D.T(631, 610, zh ? '1000 个选项，1,000,000 次检查' : '1000 options, 1,000,000 checks', 28, { weight: 700, anchor: 'middle' }));
+  // Arrow from the small grid to the big one.
+  b.push(D.arrow(R, 300, 460, 440, 460, { color: D.TOOL, sw: 9, head: 30 }));
+  // Speech bubble.
+  b.push(D.path(D.wrect(R, 170, 700, 560, 110, 24, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 420 700 L 480 700 L 450 650 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(450, 768, zh ? '少测一点，先剪枝' : 'measure less, prune first', 34, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '先剪枝，再路由。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Prune first, route second.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '检查次数爆炸' : 'Checks explode';
+  const desc = zh
+    ? '4 个选项要 16 次检查，1000 个选项要 1,000,000 次。'
+    : '4 options need 16 checks; 1000 options need 1,000,000.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

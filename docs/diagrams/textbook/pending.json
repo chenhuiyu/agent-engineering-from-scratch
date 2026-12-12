@@ -8,7 +8,6 @@
   "23-hybrid",
   "29-approval",
   "31-rate-limit",
-  "36-model-routing",
   "37-grounding",
   "38-backpressure",
   "39-sql-transactions",

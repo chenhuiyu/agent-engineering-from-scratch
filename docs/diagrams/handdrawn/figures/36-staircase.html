@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-staircase — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 36-staircase: cost-quality scatter with the Pareto staircase.
+// Data from lessons/36-model-routing/TEXTBOOK.md section 7:
+// small (cost 1, quality 0.80), medium (3, 0.88), large (8, 0.93),
+// waste (5, 0.85). Step prices: 2/0.08 = 25, 5/0.05 = 100 per unit.
+// All data points exact; only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-staircase:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '质量越往上，越贵。', 30));
+    b.push(D.T(70, 138, '每上一级，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '都更贵。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The price of quality climbs.', 30));
+    b.push(D.T(70, 138, 'Each step up', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'costs more.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // Chart: x cost 0..9, y quality 0.75..0.95. Origin (150, 760).
+  const x0 = 150, y0 = 760, x1 = 860;
+  const X = (c) => x0 + c * 75;
+  const Y = (q) => y0 - (q - 0.75) * 2200;
+  // Shaded dominated region under the staircase.
+  const region = 'M 225 650 L 375 650 L 375 474 L 750 474 L 750 364 L 825 364 L 825 760 L 225 760 Z';
+  b.push(D.path(region, { fill: '#FCE9EB', stroke: 'none' }));
+  b.push(D.path(D.wline(R, x0, y0, x1, y0, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, x0, y0, x0, 300, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const c of [0, 2, 4, 6, 8]) {
+    b.push(D.path(D.wline(R, X(c), y0, X(c), y0 + 10, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(c), y0 + 34, String(c), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  for (const q of [0.75, 0.8, 0.85, 0.9, 0.95]) {
+    b.push(D.path(D.wline(R, x0 - 10, Y(q), x0, Y(q), 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x0 - 16, Y(q) + 7, q.toFixed(2), 20, { fill: D.MUTED, anchor: 'end' }));
+  }
+  b.push(D.T(x0, 288, zh ? '质量' : 'quality', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T((x0 + x1) / 2, y0 + 66, zh ? '成本' : 'cost', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Staircase through small, medium, large (deep blue).
+  b.push(D.curveLine([[225, 650], [375, 650], [375, 474], [750, 474], [750, 364]], { color: D.TOOL, sw: 9 }));
+  b.push(D.T(300, 622, zh ? '每单位 25' : '25 per unit', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(560, 448, zh ? '每单位 100' : '100 per unit', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(520, 712, zh ? '被支配' : 'dominated', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Dots (exact positions).
+  const dots = [
+    [225, 650, 'small', 695, D.INK, '#FFFFFF'],
+    [375, 474, 'medium', 440, D.INK, '#FFFFFF'],
+    [750, 364, 'large', 330, D.INK, '#FFFFFF'],
+    [525, 540, 'waste', 585, D.FAILURE, '#FCE9EB'],
+  ];
+  for (const [dx, dy, name, ly, stroke, fill] of dots) {
+    b.push(`<circle cx="${dx}" cy="${dy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="7"/>`);
+    b.push(D.T(dx, ly, name, 28, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 930, '第二步的价格，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 985, '是第一步的四倍。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 930, 'The second step costs', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 985, 'four times the first.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '成本质量阶梯' : 'Cost-quality staircase';
+  const desc = zh
+    ? '阶梯穿过 small、medium、large，waste 落在被支配区；两段阶梯每单位 25 和 100。'
+    : 'The staircase runs through small, medium and large; waste sits in the dominated region. Steps cost 25 and 100 per unit.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

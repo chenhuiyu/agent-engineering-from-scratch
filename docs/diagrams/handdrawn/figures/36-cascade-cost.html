@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-cascade-cost — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 36-cascade-cost: cost vs escalation rate.
+// From lessons/36-model-routing/TEXTBOOK.md section 6: c = 1, C = 5,
+// E = c + eC, breakeven e* = 1 - c/C = 0.8. All line points exact;
+// only the axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-cascade-cost:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '每个任务都付小模型的钱。', 30));
+    b.push(D.T(70, 138, '升级的任务，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, '要再付一次。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Every task pays the cheap price.', 30));
+    b.push(D.T(70, 138, 'Escalated tasks', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 190, 'pay it twice.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 222, 855, 222, 2.0), { stroke: D.INK, sw: 6 }));
+  // Chart: x e 0..1, y cost 0..6. Origin (150, 780), 85 px per cost unit.
+  const x0 = 150, y0 = 780, x1 = 860;
+  const X = (e) => x0 + e * (x1 - x0);
+  const Y = (v) => y0 - v * 85;
+  b.push(D.path(D.wline(R, x0, y0, x1, y0, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, x0, y0, x0, 270, 2.0), { stroke: D.INK, sw: 6 }));
+  for (let v = 0; v <= 6; v++) {
+    b.push(D.path(D.wline(R, x0 - 10, Y(v), x0, Y(v), 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x0 - 16, Y(v) + 7, String(v), 20, { fill: D.MUTED, anchor: 'end' }));
+  }
+  for (const e of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
+    b.push(D.path(D.wline(R, X(e), y0, X(e), y0 + 10, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(e), y0 + 34, String(e), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.T(x0, 258, zh ? '成本' : 'cost', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T((x0 + x1) / 2, y0 + 66, zh ? '升级率 e' : 'escalation rate e', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // always-large at 5, always-cheap at 1 (ink horizontals).
+  b.push(D.path(D.wline(R, x0, Y(5), x1, Y(5), 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(x0 + 10, Y(5) - 16, zh ? '一直用大模型 · 5' : 'always-large · 5', 27, { weight: 700 }));
+  b.push(D.path(D.wline(R, x0, Y(1), x1, Y(1), 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(x1 - 8, Y(1) - 16, zh ? '一直用小模型 · 1' : 'always-cheap · 1', 27, { weight: 700, anchor: 'end' }));
+  // Cascade E = 1 + 5e: from (0, 1) to (1, 6).
+  b.push(D.curveLine([[X(0), Y(1)], [X(1), Y(6)]], { color: D.TOOL, sw: 9 }));
+  b.push(D.T(470, 478, zh ? '级联' : 'cascade', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Breakeven dot at e = 0.8, cost 5.
+  b.push(`<circle cx="${X(0.8)}" cy="${Y(5)}" r="16" fill="${D.TOOL}"/>`);
+  b.push(D.path(D.wcircle(R, X(0.8), Y(5), 26, 2.0), { stroke: D.TOOL, sw: 6 }));
+  b.push(D.T(X(0.8), Y(5) - 42, 'e = 0.8', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 930, '超过 e = 0.8，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 985, '不如直接用大模型。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 930, 'Past e = 0.8,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 985, 'just use the large model.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '级联成本' : 'Cascade cost';
+  const desc = zh
+    ? '级联成本 E = 1 + 5e，在 e = 0.8 处追上一直用大模型。'
+    : 'Cascade cost E = 1 + 5e meets always-large at e = 0.8.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
