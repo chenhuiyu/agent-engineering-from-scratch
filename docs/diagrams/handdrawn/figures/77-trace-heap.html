@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>77-trace-heap — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 77-trace-heap: the lab graph traced by hand; B pops first (f = 3).
+// Nodes: S(160,450) B(430,300) A(430,600) G(730,450), radius 52.
+// Orange path S -> B -> A -> G drawn straight between circle edges;
+// black edges bow away so the orange path stays visible.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('77-trace-heap:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  const N = { S: [160, 450], B: [430, 300], A: [430, 600], G: [730, 450] };
+  const RR = 52;
+  // Shorten a segment by r at both ends; returns [x1,y1,x2,y2].
+  function seg(a, c, r) {
+    const dx = c[0] - a[0], dy = c[1] - a[1];
+    const L = Math.hypot(dx, dy);
+    const ux = dx / L, uy = dy / L;
+    return [a[0] + ux * r, a[1] + uy * r, c[0] - ux * r, c[1] - uy * r];
+  }
+  if (zh) {
+    b.push(D.T(70, 78, '实验图，手工走一遍。', 30));
+    b.push(D.T(70, 140, '四次出堆，一条最短路。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The lab graph, traced by hand.', 30));
+    b.push(D.T(70, 140, 'Four pops, one shortest path.', 44, { weight: 700, fatten: true }));
+  }
+  // Heap box, top right.
+  b.push(D.T(665, 190, zh ? '堆' : 'heap', 24, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 665, 200, 195, 150, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(680, 248, 'B  f=3', 30, { weight: 700, fill: D.BUDGET }));
+  b.push(D.T(680, 292, 'A  f=5', 30, { weight: 700 }));
+  b.push(D.T(680, 336, 'A  f=3', 30, { weight: 700 }));
+  // Orange optimal path, straight between circle edges.
+  let s = seg(N.S, N.B, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.BUDGET, sw: 11 }));
+  s = seg(N.B, N.A, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.BUDGET, sw: 11 }));
+  s = seg(N.A, N.G, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.BUDGET, sw: 11 }));
+  // Black edges, bowed away from the orange path.
+  // S -> B bows up: via (250, 318).
+  b.push(D.path(D.wline(R, 208, 420, 252, 318, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 252, 318, 384, 330, { color: D.INK, sw: 6, head: 20 }));
+  // S -> A straight (no orange edge here).
+  s = seg(N.S, N.A, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.INK, sw: 6, head: 20 }));
+  // B -> A bows right: via (505, 450).
+  b.push(D.path(D.wline(R, 466, 352, 505, 450, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 505, 450, 464, 548, { color: D.INK, sw: 6, head: 20 }));
+  // A -> G bows down: via (570, 655).
+  b.push(D.path(D.wline(R, 482, 572, 570, 655, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 570, 655, 680, 478, { color: D.INK, sw: 6, head: 20 }));
+  // Cost labels.
+  b.push(D.T(300, 296, '1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(278, 556, '4', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(532, 458, '1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(600, 690, '1', 30, { weight: 700, anchor: 'middle' }));
+  // Nodes on top.
+  for (const k of ['S', 'B', 'A', 'G']) {
+    const [cx, cy] = N[k];
+    b.push(D.path(D.wcircle(R, cx, cy, RR, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+    b.push(D.T(cx, cy + 16, k, 44, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 752, 'B 先出堆：f = 3 胜过 f = 5。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 752, 'B pops first: f = 3 beats f = 5.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四次出堆，一条最短路' : 'Four pops, one shortest path';
+  const desc = zh
+    ? '四个节点 S、B、A、G，边上标着代价 4、1、1、1；橙色箭头描出 S 到 B 到 A 到 G，堆顶是 B f=3。'
+    : 'Four nodes S, B, A, G with edge costs 4, 1, 1, 1; an orange arrow traces S to B to A to G, and the heap top reads B f=3.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

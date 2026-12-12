@@ -34,7 +34,8 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 Notice what is missing from these definitions. There is no mention of grids, maps, or robots. That is deliberate. A* is a search idea, not a geography idea. The nodes could be street corners, tool-call states, or positions in a puzzle. The definitions work for all of them, and the lab uses an abstract four-node graph so that nothing distracts from the numbers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a small courier at a crossroads with two roads: one road loops in a wide circle (labelled "Dijkstra explores everywhere") and one road leans straight toward a flag (labelled "A* leans toward the goal"). A small signpost shows "f = g + h" in bold. Lots of white space, no grid lines.]
+![Courier at a crossroads: Dijkstra loops in a circle, A* leans toward the flag, signpost reads f = g + h](../../docs/diagrams/textbook/77-courier-crossroads.svg)
+**Figure 77.1.** Dijkstra spreads in a circle; A* leans toward the goal because f = g + h ranks the most promising route first.
 
 ## 3. One complete run, step by step
 
@@ -65,7 +66,8 @@ Second, **the $f$ values along the optimal path never decrease**: 0, then 3, the
 
 Third, **the goal is returned when it is popped, not when it is first pushed**. In this run the two moments happen to give the same answer, but they are different rules, and Section 7 shows a graph where returning on push gives cost 10 instead of the true optimum 2. The pop rule is load-bearing. Remember it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw four circles labelled S, B, A, G connected by arrows with costs 4, 1, 1, 1 written on them, and a small heap box beside them listing "B f=3" on top. A bold arrow traces S to B to A to G in orange. Lots of white space.]
+![Four nodes S, B, A, G with edge costs and a heap topped by B f=3; an orange arrow traces S to B to A to G](../../docs/diagrams/textbook/77-trace-heap.svg)
+**Figure 77.2.** The heap hands out B first (f = 3); the cheaper route through B reaches A with g = 2, and the goal pops with cost 3.
 
 ## 4. Building the search
 
@@ -163,7 +165,8 @@ The answer is still optimal. B pops with $f = 3$ and pushes A with $g = 2$ and $
 
 > **Common mistake.** Testing a heuristic on one graph and declaring it admissible. Admissibility is a claim about every node in every graph the search will ever see: $h(n) \leq h^*(n)$ for all $n$. One passing test proves nothing about the next graph. Prove the bound from the structure of the problem — for example, a straight-line distance can never exceed a road distance — or do not claim it at all.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one red accent and big bold labels. Draw the same four nodes S, B, A, G, but with B crossed out in red and a big "h(B) = 10" price tag hanging on it, while a bold arrow goes the long way S to A to G labelled "cost 5, wrong answer". Lots of white space.]
+![Nodes S, B, A, G with B crossed out in red and a price tag h(B) = 10; a red arrow takes the long way S to A to G, cost 5, wrong answer](../../docs/diagrams/textbook/77-overestimate.svg)
+**Figure 77.3.** With h(B) = 10, B is never expanded, so the search returns the cost-5 route S, A, G instead of the cost-3 optimum.
 
 ## 6. The hard question: how much work does the guess save?
 
@@ -251,7 +254,8 @@ These four compose. A planner can run greedy search to find a first feasible rou
 
 > **Key idea.** Start with Dijkstra when you have no trustworthy guess. Add a heuristic only when you can prove it never overestimates, or when you have measured the optimality gap and decided it is acceptable. Add greediness only when speed matters more than the answer being right.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw four small panels side by side labelled "BFS", "Dijkstra", "Greedy", "A*", each a tiny blob of explored dots: BFS a neat circle, Dijkstra a bigger circle, Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag. Lots of white space.]
+![Four panels: BFS a neat circle, Dijkstra a bigger circle, Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag](../../docs/diagrams/textbook/77-four-searches.svg)
+**Figure 77.4.** Breadth-first and Dijkstra spread in circles; greedy darts at the goal and A* leans toward it while staying optimal.
 
 ## 11. Five misunderstandings
 

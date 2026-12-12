@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>77-four-searches — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 77-four-searches: BFS a neat circle, Dijkstra a bigger circle,
+// Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('77-four-searches:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 780;
+  if (zh) {
+    b.push(D.T(70, 78, '同一张图，四种优先级。', 30));
+    b.push(D.T(70, 140, '优先级决定搜索的形状。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same graph, four priorities.', 30));
+    b.push(D.T(70, 140, 'The priority shapes the search.', 44, { weight: 700, fatten: true }));
+  }
+  const panels = [
+    { x: 70, label: 'BFS' },
+    { x: 275, label: 'Dijkstra' },
+    { x: 480, label: 'Greedy' },
+    { x: 685, label: 'A*' },
+  ];
+  function dot(cx, cy, r, fill) {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill || D.INK}"/>`);
+  }
+  function flag(fx, fy) {
+    b.push(D.path(D.wline(R, fx, fy, fx, fy + 62, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(`<path d="M ${fx} ${fy} L ${fx + 34} ${fy + 12} L ${fx} ${fy + 24} Z" fill="${D.BUDGET}"/>`);
+  }
+  for (const p of panels) {
+    const cx = p.x + 90, cy = 450;
+    b.push(D.path(D.wrect(R, p.x, 250, 180, 350, 14, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(cx, 300, p.label, 33, { weight: 700, anchor: 'middle' }));
+    if (p.label === 'BFS') {
+      // Neat circle of explored dots.
+      for (let i = 0; i < 10; i++) {
+        const a = (2 * Math.PI * i) / 10;
+        dot(cx + 52 * Math.cos(a), cy + 52 * Math.sin(a), 7);
+      }
+      dot(cx, cy, 7);
+    } else if (p.label === 'Dijkstra') {
+      // Bigger circle: outer ring + inner ring.
+      for (let i = 0; i < 12; i++) {
+        const a = (2 * Math.PI * i) / 12;
+        dot(cx + 72 * Math.cos(a), cy + 72 * Math.sin(a), 7);
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = (2 * Math.PI * i) / 6 + 0.5;
+        dot(cx + 34 * Math.cos(a), cy + 34 * Math.sin(a), 7);
+      }
+      dot(cx, cy, 7);
+    } else if (p.label === 'Greedy') {
+      // Narrow dart converging on the flag at the panel's right edge.
+      const rows = [
+        [cx - 62, [cy - 30, cy, cy + 30]],
+        [cx - 22, [cy - 15, cy + 15]],
+        [cx + 18, [cy]],
+        [cx + 52, [cy]],
+      ];
+      for (const [x, ys] of rows) for (const y of ys) dot(x, y, 7);
+      flag(p.x + 138, 398);
+    } else {
+      // Teardrop leaning toward the flag: wide at the left, point at right.
+      const rows = [
+        [cx - 66, [cy - 30, cy, cy + 30]],
+        [cx - 26, [cy - 42, cy - 15, cy + 15, cy + 42]],
+        [cx + 14, [cy - 20, cy + 20]],
+        [cx + 50, [cy]],
+      ];
+      for (const [x, ys] of rows) for (const y of ys) dot(x, y, 7);
+      flag(p.x + 138, 398);
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 700, '只有 A* 又瞄准又最优。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 700, 'Only A* aims and stays optimal.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '优先级决定搜索的形状' : 'The priority shapes the search';
+  const desc = zh
+    ? '四个并排面板：BFS 是整齐的圆，Dijkstra 是更大的圆，Greedy 是朝旗帜的窄飞镖，A* 是朝旗帜倾斜的水滴。'
+    : 'Four panels side by side: BFS a neat circle, Dijkstra a bigger circle, Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

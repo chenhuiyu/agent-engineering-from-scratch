@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>77-overestimate — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 77-overestimate: h(B) = 10 hides the good branch; the search
+// returns the cost-5 route S -> A -> G instead of the cost-3 optimum.
+// Nodes: S(160,450) B(430,300) A(430,600) G(730,450), radius 52.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('77-overestimate:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 820;
+  const N = { S: [160, 450], B: [430, 300], A: [430, 600], G: [730, 450] };
+  const RR = 52;
+  function seg(a, c, r) {
+    const dx = c[0] - a[0], dy = c[1] - a[1];
+    const L = Math.hypot(dx, dy);
+    const ux = dx / L, uy = dy / L;
+    return [a[0] + ux * r, a[1] + uy * r, c[0] - ux * r, c[1] - uy * r];
+  }
+  if (zh) {
+    b.push(D.T(70, 78, '一个坏猜测，一个自信的错误答案。', 30));
+    b.push(D.T(70, 140, 'h(B) = 10 藏起了好路。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One bad guess, one confident wrong answer.', 30));
+    b.push(D.T(70, 140, 'h(B) = 10 hides the good branch.', 44, { weight: 700, fatten: true }));
+  }
+  // Black edges into B (the branch that never gets expanded).
+  let s = seg(N.S, N.B, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.INK, sw: 6, head: 20 }));
+  b.push(D.path(D.wline(R, 466, 352, 505, 450, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 505, 450, 464, 548, { color: D.INK, sw: 6, head: 20 }));
+  // Red arrows: the long way S -> A -> G.
+  s = seg(N.S, N.A, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.FAILURE, sw: 11 }));
+  s = seg(N.A, N.G, RR + 4);
+  b.push(D.arrow(R, s[0], s[1], s[2], s[3], { color: D.FAILURE, sw: 11 }));
+  // Cost labels.
+  b.push(D.T(300, 372, '1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(532, 458, '1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(278, 556, '4', 30, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(610, 498, '1', 30, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  // Nodes.
+  for (const k of ['S', 'B', 'A', 'G']) {
+    const [cx, cy] = N[k];
+    b.push(D.path(D.wcircle(R, cx, cy, RR, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+    b.push(D.T(cx, cy + 16, k, 44, { weight: 700, anchor: 'middle' }));
+  }
+  // B crossed out in red.
+  b.push(D.path(D.wline(R, 388, 258, 472, 342, 2.0), { stroke: D.FAILURE, sw: 12 }));
+  b.push(D.path(D.wline(R, 472, 258, 388, 342, 2.0), { stroke: D.FAILURE, sw: 12 }));
+  // Price tag hanging on B: string + tag.
+  b.push(D.path(D.wline(R, 398, 344, 340, 420, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 235, 420, 200, 62, 10, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(335, 462, 'h(B) = 10', 32, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  // Wrong-answer label under the red route.
+  if (zh) {
+    b.push(D.T(600, 695, '代价 5，错误答案', 32, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+    b.push(D.T(70, 772, '最优解代价 3，连展开的机会都没有。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(600, 695, 'cost 5, wrong answer', 32, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+    b.push(D.T(70, 772, 'The optimum, cost 3, was never expanded.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'h(B) = 10 藏起了好路' : 'h(B) = 10 hides the good branch';
+  const desc = zh
+    ? '四个节点 S、B、A、G；B 被红色打叉，挂着 h(B) = 10 的价格牌；红色箭头绕远路从 S 到 A 到 G，代价 5，是错误答案。'
+    : 'Four nodes S, B, A, G; B is crossed out in red with a price tag h(B) = 10; a red arrow takes the long way S to A to G, cost 5, the wrong answer.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

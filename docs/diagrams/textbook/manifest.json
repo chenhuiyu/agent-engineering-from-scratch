@@ -304,5 +304,11 @@
     "76-budget-doors",
     "76-oracle-floor",
     "76-noise-wins"
+  ],
+  "77-a-star": [
+    "77-courier-crossroads",
+    "77-trace-heap",
+    "77-overestimate",
+    "77-four-searches"
   ]
 }
