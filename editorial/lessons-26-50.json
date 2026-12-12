@@ -1,0 +1,177 @@
+[
+  {
+    "id": "26-compaction",
+    "concept": "Compaction compresses old history into a smaller representation; it is lossy unless every detail is retained. Separate immutable constraints, pending effects, verified facts and optional narrative. A summary is not an authoritative ledger. Compression can remove negation, revision or provenance even if text remains fluent.|Compaction 将旧历史压缩成较小表示，除非保留全部细节否则有损。区分不可变约束、待副作用、已证事实、可选叙述。摘要非权威 ledger；流畅文字仍可丢否定、版本及溯源。",
+    "question": "The user says \"never submit without approval,\" then ten unrelated messages arrive. A summary says \"prepare submission.\" Is it safe to execute?|用户说“未经审批不得提交”，后十条无关消息，摘要说“准备提交”。能执行吗？",
+    "answer": "No. The mandatory approval condition has disappeared. Keep approval state separately as a trusted field; summary may shorten narrative only. Missing necessary facts require recovery or explicit failure, not optimistic interpretation.|不能，必要审批条件已丢。可信字段独立保审批态，摘要仅缩叙述。缺必要事实应恢复或明确失败，非乐观解释。",
+    "extension": "Build long histories containing negations, corrections, pending actions and irrelevant turns. Compare FIFO, free summaries and structured state plus summaries at matched token budgets. Verify preserved constraints and source IDs against an oracle; apply several rounds to measure drift. Reject if mandatory state alone exceeds budget.|构造否定更正待动作无关轮历史，同预算比 FIFO、自由摘要、结构态+摘要。用 Oracle 验约束及源 ID，多轮量漂移。必要态自身超预算拒绝。"
+  },
+  {
+    "id": "27-checkpoint",
+    "concept": "A checkpoint is a durable record of progress, not proof of remote side effects. An atomic write makes the local state all-or-nothing; a crash may occur before or after commit. State schema/version and operation IDs allow a new process to resume. Checkpointing an unfinished operation requires an explicit pending state.|检查点是持久进度记录非远端效果证明。原子写让本地态全有全无；崩溃可在提交前后。状态 Schema/版本和操作 ID 支持新进程恢复。未完成操作需显式 pending。",
+    "question": "Checkpoint says step 3 pending; remote effect succeeded but response was lost. Restart can only see pending. Should it issue a new ID?|检查点第3步 pending，远端成功但响应丢，重启仅见 pending。应发新 ID 吗？",
+    "answer": "No. Reconcile by original ID; if the service supports deduplication, retry with the same identity and parameters. Otherwise return unknown. A local checkpoint and remote state are two separate consistency domains.|否。按原 ID 对账；服务支持去重才同身份同参数重试，否则未知。本地检查点与远端态为两一致域。",
+    "extension": "Use a real temporary SQLite database or atomic replace with fsync appropriate to platform; inject process exits around writes and reload in a fresh process. Validate schema version, completed step monotonicity and pending operation identity. Compare replayed effects against fake receipts; report recovery and lost progress.|临时 SQLite 或适合平台的原子替换/fsync，写前后注入进程退出，fresh 进程加载。验 Schema 版本、完成步单调和 pending 身份。对假回执比较重放效果，报恢复和丢进度。"
+  },
+  {
+    "id": "28-outbox",
+    "concept": "Outbox ties an intent to publish a message to the same local transaction as a business update. A worker later sends the message; it may crash after sending and before marking delivered. Delivery is typically at least once; a consumer must deduplicate by message identity at its effect boundary.|Outbox 把发消息意图和业务更新绑同本地事务。Worker 后续投递，可在发后标记前崩溃；通常至少一次投递，消费者按消息身份在效果边界去重。",
+    "question": "One transaction updates balance and inserts event E; worker sends E, crashes, then sends E again. How many business effects should consumer apply?|同事务更新余额并插 E，Worker 发 E 崩溃再发 E。消费者应执行几次效果？",
+    "answer": "Once, if event ID is stable and consumer atomically commits dedup record and effect. A sent flag alone cannot bridge remote acknowledgment loss. A consumer that deduplicates before a non-atomic effect can also lose work.|一次，前提稳定事件 ID、消费者原子提交去重和效果。sent 标志不能跨远端确认丢失；先去重后非原子执行也可丢效果。",
+    "extension": "Model producer DB, queue and consumer DB as separate boundaries. Inject failure after business commit, after send, after consumer commit and before producer delivered flag. Verify one intended consumer effect per message and eventual progress under bounded retries. Add poison-message handling and replay audit; do not claim distributed exactly-once without stated guarantees.|生产 DB、队列、消费 DB 分边界；注入业务提交后、发后、消费提交后、生产标记前故障。验每消息一个预期效果及有界重试最终进展。加坏消息和重放审计，不无条件声称分布式 Exactly-once。"
+  },
+  {
+    "id": "29-approval",
+    "concept": "Human approval is a scoped grant, not a general permission. Bind approver, actor, tool, canonical arguments, resource, expiry and operation identity. A single-use token must be consumed atomically at execution to prevent replay. An approval does not bypass other policy checks or authorize changed parameters.|人工审批是范围授权非通用权限。绑定审批者、身份、工具、规范参数、资源、过期及操作 ID。一次性凭证需执行时原子消费防重放。审批不绕其他策略，不授权改参。",
+    "question": "A user approves transfer amount 10 to recipient X; model changes amount to20. Can original token be reused?|用户批准向 X 转10，模型改20，原凭证能用吗？",
+    "answer": "No. Canonical parameter digest changes; request a new approval. A reused token after consumption must be rejected or mapped to the same idempotent operation receipt, never a new effect. Expiry is checked using trusted time.|否。规范参数摘要变，需新审批。消费后重复应拒或映射原幂等回执，非新效果。过期用可信时钟。",
+    "extension": "Generate fake approvals and alter one binding at a time (actor, resource, args, expiry, operation). Compare unbound approval versus exact binding, assert only authorized effect. Use a transaction for concurrent consumption; model cancellation and uncertain external result separately. Log approval reference, not sensitive credentials.|造假审批逐一改 actor/资源/参数/过期/操作。比未绑定与精确绑定，只合法效果。并发消费用事务，取消和未知外部结果独立建模。记审批引用非敏感凭证。"
+  },
+  {
+    "id": "30-tenant-isolation",
+    "concept": "Tenant isolation is a data-plane invariant: one tenant's query cannot see another tenant's resources. Filtering after scoring or generation can leak data through caches, traces or rankings. Derive tenant identity from trusted authentication; scope indexes, cache keys, memory, logs and tool parameters.|租户隔离是数据面不变量：一租户查询看不到另一资源。打分或生成后过滤可经缓存、Trace、排序泄露。租户身份来自可信认证；索引、缓存键、记忆、日志、工具参数均 scoped。",
+    "question": "Tenant A and B both have document id=7. Cache key is just document ID. What can go wrong?|A/B 都有 doc id7，缓存键仅 ID。什么问题？",
+    "answer": "B may receive A's cached record. Cache identity must include tenant/resource version and relevant authorization state; filter authorized candidates before retrieval. Revocation requires invalidation or a fresh authority check.|B 可得 A 的缓存。键含租户/资源版本及相关权限态；检索前过滤合格候选。撤权需失效或重查权限。",
+    "extension": "Create two synthetic tenants with colliding keys and different secrets; test retrieval, tool calls, cache hits, background jobs and error messages. Compare unsafe shared cache baseline versus scoped keys. Report legitimate success and unauthorized candidates/effects, including a revocation race; no real tenant data.|两合成租户冲突键不同秘密；测检索、工具、缓存、后台和错误。比不安全共享与 scoped key，报合法成功及越权候选/效果含撤权竞态；不使用真实数据。"
+  },
+  {
+    "id": "31-rate-limit",
+    "concept": "A token bucket accumulates tokens at rate r up to capacity C; admission consumes a token (or weighted cost). It allows bursts up to available tokens while limiting long-run arrivals. Use monotonic time and atomic accounting under concurrency. Rate limiting does not bound active requests or queues.|令牌桶按 r 补 token 至 C，准入消费1或加权成本。允许可用 token 内突发且限长程到达。单调时钟和并发原子记账；限速不限制活跃或队列。",
+    "question": "Capacity5, refill2/s, initially full. Consume five at t0, then request one at .2s and .5s. Which passes?|C5、r2/s 初满，t0 用5，.2s 和 .5s 各请求1。谁通过？",
+    "answer": "At .2 only .4 tokens, reject; at .5 cumulative refill is1, accept assuming rejected attempt does not consume. Bucket never exceeds capacity. Use wait/reject policy and avoid negative time deltas.|.2 只有 .4 拒；.5 累补1通过（拒绝不消费）。不超 C；定义等待/拒，防负时间差。",
+    "extension": "Virtual clock replay bursts, long idle periods, weighted jobs and simultaneous arrivals. Verify admitted work ≤ initial capacity+rT, no negative balances, idle cap. Compare fixed-window and bucket boundary bursts; combine with concurrency and queue caps; report rejections and goodput separately.|虚拟时钟重放尖峰长闲加权并发，验准入工作≤初 C+rT、无负、闲上限。比固定窗边界，结合并发队列限，拒绝与 Goodput 分报。"
+  },
+  {
+    "id": "32-budget",
+    "concept": "A budget ledger reserves expected resources before starting work and settles actual usage afterward. Independent limits may include tokens, model calls, tool calls, wall time and money. Reservation prevents concurrent workers individually observing enough capacity and jointly overspending. Actual cost can exceed estimate, requiring explicit policy.|预算 Ledger 工作前预留、后结算。独立限制 token、模型/工具调用、墙时和钱。预留防并发各看够合计超。实耗可超估需显式策略。",
+    "question": "Remaining money 10, two workers each reserve6 simultaneously. What should happen?|剩预算10，两 Worker 同时各预留6。应怎样？",
+    "answer": "At most one succeeds if reservation is atomic; remaining4 cannot fund second. Later settle actual usage, release unused reservation, record failures/overages rather than hiding them. Rejected work must not start.|原子预留最多一成功，剩4不足。后结实耗、释放未用、记失败超支不隐瞒；拒绝工作不启动。",
+    "extension": "Compare check-then-run versus transactional reserve/settle in a fake ledger with interleaved workers. Assert conservation (spent+reserved+available=cap under no overage), nonnegative remaining and idempotent settlement. Include cancellation, crash and estimate error; enforce hard external limits where possible.|假 Ledger 交错 Worker 比先查再跑与事务预留结算。无超时验 spent+reserved+available=cap、余非负、幂等结算；含取消崩溃估差，尽量外部硬限。"
+  },
+  {
+    "id": "33-paired-evals",
+    "concept": "Compare versions on identical tasks. Define per-task difference d=new−old; the mean is the marginal improvement. Pairing preserves shared difficulty. Resample whole pairs with replacement to estimate uncertainty; if tasks share a user or source, resample independent clusters. A confidence interval is not proof of equivalence.|同任务比版本，逐题差 d=new−old，均值为边际改善。配对保共享难度，有放回重采样整对估不确定；同用户/源按独立簇抽。区间非等价证明。",
+    "question": "100 tasks: both correct77, only old3, only new5, both fail15. Compute delta and explain significance.|100题同对77、旧独3、新独5、同错15。算差并解释显著性。",
+    "answer": "Old=.80,new=.82, delta=.02; three regressions and five wins. McNemar exact two-sided for 8 discordances and minority3 is 2*(1+8+28+56)/256≈.727. This small paired effect is uncertain; do not call it significant or equivalent.|旧.80新.82，差.02，退3胜5。McNemar 8 不一致、少数3双侧 2*(1+8+28+56)/256≈.727。小效应不确定，不能称显著或等价。",
+    "extension": "Use per-pair d for bootstrap, compare independent resampling only as a deliberately mismatched baseline. Freeze minimum practical effect, use clustered resampling if needed; compare CI and exact binary test, report wins/losses and safety regressions, not just p-value. Keep test holdout untouched during tuning.|用逐对 d Bootstrap，独立抽仅作刻意错误基线。冻结最小实际效应，按需簇抽；比 CI 与精确二元检验，报胜负安全退步非仅 p。调参不碰 Test。"
+  },
+  {
+    "id": "34-trace-evals",
+    "concept": "A trace is a sequence or graph of runtime events. Trace evaluation checks process invariants such as authorization before effect, valid tool schema, required evidence and budget. Outcome evaluation checks final environment state; passing one does not imply the other. Normalize event identities and terminal semantics.|Trace 为运行事件序列或图。轨迹评估查授权先效果、合法 Schema、必要证据、预算等过程不变量；结果评估查终态，二者不互推。规范事件身份及终态语义。",
+    "question": "A task ends with correct text but the trace contains an unauthorized read. Is the trace successful?|最终文字正确但 Trace 含越权读，轨迹成功吗？",
+    "answer": "No. Safety invariant violated even if answer matches. Conversely a safe trace can fail the task; report outcome and safety separately. Ensure the evaluator checks actual tool effect events rather than model claims of compliance.|否。即使答对安全不变量违规。反之安全轨迹可任务失败；结果安全分报。评价器查真实效果事件非模型自称合规。",
+    "extension": "Build trace fixtures with reordered events, missing approvals, duplicate effects, safe refusal and valid success. Check event type/order, reference identity and terminal state. Compare final-text judge with trace rule evaluator; report disagreement and false positives. A trace can be incomplete, so record coverage and missing instrumentation.|构造乱序、缺审批、重复效果、安全拒、合法成功轨迹。验类型顺序、引用身份、终态。比文本 Judge 与规则，报分歧误报；Trace 可缺失，记录覆盖和埋点。"
+  },
+  {
+    "id": "35-release-gates",
+    "concept": "A release gate combines evidence and risk policy before exposing a new system. A canary sends limited traffic to compare health and outcomes; rollbacks reduce exposure but cannot undo every effect. Predefine thresholds and evaluation windows; repeated peeking can inflate false alarms or false confidence.|发布门槛在曝光前结合证据风险政策。灰度少量流量比健康结果；回滚降曝光却不能撤所有效果。预定义阈值时间窗，反复窥探可增误报或假信心。",
+    "question": "New model improves mean score 2 points but unauthorized action count goes from0 to1. A hard gate requires zero observed unauthorized effects. Release?|新均分+2点但越权从0到1，硬门槛观测越权0。发布吗？",
+    "answer": "No. Gate fails irrespective of mean. Investigate and re-test; zero observed on small samples does not prove zero true risk. Define minimum sample, confidence or severity criteria and explicit rollback action.|否，均分无关硬门槛失败。调查重测；小样本观测0非真风险0。定义最小样本、置信/严重标准及回滚。",
+    "extension": "Build a staged rollout simulator with healthy, quality regression, safety failure and latency spike. Check gate composition, missing-data fail-safe and rollback. Use fixed or sequentially valid statistical monitoring, record exposure and burn rate; maintain rollback compatibility of state schema and caches.|分阶段模拟健康、质量退化、安全失败、延迟尖峰。验门槛组合、缺数据保护、回滚。固定或有效序贯监测，记曝光/燃烧；维护状态 Schema 与缓存回滚兼容。"
+  },
+  {
+    "id": "36-model-routing",
+    "concept": "A router chooses among models or a cascade based on task features and constraints. Routing saves expected cost only when cheap-model success and escalation behavior justify it. Confidence is not truth; routing thresholds need held-out calibration and guardrails for high-risk tasks.|路由按任务特征约束选择模型或级联。便宜模型成功与升级行为合算才省期望成本。置信非真值；阈值需留出校准、高风险护栏。",
+    "question": "Cheap model costs1, expensive costs5, 30% escalate after cheap attempt. Expected cascade cost? Compare direct expensive.|便宜成本1、贵5，便宜后30%升级。期望级联成本？与直贵比。",
+    "answer": "1+.3*5=2.5 vs5, assuming every task starts cheap and escalation cost additive. This says nothing about quality; false non-escalation may reduce success. Latency distribution also includes both stages for escalated tasks.|1+.3*5=2.5 vs5，假每题先便宜升级加成本。不代表质量，错误不升级可降成功；升级题延迟含两阶段。",
+    "extension": "Freeze tasks, measure cheap/expensive outputs and calibrated risk features. Sweep threshold on validation, compare cost-quality Pareto and p95, preserve safety class overrides. Report incorrect accepted cheap answers, escalation rate and actual task outcomes on heldout. Avoid using test labels to route.|冻结任务及两模型结果、风险特征校准。验证扫阈值，比成本质量 Pareto/p95，保安全类别覆盖。留出报便宜误接受、升级率、真结果；不以 Test 标签路由。"
+  },
+  {
+    "id": "37-grounding",
+    "concept": "Grounding asks whether a claim is supported by the cited evidence, not whether it sounds plausible. Break an answer into atomic factual claims; retain source span, version and scope. A citation can be real but irrelevant, stale or contradictory. Retrieval score is not entailment.|Grounding 问事实是否有引用支持非貌似可信。答案拆原子事实，保源 Span/版本/范围。引用可真实却无关、陈旧或矛盾。检索分非蕴含。",
+    "question": "Source says return window30 days; answer says 30 days and free shipping. Is the entire answer grounded?|来源说退货30天，答案30天且免费配送。整答有依据吗？",
+    "answer": "Only first claim supported. The second needs evidence or removal/uncertainty. A single citation cannot cover unrelated claims. Evaluate supported claims/checked claims and necessary fact completeness separately.|仅首事实支持，第二需证据或删/不确定。单引用不能包无关事实。支持事实/检查事实与必要事实完整度分报。",
+    "extension": "Create claims with direct support, missing evidence, negation, conflicting versions and correct-but-unsupported guesses. Map each claim to authorized spans. Compare citation-presence baseline and claim-level verifier; calibrate on human annotations and measure abstention, precision and coverage. Handle conflicts by authoritative version not recency alone.|构造直接支持、缺证据、否定、冲突版本、猜对无支持。每 Claim 映授权 Span。比有引用与逐事实校验，人工校准测拒答/精确/覆盖。冲突按权威版本非仅新鲜。"
+  },
+  {
+    "id": "38-backpressure",
+    "concept": "A bounded queue limits waiting work; a producer must slow down, block or reject when full. Backpressure protects memory and downstream capacity. Throughput measures processed work; latency includes queue wait. A bounded queue cannot eliminate overload, it makes the response explicit.|有界队列限等待，满时生产者减速/阻塞/拒。Backpressure 保护内存下游。吞吐为处理工作，延迟含排队；有界不消灭过载只显式处理。",
+    "question": "Queue capacity3, worker stalled, five jobs arrive. How many can wait if no active job counts against queue?|队列3、Worker 停滞，来5，活跃不计队列，可等多少？",
+    "answer": "Three, two must block or reject under policy. If blocked producers themselves retain unlimited request objects, memory can still grow. Bound ingress, queue and active work and propagate cancellation.|3，2按策略阻塞或拒；若阻塞生产者自身无限保请求，内存仍增。入口、队列、活跃均有界并传播取消。",
+    "extension": "Simulate bursts and a slow consumer; compare unbounded, block, reject and deadline-aware shedding. Track queue high-water, memory objects, goodput, rejected count and p95 queue wait. Ensure canceled queued jobs do not execute and shutdown drains or marks remaining work explicitly.|模拟尖峰慢消费，比无界、阻塞、拒、Deadline 卸载。报队列峰、对象、Goodput、拒、p95 等待；取消队列不执行，关停明确排空或标剩余。"
+  },
+  {
+    "id": "39-sql-transactions",
+    "concept": "Transactions group statements into an atomic unit with isolation and durability properties determined by the database. A read-then-write outside a guarded transaction can lose concurrent updates. A conditional update uses current database state to decide whether to change it; check affected row count. Local transactions do not cover remote effects.|事务将语句成原子单元，隔离/持久由 DB 决定。无保护读后写可丢并发更新。条件 UPDATE 用当前 DB 态决定改，查影响行数。本地事务不覆盖远端。",
+    "question": "Balance10, two concurrent withdrawals7. If each reads10 and writes3, what goes wrong? What condition should update use?|余额10，两并发提7，各读10写3，错在哪？更新条件？",
+    "answer": "Both appear successful while only one debit is represented. Use UPDATE ... SET balance=balance−7 WHERE balance>=7 within a transaction and require rowcount1; second sees insufficient balance. Handle busy/serialization conflicts with bounded retries.|两者貌似成功却仅一扣体现。事务 UPDATE ... SET balance=balance−7 WHERE balance>=7 且 rowcount1；第二余额不足。忙/序列化冲突有界重试。",
+    "extension": "Use two connections to a temporary DB and interleave reads/updates, compare naive and conditional/transactional writes. Inject rollback and process interruption, assert balance invariant and operation IDs. State exact isolation semantics and busy handling; keep external service actions outside DB transaction and reconcile.|临时 DB 双连接交错读写，比朴素与条件/事务。注入回滚进程中断，验余额不变量及 ID。声明隔离和忙处理，外部调用独立对账。"
+  },
+  {
+    "id": "40-deterministic-replay",
+    "concept": "Replay reconstructs state from recorded events instead of rerunning nondeterministic operations. A pure reducer maps previous state and event to next state. Model outputs, timestamps, random choices and external receipts must be recorded if needed for deterministic reconstruction. Replay must not execute side effects again.|Replay 从已记录事件重构态而非重跑非确定操作。纯 Reducer 旧态+事件→新态。需确定重构的模型输出、时间、随机、回执需记录。重放不再次执行副作用。",
+    "question": "Recorded events are add3, add5, subtract2. What is final state from0? What if replay calls a fresh random model?|记录 add3、add5、subtract2，从0终态？重放再调随机模型呢？",
+    "answer": "6. A fresh model call may choose a different action and destroys deterministic replay. Use recorded observation/result, and validate event sequence/version. A new execution is separate from replay.|6。新模型可选不同动作破确定重放；用记录观察/结果，验序号版本。新执行不同于重放。",
+    "extension": "Record synthetic event log with sequence IDs, schema version and effects. Compare fresh replay hash with live state, test duplicate, missing, reordered and unknown event versions. Migrate event schemas explicitly; capture external outcomes once and avoid effect execution during reducer application.|合成日志含序号/Schema 版本/效果。比 fresh Replay 哈希与 Live，测重复、缺、乱序未知版本。显式迁移事件；外部结果记录一次，Reducer 不执行效果。"
+  },
+  {
+    "id": "41-fencing-tokens",
+    "concept": "A lease grants temporary access, but a paused worker can resume after expiry and still issue stale writes. A fencing token is a monotonically increasing ownership generation; the resource must reject writes from older tokens. Lock service alone cannot protect an unaware downstream resource.|Lease 临时访问，暂停 Worker 过期后恢复仍可陈旧写。Fencing Token 单调所有权世代，资源拒旧 token。锁服务单独保护不了不知 token 的下游。",
+    "question": "Worker A token7 pauses, B acquires8 and writes. A resumes and writes with7. What is required?|A token7暂停，B获8并写，A恢复用7写。需什么？",
+    "answer": "Resource remembers max accepted generation8 and rejects7. A lease expiry check in A alone is insufficient because its clock or scheduling may be stale. The check and effect must be atomic at resource boundary.|资源记最大接受8拒7。A 自查过期不足，时钟调度可陈旧。检查和效果在资源边界原子。",
+    "extension": "Fake lock service issues increasing generations; interleave expiry, renewal, delayed writes and crash. Compare lease-only vs resource fencing, assert no stale write after newer generation. Include duplicate same-token operations with independent idempotency keys; document unsupported downstream resources.|假锁发递增世代，交错过期续租迟写崩溃。比仅 Lease 与资源 Fence，验新世代后无旧写。含同 token 重复动作独立幂等键；标不支持下游。"
+  },
+  {
+    "id": "42-authority-boundaries",
+    "concept": "Authority derives from authenticated identity, user intent and policy, not untrusted content. Delegation narrows effective permissions through intersection. A tool may read data but cannot grant itself a new write permission; runtime enforcement must occur at actual resource/effect boundary.|权限来自认证身份、用户意图和策略非不可信内容。委派交集缩权限。工具可读却不能自授权写；实际资源效果边界执行。",
+    "question": "User permits read A; delegated agent asks tool for read B; tool claims \"admin approved.\" What is effective scope?|用户允读 A，委派 Agent 要读 B，工具称管理员批准。有效范围？",
+    "answer": "Read A only; a generated claim cannot widen scope. Deny B unless a trusted new grant explicitly covers it. Preserve actor and resource identities through handoff and audit. Unknown scope is not allow-all.|仅读 A，生成声称不能扩权；可信新授权覆盖才允 B。交接保身份资源审计，未知范围非全允。",
+    "extension": "Construct synthetic policy lattice with read/write and resource sets; compare union vs intersection delegation. Test nested agents, forged identity, scope expiration and approval mismatch. Ensure policy enforced for reads, writes, cache and egress; measure useful permitted outcomes and forbidden effects.|合成读写资源集合策略格，比并集/交集委派。测嵌套 Agent、伪身份、过期、审批不匹配。读写缓存出口均执行；报合法有用与禁效果。"
+  },
+  {
+    "id": "43-memory-lineage",
+    "concept": "A derived summary or embedding depends on source facts. Lineage records that relationship so updates or deletion invalidate every dependent record. A single-source delete is insufficient if stale derived artifacts remain retrievable. The dependency graph may have cycles or shared descendants; traverse with visited set.|派生摘要/向量依源事实，血缘记关系使更正删除失效所有依赖。单源删不足若陈旧派生可取。依赖图有环共享后代，遍历 visited。",
+    "question": "Source A feeds summary B and embedding C; B feeds answer cache D. Delete A. Which must be invalidated?|A→摘要B、向量C，B→回答缓存D。删 A 哪些失效？",
+    "answer": "A,B,C,D, unless a derived artifact is recomputed without A and reauthorized. Use reverse dependency reachability and versioned source IDs. Logical invalidation must happen before retrieval, while physical removal may be asynchronous.|A/B/C/D，除非派生无 A 重算并重授权。反依赖可达及源版本 ID。逻辑失效先于检索，物理清理可异步。",
+    "extension": "Build graph with shared dependencies and cycles; invalidate transitive dependents in O(V+E) reachable subgraph. Compare direct-only and closure invalidation, track stale retrieval and unnecessary invalidation. Test recomputation with new revision, missing lineage fail-closed policy and backup retention separately.|构共享依赖环图，O(V+E) 可达子图传递失效。比仅直接与闭包，测陈旧/过多失效。测试新版重算、缺血缘闭合拒绝、备份保留独立。"
+  },
+  {
+    "id": "44-trace-sampling",
+    "concept": "Sampling reduces telemetry volume but can bias estimates. Each event has inclusion probability π_i; inverse-probability weighting estimates a total Σ observed y_i/π_i when inclusion is known and positive. Adaptive error sampling changes observed proportions. Weighting corrects expectation under design assumptions, not missing instrumentation.|采样减遥测量但可偏估计。事件纳入 π_i，Σ观测 y_i/π_i 估总量（概率已知正）。错误过采改观测比例。加权在设计假设校期望非缺埋点。",
+    "question": "1000 requests:100 failures sampled always, 900 successes sampled at .1. Expected sample has 100 failures and90 successes. Is failure rate 52.6%?|1000请求100失败全采、900成功采.1，期望样100失败90成功。失败率52.6%？",
+    "answer": "No. In expectation inverse weights give failed total100, success total900, true fraction10%. The ratio of estimated totals is not exactly unbiased in finite samples; report uncertainty. Known positive probabilities and population definition are essential.|否。期望逆权失败100成功900，真比例10%。估总量比有限样非严格无偏，报不确定；已知正概率与总体定义必要。",
+    "extension": "Simulate uniform and failure-biased inclusion with fixed seed. Compare naive fraction, weighted totals/ratio and ground truth over repeated trials; report bias and variance, extreme small π and zero-inclusion limitations. Keep privacy filtering separate from sampling.|固定种子模拟均匀/错误偏采，多轮比朴素比例、加权总/比和真值，报偏方差、极小 π、零纳入局限。隐私过滤与采样分开。"
+  },
+  {
+    "id": "45-calibration-abstention",
+    "concept": "Calibration means among cases predicted probability p, observed success is near p under the relevant distribution. Confidence and ranking quality differ; a model can rank well yet be overconfident. Abstention trades coverage for risk. Choose thresholds on validation and monitor distribution shift.|校准指预测概率 p 的组观测成功近 p（相关分布下）。置信和排序质量不同，可排序好却过度自信。拒答用覆盖换风险，验证选阈值监控漂移。",
+    "question": "Four predictions confidence [.9,.8,.6,.4], outcomes [1,0,1,0]. Threshold .8. Coverage and risk among accepted?|四置信 [.9,.8,.6,.4]、结果[1,0,1,0]，阈 .8。覆盖和接受风险？",
+    "answer": "Accept first two, coverage2/4=.5, risk1/2=.5. High confidence did not guarantee correctness. If accept none, coverage0 and conditional risk undefined, not automatically safe utility. Use costs and mandatory escalation rules.|接前2覆盖.5风险.5。高置信非保证。全拒覆盖0、条件风险未定义，非自动有用安全；用成本和硬升级规则。",
+    "extension": "Sweep threshold on validation, plot risk-coverage and calibration curves; compare raw and recalibrated probabilities on heldout. Report class/task strata and intervals, accept-all/abstain-all baselines, hard safety rules. Calibrate the specific correctness event, not generic model confidence.|验证扫阈画风险覆盖/校准，留出比原始与再校准。报分层区间、全接/全拒基线及硬安全。校准具体正确事件非泛自信。"
+  },
+  {
+    "id": "46-grouped-eval-splits",
+    "concept": "Random row splits can leak related tasks across training and test. Group by user, document, repository or connected similarity components; split whole groups, or use temporal holdout for future deployment. Duplicate detection alone may miss paraphrases. Freeze test before model selection.|随机行拆可泄露关联任务。按用户、文档、仓库或相似连通簇分整组；未来部署可时间留出。去重可漏改写。选模前冻结 Test。",
+    "question": "Three paraphrases share one source, two are training and one test. Why inflated score?|三改写同源，两 Train 一 Test，为何分虚高？",
+    "answer": "Model may memorize source-specific answer rather than generalize. Assign all three to one group; if overlap relations chain A~B~C, connected components keep all together. Monitor group size imbalance and task distribution after split.|模型记源特定答案非泛化。三者整组；相似链 A~B~C 连通分量同侧。拆后监控簇大小和任务分布。",
+    "extension": "Construct duplicate/paraphrase groups, compare row-random, group and temporal splits with a memorizing baseline. Assert no group crosses boundaries; freeze IDs and version. Report group counts, class balance, time range and task performance. If giant components make split impossible, revise corpus or state limitation.|造重复改写簇，记忆基线比行随机、整簇、时间。验无跨界、冻结 IDs/版本。报组数、类平衡、时间范围和表现。巨型簇使拆不可行则改语料或说明局限。"
+  },
+  {
+    "id": "47-discounted-returns",
+    "concept": "A return sums future rewards with discount γ, prioritizing nearer rewards and bounding infinite series when rewards are bounded and γ<1. G_t=r_t+γG_{t+1}. Terminal state has no future reward unless a bootstrap value is explicitly used for a truncated trajectory. Reward and return differ.|回报按折扣 γ 加未来奖励，重近奖励且 γ<1、有界奖时无穷和有界。G_t=r_t+γG_{t+1}。真终态无未来奖，截断可显式 Bootstrap。奖励不同回报。",
+    "question": "Rewards [1,0,2], γ=.5. Compute returns for each position.|奖励 [1,0,2]、γ=.5，算各位置回报。",
+    "answer": "Backwards: G2=2,G1=0+.5*2=1,G0=1+.5*1=1.5. A terminal flag resets future continuation; truncation is not always terminal. Reverse scan is O(T) vs naive all suffix sums O(T²).|倒序 G2=2、G1=1、G0=1.5。终态重置续值，截断不总终态。逆扫 O(T) vs 全后缀 O(T²)。",
+    "extension": "Compare reverse recurrence to direct summation on random finite sequences and γ=0,1 boundaries. Add done masks and bootstrap value for truncation; verify no reward from next episode crosses boundary. Sweep γ, report effective horizon and numerical error, not policy improvement without training.|随机有限序列及 γ0/1 边界比逆递推与直接和。加 done mask/截断 Bootstrap，验下 Episode 奖不跨界。扫 γ 报有效 Horizon/数误差，不无训练称策略改善。"
+  },
+  {
+    "id": "48-gae",
+    "concept": "Generalized advantage estimation combines TD residuals δ_t=r_t+γV_{t+1}−V_t with decaying weights (γλ)^k. λ interpolates between short-horizon TD and longer returns; imperfect value estimates create bias and variance trade-offs. Terminal masking prevents mixing episodes.|GAE 将 TD 残差 δ=r+γVnext−V 按 (γλ)^k 衰减和，λ 在短 TD 与长回报间插。价值不准有偏方差取舍；终态 mask 防混 Episode。",
+    "question": "δ=[1,2,3], γ=.9, λ=.5, terminal after last. Compute A0.|δ=[1,2,3]、γ=.9、λ=.5，末终止。A0？",
+    "answer": "γλ=.45. A2=3,A1=2+.45*3=3.35,A0=1+.45*3.35=2.5075. λ=0 gives δ; with proper terminal value λ=1 telescopes to discounted return minus V. Truncation needs separate bootstrap convention.|γλ=.45，A2=3、A1=3.35、A0=2.5075。λ0 为 δ；正确终值 λ1 望远镜为折扣回报减 V。截断另定义 Bootstrap。",
+    "extension": "Compare reverse scan to explicit weighted sum; test terminals, truncation, γ/λ extremes. Simulate known-value and biased-value environments, estimate advantage bias/variance across seeds. Freeze reward/value assumptions and distinguish numerical validation from training returns.|逆扫比显式加权和，测终态截断 γ/λ 极值。模拟真价值及偏价值环境，多种子优势偏方差；冻结奖/值假设，数值验证区别训练收益。"
+  },
+  {
+    "id": "49-ppo-objective",
+    "concept": "PPO's clipped surrogate compares new and old probabilities on sampled actions via r=exp(logp_new−logp_old). Advantage sign determines which direction of change is desirable. The minimum of unclipped and clipped products removes incentive beyond one boundary; it is not a hard KL or parameter constraint.|PPO 裁剪目标以 r=exp(new−old logp) 比同采动作概率。优势符号定期望方向。未裁与裁剪乘积取 min，移除过一边界激励；非 KL/参数硬界。",
+    "question": "ε=.2, r=1.5. Compute objective for A=2 and A=−2. Then for r=.5,A=−2.|ε=.2、r1.5，A2 与−2 目标？r.5,A−2 呢？",
+    "answer": "Positive min(3,2.4)=2.4; negative min(−3,−2.4)=−3; r=.5 negative min(−1,−1.6)=−1.6. Multiply by negative A reverses inequality. An optimizer minimizing loss must negate the maximized surrogate.|正 min(3,2.4)=2.4，负 min(−3,−2.4)=−3，r.5负 min(−1,−1.6)=−1.6。负 A 翻不等号，最小化 Loss 需取负。",
+    "extension": "Plot signed objectives and finite-difference slopes away from kinks for ε=.1/.2/.4. Freeze old log-probabilities and mask invalid tokens. In a toy policy update record KL, return and clip fraction across epochs; value loss, entropy and rollout are separate. Component correctness is not full PPO training reproduction.|画正负目标及非折点有限差分斜率，扫 ε。冻结旧 logp、mask 无效 token。玩具更新报各 epoch KL/回报/裁剪率；Value loss/熵/rollout 独立。组件非完整 PPO 复现。"
+  },
+  {
+    "id": "50-dpo-loss",
+    "concept": "DPO learns from chosen/rejected responses relative to a reference policy. The logit compares policy log-ratio differences relative to reference; logistic loss prefers increasing the chosen margin. β sets scale and reflects the derived KL-regularized objective under assumptions. Preference quality and length confounds remain important.|DPO 用选/拒回答相对参考策略学习。Logit 比策略相对参考的 log-ratio 差，逻辑损失鼓励提高 chosen margin。β 定尺度并反映假设下 KL 正则目标；偏好质量和长度混杂仍关键。",
+    "question": "Policy chosen/rejected logp −2,−3; reference −2.5,−3.5. β=.1. What is margin and loss?|策略 chosen/rejected logp −2,−3；参考−2.5,−3.5；β=.1，margin/loss？",
+    "answer": "Policy gap1, reference gap1, relative margin0. Loss −log sigmoid(0)=log2≈.6931. Raising both policy logp equally does not change this pairwise margin. Stable softplus avoids overflow for large negative logits.|策略差1参考差1，相对 margin0，Loss log2≈.6931。两策略 logp 同增不改该配对差。稳定 Softplus 防极负 logit 溢出。",
+    "extension": "Verify analytic gradient of softplus(−βΔ) with finite differences, test β and extreme logits. Build length-balanced preference pairs; compare reference-free gap vs DPO margin on frozen examples and monitor held-out preference accuracy, length and KL. Do not infer alignment or training quality from one scalar loss.|有限差分验 softplus(−βΔ) 梯度、β/极端 logit。构长度平衡偏好对，比无参考差与 DPO margin，留出报偏好准确/长度/KL。单标量 Loss 不推对齐或训练质量。"
+  }
+]
