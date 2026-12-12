@@ -4,7 +4,7 @@
 
 **Learn AI agents by building them, not just by importing them.**
 
-v0.4 · 46 bilingual hands-on labs · Python 3.11+ · offline-first
+v0.5 · 64 bilingual hands-on labs · Python 3.11+ · offline-first
 
 For learners with no agent experience; expert-level outcomes require substantial independent production practice. Labs are teaching components, not production services.
 
@@ -39,6 +39,10 @@ Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference imp
 ## Paper reading and reproduction
 
 [50 bilingual paper reading cards and reproduction protocols](papers/README.md) (full replications not run).
+
+## Advanced algorithms and systems (18 labs)
+
+[Agent RL, inference optimization, coding agents, search and constrained decoding](docs/ADVANCED.md).
 
 ## Catalog
 
