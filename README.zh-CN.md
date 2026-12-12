@@ -48,6 +48,10 @@ python capstone/demo.py
 
 [离线可运行项目目录](projects/README.zh-CN.md)（教学基线，尚非真实模型或生产服务）。
 
+## Benchmark 与消融实验
+
+[公开数据集 SciFact 与组件消融](benchmarks/README.zh-CN.md)（结果由可复现工作流产生）。
+
 ## 课程目录
 
 按以下顺序学习，编号为稳定 ID。[完整学习计划](docs/STUDY_GUIDE.zh-CN.md) · [参考资料](docs/RESOURCES.zh-CN.md) · [基础知识](docs/foundations/README.zh-CN.md) · [专家课题](docs/EXPERT.zh-CN.md) · [毕业项目](capstone/README.zh-CN.md)

@@ -48,6 +48,10 @@ Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference imp
 
 [Runnable offline project catalog](projects/README.md) (teaching baselines, not live-model or production services).
 
+## Benchmarks and ablations
+
+[Public SciFact and component experiments](benchmarks/README.md) (results produced by a reproducible workflow).
+
 ## Catalog
 
 Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.md) · [Resources](docs/RESOURCES.md) · [Foundations](docs/foundations/README.md) · [Expert studies](docs/EXPERT.md) · [Capstones](capstone/README.md)
