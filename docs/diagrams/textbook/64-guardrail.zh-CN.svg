@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" role="img" aria-labelledby="title desc"><title id="title">掩码是护栏，不是流程图</title><desc id="desc">左边的路走一步就撞上红叉死胡同；右边的路两边有护栏，小人沿着它走到终点旗。</desc><rect width="900" height="800" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><path d="M420.0 700.0 L377.1 628.6 L332.4 558.5 L283.9 490.7 L237.6 421.5 L192.8 351.4 L150.0 280.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M106.0 201.0 L121.0 215.3 L136.2 229.5 L151.1 243.9 L165.0 259.4 L179.9 273.8 L194.0 289.0" fill="none" stroke="#B4233A" stroke-width="12"/><path d="M194.0 201.0 L178.4 214.8 L164.7 230.4 L150.7 245.7 L135.9 260.3 L119.7 273.3 L106.0 289.0" fill="none" stroke="#B4233A" stroke-width="12"/><text x="150" y="165" font-size="34" font-weight="700" fill="#B4233A" text-anchor="middle" paint-order="stroke" stroke="#B4233A" stroke-width="1.1" stroke-linejoin="round">死胡同</text><path d="M480.0 700.0 L527.4 630.5 L575.4 561.4 L621.5 491.0 L667.3 420.4 L712.7 349.6 L760.0 280.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M505.0 711.0 L552.0 641.2 L598.0 570.8 L643.4 499.9 L692.4 431.5 L738.7 361.3 L785.0 291.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M454.0 688.0 L501.9 618.8 L546.3 547.3 L595.6 479.0 L640.5 407.9 L686.2 337.2 L734.0 268.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M555.4 635.4 L547.0 631.8 L538.9 627.7 L530.9 623.2 L522.0 620.8 L513.8 616.8 L505.4 613.4" fill="none" stroke="#177245" stroke-width="7"/><path d="M734.6 366.6 L726.0 363.4 L717.6 360.0 L709.2 356.5 L701.3 351.8 L692.5 349.2 L684.6 344.6" fill="none" stroke="#177245" stroke-width="7"/><text x="775" y="480" font-size="27" font-weight="700" fill="#177245" text-anchor="middle">护栏</text><path d="M760.0 280.0 L760.4 258.3 L759.6 236.7 L761.4 215.0 L758.6 193.3 L758.5 171.7 L760.0 150.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 760 150 L 840 172 L 760 198 Z" fill="#E1F4E6" stroke="#177245" stroke-width="7"/><text x="760" y="122" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">终点</text><path d="M643.5 490.0 L638.8 500.9 L630.3 507.8 L620.0 513.1 L608.1 510.6 L601.1 500.9 L595.8 490.0 L599.0 477.9 L609.7 472.1 L620.0 466.7 L630.3 472.2 L640.1 478.4 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M628.0 464.0 L632.6 460.7 L637.1 457.2 L641.9 454.1 L645.5 449.5 L649.1 445.0 L654.0 442.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="594" cy="488" r="8" fill="#111111"/><path d="M578.0 468.0 L583.3 467.2 L588.7 466.9 L594.1 466.5 L599.3 465.2 L604.6 463.9 L610.0 464.0" fill="none" stroke="#111111" stroke-width="6"/><circle cx="646" cy="488" r="8" fill="#111111"/><path d="M630.0 468.0 L635.3 466.9 L640.7 466.6 L646.0 465.8 L651.4 465.7 L656.7 465.3 L662.0 464.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M604.0 524.0 L609.3 523.6 L614.7 524.1 L620.0 523.5 L625.3 523.7 L630.7 523.8 L636.0 524.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M620.0 512.0 L619.4 522.3 L621.6 532.7 L620.0 543.0 L621.8 553.3 L621.2 563.7 L620.0 574.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M620.0 530.0 L609.8 534.0 L599.6 538.0 L588.8 540.5 L579.3 546.4 L568.0 547.4 L558.0 552.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="554" cy="554" r="9" fill="#111111"/><path d="M620.0 530.0 L629.9 534.8 L640.2 538.6 L650.9 541.3 L660.9 546.0 L672.3 546.6 L682.0 552.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="686" cy="554" r="9" fill="#111111"/><path d="M 609 520 L 631 520 L 625 558 L 620 568 L 615 558 Z" fill="#111111"/><text x="450" y="782" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">起点</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">掩码是护栏，不是流程图</title>
+<desc id="desc">左边的路走一步就撞上红叉死胡同；右边的路两边有护栏，小人沿着它走到终点旗。</desc>
+<rect width="1200" height="800" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<line x1="600" y1="720" x2="180" y2="300" stroke="#111111" stroke-width="9"/>
+<line x1="600" y1="720" x2="1020" y2="300" stroke="#111111" stroke-width="9"/>
+<line x1="135" y1="205" x2="225" y2="295" stroke="#B4233A" stroke-width="12"/>
+<line x1="225" y1="205" x2="135" y2="295" stroke="#B4233A" stroke-width="12"/>
+<text x="180" y="180" font-size="34" font-weight="700" fill="#B4233A" text-anchor="middle">死胡同</text>
+<line x1="619.8" y1="739.8" x2="1039.8" y2="319.8" stroke="#177245" stroke-width="7"/>
+<line x1="580.2" y1="700.2" x2="1000.2" y2="280.2" stroke="#177245" stroke-width="7"/>
+<line x1="745.8" y1="613.8" x2="706.2" y2="574.2" stroke="#177245" stroke-width="7"/>
+<line x1="934.8" y1="424.8" x2="895.2" y2="385.2" stroke="#177245" stroke-width="7"/>
+<line x1="1020" y1="300" x2="1020" y2="150" stroke="#111111" stroke-width="8"/>
+<path d="M 1020 150 L 1110 172 L 1020 198 Z" fill="#E1F4E6" stroke="#177245" stroke-width="7"/>
+<text x="1020" y="122" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">终点</text>
+<path d="M 801.5 495.5 L 800.5 505.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 818.5 495.5 L 819.5 505.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 788 469 Q 778.5 453.5 782.5 440.5" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 832 469 Q 841.5 453.5 837.5 440.5" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="800.5" cy="506.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<ellipse cx="819.5" cy="506.5" rx="6.5" ry="3" fill="#2E2E2E"/>
+<ellipse cx="810" cy="472.5" rx="24" ry="26" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="810" cy="425" r="21" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="802.5" cy="422.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="817.5" cy="422.5" r="5.5" fill="#2E2E2E"/>
+<path d="M 802.5 431.5 Q 810 438.5 817.5 431.5" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<circle cx="796.5" cy="430.5" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="823.5" cy="430.5" r="7" fill="#FF9E9E" opacity="0.55"/>
+<text x="1120" y="480" font-size="27" font-weight="700" fill="#177245" text-anchor="middle">护栏</text>
+<text x="600" y="782" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">起点</text>
+</g>
+</svg>
