@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-memory-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 10-memory-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "10-memory-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  User code", "label_zh": "01  用户程序", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  put(user,key,value)", "label_zh": "02  put 写入", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  UPSERT composite key", "label_zh": "03  复合键更新", "shape": "rect", "role": "s", "sub": null}, {"id": "D", "label_en": "04  get(user,key)", "label_zh": "04  get 查询", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Value or None", "label_zh": "05  值或 None", "shape": "rect", "role": "s", "sub": null}, {"id": "F", "label_en": "06  delete(user,key)", "label_zh": "06  delete 删除", "shape": "rect", "role": "t", "sub": null}, {"id": "G", "label_en": "07  Only scoped fact removed", "label_zh": "07  仅删除授权范围事实", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Memory lifecycle: put, get, delete — diagram", "zh-CN": "记忆生命周期：put、get、delete — 图表"}, "desc": {"en": "Redesigned diagram: User code → put(user,key,value) → UPSERT composite key → get(user,key) → Value or None → delete(user,key) → Only scoped fact removed.", "zh-CN": "重绘示意图：用户程序 → put 写入 → 复合键更新 → get 查询 → 值或 None → delete 删除 → 仅删除授权范围事实。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-memory-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

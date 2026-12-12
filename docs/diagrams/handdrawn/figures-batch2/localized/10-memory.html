@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-memory — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 10-memory — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "10-memory", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "E", "label_en": "05  Recall request", "label_zh": "05  \u53ec\u56de\u8bf7\u6c42", "shape": "rect", "role": "s", "sub": null}, {"id": "F", "label_en": "06  Scope and revision check", "label_zh": "06  \u68c0\u67e5\u8303\u56f4\u53ca\u7248\u672c", "shape": "rect", "role": "b", "sub": null}, {"id": "A", "label_en": "01  New fact", "label_zh": "01  \u65b0\u4e8b\u5b9e", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Write path", "label_zh": "02  \u5199\u5165\u8def\u5f84", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  Session store", "label_zh": "03  \u4f1a\u8bdd\u5b58\u50a8", "shape": "rect", "role": "s", "sub": null}, {"id": "D", "label_en": "04  Long-term store", "label_zh": "04  \u957f\u671f\u5b58\u50a8", "shape": "rect", "role": "s", "sub": null}, {"id": "G", "label_en": "07  Retrieve eligible fact", "label_zh": "07  \u8bfb\u53d6\u6709\u6548\u4e8b\u5b9e", "shape": "rect", "role": "t", "sub": null}, {"id": "H", "label_en": "08  Return fact with source", "label_zh": "08  \u8fd4\u56de\u5e26\u6765\u6e90\u4e8b\u5b9e", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Session and long-term memory \u2014 diagram", "zh-CN": "\u77ed\u671f\u3001\u957f\u671f\u8bb0\u5fc6\u4e0e SQLite \u2014 \u56fe\u8868"}, "desc": {"en": "Redesigned diagram: New fact \u2192 Write path \u2192 Session store \u2192 Long-term store \u2192 Recall request \u2192 Scope and revision check \u2192 Retrieve eligible fact \u2192 Return fact with source.", "zh-CN": "\u91cd\u7ed8\u793a\u610f\u56fe\uff1a\u65b0\u4e8b\u5b9e \u2192 \u5199\u5165\u8def\u5f84 \u2192 \u4f1a\u8bdd\u5b58\u50a8 \u2192 \u957f\u671f\u5b58\u50a8 \u2192 \u53ec\u56de\u8bf7\u6c42 \u2192 \u68c0\u67e5\u8303\u56f4\u53ca\u7248\u672c \u2192 \u8bfb\u53d6\u6709\u6548\u4e8b\u5b9e \u2192 \u8fd4\u56de\u5e26\u6765\u6e90\u4e8b\u5b9e\u3002"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-memory');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
