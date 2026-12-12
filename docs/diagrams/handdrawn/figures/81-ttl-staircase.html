@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>81-ttl-staircase — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 81-ttl-staircase: truth steps up every 20 s; no-TTL memory stays at v0, TTL memory misses and refetches.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('81-ttl-staircase:' + locale);
+  const b = [];
+  const W = 900, H = 790;
+  const zh = locale === 'zh-CN';
+  // Mapping: t in [0,60] -> px 100..800; levels v0=600, v1=450, v2=300.
+  const X = (t) => 100 + (t / 60) * 700;
+  // Legend at the top.
+  b.push(D.path(D.wline(R, 80, 62, 130, 62, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(140, 71, zh ? '真相' : 'truth', 24, {}));
+  b.push(D.path(D.wline(R, 280, 62, 330, 62, 1.5), { stroke: D.MODEL, sw: 7 }));
+  b.push(D.T(340, 71, zh ? '带 TTL 的记忆' : 'TTL memory', 24, { fill: D.MODEL }));
+  b.push(`<path d="M 540 62 L 590 62" fill="none" stroke="${D.FAINT}" stroke-width="7" stroke-dasharray="10 9"/>`);
+  b.push(D.T(600, 71, zh ? '无 TTL' : 'no TTL', 24, { fill: D.MUTED }));
+  // Axes.
+  b.push(D.path(D.wline(R, 100, 690, 810, 690, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 100, 690, 100, 230, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const t of [0, 20, 40, 60]) {
+    b.push(D.T(X(t), 730, t === 0 ? '0' : t + ' s', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Version labels.
+  b.push(D.T(78, 610, 'v0', 30, { weight: 700, anchor: 'end', fatten: true }));
+  b.push(D.T(78, 460, 'v1', 30, { weight: 700, anchor: 'end', fatten: true }));
+  b.push(D.T(78, 310, 'v2', 30, { weight: 700, anchor: 'end', fatten: true }));
+  // Truth staircase (black).
+  const truth = 'M 100 600 L 333 600 L 333 450 L 567 450 L 567 300 L 800 300';
+  b.push(D.path(truth, { stroke: D.INK, sw: 8 }));
+  // No-TTL memory: dashed line stuck at v0 (offset just below the truth line).
+  b.push(`<path d="M 100 628 L 800 628" fill="none" stroke="${D.FAINT}" stroke-width="6" stroke-dasharray="12 10"/>`);
+  b.push(D.T(790, 590, zh ? '无 TTL：卡在 v0' : 'no TTL: stuck at v0', 22, { fill: D.MUTED, anchor: 'end' }));
+  // TTL memory (purple): follows truth, drops to a gap at t≈15 and t≈35, then refetches.
+  const ttl = 'M 100 600 L 275 600 L 275 645 L 325 645 L 325 600 L 333 600 ' +
+    'L 333 450 L 508 450 L 508 645 L 558 645 L 558 450 L 567 450 L 567 300 L 800 300';
+  b.push(D.path(ttl, { stroke: D.MODEL, sw: 7 }));
+  // Gap boxes.
+  for (const gx of [275, 508]) {
+    b.push(`<path d="${D.wrect(R, gx, 622, 50, 46, 8, 1.5)}" fill="#F2EAFE" stroke="${D.MODEL}" stroke-width="6" stroke-dasharray="8 7"/>`);
+  }
+  b.push(D.T(335, 660, zh ? '未命中——去取' : 'miss — go fetch', 22, { weight: 700, fill: D.MODEL, anchor: 'start' }));
+  b.push(D.T(568, 660, zh ? '未命中——去取' : 'miss — go fetch', 22, { weight: 700, fill: D.MODEL, anchor: 'start' }));
+  const title = zh ? '真相上台阶，记忆掉进缺口' : 'Truth climbs stairs; memory drops into gaps';
+  const desc = zh
+    ? '三级台阶，真相版本 v0、v1、v2 每 20 秒升一级；无 TTL 的记忆用一条褪色的虚线卡在 v0；带 TTL 的记忆每次 TTL 耗尽就掉到一个标着“未命中——去取”的缺口里。'
+    : 'A staircase of three truth versions v0, v1, v2 stepping up every 20 seconds; the no-TTL memory is a fading dotted line stuck at v0; the TTL memory drops to a gap labelled miss — go fetch every time its TTL runs out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

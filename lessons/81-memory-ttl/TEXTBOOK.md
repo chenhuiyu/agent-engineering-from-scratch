@@ -42,7 +42,8 @@ Let us watch a single fact go through its life. Write `"fact"` under key `"a"` a
 
 Read at $t = 14.9$. The read time satisfies $10 \leq 14.9 < 15$, so the read is inside the interval and returns `"fact"`. Read at $t = 14.999999$. Still inside the interval, still `"fact"` — the fact is valid until the last representable instant before 15, not until some rounded value. Read at $t = 15$. Now $t \geq w + \tau$, so the read is expired and returns `None`. There is no instant at which the fact is both valid and expired. The boundary is a single point, and the half-open interval puts that point on the expired side.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained teal accent and big bold labels. Draw a horizontal timeline from 10 to 16 with a thick bar from 10 to 15 labeled "valid" and a gap after 15 labeled "expired"; put a small flag exactly at 15 with the caption "15 is already too late", and a magnifying glass over 14.999 showing it is still inside the bar.]
+![Timeline 10 to 16: valid until 15, expired after; flag at 15, magnifier at 14.999](../../docs/diagrams/textbook/81-ttl-timeline.svg)
+**Figure 81.1.** The fact is valid on [10, 15): a read at 14.999 still returns it, but at 15 the interval has closed. The boundary is a single point, and it belongs to the expired side.
 
 | Time $t$ | $t < 15$? | Result |
 |---|---|---|
@@ -147,7 +148,8 @@ So far the argument for TTL has been a story about one stale page. Stories are c
 
 The experiment simulates 60 reads, one per second from $t = 0$ to $t = 59$. The truth changes every 20 seconds: version `v0` is true from 0 to 19, `v1` from 20 to 39, `v2` from 40 to 59. A writer re-puts the current version whenever the truth changes, and the reader reads once a second. Four memories are compared: no TTL (the fact is put once at $t = 0$ and never refreshed), TTL 5, TTL 10, and TTL 25. Each number below is a real run of the code, not a prediction.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained purple accent and big bold labels. Draw a staircase of three truth versions v0, v1, v2 stepping up every 20 seconds, with a fading dotted line for the no-TTL memory stuck at v0, and a second line that drops to a gap labeled "miss — go fetch" every time its TTL runs out. The purple accent marks the gaps.]
+![Truth staircase v0, v1, v2; no-TTL memory stuck at v0; TTL memory drops to gaps](../../docs/diagrams/textbook/81-ttl-staircase.svg)
+**Figure 81.2.** Truth steps up every 20 seconds (v0, v1, v2). A memory with no TTL stays stuck at v0; a memory with a TTL misses and refetches every time its TTL runs out.
 
 | Memory | Fresh reads / 60 | Misses / 60 | Stale reads / 60 |
 |---|---:|---:|---:|
@@ -186,7 +188,8 @@ Read the invariant column as a list of promises. Each one is a property you can 
 
 The state machine also makes the half-open interval visible as a design decision rather than an accident. The interval $[w, w + \tau)$ includes its start because a fact must be readable at the instant it is written — a read at the write time is the most common read of all, and excluding it would make every fresh write unreadable. It excludes its end because a fact must stop being readable at the instant its TTL runs out — including the end would grant one extra instant of trust that was never purchased. Both endpoints are load-bearing, and the test in Section 3 checks both: a read at 10 returns the value, and a read at 15 returns `None`.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw three boxes in a row: a green box labeled "VALID — read returns the value", an amber box labeled "EXPIRED — read returns None, row still stored", and a red box labeled "REJECTED — clock went backwards, nothing changes". Arrows show a write moving into VALID, time passing into EXPIRED, and a backwards timestamp bouncing off into REJECTED.]
+![Three states: VALID, EXPIRED, REJECTED](../../docs/diagrams/textbook/81-ttl-states.svg)
+**Figure 81.3.** Three states, three promises: a valid read returns the value, an expired read returns None while the row stays stored, and a backwards clock changes nothing.
 
 A second property of the machine is worth naming, because it is easy to miss: **the clock advances on reads, not just on writes.** A `get` at time 10 sets $L = 10$, and a later `put` at time 9 is rejected. That means the read path can make a future write illegal, which surprises people who think of reads as side-effect-free. The alternative — a clock that only advances on writes — would let a backwards read return a value the system has already moved past, which is the resurrection failure from Section 5. The design trades a surprising write rejection for an impossible stale read: a rejected write is loud and debuggable, while a resurrected fact is silent and wrong.
 

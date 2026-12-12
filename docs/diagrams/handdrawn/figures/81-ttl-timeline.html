@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>81-ttl-timeline — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 81-ttl-timeline: valid on [10, 15); 15 is already too late, 14.999 is still inside.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('81-ttl-timeline:' + locale);
+  const b = [];
+  const W = 900, H = 720;
+  const zh = locale === 'zh-CN';
+  // Mapping: t in [10,16] -> px 60..840.
+  const X = (t) => 60 + ((t - 10) / 6) * 780;
+  // Thick valid bar 10..15, dashed expired gap after 15.
+  b.push(D.path(D.wrect(R, X(10), 430, X(15) - X(10), 60, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(`<path d="${D.wrect(R, X(15), 430, X(16) - X(15), 60, 12, 2.0)}" fill="none" stroke="${D.FAINT}" stroke-width="6" stroke-dasharray="12 10"/>`);
+  b.push(D.T(370, 470, zh ? '有效' : 'valid', 30, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  b.push(D.T(795, 470, zh ? '过期' : 'expired', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Timeline axis with ticks 10..16.
+  b.push(D.path(D.wline(R, X(10), 550, X(16), 550, 2.0), { stroke: D.INK, sw: 6 }));
+  for (let t = 10; t <= 16; t++) {
+    b.push(D.path(D.wline(R, X(t), 550, X(t), 564, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 596, String(t), 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Flag exactly at 15.
+  b.push(D.path(D.wline(R, X(15), 430, X(15), 180, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(`M ${X(15)} 180 L ${X(15) + 62} 198 L ${X(15)} 216 Z`, { fill: '#FCE9EB', stroke: D.FAILURE, sw: 6 }));
+  if (zh) {
+    b.push(D.T(560, 140, '15 已经太晚了', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(560, 140, '15 is already too late', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  }
+  // Magnifying glass over 14.999, still inside the bar.
+  b.push(D.path(D.wcircle(R, 695, 460, 50, 2.5), { stroke: D.STATE, sw: 8 }));
+  b.push(D.path(D.wline(R, 731, 496, 777, 542, 2.0), { stroke: D.STATE, sw: 9 }));
+  if (zh) {
+    b.push(D.T(450, 690, '14.999：仍然在里面', 30, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 690, '14.999: still inside the bar', 30, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '有效区间 [10, 15)：15 已经太晚了' : 'Valid on [10, 15): 15 is already too late';
+  const desc = zh
+    ? '一条从 10 到 16 的水平时间线：10 到 15 是一条粗横条，标着“有效”，15 之后留空标着“过期”；一面小旗正好立在 15；一个放大镜对着 14.999，显示它仍然在横条里面。'
+    : 'A horizontal timeline from 10 to 16: a thick bar from 10 to 15 labelled valid, a gap after 15 labelled expired; a flag stands exactly at 15, and a magnifying glass over 14.999 shows it is still inside the bar.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

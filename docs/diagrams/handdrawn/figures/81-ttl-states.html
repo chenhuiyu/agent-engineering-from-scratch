@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>81-ttl-states — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 81-ttl-states: VALID, EXPIRED, REJECTED — three states, three promises.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('81-ttl-states:' + locale);
+  const b = [];
+  const W = 900, H = 760;
+  const zh = locale === 'zh-CN';
+  const boxes = [
+    { x: 40, fill: '#E1F4E6', stroke: D.SUCCESS },
+    { x: 320, fill: '#FFF0D6', stroke: D.BUDGET },
+    { x: 600, fill: '#FCE9EB', stroke: D.FAILURE },
+  ];
+  for (const bx of boxes) {
+    b.push(D.path(D.wrect(R, bx.x, 200, 260, 300, 14, 2.0), { fill: bx.fill, stroke: bx.stroke, sw: 8 }));
+  }
+  if (zh) {
+    b.push(D.T(170, 300, '有效', 36, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+    b.push(D.T(170, 360, '读取返回值', 27, { anchor: 'middle' }));
+    b.push(D.T(450, 300, '过期', 36, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 360, '读取返回 None，', 26, { anchor: 'middle' }));
+    b.push(D.T(450, 400, '行仍存着', 26, { anchor: 'middle' }));
+    b.push(D.T(730, 300, '拒绝', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+    b.push(D.T(730, 360, '时钟倒退，', 26, { anchor: 'middle' }));
+    b.push(D.T(730, 400, '什么都不变', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(170, 300, 'VALID', 36, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+    b.push(D.T(170, 360, 'read returns', 27, { anchor: 'middle' }));
+    b.push(D.T(170, 400, 'the value', 27, { anchor: 'middle' }));
+    b.push(D.T(450, 300, 'EXPIRED', 36, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 360, 'read returns None,', 26, { anchor: 'middle' }));
+    b.push(D.T(450, 400, 'row still stored', 26, { anchor: 'middle' }));
+    b.push(D.T(730, 300, 'REJECTED', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+    b.push(D.T(730, 360, 'clock went', 26, { anchor: 'middle' }));
+    b.push(D.T(730, 395, 'backwards,', 26, { anchor: 'middle' }));
+    b.push(D.T(730, 430, 'nothing changes', 26, { anchor: 'middle' }));
+  }
+  // Arrows above the boxes: write into VALID, time passes into EXPIRED.
+  b.push(D.arrow(R, 170, 150, 170, 190, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(170, 120, zh ? '写入' : 'write', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 285, 165, 335, 165, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(310, 130, zh ? '时间流逝' : 'time passes', 26, { weight: 700, anchor: 'middle' }));
+  // Bounce arrow below REJECTED: a backwards timestamp bounces off.
+  b.push(D.path('M 730 510 L 730 580 Q 730 620 770 620 Q 810 620 810 580 L 810 520', { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path('M 810 510 L 798 534 L 822 534 Z', { fill: D.FAILURE }));
+  if (zh) {
+    b.push(D.T(770, 685, '时间倒退', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(770, 720, '被弹回', 26, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(770, 685, 'backwards time', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(770, 720, 'bounces off', 26, { weight: 700, anchor: 'middle' }));
+  }
+  const title = zh ? '三种状态，三个承诺' : 'Three states, three promises';
+  const desc = zh
+    ? '三个并排的方框：绿框“有效——读取返回值”，琥珀框“过期——读取返回 None，行仍存着”，红框“拒绝——时钟倒退，什么都不变”。箭头表示一次写入进入“有效”，时间流逝进入“过期”，一个倒退的时间戳被弹进“拒绝”。'
+    : 'Three boxes in a row: green VALID — read returns the value, amber EXPIRED — read returns None, row still stored, red REJECTED — clock went backwards, nothing changes. Arrows show a write moving into VALID, time passing into EXPIRED, and a backwards timestamp bouncing off into REJECTED.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

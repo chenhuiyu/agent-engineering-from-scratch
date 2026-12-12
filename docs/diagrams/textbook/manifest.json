@@ -439,5 +439,10 @@
     "78-mcts-footprints",
     "78-mcts-coin-flip",
     "78-mcts-four-strategies"
+  ],
+  "81-memory-ttl": [
+    "81-ttl-timeline",
+    "81-ttl-staircase",
+    "81-ttl-states"
   ]
 }
