@@ -1,116 +1,61 @@
+<!-- landing-page -->
 # BPE 分词：单步合并
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../04-llm-foundations/README.zh-CN.md)
+[English](README.md) · [正文](TEXTBOOK.zh-CN.md) · [进阶研读](DEEP_DIVE.zh-CN.md) · [课程首页](../../README.zh-CN.md)
 
 **L1 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+**从这里开始：** 完整的书式章节是 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)。它手算了加权词对个数，推导了重叠规则，把一条四次合并的链从头算到尾，最后给出五道带完整解答的练习。本页只是着陆页：学什么、实验怎么跑、文件在哪里。
 
-BPE 反复统计语料中的相邻符号对，合并频率最高者，计数按词频加权。本教学变体不跨词边界，平局必须确定性处理。这是符号元组上的单步训练，而非完整 Byte-level Tokenizer。
+## 学什么
 
-![Byte-pair encoding: one merge step](../../docs/diagrams/mermaid/65-bpe-1.svg)
+- 字节对编码是怎么学出词表、而不是事先定死一个词表的。
+- 怎么按词频加权，数出相邻词对的个数。
+- 合并是怎么从左到右扫描、替换不重叠的出现的。
+- 为什么一个重叠的词对每遍只合并一次，即使它的个数更高。
+- 平局是怎么被确定性地打破的，训练和编码为什么必须在规则上一致。
+- 训练的成本是怎么扩展的，增量计数会改变什么。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 学完能做到
 
-```
-graph LR
-    A["Weighted word counts"] -->
-    B["Adjacent pairs"] -->
-    C["Deterministic max"] -->
-    D["Merge occurrences"]
-```
-</details>
+- 对一个很小的语料手算加权词对个数，说出获胜的词对。
+- 用一句话解释为什么词对个数和合并次数可以不一样。
+- 实现一次合并步骤和它的守卫子句，让它们通过实验测试。
+- 追踪一条短的合并链，报告每步之后的 token 个数。
+- 说出终止情况返回什么，训练循环应该怎么处理它。
+- 说出 BPE 保证的一件事和它不保证的一件事。
+- 算出一条短合并链里每步之后的 token 个数，用两种办法互相检查。
+- 解释为什么合并列表必须按学到的顺序重放。
 
-## 2. 手算或故障案例
+## 怎么读正文
 
-('a','b') 词频 3 与 ('a','c') 词频 1 时选 ('a','b')；从左到右非重叠合并。
+第一遍：正文 1–4 节，然后做 `exercise.py` 里的实验。读完这一遍，你会手算加权词对个数，也会在代码里算出来。
 
-## 3. 动手实验
+第二遍：5–9 节，然后读进阶研读。6、8 两节的数学，是代码长成这样的原因。
 
-merge_step(corpus)：符号元组到正整数词频；返回所选 pair 与新语料，无 pair 时返回 None 与原计数。
+## 实验怎么跑
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+先在 [exercise.py](exercise.py) 里动手，再对照 [solution.py](solution.py) 检查。测试在 [test_lab.py](test_lab.py) 里。
 
 ```bash
 python scripts/check.py 65-bpe --exercise
 python scripts/check.py 65-bpe
 ```
 
-## 4. 消融与研究作业
+第一条命令用 `exercise.py` 里的实现跑测试，第二条用 `solution.py` 里的参考实现跑测试。两条都应该通过。
 
-在多语玩具语料训练十次合并，比较 token 数，讨论 byte fallback 与词表冲突。
+## 文件
 
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) — 完整章节：算过的例子、推导、带解答的练习。
+- [exercise.py](exercise.py) — 实验：实现一次合并步骤。
+- [solution.py](solution.py) — 参考实现。
+- [test_lab.py](test_lab.py) — 你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) — 进阶阅读：加权词对个数和确定性词表训练。
 
-## 5. 验收
+## 前置知识
 
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
+第 1–4 课，尤其是大模型基础（第 4 课）。不需要 GPU、API 密钥和外部包：实验只用 Python 标准库。
 
-## 6. 延伸阅读
+## 下一步
 
-- https://arxiv.org/abs/1508.07909
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-BPE 反复合频繁相邻符号对建词表，语料词频加权计数。训练学合并规则，推理按 Tokenizer 规则确定应用。玩具词符号版非完整 Unicode/字节。
-
-### 先预测，再看答案
-
-**问题：** 语料 ('a','b','a','b')频2、('a','c')频3，最高加权对？
-
-<details><summary>完整参考解析</summary>
-
-('a','b')首词出现2×频2=4；('b','a')=2、('a','c')=3，合 a+b。左到右非重叠得 ('ab','ab')频2，平局确定。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def merge_step(corpus):
-    from collections import Counter
-    pairs=Counter()
-    for word,n in corpus.items():
-        if type(n) is not int or n<1:raise ValueError("invalid count")
-        for p in zip(word,word[1:]):pairs[p]+=n
-    if not pairs:return None,dict(corpus)
-    pair=min(pairs,key=lambda p:(-pairs[p],p))
-    result=Counter()
-    for word,n in corpus.items():
-        out=[];i=0
-        while i<len(word):
-            if tuple(word[i:i+2])==pair:
-                out.append("".join(pair));i+=2
-            else:
-                out.append(word[i]);i+=1
-        result[tuple(out)]+=n
-    return pair,dict(result)
-```
-
-</details>
-
-```bash
-python scripts/check.py 65-bpe
-python scripts/check.py 65-bpe --exercise
-```
-
-### 进阶作业：从反例到验证
-
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
-
-<details><summary>参考设计、实验方案及验收</summary>
-
-小多语符号训练多步、持规则顺序，比前后 token。测拼接碰撞、未见字、平局无对终止；解释字节回退归一，不称生产兼容。
-
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+做完实验，读[进阶研读](DEEP_DIVE.zh-CN.md)。第 66 课从词表转向词表被嵌进去的那些数字——而第 69 课会在课程后半段回到流式处理，在那里同样的从左到右的纪律决定了什么时候停下。

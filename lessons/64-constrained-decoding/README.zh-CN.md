@@ -1,108 +1,65 @@
+<!-- landing-page -->
 # 有限语言约束解码
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../04-llm-foundations/README.zh-CN.md)
+[English](README.md) · [正文](TEXTBOOK.zh-CN.md) · [进阶研读](DEEP_DIVE.zh-CN.md) · [课程首页](../../README.zh-CN.md)
 
 **L2 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学
+**从这里开始：** 完整的书式章节是 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)。它对一个很小的语言手算了一遍，推导了掩码，最后给出五道带完整解答的练习。本页只是着陆页：学什么、实验怎么跑、文件在哪里。
 
-约束解码屏蔽不可能完成合法输出的下一 token。有限 token 序列集合可通过 Trie 精确查询下一步，包含显式 EOS 哨兵。语法合法不代表语义正确或有授权。本实验假设已 token 化的序列，而非完整 JSON Grammar。
+## 学什么
 
-![Finite-language constrained decoding](../../docs/diagrams/mermaid/64-constrained-decoding-1.svg)
+- 对任意前缀，判断哪些 token 还能通向一个合法输出。
+- 掩码和重归一化怎么把模型的分布变成只采样合法续写的分布。
+- 序列结束 token 是什么意思，什么时候允许停下。
+- 怎么处理死胡同：一个没有任何合法输出能扩展的前缀。
+- 为什么采样前掩码和事后修复输出是不一样的。
+- 掩码的成本怎么随语言大小扩展，trie 会改变什么。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 学完能做到
 
-```
-graph LR
-    A["Finite valid sequences"] -->
-    B["Match observed prefix"] -->
-    C["Gather next IDs"] -->
-    D["Allow explicit EOS"]
-```
-</details>
+- 对一个很小的有限语言手算允许的下一个 token 集合，包括允许停下的情况和什么都不允许的情况。
+- 用一句话解释为什么掩码必须在采样之前应用。
+- 实现允许下一个 token 的函数和它的守卫子句，让它们通过实验测试。
+- 说清楚允许集合为空时运行时应该做什么，以及永远不能悄悄做什么。
+- 从扩展规律上比较朴素扫描和 trie 查询。
+- 说出约束解码保证的一件事和它不保证的一件事。
+- 算出一个小语言的续写个数，说出它对这门语言说明了什么。
+- 手算重归一化，检查概率加起来仍然等于一。
 
-## 2. 手算案例
+## 怎么读正文
 
-合法序列 [1,2] 与 [1,3]；前缀 [1] 允许 {2,3}，完整 [1,2] 允许 EOS。
+第一遍：正文 1–4 节，然后做 `exercise.py` 里的实验。读完这一遍，你会有一个能跑的允许下一个 token 的函数，也会对它哪里会出错有一个具体的感觉。
 
-## 3. 动手实验
+第二遍：5–9 节，然后读进阶研读。6、8 两节的数学，是代码长成这样的原因。
 
-实现下一 token 集合，拒绝序列或前缀包含 EOS。
+## 实验怎么跑
 
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
+先在 [exercise.py](exercise.py) 里动手，再对照 [solution.py](solution.py) 检查。测试在 [test_lab.py](test_lab.py) 里。
 
 ```bash
 python scripts/check.py 64-constrained-decoding --exercise
 python scripts/check.py 64-constrained-decoding
 ```
 
-## 4. 消融与进阶研究
+第一条命令用 `exercise.py` 里的实现跑测试，第二条用 `solution.py` 里的参考实现跑测试。两条都应该通过。
 
-实现 Trie 缓存与 Grammar JSON Decoder，测试 token/前缀边界，并区分 schema 合法与业务规则。
+## 文件
 
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) — 完整章节：算过的例子、推导、带解答的练习。
+- [exercise.py](exercise.py) — 实验：实现允许下一个 token 的函数。
+- [solution.py](solution.py) — 参考实现。
+- [test_lab.py](test_lab.py) — 你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) — 进阶阅读：前缀合法性、语法和语义检查。
 
-## 5. 验收
+## 前置知识
 
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
+第 1–4 课，尤其是大模型基础（第 4 课）。不需要 GPU、API 密钥和外部包：实验只用 Python 标准库。
 
-## 6. 一手阅读
+## 下一步
+
+做完实验，读[进阶研读](DEEP_DIVE.zh-CN.md)。第 65 课从挑选 token 转向挑选 token 本身：字节对编码是怎么学出词表、让掩码以后去约束的。
+
+## 主要读物
 
 - https://arxiv.org/abs/2312.07104
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-约束解码在采样前 mask 违反语法/FSA 的 token，合法下 token 依 parser 态；token 可跨字符语法边。归一剩质量。语法约束非事实权限保证。
-
-### 先预测，再看答案
-
-**问题：** 概率 [.6,.3,.1] 首项非法，约束分布？
-
-<details><summary>完整参考解析</summary>
-
-余质量 .4，得[0,.75,.25]。全非法显式死端非静默解 Mask；EOS 仅接受态。合法 JSON 值仍可错。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def allowed_next(sequences,prefix,eos=-1):
-    prefix=tuple(prefix)
-    if eos in prefix:raise ValueError("prefix includes EOS")
-    out=set()
-    for seq in sequences:
-        seq=tuple(seq)
-        if eos in seq:raise ValueError("sequence includes EOS")
-        if seq[:len(prefix)]==prefix:
-            out.add(seq[len(prefix)] if len(seq)>len(prefix) else eos)
-    return out
-```
-
-</details>
-
-```bash
-python scripts/check.py 64-constrained-decoding
-python scripts/check.py 64-constrained-decoding --exercise
-```
-
-### 进阶作业：从反例到验证
-
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
-
-<details><summary>参考设计、实验方案及验收</summary>
-
-小语法枚举/字符串，比无约束+修复与 mask。测跨前缀 token、死端、转义、早 EOS。合法率/拒/延迟/正确独立；事后真实对象及权限校验。
-
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->

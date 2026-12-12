@@ -1,109 +1,61 @@
+<!-- landing-page -->
 # 流式停止序列检测
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../19-streaming/README.zh-CN.md)
+[English](README.md) · [正文](TEXTBOOK.zh-CN.md) · [进阶研读](DEEP_DIVE.zh-CN.md) · [课程首页](../../README.zh-CN.md)
 
 **L1 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+**从这里开始：** 完整的书式章节是 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)。它手算了一个跨过块边界的停用序列，证明了缓冲区上界，最后给出五道带完整解答的练习。本页只是着陆页：学什么、实验怎么跑、文件在哪里。
 
-停止序列可能跨越流式 chunk。输出缓冲 token 前保留与停止序列前缀匹配的后缀，否则停止文本可能泄漏。本实验处理一个非空 token 序列，不处理多个重叠停止字符串或字节对齐。
+## 学什么
 
-![Streaming stop-sequence detection](../../docs/diagrams/mermaid/69-stop-sequences-1.svg)
+- 怎么在一串固定的停用序列处结束流式输出。
+- 为什么停用序列会跨过块边界，以及为什么按块搜索会错过它。
+- 缓冲区是怎么扣下那些还可能变成停用的 token 的。
+- 流结束、没有停用的时候，部分匹配会怎么样。
+- 为什么找到停用之后什么都不能再读。
+- 匹配的成本怎么随流扩展，失效表会改变什么。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 学完能做到
 
-```
-graph LR
-    A["Incoming tokens"] -->
-    B["Retain possible prefix"] -->
-    C["Match stop"] -->
-    D["Emit safe prefix"]
-```
-</details>
+- 对一条很小的流一个 token 一个 token 地追踪缓冲区，给出输出和标志。
+- 用一句话解释为什么还可能变成停用的 token 必须扣下来。
+- 实现收集器和它的守卫子句，让它们通过实验测试。
+- 说出缓冲区上界，以及它对内存和延迟意味着什么。
+- 枚举一条短流的所有块切分，说明结果永远不变。
+- 说出匹配器保证的一件事和它不保证的一件事。
+- 解释流结束时刷出是做什么的，没有它会出什么问题。
+- 说出最早匹配规则，以及一次更晚的匹配为什么会让停用文本漏出来。
 
-## 2. 手算或故障案例
+## 怎么读正文
 
-停止 [2,3]，chunk [1,2] 与 [3,4]，只输出 [1]。
+第一遍：正文 1–4 节，然后做 `exercise.py` 里的实验。读完这一遍，你会手算一个跨过块边界的停用序列，也会在代码里算出来。
 
-## 3. 动手实验
+第二遍：5–9 节，然后读进阶研读。6、8 两节的数学，是代码长成这样的原因。
 
-collect(chunks,stop) 返回输出 token 与停止标记；惰性消费，匹配后不读取后续。
+## 实验怎么跑
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+先在 [exercise.py](exercise.py) 里动手，再对照 [solution.py](solution.py) 检查。测试在 [test_lab.py](test_lab.py) 里。
 
 ```bash
 python scripts/check.py 69-stop-sequences --exercise
 python scripts/check.py 69-stop-sequences
 ```
 
-## 4. 消融与研究作业
+第一条命令用 `exercise.py` 里的实现跑测试，第二条用 `solution.py` 里的参考实现跑测试。两条都应该通过。
 
-用 Trie 或 Aho–Corasick 扩展至多个停止模式，测试重叠前缀及 chunk 边界。
+## 文件
 
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) — 完整章节：算过的例子、推导、带解答的练习。
+- [exercise.py](exercise.py) — 实验：实现流式收集器。
+- [solution.py](solution.py) — 参考实现。
+- [test_lab.py](test_lab.py) — 你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) — 进阶阅读：跨流边界的在线匹配。
 
-## 5. 验收
+## 前置知识
 
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
+第 1–4 课和第 19 课，尤其是流式处理（第 19 课）。不需要 GPU、API 密钥和外部包：实验只用 Python 标准库。
 
-## 6. 延伸阅读
+## 下一步
 
-- https://docs.python.org/3/library/itertools.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-流 Stop Sequence 为可跨 token/网络块的分隔符。缓足后缀查未来匹配，仅发安全文本，按政策最早完整匹配停。与 EOS、max tokens、断连不同。
-
-### 先预测，再看答案
-
-**问题：** Stop="END"，块["abE","N","Dtail"]，用户看到？
-
-<details><summary>完整参考解析</summary>
-
-仅 ab；缓 E 再 EN 不发，完整 END 停且丢 tail。正常 EOF 无匹配 flush 安全后缀；异常断连按协议不完整态。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def collect(chunks,stop):
-    stop=list(stop)
-    if not stop:raise ValueError("empty stop")
-    buf=[];out=[]
-    for chunk in chunks:
-        for t in chunk:
-            buf.append(t)
-            if buf==stop:return out,True
-            while buf and buf!=stop[:len(buf)]:
-                out.append(buf.pop(0))
-    return out+buf,False
-```
-
-</details>
-
-```bash
-python scripts/check.py 69-stop-sequences
-python scripts/check.py 69-stop-sequences --exercise
-```
-
-### 进阶作业：从反例到验证
-
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
-
-<details><summary>参考设计、实验方案及验收</summary>
-
-测每切分、多重叠 delimiter、UTF8 边界、空非法 Stop。全拼 Oracle 比增量，验无泄露缓冲有界。独立测取消/EOS；文字匹配非工具授权。
-
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+做完实验，读[进阶研读](DEEP_DIVE.zh-CN.md)。第 70 课从停下流转向看着流：怎么分辨一条活的流和一条卡住的流，以及 token 不再来的时候该怎么办。

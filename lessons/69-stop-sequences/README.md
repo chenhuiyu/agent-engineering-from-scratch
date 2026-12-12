@@ -1,109 +1,61 @@
+<!-- landing-page -->
 # Streaming stop-sequence detection
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../19-streaming/README.md)
+[中文讲义](README.zh-CN.md) · [Textbook](TEXTBOOK.md) · [Deep dive](DEEP_DIVE.md) · [Course home](../../README.md)
 
 **L1 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+**Start here:** the full book-style chapter is [TEXTBOOK.md](TEXTBOOK.md). It traces a stop sequence across a chunk boundary by hand, proves the buffer bound, and ends with five worked exercises with full solutions. This page is only the landing page: what you will learn, how to run the lab, and where the files are.
 
-A stop sequence may straddle streamed chunks. Before emitting buffered tokens, retain any suffix that is a prefix of the stop sequence. Otherwise stop text may leak into the output. The implementation below handles one nonempty token sequence, not multiple overlapping stop strings or byte-to-token alignment.
+## What you will learn
 
-![Streaming stop-sequence detection](../../docs/diagrams/mermaid/69-stop-sequences-1.svg)
+- How to end a streamed output at a fixed stop sequence.
+- Why a stop sequence can straddle a chunk boundary, and why per-chunk search misses it.
+- How a buffer holds back tokens that might still become the stop sequence.
+- What happens to a partial match when the stream ends without a stop.
+- Why nothing may be read after the stop is found.
+- How the cost of matching scales with the stream, and what a failure table changes.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## By the end you can
 
-```
-graph LR
-    A["Incoming tokens"] -->
-    B["Retain possible prefix"] -->
-    C["Match stop"] -->
-    D["Emit safe prefix"]
-```
-</details>
+- Trace the buffer token by token for a small stream and give the output and the flag.
+- Explain, in one sentence, why tokens that might become the stop must be held back.
+- Implement the collector and its guard clauses so that they pass the lab tests.
+- State the buffer bound and what it implies for memory and latency.
+- Enumerate every chunk split of a short stream and show the result never changes.
+- Name one thing the matcher guarantees and one thing it does not.
+- Explain what the flush does at end of stream and what would go wrong without it.
+- State the earliest-match rule and why a later match would leak stop text.
 
-## 2. Worked example
+## How to read the chapter
 
-Stop [2,3]; chunks [1,2] then [3,4] emit only [1].
+First pass: Sections 1–4 of the textbook, then the lab in `exercise.py`. By the end of that pass you will have traced a stop sequence across a chunk boundary by hand and in code.
 
-## 3. Hands-on lab
+Second pass: Sections 5–9, then the deep dive. The mathematics in Sections 6 and 8 is the reason the code looks the way it does.
 
-collect(chunks,stop) returns emitted tokens and a stopped flag. Consume chunks lazily and do not read after the match.
+## How to run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+Work in [exercise.py](exercise.py) first, then check your work against [solution.py](solution.py). The tests live in [test_lab.py](test_lab.py).
 
 ```bash
 python scripts/check.py 69-stop-sequences --exercise
 python scripts/check.py 69-stop-sequences
 ```
 
-## 4. Ablation and research assignment
+The first command runs the tests against your implementation in `exercise.py`. The second runs them against the reference in `solution.py`. Both should pass.
 
-Generalize to multiple stop patterns with a trie or Aho–Corasick; test overlapping prefixes and chunk boundaries.
+## Files
 
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter: worked examples, derivations, and exercises with solutions.
+- [exercise.py](exercise.py) — the lab: implement the streaming collector.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: online matching across stream boundaries.
 
-## 5. Mastery check
+## Prerequisites
 
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
+Lessons 01–04 and Lesson 19, especially streaming (Lesson 19). No GPU, no API key, and no external packages are needed: the lab uses the Python standard library only.
 
-## 6. Further reading
+## Next step
 
-- https://docs.python.org/3/library/itertools.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A stream stop sequence is a specified delimiter that can cross token or network chunk boundaries. Buffer enough suffix to detect a future match, emit only safe text, and stop at the earliest completed delimiter under declared tie policy. Distinguish delimiter matching from EOS, max tokens and transport closure.
-
-### Predict before revealing the answer
-
-**Question:** Stop="END", chunks ["abE","N","Dtail"]. What should user see?
-
-<details><summary>Worked answer</summary>
-
-Only "ab". Buffer E then EN rather than emitting them; complete END triggers stop and tail is discarded. On normal EOF without match flush buffered safe suffix; on incomplete transport failure expose incomplete state per protocol.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def collect(chunks,stop):
-    stop=list(stop)
-    if not stop:raise ValueError("empty stop")
-    buf=[];out=[]
-    for chunk in chunks:
-        for t in chunk:
-            buf.append(t)
-            if buf==stop:return out,True
-            while buf and buf!=stop[:len(buf)]:
-                out.append(buf.pop(0))
-    return out+buf,False
-```
-
-</details>
-
-```bash
-python scripts/check.py 69-stop-sequences
-python scripts/check.py 69-stop-sequences --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Test every split position, multiple overlapping delimiters, UTF-8 boundaries and empty/invalid stop strings. Compare full concatenation oracle to incremental output, assert no delimiter leakage and bounded buffer. Test cancellation and EOS separately; matching text is not a tool authorization rule.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+After the lab, read the [deep dive](DEEP_DIVE.md). Lesson 70 turns from stopping the stream to watching it: how to tell a live stream from a stalled one, and what to do when the tokens stop coming.
