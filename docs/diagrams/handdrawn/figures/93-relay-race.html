@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>93-relay-race — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 93-relay-race: greedy selection sprints a short leg, mandatory
+// tests carry a heavy shield, the full suite runs the final long leg to
+// the release gate. Each leg settles a different bet.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('93-relay-race:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 780;
+  if (zh) {
+    b.push(D.T(70, 78, '四种选择器，一场接力。', 30));
+    b.push(D.T(70, 140, '每一棒兑现不同的赌注。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four selectors, one race.', 30));
+    b.push(D.T(70, 140, 'Each leg settles a different bet.', 44, { weight: 700, fatten: true }));
+  }
+  // Leg labels above the track.
+  if (zh) {
+    b.push(D.T(200, 300, '贪心选择', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(460, 300, '强制测试', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(720, 300, '完整测试集', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(200, 300, 'greedy selection', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(460, 300, 'mandatory tests', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(720, 300, 'full suite', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Finish flag + release gate label.
+  b.push(D.path(D.wline(R, 850, 340, 850, 580, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push('<path d="M 850 340 L 812 362 L 850 384 Z" fill="' + D.STATE + '"/>');
+  b.push(D.T(790, 330, zh ? '发布关卡' : 'release gate', 27, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  // Track: two rails + dashed leg dividers.
+  b.push(D.path(D.wline(R, 70, 420, 850, 420, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 70, 560, 850, 560, 2.0), { stroke: D.INK, sw: 7 }));
+  for (const x of [330, 590]) {
+    for (let y = 420; y < 560; y += 24) {
+      b.push(D.path(D.wline(R, x, y, x, Math.min(y + 14, 560), 1.0), { stroke: D.MUTED, sw: 5 }));
+    }
+  }
+  // Runners: stick figures with motion lines behind them.
+  function runner(cx, headCy) {
+    b.push(D.stick(R, cx, headCy, 30, { expr: 'calm' }));
+    for (let i = 0; i < 3; i++) {
+      b.push(D.path(D.wline(R, cx - 90 - i * 6, headCy + 30 + i * 22, cx - 55, headCy + 30 + i * 22, 1.5), { stroke: D.MUTED, sw: 5 }));
+    }
+  }
+  runner(200, 470);
+  runner(460, 470);
+  runner(720, 470);
+  // Heavy shield carried by the second runner.
+  b.push(D.path(D.wrect(R, 498, 470, 52, 72, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(524, 516, '!', 34, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  // Leg lengths under the track.
+  if (zh) {
+    b.push(D.T(200, 620, '短跑', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(460, 620, '负重跑', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(720, 620, '长跑', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(70, 712, '先快速反馈，再强制项，最后过关。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(200, 620, 'short leg', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(460, 620, 'heavy leg', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(720, 620, 'long leg', 24, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(70, 712, 'Fast feedback, then the mandate, then the gate.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '每一棒兑现不同的赌注' : 'Each leg settles a different bet';
+  const desc = zh
+    ? '一场接力赛，三个接力选手：第一个标着贪心选择，短跑一段；第二个标着强制测试，扛着一面重盾；第三个标着完整测试集，跑最后一段长路，冲向标着发布关卡的终点旗。'
+    : 'A relay race with three runners: the first labeled greedy selection sprints a short leg, the second labeled mandatory tests carries a heavy shield, the third labeled full suite runs the final long leg to a finish flag labeled release gate.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

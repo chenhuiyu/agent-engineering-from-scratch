@@ -469,5 +469,10 @@
     "92-prefix-trap",
     "92-depth-stairs",
     "92-defense-cake"
+  ],
+  "93-test-selection": [
+    "93-market-stall",
+    "93-cheap-trap",
+    "93-relay-race"
   ]
 }

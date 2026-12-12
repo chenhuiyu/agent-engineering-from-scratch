@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>93-cheap-trap — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 93-cheap-trap: N = 100, budget 200. Greedy picks cheap (cost 1,
+// covers 1 unit) first; big (cost 200, covers all 100) no longer fits.
+// Greedy covers 1 of 100; the optimum covers all 100.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('93-cheap-trap:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 78, '贪心先抓最便宜的那个。', 30));
+    b.push(D.T(70, 140, '先拿 1 个苹果，错过 99 个。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Greedy grabs the cheap one first.', 30));
+    b.push(D.T(70, 140, 'One apple now, ninety-nine missed.', 44, { weight: 700, fatten: true }));
+  }
+  // Big 1/100 tag over the huge basket.
+  b.push(D.path(D.wrect(R, 520, 230, 200, 66, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(620, 276, '1/100', 40, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  // Small basket (left): one apple, cheap, cost 1. Label sits above the hand.
+  b.push(D.T(200, 310, 'cheap', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.path('M 150 480 Q 200 428 250 480', { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 125 480 L 275 480 L 255 600 L 145 600 Z', { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="200" cy="548" r="24" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6"/>`);
+  b.push(D.path(D.wline(R, 200, 524, 208, 512, 1.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(200, 652, zh ? '代价 1 · 1 个苹果' : 'cost 1 · 1 apple', 27, { anchor: 'middle' }));
+  // Hand reaching from the left to grab the small basket.
+  b.push(D.path(D.wline(R, 70, 290, 185, 415, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 196, 430, 24, 2.5), { stroke: D.INK, sw: 8 }));
+  // Huge basket (right): a hundred apples, big, cost 200.
+  b.push(D.T(620, 340, 'big', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.path('M 460 380 L 780 380 L 740 640 L 500 640 Z', { stroke: D.INK, sw: 9 }));
+  const apples = [
+    [500, 430], [560, 420], [620, 430], [680, 420], [740, 430],
+    [530, 480], [590, 470], [650, 480], [710, 470],
+    [560, 530], [620, 520], [680, 530],
+  ];
+  for (const [ax, ay] of apples) {
+    b.push(`<circle cx="${ax}" cy="${ay}" r="19" fill="#FFFFFF" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  b.push(D.T(620, 600, zh ? '100 个苹果' : '100 apples', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(620, 692, zh ? '代价 200' : 'cost 200', 27, { anchor: 'middle' }));
+  // Coin purse, bottom left: budget 200, 199 left — big no longer fits.
+  b.push(D.path(D.wcircle(R, 150, 780, 40, 2.5), { fill: '#DDF5F1', stroke: D.INK, sw: 8 }));
+  b.push(D.T(150, 790, '$', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(150, 722, 'budget 200', 27, { anchor: 'middle' }));
+  b.push(D.T(150, 852, zh ? '只剩 199' : '199 left', 27, { anchor: 'middle' }));
+  b.push(D.T(430, 790, zh ? 'big 要 200——已经装不下了' : 'big costs 200 — no longer fits', 27, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 888, '贪心只覆盖 100 个中的 1 个，最优解全覆盖。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 888, 'Greedy covers 1 of 100. The optimum covers all 100.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '先拿 1 个苹果，错过 99 个' : 'One apple now, ninety-nine missed';
+  const desc = zh
+    ? '一个只装着一个苹果、标着 cheap、代价 1 的小篮子，旁边一个装着一百个苹果、标着 big、代价 200 的大篮子；一只手先抓走了小篮子，然后发现钱袋已经空了，而大篮子原封不动地放在那里，上面盖着一个大大的 1/100 标签。'
+    : 'A tiny basket with one apple labeled cheap, cost 1, next to a huge basket with a hundred apples labeled big, cost 200; a hand grabs the tiny basket first and then finds the coin purse empty, while the huge basket sits untouched with a big 1/100 label over it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

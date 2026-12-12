@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>93-market-stall — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 93-market-stall: density is apples per coin.
+// cheap: 1 apple / cost 1 = 1.0; big: 3 apples / cost 3 = 1.0;
+// wide: 3 apples / cost 3 = 1.0 — a three-way tie, broken by name: big.
+// (Textbook §6: cheap 1/1, big 3/3, wide 3/3; no winner on density.)
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('93-market-stall:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(70, 78, '三个篮子，预算只有 3。', 30));
+    b.push(D.T(70, 140, '算苹果的单价，别只看篮子。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three baskets, one budget of 3.', 30));
+    b.push(D.T(70, 140, 'Price the apples, not the basket.', 44, { weight: 700, fatten: true }));
+  }
+  // Stall awning + scallops + posts + counter.
+  b.push(D.path(D.wrect(R, 200, 230, 660, 60, 10, 2.0), { fill: '#DDF5F1', stroke: D.INK, sw: 8 }));
+  for (let x = 220; x <= 780; x += 80) {
+    b.push(D.path(`M ${x} 290 Q ${x + 20} 312 ${x + 40} 290`, { stroke: D.INK, sw: 6 }));
+  }
+  b.push(D.path(D.wline(R, 210, 290, 210, 640, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 850, 290, 850, 640, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 190, 640, 870, 640, 2.0), { stroke: D.INK, sw: 8 }));
+  // Baskets (trapezoids, y 480..640) with apples.
+  function basket(cx, fill) {
+    b.push(D.path(`M ${cx - 85} 480 L ${cx + 85} 480 L ${cx + 60} 640 L ${cx - 60} 640 Z`,
+      { fill: fill || '#FFFFFF', stroke: D.INK, sw: 8 }));
+  }
+  function apple(cx, cy, r, fill) {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill || '#FFFFFF'}" stroke="${D.INK}" stroke-width="6"/>`);
+    b.push(D.path(D.wline(R, cx, cy - r, cx + 8, cy - r - 12, 1.0), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(320, 440, 'cheap', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(540, 440, 'big', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(760, 440, 'wide', 33, { weight: 700, anchor: 'middle' }));
+  basket(320);
+  basket(540);
+  basket(760);
+  apple(320, 575, 22);
+  apple(500, 578, 20); apple(540, 548, 20); apple(580, 578, 20);
+  apple(720, 578, 20); apple(760, 548, 20); apple(800, 578, 20);
+  // Cost + count under the counter, density below that.
+  if (zh) {
+    b.push(D.T(320, 690, '1 个苹果 · 代价 1', 24, { anchor: 'middle' }));
+    b.push(D.T(540, 690, '3 个苹果 · 代价 3', 24, { anchor: 'middle' }));
+    b.push(D.T(760, 690, '3 个苹果 · 代价 3', 24, { anchor: 'middle' }));
+    b.push(D.T(320, 730, '每硬币 1.0 个', 24, { anchor: 'middle', fill: D.MUTED }));
+    b.push(D.T(540, 730, '每硬币 1.0 个', 24, { anchor: 'middle', fill: D.STATE, weight: 700 }));
+    b.push(D.T(760, 730, '每硬币 1.0 个', 24, { anchor: 'middle', fill: D.MUTED }));
+  } else {
+    b.push(D.T(320, 690, '1 apple · cost 1', 24, { anchor: 'middle' }));
+    b.push(D.T(540, 690, '3 apples · cost 3', 24, { anchor: 'middle' }));
+    b.push(D.T(760, 690, '3 apples · cost 3', 24, { anchor: 'middle' }));
+    b.push(D.T(320, 730, '1.0 per coin', 24, { anchor: 'middle', fill: D.MUTED }));
+    b.push(D.T(540, 730, '1.0 per coin', 24, { anchor: 'middle', fill: D.STATE, weight: 700 }));
+    b.push(D.T(760, 730, '1.0 per coin', 24, { anchor: 'middle', fill: D.MUTED }));
+  }
+  // Shopper with a coin purse (budget 3), bottom left.
+  b.push(D.stick(R, 150, 800, 28, { expr: 'calm' }));
+  b.push(D.path(D.wcircle(R, 232, 862, 26, 2.5), { fill: '#DDF5F1', stroke: D.INK, sw: 7 }));
+  b.push(D.T(232, 872, '3', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(232, 922, 'budget 3', 24, { anchor: 'middle' }));
+  // Arrow from the shopper to big: the three densities tie at 1.0,
+  // so the tie-break by name picks big (alphabetically first).
+  b.push(D.arrow(R, 275, 855, 480, 632, { color: D.STATE, sw: 8 }));
+  // Sign: the tie, and how it is broken.
+  b.push(D.path(D.wrect(R, 560, 800, 310, 92, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(715, 840, '三家同分 1.0，', 27, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(715, 876, '按名字挑 big。', 27, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(715, 840, 'all three tie at 1.0 —', 27, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(715, 876, 'name picks big.', 27, { weight: 700, anchor: 'middle' }));
+  }
+  const title = zh ? '算苹果的单价，别只看篮子' : 'Price the apples, not the basket';
+  const desc = zh
+    ? '一个小市场摊位，三个篮子分别标着 cheap、big 和 wide：cheap 篮子里 1 个苹果、代价 1，big 和 wide 各 3 个苹果、代价 3，三家都是每硬币 1.0 个苹果，平局；一个提着标有 budget 3 的钱袋的购物者面前，箭头指向 big——平局按名字打破，挑中 big，旁边一块小牌子写着：三家同分 1.0，按名字挑 big。'
+    : 'A small market stall with three baskets labeled cheap, big, and wide: cheap holds 1 apple at cost 1, big and wide each hold 3 apples at cost 3, so all three price at 1.0 apples per coin — a three-way tie. A shopper with a coin purse labeled budget 3 looks on as an arrow points to big, the tie-break by name, while a small sign reads: all three tie at 1.0, name picks big.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
