@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-deterministic-replay-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 40-deterministic-replay-3 — generated from docs/diagrams/mermaid/40-deterministic-replay-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "replay(events)", "label_zh": "replay(events)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "seq 1-based and contiguous?", "label_zh": "seq 1-based and contiguous?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Reject: sequence gap", "label_zh": "Reject: sequence gap"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Start once?", "label_zh": "Start once?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Reject: duplicate start", "label_zh": "Reject: duplicate start"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "tool_result only while running?", "label_zh": "tool_result only while running?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Reject", "label_zh": "Reject"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Finish once?", "label_zh": "Finish once?"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Reject", "label_zh": "Reject"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Valid: finished state", "label_zh": "Valid: finished state", "role": "g"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Empty history: new state", "label_zh": "Empty history: new state", "role": "g"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "empty", "label_zh": "empty"}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "H", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}], "subgraphs": [], "id": "40-deterministic-replay-3", "title": {"en": "Replay validation: gaps, duplicates and bad transitions"}, "desc": {"en": "Flowchart: replay(events) to Empty history: new state (11 steps, 10 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-deterministic-replay-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

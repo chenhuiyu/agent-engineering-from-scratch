@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>40-deterministic-replay-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 40-deterministic-replay-1 — generated from docs/diagrams/mermaid/40-deterministic-replay-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Event history, ordered", "label_zh": "Event history, ordered"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "replay(events)", "label_zh": "replay(events)"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "s(t+1) = reduce(s(t), e(t))", "label_zh": "s(t+1) = reduce(s(t), e(t))"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Deterministic state", "label_zh": "Deterministic state"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Model call, time, random, API", "label_zh": "Model call, time, random, API"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Recorded, not re-executed", "label_zh": "Recorded, not re-executed"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Same events, same state, zero new tool calls", "label_zh": "Same events, same state, zero new tool calls"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "40-deterministic-replay-1", "title": {"en": "Replay folds an ordered event history into state"}, "desc": {"en": "Flowchart: Event history, ordered to Same events, same state, zero new tool calls (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('40-deterministic-replay-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
