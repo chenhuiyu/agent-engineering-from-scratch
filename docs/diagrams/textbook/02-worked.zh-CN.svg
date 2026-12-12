@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 244" role="img" aria-labelledby="title desc"><title id="title">重复记录数</title><desc id="desc">读完 [10,20] 后插入 5，偏移位置改变，键集看不到边界前的新记录。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="244" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><rect x="16" y="8" width="868" height="70" rx="10" fill="#DDF5F1" stroke="#087C78" stroke-width="1.6"/>
 <text x="42" y="51" font-size="21" fill="#087C78" text-anchor="start" font-weight="700">01</text>
 <text x="105" y="51" font-size="22" fill="#18283D" text-anchor="start" font-weight="600">偏移分页重复 20</text>
-<rect x="16" y="86" width="868" height="70" rx="10" fill="#E5F0FE" stroke="#245FBB" stroke-width="1.6"/>
-<text x="42" y="129" font-size="21" fill="#245FBB" text-anchor="start" font-weight="700">02</text>
+<rect x="16" y="86" width="868" height="70" rx="10" fill="#DDF5F1" stroke="#087C78" stroke-width="1.6"/>
+<text x="42" y="129" font-size="21" fill="#087C78" text-anchor="start" font-weight="700">02</text>
 <text x="105" y="129" font-size="22" fill="#18283D" text-anchor="start" font-weight="600">键集分页漏读迟到的 5</text>
-<rect x="16" y="164" width="868" height="70" rx="10" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.6"/>
-<text x="42" y="207" font-size="21" fill="#7043B8" text-anchor="start" font-weight="700">03</text>
+<rect x="16" y="164" width="868" height="70" rx="10" fill="#DDF5F1" stroke="#087C78" stroke-width="1.6"/>
+<text x="42" y="207" font-size="21" fill="#087C78" text-anchor="start" font-weight="700">03</text>
 <text x="105" y="207" font-size="22" fill="#18283D" text-anchor="start" font-weight="600">快照保留原始 ID</text></g></svg>

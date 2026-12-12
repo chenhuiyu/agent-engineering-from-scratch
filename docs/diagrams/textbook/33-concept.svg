@@ -8,7 +8,7 @@
 <text x="341" y="40" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
 <text x="450" y="84" font-size="22" fill="#245FBB" text-anchor="middle" font-weight="700">Pair results</text>
 <line x1="588" y1="70" x2="611" y2="70" stroke="#8292A6" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="616" y="8" width="268" height="124" rx="12" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.6"/>
-<circle cx="641" cy="34" r="14" fill="#7043B8"/>
+<rect x="616" y="8" width="268" height="124" rx="12" fill="#E5F0FE" stroke="#245FBB" stroke-width="1.6"/>
+<circle cx="641" cy="34" r="14" fill="#245FBB"/>
 <text x="641" y="40" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
-<text x="750" y="84" font-size="22" fill="#7043B8" text-anchor="middle" font-weight="700">Resample pairs</text></g></svg>
+<text x="750" y="84" font-size="22" fill="#245FBB" text-anchor="middle" font-weight="700">Resample pairs</text></g></svg>

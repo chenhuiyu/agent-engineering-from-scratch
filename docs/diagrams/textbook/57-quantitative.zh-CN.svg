@@ -1,23 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-labelledby="title desc"><title id="title">理论接受率</title><desc id="desc">接受率等于 sum min(p,q)=1−TV，不是硬件加速。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="310" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="235" y="26" font-size="19" fill="#18283D" text-anchor="start" font-weight="700">理论接受率</text>
-<line x1="235" y1="42" x2="235" y2="262" stroke="#DDE4EC" stroke-width="2"/>
-<text x="235" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0</text>
-<line x1="392.25" y1="42" x2="392.25" y2="262" stroke="#DDE4EC" stroke-width="2"/>
-<text x="392.25" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.25</text>
-<line x1="549.5" y1="42" x2="549.5" y2="262" stroke="#DDE4EC" stroke-width="2"/>
-<text x="549.5" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.5</text>
-<line x1="706.75" y1="42" x2="706.75" y2="262" stroke="#DDE4EC" stroke-width="2"/>
-<text x="706.75" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.75</text>
-<line x1="864" y1="42" x2="864" y2="262" stroke="#DDE4EC" stroke-width="2"/>
-<text x="864" y="286" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">1</text>
-<text x="223" y="76" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">q₀=.8</text>
-<rect x="235" y="51" width="629" height="37" rx="8" fill="#087C78" stroke="none" stroke-width="1.6"/>
-<text x="855" y="76" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">1</text>
-<text x="223" y="128.5" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">q₀=.5</text>
-<rect x="235" y="103.5" width="440.29999999999995" height="37" rx="8" fill="#245FBB" stroke="none" stroke-width="1.6"/>
-<text x="666.3" y="128.5" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.7</text>
-<text x="223" y="181" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">q₀=.2</text>
-<rect x="235" y="156" width="251.60000000000002" height="37" rx="8" fill="#7043B8" stroke="none" stroke-width="1.6"/>
-<text x="477.6" y="181" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.4</text>
-<text x="223" y="233.5" font-size="18" fill="#18283D" text-anchor="end" font-weight="600">q₀=0</text>
-<rect x="235" y="208.5" width="125.80000000000001" height="37" rx="8" fill="#9A5707" stroke="none" stroke-width="1.6"/>
-<text x="351.8" y="233.5" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.2</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 332" role="img" aria-labelledby="title desc"><title id="title">理论接受率</title><desc id="desc">接受率等于 sum min(p,q)=1−TV，不是硬件加速。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="332" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="16" y="25" font-size="20" fill="#18283D" text-anchor="start" font-weight="700">理论接受率</text>
+<line x1="16" y1="302" x2="16" y2="308" stroke="#8292A6" stroke-width="2"/>
+<text x="16" y="326" font-size="17" fill="#536579" text-anchor="start" font-weight="500">0</text>
+<line x1="233" y1="302" x2="233" y2="308" stroke="#8292A6" stroke-width="2"/>
+<text x="233" y="326" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.25</text>
+<line x1="450" y1="302" x2="450" y2="308" stroke="#8292A6" stroke-width="2"/>
+<text x="450" y="326" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.5</text>
+<line x1="667" y1="302" x2="667" y2="308" stroke="#8292A6" stroke-width="2"/>
+<text x="667" y="326" font-size="17" fill="#536579" text-anchor="middle" font-weight="500">0.75</text>
+<line x1="884" y1="302" x2="884" y2="308" stroke="#8292A6" stroke-width="2"/>
+<text x="884" y="326" font-size="17" fill="#536579" text-anchor="end" font-weight="500">1</text>
+<line x1="16" y1="302" x2="884" y2="302" stroke="#8292A6" stroke-width="2"/>
+<text x="16" y="52" font-size="20" fill="#18283D" text-anchor="start" font-weight="600">q₀=.8</text>
+<rect x="16" y="60" width="868" height="27" rx="8" fill="#DDE4EC" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="60" width="868" height="27" rx="8" fill="#087C78" stroke="none" stroke-width="1.6"/>
+<text x="875" y="81" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">1</text>
+<text x="16" y="112" font-size="20" fill="#18283D" text-anchor="start" font-weight="600">q₀=.5</text>
+<rect x="16" y="120" width="868" height="27" rx="8" fill="#DDE4EC" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="120" width="607.5999999999999" height="27" rx="8" fill="#245FBB" stroke="none" stroke-width="1.6"/>
+<text x="614.5999999999999" y="141" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.7</text>
+<text x="16" y="172" font-size="20" fill="#18283D" text-anchor="start" font-weight="600">q₀=.2</text>
+<rect x="16" y="180" width="868" height="27" rx="8" fill="#DDE4EC" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="180" width="347.20000000000005" height="27" rx="8" fill="#7043B8" stroke="none" stroke-width="1.6"/>
+<text x="354.20000000000005" y="201" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.4</text>
+<text x="16" y="232" font-size="20" fill="#18283D" text-anchor="start" font-weight="600">q₀=0</text>
+<rect x="16" y="240" width="868" height="27" rx="8" fill="#DDE4EC" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="240" width="173.60000000000002" height="27" rx="8" fill="#9A5707" stroke="none" stroke-width="1.6"/>
+<text x="180.60000000000002" y="261" font-size="17" fill="#FFFFFF" text-anchor="end" font-weight="700">0.2</text></g></svg>
