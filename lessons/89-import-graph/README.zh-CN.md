@@ -1,105 +1,63 @@
-# 静态 Import 依赖抽取
+<!-- landing-page -->
+# 改代码之前，先知道代码依赖什么
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../59-ast-index/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-Coding Agent 需要仓库级依赖上下文。Python AST 不执行源码即可暴露 import 与 from-import。教学提取器记录语法模块名，包括相对导入前导点；包解析、动态导入、条件导入及 namespace package 是独立问题。
+**级别：** L3 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 1 课和第 59 课，尤其是 Python 语法（第 1 课）和 AST 索引（第 59 课）
 
-![Static import dependency extraction](../../docs/diagrams/mermaid/89-import-graph-1.svg)
+## 本课学什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 模块、import 语句、语法依赖、AST 和相对导入分别是什么，以及它们之间怎么配合。
+- 怎么用解析而不是文本搜索，从 Python 源代码里抽出模块名集合。
+- 为什么 from-import 记录的是模块，绝不是被 import 的名字。
+- 相对导入里的点号是什么意思，怎么用导入文件自己的名字解析它们。
+- 怎么数抽出的名字，以及计数上界什么时候是紧的。
+- 为什么动态导入对静态抽取是看不见的，以及怎么诚实地记录这一点。
+- 语法错误、条件导入、命名属性的 from-import 各自对图做了什么。
+- 扫描整个仓库的成本怎么随源代码总量保持线性。
+- 解析、定位、追踪这三种了解文件依赖的办法怎么比较。
+- 怎么在没有任何包或文件系统的情况下测试提取器：契约只用代码就能检验。
 
-```
-graph LR
-    A["Parse source"] -->
-    B["Walk import nodes"] -->
-    C["Preserve relative levels"] -->
-    D["Dependency names"]
-```
-</details>
+## 学完标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手工追踪一个短源文件的抽取过程，包括相对导入。
+- [ ] 我能用导入文件自己的名字解析相对导入，并说清什么时候它是无效的。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-import a.b, c；from .utils import f；from .. import x 得 {'a.b','c','.utils','..'}。
+## 跑实验
 
-## 3. 动手实验
-
-imports(source) 返回语法模块名集合，传播 SyntaxError。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 89-import-graph --exercise
-python scripts/check.py 89-import-graph
-```
-
-## 4. 消融与研究作业
-
-对包树解析相对名，比较静态导入边与运行轨迹，记录误报。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.python.org/3/library/ast.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-静态 Import Graph 映源模块潜依赖。解析导入语法、包身份及相对层；from 可子模块/属性。动态导入运行替换静态不可全解，显式未解析。
-
-### 先预测，再看答案
-
-**问题：** pkg.sub.mod 中 from ..util import x 指？动态 variable 可仅语法解析？
-
-<details><summary>完整参考解析</summary>
-
-常规布局 pkg.util.x，x 可属性；动态变量一般不能静态定，标未知；不按工作目录推。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def imports(source):
-    import ast
-    out=set()
-    for n in ast.walk(ast.parse(source)):
-        if isinstance(n,ast.Import):out.update(a.name for a in n.names)
-        elif isinstance(n,ast.ImportFrom):out.add("."*n.level+(n.module or ""))
-    return out
-```
-
-</details>
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `imports(source)`：返回语法模块名集合，保留相对导入的点号，让 `SyntaxError` 透传。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 89-import-graph
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 89-import-graph --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：对照包树解析相对名字，把静态 import 边和可信样例代码的运行时追踪比较，记录误报和未解析的边。
+参考设计在教材第 12 节 Q5。
 
-样例包相对、init、TYPE_CHECKING、环动态；比语法/解析图与标注；仅可信样例运行对照。报未解析假边、增量成本包歧义。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

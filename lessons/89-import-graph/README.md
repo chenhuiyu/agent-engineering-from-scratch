@@ -1,105 +1,63 @@
-# Static import dependency extraction
+<!-- landing-page -->
+# Know what your code depends on before you change it
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../59-ast-index/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A coding agent needs repository-level dependency context. Python AST exposes import and from-import statements without executing source. This teaching extractor records syntactic module names including leading dots for relative imports; resolving packages, dynamic imports, conditional imports and namespace packages is a separate task.
+**Level:** L3 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01 and 59, especially Python syntax (Lesson 01) and the AST index (Lesson 59)
 
-![Static import dependency extraction](../../docs/diagrams/mermaid/89-import-graph-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a module, an import statement, a syntactic dependency, the AST, and a relative import are, and how they fit together.
+- How to extract the set of module names from Python source by parsing, not by text search.
+- Why a from-import records the module and never the imported name.
+- What the dots in a relative import mean, and how to resolve them with the importing file's own name.
+- How to count the extracted names, and when the counting bound is tight.
+- Why a dynamic import is invisible to static extraction, and how to record that honestly.
+- What a syntax error, a conditional import, and a from-import naming an attribute each do to the graph.
+- How the cost of scanning a whole repository stays linear in the amount of source.
+- How parsing, resolving, and tracing compare as ways to learn what a file depends on.
+- How to test an extractor without any package or file system: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Parse source"] -->
-    B["Walk import nodes"] -->
-    C["Preserve relative levels"] -->
-    D["Dependency names"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace the extraction of a short source file by hand, including relative imports.
+- [ ] I can resolve a relative import from the importing file's name, and say when it is invalid.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-import a.b, c; from .utils import f; from .. import x → {'a.b','c','.utils','..'}.
+## Run the lab
 
-## 3. Hands-on lab
-
-imports(source) returns a set of syntactic module names; propagate SyntaxError.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 89-import-graph --exercise
-python scripts/check.py 89-import-graph
-```
-
-## 4. Ablation and research assignment
-
-Resolve relative names against a package tree and compare static import edges against runtime traces; document false positives.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.python.org/3/library/ast.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Static import graphs map source modules to potential dependencies. Parse import syntax, resolve package identity and relative level; from-import may refer to a submodule or attribute. Dynamic imports and runtime monkey-patching cannot be fully resolved statically. Keep unresolved edges explicit.
-
-### Predict before revealing the answer
-
-**Question:** In pkg.sub.mod, what does from ..util import x mean? Can importlib.import_module(variable) be resolved from syntax alone?
-
-<details><summary>Worked answer</summary>
-
-Normally pkg.util.x under conventional package layout; x could be an attribute. Dynamic variable cannot in general be resolved statically; mark unknown. Don't infer from current working directory.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def imports(source):
-    import ast
-    out=set()
-    for n in ast.walk(ast.parse(source)):
-        if isinstance(n,ast.Import):out.update(a.name for a in n.names)
-        elif isinstance(n,ast.ImportFrom):out.add("."*n.level+(n.module or ""))
-    return out
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `imports(source)` in [exercise.py](exercise.py): return the set of syntactic module names, preserving relative-import dots, and let `SyntaxError` propagate.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 89-import-graph
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 89-import-graph --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: resolve relative names against a package tree and compare the static import edges against a runtime trace of trusted fixture code; document false positives and unresolved edges.
+The reference design is in the textbook, §12, Q5.
 
-Create fixture package with relative imports, __init__, TYPE_CHECKING, cycles and dynamic imports. Compare syntactic and resolved graphs to annotations; only run trusted fixture code for runtime comparison. Record unresolved and false edges, incremental cost, and package ambiguity.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

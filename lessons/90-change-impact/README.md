@@ -1,108 +1,64 @@
-# Reverse dependency change-impact analysis
+<!-- landing-page -->
+# Change one module, find everything it can break
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../89-import-graph/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-If module A imports B, a change to B may affect A and transitive importers. Build reverse edges and compute reachable nodes with BFS/DFS in O(V+E). Cycles in imports are valid graph structures and must not loop forever. The result is a conservative candidate impact set, not a proof of behavior change.
+**Level:** L3 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 89, especially the import graph (Lesson 89)
 
-![Reverse dependency change-impact analysis](../../docs/diagrams/mermaid/90-change-impact-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a dependency, a reverse edge, an impact set, a transitive closure, and a strongly connected component are, and how they fit together.
+- How to build the reverse graph from a dependency map and traverse it breadth-first.
+- Why the changed modules are always in their own impact set.
+- How the `seen` set keeps a traversal with cycles from looping forever.
+- How to compute an impact set in rounds, and when the rounds stop.
+- Why direct dependents understate the impact, and by how much.
+- How SCC condensation turns the graph into a DAG without changing any impact set.
+- How the cost of the traversal stays linear in the size of the graph.
+- How the size of the impact set decides how much test time it can save.
+- How direct dependents, transitive closure, and coverage-assisted selection compare.
+- How to test a traversal without any test suite: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Import graph"] -->
-    B["Reverse edges"] -->
-    C["Reachability traversal"] -->
-    D["Affected modules"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace the rounds of a traversal by hand, including a cycle.
+- [ ] I can tell a direct dependent from a transitive one, and say which question each answers.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A→B,B→C and D independent; change C affects {A,B,C}.
+## Run the lab
 
-## 3. Hands-on lab
-
-impact(dependencies,changed) where dependencies maps module to imports, return all transitively affected modules including changed.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 90-change-impact --exercise
-python scripts/check.py 90-change-impact
-```
-
-## 4. Ablation and research assignment
-
-Combine static graph and test coverage to select a regression subset; measure missed failures under dynamic imports.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.python.org/3/library/collections.html#collections.deque
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-If A depends on B, a change to B can affect A. Reverse adjacency lets BFS/DFS collect transitive dependents. Strongly connected components group cycles. Static impact is conservative only under modeled dependency completeness; use as test-selection signal, not proof of behavioral safety.
-
-### Predict before revealing the answer
-
-**Question:** A→B,B→C,C→B,D independent. Change C. Impact set?
-
-<details><summary>Worked answer</summary>
-
-{A,B,C}; B/C form SCC. D unaffected under modeled graph. A comment-only change still selects affected nodes, illustrating conservative overapproximation. Missing dynamic edge can cause false negatives.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def impact(dependencies,changed):
-    from collections import defaultdict,deque
-    reverse=defaultdict(set)
-    for module,imports in dependencies.items():
-        for target in imports:reverse[target].add(module)
-    seen=set(changed);todo=deque(seen)
-    while todo:
-        for parent in reverse[todo.popleft()]:
-            if parent not in seen:seen.add(parent);todo.append(parent)
-    return seen
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `impact(dependencies, changed)` in [exercise.py](exercise.py): return the transitive closure of the changed set under reverse edges, including the changed set itself.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 90-change-impact
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 90-change-impact --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: combine the static graph with test coverage to select a regression subset, and measure missed failures under dynamic imports.
+The reference design is in the textbook, §12, Q5.
 
-Implement reverse reachability and SCC condensation, test cycles, multiple changes and missing modules. Compare direct vs transitive vs coverage-assisted tests on seeded regressions, report missed failures and extra tests. Retain full release regression and document unknown dependencies.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

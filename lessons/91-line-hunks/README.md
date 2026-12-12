@@ -1,107 +1,63 @@
-# Exact line-hunk patch application
+<!-- landing-page -->
+# Apply a patch at exactly the lines it names
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../61-guarded-edits/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A patch hunk is bound to an original line range and expected old lines. Validate every hunk against the original file before constructing output; reject overlaps or stale context. Applying hunks in descending offset order avoids shift errors, but validation must use original coordinates. This lab is an in-memory structured hunk model, not a full unified diff parser.
+**Level:** L4 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 61, especially guarded edits (Lesson 61)
 
-![Exact line-hunk patch application](../../docs/diagrams/mermaid/91-line-hunks-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a line, a hunk, a span, a stale hunk, and the base are, and how they fit together.
+- How to validate every hunk against the original file before applying anything.
+- Why hunks are validated in ascending order but applied in descending order.
+- How the overlap cursor catches hunks that claim the same line.
+- What ascending application without adjustment does to a file, and how the shift explains it.
+- How to compute a hunk's shift and a line's new index after the hunks above it.
+- How the cost of validation stays linear in the size of the patch.
+- How a two-phase design compares with a single-pass assembler.
+- How exact matching, fuzzy matching, and diff parsing compare.
+- How to test a patcher without any diff parser or file system: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Original lines"] -->
-    B["Validate all hunks"] -->
-    C["Apply in reverse order"] -->
-    D["New content"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can apply a two-hunk patch by hand, in descending order, and say why.
+- [ ] I can compute the shift of a hunk and the new index of a line below it.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-['a','b','c'], replace line 2 ['b']→['B','B2'], line 3 ['c']→[] yields ['a','B','B2'].
+## Run the lab
 
-## 3. Hands-on lab
-
-apply(lines,hunks), each (zero_based_start,old_lines,new_lines); nonempty old, disallow overlap; return new list.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 91-line-hunks --exercise
-python scripts/check.py 91-line-hunks
-```
-
-## 4. Ablation and research assignment
-
-Add insertion-only hunks with explicit anchors and compare exact matching versus fuzzy patch recovery; reject ambiguous matches.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://git-scm.com/docs/git-apply
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A patch hunk references an original range and expected old lines. Validate against one immutable base, reject overlaps and ambiguous relocation, then apply descending start or reconstruct in one pass to avoid shifting later coordinates. A syntactically valid patch still needs semantic tests.
-
-### Predict before revealing the answer
-
-**Question:** Original [a,b,c,d]; replace b with [B1,B2], d with [D]. Why descending application?
-
-<details><summary>Worked answer</summary>
-
-Ascending without offset adjustment shifts d to later index; second operation changes c. Descending d first then b yields [a,B1,B2,c,D]. Validate both old spans before applying anything; overlapping hunks reject.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def apply(lines,hunks):
-    lines=list(lines);ordered=sorted(hunks,key=lambda h:h[0]);end=0
-    for start,old,new in ordered:
-        if type(start) is not int or start<end or not old or start+len(old)>len(lines) or lines[start:start+len(old)]!=list(old):
-            raise ValueError("stale or overlapping hunk")
-        end=start+len(old)
-    result=lines[:]
-    for start,old,new in reversed(ordered):result[start:start+len(old)]=new
-    return result
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `apply(lines, hunks)` in [exercise.py](exercise.py): validate all hunks against the original lines, reject stale or overlapping hunks with `ValueError`, and apply them in descending order.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 91-line-hunks
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 91-line-hunks --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: add insertion-only hunks with explicit anchors and compare exact matching versus fuzzy patch recovery; reject ambiguous matches.
+The reference design is in the textbook, §12, Q5.
 
-Generate nonoverlapping random hunks and compare descending algorithm to single-pass reference, including deletion/adjacency/empty insertions. Test stale and ambiguous context. Compare blind patch lost-update rate vs guarded, publish only after tests and base revision check.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
