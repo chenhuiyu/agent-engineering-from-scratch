@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-four-dials — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 18-four-dials: greedy, temperature, top-k, top-p as four dials in a
+// row, with a pipeline arrow. From lessons/18-sampling/TEXTBOOK.md
+// section 10: greedy pins one arrow to the top token; temperature spreads
+// a fan wide; top-k fences at a fixed count; top-p fences at a mass
+// threshold; in practice temperature reshapes first, then truncation, then
+// the draw.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-four-dials:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '四个旋钮，四种取舍。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four dials, four trade-offs.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const panels = zh ? [
+    { x: 20, name: '贪心', note: '只取排第一的' },
+    { x: 235, name: '温度', note: '扇形铺开' },
+    { x: 450, name: 'TOP-K', note: '按个数截断' },
+    { x: 665, name: 'TOP-P', note: '按质量截断' },
+  ] : [
+    { x: 20, name: 'GREEDY', note: 'top token only' },
+    { x: 235, name: 'TEMPERATURE', note: 'fan spread wide' },
+    { x: 450, name: 'TOP-K', note: 'cut at count k' },
+    { x: 665, name: 'TOP-P', note: 'cut at mass p' },
+  ];
+  for (const p of panels) {
+    b.push(D.path(D.wrect(R, p.x, 250, 200, 400, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(p.x + 100, 305, p.name, p.name === 'TEMPERATURE' ? 24 : 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(p.x + 100, 620, p.note, 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Greedy: three bars, one arrow pinned to the tallest.
+  b.push(D.path(D.wrect(R, 50, 470, 30, 90, 6, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 90, 500, 30, 60, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 130, 530, 30, 30, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 65, 420, 65, 462, { color: D.FAILURE, sw: 7, head: 20 }));
+  // Temperature: a fan spread wide from one point.
+  b.push(D.arrow(R, 335, 560, 285, 470, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 335, 560, 335, 450, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 335, 560, 385, 470, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.T(335, 600, 'T', 30, { weight: 700, anchor: 'middle' }));
+  // Top-k: bars with a fence after the second bar (fixed count k = 2).
+  b.push(D.path(D.wrect(R, 480, 470, 30, 90, 6, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 520, 500, 30, 60, 6, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 560, 530, 30, 30, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 555, 440, 555, 580, 2.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(592, 470, 'k = 2', 24, { weight: 700, fill: D.FAILURE }));
+  // Top-p: bars with a fence after the second bar (mass threshold p = 0.8).
+  b.push(D.path(D.wrect(R, 695, 470, 30, 90, 6, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 735, 500, 30, 60, 6, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 775, 530, 30, 30, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 770, 440, 770, 580, 2.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(788, 470, 'p = 0.8', 22, { weight: 700, fill: D.FAILURE }));
+  // Pipeline arrow: temperature first, then truncation, then the draw.
+  b.push(D.arrow(R, 70, 760, 830, 760, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(200, 730, zh ? '1 先调温度' : '1 temperature', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 730, zh ? '2 再截断' : '2 truncation', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(700, 730, zh ? '3 最后抽取' : '3 draw', 26, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '先调温度，再截断，最后抽取。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Temperature first, then truncation, then the draw.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四个采样旋钮' : 'Four sampling dials';
+  const desc = zh
+    ? '四个旋钮排成一行：贪心一支箭钉在排第一的 token 上；温度扇形铺开；top-k 的栅栏卡在固定个数 k = 2；top-p 的栅栏卡在质量阈值 p；下面的流水线箭头表示先调温度，再截断，最后抽取。'
+    : 'Four dials in a row: greedy with one arrow pinned to the top token, temperature with a fan spread wide, top-k with a fence cutting at a fixed count k = 2, and top-p with a fence cutting at a mass threshold p; a pipeline arrow shows temperature first, then truncation, then the draw.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

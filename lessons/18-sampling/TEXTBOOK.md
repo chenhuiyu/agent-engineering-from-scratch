@@ -38,7 +38,8 @@ Before any formula, there are six ideas. Learn them properly and the rest of the
 
 > **Definition — nucleus sampling.** Nucleus sampling, also called top-p sampling, keeps the smallest set of most likely candidates whose probabilities add up to at least $p$, and samples from that set after renormalizing. Here $p$ is a threshold between zero and one, such as $p = 0.8$. Top-k sampling is the simpler cousin: it keeps a fixed number $k$ of most likely candidates, whatever their probabilities add up to.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw three probability bars of heights 0.6, 0.3, and 0.1 with a bracket gathering the first two, whose mass 0.9 clears p = 0.8, and the third bar crossed out, to show how nucleus sampling cuts the tail by mass rather than by count.]
+![Three probability bars of heights 0.6, 0.3, and 0.1 with a bracket gathering the first two, whose mass 0.9 clears p = 0.8, and the third bar crossed out](../../docs/diagrams/textbook/18-nucleus.svg)
+**Figure 18.1.** Three bars, one cut by mass: the bracket gathers the first two, mass 0.9, which clears p = 0.8 — keep them, renormalize to [2/3, 1/3]; the third bar, 0.1, is crossed out. Section 2.
 
 Notice what is missing from these definitions. There is no mention of a particular model, a particular vocabulary, or a particular generation trick. That is deliberate. Sampling is an operation on numbers, not on models. You can understand all of it with three logits and a calculator, no GPU, no API key, no account. That is exactly what this chapter does.
 
@@ -153,7 +154,8 @@ Think of two logits, $z_1$ and $z_2$. Only their difference matters. Write the g
 
 Read the odds form alongside it. The odds in favour of the leading token are $\frac{p_2}{p_1} = \exp(g / T)$. Here $p_2$ and $p_1$ are the two probabilities, $\exp$ is the exponential function, $g$ is the gap, and $T$ is the temperature. The odds are the cleanest statement of what temperature does: it divides the log-odds by $T$. For the gap $g = 2$, the odds are $\exp(4) \approx 54.5982$ at $T = 0.5$, $\exp(2) \approx 7.3891$ at $T = 1$, $\exp(1) \approx 2.7183$ at $T = 2$, and $\exp(0.2) \approx 1.2214$ at $T = 10$. Those four numbers are the same four probabilities from Section 3, expressed as odds: $0.9820$, $0.8808$, $0.7311$, and $0.5498$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a steep hill and a gentle hill side by side: the steep hill is a low temperature, with almost all the marbles rolled to the top token, and the gentle hill is a high temperature, with the marbles spread across all three tokens. A big dial labelled T sits between them, turned low on the left and high on the right.]
+![Steep hill at low temperature piles marbles on the top token; gentle hill at high temperature spreads them](../../docs/diagrams/textbook/18-temperature-hills.svg)
+**Figure 18.2.** At low T the marbles pile on the top token (9 on A, 1 on B, 0 on C); at high T they spread across all three (4, 3, 3). Temperature divides the log-odds; it never reorders the tokens.
 
 Now think about what the distribution is, as a point. A distribution over three outcomes is a point in a triangle: each corner is certainty in one outcome, the centre is the uniform distribution, and every distribution is somewhere in between. Softmax maps logits to a point in that triangle. Temperature moves the point along a straight line in log space: as $T$ falls, the point slides toward the corner of the top token, and as $T$ rises, the point slides toward the centre. It never leaves the line, and it never jumps to a different corner, because temperature never reorders the logits. The path is the geometry of the dial.
 
@@ -203,7 +205,8 @@ Four selection rules sit on the same spectrum, and choosing between them is easi
 
 **Nucleus sampling** keeps the smallest prefix whose mass reaches $p$, then renormalizes and draws. Here $p$ is a probability threshold. It cuts off the tail by mass, which adapts to the distribution: a sharp distribution keeps few tokens, and a flat distribution keeps many. Its weakness is the threshold itself: the kept set can change abruptly when a token sits exactly on the boundary, and ties need a deterministic order. The worked examples in Section 8 — `[0.6, 0.3, 0.1]` with $p = 0.8$ giving $[\frac{2}{3}, \frac{1}{3}]$, and `[0.5, 0.3, 0.2]` with $p = 0.75$ giving $[0.625, 0.375]$ — are the specification, and the extension asks you to implement it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four dials in a row: greedy with one arrow pinned to the top token, temperature with a fan spread wide, top-k with a fence cutting at a fixed count, and top-p with a fence cutting at a mass threshold, with a pipeline arrow showing temperature first, then truncation, then the draw.]
+![Four dials in a row: greedy with one arrow pinned to the top token, temperature with a fan spread wide, top-k with a fence cutting at a fixed count, and top-p with a fence cutting at a mass threshold, with a pipeline arrow showing temperature first, then truncation, then the draw](../../docs/diagrams/textbook/18-four-dials.svg)
+**Figure 18.3.** Four dials: greedy pins one arrow to the top token, temperature fans the whole spread, top-k fences at a fixed count, top-p fences at a mass threshold — and the pipeline runs temperature first, then truncation, then the draw. Section 10.
 
 These four compose in practice: temperature reshapes the distribution first, and then top-k or top-p truncates it, and then a draw is made. The rule for choosing is simple, and it is worth memorizing:
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-nucleus — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 18-nucleus: nucleus sampling cuts the tail by mass, not by count.
+// From lessons/18-sampling/TEXTBOOK.md section 2 (definition) and section 8
+// (worked example): sorted probabilities [0.6, 0.3, 0.1], threshold p = 0.8.
+// After the first token the mass is 0.6, still short; after the second it is
+// 0.9, which clears 0.8, so the first two are kept and renormalized to
+// [2/3, 1/3]; the third is discarded.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-nucleus:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '按质量砍掉尾巴。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '排好序的概率 0.6、0.3、0.1；阈值 p = 0.8。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'The tail is cut by mass.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Sorted probabilities 0.6, 0.3, 0.1; threshold p = 0.8.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Bracket gathering the first two bars.
+  b.push(D.path(D.wline(R, 180, 250, 500, 250, 2.0), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.path(D.wline(R, 180, 250, 180, 272, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.path(D.wline(R, 500, 250, 500, 272, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(340, 228, zh ? '质量 0.9 ≥ p = 0.8，保留' : 'mass 0.9 ≥ p = 0.8 — keep', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Bars, baseline y=700. Scale: 600 px per 1.0 of probability.
+  b.push(D.path(D.wrect(R, 180, 340, 120, 360, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(240, 322, '0.6', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 380, 520, 120, 180, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(440, 502, '0.3', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 580, 640, 120, 60, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(640, 622, '0.1', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 640, 670, 44, D.FAILURE, 9));
+  b.push(D.T(240, 748, zh ? '第 1 个' : 'token 1', 24, { anchor: 'middle' }));
+  b.push(D.T(440, 748, zh ? '第 2 个' : 'token 2', 24, { anchor: 'middle' }));
+  b.push(D.T(640, 748, zh ? '第 3 个' : 'token 3', 24, { anchor: 'middle' }));
+  b.push(D.T(240, 790, zh ? '累计 0.6 < 0.8' : 'cum 0.6 < 0.8', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(440, 790, zh ? '累计 0.9，停' : 'cum 0.9 — stop', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(640, 790, zh ? '丢掉' : 'discarded', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Renormalized result.
+  b.push(D.T(70, 890, zh ? '除以保留的质量 0.9，得到：' : 'Renormalize ÷ 0.9:', 28, { weight: 700 }));
+  b.push(D.T(70, 950, '[ 2/3 , 1/3 ]', 34, { weight: 700, fill: D.STATE }));
+  if (zh) {
+    b.push(D.T(70, 1040, '按质量砍尾巴，不按个数砍。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1040, 'Cut the tail by mass, not by count.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '核采样' : 'Nucleus sampling';
+  const desc = zh
+    ? '三根概率柱 0.6、0.3、0.1；括号把前两根圈在一起，它们的质量 0.9 超过了 p = 0.8，所以保留，除以 0.9 得到 [2/3, 1/3]；第三根被叉掉。'
+    : 'Three probability bars of heights 0.6, 0.3, and 0.1; a bracket gathers the first two, whose mass 0.9 clears p = 0.8, so they are kept and renormalized to [2/3, 1/3]; the third bar is crossed out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

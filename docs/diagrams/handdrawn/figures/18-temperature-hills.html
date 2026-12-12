@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>18-temperature-hills — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 18-temperature-hills: low T piles the marbles on the top token,
+// high T spreads them across all three. A big dial T sits between them.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('18-temperature-hills:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+
+  if (zh) {
+    b.push(D.T(70, 78, '同样的 logits，不同的胆量。', 30));
+    b.push(D.T(70, 140, '低温堆起来，高温铺开来。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same logits, different boldness.', 30));
+    b.push(D.T(70, 140, 'Low T piles up. High T spreads out.', 44, { weight: 700, fatten: true }));
+  }
+
+  function marble(cx, cy) {
+    return D.path(D.wcircle(R, cx, cy, 11, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 });
+  }
+  function marbleStack(cx, count) {
+    // pyramid: bottom row up to 4, then 3, 2, 1
+    const rows = [];
+    let left = count;
+    for (const size of [4, 3, 2, 1]) {
+      if (left <= 0) break;
+      const take = Math.min(size, left);
+      rows.push(take);
+      left -= take;
+    }
+    let out = '';
+    for (let r = 0; r < rows.length; r++) {
+      const take = rows[r];
+      const y = 740 - r * 21;
+      for (let i = 0; i < take; i++) {
+        out += marble(cx - ((take - 1) * 24) / 2 + i * 24, y);
+      }
+    }
+    return out;
+  }
+
+  // ---- left hill: steep, low T ----
+  b.push(D.T(250, 240, zh ? '低温' : 'low T', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.path('M 90 620 Q 170 400 250 340 Q 330 400 410 620', { fill: 'none', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 90, 620, 410, 620, 2), { stroke: D.INK, sw: 6 }));
+  // marbles piled on the top token A: 9 on A, 1 on B, 0 on C
+  b.push(marbleStack(150, 9));
+  b.push(marbleStack(250, 1));
+  b.push(D.path(D.wcircle(R, 350, 740, 11, 1.5), { fill: 'none', stroke: D.FAINT, sw: 4 }));
+  b.push(D.T(350, 748, '0', 20, { fill: D.FAINT, anchor: 'middle' }));
+  for (const [x, label] of [[150, 'A'], [250, 'B'], [350, 'C']]) {
+    b.push(D.T(x, 790, label, 26, { weight: 700, anchor: 'middle' }));
+  }
+  // ---- right hill: gentle, high T ----
+  b.push(D.T(650, 240, zh ? '高温' : 'high T', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.path('M 490 620 Q 570 520 650 500 Q 730 520 810 620', { fill: 'none', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 490, 620, 810, 620, 2), { stroke: D.INK, sw: 6 }));
+  b.push(marbleStack(550, 4));
+  b.push(marbleStack(650, 3));
+  b.push(marbleStack(750, 3));
+  for (const [x, label] of [[550, 'A'], [650, 'B'], [750, 'C']]) {
+    b.push(D.T(x, 790, label, 26, { weight: 700, anchor: 'middle' }));
+  }
+
+  // ---- big dial T between the hills, at the bottom centre ----
+  const dx = 450, dy = 810;
+  b.push(D.path(D.wcircle(R, dx, dy, 60, 2.5), { stroke: D.INK, sw: 9 }));
+  // tick marks: low (up-left), mid (up), high (up-right)
+  for (const [tx, ty] of [[dx - 42, dy - 42], [dx, dy - 52], [dx + 42, dy - 42]]) {
+    b.push(D.path(D.wline(R, tx, ty, tx + (tx - dx) * 0.12, ty + (ty - dy) * 0.12, 1), { stroke: D.INK, sw: 5 }));
+  }
+  // needle pointing low (up-left), red
+  b.push(D.arrow(R, dx, dy, dx - 38, dy - 38, { color: D.FAILURE, head: 18 }));
+  // sweep arrow from low to high over the top
+  b.push(D.path('M 410 766 A 55 55 0 0 1 490 766', { fill: 'none', stroke: D.INK, sw: 5 }));
+  b.push('<path d="M 494 762 L 478 756 L 486 774 Z" fill="' + D.INK + '"/>');
+  b.push(D.T(dx, 848, 'T', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(372, 818, zh ? '低' : 'low', 22, { fill: D.FAILURE, anchor: 'end' }));
+  b.push(D.T(528, 818, zh ? '高' : 'high', 22, { fill: D.STATE, anchor: 'start' }));
+
+  if (zh) {
+    b.push(D.T(70, 920, '温度除的是对数几率，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, '从不改变顺序。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Temperature divides the log-odds.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, 'It never reorders them.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两座山：低温陡峭，高温平缓' : 'Two hills: steep at low T, gentle at high T';
+  const desc = zh
+    ? '低温时几乎所有弹珠都滚到排第一的 token（A 上 9 颗，B 上 1 颗，C 上 0 颗）；高温时弹珠铺在三个 token 上（4、3、3）。中间的大旋钮标着 T。'
+    : 'At low temperature almost all the marbles roll to the top token (9 on A, 1 on B, 0 on C); at high temperature they spread across all three tokens (4, 3, 3). A big dial labelled T sits between the hills.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

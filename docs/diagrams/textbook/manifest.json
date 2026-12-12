@@ -101,5 +101,10 @@
     "17-circuit-breaker",
     "17-retry-storm",
     "17-breaker-bars"
+  ],
+  "18-sampling": [
+    "18-nucleus",
+    "18-temperature-hills",
+    "18-four-dials"
   ]
 }
