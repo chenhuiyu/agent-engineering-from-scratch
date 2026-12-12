@@ -8,9 +8,17 @@
 
 Attention lets a query combine information from several values. A score tells us how relevant each value is, and softmax turns scores into weights that sum to one. Imagine choosing how much to listen to each source. We will use a single query and scalar values first, then derive the state used in tiled attention.
 
+![Normalized softmax weights](../../docs/diagrams/textbook/54-concept.svg)
+
+**Figure 54.1.** Subtract maximum; shared exponential factor cancels.
+
 ## 2. Predict on paper
 
 Scores [1000,999], values [2,4]. Direct exp(1000) overflows. Shift to [0,−1], weights proportional [1,.3679], output=(2+4×.3679)/(1+.3679)≈2.538. Splitting the two values into separate blocks should produce exactly the same answer within floating-point tolerance.
+
+![Normalized softmax weights](../../docs/diagrams/textbook/54-worked.svg)
+
+**Figure 54.2.** Values 2,4 with stable weights 1,exp(−1) produce 2.538.
 
 ## 3. Run from scratch
 
@@ -63,6 +71,10 @@ verify()
 print(experiment())
 ```
 
+![Normalized softmax weights](../../docs/diagrams/textbook/54-quantitative.svg)
+
+**Figure 54.3.** Analytic two-token weights, not GPU speed or memory measurements.
+
 ## 4. Walk through the code
 
 state computes a stable local maximum, denominator and numerator. merge moves two blocks onto the same exponential scale; no exponent is positive. tiled accumulates one block at a time; the input list and slicing still consume memory, so this is a scalar recurrence experiment, not an optimized memory benchmark.
@@ -78,6 +90,22 @@ For scores s_i and values v_i, output=Σexp(s_i)v_i/Σexp(s_i). Subtract m=max(s
 **Intermediate:** Extend state to vector values and verify with full stable attention. Compare sequential, reverse and balanced tree reduction, report maximum error over random seeds. Define all-masked behavior separately. If using GPU, use a pinned framework, synchronize and report shape, dtype, warm-up and measured memory rather than inferring speed from this notebook.
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+Values 2,4 with stable weights 1,exp(−1) produce 2.538. Analytic two-token weights, not GPU speed or memory measurements.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+Replace scalar u with vector weighted sums; rescale every component. Compare full stable reference with sequential/reverse/tree merges using dtype tolerance. Define all-masked policy; GPU timing requires warm-up, synchronization and measured buffers.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check and next step
 

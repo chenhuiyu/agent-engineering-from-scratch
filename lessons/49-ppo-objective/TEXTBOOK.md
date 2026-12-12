@@ -8,9 +8,17 @@
 
 A policy is a probability distribution over actions. An advantage is a signed estimate of how much better or worse an action was than a reference expectation. Training raises the probability of helpful actions and lowers harmful ones. PPO limits the incentive for a single update to change probability too far, rather than literally forbidding all large changes.
 
+![Surrogate objective](../../docs/diagrams/textbook/49-concept.svg)
+
+**Figure 49.1.** Clipping changes the incentive, not a hard parameter constraint.
+
 ## 2. Predict on paper
 
 With ε=.2, r=1.5 and A=2, ordinary rA=3 but clipped surrogate=2.4. With A=−2, ordinary −3 is smaller than clipped −2.4, so the objective remains −3. At r=.5,A=−2, it is −1.6. Work the four sign/boundary combinations by hand before running.
+
+![Surrogate objective](../../docs/diagrams/textbook/49-worked.svg)
+
+**Figure 49.2.** Multiplication by negative advantage reverses inequalities; min chooses the pessimistic objective.
 
 ## 3. Run from scratch
 
@@ -52,6 +60,10 @@ verify()
 print(experiment())
 ```
 
+![Surrogate objective](../../docs/diagrams/textbook/49-quantitative.svg)
+
+**Figure 49.3.** Analytic curves for ε=.2 and A=±1; not a training experiment.
+
 ## 4. Walk through the code
 
 max and min implement clipping. derivative approximates slope by two nearby function evaluations; do not compare it to a unique analytic derivative at a kink. The curves store r and both signed objectives; notebook plotting is optional. A flat objective in one sample does not imply all model parameters stop changing.
@@ -67,6 +79,22 @@ Let r=π_new(a)/π_old(a). For A>0, min(rA,clip(r)A) equals rA below 1+ε and (1
 **Intermediate:** Change ε to .1/.4 and predict plateau start. Replace ratio with exp(new_logp−old_logp); test stable calculations and zero old probability assumptions. Implement a tiny Bernoulli policy update, comparing reward, KL and clip fraction across epochs. Do not label this full PPO until you implement rollout, value estimation and optimization.
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+Multiplication by negative advantage reverses inequalities; min chooses the pessimistic objective. Analytic curves for ε=.2 and A=±1; not a training experiment.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+ε=.1 thresholds .9/1.1; ε=.4 gives .6/1.4. Use exp(new_logp−old_logp) with positive old probability. Flat per-sample objective does not bound KL. Freeze rollout old log-probs, compare reward, KL and clip fraction; not full PPO without rollout/value/optimizer.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check and next step
 

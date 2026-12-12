@@ -8,9 +8,17 @@
 
 A small draft model can propose tokens faster than a large target model. Simply accepting its guesses would change the target's distribution. Speculative sampling instead uses a correction step. We start with a two-sided coin and show exactly how accepted and rejected mass add up.
 
+![Theoretical acceptance](../../docs/diagrams/textbook/57-concept.svg)
+
+**Figure 57.1.** Correction preserves target despite draft mismatch.
+
 ## 2. Predict on paper
 
 p=[.8,.2],q=[.5,.5]. Token0 always accepted when proposed; token1 accepted with probability .4. Accepted masses .5,.2; rejected mass .3 must go entirely to token0. Final masses .8,.2. Without correction the output stays .5,.5.
+
+![Theoretical acceptance](../../docs/diagrams/textbook/57-worked.svg)
+
+**Figure 57.2.** p=[.8,.2], q=[.5,.5]; all rejected .3 mass goes to token 0.
 
 ## 3. Run from scratch
 
@@ -65,6 +73,10 @@ verify()
 print(experiment())
 ```
 
+![Theoretical acceptance](../../docs/diagrams/textbook/57-quantitative.svg)
+
+**Figure 57.3.** Acceptance equals sum min(p,q)=1−TV, not hardware speedup.
+
 ## 4. Walk through the code
 
 draw maps a uniform number into cumulative mass intervals; weights need not sum to one. sample computes the acceptance probability of the proposed token; q[x] is positive because draw selected it. On rejection the residual is unnormalized and draw normalizes implicitly. The returned bool tracks acceptance separately from correctness, which is not defined for arbitrary tokens.
@@ -80,6 +92,22 @@ Let target p(x), draft q(x). Sample x from q, accept with probability min(1,p(x)
 **Intermediate:** Vary the draft-target gap and compare observed acceptance to 1−TV. Implement naive draft sampling as a baseline and plot distribution error. Extend to a two-step conditional probability tree and compare enumeration with empirical sequence frequencies. Estimate speed only with an explicit draft/target cost model or measured engine, not acceptance alone.
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
+
+### Worked answers and acceptance criteria
+
+<details><summary>Beginner: explain the example and figure</summary>
+
+p=[.8,.2], q=[.5,.5]; all rejected .3 mass goes to token 0. Acceptance equals sum min(p,q)=1−TV, not hardware speedup.
+
+</details>
+
+<details><summary>Intermediate and expert: reference derivation and experimental design</summary>
+
+q=[0,1] proposes token 1 and accepts .2; rejection always yields token 0, so p₀=.8. For two steps condition both models on accepted prefix; compare sequence frequencies to exact product. Include draft/target costs and batching for latency.
+
+The original coding answer is [solution.py](solution.py); [research.py](research.py) provides the executable research baseline. Open research tasks have reference designs, not a claim that every extension was implemented or measured.
+
+</details>
 
 ## 7. Self-check and next step
 

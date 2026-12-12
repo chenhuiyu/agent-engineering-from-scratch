@@ -8,9 +8,17 @@
 
 Attention 让一个查询组合多个 Value。Score 表示相关程度，Softmax 把分数转成和为1的权重。想象分配对多个来源的注意力。先用单 Query、标量 Value，再推分块状态。
 
+![归一化 Softmax 权重](../../docs/diagrams/textbook/54-concept.zh-CN.svg)
+
+**图 54.1.** 减最大值，共同指数因子抵消。
+
 ## 2. 纸笔预测
 
 分数 [1000,999]、值 [2,4]，直接 exp(1000) 溢出；平移 [0,−1]，权比例 [1,.3679]，输出约2.538。分两块应在浮点容差内同结果。
+
+![归一化 Softmax 权重](../../docs/diagrams/textbook/54-worked.zh-CN.svg)
+
+**图 54.2.** 值 2、4 与稳定权重 1、exp(−1) 得 2.538。
 
 ## 3. 从零运行
 
@@ -63,6 +71,10 @@ verify()
 print(experiment())
 ```
 
+![归一化 Softmax 权重](../../docs/diagrams/textbook/54-quantitative.zh-CN.svg)
+
+**图 54.3.** 两 token 解析权重，不是 GPU 速度或显存实测。
+
 ## 4. 逐段解释代码
 
 state 算局部最大、分母分子；merge 统一指数尺度，无正指数；tiled 逐块累加，输入列表和切片仍占内存，所以是标量递推实验非优化内存 Benchmark。
@@ -78,6 +90,22 @@ state 算局部最大、分母分子；merge 统一指数尺度，无正指数�
 **进阶：** 扩向量 Value 对照全稳定 Attention；串行、逆序、平衡树多种子最大误差。定义全 Mask；GPU 需固定框架、同步、shape/dtype/warmup 和实测内存，不从 Notebook 推速度。
 
 **专家：** 提交带种子、配置、基线、结果表、反例和限制的实验报告；解释该方法何时会失效，以及生产中需要哪些观测与回退机制。模拟数据不代表生产实测。
+
+### 习题参考答案与验收方法
+
+<details><summary>入门：解释手算例子及图表</summary>
+
+值 2、4 与稳定权重 1、exp(−1) 得 2.538。 两 token 解析权重，不是 GPU 速度或显存实测。
+
+</details>
+
+<details><summary>进阶与专家：参考推导、实现方向和实验设计</summary>
+
+u 换向量加权和，各分量同尺度。稳定全量参考比串行/逆序/树合并，按 dtype 容差。定义全 Mask；GPU 需预热同步和缓冲实测。
+
+原始编程练习的完整实现见 [solution.py](solution.py)，研究实验的可运行参考见 [research.py](research.py)。开放研究题提供参考设计，不声称所有扩展代码或实测均已完成。
+
+</details>
 
 ## 7. 自测与下一步
 
