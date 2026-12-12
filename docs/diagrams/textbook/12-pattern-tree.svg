@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">Four multi-agent patterns</title><desc id="desc">One task branches to router, orchestrator, fan-out, or supervisor, each with its job.</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">One task, four ways to organize it.</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Pick the shape before adding agents.</text><path d="M 366.0 228.4 L 534.0 229.5 Q 550.0 230.0 550.0 246.0 L 549.5 304.0 Q 550.0 320.0 534.0 320.0 L 366.0 318.1 Q 350.0 320.0 350.0 304.0 L 348.6 246.0 Q 350.0 230.0 366.0 230.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="450" y="288" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">task</text><path d="M450.0 322.0 L395.8 357.1 L343.4 394.7 L290.5 431.7 L235.7 465.9 L182.4 502.3 L130.0 540.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 130.0 540.0 L 145.3 516.3 L 157.6 534.4 Z" fill="#111111"/><path d="M 46.0 546.5 L 214.0 545.7 Q 230.0 545.0 230.0 561.0 L 229.8 629.0 Q 230.0 645.0 214.0 645.0 L 46.0 647.2 Q 30.0 645.0 30.0 629.0 L 32.4 561.0 Q 30.0 545.0 46.0 545.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="130" y="610" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">router</text><text x="130" y="700" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">one specialist</text><path d="M450.0 322.0 L432.1 358.6 L412.3 394.2 L396.1 431.5 L376.5 467.2 L359.5 504.2 L340.0 540.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 340.0 540.0 L 342.0 511.9 L 361.5 521.7 Z" fill="#111111"/><path d="M 256.0 544.5 L 424.0 545.9 Q 440.0 545.0 440.0 561.0 L 438.3 629.0 Q 440.0 645.0 424.0 645.0 L 256.0 646.0 Q 240.0 645.0 240.0 629.0 L 239.7 561.0 Q 240.0 545.0 256.0 545.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="340" y="610" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">orchestrator</text><text x="340" y="700" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">split and combine</text><path d="M450.0 322.0 L466.8 359.1 L485.1 395.5 L506.2 430.4 L522.6 467.7 L539.9 504.5 L560.0 540.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 560.0 540.0 L 538.5 521.7 L 558.0 511.9 Z" fill="#111111"/><path d="M 476.0 544.4 L 644.0 543.6 Q 660.0 545.0 660.0 561.0 L 662.2 629.0 Q 660.0 645.0 644.0 645.0 L 476.0 646.2 Q 460.0 645.0 460.0 629.0 L 461.0 561.0 Q 460.0 545.0 476.0 545.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="560" y="610" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">fan-out</text><text x="560" y="700" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">many proposals</text><path d="M450.0 322.0 L503.8 357.7 L555.9 395.7 L610.9 429.7 L663.5 467.1 L717.8 502.0 L770.0 540.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 770.0 540.0 L 742.4 534.4 L 754.7 516.3 Z" fill="#111111"/><path d="M 686.0 545.3 L 854.0 547.5 Q 870.0 545.0 870.0 561.0 L 872.1 629.0 Q 870.0 645.0 854.0 645.0 L 686.0 643.4 Q 670.0 645.0 670.0 629.0 L 669.9 561.0 Q 670.0 545.0 686.0 545.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="770" y="610" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">supervisor</text><text x="770" y="692" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">arbitrate</text><text x="770" y="722" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">disagreement</text><text x="70" y="820" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Start with one agent. Add a shape only when needed.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" role="img" aria-labelledby="title desc">
+<title id="title">Four multi-agent patterns</title>
+<desc id="desc">One task branches to router, orchestrator, fan-out, or supervisor, each with its job.</desc>
+<rect width="1200" height="980" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">One task, four ways to organize it.</text>
+<text x="70" y="122" font-size="44" font-weight="700" fill="#111111">Pick the shape before adding agents.</text>
+<rect x="440" y="230" width="320" height="90" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<text x="600" y="290" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">task</text>
+<rect x="60" y="560" width="240" height="220" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="180" y="625" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">router</text>
+<text x="180" y="700" font-size="24" fill="#536579" text-anchor="middle">one specialist</text>
+<line x1="600" y1="320" x2="180" y2="560" stroke="#111111" stroke-width="5"/>
+<polyline points="180,560 189.4,547.1 195.9,558.4" fill="#111111"/>
+<rect x="330" y="560" width="240" height="220" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="450" y="625" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">orchestrator</text>
+<text x="450" y="700" font-size="24" fill="#536579" text-anchor="middle">split and combine</text>
+<line x1="600" y1="320" x2="450" y2="560" stroke="#111111" stroke-width="5"/>
+<polyline points="450,560 452.2,544.2 463.3,551.1" fill="#111111"/>
+<rect x="630" y="560" width="240" height="220" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="750" y="625" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">fan-out</text>
+<text x="750" y="700" font-size="24" fill="#536579" text-anchor="middle">many proposals</text>
+<line x1="600" y1="320" x2="750" y2="560" stroke="#111111" stroke-width="5"/>
+<polyline points="750,560 736.7,551.1 747.8,544.2" fill="#111111"/>
+<rect x="900" y="560" width="240" height="220" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="1020" y="625" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">supervisor</text>
+<text x="1020" y="690" font-size="24" fill="#536579" text-anchor="middle">arbitrate</text>
+<text x="1020" y="722" font-size="24" fill="#536579" text-anchor="middle">disagreement</text>
+<line x1="600" y1="320" x2="1020" y2="560" stroke="#111111" stroke-width="5"/>
+<polyline points="1020,560 1004.1,558.4 1010.6,547.1" fill="#111111"/>
+<text x="70" y="900" font-size="30" font-weight="700" fill="#111111">Start with one agent. Add a shape only when needed.</text>
+</g>
+</svg>

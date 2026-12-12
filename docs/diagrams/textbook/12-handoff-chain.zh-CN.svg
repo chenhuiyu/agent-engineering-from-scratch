@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title desc"><title id="title">交接链：router 到 billing，两跳</title><desc id="desc">router 交给 billing，billing 返回答案 "ok"；两跳，用掉预算 4 跳中的 2 跳，不再交接。</desc><rect width="900" height="760" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一个问题，两跳搞定。</text><text x="70" y="138" font-size="40" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">router 交给 billing，</text><text x="70" y="192" font-size="40" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">billing 直接回答。</text><path d="M 634.0 165.7 L 826.0 167.6 Q 840.0 168.0 840.0 182.0 L 841.5 214.0 Q 840.0 228.0 826.0 228.0 L 634.0 226.0 Q 620.0 228.0 620.0 214.0 L 621.3 182.0 Q 620.0 168.0 634.0 168.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="730" y="210" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">hops 2 of 4</text><path d="M 136.0 300.8 L 354.0 297.7 Q 370.0 300.0 370.0 316.0 L 372.0 404.0 Q 370.0 420.0 354.0 420.0 L 136.0 420.9 Q 120.0 420.0 120.0 404.0 L 119.3 316.0 Q 120.0 300.0 136.0 300.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="245" y="372" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">router</text><path d="M 546.0 299.5 L 764.0 300.0 Q 780.0 300.0 780.0 316.0 L 778.5 404.0 Q 780.0 420.0 764.0 420.0 L 546.0 421.4 Q 530.0 420.0 530.0 404.0 L 530.5 316.0 Q 530.0 300.0 546.0 300.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="655" y="372" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">billing</text><path d="M 715.2 318.0 L 731.5 333.4 L 757.0 300.4" fill="none" stroke="#177245" stroke-width="10"/><path d="M760.6 318.0 L757.2 330.8 L748.2 340.9 L735.0 345.4 L721.9 340.7 L712.8 330.8 L707.7 318.0 L711.4 304.4 L721.7 294.9 L735.0 292.5 L749.4 293.0 L759.0 304.2 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M375.0 360.0 L400.0 358.1 L425.0 361.7 L450.0 360.4 L475.0 359.0 L500.0 359.2 L525.0 360.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 525.0 360.0 L 499.0 370.9 L 499.0 349.1 Z" fill="#245FBB"/><text x="450" y="278" font-size="27" font-weight="700" fill="#245FBB" text-anchor="middle">next</text><path d="M655.0 420.0 L654.3 433.3 L656.6 446.7 L655.9 460.0 L653.8 473.3 L654.2 486.7 L655.0 500.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M 655.0 500.0 L 644.1 474.0 L 665.9 474.0 Z" fill="#177245"/><text x="655" y="560" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">answer: "ok"</text><text x="245" y="472" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">已访问：{router}</text><text x="655" y="615" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">已访问：{router, billing}</text><text x="70" y="700" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">两跳，一个答案。答案一到就立即返回，不再交接。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+<title id="title">交接链：router 到 billing，两跳</title>
+<desc id="desc">router 交给 billing，billing 返回答案 "ok"；两跳，用掉预算 4 跳中的 2 跳，不再交接。</desc>
+<rect width="1200" height="880" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">一个问题，两跳搞定。</text>
+<text x="70" y="122" font-size="40" font-weight="700" fill="#111111">router 交给 billing，</text>
+<text x="70" y="174" font-size="40" font-weight="700" fill="#111111">billing 直接回答。</text>
+<rect x="820" y="180" width="300" height="80" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="970" y="232" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">hops 2 of 4</text>
+<rect x="150" y="320" width="340" height="130" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<rect x="710" y="320" width="340" height="130" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="5"/>
+<text x="320" y="400" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">router</text>
+<text x="880" y="400" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">billing</text>
+<text x="600" y="300" font-size="27" font-weight="700" fill="#245FBB" text-anchor="middle">next</text>
+<line x1="490" y1="385" x2="710" y2="385" stroke="#245FBB" stroke-width="6"/>
+<polyline points="710,385 695.4,391.5 695.4,378.5" fill="#245FBB"/>
+<path d="M 996 345 L 1005.8 354.8 L 1025.4 333.8" fill="none" stroke="#177245" stroke-width="8"/>
+<line x1="880" y1="450" x2="880" y2="530" stroke="#177245" stroke-width="6"/>
+<polyline points="880,530 873.5,515.4 886.5,515.4" fill="#177245"/>
+<text x="880" y="590" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">answer: "ok"</text>
+<text x="320" y="500" font-size="24" fill="#536579" text-anchor="middle">访问前：{}</text>
+<text x="880" y="650" font-size="24" fill="#536579" text-anchor="middle">访问前：{router}</text>
+<text x="70" y="800" font-size="27" font-weight="700" fill="#111111">两跳，一个答案。答案一到就立即返回，不再交接。</text>
+</g>
+</svg>
