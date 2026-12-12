@@ -1,9 +1,32 @@
 # Editorial status / 教材编辑进度
 
-The 100 lessons each have an individualized bilingual concept explanation, a worked question/answer, an original runnable coding reference, and an advanced experiment design. The 48 previously short paper cards have individualized bilingual mechanisms, questions/answers, and reproduction designs; ReAct and RAG retain their existing long-form guides.
+## Published and verified / 已发布并通过检查
 
-`python scripts/publish_editorial.py` publishes these additions into the existing reading pages. `--check` checks the exact generated sections against the source notes and reference code. The publication workflow verifies generated pages before committing them to main.
+- 100 main lessons in English and Chinese: topic-specific concepts, worked questions and answers, complete original coding reference implementations and advanced research designs.
+- 100 bilingual deep-dive companions: worked answers and research acceptance criteria.
+- 50 bilingual paper guides: 48 expanded in this pass and two existing long-form guides (ReAct and RAG) preserved.
+- 12 bilingual illustrated textbooks: 38 distinct figures in 76 localized SVG files.
+- 261 legacy Mermaid source/SVG pairs with normalized visual styling; topology and existing labels preserved.
 
-This is a **complete first editorial pass**, not certification that every page is a full-length textbook chapter. Open-ended research assignments have reference designs; only tests actually executed by CI are verified. No author-reported benchmark score is presented as a local result. Existing 12 illustrated textbooks have 38 bilingual figure pairs; all legacy figure localization and manual aesthetic review remain separate work.
+The publication changed 496 reading pages (200 main lesson pages, 200 deep-dive pages, 96 paper pages). The publication workflow verifies generated sections, navigation, deep-dive links, visual assets and original labs before publishing.
 
-100 门课程均有逐课双语概念、手算题与答案、原始可运行代码答案和进阶实验方案。原有 48 篇较短论文均有独立机制、手算及复现方案，另两篇 ReAct/RAG 保留长文。运行发布脚本将内容合入阅读页；这是完整第一轮编辑覆盖，不代表每篇都达到长篇教材质量、全部研究题已有可运行扩展或完整复现。旧图中文化及人工逐图审美验收仍独立追踪。
+[Editorial verification run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48993830889) · [Visual migration verification run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48990232660)
+
+## Reproduce / 本地复查
+
+```bash
+python scripts/publish_editorial.py --check
+python scripts/check_deep_dives.py
+python scripts/check_homepage.py
+python scripts/check_visuals.py
+python scripts/migrate_legacy_visuals.py --check
+python scripts/check.py
+```
+
+The hand-authored editorial source uses explicit English/Chinese pairs so mathematical notation is not interpreted as a language separator. The publisher changes only marked sections and preserves existing prose outside them.
+
+## Remaining quality work / 尚未完成的质量工作
+
+This is complete first-pass editorial coverage, **not** certification that every page is a full-length textbook chapter. Open research assignments have reference designs, not necessarily executed extensions. No full-paper replication is claimed. The 261 legacy diagrams have a consistent base style, not complete bilingual label translation or individual layout redesign. New figures have automated checks, not a claim of individual manual aesthetic acceptance. Full-length writing, additional figures, individual visual review and complete research implementations remain separately tracked.
+
+100 门课的原始代码练习有完整参考实现，主讲义与进阶研读均附逐主题参考答案，50 篇论文均有机制讲解及复现指导。开放研究题有参考方案，不代表所有扩展已经运行。旧图统一基础样式但保留原始布局和标签，不代表全部中文化或逐张重新设计。第一轮编辑覆盖与完整长篇教材质量验收是不同标准。
