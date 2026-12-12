@@ -19,6 +19,7 @@ GRPO asks a simpler question: if you already have four attempts at the *same* pr
 The mechanism is three lines of arithmetic — a mean, a standard deviation, and a division — and it fits in a single function. But those three lines hide two traps that confuse almost everyone the first time they meet them: a group where every answer is equally good teaches nothing at all, and dividing by the spread makes the advantages blind to how big the reward differences actually were. That is the whole chapter, stated in advance.
 
 ![Three-step pipeline from sampled responses to relative advantages](../../docs/diagrams/textbook/51-concept.svg)
+
 **Figure 51.1.** Sample several responses to the same prompt, compute the group's mean and standard deviation, and normalize each reward into a relative advantage. The figure shows the pipeline; the group, not a separate value model, supplies the baseline.
 
 ## 2. Five words that do all the work
@@ -44,6 +45,7 @@ One more distinction, because it prevents a common confusion later: an advantage
 Let us compute the advantages by hand for one group. Take four completions of the same math problem, with rewards $[0, 0, 0, 1]$. Here the rewards are binary: $0$ means the final answer was wrong, $1$ means it was right, and the list has $G = 4$ entries. Three attempts are wrong and one is right. Take each step slowly, because every later section refers back to this example.
 
 ![Three worked facts about the group 0, 0, 0, 1](../../docs/diagrams/textbook/51-worked.svg)
+
 **Figure 51.2.** Three facts about the running example: the rewards, the mean and standard deviation, and the one positive advantage. The numbers below are computed by hand, not quoted from the figure.
 
 **Step 1 — the mean.** Add the rewards and divide by the group size: $\mu = \frac{0 + 0 + 0 + 1}{4} = \frac{1}{4} = 0.25$. Here $\mu$ is the group mean, $G = 4$ is the group size, and the rewards are $0, 0, 0, 1$. The mean says an average attempt at this prompt scored $0.25$.
@@ -171,7 +173,9 @@ Put both halves together and the pattern is one sentence:
 
 > **Key idea.** Dividing by the spread makes every prompt count the same, and makes every within-group difference count the same too. The group's mean sets the baseline, the group's spread sets the unit, and the absolute size of the reward gap disappears. That is the bargain of group-relative learning: comparability across prompts, paid for with blindness to magnitude within a prompt.
 
-[FIGURE NEEDED: hand-drawn doodle: draw a race where one runner wins by a mile and another wins by a nose, and both get the same giant gold star, with a big question mark over the stars.]
+![Two race lanes: a win by a mile and a win by a nose get the same gold star](../../docs/diagrams/textbook/51-same-star.svg)
+
+**Figure 51.3.** One runner wins by a mile, another by a nose, and both receive the same giant gold star: after standardization, a 1-point win and a 0.01-point win produce identical advantages.
 
 The standardized advantages have one more property worth knowing, because it explains why the gradients stay well-behaved. The advantages in a group always have (approximately) standard deviation $1$: $\text{std}(A) \approx 1$, where $A$ is the list of advantages and $\text{std}$ is the standard deviation. That follows directly from the construction — dividing centered rewards by their own standard deviation produces values whose spread is $1$ by definition. For the running example, `statistics.pstdev(advantages([0, 0, 0, 1]))` returns $0.9999999769059899$, which is $1$ up to the tiny $\varepsilon$. This is not a coincidence to be surprised by. It is the reason the method is used: every group, easy or hard, contributes advantages on the same scale, with the same spread, and the optimizer never sees a group whose advantages are a hundred times larger than another group's.
 
@@ -180,7 +184,8 @@ The standardized advantages have one more property worth knowing, because it exp
 The research experiment from Section 4 produces a table, and the table is worth reading as a picture. For each success probability $p$ and each group size $G$, it reports the fraction of groups that are zero-signal — all rewards equal — observed over $4000$ simulated groups and expected from the formula in Section 8. Here $p$ is the probability that one sampled completion earns reward $1$, and $G$ is the number of completions in the group.
 
 ![Zero-signal group fraction against group size](../../docs/diagrams/textbook/51-quantitative.svg)
-**Figure 51.3.** Analytic $p^G+(1-p)^G$ under independent Bernoulli rewards, not LLM training uplift. Here $p$ is the probability that one sampled completion earns reward $1$, and $G$ is the number of completions in the group. The two curves are the formula's values: for $p = 0.5$ the zero-signal fraction falls fast with $G$, while for $p = 0.1$ or $p = 0.9$ it falls slowly, because most groups are all wrong or all right.
+
+**Figure 51.4.** Analytic $p^G+(1-p)^G$ under independent Bernoulli rewards, not LLM training uplift. Here $p$ is the probability that one sampled completion earns reward $1$, and $G$ is the number of completions in the group. The two curves are the formula's values: for $p = 0.5$ the zero-signal fraction falls fast with $G$, while for $p = 0.1$ or $p = 0.9$ it falls slowly, because most groups are all wrong or all right.
 
 Read the figure and the table together, and notice three things.
 
@@ -244,7 +249,9 @@ Work it out for the medium prompt, $p = 0.5$, where $p$ is the per-completion su
 
 Now the same arithmetic for the hard prompt, $p = 0.1$. With $G = 2$, the zero-signal probability is $0.82$, so $32000 \times 0.18 = 5760$ informative groups. With $G = 16$, the zero-signal probability is $0.185$, so $4000 \times 0.815 = 3260$ informative groups. The bigger group still loses on count — and it loses by less, because the informative fraction improved so much. The trade-off tilts with difficulty: on medium prompts, small groups win on count by a lot; on extreme prompts, big groups lose by less, but they still lose. There is no group size that wins on both the fraction and the count, because the count is the fraction times $\frac{B}{G}$, and $\frac{B}{G}$ always falls as $G$ grows.
 
-[FIGURE NEEDED: hand-drawn doodle: draw a pie cut two ways, many small slices versus a few big slices, with a star on each slice that teaches something, so the small-slice pie ends up with more stars in total.]
+![One pie cut two ways: many small slices earn six stars, a few big slices earn two](../../docs/diagrams/textbook/51-pie-slices.svg)
+
+**Figure 51.5.** The same pie cut two ways: many small slices earn six stars, a few big slices earn two, where each star marks a slice that teaches something. With a fixed budget, small groups produce more informative groups.
 
 The practical conclusion is not "always use small groups" or "always use large groups". It is that group size is a budget allocation decision, and it should be made with both numbers in front of you: the informative fraction $1 - p^G - (1-p)^G$ and the group count $\frac{B}{G}$. Here $p$ is the per-completion success probability, $G$ is the group size, and $B$ is the total rollout budget. Report both, for your actual $p$ — measured on your prompts, not assumed — and let the task owner decide the trade-off. A group size chosen from the fraction alone will overspend on rollouts. A group size chosen from the count alone will drown in zero-signal groups.
 
