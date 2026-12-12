@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.2: worked example, budget limit 100 (TEXTBOOK.md §3, table
+// and prose). Step 1: reserve a 60 — 0 + 0 + 60 = 60 <= 100, true.
+// Step 2: reserve b 60 — 0 + 60 + 60 = 120 > 100, false, only 40 left,
+// nothing recorded. Step 3: settle a at 30 — frees 30, spent becomes 30.
+// Step 4: reserve b 60 again — 30 + 0 + 60 = 90 <= 100, true; the 70 in
+// the Mermaid reply is the free balance BEFORE this reservation (after
+// the settle: spent 30, pending 0, free 70); after it, free is 10.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget-2:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1240;
+  if (zh) {
+    b.push(D.T(70, 72, '预算上限 100——四步走完。', 30));
+    b.push(D.T(70, 134, '预留 60 被拒，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '结算 30 后再试。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Budget limit 100 — four moves.', 30));
+    b.push(D.T(70, 134, 'Reserve 60, refused,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'settle 30, retry.', 44, { weight: 700, fatten: true }));
+  }
+  const rows = [
+    {
+      req: 'reserve(key1, max 60)',
+      ok: true,
+      reply: zh ? '通过——已预留 60' : 'true — reserved 60',
+      math: '0 + 0 + 60 = 60 ≤ 100',
+      state: zh ? '已花 0 · 待处理 60 · 可用 40' : 'spent 0 · pending 60 · free 40',
+    },
+    {
+      req: 'reserve(key2, max 60)',
+      ok: false,
+      reply: zh ? '拒绝——只剩 40' : 'false — only 40 left',
+      math: '0 + 60 + 60 = 120 > 100',
+      state: zh ? '已花 0 · 待处理 60 · 可用 40（不变）' : 'spent 0 · pending 60 · free 40 — unchanged',
+    },
+    {
+      req: 'settle(key1, actual 30)',
+      ok: true,
+      reply: zh ? '释放 30 · 已花 30' : 'freed 30 · spent 30',
+      math: zh ? '60 − 30 = 30 已释放' : '60 − 30 = 30 released',
+      state: zh ? '已花 30 · 待处理 0 · 可用 70' : 'spent 30 · pending 0 · free 70',
+    },
+    {
+      req: 'reserve(key2, max 60)',
+      ok: true,
+      reply: zh ? '通过——当时可用 70' : 'true — 70 was free',
+      math: '30 + 0 + 60 = 90 ≤ 100',
+      state: zh ? '已花 30 · 待处理 60 · 可用 10' : 'spent 30 · pending 60 · free 10',
+    },
+  ];
+  rows.forEach((row, i) => {
+    const y = 270 + i * 185;
+    b.push(D.path(D.wcircle(R, 100, y + 22, 26, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(100, y + 32, String(i + 1), 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(150, y + 32, row.req, 29, { weight: 700 }));
+    if (row.ok) b.push(D.checkMark(R, 168, y + 62, 24));
+    else b.push(D.crossMark(R, 168, y + 62, 24));
+    b.push(D.T(200, y + 72, row.reply, 27, { weight: 700, fill: row.ok ? D.SUCCESS : D.FAILURE }));
+    b.push(D.T(150, y + 112, row.math, 24, { fill: D.MUTED }));
+    b.push(D.T(150, y + 148, row.state, 26, { weight: 700 }));
+    if (i < rows.length - 1) {
+      b.push(D.path(D.wline(R, 70, y + 172, 830, y + 172, 1.5), { stroke: D.FAINT, sw: 4 }));
+    }
+  });
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 1010, 790, 180, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 1072, '按 30 结算，释放 30——', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1122, '第二个 60 就装下了。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 1072, 'Settle at 30, free 30 —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1122, 'then the second 60 fits.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '预留 60 被拒，结算 30 后再试' : 'Reserve 60, refused, settle 30, retry';
+  const desc = zh
+    ? 'Agent 用 key1 预留 60，key2 因只剩 40 被拒；key1 按 30 结算释放 30 后，key2 再预留 60 成功，预留前可用 70，预留后可用 10。'
+    : 'The agent reserves 60 under key1, key2 is refused with only 40 left, settling key1 at 30 frees 30, and key2 then reserves 60 — 70 was free beforehand, 10 after.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

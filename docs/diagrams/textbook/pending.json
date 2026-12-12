@@ -8,7 +8,6 @@
   "23-hybrid",
   "29-approval",
   "31-rate-limit",
-  "32-budget",
   "34-trace-evals",
   "35-release-gates",
   "36-model-routing",

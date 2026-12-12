@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.3: what the ledger rejects (TEXTBOOK.md §5). Three branches
+// reject: a duplicate reserve key, an actual above its reservation
+// (settle 61 against a reservation of 60), and a negative or non-integer
+// cost. The Mermaid source labels the third branch "Nonpositive or
+// invalid cost", but the prose is exact: reserve rejects max_cost < 0
+// and non-integers, while a reservation of 0 is accepted — free work,
+// nothing spent (§5, "Zero-cost reservations"). The figure follows the
+// prose. Fourth branch: float money rounding -> count in integer minor
+// units or Decimal (0.1 + 0.2 = 0.30000000000000004, not 0.3).
+// A rejection records nothing, and finished keys stay finished.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget-3:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1280;
+  if (zh) {
+    b.push(D.T(70, 72, '四条规则守住账本。', 30));
+    b.push(D.T(70, 134, '坏的拒绝，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '钱按分来数。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Four rules guard the ledger.', 30));
+    b.push(D.T(70, 134, 'Reject the bad,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'count money in cents.', 44, { weight: 700, fatten: true }));
+  }
+  // Header: budget rules.
+  b.push(D.path(D.wrect(R, 70, 230, 760, 70, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 275, zh ? '预算规则' : 'Budget rules', 30, { weight: 700, anchor: 'middle' }));
+  const rows = [
+    {
+      rule: zh ? '重复的预留键' : 'Duplicate reserve key',
+      sub: zh ? '对已预留或已完成的键再预留' : 'a pending or finished key',
+      outcome: 'reject',
+      note: "ValueError('reservation')",
+    },
+    {
+      rule: zh ? '实际值超出预留' : 'Actual above reservation',
+      sub: zh ? '预留 60，却按 61 结算' : 'settle 61 against a reservation of 60',
+      outcome: 'reject',
+      note: "ValueError('settlement')",
+    },
+    {
+      rule: zh ? '负数或非整数花费' : 'Negative or non-integer cost',
+      sub: zh ? '0 可以——免费的工作，不花钱' : '0 is allowed — free work, nothing spent',
+      outcome: 'reject',
+      note: "ValueError('reservation')",
+    },
+    {
+      rule: zh ? '浮点数金钱舍入' : 'Float money rounding',
+      sub: '0.1 + 0.2 = 0.30000000000000004 ≠ 0.3',
+      outcome: 'cents',
+      note: zh ? '按分计，不按元' : 'cents, not dollars',
+    },
+  ];
+  rows.forEach((row, i) => {
+    const y = 340 + i * 140;
+    b.push(D.path(D.wcircle(R, 100, y + 28, 26, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(100, y + 38, String(i + 1), 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(150, y + 40, row.rule, 28, { weight: 700 }));
+    b.push(D.T(150, y + 78, row.sub, 24, { fill: D.MUTED }));
+    if (row.outcome === 'reject') {
+      b.push(D.path(D.wrect(R, 600, y + 2, 260, 66, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+      b.push(D.T(730, y + 44, zh ? '✗ 拒绝' : '✗ Reject', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    } else {
+      b.push(D.path(D.wrect(R, 600, y + 2, 260, 66, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+      b.push(D.T(730, y + 32, zh ? '整数最小单位' : 'integer minor', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+      b.push(D.T(730, y + 62, zh ? '或 Decimal' : 'units or Decimal', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    }
+    b.push(D.T(730, y + 100, row.note, 22, { fill: D.MUTED, anchor: 'middle' }));
+    if (i < rows.length - 1) {
+      b.push(D.path(D.wline(R, 70, y + 122, 830, y + 122, 1.5), { stroke: D.FAINT, sw: 4 }));
+    }
+  });
+  // Finished keys stay finished.
+  b.push(D.path(D.wrect(R, 55, 915, 790, 110, 20, 3.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  if (zh) {
+    b.push(D.T(450, 960, '已完成的键永远保留。', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 996, '再用同一个键 → 拒绝。', 28, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 960, 'Finished keys stay finished.', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 996, 'Reuse a key → refused.', 28, { weight: 700, anchor: 'middle' }));
+  }
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 1060, 790, 180, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 1122, '钱用整数最小单位数，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1172, '永远不用二进制浮点数。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 1122, 'Money is counted in integer', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1172, 'minor units — never float.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '账本拒绝什么' : 'What the ledger rejects';
+  const desc = zh
+    ? '重复的键、超出预留的实际值、负数或非整数花费都会被拒绝；浮点数金钱改用整数最小单位或 Decimal；已完成的键永远保留。'
+    : 'Duplicate keys, actuals above the reservation, and negative or non-integer costs are rejected; float money is replaced by integer minor units or Decimal; finished keys stay finished.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

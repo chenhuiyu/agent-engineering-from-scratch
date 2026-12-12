@@ -146,5 +146,13 @@
     "30-librarian",
     "30-funnels",
     "30-lockers"
+  ],
+  "32-budget": [
+    "32-budget",
+    "32-budget-2",
+    "32-budget-3",
+    "32-cookie-jar",
+    "32-three-doors",
+    "32-ledger"
   ]
 }

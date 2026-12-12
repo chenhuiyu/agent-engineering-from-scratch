@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-ledger — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.6: the shopkeeper's ledger. Three columns — spent, reserved,
+// free — against a limit of 100. A hand writes a new row, a second hand
+// holds the coin purse (limit 100) over the page, and a padlock hangs on
+// the finished-keys page. The invariant: S + sum(P) + m <= L.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-ledger:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, '账本守得住，', 30));
+    b.push(D.T(70, 134, '因为承诺', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '先被记下。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The ledger holds,', 30));
+    b.push(D.T(70, 134, 'because the commitment', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'is recorded first.', 44, { weight: 700, fatten: true }));
+  }
+  // Open ledger book: x 90..810, y 250..640. Spine in the middle.
+  const bx = 90, by = 250, bw = 720, bh = 390;
+  b.push(D.path(D.wrect(R, bx, by, bw, bh, 16, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, bx + bw / 2, by + 8, bx + bw / 2, by + bh - 8, 1.5), { stroke: D.INK, sw: 6 }));
+  // Left page: three columns headed spent / reserved / free.
+  const cols = zh ? ['已花', '已预留', '可用'] : ['spent', 'reserved', 'free'];
+  const colX = [190, 300, 410];
+  cols.forEach((c, i) => b.push(D.T(colX[i], 300, c, 26, { weight: 700, anchor: 'middle' })));
+  b.push(D.path(D.wline(R, 130, 318, 430, 318, 1.5), { stroke: D.INK, sw: 5 }));
+  // Rows: reserve 70 (spent 0, reserved 70, free 30); settle 40 (40, 0, 60).
+  const rows = [
+    ['0', '70', '30'],
+    ['40', '0', '60'],
+  ];
+  rows.forEach((row, ri) => {
+    row.forEach((v, ci) => b.push(D.T(colX[ci], 370 + ri * 48, v, 28, { anchor: 'middle' })));
+  });
+  // Hand writing a new row: a pen over the third row.
+  b.push(D.path(D.wline(R, 130, 466, 430, 466, 1.5), { stroke: D.FAINT, sw: 4 }));
+  b.push(D.T(190, 500, '30', 28, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(300, 500, '60', 28, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(410, 500, '10', 28, { anchor: 'middle', fill: D.MUTED }));
+  // The new row is written in muted ink, under a faint guide line.
+  // Right page: the finished-keys page with a padlock.
+  b.push(D.T(630, 300, zh ? '已完成键' : 'finished keys', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 490, 318, 770, 318, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(630, 370, zh ? 'w1：已结算' : 'w1: settled', 26, { anchor: 'middle' }));
+  b.push(D.T(630, 418, zh ? '再用此键 → 拒绝' : 'reuse the key → refused', 26, { anchor: 'middle' }));
+  // Padlock hanging on the right page.
+  b.push(D.path(D.wrect(R, 590, 470, 80, 70, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(`<path d="M 606 470 Q 606 428 630 428 Q 654 428 654 470" fill="none" stroke="${D.BUDGET}" stroke-width="8"/>`);
+  b.push(`<circle cx="630" cy="505" r="8" fill="${D.BUDGET}"/>`);
+  // Coin purse labelled "limit 100" held over the page, top right.
+  b.push(D.path(D.wcircle(R, 720, 590, 46, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(720, 582, 'limit', 24, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(720, 612, '100', 28, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Invariant line under the book.
+  b.push(D.T(450, 700, 'S + ΣP + m ≤ L', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 742, zh ? '每条承诺都是一条可测的性质。' : 'Every promise is a testable property.', 26, { fill: D.MUTED, anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 800, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 862, '拒绝不记录任何东西；', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 912, '结算释放 m − a。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 862, 'A refusal records nothing;', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 912, 'a settlement releases m − a.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(70, 1060, zh ? '“不记录任何东西”本身就是一条测试。' : '"Record nothing" is itself a test.', 26));
+  const title = zh ? '店主的账本：已花、已预留、可用' : "The shopkeeper's ledger: spent, reserved, free";
+  const desc = zh
+    ? '老式账本三栏是已花、已预留、可用；一只手写新的一行，另一只手把标着“上限 100”的钱袋举在账页上方，已完成键那页挂着小挂锁。'
+    : 'An old ledger with three columns — spent, reserved, free; a hand writes a new row while a second hand holds a purse labelled "limit 100" over the page, and a padlock hangs on the finished-keys page.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

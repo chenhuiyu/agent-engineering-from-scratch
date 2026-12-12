@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-cookie-jar — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.4: the check-then-run race. Limit 100, two workers each check
+// the spent total (0), each sees 0 + 70 <= 100 and starts. Together they
+// commit 140 against a limit of 100. Numbers match TEXTBOOK.md §5 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-cookie-jar:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 72, '上限 100。两个 worker，一个罐子。', 30));
+    b.push(D.T(70, 134, '都检查了。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '都开始了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Limit 100. Two workers, one jar.', 30));
+    b.push(D.T(70, 134, 'Both checked.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'Both started.', 44, { weight: 700, fatten: true }));
+  }
+  // Cookie jar in the middle: big rounded jar with lid, labelled 100.
+  const jx = 450, jy = 330, jw = 220, jh = 260;
+  b.push(D.path(D.wrect(R, jx - jw / 2, jy, jw, jh, 26, 2.5), { fill: '#FFF0D6', stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, jx - jw / 2 - 14, jy + 6, jx + jw / 2 + 14, jy + 6, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(jx, jy + 160, '100', 64, { weight: 700, anchor: 'middle', fatten: true }));
+  // Cookies inside the jar: three small circles peeking over the rim.
+  for (const [cx, cyy] of [[jx - 55, jy + 4], [jx, jy - 8], [jx + 55, jy + 4]]) {
+    b.push(D.path(D.wcircle(R, cx, cyy, 22, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+    b.push(`<circle cx="${cx - 7}" cy="${cyy - 4}" r="3" fill="${D.BUDGET}"/>`);
+    b.push(`<circle cx="${cx + 7}" cy="${cyy + 5}" r="3" fill="${D.BUDGET}"/>`);
+  }
+  // Two workers reaching in from the sides.
+  b.push(D.stick(R, 150, 420, 44, { expr: 'surprised' }));
+  b.push(D.stick(R, 750, 420, 44, { expr: 'surprised' }));
+  // Reaching arms: from each figure toward the jar rim.
+  b.push(D.path(D.wline(R, 196, 500, 330, 380, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 704, 500, 570, 380, 2.0), { stroke: D.INK, sw: 8 }));
+  // Each worker's sign.
+  function sign(cx, cy, lines) {
+    b.push(D.path(D.wrect(R, cx - 105, cy - 42, 210, 84, 12, 2.0), { fill: '#FFFFFF', stroke: D.FAILURE, sw: 6 }));
+    lines.forEach((s, i) => b.push(D.T(cx, cy - 2 + i * 30, s, 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' })));
+  }
+  if (zh) {
+    sign(150, 640, ['才 70，', '绰绰有余！']);
+    sign(750, 640, ['才 70，', '绰绰有余！']);
+  } else {
+    sign(150, 640, ['only 70,', 'plenty left!']);
+    sign(750, 640, ['only 70,', 'plenty left!']);
+  }
+  // Small ledger book on the side showing 70 + 70 = 140.
+  b.push(D.path(D.wrect(R, 375, 690, 150, 130, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 740, '70 + 70', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 782, '= 140', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 862, zh ? '超出上限 40' : 'over the limit by 40', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 900, 790, 150, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 962, '各自看时检查都对——', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1012, '对整个系统却是错的。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 962, 'Right when each worker looked —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1012, 'wrong for the system.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '饼干罐竞态：70 + 70 = 140' : 'Cookie-jar race: 70 + 70 = 140';
+  const desc = zh
+    ? '两个 worker 同时伸手进标着 100 的罐子，各自都说“才 70，绰绰有余”，账本上却是 70 + 70 = 140。'
+    : 'Two workers reach into the jar labelled 100 at the same time, each saying "only 70, plenty left!", while the ledger shows 70 + 70 = 140.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

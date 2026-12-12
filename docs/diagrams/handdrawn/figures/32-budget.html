@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.1: spend tracked against a cap. Start -> track spend ->
+// near cap? (yes: degrade quality) / (no: cap reached? yes: stop task,
+// no: continue, loop back to track spend). No numbers in the Mermaid
+// source, so the figure carries none either — the cap is generic here;
+// the limit of 100 belongs to the worked example in Figure 32.2.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget:' + locale);
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1200;
+  if (zh) {
+    b.push(D.T(70, 72, '上限要在工作进行时一路检查。', 30));
+    b.push(D.T(70, 134, '跟踪花销，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '先降级，再停止。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The cap is checked while work runs.', 30));
+    b.push(D.T(70, 134, 'Track the spend.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'Degrade, then stop.', 44, { weight: 700, fatten: true }));
+  }
+  const diamond = (cx, cy, hw, hh) => {
+    const j = () => R.uniform(-3, 3);
+    return `M ${fmt(cx)} ${fmt(cy - hh)} L ${fmt(cx + hw)} ${fmt(cy + j())} ` +
+      `L ${fmt(cx + j())} ${fmt(cy + hh)} L ${fmt(cx - hw)} ${fmt(cy + j())} Z`;
+  };
+  // 1 Start task.
+  b.push(D.path(D.wrect(R, 300, 240, 300, 65, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  b.push(D.T(450, 282, zh ? '1  开始任务' : '1  Start task', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 450, 308, 450, 335));
+  // 2 Track spend.
+  b.push(D.path(D.wrect(R, 300, 340, 300, 80, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  b.push(D.T(450, 375, zh ? '2  跟踪花销' : '2  Track spend', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 406, zh ? '已花 + 待处理，对照上限' : 'spent + pending vs the cap', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.arrow(R, 450, 423, 450, 455));
+  // 3 Near cap? diamond, centre (450, 545).
+  b.push(D.path(diamond(450, 545, 170, 85), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 556, zh ? '3  接近上限？' : '3  Near cap?', 28, { weight: 700, anchor: 'middle' }));
+  // Yes -> degrade quality (right).
+  b.push(D.arrow(R, 622, 545, 652, 545));
+  b.push(D.T(638, 522, zh ? '是' : 'yes', 24, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 660, 505, 200, 80, 14, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(760, 540, zh ? '降低质量' : 'Degrade', 27, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  if (!zh) b.push(D.T(760, 572, 'quality', 27, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // No -> down to cap reached?
+  b.push(D.arrow(R, 450, 633, 450, 660));
+  b.push(D.T(472, 652, zh ? '否' : 'no', 24, { anchor: 'start' }));
+  // 4 Cap reached? diamond, centre (450, 750).
+  b.push(D.path(diamond(450, 750, 170, 85), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 761, zh ? '4  到达上限？' : '4  Cap reached?', 28, { weight: 700, anchor: 'middle' }));
+  // Yes -> stop task (right).
+  b.push(D.arrow(R, 622, 750, 652, 750));
+  b.push(D.T(638, 727, zh ? '是' : 'yes', 24, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 660, 710, 200, 80, 14, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(760, 756, zh ? '停止任务' : 'Stop task', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // No -> continue.
+  b.push(D.arrow(R, 450, 838, 450, 865));
+  b.push(D.T(472, 858, zh ? '否' : 'no', 24, { anchor: 'start' }));
+  b.push(D.path(D.wrect(R, 300, 870, 300, 65, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 9 }));
+  b.push(D.T(450, 912, zh ? '5  继续' : '5  Continue', 30, { weight: 700, anchor: 'middle' }));
+  // Loop back: from Continue left edge, up the left side, into Track spend.
+  b.push(D.path(D.wline(R, 300, 902, 130, 902, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 130, 902, 130, 380, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 130, 380, 292, 380));
+  b.push(D.T(150, 640, zh ? '继续跟踪' : 'keep going', 24, { fill: D.MUTED, anchor: 'start' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 990, 790, 180, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 1052, '接近上限 → 降级。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1102, '到达上限 → 停止。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 1052, 'Near the cap → degrade.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 1102, 'At the cap → stop.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '对照上限跟踪花销' : 'Spend tracked against a cap';
+  const desc = zh
+    ? '一个循环：开始、跟踪花销、接近上限时降级、到达上限时停止，否则继续；继续后回到跟踪花销。'
+    : 'A loop: start, track spend, degrade near the cap, stop at the cap, otherwise continue — and continuing loops back to tracking spend.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

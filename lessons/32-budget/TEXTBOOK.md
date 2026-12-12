@@ -40,14 +40,16 @@ One more distinction, because it prevents a common confusion later: a **reservat
 
 Let us watch a single budget handle a short rush of reservations. The budget has a limit $L = 100$ units. Here is the whole run, measured from the reference implementation in [solution.py](solution.py):
 
-![Cost budgets and reservations](../../docs/diagrams/mermaid/32-budget.svg)
+![Cost budgets and reservations](../../docs/diagrams/textbook/32-budget.svg)
+
 **Figure 32.1.** Spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
 
 Walk through it slowly, because every later section refers back to this trace.
 
 First, worker `a` reserves a worst case of 60. The spent total is 0 and nothing is pending, so $0 + 0 + 60 = 60 \leq 100$, and the reservation succeeds. Then worker `b` tries to reserve 60 as well. Now the spent total is 0, the pending total is 60, and $0 + 60 + 60 = 120 > 100$, so the reservation is refused — and the refusal changes nothing, because a refused reservation records nothing. Worker `a` finishes and settles with an actual cost of 30. The spent total becomes 30, the pending total drops to 0, and 30 units of reservation are released. Worker `b` tries again: $30 + 0 + 60 = 90 \leq 100$, so the reservation succeeds.
 
-![Worked example: reserve 60, reject, settle, retry](../../docs/diagrams/mermaid/32-budget-2.svg)
+![Worked example: reserve 60, reject, settle, retry](../../docs/diagrams/textbook/32-budget-2.svg)
+
 **Figure 32.2.** Settling the first reservation at 30 frees 30 units, so the second reservation then succeeds.
 
 | Step | Action | Spent | Pending | Available | Result |
@@ -161,10 +163,13 @@ Consider two workers and a limit of 100. Each worker wants to reserve a worst ca
 
 Under reserve-then-run, the first worker reserves 70 and succeeds, because $0 + 0 + 70 = 70 \leq 100$. The second worker reserves 70 and is refused, because $0 + 70 + 70 = 140 > 100$. Measured on the reference implementation: `reserve('w1', 70)` returns `True`, `reserve('w2', 70)` returns `False`. When the first worker settles at an actual cost of 40, the spent total becomes 40 and 60 units are available — still not enough for a new reservation of 70, so the second worker's retry is refused again. The ledger holds, because the reservation is the commitment, and the commitment is recorded before the work starts.
 
-![Budget rejections and the float-money trap](../../docs/diagrams/mermaid/32-budget-3.svg)
+![Budget rejections and the float-money trap](../../docs/diagrams/textbook/32-budget-3.svg)
+
 **Figure 32.3.** Duplicate keys, over-reservation actuals, and invalid costs are rejected; money uses integer minor units or Decimal, never binary float.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two stick-figure workers reaching into the same cookie jar at the same time; each holds a sign saying "only 70, plenty left!", while the jar is labelled "100" and a small ledger book on the side shows "70 + 70 = 140". The picture should read like a cartoon about a race, not a chart.]
+![Two workers reaching into the same cookie jar](../../docs/diagrams/textbook/32-cookie-jar.svg)
+
+**Figure 32.4.** Each worker checks the spent total (0), sees 0 + 70 ≤ 100 and starts — together they commit 140 against a limit of 100, and the ledger never saw either commitment.
 
 ### Three patterns, one experiment
 
@@ -178,7 +183,9 @@ The comparison above is a single measurement, not a proof. But it is enough to r
 
 Check-then-run is the cheapest and the leakiest. Post-hoc billing is not a control at all: it measures the damage after it happens. Reserve-then-run is the only one of the three that prevents the overspend, and its price is the refusal: a worker that could have fit after settlement must wait or shed. That is the engineering trade: the ledger buys a guarantee with refusals.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw three doors labelled "check then run", "reserve then run", and "bill later": behind the first door two workers tumble out carrying an overflowing money bag, behind the second one worker waits politely on a bench, behind the third a giant invoice slides under the door. The picture should read like a fable about three doors, not a table.]
+![Three doors: check then run, reserve then run, bill later](../../docs/diagrams/textbook/32-three-doors.svg)
+
+**Figure 32.5.** Check-then-run overspends by 40 and finds out later; reserve-then-run makes one worker wait and never overspends; post-hoc billing only measures the damage at invoice time.
 
 Reserve-then-run is not always the answer. If the worst-case cost is wildly larger than the typical cost — say, a reservation of 1,000 for work that usually costs 10 — then reservations strangle the budget: only one worker can ever start, even though ten could fit. The fix is a better worst case, not a weaker ledger: measure the actual distribution, reserve a high percentile plus a margin, and reconcile overruns explicitly. If the work cannot be bounded at all, then no ledger can guard it, and the honest response is a hard external cap — the provider's own billing limit — plus an alert.
 
@@ -210,7 +217,9 @@ A state machine describes categories of state and the transitions allowed betwee
 
 Here $\sum P$ is the sum of all pending reservations, $m$ is the worst-case cost of the new reservation, and $a$ is the actual cost of the settlement. Read the invariant column as a list of promises. Each one is a property you can write a test for. "Record nothing" is a test: refuse a reservation, then check the pending total is unchanged. "Release $m - a$" is a test: settle below the reservation, then check the available balance grew by exactly the difference. "$k$ enters $D$" is a test: settle a key, then check that reserving under it again raises. The state machine turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm amber accent and big bold labels. Draw an old-fashioned shop ledger book with three columns headed "spent", "reserved", and "free"; a hand writes a new row while a second hand holds a coin purse labelled "limit 100" over the page, and a small padlock hangs on the finished-keys page. The picture should read like a shopkeeper's sketch, not a flowchart.]
+![A shopkeeper's ledger with spent, reserved and free columns](../../docs/diagrams/textbook/32-ledger.svg)
+
+**Figure 32.6.** The ledger records spent, reserved and free against the limit of 100; a refused reservation records nothing, a settlement releases m − a, and a settled key can never be reused.
 
 A ledger is a small automaton with a conserved quantity. The invariant from Section 8 — spent plus reserved never exceeds the limit — is a property of every reachable state, not just of the happy path. That is why the ledger is cheap to reason about: its state is one cap, one total, one dictionary, and one set, and its transitions are checked before they happen.
 

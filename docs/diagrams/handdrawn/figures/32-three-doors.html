@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-three-doors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 32.5: three doors. Check-then-run: both workers start, 140
+// committed, overspend by 40 discovered after the fact. Reserve-then-run:
+// one starts, one waits politely. Post-hoc billing: both start, the
+// invoice arrives later. Numbers match TEXTBOOK.md §5 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-three-doors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 72, '三种做法，三种结局。', 30));
+    b.push(D.T(70, 134, '只有中间那扇门', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '能防止超支。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Three policies, three endings.', 30));
+    b.push(D.T(70, 134, 'Only the middle door', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'prevents the overspend.', 44, { weight: 700, fatten: true }));
+  }
+  const doorW = 240, doorH = 380, doorY = 300;
+  const doors = [
+    { x: 60, label: zh ? '先检查再运行' : 'check then run' },
+    { x: 330, label: zh ? '先预留再运行' : 'reserve then run' },
+    { x: 600, label: zh ? '事后计费' : 'bill later' },
+  ];
+  for (const d of doors) {
+    b.push(D.T(d.x + doorW / 2, 262, d.label, 27, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, d.x, doorY, doorW, doorH, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  }
+  // Door 1: two workers tumble out carrying an overflowing money bag.
+  b.push(D.stick(R, 140, 420, 34, { expr: 'surprised' }));
+  b.push(D.stick(R, 230, 440, 34, { expr: 'surprised' }));
+  // Money bag between them, overflowing with coins.
+  b.push(D.path(D.wcircle(R, 185, 560, 52, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(185, 575, '$', 44, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  for (const [cx, cy] of [[150, 505], [185, 492], [220, 505]]) {
+    b.push(D.path(D.wcircle(R, cx, cy, 16, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }));
+  }
+  b.push(D.T(180, 650, zh ? '都开始了' : 'both start', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Door 2: one worker waits politely on a bench.
+  b.push(D.path(D.wline(R, 370, 600, 550, 600, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 385, 600, 385, 660, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 535, 600, 535, 660, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.stick(R, 460, 480, 34, { expr: 'calm' }));
+  b.push(D.T(450, 650, zh ? '一人等' : 'one waits', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Door 3: a giant invoice slides under the door.
+  b.push(D.path(D.wrect(R, 640, 560, 160, 110, 10, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(720, 606, zh ? '账单' : 'INVOICE', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(720, 644, '140', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(720, 720, zh ? '账单随后到' : 'bill arrives later', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Outcome line under each door.
+  if (zh) {
+    b.push(D.T(180, 760, '超支 40，事后才发现', 24, { anchor: 'middle' }));
+    b.push(D.T(450, 760, '不超支', 24, { anchor: 'middle' }));
+    b.push(D.T(720, 760, '超支 40，发票时才发现', 24, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(180, 760, 'overspend 40, found later', 24, { anchor: 'middle' }));
+    b.push(D.T(450, 760, 'no overspend', 24, { anchor: 'middle' }));
+    b.push(D.T(720, 760, 'overspend 40, at invoice time', 24, { anchor: 'middle' }));
+  }
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 820, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 882, '账本用拒绝换保证：', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 932, '能装下的 worker 须等或放弃。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 882, 'The ledger buys its guarantee', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 932, 'with refusals.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(450, 1080, zh ? '先检查最便宜，也最漏；事后计费不是控制。' : 'Check-then-run is cheapest and leakiest; billing is not a control.', 24, { anchor: 'middle' }));
+  const title = zh ? '三扇门：三种预算做法' : 'Three doors: three budget policies';
+  const desc = zh
+    ? '第一扇门后两个 worker 抬着溢出的钱袋跌出来；第二扇门后一个 worker 礼貌地坐在长椅上等；第三扇门下一张巨额发票滑进来。'
+    : 'Behind the first door two workers tumble out with an overflowing money bag; behind the second one worker waits politely on a bench; under the third a giant invoice slides in.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
