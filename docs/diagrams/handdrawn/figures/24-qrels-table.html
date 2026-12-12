@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>24-qrels-table — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 24.1: qrels are the ground truth. A small table lists, per query,
+// which documents are relevant and how relevant (grades 0-3); an arrow
+// leads to a ranked list, and the metric only compares the ranking
+// against the table. Marker: scoreboard, not a flowchart.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('24-qrels-table:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 72, '答案先行。', 30));
+    b.push(D.T(70, 134, 'Qrels 就是标准答案。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The answer key comes first.', 30));
+    b.push(D.T(70, 134, 'Qrels are the ground truth.', 44, { weight: 700, fatten: true }));
+  }
+  // Table: x 70..440, header + 4 rows, 60 high.
+  const tx = 70, tw = 370, ty = 300, rh = 60;
+  const cols = [130, 110, 130]; // query | doc | grade
+  const rows = [
+    [zh ? '查询' : 'query', zh ? '文档' : 'doc', zh ? '等级' : 'grade'],
+    ['q1', 'D3', '3'],
+    ['q1', 'D1', '1'],
+    ['q2', 'D5', '2'],
+    ['q2', 'D7', '0'],
+  ];
+  b.push(D.T(tx + tw / 2, ty - 18, 'qrels', 30, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  // Outer box + grid lines.
+  b.push(D.path(D.wrect(R, tx, ty, tw, rh * 5, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, tx, ty, tw, rh, 8, 2.0), { fill: '#DDF5F1', stroke: D.INK, sw: 6 }));
+  for (let i = 1; i < 5; i++) {
+    b.push(D.path(D.wline(R, tx + 4, ty + rh * i, tx + tw - 4, ty + rh * i, 1.5), { stroke: D.INK, sw: 4 }));
+  }
+  let cx = tx;
+  for (let c = 0; c < 2; c++) {
+    cx += cols[c];
+    b.push(D.path(D.wline(R, cx, ty + 4, cx, ty + rh * 5 - 4, 1.5), { stroke: D.INK, sw: 4 }));
+  }
+  // Cell text.
+  for (let r = 0; r < 5; r++) {
+    let x = tx;
+    for (let c = 0; c < 3; c++) {
+      const s = rows[r][c];
+      const isGrade = c === 2;
+      const fill = r === 0 ? D.INK : (isGrade && s === '3' ? D.STATE : (isGrade && s === '0' ? D.FAINT : D.INK));
+      b.push(D.T(x + cols[c] / 2, ty + rh * r + 40, s, r === 0 ? 24 : 28,
+        { weight: r === 0 ? 700 : 400, fill, anchor: 'middle' }));
+      x += cols[c];
+    }
+  }
+  // Arrow: compare the ranking against the table.
+  b.push(D.arrow(R, 460, 450, 545, 450, D.STATE, 7));
+  b.push(D.T(502, 430, zh ? '对照' : 'compare', 24, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Ranked list: x 560..830, 3 rungs.
+  b.push(D.T(695, ty - 18, zh ? '排序结果' : 'ranked list', 30, { weight: 700, anchor: 'middle' }));
+  const rungs = [['1', 'D3', '3'], ['2', 'D1', '1'], ['3', 'D7', '0']];
+  for (let i = 0; i < 3; i++) {
+    const y = 360 + i * 60;
+    const [rank, doc, grade] = rungs[i];
+    b.push(D.path(D.wrect(R, 560, y, 270, 52, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(D.T(578, y + 36, rank, 24, { weight: 700, fill: D.MUTED }));
+    b.push(D.T(640, y + 36, doc, 28, { weight: 700 }));
+    b.push(D.T(700, y + 36, zh ? `等级 ${grade}` : `grade ${grade}`, 22, { fill: grade === '0' ? D.FAINT : D.INK }));
+    if (grade === '0') b.push(D.crossMark(R, 800, y + 26, 22, D.INK, 6));
+  }
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 720, '真相先写下来。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 790, '0–3 分是评判人事先打的，系统跑之前就定好了。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 720, 'The truth is written down first.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 790, "Grades 0–3 are the judge's call, made before the system runs.", 26, { fill: D.MUTED }));
+  }
+  const title = zh ? 'Qrels 表：每条查询的答案，对照排序结果' : 'Qrels table: the answers per query, checked against a ranking';
+  const desc = zh
+    ? '左边一张小表：每个查询对应的文档和 0–3 的相关等级；箭头指向右边的排序结果，D7 排在第 3 但等级是 0；指标只把排序和这张表对照，从不自己发明真相。'
+    : 'A small table on the left: per query, which documents are relevant and how relevant, grades 0–3; an arrow leads to a ranked list on the right, where D7 sits at rank 3 with grade 0; the metric only compares the ranking against the table and never invents the truth.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

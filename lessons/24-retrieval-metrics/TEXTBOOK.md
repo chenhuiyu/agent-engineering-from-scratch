@@ -32,7 +32,9 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 > **Definition — qrels.** Qrels, short for query relevance judgments, are the stored table of relevance grades for each query. One row per query, one grade per document. Here qrels are the ground truth the metrics compare against. A metric never judges relevance itself; it only compares a ranking against the qrels.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a small qrels table with one row per query and grades 0, 1, 2, and 3 in its cells, with an arrow from the table to a ranked list, to show that qrels are the ground truth the metrics compare against, not a judgment the metric makes itself.]
+![A small qrels table with grades 0 to 3, compared against a ranked list](../../docs/diagrams/textbook/24-qrels-table.svg)
+
+**Figure 24.1.** A small qrels table lists, per query, which documents are relevant and how relevant, grades 0–3; an arrow leads to a ranked list, and the metric only compares the ranking against the table.
 
 Notice what is missing from these definitions. There is no mention of embeddings, vector search, or any particular retriever. That is deliberate. These metrics are retriever-agnostic: they score any ranking, from keyword search to a neural retriever, by the same rules. That is what makes them a fair yardstick for comparing systems.
 
@@ -185,7 +187,9 @@ Put both halves together and the formula reads as a story: each rank contributes
 
 > **Key idea.** The discount models attention: steep at the top, flat further down. The gain models value: a perfect answer is worth far more than a mediocre one. The normalization models fairness: every query is scored against its own best possible ranking. If you remember one paragraph from this chapter, remember that one.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a staircase of three steps: the top step is tall and labeled with a big gold star for a perfect answer, the middle step is half as tall for a highly relevant page, the bottom step is small for a merely relevant page; a curved arrow swoops down the stairs showing the discount shrinking slowly as the rank grows. The picture should read like a playground slide, not a chart.]
+![A staircase of three steps: the tall top step holds a gold star for a perfect answer with gain 7, the middle step is half as tall for a highly relevant page with gain 3, the bottom step is small for a merely relevant page with gain 1; a curved arrow swoops down showing discounts 1.0, 0.63, 0.5](../../docs/diagrams/textbook/24-dcg-stairs.svg)
+
+**Figure 24.2.** nDCG as a staircase: the perfect answer at rank 1 has gain 7 and discount 1.0, a highly relevant page gain 3 and discount 0.63, a merely relevant page gain 1 and discount 0.5. Exponential gain makes one perfect answer beat three mediocre ones.
 
 ## 7. From one query to a system: averaging
 
@@ -259,7 +263,9 @@ Four numbers sit on the same spectrum, and choosing between them is easier once 
 
 **nDCG** punishes bad ordering of graded relevance and nothing else. It does not care how many relevant documents were missed beyond the effect on the ideal, and it is the only one of the four that uses grades. Use nDCG when some documents are much better than others and the order of the whole list matters: a search results page, a ranked reading list. Its weakness is that it depends on the most choices — the gain, the discount, the cutoff — and each choice must be declared for the number to mean anything.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw four panels side by side, each showing what one metric punishes: recall with a relevant document circled outside the returned set, precision with an irrelevant document inside it, reciprocal rank with the first hit buried far down the list, and nDCG with a perfect document sitting at the bottom.]
+![Four panels: recall misses a relevant doc, precision lets junk in, reciprocal rank buries the first hit, nDCG puts the perfect doc at the bottom](../../docs/diagrams/textbook/24-four-punishments.svg)
+
+**Figure 24.3.** Four metrics side by side, each punishing one sin: recall misses a relevant doc outside the returned set, precision lets junk in, reciprocal rank buries the first hit at rank 4, and nDCG puts the perfect doc at the bottom of the stairs.
 
 | Metric | Punishes | Blind to | Best when |
 |---|---|---|---|

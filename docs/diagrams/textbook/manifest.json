@@ -116,5 +116,10 @@
     "20-stampede-jitter",
     "20-deadline-timeline",
     "20-four-policies"
+  ],
+  "24-retrieval-metrics": [
+    "24-qrels-table",
+    "24-dcg-stairs",
+    "24-four-punishments"
   ]
 }

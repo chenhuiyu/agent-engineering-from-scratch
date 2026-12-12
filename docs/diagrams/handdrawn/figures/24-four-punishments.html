@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>24-four-punishments — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 24.3: four metrics, four punishments. Four side-by-side panels:
+// recall misses a relevant doc outside the returned set; precision lets
+// junk in; reciprocal rank buries the first hit at rank 4; nDCG puts the
+// perfect doc at the bottom of the stairs. Marker: scoreboard, not a
+// flowchart.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('24-four-punishments:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 72, '四个指标，四种盲点。', 30));
+    b.push(D.T(70, 134, '每个指标只罚一种错。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Four metrics, four blind spots.', 30));
+    b.push(D.T(70, 134, 'Each metric punishes one sin.', 44, { weight: 700, fatten: true }));
+  }
+  const star = (cx, cy, r) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = (-90 + i * 36) * Math.PI / 180;
+      const rr = i % 2 === 0 ? r : r * 0.45;
+      pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+    }
+    return `<path d="M ${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')} Z" fill="#DDF5F1" stroke="${D.INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  };
+  const tile = (x, y, fill) => D.path(D.wrect(R, x, y, 30, 30, 6, 1.5), { fill: fill || '#FFFFFF', stroke: D.INK, sw: 5 });
+  const panels = [
+    { x: 70, name: 'Recall', zhName: '召回率', cap1: zh ? '相关文档' : 'a relevant doc', cap2: zh ? '在集合外面' : 'outside the set' },
+    { x: 275, name: 'Precision', zhName: '精确率', cap1: zh ? '垃圾进了' : 'junk inside', cap2: zh ? '返回的集合' : 'the returned set' },
+    { x: 480, name: 'RR', zhName: '倒数排名', cap1: zh ? '第一次命中' : 'first hit', cap2: zh ? '埋在第 4 名' : 'buried at rank 4' },
+    { x: 685, name: 'nDCG', zhName: 'nDCG', cap1: zh ? '完美文档' : 'perfect doc', cap2: zh ? '在最底层' : 'at the bottom' },
+  ];
+  for (const p of panels) {
+    const cx = p.x + 95;
+    b.push(D.path(D.wrect(R, p.x, 260, 190, 440, 16, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, 302, zh ? p.zhName : p.name, 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(cx, 600, p.cap1, 22, { anchor: 'middle' }));
+    b.push(D.T(cx, 632, p.cap2, 22, { anchor: 'middle' }));
+  }
+  // Panel 1: recall — returned box with 3 tiles, missed doc circled outside.
+  {
+    const cx = 70 + 95;
+    b.push(D.path(D.wrect(R, cx - 60, 340, 120, 120, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(tile(cx - 48, 352));
+    b.push(tile(cx - 8, 352));
+    b.push(tile(cx - 48, 392));
+    b.push(tile(cx + 30, 480));
+    b.push(D.path(D.wcircle(R, cx + 45, 495, 28, 2.0), { fill: 'none', stroke: D.STATE, sw: 7 }));
+    b.push(D.T(cx + 45, 548, zh ? '漏了' : 'missed', 20, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  }
+  // Panel 2: precision — junk tile inside the returned box, crossed out.
+  {
+    const cx = 275 + 95;
+    b.push(D.path(D.wrect(R, cx - 60, 340, 120, 120, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(tile(cx - 48, 352));
+    b.push(tile(cx - 8, 352));
+    b.push(tile(cx - 48, 392));
+    b.push(tile(cx - 8, 392, '#DDE4EC'));
+    b.push(D.crossMark(R, cx + 7, 407, 20, D.INK, 6));
+  }
+  // Panel 3: RR — ranked lines 1..5, first hit (star) at rank 4.
+  {
+    const cx = 480 + 95;
+    for (let i = 0; i < 5; i++) {
+      const y = 350 + i * 40;
+      b.push(D.T(cx - 72, y + 8, String(i + 1), 22, { fill: D.MUTED }));
+      b.push(D.path(D.wline(R, cx - 45, y, cx + 45, y, 1.5), { stroke: D.INK, sw: 5 }));
+    }
+    b.push(star(cx + 20, 470, 16));
+    b.push(D.arrow(R, cx + 62, 350, cx + 62, 458, D.INK, 5));
+  }
+  // Panel 4: nDCG — stairs rising right, perfect doc (star) on the bottom step.
+  {
+    const cx = 685 + 95;
+    const steps = [[-80, 520, 40], [-40, 480, 80], [0, 440, 120], [40, 400, 160]];
+    for (const [dx, y, h] of steps) {
+      b.push(D.path(D.wrect(R, cx + dx, y, 40, h, 6, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    }
+    b.push(star(cx - 60, 500, 15));
+  }
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 800, '选那个罚你这种错的指标。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 870, '每个指标对其余三种错都视而不见。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 800, 'Pick the metric that punishes your sin.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 870, 'Each metric is blind to the other three sins.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '四个指标，各罚一种错' : 'Four metrics, each punishing one sin';
+  const desc = zh
+    ? '四个并排的小面板：召回率漏掉集合外的一篇相关文档；精确率让一篇垃圾进了返回的集合；倒数排名的第一次命中埋在第 4 名；nDCG 的完美文档在楼梯最底层。'
+    : 'Four side-by-side panels: recall misses a relevant doc outside the returned set; precision lets a junk doc into the returned set; reciprocal rank buries the first hit at rank 4; nDCG puts the perfect doc at the bottom of the stairs.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

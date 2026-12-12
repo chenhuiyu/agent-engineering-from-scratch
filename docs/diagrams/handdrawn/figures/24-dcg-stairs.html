@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>24-dcg-stairs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 24-dcg-stairs: nDCG as a staircase. The perfect answer at rank 1 gets
+// gain 7 (2^3 - 1) and discount 1.0; a highly relevant page gets gain 3 and
+// discount 0.63; a merely relevant page gets gain 1 and discount 0.5.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('24-dcg-stairs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '收益长得快，折损缩得慢。', 30));
+    b.push(D.T(70, 150, '一个完美答案，胜过三个平庸答案。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Gain grows fast. Discount shrinks slowly.', 30));
+    b.push(D.T(70, 150, 'Perfect beats three mediocre.', 44, { weight: 700, fatten: true }));
+  }
+  const base = 850;
+  // Three steps: tall, half, small.
+  const steps = [
+    { x: 120, top: 350, label1: null, gain: 'gain 7' },
+    { x: 340, top: 600, label1: null, gain: 'gain 3' },
+    { x: 560, top: 725, label1: null, gain: 'gain 1' },
+  ];
+  for (const s of steps) {
+    b.push(D.path(D.wrect(R, s.x, s.top, 180, base - s.top, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  }
+  // Gold star on the top step.
+  const star = 'M 210 245 L 220.6 275.4 L 252.8 276.1 L 227.1 295.6 L 236.5 326.4 L 210 308 L 183.5 326.4 L 192.9 295.6 L 167.2 276.1 L 199.4 275.4 Z';
+  b.push(D.path(star, { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(210, 395, 'gain 7', 27, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  if (zh) {
+    b.push(D.T(210, 470, '完美答案', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(430, 685, '高度相关', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(650, 798, '仅仅相关', 27, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(210, 470, 'perfect', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(210, 510, 'answer', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(430, 685, 'highly', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(430, 725, 'relevant', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(650, 798, 'relevant', 27, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(430, 632, 'gain 3', 27, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(650, 755, 'gain 1', 24, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Baseline + rank labels.
+  b.push(D.path(D.wline(R, 70, base, 830, base, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(210, 900, zh ? '第 1 名' : 'rank 1', 26, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(430, 900, zh ? '第 2 名' : 'rank 2', 26, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(650, 900, zh ? '第 3 名' : 'rank 3', 26, { anchor: 'middle', fill: D.MUTED }));
+  // Curved arrow swooping down the stairs: the discount shrinking slowly.
+  b.push(D.curveLine([[272, 322], [380, 420], [520, 560], [660, 660], [760, 700]], { color: D.TOOL, sw: 7 }));
+  b.push(D.arrow(R, 740, 692, 790, 706, { color: D.TOOL, sw: 7 }));
+  b.push(D.T(335, 305, '×1.0', 24, { anchor: 'middle', fill: D.TOOL }));
+  b.push(D.T(520, 505, '×0.63', 24, { anchor: 'middle', fill: D.TOOL }));
+  b.push(D.T(700, 640, '×0.5', 24, { anchor: 'middle', fill: D.TOOL }));
+  if (zh) {
+    b.push(D.T(70, 1000, '顶上陡，越往下越平。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1000, 'Steep at the top, flat further down.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个完美答案，胜过三个平庸答案' : 'Perfect beats three mediocre';
+  const desc = zh
+    ? '三级台阶：完美答案在第 1 名，收益 7、折损 1.0；高度相关页面收益 3、折损 0.63；仅仅相关页面收益 1、折损 0.5。指数收益让一个完美答案胜过三个平庸答案。'
+    : 'Three steps: the perfect answer at rank 1 has gain 7 and discount 1.0, a highly relevant page gain 3 and discount 0.63, a merely relevant page gain 1 and discount 0.5. Exponential gain makes one perfect answer beat three mediocre ones.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
