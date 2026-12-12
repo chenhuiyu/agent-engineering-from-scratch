@@ -1,106 +1,65 @@
-# Tabular Q-learning update
+<!-- landing-page -->
+# Q-learning: learn values from experience, not from a map
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../70-value-iteration/README.md)
 
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+> **Start here:** the full chapter is [TEXTBOOK.md](TEXTBOOK.md) ([中文](TEXTBOOK.zh-CN.md)). This page is only the landing page: what you will learn, how to run the lab, and how to know you are done.
 
-Q-learning updates Q(s,a)←Q(s,a)+α[r+γmax_a'Q(s',a')−Q(s,a)]. It is off-policy: the target uses the greedy action even if behavior explores. At a terminal state omit bootstrap; at a time-limit truncation decide whether continuation value is meaningful. Convergence requires assumptions on visitation, step sizes and stationary dynamics.
+## What you will learn
 
-![Tabular Q-learning update](../../docs/diagrams/mermaid/71-q-learning-1.svg)
+- How one sampled transition updates one action value.
+- Why the target uses the best next action, not the action actually taken.
+- What changes at a terminal transition, and what a time-limit truncation is not.
+- Why the maximum in the target systematically overestimates, and what fixes it.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## Done when
 
-```
-graph LR
-    A["Observed transition"] -->
-    B["Greedy next value"] -->
-    C["TD error"] -->
-    D["Q update"]
-```
-</details>
+- You can compute one Q-learning update by hand, terminal and non-terminal.
+- You can explain the difference between Q-learning and SARSA on the same transition.
+- You can state the convergence conditions and name one your implementation violates.
+- `python scripts/check.py 71-q-learning --exercise` passes.
 
-## 2. Worked example
-
-old=2, r=1, next max=4, γ=.5, α=.1 → 2.1; terminal → 1.9.
-
-## 3. Hands-on lab
-
-q_update(old,reward,next_values,done,alpha,gamma) returns the updated scalar; reject empty nonterminal next values.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## How to run the lab
 
 ```bash
 python scripts/check.py 71-q-learning --exercise
 python scripts/check.py 71-q-learning
 ```
 
-## 4. Ablation and research assignment
+- Read [test_lab.py](test_lab.py) first: it is the contract.
+- Implement the update in [exercise.py](exercise.py).
+- Compare your work with the reference in [solution.py](solution.py).
+- The lab has no `research.py`; the worked numbers live in [TEXTBOOK.md](TEXTBOOK.md).
 
-Train on a small grid with ε-greedy exploration; compare Q-learning and SARSA under the same seeds.
+## Files
 
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
+- [TEXTBOOK.md](TEXTBOOK.md) · [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) — the full chapter, both languages.
+- [exercise.py](exercise.py) — the lab to implement.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) · [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) — off-policy targets, exploration, and the Double Q fix.
 
-## 5. Mastery check
+## Study plan
 
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
+- First pass: read Sections 1–4 of [TEXTBOOK.md](TEXTBOOK.md), then do the lab.
+- Second pass: read Sections 5–9, then read [DEEP_DIVE.md](DEEP_DIVE.md).
+- Do not read the reference implementation before you have tried the lab yourself.
+- Keep the lab terminal open while you read: every worked number can be re-checked in a few lines.
 
-## 6. Further reading
+## Troubleshooting
+
+- If `--exercise` fails on the first run, check that you are running from the repository root.
+- If a test fails with a `ValueError`, read the message: it names the guard that caught the input.
+- If the full check fails but `--exercise` passes, compare your implementation with [solution.py](solution.py) line by line.
+- Do not edit [solution.py](solution.py) or [test_lab.py](test_lab.py) to make a test pass.
+
+## Further reading
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
 
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
+## Next step
 
-### Why does this mechanism matter?
+After this lesson, read [Lesson 74](../74-ucb/README.md): how to choose what to try next, so the visits Q-learning needs actually happen.
 
-Q-learning updates an action value using observed reward and best next action estimate: Q←Q+α[r+γ max Qnext−Q]. It is off-policy because target is greedy while behavior may explore. Tabular convergence requires conditions on visits, learning rates and stationary finite environment; function approximation changes guarantees.
-
-### Predict before revealing the answer
-
-**Question:** Q(s,a)=2, reward1, maxQnext=4, γ=.9, α=.5. New Q? If terminal?
-
-<details><summary>Worked answer</summary>
-
-Target=1+3.6=4.6, update=2+.5×2.6=3.3. Terminal target=1, Q=1.5. Bootstrapping across terminal leaks rewards from another episode. Exploration affects data coverage.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def q_update(old,reward,next_values,done,alpha,gamma):
-    import math
-    if not 0<alpha<=1 or not 0<=gamma<=1 or not all(math.isfinite(x) for x in (old,reward)):
-        raise ValueError("invalid settings")
-    if not done and (not next_values or not all(math.isfinite(x) for x in next_values)):
-        raise ValueError("missing next values")
-    target=reward if done else reward+gamma*max(next_values)
-    return old+alpha*(target-old)
-```
-
-</details>
-
-```bash
-python scripts/check.py 71-q-learning
-python scripts/check.py 71-q-learning --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Use small gridworld with value-iteration oracle. Sweep learning rate, ε-greedy and seeds; record visits, return and Q error, terminal masking and stochastic rewards. Separate exploration policy from greedy evaluation, compare fixed vs decaying schedules, and avoid claiming general neural RL convergence.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->

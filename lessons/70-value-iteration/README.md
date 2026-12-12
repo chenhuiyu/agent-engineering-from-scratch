@@ -1,109 +1,65 @@
-# MDP value iteration and Bellman optimality
+<!-- landing-page -->
+# Value iteration: plan first, then act
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../47-discounted-returns/README.md)
 
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+> **Start here:** the full chapter is [TEXTBOOK.md](TEXTBOOK.md) ([中文](TEXTBOOK.zh-CN.md)). This page is only the landing page: what you will learn, how to run the lab, and how to know you are done.
 
-For a finite discounted MDP, V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 the Bellman operator is a contraction under sup norm; synchronous iteration converges. A terminal state with no actions has value zero. Model-based planning assumes transition probabilities are known, unlike policy-gradient learning from sampled trajectories.
+## What you will learn
 
-![MDP value iteration and Bellman optimality](../../docs/diagrams/mermaid/70-value-iteration-1.svg)
+- How to compute the optimal value of every state in a finite MDP when the model is known.
+- Why the discount factor decides both the size of the values and how many sweeps convergence takes.
+- How to read the residual and know when to stop sweeping.
+- When planning on a model is the right tool, and when it silently fails.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## Done when
 
-```
-graph LR
-    A["Transition model"] -->
-    B["Expected action values"] -->
-    C["Bellman max"] -->
-    D["Repeated update"]
-```
-</details>
+- You can compute the self-loop value by hand for a new discount factor.
+- You can explain why every sweep multiplies the error by the discount factor.
+- You can state the residual stopping rule and what happens if you ignore it.
+- `python scripts/check.py 70-value-iteration --exercise` passes.
 
-## 2. Worked example
-
-A state with self-loop reward 1 and γ=.5 has V=2; a terminal with no actions has 0.
-
-## 3. Hands-on lab
-
-value_iteration(mdp,gamma,steps) where mdp maps state→action→[(prob,next,reward)]; synchronous updates from zero.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## How to run the lab
 
 ```bash
 python scripts/check.py 70-value-iteration --exercise
 python scripts/check.py 70-value-iteration
 ```
 
-## 4. Ablation and research assignment
+- Read [test_lab.py](test_lab.py) first: it is the contract.
+- Implement the update in [exercise.py](exercise.py).
+- Compare your work with the reference in [solution.py](solution.py).
+- The lab has no `research.py`; the worked numbers live in [TEXTBOOK.md](TEXTBOOK.md).
 
-Compute policy extraction, residual-based stopping and empirical convergence for γ=.5,.9,.99; compare with model-free updates.
+## Files
 
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
+- [TEXTBOOK.md](TEXTBOOK.md) · [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) — the full chapter, both languages.
+- [exercise.py](exercise.py) — the lab to implement.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) · [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) — contraction proof, residual stopping, sweep-count experiment.
 
-## 5. Mastery check
+## Study plan
 
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
+- First pass: read Sections 1–4 of [TEXTBOOK.md](TEXTBOOK.md), then do the lab.
+- Second pass: read Sections 5–9, then read [DEEP_DIVE.md](DEEP_DIVE.md).
+- Do not read the reference implementation before you have tried the lab yourself.
+- Keep the lab terminal open while you read: every worked number can be re-checked in a few lines.
 
-## 6. Further reading
+## Troubleshooting
+
+- If `--exercise` fails on the first run, check that you are running from the repository root.
+- If a test fails with a `ValueError`, read the message: it names the guard that caught the input.
+- If the full check fails but `--exercise` passes, compare your implementation with [solution.py](solution.py) line by line.
+- Do not edit [solution.py](solution.py) or [test_lab.py](test_lab.py) to make a test pass.
+
+## Further reading
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
 
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
+## Next step
 
-### Why does this mechanism matter?
+After this lesson, read [Lesson 71](../71-q-learning/README.md): the same Bellman idea, learned from sampled transitions instead of a known model.
 
-Value iteration computes optimal discounted state values with Bellman max updates. V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 and bounded rewards the Bellman operator is a contraction in sup norm; synchronous updates converge to unique fixed point. The model must know transitions/rewards.
-
-### Predict before revealing the answer
-
-**Question:** One state, stay reward1 forever, γ=.9. Value? First three updates from0?
-
-<details><summary>Worked answer</summary>
-
-V=1+.9V=10; updates1,1.9,2.71. With two actions compare full immediate+future value, not immediate reward alone. γ=1 continuing positive reward has no finite value.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def value_iteration(mdp,gamma,steps):
-    import math
-    if not 0<=gamma<1 or type(steps) is not int or steps<0:raise ValueError("invalid settings")
-    for actions in mdp.values():
-        for transitions in actions.values():
-            if not transitions or not math.isclose(sum(p for p,_,_ in transitions),1,abs_tol=1e-9) or any(not math.isfinite(p) or p<0 or s not in mdp or not math.isfinite(r) for p,s,r in transitions):
-                raise ValueError("invalid transition")
-    values={s:0. for s in mdp}
-    for _ in range(steps):
-        values={s:max((sum(p*(r+gamma*values[t]) for p,t,r in tr) for tr in actions.values()),default=0.) for s,actions in mdp.items()}
-    return values
-```
-
-</details>
-
-```bash
-python scripts/check.py 70-value-iteration
-python scripts/check.py 70-value-iteration --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Build finite MDP with known analytic optimum; compare synchronous and asynchronous updates, residual and iterations for γ sweep. Validate transition probabilities, terminal and unreachable states; extract greedy policy from final V. Report convergence error vs oracle, not model training reward.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->

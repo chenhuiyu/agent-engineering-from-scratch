@@ -1,109 +1,65 @@
-# MDP 价值迭代与 Bellman 最优性
+<!-- landing-page -->
+# 价值迭代：先规划，再行动
 
 [English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../47-discounted-returns/README.zh-CN.md)
 
 **L5 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+> **从这里开始：** 完整章节在 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)（[English](TEXTBOOK.md)）。本页只是着陆页：学什么、实验怎么跑、怎样算学完。
 
-有限折扣 MDP 中 V(s)=max_a ΣP(s'|s,a)[r+γV(s')]。γ<1 时 Bellman 算子在 sup norm 下收缩，同步迭代收敛。无动作终止状态价值为零。模型式规划假定转移概率已知，与从采样轨迹学习的策略梯度不同。
+## 学什么
 
-![MDP value iteration and Bellman optimality](../../docs/diagrams/mermaid/70-value-iteration-1.svg)
+- 模型已知时，如何算出有限 MDP 里每个状态的最优价值。
+- 为什么折扣因子同时决定价值的大小和收敛所需的扫描次数。
+- 如何读残差，并知道什么时候停止扫描。
+- 什么时候用模型做规划是对的，什么时候它会悄悄失效。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 学完标准
 
-```
-graph LR
-    A["Transition model"] -->
-    B["Expected action values"] -->
-    C["Bellman max"] -->
-    D["Repeated update"]
-```
-</details>
+- 能为新的折扣因子手算自环价值。
+- 能解释为什么每次扫描都把误差乘以折扣因子。
+- 能说出基于残差的停止规则，以及忽略它会发生什么。
+- `python scripts/check.py 70-value-iteration --exercise` 通过。
 
-## 2. 手算或故障案例
-
-自环奖励 1、γ=.5 的状态价值为 2；无动作终止状态为 0。
-
-## 3. 动手实验
-
-value_iteration：状态→动作→(概率、下状态、奖励) 列表；从零同步更新。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+## 实验怎么跑
 
 ```bash
 python scripts/check.py 70-value-iteration --exercise
 python scripts/check.py 70-value-iteration
 ```
 
-## 4. 消融与研究作业
+- 先读 [test_lab.py](test_lab.py)：它是契约。
+- 在 [exercise.py](exercise.py) 里实现更新。
+- 把你的实现与 [solution.py](solution.py) 里的参考实现对照。
+- 本课没有 `research.py`；手算数字都在 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) 里。
 
-实现策略提取及残差停止，对 γ=.5、.9、.99 测收敛并比较 Model-free 更新。
+## 文件
 
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
+- [TEXTBOOK.md](TEXTBOOK.md) · [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，双语。
+- [exercise.py](exercise.py)——要实现的实验。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.md](DEEP_DIVE.md) · [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——收缩证明、基于残差的停止规则、扫描次数实验。
 
-## 5. 验收
+## 学习计划
 
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
+- 第一遍：读 [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) 第 1–4 节，然后做实验。
+- 第二遍：读第 5–9 节，再读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)。
+- 自己试过实验之前，不要先看参考实现。
+- 读的时候保持实验终端打开：每个手算数字都能用几行代码重新验证。
 
-## 6. 延伸阅读
+## 排错
+
+- 如果 `--exercise` 第一次运行就失败，检查你是否在仓库根目录下运行。
+- 如果测试以 `ValueError` 失败，读这条消息：它会说出是哪条守卫抓住了输入。
+- 如果完整检查失败但 `--exercise` 通过，把你的实现与 [solution.py](solution.py) 逐行对照。
+- 不要为了让测试通过而改 [solution.py](solution.py) 或 [test_lab.py](test_lab.py)。
+
+## 延伸阅读
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
 
-<!-- editorial-v1:start -->
-## 概念、手算与解题
+## 下一步
 
-### 为什么需要这个机制？
+学完本课，读[第 71 课](../71-q-learning/README.zh-CN.md)：同样的 Bellman 思想，改从采样到的转移中学习，而不是用已知模型。
 
-价值迭代 Bellman max 算最优折扣状态价值。V=max_a ΣP[r+γVnext]；γ<1有界奖时 sup 范数压缩收敛唯一点。需知转移/奖。
-
-### 先预测，再看答案
-
-**问题：** 单状态 stay 每步奖1、γ=.9，值？从0前三更新？
-
-<details><summary>完整参考解析</summary>
-
-V=10；更新1、1.9、2.71。两动作比即时+未来非仅即时；γ1持续正奖无有限值。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def value_iteration(mdp,gamma,steps):
-    import math
-    if not 0<=gamma<1 or type(steps) is not int or steps<0:raise ValueError("invalid settings")
-    for actions in mdp.values():
-        for transitions in actions.values():
-            if not transitions or not math.isclose(sum(p for p,_,_ in transitions),1,abs_tol=1e-9) or any(not math.isfinite(p) or p<0 or s not in mdp or not math.isfinite(r) for p,s,r in transitions):
-                raise ValueError("invalid transition")
-    values={s:0. for s in mdp}
-    for _ in range(steps):
-        values={s:max((sum(p*(r+gamma*values[t]) for p,t,r in tr) for tr in actions.values()),default=0.) for s,actions in mdp.items()}
-    return values
-```
-
-</details>
-
-```bash
-python scripts/check.py 70-value-iteration
-python scripts/check.py 70-value-iteration --exercise
-```
-
-### 进阶作业：从反例到验证
-
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
-
-<details><summary>参考设计、实验方案及验收</summary>
-
-有限 MDP 真解析最优，比同步/异步、扫γ残差/迭代；验概率终态不可达，V取贪心策略。报收敛误差非模型训练收益。
-
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
