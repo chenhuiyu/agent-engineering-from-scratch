@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-coding-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-coding-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "interview-coding-3", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Strong answer", "label_zh": "01  优秀答案", "shape": "rect", "role": "g", "sub": null}, {"id": "B", "label_en": "02  Invariant first", "label_zh": "02  先说不变量", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  Explain mechanism", "label_zh": "03  解释机制", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Name trade-offs", "label_zh": "04  明确取舍", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  Edge case and test", "label_zh": "05  反例与测试", "shape": "rect", "role": "g", "sub": null}, {"id": "F", "label_en": "06  Weak answer", "label_zh": "06  薄弱答案", "shape": "rect", "role": "r", "sub": null}, {"id": "G", "label_en": "07  Restate question", "label_zh": "07  复述题目", "shape": "rect", "role": "s", "sub": null}, {"id": "H", "label_en": "08  Vague implementation", "label_zh": "08  含糊实现", "shape": "rect", "role": "r", "sub": null}, {"id": "I", "label_en": "09  No trade-off", "label_zh": "09  无取舍", "shape": "rect", "role": "r", "sub": null}, {"id": "J", "label_en": "10  No verification", "label_zh": "10  无验证", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "H", "b": "I", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "I", "b": "J", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Interview coding (3)", "zh-CN": "Interview coding (3)"}, "desc": {"en": "Redesigned diagram: Strong answer → Invariant first → Explain mechanism → Name trade-offs → Edge case and test → Weak answer → Restate question → Vague implementation → No trade-off → No verification.", "zh-CN": "重绘示意图：优秀答案 → 先说不变量 → 解释机制 → 明确取舍 → 反例与测试 → 薄弱答案 → 复述题目 → 含糊实现 → 无取舍 → 无验证。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-coding-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

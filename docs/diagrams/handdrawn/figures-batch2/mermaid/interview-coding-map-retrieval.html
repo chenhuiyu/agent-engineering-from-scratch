@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-coding-map-retrieval — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-coding-map-retrieval — generated from docs/diagrams/mermaid/interview-coding-map-retrieval.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "C", "shape": "rect", "sub": null, "label_en": "Retrieval and ranking", "label_zh": "Retrieval and ranking"}, {"id": "C1", "shape": "rect", "sub": null, "label_en": "Q5 RRF rank fusion", "label_zh": "Q5 RRF rank fusion"}, {"id": "C2", "shape": "rect", "sub": null, "label_en": "Q6 retrieval evaluation", "label_zh": "Q6 retrieval evaluation"}, {"id": "C3", "shape": "rect", "sub": null, "label_en": "Q18 chunk size and BM25", "label_zh": "Q18 chunk size and BM25"}], "edges": [{"a": "C", "b": "C1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "C2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "C3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-coding-map-retrieval", "title": {"en": "Coding drills map: retrieval and ranking (3 questions)"}, "desc": {"en": "Flowchart: Retrieval and ranking to Q18 chunk size and BM25 (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-coding-map-retrieval');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

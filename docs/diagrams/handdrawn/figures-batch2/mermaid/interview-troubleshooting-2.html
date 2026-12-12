@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-troubleshooting-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-troubleshooting-2 — generated from docs/diagrams/mermaid/interview-troubleshooting-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "S", "shape": "rect", "sub": null, "label_en": "Symptom reported", "label_zh": "Symptom reported"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Contain first if data leak or outage", "label_zh": "Contain first if data leak or outage"}, {"id": "R", "shape": "rect", "sub": null, "label_en": "Reproduce on the same inputs", "label_zh": "Reproduce on the same inputs"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Compare before vs after: what changed?", "label_zh": "Compare before vs after: what changed?"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Isolate the span or slice in traces", "label_zh": "Isolate the span or slice in traces"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "Which layer? prompt, tool, data, infra", "label_zh": "Which layer? prompt, tool, data, infra"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Fix plus a regression test that proves it", "label_zh": "Fix plus a regression test that proves it"}, {"id": "V", "shape": "rect", "sub": null, "label_en": "Verify on the eval set before closing", "label_zh": "Verify on the eval set before closing"}, {"id": "N", "shape": "rect", "sub": null, "label_en": "Check hidden state: cache, seed, environment", "label_zh": "Check hidden state: cache, seed, environment"}], "edges": [{"a": "S", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "L", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "V", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "N", "style": "solid", "aSub": false, "bSub": false, "label_en": "cannot reproduce", "label_zh": "cannot reproduce"}, {"a": "N", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-troubleshooting-2", "title": {"en": "Debugging decision tree"}, "desc": {"en": "Flowchart: Symptom reported to Verify on the eval set before closing (9 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-troubleshooting-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

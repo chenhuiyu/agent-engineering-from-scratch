@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-fde-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-fde-3 — generated from docs/diagrams/mermaid/interview-fde-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "G1", "shape": "rect", "sub": "Strong", "label_en": "State the limit plainly", "label_zh": "State the limit plainly"}, {"id": "G2", "role": "g", "shape": "rect", "sub": "Strong", "label_en": "Name which errors are unacceptable", "label_zh": "Name which errors are unacceptable"}, {"id": "G3", "shape": "rect", "sub": "Strong", "label_en": "Offer design plus SLO with measurement", "label_zh": "Offer design plus SLO with measurement"}, {"id": "G4", "shape": "rect", "sub": "Strong", "label_en": "Written scope, signed off", "label_zh": "Written scope, signed off"}, {"id": "W1", "shape": "rect", "sub": "Weak", "label_en": "Promise 100 percent accuracy", "label_zh": "Promise 100 percent accuracy"}, {"id": "W2", "shape": "rect", "sub": "Weak", "label_en": "Blame the model", "label_zh": "Blame the model"}, {"id": "W3", "shape": "rect", "sub": "Weak", "label_en": "Build on a verbal policy", "label_zh": "Build on a verbal policy"}, {"id": "W4", "role": "r", "shape": "rect", "sub": "Weak", "label_en": "Start without a definition of done", "label_zh": "Start without a definition of done"}], "edges": [{"a": "G1", "b": "G2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G2", "b": "G3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G3", "b": "G4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W1", "b": "W2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W2", "b": "W3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W3", "b": "W4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [{"id": "Strong", "label": "Strong response", "nodes": ["G1", "G2", "G3", "G4"]}, {"id": "Weak", "label": "Weak response", "nodes": ["W1", "W2", "W3", "W4"]}], "id": "interview-fde-3", "title": {"en": "Strong vs weak client responses"}, "desc": {"en": "Flowchart: State the limit plainly to Start without a definition of done (8 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-fde-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

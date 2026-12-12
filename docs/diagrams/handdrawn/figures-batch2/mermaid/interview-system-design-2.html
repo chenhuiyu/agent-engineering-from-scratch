@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-system-design-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-system-design-2 — generated from docs/diagrams/mermaid/interview-system-design-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "Q", "shape": "rect", "sub": null, "label_en": "Is the input space open-ended?", "label_zh": "Is the input space open-ended?"}, {"id": "W", "shape": "rect", "sub": null, "label_en": "Deterministic workflow", "label_zh": "Deterministic workflow"}, {"id": "A", "shape": "rect", "sub": null, "label_en": "Can the plan be enumerated in advance?", "label_zh": "Can the plan be enumerated in advance?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Agent", "label_zh": "Agent"}, {"id": "W1", "shape": "rect", "sub": null, "label_en": "Cheaper, faster, testable, auditable", "label_zh": "Cheaper, faster, testable, auditable"}, {"id": "G1", "shape": "rect", "sub": null, "label_en": "Hybrid: workflow skeleton plus one agent step", "label_zh": "Hybrid: workflow skeleton plus one agent step"}, {"id": "G2", "shape": "rect", "sub": null, "label_en": "Compare on the same eval set: accuracy, cost, latency", "label_zh": "Compare on the same eval set: accuracy, cost, latency"}], "edges": [{"a": "Q", "b": "W", "style": "solid", "aSub": false, "bSub": false, "label_en": "No:fixed path", "label_zh": "No:fixed path"}, {"a": "Q", "b": "A", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "A", "b": "W", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "A", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "W", "b": "W1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "G1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "G2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-system-design-2", "title": {"en": "Agent vs deterministic workflow: the decision"}, "desc": {"en": "Flowchart: Is the input space open-ended? to Compare on the same eval set: accuracy, cost, latency (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-system-design-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

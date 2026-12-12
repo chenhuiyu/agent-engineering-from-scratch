@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-system-design-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-system-design-3 — generated from docs/diagrams/mermaid/interview-system-design-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "S", "shape": "rect", "sub": null, "label_en": "Requirements and support taxonomy", "label_zh": "Requirements and support taxonomy"}, {"id": "T", "shape": "rect", "sub": null, "label_en": "Tools: reads vs writes, approval, audit log", "label_zh": "Tools: reads vs writes, approval, audit log"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Data: grounding, memory, tenancy", "label_zh": "Data: grounding, memory, tenancy"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Guardrails: input, tool calls, output", "label_zh": "Guardrails: input, tool calls, output"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Evals: fixed tasks, trace scoring, slices", "label_zh": "Evals: fixed tasks, trace scoring, slices"}, {"id": "R", "shape": "rect", "sub": null, "label_en": "Rollout: canary, kill switch, rollback", "label_zh": "Rollout: canary, kill switch, rollback"}, {"id": "O", "shape": "rect", "sub": null, "label_en": "Observability: success rate, p95, cost per task", "label_zh": "Observability: success rate, p95, cost per task"}], "edges": [{"a": "S", "b": "T", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "T", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "O", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-system-design-3", "title": {"en": "The design process, end to end"}, "desc": {"en": "Flowchart: Requirements and support taxonomy to Observability: success rate, p95, cost per task (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-system-design-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-coding-map-eval — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-coding-map-eval — generated from docs/diagrams/mermaid/interview-coding-map-eval.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "E", "shape": "rect", "sub": null, "label_en": "Evaluation and observability", "label_zh": "Evaluation and observability"}, {"id": "E1", "shape": "rect", "sub": null, "label_en": "Q11 stochastic agent evaluation", "label_zh": "Q11 stochastic agent evaluation"}, {"id": "E2", "shape": "rect", "sub": null, "label_en": "Q17 tracing and context", "label_zh": "Q17 tracing and context"}, {"id": "E3", "shape": "rect", "sub": null, "label_en": "Q3 structured output vs authorization", "label_zh": "Q3 structured output vs authorization"}, {"id": "E4", "shape": "rect", "sub": null, "label_en": "Q10 prompt injection", "label_zh": "Q10 prompt injection"}], "edges": [{"a": "E", "b": "E1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "E2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "E3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "E4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-coding-map-eval", "title": {"en": "Coding drills map: evaluation and observability (4 questions)"}, "desc": {"en": "Flowchart: Evaluation and observability to Q10 prompt injection (5 steps, 4 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-coding-map-eval');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

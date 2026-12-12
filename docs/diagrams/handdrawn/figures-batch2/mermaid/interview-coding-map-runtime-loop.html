@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-coding-map-runtime-loop — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-coding-map-runtime-loop — generated from docs/diagrams/mermaid/interview-coding-map-runtime-loop.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "D", "shape": "rect", "sub": null, "label_en": "Agent runtime: loop and context", "label_zh": "Agent runtime: loop and context"}, {"id": "D1", "shape": "rect", "sub": null, "label_en": "Q4 stop the agent loop", "label_zh": "Q4 stop the agent loop"}, {"id": "D2", "shape": "rect", "sub": null, "label_en": "Q12 minimal agent loop", "label_zh": "Q12 minimal agent loop"}, {"id": "D3", "shape": "rect", "sub": null, "label_en": "Q19 compaction", "label_zh": "Q19 compaction"}, {"id": "D4", "shape": "rect", "sub": null, "label_en": "Q7 stale memory", "label_zh": "Q7 stale memory"}], "edges": [{"a": "D", "b": "D1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "D2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "D3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "D4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-coding-map-runtime-loop", "title": {"en": "Coding drills map: agent runtime — loop and context (4 questions)"}, "desc": {"en": "Flowchart: Agent runtime: loop and context to Q7 stale memory (5 steps, 4 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-coding-map-runtime-loop');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

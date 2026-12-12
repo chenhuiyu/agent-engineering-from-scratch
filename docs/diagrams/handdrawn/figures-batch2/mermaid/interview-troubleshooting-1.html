@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-troubleshooting-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-troubleshooting-1 — generated from docs/diagrams/mermaid/interview-troubleshooting-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Troubleshooting drills: 10 incidents", "label_zh": "Troubleshooting drills: 10 incidents"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "Latency", "label_zh": "Latency"}, {"id": "P", "shape": "rect", "sub": null, "label_en": "Loops and state", "label_zh": "Loops and state"}, {"id": "R", "shape": "rect", "sub": null, "label_en": "Retrieval", "label_zh": "Retrieval"}, {"id": "S", "shape": "rect", "sub": null, "label_en": "Safety and isolation", "label_zh": "Safety and isolation"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Environment and cost", "label_zh": "Environment and cost"}, {"id": "L1", "shape": "rect", "sub": null, "label_en": "Q41 p95 doubled after a prompt change", "label_zh": "Q41 p95 doubled after a prompt change"}, {"id": "L2", "shape": "rect", "sub": null, "label_en": "Q50 intermittent 500s on long conversations", "label_zh": "Q50 intermittent 500s on long conversations"}, {"id": "P1", "shape": "rect", "sub": null, "label_en": "Q42 same tool called 40 times", "label_zh": "Q42 same tool called 40 times"}, {"id": "P2", "shape": "rect", "sub": null, "label_en": "Q47 state never advances", "label_zh": "Q47 state never advances"}, {"id": "R1", "shape": "rect", "sub": null, "label_en": "Q43 recall dropped after a re-chunk", "label_zh": "Q43 recall dropped after a re-chunk"}, {"id": "R2", "shape": "rect", "sub": null, "label_en": "Q46 answers worse after compaction", "label_zh": "Q46 answers worse after compaction"}, {"id": "S1", "shape": "rect", "sub": null, "label_en": "Q44 user saw another tenant's order", "label_zh": "Q44 user saw another tenant's order"}, {"id": "S2", "shape": "rect", "sub": null, "label_en": "Q49 model keeps calling a deprecated tool", "label_zh": "Q49 model keeps calling a deprecated tool"}, {"id": "E1", "shape": "rect", "sub": null, "label_en": "Q45 evals pass locally, fail in CI", "label_zh": "Q45 evals pass locally, fail in CI"}, {"id": "E2", "shape": "rect", "sub": null, "label_en": "Q48 cost tripled with no traffic change", "label_zh": "Q48 cost tripled with no traffic change"}], "edges": [{"a": "A", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "P", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "S", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "L", "b": "L1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "L", "b": "L2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P", "b": "P1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P", "b": "P2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "R1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "R2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "S", "b": "S1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "S", "b": "S2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "E1", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "E2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-troubleshooting-1", "title": {"en": "Troubleshooting scenarios grouped by symptom — 10 questions."}, "desc": {"en": "Flowchart: Troubleshooting drills: 10 incidents to Q48 cost tripled with no traffic change (16 steps, 15 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-troubleshooting-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-fde-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-fde-2 — generated from docs/diagrams/mermaid/interview-fde-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "L", "shape": "rect", "sub": null, "label_en": "Listen: what does the client actually want?", "label_zh": "Listen: what does the client actually want?"}, {"id": "R", "shape": "rect", "sub": null, "label_en": "Restate the constraint in writing", "label_zh": "Restate the constraint in writing"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Reframe: a measured target, not a guarantee", "label_zh": "Reframe: a measured target, not a guarantee"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Propose design: guardrails, approval, evals", "label_zh": "Propose design: guardrails, approval, evals"}, {"id": "S", "shape": "rect", "sub": null, "label_en": "Get written sign-off on scope and SLO", "label_zh": "Get written sign-off on scope and SLO"}, {"id": "P", "shape": "rect", "sub": null, "label_en": "Pilot narrow: one workflow, one group, metrics from day one", "label_zh": "Pilot narrow: one workflow, one group, metrics from day one"}, {"id": "V", "shape": "rect", "sub": null, "label_en": "Decide go or no-go from data", "label_zh": "Decide go or no-go from data"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Scope is a human-in-the-loop tool", "label_zh": "Scope is a human-in-the-loop tool"}], "edges": [{"a": "L", "b": "R", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "R", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "client accepts no error", "label_zh": "client accepts no error"}, {"a": "D", "b": "S", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "S", "b": "P", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "P", "b": "V", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "interview-fde-2", "title": {"en": "How to handle a client scenario"}, "desc": {"en": "Flowchart: Listen: what does the client actually want? to Scope is a human-in-the-loop tool (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-fde-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-troubleshooting-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-troubleshooting-3 — generated from docs/diagrams/mermaid/interview-troubleshooting-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "G1", "shape": "rect", "sub": "Good", "label_en": "Contain first if leak", "label_zh": "Contain first if leak"}, {"id": "G2", "shape": "rect", "sub": "Good", "label_en": "Trace evidence: span and slice", "label_zh": "Trace evidence: span and slice"}, {"id": "G3", "shape": "rect", "sub": "Good", "label_en": "Root cause by layer", "label_zh": "Root cause by layer"}, {"id": "G4", "shape": "rect", "sub": "Good", "label_en": "Regression test and audit", "label_zh": "Regression test and audit"}, {"id": "W1", "shape": "rect", "sub": "Weak", "label_en": "Guesses a cause", "label_zh": "Guesses a cause"}, {"id": "W2", "shape": "rect", "sub": "Weak", "label_en": "No trace or slice", "label_zh": "No trace or slice"}, {"id": "W3", "shape": "rect", "sub": "Weak", "label_en": "Fixes the symptom only", "label_zh": "Fixes the symptom only"}, {"id": "W4", "shape": "rect", "sub": "Weak", "label_en": "No test to prevent recurrence", "label_zh": "No test to prevent recurrence"}], "edges": [{"a": "G1", "b": "G2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G2", "b": "G3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G3", "b": "G4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W1", "b": "W2", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W2", "b": "W3", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "W3", "b": "W4", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [{"id": "Good", "label": "Strong answer", "nodes": ["G1", "G2", "G3", "G4"]}, {"id": "Weak", "label": "Weak answer", "nodes": ["W1", "W2", "W3", "W4"]}], "id": "interview-troubleshooting-3", "title": {"en": "Strong vs weak incident answers"}, "desc": {"en": "Flowchart: Contain first if leak to No test to prevent recurrence (8 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-troubleshooting-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

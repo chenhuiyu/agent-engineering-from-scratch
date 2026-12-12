@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>interview-coding-map-correctness — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// interview-coding-map-correctness — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "interview-coding-map-correctness", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Correctness under failure", "label_zh": "01  故障下正确性", "shape": "rect", "role": "b", "sub": null}, {"id": "B", "label_en": "02  Cursor pagination", "label_zh": "02  游标分页", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  Write timeout", "label_zh": "03  写入超时", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Exactly-once effects", "label_zh": "04  恰好一次副作用", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Retry policy", "label_zh": "05  重试策略", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Idempotent tools", "label_zh": "06  幂等工具", "shape": "rect", "role": "t", "sub": null}, {"id": "G", "label_en": "07  Checkpoint recovery", "label_zh": "07  检查点恢复", "shape": "rect", "role": "t", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Coding drills map: correctness under failure (6 questions)", "zh-CN": "Coding 题库地图：正确性与失败（6 道）"}, "desc": {"en": "Redesigned diagram: Correctness under failure → Cursor pagination → Write timeout → Exactly-once effects → Retry policy → Idempotent tools → Checkpoint recovery.", "zh-CN": "重绘示意图：故障下正确性 → 游标分页 → 写入超时 → 恰好一次副作用 → 重试策略 → 幂等工具 → 检查点恢复。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('interview-coding-map-correctness');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
