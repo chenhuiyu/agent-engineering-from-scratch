@@ -4,7 +4,41 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 33, paired evals, especially the idea that an evaluation is only as honest as its split
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have split a grouped dataset by hand and in code, and you will know exactly which groups landed where. Second pass: Sections 5–9, then re-run the worked example with a different seed and a different test fraction and watch what changes and what does not. The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have split a grouped dataset by hand and in code, and you will know exactly which groups landed where. Second pass: Sections 5–9, then re-run the worked example with a different seed and a different test fraction and watch what changes and what does not.
+
+The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
+
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A question that needs a wall, not a shuffle](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the split](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: what counts as a group?](#chapter-section-6)
+- [7. From a function to a split contract](#chapter-section-7)
+- [8. The mathematics of hash assignment](#chapter-section-8)
+- [9. The cost of a split](#chapter-section-9)
+- [10. Row, group, component, temporal](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
 
 ## 1. A question that needs a wall, not a shuffle
 
@@ -20,23 +54,39 @@ The fix is not a better model. The fix is a wall: decide what a "group" is, and 
 
 That is the whole idea. The rest of this chapter is the engineering that makes it checkable: how to assign groups deterministically, how much imbalance to expect, and how to tell a genuinely clean split from one that only looks clean.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any formula, any code, or any hash, there are five words. Learn them properly and the rest of the chapter is variations on a theme. Rush past them and every later section will feel mysterious.
 
-> **Definition — group.** A group is a set of rows that share provenance: the same user, the same ticket, the same source document, or any other relation that makes them non-independent. Here a group is identified by a string, such as a ticket ID, and every row carries its group's string.
+### group
 
-> **Definition — leakage.** Leakage is information from the test set reaching the model through training. The classic form is a near-duplicate: a test row that is a paraphrase, a copy, or a continuation of a training row. The model scores well on it by memory, not by generalization, and the reported accuracy is inflated.
+A group is a set of rows that share provenance: the same user, the same ticket, the same source document, or any other relation that makes them non-independent. Here a group is identified by a string, such as a ticket ID, and every row carries its group's string.
 
-> **Definition — grouped split.** A grouped split assigns whole groups to train or test, so no group appears on both sides. If two rows share a group, they share a side. The split is a property of groups, and the rows follow.
+### leakage
 
-> **Definition — hash assignment.** Hash assignment decides a group's side by hashing a seed together with the group ID and comparing the result against the test fraction. Here the hash is SHA-256 of the JSON pair `["seed", "group"]`, the first eight bytes are read as a 64-bit number, and the group goes to test when that number, divided by $2^{64}$, is below the test fraction.
+Leakage is information from the test set reaching the model through training. The classic form is a near-duplicate: a test row that is a paraphrase, a copy, or a continuation of a training row. The model scores well on it by memory, not by generalization, and the reported accuracy is inflated.
 
-> **Definition — connected component.** A connected component is a set of rows linked by any chain of shared relations: if A shares a ticket with B, and B shares a source with C, then A, B, and C are one component, even though A and C share nothing directly. When several relations overlap, the component — not any single relation — is the group.
+### grouped split
+
+A grouped split assigns whole groups to train or test, so no group appears on both sides. If two rows share a group, they share a side. The split is a property of groups, and the rows follow.
+
+### hash assignment
+
+Hash assignment decides a group's side by hashing a seed together with the group ID and comparing the result against the test fraction. Here the hash is SHA-256 of the JSON pair `["seed", "group"]`, the first eight bytes are read as a 64-bit number, and the group goes to test when that number, divided by $2^{64}$, is below the test fraction.
+
+### connected component
+
+A connected component is a set of rows linked by any chain of shared relations: if A shares a ticket with B, and B shares a source with C, then A, B, and C are one component, even though A and C share nothing directly. When several relations overlap, the component — not any single relation — is the group.
 
 Notice what is missing from these definitions. There is no mention of a particular model, a particular dataset, or a particular training procedure. That is deliberate. Leakage is a property of a split, not of a model. You can verify all of it with a hundred groups and a pocket calculator. That is exactly what this chapter does.
 
-Two distinctions prevent the most common confusions later. First, **grouped is not stratified**. Stratification balances a label across train and test; grouping prevents shared provenance from crossing the split. You usually want both, and they can conflict: a group that is entirely one class cannot be split without breaking the group. Second, **deterministic is not balanced**. A hash assignment is stable and reproducible, but it balances only in expectation. With unequal group sizes, the realized test fraction can be far from the requested one, and Section 8 quantifies exactly how far.
+Two distinctions prevent the most common confusions later. First, **grouped is not stratified**. Stratification balances a label across train and test; grouping prevents shared provenance from crossing the split. You usually want both, and they can conflict: a group that is entirely one class cannot be split without breaking the group.
+
+Second, **deterministic is not balanced**. A hash assignment is stable and reproducible, but it balances only in expectation. With unequal group sizes, the realized test fraction can be far from the requested one, and Section 8 quantifies exactly how far.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -57,7 +107,9 @@ Here is what comes back, measured by running the code:
 | Test fraction of rows | — | $90/300 = 0.3$ | — |
 | Test fraction of groups | — | $30/100 = 0.3$ | — |
 
-Every cell in this table is a real run of the code, not a prediction. The test side holds exactly 30 groups — groups 11, 12, 13, 14, 16, 18, 25, 30, 33, 34, and twenty more — and because every group has exactly three rows, 30 groups is exactly 90 rows, exactly 30% of the total. The realized fraction matches the requested fraction exactly here. That is luck, not a guarantee: with equal-sized groups and 100 of them, the count is binomial, and Section 8 computes how far it usually lands from 30.
+Every cell in this table is a real run of the code, not a prediction. The test side holds exactly 30 groups — groups 11, 12, 13, 14, 16, 18, 25, 30, 33, 34, and twenty more — and because every group has exactly three rows, 30 groups is exactly 90 rows, exactly 30% of the total.
+
+The realized fraction matches the requested fraction exactly here. That is luck, not a guarantee: with equal-sized groups and 100 of them, the count is binomial, and Section 8 computes how far it usually lands from 30.
 
 Now check the two properties that make this split trustworthy. First, **no group crosses the boundary**: the set of train groups and the set of test groups are disjoint, which the test in [test_lab.py](test_lab.py) asserts directly with `{g for g, _ in a} & {g for g, _ in b}` being empty. Second, **nothing is lost**: `len(a) + len(b)` is 300, the size of the input. A split that drops rows silently is worse than a leaky one, because at least a leaky split can be detected.
 
@@ -73,6 +125,8 @@ The assignment is identical. The hash depends on the seed and the group ID only,
 ![Ten boxes in four colour clusters split by a brick wall into train and test sides](../../docs/diagrams/textbook/46-grouped-wall.svg)
 
 **Figure 46.1.** Ten boxes in four groups: whole clusters sit entirely on the train side or the test side, and the cluster straddling the wall is marked with a red X.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the split
 
@@ -96,7 +150,9 @@ def split(rows, seed, test_fraction):
 
 This is the reference implementation in [solution.py](solution.py), and it is also the contract your lab implementation in [exercise.py](exercise.py) must satisfy. Let us take it apart line by line.
 
-The guard clause, `if not isinstance(seed,str) or not math.isfinite(test_fraction) or not 0 < test_fraction < 1`, rejects three things at once: a seed that is not a string, a non-finite test fraction, and a test fraction outside the open interval $(0, 1)$. Note the strict inequalities: a test fraction of 0 would put everything in train, and a test fraction of 1 would put everything in test, and neither is a split. The test in [test_lab.py](test_lab.py) checks the boundary: `split([], "s", 1)` must raise `ValueError`. A split with an empty side is not a split; it is a mistake wearing a split's name.
+The guard clause, `if not isinstance(seed,str) or not math.isfinite(test_fraction) or not 0 < test_fraction < 1`, rejects three things at once: a seed that is not a string, a non-finite test fraction, and a test fraction outside the open interval $(0, 1)$. Note the strict inequalities: a test fraction of 0 would put everything in train, and a test fraction of 1 would put everything in test, and neither is a split.
+
+The test in [test_lab.py](test_lab.py) checks the boundary: `split([], "s", 1)` must raise `ValueError`. A split with an empty side is not a split; it is a mistake wearing a split's name.
 
 `train,test=[],[]` initializes the two output lists. Every row will land in exactly one of them, and the loop's job is only to decide which.
 
@@ -128,7 +184,11 @@ Trace the assertions by hand before you run them. There are 300 rows and the tes
 
 ### What this code is not
 
-This is not a leakage detector. Nothing here finds near-duplicates or shared sources for you; the groups are an input, and deciding what counts as a group is your job, covered in Sections 6 and 7. This is not a stratification tool either; it does not balance labels across the split, and a group that is entirely one class will land entirely on one side. And this is not a production data pipeline — it has no manifest file, no versioning of the split, and no record of which seed produced which assignment. Those are procedures around the function, and Section 7 states them as rules.
+This is not a leakage detector. Nothing here finds near-duplicates or shared sources for you; the groups are an input, and deciding what counts as a group is your job, covered in Sections 6 and 7. This is not a stratification tool either; it does not balance labels across the split, and a group that is entirely one class will land entirely on one side.
+
+And this is not a production data pipeline — it has no manifest file, no versioning of the split, and no record of which seed produced which assignment. Those are procedures around the function, and Section 7 states them as rules.
+
+<a name="chapter-section-5"></a>
 
 ## 5. Everything that can go wrong
 
@@ -154,6 +214,8 @@ The test side holds 3 rows — three small groups — against an expected $0.3 \
 
 **The silent danger: the group definition is wrong.** Nothing in this chapter's code checks whether your group IDs capture the real dependence. If you group by ticket ID but the same outage produced forty tickets with different IDs, the leak survives the split untouched — and the grouped split, now certified "leak-free," makes the inflated score look even more trustworthy than the row-random one did. A wrong group definition is worse than no grouping at all, because it launders the leak. Section 6 is entirely about getting the definition right.
 
+<a name="chapter-section-6"></a>
+
 ## 6. The hard question: what counts as a group?
 
 So far a group has been a string in the first column. Now the question underneath it: which string? The answer decides whether the split is honest, and it is the hardest judgment in the chapter, because the real dependence is almost never a single column.
@@ -162,13 +224,21 @@ Consider three rows. A1 and A2 are two messages in the same support ticket. A2 a
 
 The correct group is the **connected component**: link every pair of rows that share any relation, and take the whole linked cluster as one group. A1 links to A2 by ticket; A2 links to B1 by article; so A1, A2, and B1 are one group, even though A1 and B1 share nothing directly. The deep dive states this as its worked counterexample, and the rule generalizes: when several relations overlap, group by connected components, because any relation you leave out is a leak you kept.
 
-That rule has a cost, and it is worth naming honestly. Components can grow. One shared article can link hundreds of tickets; one prolific user can link thousands of rows. A component that holds half the dataset cannot be split at all — it must land entirely on one side, and then the split is no longer a 70/30 split in any meaningful sense. When that happens, the dataset is telling you something: the dependence is so dense that no clean split exists at the granularity you wanted. The honest responses are to revise the corpus, to split at a coarser level such as time, or to state the limitation plainly and report the component sizes alongside the results. What you must not do is quietly fall back to a row-random split and keep the grouped-split label.
+That rule has a cost, and it is worth naming honestly. Components can grow. One shared article can link hundreds of tickets; one prolific user can link thousands of rows. A component that holds half the dataset cannot be split at all — it must land entirely on one side, and then the split is no longer a 70/30 split in any meaningful sense.
 
-There is a second judgment layered on top: **temporal splits answer a different question**. A grouped split asks "how will this do on new groups like the old ones?" A temporal split asks "how will this do on the future?" If the deployment is future data, the temporal question is the right one — but time and grouping can conflict, because a long-lived group can span the time boundary. When they conflict, document the intended deployment question first, then choose the split that answers it, and state what the other split would have measured. A split chosen without a stated question is a number without a meaning.
+When that happens, the dataset is telling you something: the dependence is so dense that no clean split exists at the granularity you wanted. The honest responses are to revise the corpus, to split at a coarser level such as time, or to state the limitation plainly and report the component sizes alongside the results.
+
+What you must not do is quietly fall back to a row-random split and keep the grouped-split label.
+
+There is a second judgment layered on top: **temporal splits answer a different question**. A grouped split asks "how will this do on new groups like the old ones?" A temporal split asks "how will this do on the future?" If the deployment is future data, the temporal question is the right one — but time and grouping can conflict, because a long-lived group can span the time boundary.
+
+When they conflict, document the intended deployment question first, then choose the split that answers it, and state what the other split would have measured. A split chosen without a stated question is a number without a meaning.
 
 ![Three circles A1, A2, B1 linked by a solid line and a dashed line inside one loop](../../docs/diagrams/textbook/46-grouped-links.svg)
 
 **Figure 46.2.** A1 and A2 share a ticket, A2 and B1 share an article, so all three rows are one component and must sit on the same side.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From a function to a split contract
 
@@ -184,6 +254,8 @@ You have a hash and a group definition. How do you turn them into an evaluation 
 
 One more discipline, because it is the easiest to skip: **never tune on the test side, even for the split itself.** If the realized test fraction comes out at 0.05 instead of 0.3, the temptation is to try another seed until the fraction looks right. That is seed shopping, and it biases the test set toward the seeds whose test sides happen to be easy. If the fraction is unacceptable, fix the group sizes or the fraction — change the design, not the seed — and record the change.
 
+<a name="chapter-section-8"></a>
+
 ## 8. The mathematics of hash assignment
 
 Everything so far has been procedure. Now the question underneath it: how much imbalance should you expect from a hash split, and how safe is the hash itself? Both questions have exact answers, and both are worth deriving, because they decide whether a realized split is normal variation or a warning sign.
@@ -194,21 +266,35 @@ $$T \sim \text{Binomial}(G, f)$$
 
 Here $T$ is the number of groups assigned to test, $G$ is the total number of groups, $f$ is the test fraction, and $\sim$ reads as "is distributed as." The mean is $E[T] = Gf$ and the variance is $\text{Var}(T) = Gf(1 - f)$, so the standard deviation is $\sqrt{Gf(1 - f)}$.
 
-Work it out for the chapter's numbers: $G = 100$, $f = 0.3$. The mean is $100 \times 0.3 = 30$ test groups, and the standard deviation is $\sqrt{100 \times 0.3 \times 0.7} = \sqrt{21} \approx 4.58$ groups. The realized split placed exactly 30 groups in test — dead on the mean. A split with 25 or 35 test groups would be ordinary variation, about one standard deviation away. A split with 20 test groups would be about $(20 - 30)/4.58 \approx -2.2$ standard deviations out, unusual but not impossible. The binomial tells you where "unlucky" ends and "something is wrong" begins — and the line is further out than most people's intuition.
+Work it out for the chapter's numbers: $G = 100$, $f = 0.3$. The mean is $100 \times 0.3 = 30$ test groups, and the standard deviation is $\sqrt{100 \times 0.3 \times 0.7} = \sqrt{21} \approx 4.58$ groups. The realized split placed exactly 30 groups in test — dead on the mean.
 
-Now the rows. When every group has the same size $s$, the test row count is $sT$, so its standard deviation is $s\sqrt{Gf(1 - f)}$. For the chapter's dataset, $s = 3$ rows per group, so the test row count has standard deviation $3 \times 4.58 \approx 13.7$ rows around the mean of 90. The realized 90 rows is exactly the mean again. But when group sizes differ, the variance grows: a single giant group contributes its whole size to one side or the other, and the row-count variance becomes the sum over groups of $s_g^2 f(1 - f)$, where $s_g$ is the size of group $g$. The squared sizes are the reason one 50-row group dominates ten 1-row groups in the variance, and the reason the Section 5 example landed at 3 test rows instead of the expected 18.
+A split with 25 or 35 test groups would be ordinary variation, about one standard deviation away. A split with 20 test groups would be about $(20 - 30)/4.58 \approx -2.2$ standard deviations out, unusual but not impossible. The binomial tells you where "unlucky" ends and "something is wrong" begins — and the line is further out than most people's intuition.
+
+Now the rows. When every group has the same size $s$, the test row count is $sT$, so its standard deviation is $s\sqrt{Gf(1 - f)}$. For the chapter's dataset, $s = 3$ rows per group, so the test row count has standard deviation $3 \times 4.58 \approx 13.7$ rows around the mean of 90.
+
+The realized 90 rows is exactly the mean again. But when group sizes differ, the variance grows: a single giant group contributes its whole size to one side or the other, and the row-count variance becomes the sum over groups of $s_g^2 f(1 - f)$, where $s_g$ is the size of group $g$.
+
+The squared sizes are the reason one 50-row group dominates ten 1-row groups in the variance, and the reason the Section 5 example landed at 3 test rows instead of the expected 18.
 
 Next, the hash itself. The bucket uses the first eight bytes of a SHA-256 digest, a 64-bit number. Two different groups could in principle produce the same 64-bit prefix — a collision — and then they would always land on the same side, coupled together. How likely is that? For $G$ groups, the number of pairs is $\binom{G}{2}$, and each pair collides with probability about $2^{-64}$, so the collision probability is approximately:
 
 $$P(\text{collision}) \approx \frac{\binom{G}{2}}{2^{64}} = \frac{G(G-1)}{2^{65}}$$
 
-Here $\binom{G}{2}$ is the number of unordered pairs of groups and $2^{64}$ is the number of possible 64-bit prefixes. For $G = 100$, that is $4950 / 2^{64} \approx 4950 / 1.84 \times 10^{19} \approx 2.7 \times 10^{-16}$ — about one chance in four quadrillion. For a million groups it is still only about $2.7 \times 10^{-8}$. Collisions are not a practical concern at any scale this course operates at; the 64-bit prefix is far more than enough, and the eight bytes are taken because they are convenient, not because they are marginal.
+Here $\binom{G}{2}$ is the number of unordered pairs of groups and $2^{64}$ is the number of possible 64-bit prefixes. For $G = 100$, that is $4950 / 2^{64} \approx 4950 / 1.84 \times 10^{19} \approx 2.7 \times 10^{-16}$ — about one chance in four quadrillion. For a million groups it is still only about $2.7 \times 10^{-8}$.
+
+Collisions are not a practical concern at any scale this course operates at; the 64-bit prefix is far more than enough, and the eight bytes are taken because they are convenient, not because they are marginal.
 
 ![A bell curve of test-group counts with mean 30, figures at 25 and 35, and one lonely figure at 20](../../docs/diagrams/textbook/46-grouped-spread.svg)
 
 **Figure 46.3.** Test-group counts spread around a mean of 30; counts at 25 and 35 are ordinary luck, while 20 is unusual enough to check the groups.
 
-Now the assumptions, because they matter as much as the derivation. The binomial argument assumed the buckets are independent uniform draws. A cryptographic hash is not a random number generator, but its output bits are designed to be indistinguishable from uniform, and no test in this course will ever distinguish them. It also assumed every group is equally likely to land in test, which is true of the hash but false of the rows when group sizes differ — the row-level fraction is a weighted quantity, and the weights are the group sizes. So the binomial is not a verdict on a real split. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: expect variation, quantify it before panicking, and check the group sizes before blaming the seed.
+Now the assumptions, because they matter as much as the derivation. The binomial argument assumed the buckets are independent uniform draws. A cryptographic hash is not a random number generator, but its output bits are designed to be indistinguishable from uniform, and no test in this course will ever distinguish them.
+
+It also assumed every group is equally likely to land in test, which is true of the hash but false of the rows when group sizes differ — the row-level fraction is a weighted quantity, and the weights are the group sizes. So the binomial is not a verdict on a real split.
+
+Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: expect variation, quantify it before panicking, and check the group sizes before blaming the seed.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of a split
 
@@ -216,15 +302,21 @@ There is a second piece of arithmetic in this chapter, quieter than the first bu
 
 The hash itself is cheap. Splitting $N$ rows costs one SHA-256 computation per row, which is $O(N)$ time and $O(1)$ extra memory beyond the two output lists. For a million rows that is a fraction of a second, and it is paid once: the manifest is frozen, and later experiments reuse it for free. The expensive part of a grouped split is never the hash. It is the data you give up.
 
-A grouped split removes whole groups from training, and the groups it removes are not a random sample of rows — they are entire provenances. If one user wrote half the tickets, the test side holds half the users' worth of signal, and the training side loses it. If one outage produced forty tickets, the model never trains on that outage at all. The effective training size shrinks by more than the test fraction suggests, and the shrinkage is concentrated exactly where the data was most repetitive — which is also where the model would have learned the most cheaply. That is the honest price of an honest split: the test set is cleaner, and the training set is smaller and less redundant.
+A grouped split removes whole groups from training, and the groups it removes are not a random sample of rows — they are entire provenances. If one user wrote half the tickets, the test side holds half the users' worth of signal, and the training side loses it. If one outage produced forty tickets, the model never trains on that outage at all.
 
-There is also an opportunity cost that is easy to miss. A frozen manifest means every experiment uses the same test set, and a test set that is reused across many experiments is gradually fitted to, even without any single act of tuning on it. Model selection across fifty variants on one frozen test set is fifty chances to get lucky. The defense is the same as in Lesson 45: keep a separate validation split for selection, evaluate on the frozen test set rarely, and record how many times it was consulted. A split is a resource that depletes with use, and the manifest should record its consultations alongside its seed.
+The effective training size shrinks by more than the test fraction suggests, and the shrinkage is concentrated exactly where the data was most repetitive — which is also where the model would have learned the most cheaply. That is the honest price of an honest split: the test set is cleaner, and the training set is smaller and less redundant.
+
+There is also an opportunity cost that is easy to miss. A frozen manifest means every experiment uses the same test set, and a test set that is reused across many experiments is gradually fitted to, even without any single act of tuning on it. Model selection across fifty variants on one frozen test set is fifty chances to get lucky.
+
+The defense is the same as in Lesson 45: keep a separate validation split for selection, evaluate on the frozen test set rarely, and record how many times it was consulted. A split is a resource that depletes with use, and the manifest should record its consultations alongside its seed.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-group quantity, aggregated over a dataset, becomes a structural decision. The response is also the same in both cases: do not just try harder. Change the structure — define groups by components, freeze the manifest, audit before training, and budget the test set's consultations. That is what evaluation engineering is.
 
 ![A pie with one giant 50-row slice and ten 1-row slivers, the giant slice on the train plate](../../docs/diagrams/textbook/46-grouped-giant.svg)
 
 **Figure 46.4.** One giant group of 50 rows and ten groups of 1 row each: the giant slice fills the train plate and leaves the test plate almost empty.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Row, group, component, temporal
 
@@ -244,6 +336,8 @@ These four compose, and the rule for choosing is simple, and it is worth memoriz
 
 The common failure is the reverse: choosing the split that is easiest to code, and then reporting the score as if it answered the deployment question. A row split on grouped data does not measure generalization. It measures memory, and it reports the memory as if it were generalization.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -258,6 +352,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "A clean split means the evaluation is honest."** No. A clean split is necessary, not sufficient. Thresholds fitted on the test set, model selection across fifty variants on one frozen test set, and features computed before the split can all inflate a score that the split itself did nothing wrong to protect. The split is one wall. The evaluation needs all of them.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of checking a split by hand before trusting a score.
@@ -266,27 +362,47 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** One hundred groups, three rows each, seed `"seed"`, test fraction 0.3. How many rows and groups land in test, and what did you expect?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** There are 300 rows in total. The expected test size is $0.3 \times 300 = 90$ rows, and the expected test group count is $0.3 \times 100 = 30$ groups. Running the code gives exactly 90 test rows and exactly 30 test groups — groups 11, 12, 13, 14, 16, 18, 25, 30, 33, 34, and twenty more. Because every group has exactly three rows, 30 groups is exactly 90 rows, and the realized fractions match the requested 0.3 exactly.
 
 **Answer.** Test holds 90 rows in 30 groups; train holds 210 rows in 70 groups. Expected and realized agree exactly here — which is luck, not a guarantee, as Q2 quantifies.
 
 **What this teaches.** With equal-sized groups, the group fraction and the row fraction agree, and the split is easy to verify by counting. The check that matters most is not the count but the disjointness: no group appears on both sides, and no row is lost. Count first, then check the boundary, then check conservation.
 
+</details>
+
 ### Q2 · Calculation: how far can the split wander?
 
 **Question.** With $G = 100$ groups and test fraction $f = 0.3$, what is the standard deviation of the test group count? How unusual is a split with only 20 test groups, and what is the standard deviation of the test row count when every group has 3 rows?
 
-**Work it through.** The test group count is binomial with mean $Gf = 30$ and variance $Gf(1 - f) = 100 \times 0.3 \times 0.7 = 21$, so the standard deviation is $\sqrt{21} \approx 4.58$ groups. A split with 20 test groups is $(20 - 30)/4.58 \approx -2.2$ standard deviations from the mean — unusual, roughly a 2% event under a normal approximation, and a reason to check the groups rather than to panic. With 3 rows per group, the test row count has standard deviation $3 \times 4.58 \approx 13.7$ rows around the mean of 90.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** The test group count is binomial with mean $Gf = 30$ and variance $Gf(1 - f) = 100 \times 0.3 \times 0.7 = 21$, so the standard deviation is $\sqrt{21} \approx 4.58$ groups. A split with 20 test groups is $(20 - 30)/4.58 \approx -2.2$ standard deviations from the mean — unusual, roughly a 2% event under a normal approximation, and a reason to check the groups rather than to panic.
+
+With 3 rows per group, the test row count has standard deviation $3 \times 4.58 \approx 13.7$ rows around the mean of 90.
 
 **Answer.** About 4.58 groups; 20 test groups is about 2.2 standard deviations out, roughly a 2% event; the test row count varies by about 13.7 rows.
 
 **What this teaches.** The hash balances only in expectation, and the binomial tells you how much variation to expect before you start blaming the seed. A split that lands one standard deviation from the target is ordinary luck. A split that lands two or more away deserves an audit of the group sizes, not a new seed.
 
+</details>
+
 ### Q3 · Coding: implement and test the split
 
 **Question.** Implement `split(rows, seed, test_fraction)` and add tests for disjointness, conservation, order-independence, and invalid inputs.
 
-**Work it through.** The trick to testing "no group crosses" is a set intersection: `{g for g, _ in a} & {g for g, _ in b}` must be empty. Conservation is an arithmetic check: `len(a) + len(b) == len(rows)`. Order-independence is a stability check: split the reversed input with the same seed and assert the two sides are the same sets. Invalid inputs use `assertRaises`: an empty group ID and a test fraction of 1 must both raise `ValueError`. The empty-group case is the subtle one: an empty string would otherwise hash quietly and couple every missing-group row onto the same side.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** The trick to testing "no group crosses" is a set intersection: `{g for g, _ in a} & {g for g, _ in b}` must be empty. Conservation is an arithmetic check: `len(a) + len(b) == len(rows)`. Order-independence is a stability check: split the reversed input with the same seed and assert the two sides are the same sets.
+
+Invalid inputs use `assertRaises`: an empty group ID and a test fraction of 1 must both raise `ValueError`. The empty-group case is the subtle one: an empty string would otherwise hash quietly and couple every missing-group row onto the same side.
 
 ```python
 def split(rows, seed, test_fraction):
@@ -308,29 +424,61 @@ Trace the canonicalization: the key for group `"11"` with seed `"seed"` is exact
 
 **What this teaches.** Negative tests are as important as positive ones, and a split's contract is a set of invariants — disjointness, conservation, stability — each of which can be asserted directly. Notice the strict type check on the group ID: a split that accepts empty strings will silently couple every missing-group row together, and the coupling will look like an ordinary hash outcome.
 
+</details>
+
 ### Q4 · Intermediate: tame a giant group
 
 **Question.** One group has 50 rows and ten groups have 1 row each; the test fraction is 0.3. What does the split actually produce, what would happen if the giant group landed in test, and what do you do about it?
 
-**Reference design.** Running the code with seed `"seed"` puts the giant group in train and leaves 3 rows in test — three small groups — against an expected $0.3 \times 60 = 18$ rows, a realized test fraction of $3/60 = 0.05$. If the giant group had landed in test instead, which happens with probability 0.3, the test side would hold about $50 + 0.3 \times 10 = 53$ rows, nearly three times the intended size, and the training side would lose almost all of its most repetitive signal. Both outcomes are valid splits — no group crosses, nothing is lost — but neither is the split you asked for. The design fix is to change the design, not the seed: cap the influence of giant groups by splitting them internally on a second key such as time, or by down-sampling them before the split, or by accepting the imbalance and reporting the realized group and row counts alongside the score. What you must not do is try seeds until the giant group lands where you want it; that is seed shopping, and it biases the test set.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference design.** Running the code with seed `"seed"` puts the giant group in train and leaves 3 rows in test — three small groups — against an expected $0.3 \times 60 = 18$ rows, a realized test fraction of $3/60 = 0.05$. If the giant group had landed in test instead, which happens with probability 0.3, the test side would hold about $50 + 0.3 \times 10 = 53$ rows, nearly three times the intended size, and the training side would lose almost all of its most repetitive signal.
+
+Both outcomes are valid splits — no group crosses, nothing is lost — but neither is the split you asked for. The design fix is to change the design, not the seed: cap the influence of giant groups by splitting them internally on a second key such as time, or by down-sampling them before the split, or by accepting the imbalance and reporting the realized group and row counts alongside the score.
+
+What you must not do is try seeds until the giant group lands where you want it; that is seed shopping, and it biases the test set.
 
 **Limits.** The numbers in this question are a real run of the code on a constructed 60-row dataset, not a production measurement. In real data, giant groups are usually the symptom of a group definition that is too coarse — one user, one outage, one template — and the right fix is often to refine the definition rather than to patch the split.
+
+</details>
 
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that a grouped split gives a more honest evaluation than a row-random split?
 
-**Reference experiment.** Freeze a dataset with known near-duplicate groups — paraphrases of the same ticket, messages from the same user, rows quoting the same source. Build two splits of the same data with the same test fraction: a row-random split and a grouped split with a frozen seed and manifest. Train the same memorizing baseline on both training sides — a model that can memorize training rows, such as a nearest-neighbor lookup over the training text — and evaluate it on both test sides. Report the accuracy gap between the two test sets, the group and row counts on each side, the cross-split overlap (which must be zero for the grouped split), the label balance on each side, and the realized test fraction. Then repeat with a model that cannot memorize, and show that its gap is small: the gap measures the leakage, not the model. Record the seed, the manifest, and the group definition with the results.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze a dataset with known near-duplicate groups — paraphrases of the same ticket, messages from the same user, rows quoting the same source. Build two splits of the same data with the same test fraction: a row-random split and a grouped split with a frozen seed and manifest.
+
+Train the same memorizing baseline on both training sides — a model that can memorize training rows, such as a nearest-neighbor lookup over the training text — and evaluate it on both test sides. Report the accuracy gap between the two test sets, the group and row counts on each side, the cross-split overlap (which must be zero for the grouped split), the label balance on each side, and the realized test fraction.
+
+Then repeat with a model that cannot memorize, and show that its gap is small: the gap measures the leakage, not the model. Record the seed, the manifest, and the group definition with the results.
 
 For stochastic models, record model versions and seeds, and use paired comparisons on the same groups, so the comparison measures the split rather than the luck of a particular sample. Prefer the grouped split whenever the deployment question is about new groups, and keep a separate validation split for model selection so the frozen test set is consulted rarely.
 
-**Limits.** This design is a reference experiment, not a claim that it was run. The numbers in this chapter come from a 300-row constructed dataset and the code in [solution.py](solution.py), not from a live model evaluation. A grouped split that works on a frozen corpus can still fail on live data if the group definition misses a relation — a shared template, a shared device, a shared outage — and the failure will look like a clean evaluation right up until deployment. Production requires monitoring the live accuracy against the evaluated accuracy and investigating the gap — none of which a frozen split can provide. State these limits in the report, alongside the results.
+**Limits.** This design is a reference experiment, not a claim that it was run. The numbers in this chapter come from a 300-row constructed dataset and the code in [solution.py](solution.py), not from a live model evaluation. A grouped split that works on a frozen corpus can still fail on live data if the group definition misses a relation — a shared template, a shared device, a shared outage — and the failure will look like a clean evaluation right up until deployment.
+
+Production requires monitoring the live accuracy against the evaluated accuracy and investigating the gap — none of which a frozen split can provide. State these limits in the report, alongside the results.
+
+</details>
+
+<a name="chapter-section-13"></a>
 
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-A test set measures generalization only if nothing in it was ever seen in training, including in disguise, so rows that share provenance must be grouped and the groups split, not the rows. Hash assignment — SHA-256 of the seed and group ID, the first eight bytes mapped into $[0, 1)$ — makes the split deterministic, order-independent, and stable when new groups arrive. On a hundred groups of three rows with seed `"seed"` and test fraction 0.3, the split lands exactly on 30 test groups and 90 test rows, but the count is binomial with a standard deviation of about 4.58 groups, so variation is expected and only large deviations deserve an audit. Giant groups break the row fraction — 3 test rows instead of 18 in the worked example — and the fix is to change the design, never to shop for seeds. When relations overlap and chain, the group is the connected component, and when a component grows too large to split, the honest answer is to revise the corpus or state the limitation. And a clean split is necessary but not sufficient: thresholds fitted on the test set, features computed before the split, and fifty model variants selected on one frozen test set can all inflate a score the split did nothing wrong to protect.
+A test set measures generalization only if nothing in it was ever seen in training, including in disguise, so rows that share provenance must be grouped and the groups split, not the rows. Hash assignment — SHA-256 of the seed and group ID, the first eight bytes mapped into $[0, 1)$ — makes the split deterministic, order-independent, and stable when new groups arrive.
+
+On a hundred groups of three rows with seed `"seed"` and test fraction 0.3, the split lands exactly on 30 test groups and 90 test rows, but the count is binomial with a standard deviation of about 4.58 groups, so variation is expected and only large deviations deserve an audit.
+
+Giant groups break the row fraction — 3 test rows instead of 18 in the worked example — and the fix is to change the design, never to shop for seeds. When relations overlap and chain, the group is the connected component, and when a component grows too large to split, the honest answer is to revise the corpus or state the limitation.
+
+And a clean split is necessary but not sufficient: thresholds fitted on the test set, features computed before the split, and fifty model variants selected on one frozen test set can all inflate a score the split did nothing wrong to protect.
 
 **Self-check.** Can you split a grouped dataset by hand, and state which groups land in test without running the code? Can you explain why reversing the input order changes nothing, and why adding a new group changes nothing for the old ones? Can you derive the binomial standard deviation for a split, and say when a realized fraction is ordinary luck and when it deserves an audit?
 

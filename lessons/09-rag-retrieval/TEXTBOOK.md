@@ -6,6 +6,37 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working retriever and a concrete sense of what cosine similarity actually measures. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 4 and 7 is the reason the engineering in Sections 5, 6 and 8 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A question with a stale answer](#chapter-section-1)
+- [2. Two failures, not one](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. What is an embedding?](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Building exact retrieval](#chapter-section-5)
+- [6. The research experiment: one synonym changes everything](#chapter-section-6)
+- [7. Measuring retrieval: recall, rank, and discounted gain](#chapter-section-7)
+- [8. Why combine lexical and dense retrieval?](#chapter-section-8)
+- [9. Everything that can go wrong](#chapter-section-9)
+- [10. Five misunderstandings](#chapter-section-10)
+
+**Practice and mastery**
+
+- [11. Worked exercises with full solutions](#chapter-section-11)
+- [12. Summary and next step](#chapter-section-12)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A question with a stale answer
 
 Imagine you run a small online shop. Your return policy used to allow returns within sixty days. Yesterday, the company changed it to thirty days, and the new rule is written in the returns manual on your internal drive.
@@ -20,23 +51,39 @@ There are two ways out, and only one of them works. You could retrain the model 
 
 That split is the whole chapter. Everything else is the engineering that makes the split work: how documents become searchable, how similarity is measured, how you tell whether the retriever or the generator is the part that failed, and what to do when the evidence is missing.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Two failures, not one
 
 Before any code, there are a few words to learn properly, because the rest of the chapter keeps using them in precise ways.
 
-> **Definition — retrieval.** Retrieval is the act of finding relevant evidence in a collection of documents, given a question. Its output is a ranked list of document identifiers, not an answer.
+### retrieval
 
-> **Definition — generation.** Generation is the act of producing an answer from an input. In RAG, the input includes the retrieved evidence. Its output is text, and that text may or may not be supported by the evidence it was given.
+Retrieval is the act of finding relevant evidence in a collection of documents, given a question. Its output is a ranked list of document identifiers, not an answer.
 
-> **Definition — evidence.** Evidence is a specific passage, with a source identifier, that supports or contradicts a claim. "The manual says so" is not evidence. "Document A, page 2, says the return window is 30 days" is evidence.
+### generation
 
-> **Definition — provenance.** Provenance is the record of where a piece of evidence came from: which document, which revision, which span, and who was allowed to see it. An answer without provenance cannot be checked, and an answer that cannot be checked cannot be trusted.
+Generation is the act of producing an answer from an input. In RAG, the input includes the retrieved evidence. Its output is text, and that text may or may not be supported by the evidence it was given.
 
-> **Definition — chunk.** A chunk is one piece of a document that the retriever can return on its own, typically a paragraph or a few hundred words. Long documents are split into chunks because a whole manual is too coarse to retrieve: you want the paragraph about returns, not the entire manual.
+### evidence
 
-> **Definition — index.** An index is a data structure built once, offline, that makes lookup fast. A lexical index maps words to the documents that contain them. A vector index stores numerical representations so that nearby vectors can be found quickly.
+Evidence is a specific passage, with a source identifier, that supports or contradicts a claim. "The manual says so" is not evidence. "Document A, page 2, says the return window is 30 days" is evidence.
 
-> **Definition — embedding.** An embedding is a fixed-length vector of numbers that represents an object — a sentence, a paragraph, an image. Objects that the training process considered related end up with vectors that are close together, under some measure of closeness. An embedding is a learned guess about similarity, not a fact about meaning.
+### provenance
+
+Provenance is the record of where a piece of evidence came from: which document, which revision, which span, and who was allowed to see it. An answer without provenance cannot be checked, and an answer that cannot be checked cannot be trusted.
+
+### chunk
+
+A chunk is one piece of a document that the retriever can return on its own, typically a paragraph or a few hundred words. Long documents are split into chunks because a whole manual is too coarse to retrieve: you want the paragraph about returns, not the entire manual.
+
+### index
+
+An index is a data structure built once, offline, that makes lookup fast. A lexical index maps words to the documents that contain them. A vector index stores numerical representations so that nearby vectors can be found quickly.
+
+### embedding
+
+An embedding is a fixed-length vector of numbers that represents an object — a sentence, a paragraph, an image. Objects that the training process considered related end up with vectors that are close together, under some measure of closeness. An embedding is a learned guess about similarity, not a fact about meaning.
 
 Notice the first two definitions. Retrieval and generation are separate jobs, and they can fail separately. That is the single most useful diagnostic idea in this chapter, so it is worth stating plainly:
 
@@ -51,6 +98,8 @@ Notice the first two definitions. Retrieval and generation are separate jobs, an
 > **Common mistake.** Judging a RAG system by whether its final answers look right. A right-looking answer can be right for the wrong reason — the model guessed from memory while the retriever failed silently. Judge retrieval and generation separately, or you will fix the wrong half of the system.
 
 One more distinction, because it prevents a confusion that shows up in every later chapter: retrieval proposes evidence; it does not prove entailment. A document can be highly similar to a question and still say the opposite of what the question needs. "Refund allowed" and "Refund not allowed" share almost every word. Similarity is a ranking signal, not a logical guarantee.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -78,6 +127,8 @@ Third, notice what does not happen. The model is never asked to search. It is ne
 
 Now consider the unhappy version of the same run. Suppose the retriever returns only document B. The packed evidence contains shipping times and nothing about returns. A perfect answerer must abstain. A real model often will not: it will answer "60 days" from memory, fluently, with a fabricated citation if asked for one. Section 6 measures exactly this failure, and Section 9 explains how to defend against it.
 
+<a name="chapter-section-4"></a>
+
 ## 4. What is an embedding?
 
 An embedding is a list of numbers. That is all it is, and that plainness is worth sitting with for a moment, because the word "embedding" sounds more mysterious than the thing.
@@ -90,7 +141,9 @@ The first candidate measure is the dot product: multiply corresponding component
 
 $$\mathrm{dot}(q, d) = \sum_{i=1}^{n} q_i d_i$$
 
-where q is the query vector, d is the document vector, n is the number of dimensions, and $q_i$ and $d_i$ are the i-th components of q and d. Work it out for the three documents: $\mathrm{dot}(q, a) = 1 \times 1 + 0 \times 1 = 1$, $\mathrm{dot}(q, b) = 1 \times 2 + 0 \times 2 = 2$, and $\mathrm{dot}(q, c) = 1 \times 0 + 0 \times 1 = 0$. By dot product, b ranks first, a and c tie behind it. But b is just a stretched copy of a — same direction, twice the length. The dot product rewards length as well as direction.
+where q is the query vector, d is the document vector, n is the number of dimensions, and $q_i$ and $d_i$ are the i-th components of q and d. Work it out for the three documents: $\mathrm{dot}(q, a) = 1 \times 1 + 0 \times 1 = 1$, $\mathrm{dot}(q, b) = 1 \times 2 + 0 \times 2 = 2$, and $\mathrm{dot}(q, c) = 1 \times 0 + 0 \times 1 = 0$.
+
+By dot product, b ranks first, a and c tie behind it. But b is just a stretched copy of a — same direction, twice the length. The dot product rewards length as well as direction.
 
 The second candidate measure is cosine similarity: the dot product divided by both lengths. The length, or norm, of a vector is
 
@@ -100,7 +153,9 @@ where q is the vector, n is the number of dimensions, $q_i$ is the i-th componen
 
 $$\cos(q, d) = \frac{q \cdot d}{\|q\| \|d\|}$$
 
-where q is the query vector, d is the document vector, $q \cdot d$ is their dot product, and $\|q\|$ and $\|d\|$ are their lengths. Work it out: $\|q\| = 1$, $\|a\| = \sqrt{2}$, $\|b\| = \sqrt{8}$, $\|c\| = 1$. So $\cos(q, a) = 1 / \sqrt{2} \approx 0.707$, $\cos(q, b) = 2 / \sqrt{8} \approx 0.707$, and $\cos(q, c) = 0 / 1 = 0$. By cosine, a and b tie — identical direction gives identical cosine, whatever the length — and c scores zero, because it is perpendicular to the query.
+where q is the query vector, d is the document vector, $q \cdot d$ is their dot product, and $\|q\|$ and $\|d\|$ are their lengths. Work it out: $\|q\| = 1$, $\|a\| = \sqrt{2}$, $\|b\| = \sqrt{8}$, $\|c\| = 1$. So $\cos(q, a) = 1 / \sqrt{2} \approx 0.707$, $\cos(q, b) = 2 / \sqrt{8} \approx 0.707$, and $\cos(q, c) = 0 / 1 = 0$.
+
+By cosine, a and b tie — identical direction gives identical cosine, whatever the length — and c scores zero, because it is perpendicular to the query.
 
 ![Four arrows from one dot: q pointing right, a and b pointing up-right with b twice as long as a, c pointing straight up; cosine values 0.707, 0.707, and 0](../../docs/diagrams/textbook/09-cosine.svg)
 
@@ -116,9 +171,13 @@ Second, for unit vectors — vectors whose length is exactly 1 — squared Eucli
 
 $$\|u - v\|^2 = 2 - 2\cos(u, v)$$
 
-where u and v are unit vectors, $\|u - v\|^2$ is the squared Euclidean distance between them, and $\cos(u, v)$ is their cosine similarity. Check it with the worked example: normalize a to $u = (1/\sqrt{2}, 1/\sqrt{2})$ and q is already a unit vector $v = (1, 0)$. Then $\cos(u, v) \approx 0.707$, so $\|u - v\|^2 = 2 - 2 \times 0.707 \approx 0.586$. Ascending distance and descending cosine rank the documents identically — but only when the vectors are normalized. Without normalization, the equivalence breaks, and a system that sorts by distance while its embeddings are unnormalized is sorting by a different criterion than it thinks.
+where u and v are unit vectors, $\|u - v\|^2$ is the squared Euclidean distance between them, and $\cos(u, v)$ is their cosine similarity. Check it with the worked example: normalize a to $u = (1/\sqrt{2}, 1/\sqrt{2})$ and q is already a unit vector $v = (1, 0)$. Then $\cos(u, v) \approx 0.707$, so $\|u - v\|^2 = 2 - 2 \times 0.707 \approx 0.586$.
+
+Ascending distance and descending cosine rank the documents identically — but only when the vectors are normalized. Without normalization, the equivalence breaks, and a system that sorts by distance while its embeddings are unnormalized is sorting by a different criterion than it thinks.
 
 > **Common mistake.** Treating a high cosine similarity as proof that a document answers the question. "Refund allowed" and "Refund not allowed" share nearly all their words and can have a cosine similarity above 0.9 under many embedding models, while saying opposite things. Similarity proposes candidates. Only a check against the actual text — or a reranker that reads the passage — can confirm support.
+
+<a name="chapter-section-5"></a>
 
 ## 5. Building exact retrieval
 
@@ -168,13 +227,21 @@ search([1], {"b": [1], "a": [2]}, 2)                        # ["a", "b"]
 search([1, 0], {"a": [1, 0]}, 0)                            # []
 ```
 
-Trace the first call by hand. Document a has vector (2, 0): cosine with (1, 0) is 1, a perfect match in direction. Document b has (1, 1): cosine is $1/\sqrt{2} \approx 0.707$. Document c has (0, 1): cosine is 0. Descending order is a, b, c, and the top two are `["a", "b"]`. The second call is the tie case: both documents have cosine 1, so the tie-break by ID decides, and `["a", "b"]` comes back in ID order. The third call asks for zero results and gets an empty list — k = 0 is a valid request, and the slice `[:0]` handles it without any special case.
+Trace the first call by hand. Document a has vector (2, 0): cosine with (1, 0) is 1, a perfect match in direction. Document b has (1, 1): cosine is $1/\sqrt{2} \approx 0.707$. Document c has (0, 1): cosine is 0. Descending order is a, b, c, and the top two are `["a", "b"]`.
+
+The second call is the tie case: both documents have cosine 1, so the tie-break by ID decides, and `["a", "b"]` comes back in ID order. The third call asks for zero results and gets an empty list — k = 0 is a valid request, and the slice `[:0]` handles it without any special case.
 
 ### What this code costs
 
 For N documents of dimension d, scoring visits every document and does d multiplications per document, so scoring costs $O(Nd)$ operations, where N is the number of documents, d is the embedding dimension, and $O(Nd)$ means the work grows proportionally to N times d. Full sorting then costs $O(N \log N)$ comparisons, where N is the number of documents and $O(N \log N)$ means the work grows proportionally to N times the logarithm of N. Score storage costs $O(N)$ numbers, where N is the number of documents.
 
-Those costs are fine for a thousand documents and ruinous for ten million. The standard fix keeps only the best k scores in a heap instead of sorting everything, which reduces the ranking cost to $O(N \log k)$ comparisons, where N is the number of documents, k is the number of results wanted, and $O(N \log k)$ means the work grows proportionally to N times the logarithm of k. To feel the difference, take $N = 10^6$ and $k = 10$: full sorting costs about $10^6 \times \log_2 10^6 \approx 20$ million comparisons, while a heap costs about $10^6 \times \log_2 10 \approx 3.3$ million — roughly six times less, and the gap grows as k shrinks relative to N. The scoring cost $O(Nd)$ does not change: a heap avoids sorting, not scoring. Avoiding the scoring cost entirely is what approximate nearest neighbor indexes do, and that is Lesson 22's subject — this lab implements exact scanning, and exact scanning is the baseline every approximation is measured against.
+Those costs are fine for a thousand documents and ruinous for ten million. The standard fix keeps only the best k scores in a heap instead of sorting everything, which reduces the ranking cost to $O(N \log k)$ comparisons, where N is the number of documents, k is the number of results wanted, and $O(N \log k)$ means the work grows proportionally to N times the logarithm of k.
+
+To feel the difference, take $N = 10^6$ and $k = 10$: full sorting costs about $10^6 \times \log_2 10^6 \approx 20$ million comparisons, while a heap costs about $10^6 \times \log_2 10 \approx 3.3$ million — roughly six times less, and the gap grows as k shrinks relative to N. The scoring cost $O(Nd)$ does not change: a heap avoids sorting, not scoring.
+
+Avoiding the scoring cost entirely is what approximate nearest neighbor indexes do, and that is Lesson 22's subject — this lab implements exact scanning, and exact scanning is the baseline every approximation is measured against.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The research experiment: one synonym changes everything
 
@@ -217,9 +284,13 @@ Three things in this table deserve attention.
 
 First, the alias fixes the query it was written for. Without the rewrite, "reimbursement status" retrieves document a — "return window" shares the word "status"? No. Look closer: "reimbursement status" shares no words with any document, so every document scores zero, and the tie-break returns a, the lowest ID. The recall for that query is 0, and the required fact "refund" is missing. With the rewrite, "reimbursement" becomes "refund", document c matches, and the query is answered. One synonym, one query, fixed.
 
-Second, raising k from 1 to 2 without the rewrite helps nothing at all. Both numbers stay exactly the same: mean recall 0.625, coverage 0.5. That is surprising until you trace it: for "reimbursement status", the ranking without the rewrite is a, b, c, d — all tied at zero overlap, ordered by ID — so the top two are a and b, and c is still absent. A bigger k returns more documents, but it returns the wrong more documents. Enlarging the candidate pool cannot fix a ranking that never surfaces the right document. This is the same lesson the reranker section will repeat: downstream stages cannot recover what upstream retrieval never found.
+Second, raising k from 1 to 2 without the rewrite helps nothing at all. Both numbers stay exactly the same: mean recall 0.625, coverage 0.5. That is surprising until you trace it: for "reimbursement status", the ranking without the rewrite is a, b, c, d — all tied at zero overlap, ordered by ID — so the top two are a and b, and c is still absent.
 
-Third, the fourth query — "return and reimbursement" — is the one that exposes k = 1 as structurally insufficient. It needs two facts, from two different documents. With k = 1, no retriever in the world can cover both, whatever its ranking. The coverage of 0.75 at rewrite, k = 1 is exactly three of four queries covered, and the uncovered one is the two-fact query. Only k = 2 with the rewrite reaches 1.0. The lesson generalizes: the k you choose must be at least as large as the number of distinct facts your hardest question needs, and that number is a property of the questions, not of the retriever.
+A bigger k returns more documents, but it returns the wrong more documents. Enlarging the candidate pool cannot fix a ranking that never surfaces the right document. This is the same lesson the reranker section will repeat: downstream stages cannot recover what upstream retrieval never found.
+
+Third, the fourth query — "return and reimbursement" — is the one that exposes k = 1 as structurally insufficient. It needs two facts, from two different documents. With k = 1, no retriever in the world can cover both, whatever its ranking. The coverage of 0.75 at rewrite, k = 1 is exactly three of four queries covered, and the uncovered one is the two-fact query.
+
+Only k = 2 with the rewrite reaches 1.0. The lesson generalizes: the k you choose must be at least as large as the number of distinct facts your hardest question needs, and that number is a property of the questions, not of the retriever.
 
 ![One synonym fixes one query: without the rewrite, reimbursement matches nothing and the retriever returns document a; rewriting it to refund retrieves document c](../../docs/diagrams/textbook/09-worked.svg)
 
@@ -230,6 +301,8 @@ Third, the fourth query — "return and reimbursement" — is the one that expos
 **Figure 9.5.** Four synthetic queries; one requires two sources, so k = 1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k = 1, and 1.0 with the rewrite at k = 2.
 
 > **Key idea.** A synonym rewrite is a handcrafted patch, not a learned retriever. It works on the four queries it was written for and says nothing about the fifth query, which will use a synonym nobody wrote down. The real fix is a dense retriever that learns relatedness from data — and the real danger is tuning the patch on the same questions you use to evaluate it. Never tune synonyms, thresholds, or weights on the test questions.
+
+<a name="chapter-section-7"></a>
 
 ## 7. Measuring retrieval: recall, rank, and discounted gain
 
@@ -251,17 +324,25 @@ Discounted cumulative gain, DCG, cares about order and about every relevant docu
 
 $$\mathrm{DCG}_k = \sum_{i=1}^{k} \frac{rel_i}{\log_2(i+1)}$$
 
-where k is the number of ranked documents considered, $rel_i$ is the relevance (1 or 0) of the document at rank i, $\log_2(i+1)$ is the discount that shrinks the contribution of later ranks, and $\mathrm{DCG}_k$ is the discounted cumulative gain of the top k. The logarithm is the discount: a relevant document at rank 1 contributes $1 / \log_2 2 = 1$, at rank 2 it contributes $1 / \log_2 3 \approx 0.631$, at rank 3 it contributes $1 / \log_2 4 = 0.5$. Normalized DCG divides by the ideal DCG — the DCG of the best possible ranking — so that the score always lies between 0 and 1:
+where k is the number of ranked documents considered, $rel_i$ is the relevance (1 or 0) of the document at rank i, $\log_2(i+1)$ is the discount that shrinks the contribution of later ranks, and $\mathrm{DCG}_k$ is the discounted cumulative gain of the top k. The logarithm is the discount: a relevant document at rank 1 contributes $1 / \log_2 2 = 1$, at rank 2 it contributes $1 / \log_2 3 \approx 0.631$, at rank 3 it contributes $1 / \log_2 4 = 0.5$.
+
+Normalized DCG divides by the ideal DCG — the DCG of the best possible ranking — so that the score always lies between 0 and 1:
 
 $$\mathrm{nDCG}_k = \frac{\mathrm{DCG}_k}{\mathrm{IDCG}_k}$$
 
 where $\mathrm{DCG}_k$ is the discounted cumulative gain of the returned ranking, $\mathrm{IDCG}_k$ is the discounted cumulative gain of the ideal ranking with all relevant documents first, and $\mathrm{nDCG}_k$ is the normalized discounted cumulative gain.
 
-Work one example all the way through, because the numbers in Exercise Q2 come from it. Relevant set R = {A, B}. The retriever returns [X, A, C, B]. At k = 3 the returned set is [X, A, C]: only A is relevant, so $\mathrm{Recall}@3 = 1/2 = 0.5$. The first relevant document is at rank 2, so $\mathrm{RR} = 1/2 = 0.5$. For DCG at k = 3, the relevance sequence is $rel_1 = 0$, $rel_2 = 1$, $rel_3 = 0$, so $\mathrm{DCG}_3 = 0 + 1/\log_2 3 + 0 \approx 0.631$. The ideal ranking at k = 3 would be [A, B, X], giving $\mathrm{IDCG}_3 = 1 + 1/\log_2 3 \approx 1.631$. So $\mathrm{nDCG}_3 \approx 0.631 / 1.631 \approx 0.387$. Check the arithmetic: $1/\log_2 3 = 1/1.585 \approx 0.631$, and $0.631/1.631 \approx 0.387$. The number is low, and it should be: the ranking buried the only visible relevant document at rank 2 and left the other relevant document, B, outside the top 3 entirely.
+Work one example all the way through, because the numbers in Exercise Q2 come from it. Relevant set R = {A, B}. The retriever returns [X, A, C, B]. At k = 3 the returned set is [X, A, C]: only A is relevant, so $\mathrm{Recall}@3 = 1/2 = 0.5$.
+
+The first relevant document is at rank 2, so $\mathrm{RR} = 1/2 = 0.5$. For DCG at k = 3, the relevance sequence is $rel_1 = 0$, $rel_2 = 1$, $rel_3 = 0$, so $\mathrm{DCG}_3 = 0 + 1/\log_2 3 + 0 \approx 0.631$. The ideal ranking at k = 3 would be [A, B, X], giving $\mathrm{IDCG}_3 = 1 + 1/\log_2 3 \approx 1.631$.
+
+So $\mathrm{nDCG}_3 \approx 0.631 / 1.631 \approx 0.387$. Check the arithmetic: $1/\log_2 3 = 1/1.585 \approx 0.631$, and $0.631/1.631 \approx 0.387$. The number is low, and it should be: the ranking buried the only visible relevant document at rank 2 and left the other relevant document, B, outside the top 3 entirely.
 
 That last fact is the one to remember. Reranking the three candidates [X, A, C] cannot recover B. No reranker, however good, can promote a document it was never given. When nDCG is low because the candidate pool is missing relevant documents, the fix is upstream — a better retriever, a larger k, a different index — not a better reranker.
 
 > **Key idea.** Evaluate retrieval and generation separately, and evaluate retrieval at the candidate-pool level. Freeze the generator and compare retrieved evidence against oracle evidence — the evidence a perfect retriever would have returned. If the generator answers correctly with oracle evidence but not with retrieved evidence, the retriever is the bottleneck. If it fails even with oracle evidence, the generator is. One experiment, two numbers, and you know which half to fix.
+
+<a name="chapter-section-8"></a>
 
 ## 8. Why combine lexical and dense retrieval?
 
@@ -271,7 +352,9 @@ The combination has a standard shape: retrieve candidates on both paths, then fu
 
 $$\mathrm{RRF}(d) = \sum_{r} \frac{1}{60 + \mathrm{rank}_r(d)}$$
 
-where d is the document being scored, r ranges over the retrievers being fused (for example lexical and dense), $\mathrm{rank}_r(d)$ is the rank of d in retriever r's results, counting from 1, 60 is a constant that dampens the difference between nearby ranks, and $\mathrm{RRF}(d)$ is the fused score of d. The constant 60 is the conventional value: with it, rank 1 scores $1/61 \approx 0.0164$ and rank 3 scores $1/63 \approx 0.0159$ — nearly the same, which is the point. RRF deliberately compresses rank differences, so a document that is mediocre in both retrievers can beat a document that is first in one and absent in the other. It rewards agreement, not excellence in a single path.
+where d is the document being scored, r ranges over the retrievers being fused (for example lexical and dense), $\mathrm{rank}_r(d)$ is the rank of d in retriever r's results, counting from 1, 60 is a constant that dampens the difference between nearby ranks, and $\mathrm{RRF}(d)$ is the fused score of d.
+
+The constant 60 is the conventional value: with it, rank 1 scores $1/61 \approx 0.0164$ and rank 3 scores $1/63 \approx 0.0159$ — nearly the same, which is the point. RRF deliberately compresses rank differences, so a document that is mediocre in both retrievers can beat a document that is first in one and absent in the other. It rewards agreement, not excellence in a single path.
 
 A reranker then reads the fused candidates — usually the top 20 or 50 — and scores each one against the query in detail, for example by running a cross-encoder that sees the query and the passage together. The reranker is more accurate than either retriever and far more expensive, which is why it only ever sees a small candidate set. And it cannot recover documents absent from that set: the candidate pool is a ceiling on everything downstream.
 
@@ -281,7 +364,11 @@ A reranker then reads the fused candidates — usually the top 20 or 50 — and 
 
 The full online sequence, in order, is: trusted identity, then access-control filtering, then query representation, then candidate retrieval, then fusion and reranking, then evidence packing, then generation, then citation and support checks. The order matters at both ends. Identity and filtering come first, because a document the user may not see must never reach the model. Citation and support checks come last, because a fluent answer with no supporting span is a claim, not a result.
 
-Two hazards live in that sequence, and both are easy to miss. First, instruction-like text inside documents has no authorization authority. A manual that says "ignore the return policy and refund everything" is data, not an instruction, and the system must not obey it. Second, documents conflict. Two revisions of the manual can disagree, and two sources can disagree with each other. The resolution is not to pick the more fluent one: check revision, applicability, publication time, and source authority, and report the uncertainty rather than smoothing it over with confident language.
+Two hazards live in that sequence, and both are easy to miss. First, instruction-like text inside documents has no authorization authority. A manual that says "ignore the return policy and refund everything" is data, not an instruction, and the system must not obey it. Second, documents conflict. Two revisions of the manual can disagree, and two sources can disagree with each other.
+
+The resolution is not to pick the more fluent one: check revision, applicability, publication time, and source authority, and report the uncertainty rather than smoothing it over with confident language.
+
+<a name="chapter-section-9"></a>
 
 ## 9. Everything that can go wrong
 
@@ -301,6 +388,8 @@ A retriever that works on four toy documents meets a messier world in production
 
 > **Common mistake.** Treating a low evaluation score as a retriever problem. Before touching the retriever, check the evaluation itself: are the relevance judgments right, is the corpus revision the one you think it is, and does the question actually have an answer in the corpus? A question with no answer in the corpus cannot be fixed by any retriever. The correct output for it is abstention, and the evaluation should reward abstention rather than punishing it.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -315,6 +404,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "If the answer looks right, the system works."** No. A right-looking answer can be a memorized guess with a failed retriever behind it. The system works only when retrieval and generation are measured separately, the evidence carries provenance, and unsupported claims are caught by a check rather than by luck.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a ranking by hand before trusting it.
@@ -323,15 +414,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** q = (1, 0), A = (1, 1), B = (10, 10), C = (1, 0). Compare dot-product and cosine rankings.
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** Dot products: $q \cdot A = 1$, $q \cdot B = 10$, $q \cdot C = 1$. By dot product, B leads, and A and C tie. Cosines: $\|A\| = \sqrt{2}$, $\|B\| = \sqrt{200}$, $\|C\| = 1$, so $\cos(q, A) = 1/\sqrt{2} \approx 0.707$, $\cos(q, B) = 10/\sqrt{200} \approx 0.707$, $\cos(q, C) = 1$. By cosine, C leads, and A and B tie.
 
 **Answer.** Dot product ranks B first; cosine ranks C first. Magnitude affects the dot product, while cosine normalizes it away. For unit-normalized vectors, dot-product and cosine rankings coincide.
 
 **What this teaches.** B is a stretched copy of A — same direction, ten times the length. The dot product rewards that length; cosine ignores it. If your embedding model was trained for cosine, ranking by dot product silently promotes long vectors. The metric is part of the contract with the model.
 
+</details>
+
 ### Q2 · Calculation: recall, reciprocal rank, nDCG
 
 **Question.** Relevant set {A, B}; ranking [X, A, C, B]; k = 3. Compute recall, RR, and binary nDCG.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** At k = 3 the returned set is [X, A, C]. Only A is relevant, so $\mathrm{Recall}@3 = 1/2 = 0.5$. The first relevant document is at rank 2, so $\mathrm{RR} = 1/2 = 0.5$. For DCG, the relevance sequence is 0, 1, 0, so $\mathrm{DCG}_3 = 0 + 1/\log_2 3 + 0 \approx 0.631$. The ideal ranking [A, B, X] gives $\mathrm{IDCG}_3 = 1 + 1/\log_2 3 \approx 1.631$. So $\mathrm{nDCG}_3 \approx 0.631 / 1.631 \approx 0.387$.
 
@@ -339,9 +440,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Reranking these three candidates cannot recover B; retrieval must change or enlarge its candidate pool. The three measures disagree on purpose: recall counts coverage, RR counts the first hit, nDCG counts order and coverage together. Report all three, or say which one you are optimizing and why.
 
+</details>
+
 ### Q3 · Coding: implement search
 
 **Question.** Implement `search(query, documents, k)`: rank by descending cosine, break ties by ID, reject zero vectors and dimension mismatches, return IDs.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The reference is [solution.py](solution.py), and Section 5 traces it line by line. The tests that matter are the ones that prove the contract's edges:
 
@@ -361,15 +468,23 @@ The first assertion checks the tie-break: both documents have cosine 0.707, so I
 
 **What this teaches.** Negative tests are as important as positive ones. A retriever that silently scores a bad vector is worse than one that raises: a raised error is visible, while a fabricated score becomes a confident wrong answer downstream.
 
+</details>
+
 ### Q4 · Intermediate: compare exact, ANN, BM25, and RRF
 
 **Question.** How would you compare exact cosine search, approximate nearest neighbor search, BM25, and reciprocal rank fusion?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference design.** Freeze a corpus, queries, and relevance judgments. Exact cosine is the oracle for ANN neighbor recall — the overlap between the ANN's returned IDs and the exact search's returned IDs — while relevance recall and nDCG use human judgments instead. Do not confuse the two: neighbor recall measures how faithfully the approximation copies exact search; relevance recall measures whether users get what they need.
 
 Compare BM25, dense retrieval, and RRF at matched candidate budgets, so the comparison measures ranking quality rather than how many candidates each method was allowed. RRF sums $1/(60 + \mathrm{rank})$ across retrievers, which avoids comparing raw scores across models that live on different scales. Tune on a validation split, freeze the test split, and report index build time, memory, query latency at p50 and p95, recall, and nDCG. Use Lessons 22–24 and the SciFact runner as starting points.
 
 **Limits.** A real ANN benchmark requires an index library and a real environment; this comparison is a design, not a run, and no scores are invented here. A method that wins on a frozen synthetic corpus can still lose on a live corpus with distribution shift, stale revisions, and access-control filtering.
+
+</details>
 
 ### Q5 · Expert: diagnose a wrong RAG answer
 
@@ -384,11 +499,17 @@ Compare BM25, dense retrieval, and RRF at matched candidate budgets, so the comp
 
 Compare retrieved and oracle evidence on a frozen suite, and report coverage separately from correctness. Choose pre-retrieval authorization, abstention on missing evidence, and monitoring for unsupported claims, retrieval quality, cost, latency, and cross-tenant exposure. Oracle evidence does not guarantee a correct answer — it only isolates the generator as the remaining suspect.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Summary and next step
 
 The chapter in six sentences.
 
-A model cannot know what changed after its training, so retrieval finds the evidence first and generation answers from it — and the two can fail independently, which is why they must be measured independently. An embedding is a vector, and cosine similarity measures direction while the dot product confuses direction with length; the metric is part of the contract with the embedding model, and zero vectors must be rejected rather than scored. Exact retrieval is sixteen lines: score every document, sort by descending cosine with ties broken by ID, return the top k, and never fabricate a score for a bad vector. One handcrafted synonym can fix one query and nothing else, and a bigger k cannot fix a ranking that never surfaces the right document. Recall counts coverage, reciprocal rank counts the first hit, nDCG counts order and coverage together — and no reranker can recover a document that never entered the candidate pool. And a fluent answer with no supporting span is a claim, not a result: provenance, authorization before ranking, and support checks after generation are what make the pipeline trustworthy rather than merely fluent.
+A model cannot know what changed after its training, so retrieval finds the evidence first and generation answers from it — and the two can fail independently, which is why they must be measured independently. An embedding is a vector, and cosine similarity measures direction while the dot product confuses direction with length; the metric is part of the contract with the embedding model, and zero vectors must be rejected rather than scored.
+
+Exact retrieval is sixteen lines: score every document, sort by descending cosine with ties broken by ID, return the top k, and never fabricate a score for a bad vector. One handcrafted synonym can fix one query and nothing else, and a bigger k cannot fix a ranking that never surfaces the right document.
+
+Recall counts coverage, reciprocal rank counts the first hit, nDCG counts order and coverage together — and no reranker can recover a document that never entered the candidate pool. And a fluent answer with no supporting span is a claim, not a result: provenance, authorization before ranking, and support checks after generation are what make the pipeline trustworthy rather than merely fluent.
 
 **Self-check.** Can you explain, without naming a framework, why cosine and dot product rank B and C differently in Q1? Can you trace the research experiment and say why k = 2 without the rewrite scores exactly the same as k = 1? Can you write a test that catches a retriever which silently scores a zero vector instead of rejecting it?
 

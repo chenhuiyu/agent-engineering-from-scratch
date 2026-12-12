@@ -4,13 +4,49 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–02, especially Python data structures; Lesson 53 (beam search) helps but is not required
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a shortest path by hand and in code, and you will know exactly which line of the code protects optimality. Second pass: Sections 5–9, then change one variable at a time — the heuristic, the edge weights, the graph — and watch optimality survive or break. The mathematics in Section 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the proof will feel earned rather than imposed.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a shortest path by hand and in code, and you will know exactly which line of the code protects optimality. Second pass: Sections 5–9, then change one variable at a time — the heuristic, the edge weights, the graph — and watch optimality survive or break.
+
+The mathematics in Section 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the proof will feel earned rather than imposed.
+
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A courier who guesses well](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the search](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: how much work does the guess save?](#chapter-section-6)
+- [7. From code to a proof sketch](#chapter-section-7)
+- [8. The mathematics of optimality](#chapter-section-8)
+- [9. The cost of remembering the path](#chapter-section-9)
+- [10. A*, Dijkstra, greedy, breadth-first](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
 
 ## 1. A courier who guesses well
 
 Imagine a courier crossing a city to deliver one parcel. She has a map, the streets have known travel times, and she wants the fastest route. One way to find it is to explore outward from the start in all directions, always extending the shortest known partial route first. That works, and it is called Dijkstra's algorithm.
 
-Now give the courier one more piece of information: a guess of how far each street corner is from the destination. The guess does not have to be exact. The straight-line distance is a good one — no road route can be shorter than the straight line, so the guess never overestimates. With that guess, the courier can rank corners by "time already spent plus guessed time remaining" and always explore the most promising corner first. Streets heading away from the destination get low priority, because their guessed remaining time is large. The search leans toward the goal instead of spreading in a circle.
+Now give the courier one more piece of information: a guess of how far each street corner is from the destination. The guess does not have to be exact. The straight-line distance is a good one — no road route can be shorter than the straight line, so the guess never overestimates.
+
+With that guess, the courier can rank corners by "time already spent plus guessed time remaining" and always explore the most promising corner first. Streets heading away from the destination get low priority, because their guessed remaining time is large. The search leans toward the goal instead of spreading in a circle.
 
 That is A*. It is Dijkstra's algorithm plus a guess, and the guess changes everything about how much work the search does — while changing nothing about the answer, provided the guess never overestimates. The whole chapter is about that proviso: what "never overestimates" means, why it guarantees the shortest path, what happens when it fails, and how much work the guess actually saves.
 
@@ -18,28 +54,46 @@ That is A*. It is Dijkstra's algorithm plus a guess, and the guess changes every
 
 The same idea shows up wherever an agent plans: choosing the next tool call, ordering subgoals, searching a state space. Whenever the search space is too big to explore blindly, a good guess focuses it — and whenever the guess is dishonest, the answer is wrong in a way that looks confident.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any formula, there are five ideas. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and the priority queue will look like magic.
 
-> **Definition — graph.** A graph is a set of nodes joined by directed edges, where each edge carries a nonnegative weight. Here a node is a place or a state, an edge is one move from one node to another, and the weight is the cost of that move. The graph in this chapter is a dictionary: each node maps to a list of pairs, where each pair is a neighbor and the cost of moving to it.
+### graph
 
-> **Definition — path cost.** The path cost, written $g(n)$, is the total weight of the cheapest path found so far from the start node to node $n$. Here $g$ stands for the cost already paid, $n$ is the node, and $g(n)$ is a number, not a guess. It only ever decreases as the search finds cheaper ways to reach $n$.
+A graph is a set of nodes joined by directed edges, where each edge carries a nonnegative weight. Here a node is a place or a state, an edge is one move from one node to another, and the weight is the cost of that move. The graph in this chapter is a dictionary: each node maps to a list of pairs, where each pair is a neighbor and the cost of moving to it.
 
-> **Definition — heuristic.** A heuristic, written $h(n)$, is an estimate of the remaining cost from node $n$ to the goal. Here $h$ stands for the guess, $n$ is the node, and $h(n)$ is a number that may be wrong. The only heuristic this chapter trusts is one that never overestimates: $h(n) \leq h^*(n)$, where $h^*(n)$ is the true cheapest remaining cost from $n$ to the goal. A heuristic with that property is called admissible.
+### path cost
 
-> **Definition — priority.** The priority, written $f(n)$, is the sum $f(n) = g(n) + h(n)$. Here $f$ stands for the estimated total cost of the best route that passes through $n$, $g(n)$ is the cost already paid to reach $n$, and $h(n)$ is the guessed cost still to pay. The search always expands the node with the smallest $f$, because that node is the most promising complete route known so far.
+The path cost, written $g(n)$, is the total weight of the cheapest path found so far from the start node to node $n$. Here $g$ stands for the cost already paid, $n$ is the node, and $g(n)$ is a number, not a guess. It only ever decreases as the search finds cheaper ways to reach $n$.
 
-> **Definition — open list.** The open list is a priority queue of nodes waiting to be expanded, ordered by $f$. Here "open" means discovered but not yet expanded, and the queue always hands out the smallest- $f$ node next. This chapter implements it with a heap, and the heap may hold stale entries — old, worse records for a node that has since been reached more cheaply — which the search must recognize and skip.
+### heuristic
+
+A heuristic, written $h(n)$, is an estimate of the remaining cost from node $n$ to the goal. Here $h$ stands for the guess, $n$ is the node, and $h(n)$ is a number that may be wrong. The only heuristic this chapter trusts is one that never overestimates: $h(n) \leq h^*(n)$, where $h^*(n)$ is the true cheapest remaining cost from $n$ to the goal. A heuristic with that property is called admissible.
+
+### priority
+
+The priority, written $f(n)$, is the sum $f(n) = g(n) + h(n)$. Here $f$ stands for the estimated total cost of the best route that passes through $n$, $g(n)$ is the cost already paid to reach $n$, and $h(n)$ is the guessed cost still to pay. The search always expands the node with the smallest $f$, because that node is the most promising complete route known so far.
+
+### open list
+
+The open list is a priority queue of nodes waiting to be expanded, ordered by $f$. Here "open" means discovered but not yet expanded, and the queue always hands out the smallest- $f$ node next. This chapter implements it with a heap, and the heap may hold stale entries — old, worse records for a node that has since been reached more cheaply — which the search must recognize and skip.
 
 Notice what is missing from these definitions. There is no mention of grids, maps, or robots. That is deliberate. A* is a search idea, not a geography idea. The nodes could be street corners, tool-call states, or positions in a puzzle. The definitions work for all of them, and the lab uses an abstract four-node graph so that nothing distracts from the numbers.
 
 ![Courier at a crossroads: Dijkstra loops in a circle, A* leans toward the flag, signpost reads f = g + h](../../docs/diagrams/textbook/77-courier-crossroads.svg)
 **Figure 77.1.** Dijkstra spreads in a circle; A* leans toward the goal because f = g + h ranks the most promising route first.
 
+<a name="chapter-section-3"></a>
+
 ## 3. One complete run, step by step
 
-Let us trace the lab graph by hand. The graph has four nodes, and the edges are: S to A costs 4, S to B costs 1, B to A costs 1, A to G costs 1. The heuristic is $h(B) = 2$ and $h(A) = 1$, with $h(S) = 0$ and $h(G) = 0$ by default. The start is S and the goal is G. Before trusting the trace, check the heuristic: the true remaining costs are $h^*(S) = 3$, $h^*(B) = 2$, $h^*(A) = 1$, $h^*(G) = 0$. Every heuristic value is less than or equal to the true cost, so this heuristic is admissible. The cheapest route is S to B to A to G, with total cost $1 + 1 + 1 = 3$.
+Let us trace the lab graph by hand. The graph has four nodes, and the edges are: S to A costs 4, S to B costs 1, B to A costs 1, A to G costs 1. The heuristic is $h(B) = 2$ and $h(A) = 1$, with $h(S) = 0$ and $h(G) = 0$ by default.
+
+The start is S and the goal is G. Before trusting the trace, check the heuristic: the true remaining costs are $h^*(S) = 3$, $h^*(B) = 2$, $h^*(A) = 1$, $h^*(G) = 0$. Every heuristic value is less than or equal to the true cost, so this heuristic is admissible.
+
+The cheapest route is S to B to A to G, with total cost $1 + 1 + 1 = 3$.
 
 Walk through the search slowly, because every later section refers back to this trace.
 
@@ -68,6 +122,8 @@ Third, **the goal is returned when it is popped, not when it is first pushed**. 
 
 ![Four nodes S, B, A, G with edge costs and a heap topped by B f=3; an orange arrow traces S to B to A to G](../../docs/diagrams/textbook/77-trace-heap.svg)
 **Figure 77.2.** The heap hands out B first (f = 3); the cheaper route through B reaches A with g = 2, and the goal pops with cost 3.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the search
 
@@ -112,7 +168,9 @@ The main loop pops the smallest- $f$ entry: `_, _, g, path = heapq.heappop(heap)
 
 Then the goal test: `if u == goal: return g, path`. This is the pop rule from Section 3, and its position matters. It comes after the stale check, so a stale goal entry can never cause a wrong return, and it comes before expansion, so the search stops the moment the cheapest goal entry surfaces. The returned $g$ is the optimal cost, by the proof in Section 8.
 
-Expansion is the last block. For each neighbor $v$ with edge weight $w$, the candidate cost is `n = g + w`. The condition `if n < best.get(v, math.inf)` accepts the candidate only when it improves on the best known cost for $v$ — strictly less, so equal-cost re-routes do not churn the heap. On improvement, `best[v] = n` records the new best, and the new entry is pushed with priority $n + h(v)$. Nodes never seen before have no entry in `best`, so `best.get(v, math.inf)` returns infinity and any finite candidate is accepted.
+Expansion is the last block. For each neighbor $v$ with edge weight $w$, the candidate cost is `n = g + w`. The condition `if n < best.get(v, math.inf)` accepts the candidate only when it improves on the best known cost for $v$ — strictly less, so equal-cost re-routes do not churn the heap.
+
+On improvement, `best[v] = n` records the new best, and the new entry is pushed with priority $n + h(v)$. Nodes never seen before have no entry in `best`, so `best.get(v, math.inf)` returns infinity and any finite candidate is accepted.
 
 If the heap empties without the goal ever popping, the function returns `None`. That is an honest answer: the goal is unreachable from the start in this graph. It is not an error, and it is not a zero. Code that confuses "no path" with "zero-cost path" will silently invent routes that do not exist.
 
@@ -128,7 +186,9 @@ assert astar({}, "S", "G", {}) is None
 assert astar(graph, "S", "S", {"S": 0}) == (0, ("S",))
 ```
 
-The second assertion is worth pausing on. With an empty heuristic dictionary, every $h$ defaults to 0, and A* becomes Dijkstra's algorithm: same answer, same 4 pops on this small graph, but different $f$ values — 0, 1, 2, 3 instead of 0, 3, 3, 3. The heuristic changes the order of exploration, not the answer, when it is admissible. The third assertion checks the unreachable case, and the fourth the trivial case: start equals goal, cost 0, path with one node. Run them with `python scripts/check.py 77-a-star --exercise` after implementing [exercise.py](exercise.py).
+The second assertion is worth pausing on. With an empty heuristic dictionary, every $h$ defaults to 0, and A* becomes Dijkstra's algorithm: same answer, same 4 pops on this small graph, but different $f$ values — 0, 1, 2, 3 instead of 0, 3, 3, 3. The heuristic changes the order of exploration, not the answer, when it is admissible.
+
+The third assertion checks the unreachable case, and the fourth the trivial case: start equals goal, cost 0, path with one node. Run them with `python scripts/check.py 77-a-star --exercise` after implementing [exercise.py](exercise.py).
 
 ### What this code is not
 
@@ -136,6 +196,8 @@ This is not a grid pathfinder with graphics. There is no map, no visualization, 
 
 That spareness is the point. When you later use A* inside an agent — to order tool calls, to plan subgoal sequences, to search a state space — it will be this same loop with a bigger graph and a learned heuristic. Each of those additions will be easier to judge because you have already seen the twelve lines underneath. The heuristic changes. The loop does not.
 
+
+<a name="chapter-section-5"></a>
 
 ## 5. Everything that can go wrong
 
@@ -153,7 +215,11 @@ A search that only works when everything goes right is a demo. The interesting p
 assert astar(graph, "S", "G", {"B": 10, "A": 1}) == (5, ("S", "A", "G"))
 ```
 
-The search returns cost 5 along S, A, G, while the true optimum is 3 along S, B, A, G. Trace it: S pops with $f = 0$ and pushes A with $f = 4 + 1 = 5$ and B with $f = 1 + 10 = 11$. A pops next with $f = 5$, pushes G with $f = 5 + 0 = 5$. G pops with $f = 5$ and the search returns — B, with its inflated $f = 11$, is never expanded at all. The overestimate did not just slow the search down. It hid the entire good branch behind a large number, and the search confidently returned the expensive route. The optimality gap is $5 - 3 = 2$, and the returned cost is about 1.67 times the optimum, since $5 / 3 \approx 1.67$.
+The search returns cost 5 along S, A, G, while the true optimum is 3 along S, B, A, G. Trace it: S pops with $f = 0$ and pushes A with $f = 4 + 1 = 5$ and B with $f = 1 + 10 = 11$. A pops next with $f = 5$, pushes G with $f = 5 + 0 = 5$.
+
+G pops with $f = 5$ and the search returns — B, with its inflated $f = 11$, is never expanded at all. The overestimate did not just slow the search down. It hid the entire good branch behind a large number, and the search confidently returned the expensive route.
+
+The optimality gap is $5 - 3 = 2$, and the returned cost is about 1.67 times the optimum, since $5 / 3 \approx 1.67$.
 
 Here is the subtlety that makes this failure mode worth a whole section. An overestimate does not always break optimality. Run the same graph with $h(A) = 10$ instead, overestimating the true remaining cost 1 by a factor of ten:
 
@@ -161,18 +227,24 @@ Here is the subtlety that makes this failure mode worth a whole section. An over
 assert astar(graph, "S", "G", {"B": 2, "A": 10}) == (3, ("S", "B", "A", "G"))
 ```
 
-The answer is still optimal. B pops with $f = 3$ and pushes A with $g = 2$ and $f = 2 + 10 = 12$. A pops with $f = 12$ — a large number, but still the smallest in the heap — expands, and pushes G with $f = 3$. G pops and returns cost 3. The overestimate delayed A's expansion but could not change A's $g$, and the goal's $f$ was still the smallest when it mattered. So "inadmissible" and "wrong answer" are different claims. An inadmissible heuristic *can* return a wrong answer, and sometimes it does not. That is exactly why it is dangerous: it fails intermittently, on some graphs and not others, and a test suite that only covers the lucky graphs will certify a broken heuristic.
+The answer is still optimal. B pops with $f = 3$ and pushes A with $g = 2$ and $f = 2 + 10 = 12$. A pops with $f = 12$ — a large number, but still the smallest in the heap — expands, and pushes G with $f = 3$.
+
+G pops and returns cost 3. The overestimate delayed A's expansion but could not change A's $g$, and the goal's $f$ was still the smallest when it mattered. So "inadmissible" and "wrong answer" are different claims. An inadmissible heuristic *can* return a wrong answer, and sometimes it does not. That is exactly why it is dangerous: it fails intermittently, on some graphs and not others, and a test suite that only covers the lucky graphs will certify a broken heuristic.
 
 > **Common mistake.** Testing a heuristic on one graph and declaring it admissible. Admissibility is a claim about every node in every graph the search will ever see: $h(n) \leq h^*(n)$ for all $n$. One passing test proves nothing about the next graph. Prove the bound from the structure of the problem — for example, a straight-line distance can never exceed a road distance — or do not claim it at all.
 
 ![Nodes S, B, A, G with B crossed out in red and a price tag h(B) = 10; a red arrow takes the long way S to A to G, cost 5, wrong answer](../../docs/diagrams/textbook/77-overestimate.svg)
 **Figure 77.3.** With h(B) = 10, B is never expanded, so the search returns the cost-5 route S, A, G instead of the cost-3 optimum.
 
+<a name="chapter-section-6"></a>
+
 ## 6. The hard question: how much work does the guess save?
 
 So far the heuristic has been a correctness device: admissible means optimal, overestimating means possibly wrong. But the heuristic also has a second job, which is saving work. The natural question is how much work it actually saves — and the honest answer is that it depends on the graph, in a way that is easy to get wrong.
 
-Run one experiment with three settings on two graphs. The first graph is a decoy: S connects to A with cost 1 and to B with cost 1; A connects to G with cost 100 and B connects to G with cost 1. The heuristic is $h(A) = 90$, which is admissible because the true remaining cost from A is 100, and $h(B) = 1$, which is exact. The second graph is the lab graph from Section 3. Count heap pops, including the final goal pop, for A* with the admissible heuristic and for Dijkstra's algorithm, which is A* with $h = 0$ everywhere.
+Run one experiment with three settings on two graphs. The first graph is a decoy: S connects to A with cost 1 and to B with cost 1; A connects to G with cost 100 and B connects to G with cost 1. The heuristic is $h(A) = 90$, which is admissible because the true remaining cost from A is 100, and $h(B) = 1$, which is exact.
+
+The second graph is the lab graph from Section 3. Count heap pops, including the final goal pop, for A* with the admissible heuristic and for Dijkstra's algorithm, which is A* with $h = 0$ everywhere.
 
 | Graph | A* pops | Dijkstra pops | Answer |
 |---|---|---|---|
@@ -183,11 +255,17 @@ On the decoy graph, the heuristic earns its keep. A* pops S, then B with $f = 1 
 
 On the lab graph, the heuristic saves nothing. Both settings pop the same four nodes. The heuristic's $f$ values differ — 0, 3, 3, 3 for A* against 0, 1, 2, 3 for Dijkstra — but the pop order is identical, so the work is identical. A heuristic only saves work when it separates good nodes from bad ones. When every node looks equally promising, the search does the same work with or without it.
 
-Now the counterexample that breaks the naive story "a better heuristic always means less work." Take a 4 by 4 grid where each move costs 1, the start is the corner (0, 0), the goal is the opposite corner (3, 3), and the heuristic is Manhattan distance. The shortest path costs 6. Run both settings: A* pops 16 nodes and Dijkstra pops 16 nodes. Every node in the grid has $f = 6$ — each step toward the goal raises $g$ by 1 and lowers $h$ by 1 — so the heuristic cannot distinguish any node from any other, and the search visits the whole grid either way. The heuristic is admissible, it is even exact along the shortest paths, and it saves zero work.
+Now the counterexample that breaks the naive story "a better heuristic always means less work." Take a 4 by 4 grid where each move costs 1, the start is the corner (0, 0), the goal is the opposite corner (3, 3), and the heuristic is Manhattan distance. The shortest path costs 6.
+
+Run both settings: A* pops 16 nodes and Dijkstra pops 16 nodes. Every node in the grid has $f = 6$ — each step toward the goal raises $g$ by 1 and lowers $h$ by 1 — so the heuristic cannot distinguish any node from any other, and the search visits the whole grid either way.
+
+The heuristic is admissible, it is even exact along the shortest paths, and it saves zero work.
 
 > **Key idea.** A heuristic saves work only when it separates good nodes from bad ones. Admissibility buys correctness; separation buys speed. A heuristic can have the first without the second, and no amount of admissibility will make a tie-heavy graph search faster. Measure pops on your graph, not on a slogan.
 
 A production search needs more than either setting: a tie-breaking rule that prefers deeper nodes when $f$ ties, a cap on expansions so a bad heuristic cannot burn an unbounded budget, and a sanity check on the heuristic before trusting the answer. The twelve lines in this chapter are the beginning of that design, not the end of it. Exercise Q5 asks you to run the comparison yourself.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a proof sketch
 
@@ -201,11 +279,15 @@ The most consequential promise is the pop rule, and it deserves its own demonstr
 assert astar({"S": [("G", 10), ("A", 1)], "A": [("G", 1)]}, "S", "G", {}) == (2, ("S", "A", "G"))
 ```
 
-Trace it: S pops and pushes G with $f = 10$ and A with $f = 1$. A pops next and pushes G again with $f = 2$. The heap holds G with $f = 10$ and G with $f = 2$. The $f = 2$ entry pops first, and the search returns cost 2. If the code had returned when G was first *pushed* — with $f = 10$ — it would have returned cost 10, five times the optimum. The push is a rumor. The pop is a verdict. The gap between them is the whole reason the goal test sits where it does in the code.
+Trace it: S pops and pushes G with $f = 10$ and A with $f = 1$. A pops next and pushes G again with $f = 2$. The heap holds G with $f = 10$ and G with $f = 2$. The $f = 2$ entry pops first, and the search returns cost 2.
+
+If the code had returned when G was first *pushed* — with $f = 10$ — it would have returned cost 10, five times the optimum. The push is a rumor. The pop is a verdict. The gap between them is the whole reason the goal test sits where it does in the code.
 
 A policy $\pi$ is not involved here, and that is worth noting. A* is a deterministic search: given the same graph and heuristic, it returns the same answer every time. That determinism is a feature — the search can be tested exactly and debugged by tracing pops. When an agent replaces the hand-written heuristic with a learned one, the determinism goes away, and the guarantees in Section 8 go with it unless the learned heuristic is also provably admissible. That trade is the subject of Lesson 78.
 
 > **Common mistake.** Returning the goal when it is first generated instead of when it is popped. A generated goal entry is only a candidate. Until it is the smallest $f$ in the heap, a cheaper route to the goal may still be undiscovered. The pop is the proof; the push is not.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of optimality
 
@@ -213,30 +295,54 @@ Everything so far has been about one graph and a handful of pops. Now step back 
 
 Fix a graph with nonnegative edge weights, a start node $s$, a goal node $t$, and an admissible heuristic $h$. Let $C^*$ be the cost of the cheapest path from $s$ to $t$. Here $C^*$ is the optimum — a number the search does not know, but the proof can talk about. The claim is: when the goal is popped, its $g$ equals $C^*$.
 
-Start with one fact about any node $n$ on some cheapest path from $s$ to $t$. Its $f$ value satisfies $f(n) = g(n) + h(n)$, where $g(n)$ is the cheapest cost to reach $n$ along that path and $h(n)$ is the heuristic. Admissibility says $h(n) \leq h^*(n)$, where $h^*(n)$ is the true cheapest remaining cost from $n$ to $t$. Adding $g(n)$ to both sides gives $f(n) \leq g(n) + h^*(n) = C^*$, because $g(n)$ plus the true remaining cost is exactly the cost of the cheapest path through $n$, which is $C^*$. So every node on a cheapest path has $f \leq C^*$.
+Start with one fact about any node $n$ on some cheapest path from $s$ to $t$. Its $f$ value satisfies $f(n) = g(n) + h(n)$, where $g(n)$ is the cheapest cost to reach $n$ along that path and $h(n)$ is the heuristic. Admissibility says $h(n) \leq h^*(n)$, where $h^*(n)$ is the true cheapest remaining cost from $n$ to $t$.
 
-Now run the search. Until the goal is popped, at least one node on some cheapest path is always in the heap with $f \leq C^*$ — the start node begins there, and whenever such a node is expanded, its successor on the cheapest path enters the heap with $f \leq C^*$. The heap always pops the smallest $f$, so the goal can only be popped when the smallest $f$ in the heap is the goal's $f$. At that moment, the goal's $f$ is less than or equal to $C^*$, because some cheapest-path node with $f \leq C^*$ is still in the heap or was already popped. But the goal's $f$ equals its $g$, since $h(t) = 0$, and its $g$ cannot be less than $C^*$. So the goal's $g$ equals $C^*$. The search returns the optimum.
+Adding $g(n)$ to both sides gives $f(n) \leq g(n) + h^*(n) = C^*$, because $g(n)$ plus the true remaining cost is exactly the cost of the cheapest path through $n$, which is $C^*$. So every node on a cheapest path has $f \leq C^*$.
 
-Check the proof against the lab numbers. Along the optimal path S, B, A, G, the $f$ values are $f(S) = 0 + 0 = 0$, $f(B) = 1 + 2 = 3$, $f(A) = 2 + 1 = 3$, $f(G) = 3 + 0 = 3$, and $C^* = 3$. Every $f$ is less than or equal to 3, exactly as the proof requires. With the overestimating heuristic $h(B) = 10$, the proof breaks at the first step: $f(B) = 1 + 10 = 11$, which is greater than $C^* = 3$, so B's entry no longer certifies that a cheap route exists, and the goal pops with $g = 5$ instead.
+Now run the search. Until the goal is popped, at least one node on some cheapest path is always in the heap with $f \leq C^*$ — the start node begins there, and whenever such a node is expanded, its successor on the cheapest path enters the heap with $f \leq C^*$.
 
-Now the second half of the mathematics: consistency. A heuristic is consistent when $h(n) \leq c(n, n') + h(n')$ for every edge from $n$ to $n'$, where $c(n, n')$ is the edge cost. Here $h(n)$ is the guess at $n$, $c(n, n')$ is the cost of moving to $n'$, and $h(n')$ is the guess at $n'$ — the guess at $n$ can never exceed the cost of one step plus the guess after it. Consistency implies admissibility, by induction along a cheapest path, and it buys something extra: $f$ never decreases along any path. The derivation is one line. For an edge from $n$ to $n'$, the successor's $f$ is $f(n') = g(n') + h(n') = g(n) + c(n, n') + h(n')$, and consistency gives $c(n, n') + h(n') \geq h(n)$, so $f(n') \geq g(n) + h(n) = f(n)$. Check it on the lab graph: $f(B) = 3 \geq f(S) = 0$, $f(A) = 3 \geq f(B) = 3$, $f(G) = 3 \geq f(A) = 3$. Nondecreasing, as promised.
+The heap always pops the smallest $f$, so the goal can only be popped when the smallest $f$ in the heap is the goal's $f$. At that moment, the goal's $f$ is less than or equal to $C^*$, because some cheapest-path node with $f \leq C^*$ is still in the heap or was already popped.
+
+But the goal's $f$ equals its $g$, since $h(t) = 0$, and its $g$ cannot be less than $C^*$. So the goal's $g$ equals $C^*$. The search returns the optimum.
+
+Check the proof against the lab numbers. Along the optimal path S, B, A, G, the $f$ values are $f(S) = 0 + 0 = 0$, $f(B) = 1 + 2 = 3$, $f(A) = 2 + 1 = 3$, $f(G) = 3 + 0 = 3$, and $C^* = 3$.
+
+Every $f$ is less than or equal to 3, exactly as the proof requires. With the overestimating heuristic $h(B) = 10$, the proof breaks at the first step: $f(B) = 1 + 10 = 11$, which is greater than $C^* = 3$, so B's entry no longer certifies that a cheap route exists, and the goal pops with $g = 5$ instead.
+
+Now the second half of the mathematics: consistency. A heuristic is consistent when $h(n) \leq c(n, n') + h(n')$ for every edge from $n$ to $n'$, where $c(n, n')$ is the edge cost. Here $h(n)$ is the guess at $n$, $c(n, n')$ is the cost of moving to $n'$, and $h(n')$ is the guess at $n'$ — the guess at $n$ can never exceed the cost of one step plus the guess after it.
+
+Consistency implies admissibility, by induction along a cheapest path, and it buys something extra: $f$ never decreases along any path. The derivation is one line. For an edge from $n$ to $n'$, the successor's $f$ is $f(n') = g(n') + h(n') = g(n) + c(n, n') + h(n')$, and consistency gives $c(n, n') + h(n') \geq h(n)$, so $f(n') \geq g(n) + h(n) = f(n)$.
+
+Check it on the lab graph: $f(B) = 3 \geq f(S) = 0$, $f(A) = 3 \geq f(B) = 3$, $f(G) = 3 \geq f(A) = 3$. Nondecreasing, as promised.
 
 The practical consequence is that with a consistent heuristic, the first time a node is popped, its $g$ is already final — no cheaper route to it can appear later — so the search never needs to reopen a popped node. The code in this chapter reopens anyway, through the `best` update and the stale check, because it does not assume consistency. That is a deliberate teaching choice: the code is correct for admissible heuristics, consistent or not, and the extra reopening is the price of that generality.
 
-Now the assumptions, because they matter as much as the proof. The proof assumed nonnegative edge weights, a finite graph, an admissible heuristic, and $h(t) = 0$. Real agent planning violates the last two routinely: learned heuristics overestimate, edge costs are uncertain, and the graph is generated on the fly rather than given in full. So the theorem is not a promise about a real agent's plan. It is a teaching model, and its value is what it motivates: prove the bound when you can, measure the optimality gap when you cannot, and never trust a search whose heuristic you have not checked.
+Now the assumptions, because they matter as much as the proof. The proof assumed nonnegative edge weights, a finite graph, an admissible heuristic, and $h(t) = 0$. Real agent planning violates the last two routinely: learned heuristics overestimate, edge costs are uncertain, and the graph is generated on the fly rather than given in full.
+
+So the theorem is not a promise about a real agent's plan. It is a teaching model, and its value is what it motivates: prove the bound when you can, measure the optimality gap when you cannot, and never trust a search whose heuristic you have not checked.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of remembering the path
 
 There is a second piece of arithmetic in this chapter, quieter than the first but just as load-bearing. It concerns what the search remembers, and what remembering costs.
 
-Look again at the code. Every heap entry carries a whole path tuple: `path + (v,)` builds a new tuple one element longer than the parent's path. At depth $d$, where $d$ is the number of edges in the path, each entry costs $O(d)$ memory to store, and each push costs $O(d)$ time to copy. If the heap holds $N$ entries, where $N$ is the number of discovered nodes, the memory is $O(N \cdot d)$ in the worst case — every entry paying for the full path that led to it.
+Look again at the code. Every heap entry carries a whole path tuple: `path + (v,)` builds a new tuple one element longer than the parent's path. At depth $d$, where $d$ is the number of edges in the path, each entry costs $O(d)$ memory to store, and each push costs $O(d)$ time to copy.
+
+If the heap holds $N$ entries, where $N$ is the number of discovered nodes, the memory is $O(N \cdot d)$ in the worst case — every entry paying for the full path that led to it.
 
 The heap operations themselves cost $O(\log N)$ per push and per pop, where $N$ is the number of entries in the heap: each operation walks the height of the heap, which grows logarithmically. On the lab graph the heap never holds more than 2 entries, so each operation is trivial. The total work is the number of pops times $O(\log N)$ plus the number of pushes times $O(d)$ for the path copies. The path copies dominate whenever paths are long.
 
-The fix is not to stop remembering. It is to remember pointers instead of paths: store each node's parent, and reconstruct the path once, at the end, by walking parents back from the goal. That costs $O(d)$ once instead of $O(d)$ per push, and $O(N)$ memory instead of $O(N \cdot d)$. The teaching code stores full paths because it is the simplest correct behavior — the returned path is right there in the heap entry, with no reconstruction step to get wrong. Production replaces it with parent pointers, and that replacement is a design decision with its own trade-off: parent pointers save memory but make the code harder to read, and harder-to-read code is where stale-entry bugs hide.
+The fix is not to stop remembering. It is to remember pointers instead of paths: store each node's parent, and reconstruct the path once, at the end, by walking parents back from the goal. That costs $O(d)$ once instead of $O(d)$ per push, and $O(N)$ memory instead of $O(N \cdot d)$.
 
-The worst-case expansion count is the other half of the cost story. With branching factor $b$ and solution depth $d$, an uninformed search can expand $O(b^d)$ nodes in the worst case, where $b$ is the number of successors per node and $d$ is the depth of the goal. A good heuristic cuts that exponent in practice — the decoy graph in Section 6 shows one expansion saved on four nodes — but the worst case stays exponential, because a heuristic that cannot distinguish nodes cannot prune them. That is the same lesson as Section 6, stated as complexity: admissibility bounds the answer, not the work.
+The teaching code stores full paths because it is the simplest correct behavior — the returned path is right there in the heap entry, with no reconstruction step to get wrong. Production replaces it with parent pointers, and that replacement is a design decision with its own trade-off: parent pointers save memory but make the code harder to read, and harder-to-read code is where stale-entry bugs hide.
 
+The worst-case expansion count is the other half of the cost story. With branching factor $b$ and solution depth $d$, an uninformed search can expand $O(b^d)$ nodes in the worst case, where $b$ is the number of successors per node and $d$ is the depth of the goal. A good heuristic cuts that exponent in practice — the decoy graph in Section 6 shows one expansion saved on four nodes — but the worst case stays exponential, because a heuristic that cannot distinguish nodes cannot prune them.
+
+That is the same lesson as Section 6, stated as complexity: admissibility bounds the answer, not the work.
+
+
+<a name="chapter-section-10"></a>
 
 ## 10. A*, Dijkstra, greedy, breadth-first
 
@@ -257,6 +363,8 @@ These four compose. A planner can run greedy search to find a first feasible rou
 ![Four panels: BFS a neat circle, Dijkstra a bigger circle, Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag](../../docs/diagrams/textbook/77-four-searches.svg)
 **Figure 77.4.** Breadth-first and Dijkstra spread in circles; greedy darts at the goal and A* leans toward it while staying optimal.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -271,6 +379,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "Setting the heuristic to zero means there is no heuristic, so A* breaks."** No. Zero is a perfectly good heuristic: it never overestimates, so A* with $h = 0$ is Dijkstra's algorithm, optimal and well-defined. Zero is the safest heuristic there is. It just does not save any work.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a search by hand before trusting it.
@@ -279,15 +389,27 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** On the lab graph — S to A costs 4, S to B costs 1, B to A costs 1, A to G costs 1 — with $h(B) = 2$ and $h(A) = 1$, list every pop in order with its $g$, $h$, and $f$. How many pops happen, and what is returned?
 
-**Work it through.** Start with S in the heap: $g = 0$, $h = 0$, $f = 0$. Pop S and push A with $g = 4$, $f = 4 + 1 = 5$, and B with $g = 1$, $f = 1 + 2 = 3$. The smallest $f$ is B, so pop B next: $g = 1$, $f = 3$. B's neighbor A is now reachable with $g = 2$, cheaper than 4, so push A again with $f = 2 + 1 = 3$. Pop A with $g = 2$, $f = 3$, and push G with $g = 3$, $f = 3 + 0 = 3$. Finally pop G: $g = 3$, $f = 3$, and it is the goal.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** Start with S in the heap: $g = 0$, $h = 0$, $f = 0$. Pop S and push A with $g = 4$, $f = 4 + 1 = 5$, and B with $g = 1$, $f = 1 + 2 = 3$. The smallest $f$ is B, so pop B next: $g = 1$, $f = 3$.
+
+B's neighbor A is now reachable with $g = 2$, cheaper than 4, so push A again with $f = 2 + 1 = 3$. Pop A with $g = 2$, $f = 3$, and push G with $g = 3$, $f = 3 + 0 = 3$. Finally pop G: $g = 3$, $f = 3$, and it is the goal.
 
 **Answer.** Four pops — S with $f = 0$, B with $f = 3$, A with $f = 3$, G with $f = 3$ — returning cost 3 and the path S, B, A, G.
 
 **What this teaches.** Pops are the unit of work, and $f$ is the order. If you can list the pops, you can predict the answer; if you cannot, you are guessing. Notice that the stale entry for A, with $g = 4$ and $f = 5$, never pops in this run. It is still in the heap when the search returns.
 
+</details>
+
 ### Q2 · Calculation: is this heuristic admissible?
 
 **Question.** On the lab graph, the true remaining costs are $h^*(S) = 3$, $h^*(B) = 2$, $h^*(A) = 1$, $h^*(G) = 0$. Is the heuristic $h(B) = 2$, $h(A) = 1$ admissible? Is it consistent? What about $h(B) = 3$?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** Admissibility asks whether $h(n) \leq h^*(n)$ for every node. Check each: $h(S) = 0 \leq 3$, $h(B) = 2 \leq 2$, $h(A) = 1 \leq 1$, $h(G) = 0 \leq 0$. All hold, so the heuristic is admissible. Consistency asks whether $h(n) \leq c(n, n') + h(n')$ for every edge: S to B gives $0 \leq 1 + 2 = 3$; S to A gives $0 \leq 4 + 1 = 5$; B to A gives $2 \leq 1 + 1 = 2$, exactly equal; A to G gives $1 \leq 1 + 0 = 1$, exactly equal. All hold, so the heuristic is consistent too.
 
@@ -297,9 +419,15 @@ Now $h(B) = 3$: admissibility fails at B, because $3 > h^*(B) = 2$. The heuristi
 
 **What this teaches.** Admissibility and consistency are checkable properties, not vibes. Compute the true remaining costs on a small graph, compare them node by node, and check every edge. On a large graph you cannot compute $h^*$ — that is the whole reason you need a heuristic — so prove the bound from structure instead, as Section 8 explains.
 
+</details>
+
 ### Q3 · Coding: test the failure exits
 
 **Question.** Add tests for an overestimating heuristic returning a suboptimal path, a negative edge raising an error, and an unreachable goal returning `None`.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick to testing "this answer is wrong" is to know the right answer in advance. On the lab graph the optimum is 3, so a run that returns 5 is provably suboptimal — no judgment call needed. The negative-edge test uses a try/except block that fails if nothing raises, and the unreachable test asserts `None` rather than an exception, because `None` is the contract.
 
@@ -319,31 +447,55 @@ Trace the first assertion: S pops, pushes A with $f = 5$ and B with $f = 11$. A 
 
 **What this teaches.** Negative tests are as important as positive ones, and the overestimate test is the most important negative test in this chapter: it proves the code reports what the heuristic implies rather than what you wish were true. Notice the `else` clause on the `try`: without it, a test that never raises would pass silently. The `else` turns "nothing happened" into a failure, which is exactly what a negative test must do.
 
+</details>
+
 ### Q4 · Intermediate: plan an agent's tool calls with A*
 
 **Question.** An agent must complete three subgoals — look up an order, check its stock, and notify the customer — using tool calls that each cost a known number of tokens. Design an A* search over tool-call states, propose a heuristic, and say when it is admissible and what breaks it.
 
-**Reference design.** Let a state be the set of subgoals completed so far plus the last tool result. Start with no subgoals done; the goal is all three done. An edge is one tool call, with cost equal to its token price. A natural heuristic is the number of remaining subgoals multiplied by the cheapest single tool cost: $h(n) = r(n) \cdot c_{\min}$, where $r(n)$ is the number of subgoals still undone at state $n$ and $c_{\min}$ is the cheapest tool cost in the whole toolbox. This heuristic is admissible when every subgoal needs at least one tool call and every tool call costs at least $c_{\min}$: finishing $r$ subgoals needs at least $r$ calls, each costing at least $c_{\min}$, so the true remaining cost is at least $r \cdot c_{\min}$.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference design.** Let a state be the set of subgoals completed so far plus the last tool result. Start with no subgoals done; the goal is all three done. An edge is one tool call, with cost equal to its token price. A natural heuristic is the number of remaining subgoals multiplied by the cheapest single tool cost: $h(n) = r(n) \cdot c_{\min}$, where $r(n)$ is the number of subgoals still undone at state $n$ and $c_{\min}$ is the cheapest tool cost in the whole toolbox.
+
+This heuristic is admissible when every subgoal needs at least one tool call and every tool call costs at least $c_{\min}$: finishing $r$ subgoals needs at least $r$ calls, each costing at least $c_{\min}$, so the true remaining cost is at least $r \cdot c_{\min}$.
 
 What breaks it: a tool call that completes two subgoals at once makes the "one call per subgoal" assumption false, and the heuristic overestimates. A tool whose cost depends on its arguments breaks the cost floor if $c_{\min}$ was measured on a small case. A stochastic tool that sometimes fails breaks the model entirely: edge costs become expectations, and A* optimality does not apply. In that case the search still returns a plan, but the plan is a guess about averages, not a proven optimum.
 
 **What this teaches.** Designing a heuristic is designing a lower bound, and a lower bound is only as good as its assumptions. Write the assumptions down — one call per subgoal, a known cost floor, deterministic tools — and check each one against the real system before trusting the plan.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that A* with a heuristic actually beats Dijkstra on your graphs?
 
-**Reference experiment.** Freeze a graph suite that covers the cases in this chapter: the lab graph, the decoy graph, the 4 by 4 grid with Manhattan distance, an unreachable goal, and a graph with an overestimating heuristic. For each graph, record the exact edge list, the heuristic table, and the start and goal. Run A* with the admissible heuristic and Dijkstra with $h = 0$ on the same graphs, and report heap pops, heap peak size, returned cost, and the optimality gap against the Dijkstra cost, which is the ground-truth optimum.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze a graph suite that covers the cases in this chapter: the lab graph, the decoy graph, the 4 by 4 grid with Manhattan distance, an unreachable goal, and a graph with an overestimating heuristic. For each graph, record the exact edge list, the heuristic table, and the start and goal.
+
+Run A* with the admissible heuristic and Dijkstra with $h = 0$ on the same graphs, and report heap pops, heap peak size, returned cost, and the optimality gap against the Dijkstra cost, which is the ground-truth optimum.
 
 The measured numbers from this chapter are the baseline: on the decoy graph A* pops 3 nodes against Dijkstra's 4, both returning cost 2; on the lab graph both pop 4, both returning cost 3; on the 4 by 4 grid both pop 16, both returning cost 6. A claim that "the heuristic helps" must beat that baseline on a graph where it actually separates good nodes from bad ones, and a claim that "the heuristic is admissible" must survive the overestimate test: with $h(B) = 10$ the search returns cost 5 against the optimum 3, a gap of 2.
 
 **Limits.** Fixed small graphs establish mechanism behavior, not production performance. A heuristic that wins on four nodes can lose on four million, and a grid with uniform costs hides the tie-breaking behavior that dominates real routing. Production requires timing on realistic graphs, memory measurement under heap pressure, and an online check that the heuristic's admissibility assumption still holds as the graph changes. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-A* ranks nodes by $f = g + h$, the cost already paid plus a guess of the cost remaining, and always expands the smallest $f$ first. The guess must never overestimate — that is admissibility — and when it holds, the first goal popped is the cheapest path, by the proof in Section 8. A node can be pushed twice, and the cheaper push is what finds the optimum; stale heap entries are skipped, not expanded. An overestimating heuristic returns a confident wrong answer, as $h(B) = 10$ shows by returning cost 5 instead of 3, and an overestimate does not always break optimality, which is what makes it dangerous. A heuristic saves work only when it separates good nodes from bad ones: it saves one pop on the decoy graph and zero pops on the lab graph and the grid. And the loop is deterministic and exactly testable — the same graph and heuristic always give the same answer, which is what makes the guarantees in this chapter worth having.
+A* ranks nodes by $f = g + h$, the cost already paid plus a guess of the cost remaining, and always expands the smallest $f$ first. The guess must never overestimate — that is admissibility — and when it holds, the first goal popped is the cheapest path, by the proof in Section 8.
+
+A node can be pushed twice, and the cheaper push is what finds the optimum; stale heap entries are skipped, not expanded. An overestimating heuristic returns a confident wrong answer, as $h(B) = 10$ shows by returning cost 5 instead of 3, and an overestimate does not always break optimality, which is what makes it dangerous.
+
+A heuristic saves work only when it separates good nodes from bad ones: it saves one pop on the decoy graph and zero pops on the lab graph and the grid. And the loop is deterministic and exactly testable — the same graph and heuristic always give the same answer, which is what makes the guarantees in this chapter worth having.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the termination conditions without naming a framework? Can you trace the four pops of the lab graph by hand, and say why the stale entry for A never pops? Can you write a new assertion, add it to the tests, and show it failing on an implementation that returns the goal on push instead of on pop?
 

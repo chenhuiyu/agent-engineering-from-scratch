@@ -6,6 +6,38 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working loop and a concrete sense of what can go wrong. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A question that needs a loop](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the loop](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: how do you know you are stuck?](#chapter-section-6)
+- [7. From code to a state machine](#chapter-section-7)
+- [8. The mathematics of long horizons](#chapter-section-8)
+- [9. The cost of remembering everything](#chapter-section-9)
+- [10. Workflow, agent, harness](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A question that needs a loop
 
 Imagine you run a small online shop. A customer writes in: "Where is my order A100?" That is a straightforward question. A program can answer it: look up the order, return the status. One input, one fixed path, one answer.
@@ -22,23 +54,37 @@ An agent is the answer to that problem, and the answer is smaller than the hype 
 
 That is the whole idea. The rest of this chapter is the engineering that makes it safe: how the loop is built, how it stops, how it fails, and how you tell a genuinely stuck loop from a merely slow one.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any framework, any acronym, or any code, there are five words. Learn them properly and the rest of the course is variations on a theme. Rush past them and every later chapter will feel mysterious.
 
-> **Definition — loop.** A loop repeats a block of logic until a stopping condition is met. Here, the block is: ask what to do next, check the proposal, do it if allowed, record the result.
+### loop
 
-> **Definition — state.** State is everything the runtime knows so far: the task, the observations collected, and the budget remaining. The loop reads state to decide, and every iteration updates it.
+A loop repeats a block of logic until a stopping condition is met. Here, the block is: ask what to do next, check the proposal, do it if allowed, record the result.
 
-> **Definition — policy.** A policy proposes an action from state. During learning it can be a five-line Python function. Later it can be a model. The runtime does not care which, because the safety boundary does not live in the policy.
+### state
 
-> **Definition — environment.** The environment is the world that actions affect: a database, a web service, a file system. It returns observations, and it is the only source of ground truth about what actually happened.
+State is everything the runtime knows so far: the task, the observations collected, and the budget remaining. The loop reads state to decide, and every iteration updates it.
 
-> **Definition — observation.** An observation is the result returned by the environment: a success, a failure, or something uncertain. It is data, not a verdict. The runtime records it and the next decision can use it.
+### policy
+
+A policy proposes an action from state. During learning it can be a five-line Python function. Later it can be a model. The runtime does not care which, because the safety boundary does not live in the policy.
+
+### environment
+
+The environment is the world that actions affect: a database, a web service, a file system. It returns observations, and it is the only source of ground truth about what actually happened.
+
+### observation
+
+An observation is the result returned by the environment: a success, a failure, or something uncertain. It is data, not a verdict. The runtime records it and the next decision can use it.
 
 Notice what is missing from these definitions. There is no mention of a particular model, a particular framework, or a particular prompting trick. That is deliberate. The loop is a runtime idea, not a model idea. You can understand all of it with a toy function standing in for the model, no GPU, no API key, no account. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: a **workflow** fixes its major paths in code. An **agent** lets a policy choose the next action dynamically. A **harness** is everything around the loop — state, recovery, budgets, evaluation. They compose. Section 10 returns to when each one is the right tool.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -68,6 +114,8 @@ Second, **the observation is appended before the next decision**. That is what m
 Third, notice what does not happen. The runtime never asks the model whether it is done. It never trusts a sentence like "I have finished." **Termination is a structural fact: a valid final proposal, or an exhausted budget.** The loop ends because the rules say so, not because the model feels complete. That distinction is the difference between a demo and a system.
 
 Now consider the unhappy version of the same run. Suppose the tool returns an error, or the model proposes a malformed action, or three decisions pass without a final answer. The loop still has to end, and it has to end honestly. It cannot print "success" when nothing succeeded. Section 5 is entirely about these endings.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the loop
 
@@ -143,6 +191,8 @@ This is not neural model training. Nothing here learns. This is not a live langu
 
 That spareness is the point. When you later use a real agent framework, it will do many things at once: manage prompts, retry failures, stream tokens, log traces. Each of those features will be easier to understand because you have already seen the fifteen lines underneath. Frameworks add convenience. They do not change the loop.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A loop that only works when everything goes right is a demo. The interesting part of the design is the failure exits, because a runtime meets far more malformed proposals and exhausted budgets in production than clean runs. There are three exits in the code, and one silent danger outside it.
@@ -153,11 +203,21 @@ A loop that only works when everything goes right is a demo. The interesting par
 
 **A tool call after a final answer.** This cannot happen in this code, and that impossibility is a feature rather than an accident. The final check comes first and returns immediately. There is no code path from a valid final to a tool call. If you ever modify this loop, preserve that property. A system that acts after it has declared itself done is a system that can do damage nobody is watching for.
 
-**The silent danger: tool exceptions.** If the tool raises, the exception propagates and the loop stops. The base lab does not catch it, classify it, or retry it. That is a deliberate teaching choice: the lab isolates the control loop, and error classification is a separate concern. But do not mistake the teaching choice for a production design. In production, failures have kinds, and the kind decides the response. A transient network error deserves a retry. A permanent authorization error deserves a stop. A timeout after a write is the worst kind of all: the effect may or may not have happened, and the correct response is to reconcile — to check what actually happened — rather than blindly retry and risk doing it twice. Section 6 returns to this, because an unknown effect is also the reason a "stuck" detector must be careful.
+**The silent danger: tool exceptions.** If the tool raises, the exception propagates and the loop stops. The base lab does not catch it, classify it, or retry it. That is a deliberate teaching choice: the lab isolates the control loop, and error classification is a separate concern. But do not mistake the teaching choice for a production design.
+
+In production, failures have kinds, and the kind decides the response. A transient network error deserves a retry. A permanent authorization error deserves a stop. A timeout after a write is the worst kind of all: the effect may or may not have happened, and the correct response is to reconcile — to check what actually happened — rather than blindly retry and risk doing it twice.
+
+Section 6 returns to this, because an unknown effect is also the reason a "stuck" detector must be careful.
 
 > **Common mistake.** Treating the text of a final answer as proof of success. If a user asked for a change in a database, the words "it is done" do not establish that anything changed. The runtime must verify the final state — and the authorization trace — independently. Text about actions is not actions. Section 7 makes this precise.
 
-One more detail deserves a second look: the deep copy. Section 4 said the copy protects the runtime's record but is not a sandbox. Here is the concrete version of that warning. Suppose a policy returns an action whose `args` dictionary is enormous, or contains a string that will confuse a downstream tool. The copy does nothing about that. The shape check catches the structure; nothing in this loop limits the size. Output objects and observation sizes still need protection, and that protection belongs in the runtime — a size cap before the tool runs, a truncation rule before the observation is stored. The loop you have is a teaching loop. It is honest about what it does not do.
+One more detail deserves a second look: the deep copy. Section 4 said the copy protects the runtime's record but is not a sandbox. Here is the concrete version of that warning. Suppose a policy returns an action whose `args` dictionary is enormous, or contains a string that will confuse a downstream tool.
+
+The copy does nothing about that. The shape check catches the structure; nothing in this loop limits the size. Output objects and observation sizes still need protection, and that protection belongs in the runtime — a size cap before the tool runs, a truncation rule before the observation is stored.
+
+The loop you have is a teaching loop. It is honest about what it does not do.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The hard question: how do you know you are stuck?
 
@@ -220,6 +280,8 @@ A production poller needs more than either. It needs:
 
 The three detectors in this chapter are the beginning of that design, not the end of it. Exercise Q4 asks you to build the next step.
 
+<a name="chapter-section-7"></a>
+
 ## 7. From code to a state machine
 
 Up to now we have talked about the loop as code. It is useful to step back and describe it as a state machine, because the state machine makes the design's promises explicit — and explicit promises can be tested.
@@ -241,11 +303,17 @@ Read the invariant column as a list of promises. Each one is a property you can 
 ![Crossroads: four exits from the loop](../../docs/diagrams/textbook/06-crossroads.svg)
 **Figure 6.4.** The loop at a crossroads: the finish flag is SUCCESS, the stop sign INVALID_ACTION, the empty gauge BUDGET_EXHAUSTED, the question mark UNKNOWN_EFFECT. Only one of the four exits is success.
 
-A policy $\pi(a|s)$ describes the probability of each action given the state. Here $\pi$ is the policy, $a$ is an action, $s$ is the state, and $|$ reads as "given": $\pi(a|s)$ is the probability of choosing action $a$ when the state is $s$. That notation is worth a moment, because it draws the boundary between the two halves of the system precisely. The policy lives in probability: it may be stochastic, it may be uncertain, it may change its mind. The runtime lives in guarantees: its transitions are deterministic rules, and its invariants hold no matter what the policy proposes. When something goes wrong, that boundary tells you where to look. If the policy proposed something foolish, fix the policy. If an invariant broke, fix the runtime.
+A policy $\pi(a|s)$ describes the probability of each action given the state. Here $\pi$ is the policy, $a$ is an action, $s$ is the state, and $|$ reads as "given": $\pi(a|s)$ is the probability of choosing action $a$ when the state is $s$. That notation is worth a moment, because it draws the boundary between the two halves of the system precisely.
 
-Production needs a few more states than this chapter's loop. A task can be CANCELED by its caller, and the loop must stop promptly rather than finishing one more tool call first. A sensitive action can require WAITING_APPROVAL, where the loop pauses for a human. And the timeout case needs UNKNOWN_EFFECT, which is the most honest state in the whole machine: it says "we do not know whether the write happened." The correct response to UNKNOWN_EFFECT is reconciliation — ask the environment what actually happened, using a stable receipt or query — and never a blind retry. Retrying a write you cannot see can charge a customer twice, book a flight twice, or send a message twice. The state exists so that the code has somewhere to put its uncertainty instead of hiding it.
+The policy lives in probability: it may be stochastic, it may be uncertain, it may change its mind. The runtime lives in guarantees: its transitions are deterministic rules, and its invariants hold no matter what the policy proposes. When something goes wrong, that boundary tells you where to look. If the policy proposed something foolish, fix the policy. If an invariant broke, fix the runtime.
+
+Production needs a few more states than this chapter's loop. A task can be CANCELED by its caller, and the loop must stop promptly rather than finishing one more tool call first. A sensitive action can require WAITING_APPROVAL, where the loop pauses for a human. And the timeout case needs UNKNOWN_EFFECT, which is the most honest state in the whole machine: it says "we do not know whether the write happened."
+
+The correct response to UNKNOWN_EFFECT is reconciliation — ask the environment what actually happened, using a stable receipt or query — and never a blind retry. Retrying a write you cannot see can charge a customer twice, book a flight twice, or send a message twice. The state exists so that the code has somewhere to put its uncertainty instead of hiding it.
 
 > **Common mistake.** Treating a final answer as evidence about the world. Producing the text "the order is canceled" does not cancel the order. The text is a claim; the environment is the fact. If a user requested a change, verify the final state and the authorization trace independently of whatever the model said. This is the same mistake as Section 5's silent danger, stated at the level of the whole system: text about actions is not actions.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of long horizons
 
@@ -257,7 +325,9 @@ Now two steps. For both to be correct, the first must be correct and the second 
 
 Three steps: $p^3$. $H$ steps: $p^H$, where $H$ is the number of steps (the horizon). That is the derivation. It takes one line, but it deserves a slow reading, because the exponent is where the trouble lives.
 
-Work it out for numbers you can feel. Take $p = 0.95$, a step that is right nineteen times out of twenty. That sounds reliable. For four steps, $0.95^4 \approx 0.81$ — still good. For twenty steps, $0.95^{20} \approx 0.358$. The same per-step reliability, the same agent, and the chance that all twenty steps go right has fallen below a coin flip. At $p = 0.90$ and $H = 20$, it is $0.90^{20} \approx 0.12$. At $p = 0.99$ — a step that fails once in a hundred — twenty steps still leave $0.99^{20} \approx 0.82$.
+Work it out for numbers you can feel. Take $p = 0.95$, a step that is right nineteen times out of twenty. That sounds reliable. For four steps, $0.95^4 \approx 0.81$ — still good. For twenty steps, $0.95^{20} \approx 0.358$. The same per-step reliability, the same agent, and the chance that all twenty steps go right has fallen below a coin flip.
+
+At $p = 0.90$ and $H = 20$, it is $0.90^{20} \approx 0.12$. At $p = 0.99$ — a step that fails once in a hundred — twenty steps still leave $0.99^{20} \approx 0.82$.
 
 ![All-step correctness against horizon length](../../docs/diagrams/textbook/06-reliability.svg)
 **Figure 6.5.** Analytical curves $p^H$ for $p=.90$, $.95$ and $.99$. The horizontal axis is steps, the vertical axis all-step correctness. Independence and necessity of every step are teaching assumptions.
@@ -266,7 +336,11 @@ Look at the curves and notice two things. First, they fall fast and then flatten
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed the steps are independent, that every step is necessary, and that no step can recover from an error. Real agents violate all three. Errors are often correlated: a confused model makes the same mistake twice. Many steps are not necessary: a clever agent can skip them or combine them. And errors are often recoverable: a verification step can catch a bad tool call and repair it.
 
-So $p^H$ is not a prediction of a real agent's success rate. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: shorter horizons, verification after risky steps, recovery instead of blind continuation, and budgets instead of unbounded calls. The curve is the reason the engineering exists. It tells you that a twenty-step plan with no verification is a bad plan, whatever the model, and that the fix is structural — fewer steps, checked steps, recoverable steps — not a better prompt.
+So $p^H$ is not a prediction of a real agent's success rate. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: shorter horizons, verification after risky steps, recovery instead of blind continuation, and budgets instead of unbounded calls.
+
+The curve is the reason the engineering exists. It tells you that a twenty-step plan with no verification is a bad plan, whatever the model, and that the fix is structural — fewer steps, checked steps, recoverable steps — not a better prompt.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of remembering everything
 
@@ -281,9 +355,13 @@ That sum has a closed form. The numbers 0 through $H-1$ add up to $\frac{H(H-1)}
 
 The same quadratic growth appears in a second place, and it is more expensive. When the policy is a real model, the runtime typically resends the full history with every decision. The model's input grows with every step, so the total input tokens across a run also grow quadratically in the number of steps. Copying is cheap; model input is not. A long loop with full history is a loop that pays more and more for each decision it makes.
 
-The fix is not to stop remembering. It is to remember selectively. That is the subject of Lesson 08, context engineering: choose the evidence each decision actually needs, instead of resending everything. And the retained state itself must live somewhere durable, which is Lesson 13, harness engineering. The loop in this chapter copies everything because it is a teaching loop, and copying everything is the simplest correct behavior. Production replaces it with a memory policy — what to keep, what to summarize, what to discard — and that policy is a design decision with its own trade-offs, not an afterthought.
+The fix is not to stop remembering. It is to remember selectively. That is the subject of Lesson 08, context engineering: choose the evidence each decision actually needs, instead of resending everything. And the retained state itself must live somewhere durable, which is Lesson 13, harness engineering. The loop in this chapter copies everything because it is a teaching loop, and copying everything is the simplest correct behavior.
+
+Production replaces it with a memory policy — what to keep, what to summarize, what to discard — and that policy is a design decision with its own trade-offs, not an afterthought.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-step cost, repeated across a horizon, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — shorter horizons, verification, selective memory, durable state. That is what agent engineering is.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Workflow, agent, harness
 
@@ -301,6 +379,8 @@ These three compose. A workflow can call an agent for one step. An agent can run
 
 The common failure is the reverse: reaching for multiple agents to solve a problem that one workflow handles cleanly. Each additional agent adds cost, latency, and failure surfaces. A simple lookup does not need a committee. If you find yourself designing a multi-agent system for a task you could describe in a paragraph, stop and write the workflow first.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -315,6 +395,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "The loop is the agent."** No. The loop is the engine. The agent is the loop plus the harness: the state that survives a crash, the budgets that bound the cost, the recovery that handles an unknown effect, and the evaluation that tells you whether any of it works. A loop without a harness is a demo. A loop with one is a system.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a loop by hand before trusting it.
@@ -323,15 +405,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A five-decision budget permits three tool decisions followed by a final answer on decision four. Count model calls, tool calls, and remaining decisions.
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** A decision is one call to the policy. There are four of them: three that propose tools and one that returns the final answer. A tool call happens only on the first three decisions, because the final answer performs no tool call. So there are four model calls and three tool calls. The budget allowed five decisions, four were used, and one remains.
 
 **Answer.** Four model calls, three tool calls, one remaining decision.
 
 **What this teaches.** Decisions and tool calls are different counts, and confusing them is the most common arithmetic mistake in this chapter. If the budget were three decisions instead of five, the loop would perform the first three tool actions and then raise "step budget exhausted" — the final answer would never get its turn. That is why the budget must be larger than the number of tool calls you expect, not equal to it.
 
+</details>
+
 ### Q2 · Calculation: reliability
 
 **Question.** Under independent per-step correctness of $0.9$, what is the probability that four steps are all correct? Why not apply it directly to production?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** Four independent steps, each correct with probability $0.9$. Multiply: $0.9 \times 0.9 \times 0.9 \times 0.9 = 0.6561$, or about 65.6%. Even with four steps, a per-step reliability of 90% leaves a one-in-three chance that something goes wrong somewhere.
 
@@ -339,9 +431,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Do not apply the formula directly to production, for the reasons in Section 8: real steps share models and context, so their errors are correlated rather than independent; some errors are recoverable; and not every step is necessary. The product is a teaching model. Its job is to motivate verification and shorter horizons, not to predict a real system's success rate.
 
+</details>
+
 ### Q3 · Coding: implement and test failure exits
 
 **Question.** Add tests for a malformed action, an exhausted budget, and no tool call after a final answer.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick to testing "this must not happen" is a test double that fails loudly if it is ever called. Define a tool that raises `AssertionError("tool must not run")` on any invocation. If the loop calls it, the test fails with a clear message. If the loop never calls it, the test passes — and the silence is the evidence.
 
@@ -373,9 +471,15 @@ The last block tests the budget. The policy always proposes a valid tool call, a
 
 **What this teaches.** Negative tests are as important as positive ones, and the test double that raises on invocation is the standard technique for proving that something did not happen. Notice the `else` clause on each `try`: without it, a test that never raises would pass silently. The `else` turns "nothing happened" into a failure, which is exactly what a negative test must do.
 
+</details>
+
 ### Q4 · Intermediate: polling and budgets
 
 **Question.** Avoid falsely rejecting legitimate polling while limiting elapsed time, tokens, cost, and tool invocations.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference design.** Start from the runnable minimal answer in [research.py](research.py): the progress detector. `pending`, `pending`, `ready` must not stop on the second call, while an indefinitely pending job stops at the third unchanged pair. That much the chapter already proves.
 
@@ -385,9 +489,15 @@ A timeout after a write enters the unknown-effect state from Section 7: do not r
 
 Tune the progress threshold on frozen fixtures — fast success, slow success, permanently pending, recovery — and measure false stops as well as call counts. A detector tuned only to save calls will be tuned to kill slow jobs. Report both numbers, and let the task owner decide the trade-off.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that the new loop improves on the old one?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference experiment.** Freeze a task suite that covers immediate success, multi-step work, malformed proposals, slow polling, permanently pending jobs, and tool exceptions. For each task, record the expected environment state, the allowed tools, and the budgets. Run the hard-budget-only loop and the progress-aware loop against the same models, the same tools, and the same budgets. Report state success — whether the environment actually reached the required state — the false-stop rate, mean tool calls, deadline behavior, and unauthorized effects.
 
@@ -395,11 +505,19 @@ For stochastic models, use paired tasks and record model versions and seeds, so 
 
 **Limits.** Fake environments establish mechanism behavior, not live-model quality. A detector that is perfect on deterministic fixtures can still fail on a real service with variable latency and ambiguous errors. Production requires concurrency, recovery, and online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-The model proposes and the runtime disposes: the loop asks what to do, checks the proposal, executes it if permitted, records the observation, and stops by rule rather than by feeling. State is task, history, budget, and status, and every decision reads it and updates it. Failure has exits — malformed actions, exhausted budgets, and unknown effects — and each exit must be honest about what happened. A repeated action is not evidence of a stuck loop; only unchanged observations are, and even then the detector is a heuristic that can falsely stop a slow job. Long horizons compound error exponentially and copy costs quadratically, which is why the engineering answer is structural: shorter horizons, verification, selective memory, durable state. And the loop is the engine, not the agent — the harness around it is what makes it deployable.
+The model proposes and the runtime disposes: the loop asks what to do, checks the proposal, executes it if permitted, records the observation, and stops by rule rather than by feeling. State is task, history, budget, and status, and every decision reads it and updates it. Failure has exits — malformed actions, exhausted budgets, and unknown effects — and each exit must be honest about what happened.
+
+A repeated action is not evidence of a stuck loop; only unchanged observations are, and even then the detector is a heuristic that can falsely stop a slow job. Long horizons compound error exponentially and copy costs quadratically, which is why the engineering answer is structural: shorter horizons, verification, selective memory, durable state.
+
+And the loop is the engine, not the agent — the harness around it is what makes it deployable.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the termination conditions without naming a framework? Can you explain why the progress detector falsely stops a three-pending-then-ready job, and what you would change? Can you write a new assertion, add it to the tests, and show it failing on an incorrect implementation?
 

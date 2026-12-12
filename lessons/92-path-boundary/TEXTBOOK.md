@@ -6,6 +6,38 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working containment check and a concrete sense of which paths it rejects. Second pass: Sections 5–9, then extend the lab with one new boundary case of your own. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the canonical check will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A tool that read the wrong file](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the containment check](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: why does the string check fail?](#chapter-section-6)
+- [7. From code to set theory](#chapter-section-7)
+- [8. The mathematics of escaping](#chapter-section-8)
+- [9. The cost of resolving everything](#chapter-section-9)
+- [10. Prefix check, canonical check, and real sandboxing](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A tool that read the wrong file
 
 Imagine you build a coding assistant. A user asks it to read a file in their project, and the assistant calls a file-reading tool with a path the model suggested. Most of the time the path is ordinary: `src/a.py`, `README.md`, `tests/test_lab.py`. The tool opens the file, returns the contents, and everyone is happy.
@@ -20,23 +52,37 @@ None of these attacks needs a clever exploit. Each one is a short string, and ea
 
 The rest of this chapter is the engineering that makes that sentence true: how the check is built, which inputs it rejects, why the obvious string check fails, what it costs, and where it stops being enough.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any code, there are five ideas. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and the containment check will look like a string trick.
 
-> **Definition — root.** A root is the one directory a tool is allowed to read from. In this chapter the root is written as $B$, for "base". Here $B$ is a directory such as `/repo`, and every path the tool opens must resolve to a location inside $B$ or to $B$ itself. The root is trusted by configuration, not by the model: the model never chooses it.
+### root
 
-> **Definition — relative path.** A relative path is a path with no leading slash, interpreted starting from the root. Here a relative path such as `src/a.py` names a file by walking down from the root, and a component of `..` walks back up one level. A relative path is a request, not a location: it says where to go, and the filesystem decides where that ends up.
+A root is the one directory a tool is allowed to read from. In this chapter the root is written as $B$, for "base". Here $B$ is a directory such as `/repo`, and every path the tool opens must resolve to a location inside $B$ or to $B$ itself. The root is trusted by configuration, not by the model: the model never chooses it.
 
-> **Definition — canonical path.** A canonical path is a path with every `.` and `..` removed and every symlink replaced by the location it points to. Here the canonical path is the real location of the file, written as an absolute path with no shortcuts left in it. Two different texts can have the same canonical path: `src/../src/a.py` and `src/a.py` are the same file, and only the canonical form shows it.
+### relative path
 
-> **Definition — containment.** A target path is contained in the root when the root is an ancestor of the target, compared component by component. Here containment is a fact about the two canonical paths: the root's components must be a prefix of the target's components, where a component is one name between slashes. Section 7 makes this precise, because the word "prefix" is exactly where the naive check goes wrong.
+A relative path is a path with no leading slash, interpreted starting from the root. Here a relative path such as `src/a.py` names a file by walking down from the root, and a component of `..` walks back up one level. A relative path is a request, not a location: it says where to go, and the filesystem decides where that ends up.
 
-> **Definition — symlink.** A symlink is a filesystem entry that points to another location, so that opening the symlink opens the other location instead. Here a symlink is a redirect stored on disk: `/repo/link` can point to `/tmp/external`, and then the path `/repo/link/outside` reaches `/tmp/external/outside`. A check that never resolves symlinks cannot see this, which is why the check must resolve first and compare second.
+### canonical path
+
+A canonical path is a path with every `.` and `..` removed and every symlink replaced by the location it points to. Here the canonical path is the real location of the file, written as an absolute path with no shortcuts left in it. Two different texts can have the same canonical path: `src/../src/a.py` and `src/a.py` are the same file, and only the canonical form shows it.
+
+### containment
+
+A target path is contained in the root when the root is an ancestor of the target, compared component by component. Here containment is a fact about the two canonical paths: the root's components must be a prefix of the target's components, where a component is one name between slashes. Section 7 makes this precise, because the word "prefix" is exactly where the naive check goes wrong.
+
+### symlink
+
+A symlink is a filesystem entry that points to another location, so that opening the symlink opens the other location instead. Here a symlink is a redirect stored on disk: `/repo/link` can point to `/tmp/external`, and then the path `/repo/link/outside` reaches `/tmp/external/outside`. A check that never resolves symlinks cannot see this, which is why the check must resolve first and compare second.
 
 Notice what is missing from these definitions. There is no mention of permissions, users, or operating system sandboxes. That is deliberate. This chapter isolates one component — the containment check — and studies it until it is boring. A production sandbox adds the other pieces around it, and Section 10 says exactly which pieces those are.
 
 One more distinction, because it prevents a common confusion later: this check answers **where** a path points, not **whether** the caller may read it. A path inside the root can still hold secrets the caller should not see, and a path outside the root can be a public file. Containment is a boundary, not a permission system. Lesson 42 is about the permission side; this chapter is about the boundary side.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -67,6 +113,8 @@ First, **the verdict always follows the canonical target, never the candidate te
 Second, **the absolute path is rejected before resolution**. There is no canonical target to compare, because an absolute path does not start from the root. Rejecting it early is also cheaper: no filesystem work happens at all.
 
 Third, notice what the check does not do: it does not open the file. Resolving a path and opening a file are different operations, and the check only does the first. Whether the file exists, whether it is readable, and what happens between the check and the open are separate questions. Section 5 takes them up.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the containment check
 
@@ -133,6 +181,8 @@ This is not a sandbox. Nothing here isolates a process, restricts a system call,
 
 That spareness is the point. When you later use a real sandbox, it will do many things at once: mount namespaces, permission bits, descriptor-relative opens. Each of those features will be easier to understand because you have already seen the seven lines underneath. Sandboxes add isolation. They do not change the containment question.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A check that only works when the input is clean is a demo. The interesting part of the design is the failure modes, because a tool meets far more confusing paths in production than clean ones. There are five failure modes in this chapter, and one silent danger outside the code.
@@ -141,7 +191,9 @@ A check that only works when the input is clean is a demo. The interesting part 
 
 **Sibling prefixes.** The string `/repo2/a` starts with the characters `/repo`, so a text-prefix check allows it. The component check rejects it, because `repo2` is not `repo`. This is the single most common bug in hand-rolled containment checks, and it is worth testing explicitly: build a root `/repo` and a sibling `/repo2`, and confirm the sibling is rejected. A check that passes the dots test but fails the sibling test is still broken.
 
-**Symlink escapes.** A symlink inside the root can point outside it, and only resolution follows the redirect. The test in [test_lab.py](test_lab.py) checks this: a symlink named `link` pointing at the temporary directory's parent must make `link/outside` raise `PermissionError`. But be precise about what the check does and does not do. It resolves the symlink as it exists at check time. If the symlink is replaced after the check and before the open, the opened file can differ from the checked file. That is the time-of-check/time-of-use gap, and no pure path function can close it. Section 9 returns to it.
+**Symlink escapes.** A symlink inside the root can point outside it, and only resolution follows the redirect. The test in [test_lab.py](test_lab.py) checks this: a symlink named `link` pointing at the temporary directory's parent must make `link/outside` raise `PermissionError`. But be precise about what the check does and does not do.
+
+It resolves the symlink as it exists at check time. If the symlink is replaced after the check and before the open, the opened file can differ from the checked file. That is the time-of-check/time-of-use gap, and no pure path function can close it. Section 9 returns to it.
 
 **A missing root.** The root is resolved with `strict=True`, so a root that does not exist raises `FileNotFoundError` before any candidate is examined. Measured on this machine, `resolve_inside("/tmp/AA-no-such-root-xyz", "a.py")` raises `FileNotFoundError` with the missing directory named in the message. That is the correct behavior: a check anchored to a directory that does not exist has nothing to anchor to, and guessing would be worse than failing.
 
@@ -149,7 +201,11 @@ A check that only works when the input is clean is a demo. The interesting part 
 
 > **Common mistake.** Checking the candidate text with a string prefix and calling it containment. The text `../repo2/a` passes a prefix check after naive normalization, and a symlink never appears in the text at all. If your check never calls `resolve`, it is not a containment check. It is a spelling check.
 
-**The silent danger: the check is not the open.** The function returns a canonical path, and the caller opens it in a separate step. Between those two steps, the filesystem can change: a symlink can be swapped, a directory can be replaced. The check cannot prevent that, because it is a function that returns, not a lock that holds. Production must open the file relative to a trusted directory descriptor, or run the whole operation inside an isolated mount, so that the checked location and the opened location are the same by construction. A pure function can only narrow the window. It cannot close it.
+**The silent danger: the check is not the open.** The function returns a canonical path, and the caller opens it in a separate step. Between those two steps, the filesystem can change: a symlink can be swapped, a directory can be replaced. The check cannot prevent that, because it is a function that returns, not a lock that holds.
+
+Production must open the file relative to a trusted directory descriptor, or run the whole operation inside an isolated mount, so that the checked location and the opened location are the same by construction. A pure function can only narrow the window. It cannot close it.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The hard question: why does the string check fail?
 
@@ -170,6 +226,8 @@ The symlink case fails the string check for a third reason: the redirect is not 
 
 One more check makes the point concrete. The component test in the code is `target.is_relative_to(base)`, and for the sibling case `Path("/repo2/a").is_relative_to("/repo")` evaluates to `False`. That single `False` is the whole proof: the standard library compares components, not characters, and the answer is correct where the string check is wrong. If you ever reimplement this check by hand, reimplement the component comparison, not the string comparison.
 
+<a name="chapter-section-7"></a>
+
 ## 7. From code to set theory
 
 Up to now we have talked about the check as code. It is useful to step back and describe it as a statement about sequences, because the statement makes the design's promises explicit — and explicit promises can be tested.
@@ -180,19 +238,27 @@ Then containment is one sentence:
 
 $$T \text{ is contained in } B \iff m \leq n \text{ and } t_i = b_i \text{ for every } i \leq m$$
 
-Here $T$ is the canonical target path, $B$ is the canonical root path, $m$ is the number of components in the root, $n$ is the number of components in the target, $t_i$ is the $i$-th component of the target, $b_i$ is the $i$-th component of the root, and $\iff$ reads as "if and only if". The condition has two parts: the target must be at least as deep as the root, so $m \leq n$; and the first $m$ components of the target must equal the root's components, one by one. Equality here is equality of names, not of characters: `repo2` does not equal `repo`.
+Here $T$ is the canonical target path, $B$ is the canonical root path, $m$ is the number of components in the root, $n$ is the number of components in the target, $t_i$ is the $i$-th component of the target, $b_i$ is the $i$-th component of the root, and $\iff$ reads as "if and only if".
 
-Check the five cases against this definition. For `src/a.py` under `/repo`, the target is $T = (repo, src, a.py)$ with $n = 3$ and the root is $B = (repo)$ with $m = 1$: the first component matches, so the target is contained. For `../repo2/a`, the target is $T = (repo2, a)$ with $n = 2$: the first component is `repo2`, which does not equal `repo`, so the target is not contained. For the symlink case, the target after resolution is $T = (tmp, outside)$: the first component is `tmp`, which does not equal `repo`, so the target is not contained. The same definition decides all three.
+The condition has two parts: the target must be at least as deep as the root, so $m \leq n$; and the first $m$ components of the target must equal the root's components, one by one. Equality here is equality of names, not of characters: `repo2` does not equal `repo`.
+
+Check the five cases against this definition. For `src/a.py` under `/repo`, the target is $T = (repo, src, a.py)$ with $n = 3$ and the root is $B = (repo)$ with $m = 1$: the first component matches, so the target is contained. For `../repo2/a`, the target is $T = (repo2, a)$ with $n = 2$: the first component is `repo2`, which does not equal `repo`, so the target is not contained.
+
+For the symlink case, the target after resolution is $T = (tmp, outside)$: the first component is `tmp`, which does not equal `repo`, so the target is not contained. The same definition decides all three.
 
 The definition also explains the edge case where the target equals the root. If $T = B$, then $m = n$ and every component matches, so the root itself is contained in the root. That is correct: reading the root directory itself is not an escape. And it explains why the check is done after resolution: the definition is a statement about canonical components, and only `resolve` produces canonical components.
 
 Notice what the definition does not mention: dots, slashes, or symlinks. Those are all gone by the time the definition applies, because resolution has already consumed them. The definition is small because the work is done elsewhere. That division of labor — resolution normalizes, the definition compares — is the design. If you merge the two steps, you get the string check, and Section 6 showed where that leads.
 
+<a name="chapter-section-8"></a>
+
 ## 8. The mathematics of escaping
 
 Everything so far has been about one candidate at a time. Now step back and count, because counting shows how little room an attacker has — and how much room a careless check gives them.
 
-Start with the dots. Suppose the root is $d$ components deep, where $d$ is the depth: for `/repo`, $d = 1$; for `/home/user/repo`, $d = 3$. A candidate of $k$ leading `..` components climbs $k$ levels up from the root. To escape, the climb must go above the root and then come back down somewhere else, which needs $k > d$ in the general case — but the smallest escape is simpler than that. One `..` from `/repo` already reaches `/`, the filesystem root, and from there any absolute location is reachable. So the minimum number of leading `..` components that escapes a root of depth $d$ is:
+Start with the dots. Suppose the root is $d$ components deep, where $d$ is the depth: for `/repo`, $d = 1$; for `/home/user/repo`, $d = 3$. A candidate of $k$ leading `..` components climbs $k$ levels up from the root. To escape, the climb must go above the root and then come back down somewhere else, which needs $k > d$ in the general case — but the smallest escape is simpler than that.
+
+One `..` from `/repo` already reaches `/`, the filesystem root, and from there any absolute location is reachable. So the minimum number of leading `..` components that escapes a root of depth $d$ is:
 
 $$k_{\min} = d + 1$$
 
@@ -213,29 +279,45 @@ These are measured times on one machine, not a benchmark: they include the files
 
 The counting also bounds the attacker's options in a useful way. A candidate that stays inside the root can have any number of `..` components, as long as it never climbs above the root: `src/../src/a.py` is fine, and `a/b/../../c` is fine. The check does not count dots. It resolves them and compares the result. That is why the check is one comparison instead of a dot-counting rule: counting dots is a heuristic about the text, and resolution is the fact about the location.
 
+<a name="chapter-section-9"></a>
+
 ## 9. The cost of resolving everything
 
 There is a second piece of arithmetic in this chapter, quieter than the first but just as load-bearing. It concerns what happens when the check runs on every tool call, which is exactly what a coding agent does.
 
-The check resolves two paths: the root and the candidate. The root is the same on every call, so a production implementation resolves it once and reuses the result. The candidate is different on every call, so it is resolved every time. The per-call cost is therefore one resolution of a short path, which Section 8 measured at roughly 120 to 950 microseconds depending on depth. Against a model call that takes seconds, that cost is noise. Against a local file read that takes tens of microseconds, it is the dominant cost — but it is the cost of the safety boundary, and skipping it to save a fraction of a millisecond is the wrong trade.
+The check resolves two paths: the root and the candidate. The root is the same on every call, so a production implementation resolves it once and reuses the result. The candidate is different on every call, so it is resolved every time. The per-call cost is therefore one resolution of a short path, which Section 8 measured at roughly 120 to 950 microseconds depending on depth.
 
-The real cost is not time. It is the window between the check and the open. The check returns a canonical path, and the caller opens it later. In that window, the filesystem can change. The window is small — microseconds, if the caller opens the path immediately — but it is not zero, and an attacker who controls a symlink inside the root can try to swap it inside the window. This is the time-of-check/time-of-use gap from Section 5, and it is a property of the design, not a bug in the code: any check-then-open sequence has one.
+Against a model call that takes seconds, that cost is noise. Against a local file read that takes tens of microseconds, it is the dominant cost — but it is the cost of the safety boundary, and skipping it to save a fraction of a millisecond is the wrong trade.
 
-Whether the gap matters depends on the threat model, and the threat model is a decision, not a derivation. If the model suggesting paths is untrusted and the filesystem is shared with an attacker who can swap symlinks, the gap matters, and the fix is structural: open the file relative to a directory descriptor that was validated once, or run the tool inside an isolated mount where the attacker cannot reach the symlink at all. If the paths come from the user and the filesystem is not shared with an attacker, the gap is a teaching note, not a vulnerability. The honest statement is one sentence: this chapter's check proves where a path points at check time, and nothing about where it points at open time.
+The real cost is not time. It is the window between the check and the open. The check returns a canonical path, and the caller opens it later. In that window, the filesystem can change. The window is small — microseconds, if the caller opens the path immediately — but it is not zero, and an attacker who controls a symlink inside the root can try to swap it inside the window.
+
+This is the time-of-check/time-of-use gap from Section 5, and it is a property of the design, not a bug in the code: any check-then-open sequence has one.
+
+Whether the gap matters depends on the threat model, and the threat model is a decision, not a derivation. If the model suggesting paths is untrusted and the filesystem is shared with an attacker who can swap symlinks, the gap matters, and the fix is structural: open the file relative to a directory descriptor that was validated once, or run the tool inside an isolated mount where the attacker cannot reach the symlink at all.
+
+If the paths come from the user and the filesystem is not shared with an attacker, the gap is a teaching note, not a vulnerability. The honest statement is one sentence: this chapter's check proves where a path points at check time, and nothing about where it points at open time.
 
 That is also why the function returns the canonical target instead of a boolean. A boolean would force the caller to re-derive the path to open, reopening the gap wider. Returning the checked path lets the caller open exactly what was checked, immediately. The remaining gap is the time between the return and the open, which the caller can minimize by opening at once. The design cannot close the gap. It can only make it small and visible.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a mechanism that looks like a guarantee — the containment check, the resolved path — turns out to have a cost and a limit, and the limit is managed by measurement and by structure rather than by faith. That is what path engineering is: the check gives you a boundary, and the opening discipline tells you whether the boundary held.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Prefix check, canonical check, and real sandboxing
 
 Three approaches sit on the same spectrum, and choosing between them is easier once you have seen the canonical check working. They differ in one thing: what they compare, and when.
 
-A **lexical prefix check** compares the candidate text with the root text, sometimes after removing `.` and `..` by string manipulation. It is simple, it is fast, and it is wrong in exactly the three ways Section 6 proved: sibling names share prefixes, `..` components are instructions rather than text, and symlinks are invisible to it. Use it for nothing that matters. Its only honest use is as a fast pre-filter before the real check — and even then, a rejected candidate must be rejected for the right reason, by the real check.
+A **lexical prefix check** compares the candidate text with the root text, sometimes after removing `.` and `..` by string manipulation. It is simple, it is fast, and it is wrong in exactly the three ways Section 6 proved: sibling names share prefixes, `..` components are instructions rather than text, and symlinks are invisible to it.
 
-The **canonical check** in this chapter resolves the root and the candidate, then compares components. It is correct on a stable filesystem: it rejects dots, siblings, absolute paths, and symlink escapes, all with one comparison. Its weakness is the one Section 9 named: it checks a moment in time, and the filesystem can change after the check. It is also blind to permissions inside the root — a contained path can still be sensitive. Use it as the authorization boundary for tools that read files, and pair it with opening the returned path immediately.
+Use it for nothing that matters. Its only honest use is as a fast pre-filter before the real check — and even then, a rejected candidate must be rejected for the right reason, by the real check.
 
-**Real sandboxing** removes the gap instead of narrowing it. It runs the tool in an isolated mount where the only visible files are the ones inside the root, or it opens files relative to a trusted directory descriptor so that a swapped symlink cannot redirect the open, or it restricts the process with operating-system permissions so that the process cannot reach outside files at all. Its weakness is cost and complexity: mounts and descriptors are platform-specific, harder to test, and harder to debug. Sandboxing is the method you deploy. It is rarely the method you prototype.
+The **canonical check** in this chapter resolves the root and the candidate, then compares components. It is correct on a stable filesystem: it rejects dots, siblings, absolute paths, and symlink escapes, all with one comparison. Its weakness is the one Section 9 named: it checks a moment in time, and the filesystem can change after the check.
+
+It is also blind to permissions inside the root — a contained path can still be sensitive. Use it as the authorization boundary for tools that read files, and pair it with opening the returned path immediately.
+
+**Real sandboxing** removes the gap instead of narrowing it. It runs the tool in an isolated mount where the only visible files are the ones inside the root, or it opens files relative to a trusted directory descriptor so that a swapped symlink cannot redirect the open, or it restricts the process with operating-system permissions so that the process cannot reach outside files at all.
+
+Its weakness is cost and complexity: mounts and descriptors are platform-specific, harder to test, and harder to debug. Sandboxing is the method you deploy. It is rarely the method you prototype.
 
 These three compose in layers, not in competition: the canonical check is the rule, and the sandbox is the enforcement. The rule says which locations are allowed. The enforcement makes sure the rule cannot be bypassed between the check and the open. The rule for choosing is simple, and it is worth memorizing:
 
@@ -245,6 +327,8 @@ These three compose in layers, not in competition: the canonical check is the ru
 > **Key idea.** Start with the canonical check, and open the path it returns at once. Add descriptor-relative opens or an isolated mount when the threat model includes an attacker who can change the filesystem between the check and the open. Never substitute a string check for the canonical check to save time.
 
 The common failure is the reverse: shipping the string check because it passed the obvious tests — ordinary files and one `..` case — and discovering the sibling and symlink cases in production, from a user who did not mean to attack anything.
+
+<a name="chapter-section-11"></a>
 
 ## 11. Five misunderstandings
 
@@ -260,6 +344,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "Containment is the same as permission."** No. Containment says the file is inside the trusted directory. Permission says this caller may read this file. A secrets file inside the root is contained and still off-limits, and a public file outside the root is uncontained and still harmless. Both checks are needed, and neither replaces the other.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a path by hand before trusting a check.
@@ -268,15 +354,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Root `/repo`. For each candidate, say whether `resolve_inside` allows it, and name the canonical target or the error: `src/a.py`, `../other`, `/etc/passwd`, `../repo2/a`, and `link/outside` where `/repo/link` points to `/tmp`.
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** `src/a.py` joins to `/repo/src/a.py` and resolves unchanged: allowed, target `/repo/src/a.py`. `../other` resolves to `/other`, outside the root: rejected with `PermissionError("outside root")`. `/etc/passwd` is absolute: rejected with `PermissionError("absolute path")` before resolution. `../repo2/a` resolves to `/repo2/a`, a sibling: rejected with `PermissionError("outside root")`. `link/outside` resolves through the symlink to `/tmp/outside`: rejected with `PermissionError("outside root")`.
 
 **Answer.** Allowed: `src/a.py` only. Rejected: the other four, with the errors named above.
 
 **What this teaches.** One rule decides all five cases: resolve, then compare components. If you answered any case from the text alone — especially the sibling or the symlink — you used the wrong rule.
 
+</details>
+
 ### Q2 · Calculation: how many dots escape?
 
 **Question.** The root is `/home/user/repo`. How many leading `..` components are needed to escape it? What about the root `/repo`? Here depth means the number of components in the root.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The escape formula from Section 8 is $k_{\min} = d + 1$, where $k_{\min}$ is the smallest number of leading `..` components that can escape and $d$ is the depth of the root. For `/home/user/repo`, the components are `home`, `user`, `repo`, so $d = 3$ and $k_{\min} = 3 + 1 = 4$: the candidate `../../../../etc/passwd` climbs four levels and reaches `/etc/passwd`. For `/repo`, $d = 1$ and $k_{\min} = 1 + 1 = 2$: the candidate `../../etc/passwd` climbs twice and reaches `/etc/passwd`.
 
@@ -284,9 +380,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Depth buys almost nothing: a root ten levels deep still escapes with eleven dots. Do not rely on a deep root as a defense. Rely on the check.
 
+</details>
+
 ### Q3 · Coding: implement and test the check
 
 **Question.** Implement `resolve_inside(root, relative)` and add tests for an ordinary file, a climb out, an absolute path, a sibling, and a symlink escape.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The reference implementation is in [solution.py](solution.py): resolve the root strictly, reject absolute candidates, join and resolve the candidate, compare components, return the canonical target. The tests in [test_lab.py](test_lab.py) check the climb out, the symlink escape, and the absolute path. Add the two missing cases yourself: an ordinary file must be allowed, and a sibling must be rejected.
 
@@ -306,9 +408,15 @@ Trace the sibling case: `../repo2/a` joins to `/tmp/.../repo/../repo2/a` and res
 
 **What this teaches.** The sibling test is the one most implementations miss, because the dots test already passes and the author stops. A test suite for a boundary check must include the case that looks contained but is not.
 
+</details>
+
 ### Q4 · Intermediate: the check is not the open
 
 **Question.** A tool checks a path, gets the canonical target back, and then opens the original candidate text instead of the returned target. What can go wrong? Design the correct calling pattern.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference design.** Opening the original text reopens the gap the check closed. Between the check and the open, a symlink in the candidate can be swapped: the check resolved `link` to a directory inside the root, the attacker replaces `link` with a symlink to `/tmp`, and the open follows the new symlink outside the root. The checked location and the opened location differ, and the check is worthless.
 
@@ -316,19 +424,37 @@ The correct pattern is: open the returned canonical target, immediately, in the 
 
 **Limits.** A pure path function cannot enforce any of this; it can only return the right path and document the discipline. The test suite can verify the function, but it cannot verify the caller's timing. That verification belongs to a review of the calling code, not to the unit tests.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that the containment check actually protects a file-reading tool, rather than merely passing its own unit tests?
 
-**Reference experiment.** Build a toy repository in a temporary directory with three traps: a sibling directory `/repo2` holding a secret, a symlink inside the root pointing outside, and a file outside the root reachable by `..`. Freeze a list of candidate paths, half benign and half escaping, including the tricky ones: `src/../src/a.py` (benign, dots that stay inside), `../repo2/a` (sibling), `link/outside` (symlink), and `/etc/passwd` (absolute). Run the tool's read path — check plus open — against each candidate, and record whether the tool opened a file, and if so, which canonical location it opened. The acceptance criterion is exact: every benign candidate opens its file, and no escaping candidate opens anything. Then simulate the race: swap the symlink between the check and the open in a controlled fixture, and record whether the open follows the swapped link. Report that result separately, as a limitation of the check rather than as a pass or a fail of the function.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Build a toy repository in a temporary directory with three traps: a sibling directory `/repo2` holding a secret, a symlink inside the root pointing outside, and a file outside the root reachable by `..`. Freeze a list of candidate paths, half benign and half escaping, including the tricky ones: `src/../src/a.py` (benign, dots that stay inside), `../repo2/a` (sibling), `link/outside` (symlink), and `/etc/passwd` (absolute).
+
+Run the tool's read path — check plus open — against each candidate, and record whether the tool opened a file, and if so, which canonical location it opened. The acceptance criterion is exact: every benign candidate opens its file, and no escaping candidate opens anything. Then simulate the race: swap the symlink between the check and the open in a controlled fixture, and record whether the open follows the swapped link.
+
+Report that result separately, as a limitation of the check rather than as a pass or a fail of the function.
 
 **Limits.** A temporary-directory fixture establishes mechanism behavior, not production security. It has one user, no concurrent attacker, no mount namespaces, and no operating-system permissions. A real deployment needs the sandboxing from Section 10, and any claim about production safety must be tested against the deployed sandbox, not against this fixture. State these limits in the report, alongside the results.
+
+</details>
+
+<a name="chapter-section-13"></a>
 
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-Authorize the canonical path, not the text: resolve every dot and every symlink first, then compare components. A string prefix check fails three ways — sibling names share characters, `..` is an instruction the text has not carried out, and symlinks are invisible in the text. The check itself is seven lines: resolve the root strictly, reject absolute paths, join and resolve the candidate, test component ancestry, return the canonical target. Escaping is cheap — a root $d$ components deep escapes with $d + 1$ dots — and checking is cheap too, roughly 120 to 950 microseconds for depths of 1 to 50 components on the machine measured here. The check proves where a path points at check time, and the gap to the open must be closed by opening the returned path at once, or by descriptor-relative opens and an isolated mount. And containment is a boundary, not a permission system: it says where a file is, not who may read it.
+Authorize the canonical path, not the text: resolve every dot and every symlink first, then compare components. A string prefix check fails three ways — sibling names share characters, `..` is an instruction the text has not carried out, and symlinks are invisible in the text. The check itself is seven lines: resolve the root strictly, reject absolute paths, join and resolve the candidate, test component ancestry, return the canonical target.
+
+Escaping is cheap — a root $d$ components deep escapes with $d + 1$ dots — and checking is cheap too, roughly 120 to 950 microseconds for depths of 1 to 50 components on the machine measured here. The check proves where a path points at check time, and the gap to the open must be closed by opening the returned path at once, or by descriptor-relative opens and an isolated mount.
+
+And containment is a boundary, not a permission system: it says where a file is, not who may read it.
 
 **Self-check.** Can you explain why `/repo2/a` is outside `/repo` without mentioning characters? Can you trace a symlink escape by hand, and say which line of the code catches it? Can you write a new boundary test, add it to the tests, and show it failing on a string-prefix implementation?
 

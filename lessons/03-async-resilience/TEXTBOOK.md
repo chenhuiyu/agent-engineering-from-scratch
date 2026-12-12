@@ -6,6 +6,38 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working bounded client and a concrete sense of what it guarantees. Second pass: Sections 5–9, then implement the fixed-worker extension from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. Ten APIs, two seconds, one waiting customer](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the bounded client](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: how many is too many?](#chapter-section-6)
+- [7. From code to a state machine](#chapter-section-7)
+- [8. The mathematics of waiting](#chapter-section-8)
+- [9. The cost of waiting](#chapter-section-9)
+- [10. Semaphore, queue, or serial](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. Ten APIs, two seconds, one waiting customer
 
 Imagine your retrieval agent must call ten independent APIs: an order service, a shipping service, a returns policy, and seven more. Each call waits about 200 milliseconds for the other service to answer. The CPU work in your program is tiny. Almost all of the time is waiting.
@@ -22,23 +54,37 @@ But there is a catch, and it is the whole chapter. Ten calls at once is fine. A 
 
 The rest of this chapter is the engineering that makes it hold: how an event loop overlaps waiting without threads, how a semaphore bounds active work, how timeouts and cancellation clean up, and what it costs when the bound is in the wrong place. The client you build here is sixteen lines long. It is also the first piece of resilience engineering in the course, and every later chapter — retries, backpressure, budgets — reuses the distinctions it draws.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any code, there are five ideas. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and the lab will feel like a list of arbitrary rules.
 
-> **Definition — coroutine.** A coroutine is a function that can pause in the middle and resume later. An `async def` function does not run when you call it; calling it creates a coroutine object. The body runs only when the object is awaited or scheduled.
+### coroutine
 
-> **Definition — event loop.** The event loop is the scheduler that runs coroutines. It advances each one until it pauses, then switches to another that is ready. One thread, many coroutines, and the switching happens only at pause points the code chose.
+A coroutine is a function that can pause in the middle and resume later. An `async def` function does not run when you call it; calling it creates a coroutine object. The body runs only when the object is awaited or scheduled.
 
-> **Definition — await.** An `await` is a pause point. It suspends the current coroutine until the awaited operation completes, letting the event loop run other work in the meantime. An already-completed awaitable may return immediately without yielding.
+### event loop
 
-> **Definition — task.** A task is a coroutine scheduled on the event loop. Creating a task with `asyncio.create_task` starts it running in the background; `asyncio.gather` waits for several tasks and collects their results in input order.
+The event loop is the scheduler that runs coroutines. It advances each one until it pauses, then switches to another that is ready. One thread, many coroutines, and the switching happens only at pause points the code chose.
 
-> **Definition — semaphore.** A semaphore owns a finite number of permits. A coroutine acquires a permit before starting work and releases it when done. At most `limit` coroutines hold permits at once, so at most `limit` operations are active at once.
+### await
+
+An `await` is a pause point. It suspends the current coroutine until the awaited operation completes, letting the event loop run other work in the meantime. An already-completed awaitable may return immediately without yielding.
+
+### task
+
+A task is a coroutine scheduled on the event loop. Creating a task with `asyncio.create_task` starts it running in the background; `asyncio.gather` waits for several tasks and collects their results in input order.
+
+### semaphore
+
+A semaphore owns a finite number of permits. A coroutine acquires a permit before starting work and releases it when done. At most `limit` coroutines hold permits at once, so at most `limit` operations are active at once.
 
 Notice what is missing from these definitions. There is no mention of threads, processes, or parallel CPU work. That is deliberate. Async concurrency is about overlapping waiting, not about doing two computations at the same instant. A single-threaded event loop can overlap I/O without providing any CPU parallelism at all. That distinction is the first thing to get right, and Section 11 returns to it.
 
 One more distinction, because it prevents a common confusion later: **concurrency** means multiple tasks make progress during overlapping periods, while **parallelism** means computation happens simultaneously. A slow network call need not block another call — that is concurrency, and this chapter's subject. A long CPU-bound loop occupies the thread until it yields or finishes — that is the absence of both, and no amount of `async` fixes it. For CPU work, use threads or processes, not coroutines.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -76,6 +122,8 @@ Third, notice what does not happen. No call is skipped, no result is reordered, 
 
 The six-request version of the same experiment confirms the pattern at a larger scale. Six requests of 200 ms each, measured: limit 1 takes 1203.0 ms against an ideal 1200 ms; limit 2 takes 601.5 ms against an ideal 600 ms; limit 6 takes 200.5 ms against an ideal 200 ms. The gap between measured and ideal stays near 1–3 ms in every row. The formula behind the ideal column is Section 8's subject.
 
+<a name="chapter-section-4"></a>
+
 ## 4. Building the bounded client
 
 Here is the complete client. It is sixteen lines long, and you should read every one of them, because there is nothing else hiding behind it — no thread pool, no hidden queue, no magic.
@@ -111,7 +159,9 @@ This is the reference implementation in [solution.py](solution.py), and it is al
 
 `return await asyncio.gather(*tasks)` waits for all tasks and returns their results in input order. If any task raises, `gather` propagates the exception — but it does not guarantee the other tasks are cancelled. That gap is what the `finally` block closes.
 
-`finally: for task in tasks: if not task.done(): task.cancel()` cancels every unfinished task on any exit — normal or exceptional. Then `await asyncio.gather(*tasks, return_exceptions=True)` waits for the cancellations to finish, swallowing their exceptions, so the function never returns while a task is still running. Without this block, a timeout in one task would leave the others running in the background, holding connections and doing work nobody is waiting for. The lab test for this is simple: after a timeout, no task survives. Measured: with three calls that sleep 0.5 seconds and a timeout of 0.05 seconds, `fetch_all` raises `TimeoutError` after 50.5 ms — not after 500 ms — because the outstanding tasks are cancelled rather than awaited.
+`finally: for task in tasks: if not task.done(): task.cancel()` cancels every unfinished task on any exit — normal or exceptional. Then `await asyncio.gather(*tasks, return_exceptions=True)` waits for the cancellations to finish, swallowing their exceptions, so the function never returns while a task is still running. Without this block, a timeout in one task would leave the others running in the background, holding connections and doing work nobody is waiting for.
+
+The lab test for this is simple: after a timeout, no task survives. Measured: with three calls that sleep 0.5 seconds and a timeout of 0.05 seconds, `fetch_all` raises `TimeoutError` after 50.5 ms — not after 500 ms — because the outstanding tasks are cancelled rather than awaited.
 
 ### Trying it with the lab tests
 
@@ -139,19 +189,27 @@ This is not parallelism. Nothing here runs on two CPUs at once. This is not a th
 
 That spareness is the point. When you later use a real async client, it will do many things at once: manage connections, retry failures, enforce deadlines. Each of those features will be easier to understand because you have already seen the sixteen lines underneath. Libraries add convenience. They do not change the semaphore.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A client that only works when every call succeeds is a demo. The interesting part of the design is the failure exits, because a runtime meets far more timeouts, cancellations, and ambiguous effects in production than clean runs. There are four failure families, and one silent danger that no error message will catch.
 
 **Invalid limits.** A limit of zero, a negative limit, a non-positive timeout. All are rejected up front with `ValueError("invalid limits")`, before any task is created. The alternative — discovering the problem mid-run, when a task waits forever for a permit that can never exist — is a hang with no error at all. Configuration errors should fail at configuration time.
 
-**Timeout.** A call that takes longer than the timeout raises `TimeoutError`, and the `finally` block cancels the rest. Measured: three calls sleeping 0.5 seconds with a 0.05-second timeout raise after 50.5 ms, and nothing is left running. But read the timeout's scope carefully. The per-operation timeout starts after the permit is obtained, so it excludes semaphore queueing time. A call that waits 10 seconds for a permit and then runs for 1 second can still take 11 seconds end to end, even though the "timeout" is 1 second. **A per-call timeout is not a deadline.** Section 9 gives the deadline arithmetic that fixes this.
+**Timeout.** A call that takes longer than the timeout raises `TimeoutError`, and the `finally` block cancels the rest. Measured: three calls sleeping 0.5 seconds with a 0.05-second timeout raise after 50.5 ms, and nothing is left running. But read the timeout's scope carefully. The per-operation timeout starts after the permit is obtained, so it excludes semaphore queueing time.
 
-**Cancellation.** Cancelling a Python task controls local execution, not a remote transaction. `task.cancel()` asks the coroutine to stop at its next `await`; a coroutine that ignores cancellation, or that takes a long time to clean up, can delay the `wait_for` well past its configured timeout while awaiting cleanup. Cancellation is cooperative, and the `finally` block's second `gather` waits for that cooperation to finish. If a fetch swallows `CancelledError` and keeps working, the client cannot force it to stop — it can only stop waiting for it. That is a property of the coroutine, not a bug in the client.
+A call that waits 10 seconds for a permit and then runs for 1 second can still take 11 seconds end to end, even though the "timeout" is 1 second. **A per-call timeout is not a deadline.** Section 9 gives the deadline arithmetic that fixes this.
+
+**Cancellation.** Cancelling a Python task controls local execution, not a remote transaction. `task.cancel()` asks the coroutine to stop at its next `await`; a coroutine that ignores cancellation, or that takes a long time to clean up, can delay the `wait_for` well past its configured timeout while awaiting cleanup. Cancellation is cooperative, and the `finally` block's second `gather` waits for that cooperation to finish.
+
+If a fetch swallows `CancelledError` and keeps working, the client cannot force it to stop — it can only stop waiting for it. That is a property of the coroutine, not a bug in the client.
 
 **A task that raises.** If one task raises, `gather` propagates the exception, and the `finally` block cancels the others. But notice the order: the exception propagates first, and the cancellation happens as part of unwinding. A task that already finished before the failure keeps its result, and a task that was mid-flight gets cancelled. The caller sees one exception — the first failure — not a summary of everything that happened. That is a deliberate simplification: the lab isolates the control flow, and error aggregation is a separate concern.
 
-**The silent danger: a timeout after a write.** Suppose a refund commits on the remote service, but the response is lost. The client times out. Did the refund happen? The timeout alone cannot say. Retrying immediately can charge the customer twice. Not retrying can leave the refund undone. The correct response is neither: reuse a stable idempotency key bound to the logical operation, or query the authoritative status, and only then decide. If neither is supported, report the effect as unknown and reconcile — never guess. **A `TimeoutError` is not proof that a write did not happen.** Semaphores and local cancellation cannot guarantee exactly-once external effects. Lesson 06's unknown-effect state is this danger given a name.
+**The silent danger: a timeout after a write.** Suppose a refund commits on the remote service, but the response is lost. The client times out. Did the refund happen? The timeout alone cannot say. Retrying immediately can charge the customer twice. Not retrying can leave the refund undone. The correct response is neither: reuse a stable idempotency key bound to the logical operation, or query the authoritative status, and only then decide.
+
+If neither is supported, report the effect as unknown and reconcile — never guess. **A `TimeoutError` is not proof that a write did not happen.** Semaphores and local cancellation cannot guarantee exactly-once external effects. Lesson 06's unknown-effect state is this danger given a name.
 
 ![Refund reply lost in a storm cloud](../../docs/diagrams/textbook/03-lost-reply.svg)
 
@@ -160,6 +218,8 @@ A client that only works when every call succeeds is a demo. The interesting par
 > **Common mistake.** Treating `gather` as a cleanup mechanism. `gather` collects results and propagates the first exception. It does not cancel the surviving tasks when one fails, and it does not wait for them. The `finally` block in `fetch_all` exists precisely because `gather` does not do that job. If you remove the `finally` block, a single timeout leaves every other task running in the background, and the program's exit becomes the only thing that stops them.
 
 One more detail deserves a second look: the semaphore release on exceptional exit. `async with sem` releases the permit in its `__aexit__`, which runs whether the body returned normally or raised. If the permit leaked on failure, each failure would permanently reduce the concurrency by one, and after `limit` failures the client would deadlock with tasks waiting for permits that will never come back. The `async with` is not syntactic sugar here. It is the guarantee that the bound survives failures.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The hard question: how many is too many?
 
@@ -209,13 +269,17 @@ async def bounded_map(items, fetch, limit=3, queue_size=6):
     return result
 ```
 
-Measured on the same 20,000 items, this version peaks at 0.82 MB of traced memory — about 20 times less than the 17.0 MB of the semaphore-waiting version — and returns the identical results in input order. The producer blocks on `queue.put` when the queue is full, so at most `queue_size` jobs wait, and only `limit` workers plus one producer exist as tasks. The trade is real: this version still retains all outputs, so memory is not entirely independent of input size, and it omits per-call timeouts and a shared deadline. Those are additions, not corrections — the shape is right, and the missing pieces are the same ones Sections 5 and 9 already describe.
+Measured on the same 20,000 items, this version peaks at 0.82 MB of traced memory — about 20 times less than the 17.0 MB of the semaphore-waiting version — and returns the identical results in input order. The producer blocks on `queue.put` when the queue is full, so at most `queue_size` jobs wait, and only `limit` workers plus one producer exist as tasks.
+
+The trade is real: this version still retains all outputs, so memory is not entirely independent of input size, and it omits per-call timeouts and a shared deadline. Those are additions, not corrections — the shape is right, and the missing pieces are the same ones Sections 5 and 9 already describe.
 
 So when is the semaphore enough, and when do you need the queue? The rule is simple, and it is worth memorizing:
 
 > **Key idea.** A semaphore bounds active work. A bounded queue bounds waiting work too. Use a semaphore when the input is small enough that creating one task per item is cheap. Use a bounded queue with fixed workers when the input is a stream, or large enough that the waiting tasks themselves become the cost. The question is never "which is better" — it is "which cost grows with the input, and can I afford it?"
 
 That is also why this chapter's client creates all tasks eagerly and says so openly. For a bounded lab with a handful of items, eager creation is the simplest correct behavior. Production replaces it with admission control — and that control is a design decision with its own trade-offs, not an afterthought. Lesson 38, backpressure, takes this question to its full scale.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a state machine
 
@@ -234,17 +298,25 @@ Each unit of work moves through a small set of states, and every event in the co
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Active count never exceeds `limit`" is a test: count the peak, assert it equals the limit, and the lab test in Section 4 does exactly that. "No task survives" is a test: raise a timeout, then check that every task is done. "Reconcile, never blindly retry" is a test of the caller's policy, not of the client — which is itself a useful distinction, because it says where the client's responsibility ends.
 
-A task's state is not the only state that matters. The run as a whole has a state too: how many permits are held, how many tasks are waiting, how much of the deadline remains. The semaphore owns the first two numbers, and nothing in this chapter's client owns the third — there is no shared deadline, only per-call timeouts. That gap is the subject of Section 9, and it is the reason a per-call timeout can never substitute for a deadline: the deadline is a property of the run, and the timeout is a property of one call.
+A task's state is not the only state that matters. The run as a whole has a state too: how many permits are held, how many tasks are waiting, how much of the deadline remains. The semaphore owns the first two numbers, and nothing in this chapter's client owns the third — there is no shared deadline, only per-call timeouts.
 
-Production needs a few more states than this chapter's client. A run can be CANCELLED by its caller, and the workers must stop promptly rather than finishing one more item first. A sensitive call can require WAITING_APPROVAL, where the pipeline pauses for a human. And the timeout-after-write case needs UNKNOWN_EFFECT, which is the most honest state in the whole machine: it says "we do not know whether the write happened." The correct response to UNKNOWN_EFFECT is reconciliation — ask the environment what actually happened, using a stable receipt or query — and never a blind retry. Retrying a write you cannot see can charge a customer twice, book a flight twice, or send a message twice. The state exists so that the code has somewhere to put its uncertainty instead of hiding it.
+That gap is the subject of Section 9, and it is the reason a per-call timeout can never substitute for a deadline: the deadline is a property of the run, and the timeout is a property of one call.
+
+Production needs a few more states than this chapter's client. A run can be CANCELLED by its caller, and the workers must stop promptly rather than finishing one more item first. A sensitive call can require WAITING_APPROVAL, where the pipeline pauses for a human. And the timeout-after-write case needs UNKNOWN_EFFECT, which is the most honest state in the whole machine: it says "we do not know whether the write happened."
+
+The correct response to UNKNOWN_EFFECT is reconciliation — ask the environment what actually happened, using a stable receipt or query — and never a blind retry. Retrying a write you cannot see can charge a customer twice, book a flight twice, or send a message twice. The state exists so that the code has somewhere to put its uncertainty instead of hiding it.
 
 > **Common mistake.** Treating a timeout as evidence about the world. A `TimeoutError` says the client stopped waiting. It says nothing about what the remote service did. If the operation was a read, retrying is safe. If it was a write, retrying is a gamble. The text of the error does not distinguish the two — the caller must, by knowing which kind of operation it issued. This is the same mistake as Lesson 01's silent danger, stated at the level of the whole system: an error about waiting is not evidence about effects.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of waiting
 
 Everything so far has been about one run, a handful of calls. Now step back and ask what happens when the numbers grow. The answer is three pieces of arithmetic, and together they explain why this chapter's client looks the way it does.
 
-Start with the ideal completion time. For $n$ independent requests of identical duration $t$ and a concurrency cap $c$, ignoring contention and scheduling overhead, the requests form waves of $c$ at a time, and the number of waves is $n$ divided by $c$, rounded up. Write it as $T_{ideal} = \lceil n / c \rceil \cdot t$, where $T_{ideal}$ is the ideal total time, $n$ is the number of requests, $c$ is the concurrency cap, $t$ is the duration of one request, and $\lceil \cdot \rceil$ means rounding up to the next whole number. The rounding-up matters: with $n = 10$, $t = 0.2$ seconds, and $c = 3$, the waves are $3 + 3 + 3 + 1$, which is $\lceil 10 / 3 \rceil = 4$ waves, taking $0.8$ seconds — and the last wave holds a single request.
+Start with the ideal completion time. For $n$ independent requests of identical duration $t$ and a concurrency cap $c$, ignoring contention and scheduling overhead, the requests form waves of $c$ at a time, and the number of waves is $n$ divided by $c$, rounded up. Write it as $T_{ideal} = \lceil n / c \rceil \cdot t$, where $T_{ideal}$ is the ideal total time, $n$ is the number of requests, $c$ is the concurrency cap, $t$ is the duration of one request, and $\lceil \cdot \rceil$ means rounding up to the next whole number.
+
+The rounding-up matters: with $n = 10$, $t = 0.2$ seconds, and $c = 3$, the waves are $3 + 3 + 3 + 1$, which is $\lceil 10 / 3 \rceil = 4$ waves, taking $0.8$ seconds — and the last wave holds a single request.
 
 | Cap $c$ | Ideal waves | Ideal time |
 |---:|---:|---:|
@@ -254,27 +326,45 @@ Start with the ideal completion time. For $n$ independent requests of identical 
 | 5 | 2 | 0.4 s |
 | 10 | 1 | 0.2 s |
 
-Measured against this formula, the six-request experiment from Section 3 lands within a few milliseconds: limit 1 measured 1203.0 ms against an ideal 1200 ms; limit 2 measured 601.5 ms against 600 ms; limit 6 measured 200.5 ms against 200 ms. The formula predicts the shape of the result — doubling the cap halves the time until the waves run out — and the measurement confirms the overhead is small. Look at the table and notice two things. First, the gains shrink fast: going from $c = 1$ to $c = 2$ saves a full second, but going from $c = 5$ to $c = 10$ saves only 0.2 seconds. Second, the last wave is usually partial, which is why the formula rounds up: a cap of 3 on 10 requests still pays for 4 waves, and the fourth wave's single request costs as much as a full wave.
+Measured against this formula, the six-request experiment from Section 3 lands within a few milliseconds: limit 1 measured 1203.0 ms against an ideal 1200 ms; limit 2 measured 601.5 ms against 600 ms; limit 6 measured 200.5 ms against 200 ms. The formula predicts the shape of the result — doubling the cap halves the time until the waves run out — and the measurement confirms the overhead is small.
+
+Look at the table and notice two things. First, the gains shrink fast: going from $c = 1$ to $c = 2$ saves a full second, but going from $c = 5$ to $c = 10$ saves only 0.2 seconds. Second, the last wave is usually partial, which is why the formula rounds up: a cap of 3 on 10 requests still pays for 4 waves, and the fourth wave's single request costs as much as a full wave.
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed identical durations, no contention, and no scheduling overhead. Real requests have different durations and do not finish in discrete waves — a fast call in wave one frees its permit early, and a slow call holds its permit across waves. The formula is an analytical illustration, not a measured service result. It tells you the shape of the trade-off, not the latency of your service.
 
-Second, the retry arithmetic. If attempts fail independently with fixed probability $p$ and there are at most $R$ additional retries, the expected number of attempts is $E[N] = 1 + p + p^2 + \cdots + p^R$, where $E[N]$ is the expected attempt count, $p$ is the per-attempt failure probability, $R$ is the maximum number of retries, and $N$ is the number of attempts actually made. Each term is the probability of reaching that attempt: the first attempt always happens, the second happens only if the first failed, the third only if the first two failed, and so on. At $p = 0.5$ and $R = 2$, the expectation is $E[N] = 1.75$. At $p = 0.2$ and $R = 3$, it is $E[N] = 1.248$.
+Second, the retry arithmetic. If attempts fail independently with fixed probability $p$ and there are at most $R$ additional retries, the expected number of attempts is $E[N] = 1 + p + p^2 + \cdots + p^R$, where $E[N]$ is the expected attempt count, $p$ is the per-attempt failure probability, $R$ is the maximum number of retries, and $N$ is the number of attempts actually made.
 
-Measured by simulation — 200,000 trials with a fixed seed — the mean attempts came out at 1.7517 for $p = 0.5$, $R = 2$, against the analytical 1.75; and 1.2474 for $p = 0.2$, $R = 3$, against the analytical 1.248. The simulation confirms the formula, and the formula is the reason retries are bounded: without the cap $R$, the sum continues, and a persistently failing operation retries forever. But the assumptions deserve the same scrutiny. The derivation assumed failures are independent with a fixed $p$. During overload, failures are often correlated — the service is down for everyone at once — and retries can change $p$ itself, because retry traffic adds load to an already overloaded service. Retries amplify load exactly when the service can least afford it, which is why a retry policy needs a budget and a backoff, not just a count. Lesson 20, retries, takes this further.
+Each term is the probability of reaching that attempt: the first attempt always happens, the second happens only if the first failed, the third only if the first two failed, and so on. At $p = 0.5$ and $R = 2$, the expectation is $E[N] = 1.75$. At $p = 0.2$ and $R = 3$, it is $E[N] = 1.248$.
 
-Third, Little's law. For a stable system, the average number of items in the system $L$ equals the arrival rate $\lambda$ multiplied by the average time an item spends in the system $W$: $L = \lambda \cdot W$, where $L$ is the average number of items present, $\lambda$ is the average arrival rate, and $W$ is the average time in the system. It is a statement about averages, not about any single moment, and it assumes the system is stable — arrivals and completions balance over time. It does not hold for an overloaded queue, where the backlog grows without bound and no stable average exists. Used honestly, it tells you what a queue depth means: if items arrive at 100 per second and each spends 0.5 seconds in the system, about 50 are present on average. If you measure 5,000 present, either the arrival rate or the wait has changed, and the law tells you which question to ask.
+Measured by simulation — 200,000 trials with a fixed seed — the mean attempts came out at 1.7517 for $p = 0.5$, $R = 2$, against the analytical 1.75; and 1.2474 for $p = 0.2$, $R = 3$, against the analytical 1.248. The simulation confirms the formula, and the formula is the reason retries are bounded: without the cap $R$, the sum continues, and a persistently failing operation retries forever.
+
+But the assumptions deserve the same scrutiny. The derivation assumed failures are independent with a fixed $p$. During overload, failures are often correlated — the service is down for everyone at once — and retries can change $p$ itself, because retry traffic adds load to an already overloaded service. Retries amplify load exactly when the service can least afford it, which is why a retry policy needs a budget and a backoff, not just a count. Lesson 20, retries, takes this further.
+
+Third, Little's law. For a stable system, the average number of items in the system $L$ equals the arrival rate $\lambda$ multiplied by the average time an item spends in the system $W$: $L = \lambda \cdot W$, where $L$ is the average number of items present, $\lambda$ is the average arrival rate, and $W$ is the average time in the system.
+
+It is a statement about averages, not about any single moment, and it assumes the system is stable — arrivals and completions balance over time. It does not hold for an overloaded queue, where the backlog grows without bound and no stable average exists. Used honestly, it tells you what a queue depth means: if items arrive at 100 per second and each spends 0.5 seconds in the system, about 50 are present on average.
+
+If you measure 5,000 present, either the arrival rate or the wait has changed, and the law tells you which question to ask.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of waiting
 
 There is a second piece of arithmetic in this chapter, quieter than the first but just as load-bearing. It concerns what waiting costs, and where the costs hide.
 
-Start with the timeout that is not a deadline. A one-second operation timeout after ten seconds in the semaphore queue still yields an eleven-second wait. The per-call timeout measures the call, not the run. The fix is an absolute deadline: a single clock that no part of the system can rewind, shared across admission, backoff, and I/O. Before each stage, recompute the remaining budget as $remaining = deadline - now$, where $remaining$ is the time left, $deadline$ is the absolute end time, and $now$ is the current time. Admission consumes the same budget as acting, so a slow queue cannot hide behind a generous per-call timeout. If $remaining$ is zero or negative, stop — do not start another call that cannot finish in time.
+Start with the timeout that is not a deadline. A one-second operation timeout after ten seconds in the semaphore queue still yields an eleven-second wait. The per-call timeout measures the call, not the run. The fix is an absolute deadline: a single clock that no part of the system can rewind, shared across admission, backoff, and I/O. Before each stage, recompute the remaining budget as $remaining = deadline - now$, where $remaining$ is the time left, $deadline$ is the absolute end time, and $now$ is the current time.
+
+Admission consumes the same budget as acting, so a slow queue cannot hide behind a generous per-call timeout. If $remaining$ is zero or negative, stop — do not start another call that cannot finish in time.
 
 The same deadline logic applies to retries. Each retry consumes deadline, and a retry policy without a deadline can spend its entire budget retrying a call that will never succeed in time. The expected-attempts formula from Section 8 tells you how many attempts to expect; the deadline tells you whether you can afford them.
 
-Then the memory cost, measured in Section 6: 20,000 semaphore-waiting tasks peak at 17.0 MB of traced memory, while the bounded-queue version peaks at 0.82 MB for the same 20,000 items. The difference is not the work — both versions do the same 20,000 fetches — it is the waiting. A task object is small, about 850 bytes in that measurement, but a million of them is about 850 MB, and the queue that holds them is not free either. **Waiting work is not free work.** A design that creates a task per item pays for every item twice: once in memory while it waits, once in time while it runs. A design with fixed workers pays only for the workers and the bounded queue.
+Then the memory cost, measured in Section 6: 20,000 semaphore-waiting tasks peak at 17.0 MB of traced memory, while the bounded-queue version peaks at 0.82 MB for the same 20,000 items. The difference is not the work — both versions do the same 20,000 fetches — it is the waiting.
+
+A task object is small, about 850 bytes in that measurement, but a million of them is about 850 MB, and the queue that holds them is not free either. **Waiting work is not free work.** A design that creates a task per item pays for every item twice: once in memory while it waits, once in time while it runs. A design with fixed workers pays only for the workers and the bounded queue.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-item cost, repeated across a large input, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — waves instead of sequences, a deadline instead of a per-call timeout, a bounded queue instead of unbounded task creation. That is what agent engineering is, already, in the third chapter.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Semaphore, queue, or serial
 
@@ -292,6 +382,8 @@ These three compose. A serial step can call a bounded client for one fan-out. A 
 
 The common failure is the reverse: reaching for unbounded concurrency to solve a problem that a semaphore handles cleanly, or for a worker pool to solve a problem that a list of ten items never had. Each additional mechanism adds failure surfaces — a queue that fills, a worker that dies, a poison pill that is lost. A simple fan-out does not need a pipeline. If you find yourself designing a worker pool for ten requests, stop and write the gather first.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -306,6 +398,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "`gather` cleans up after failures."** No. `gather` propagates the first exception and returns. It does not cancel the surviving tasks and does not wait for them. The `finally` block in `fetch_all` is the cleanup, and removing it leaves timed-out runs with orphaned tasks doing work nobody waits for. Collection is not cleanup.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of measuring a concurrent program instead of assuming how it behaves.
@@ -314,15 +408,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Twelve equal I/O requests each take 150 ms. At concurrency five, what is the ideal total?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** The requests form waves of five at a time: five, five, then two. That is $\lceil 12 / 5 \rceil = 3$ waves, each taking 150 ms. The final wave contains two requests, and it costs as much as a full wave — the rounding-up in the formula is doing real work here.
 
 **Answer.** 450 ms.
 
 **What this teaches.** Ideal time is waves times duration, and a partial final wave costs a full wave. If the measured time is much larger than 450 ms, the gap is scheduling, connection limits, contention, or uneven durations — and the gap is the interesting measurement, not the ideal.
 
+</details>
+
 ### Q2 · Calculation: why not completion order?
 
 **Question.** Request A takes 300 ms and request B takes 50 ms. What ordering does `gather(A, B)` return?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** B finishes first, after 50 ms, while A is still waiting. But `gather` collects results in input order, not completion order. The returned list is `[A result, B result]`, after 300 ms, when the slower call finishes. The order is a property of the collection, not of the finishing times.
 
@@ -330,9 +434,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** If you need results as soon as each one finishes, `asyncio.as_completed` gives you that — but then the input identifiers must be tracked separately, because the completion order no longer tells you which result belongs to which request. Order and earliness are a trade-off, and `gather` chooses order.
 
+</details>
+
 ### Q3 · Coding: measure maximum active concurrency
 
 **Question.** Write a check proving that `limit=2` never permits more than two active calls, and that no call is left active afterwards.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick is a fake fetch that counts. Increment a counter on entry, record the peak, sleep briefly, and decrement in a `finally` so cancellation is counted too. Then assert the results, the peak, and the final count:
 
@@ -364,9 +474,15 @@ Run it from the lesson directory. The measured result matches the lab test: peak
 
 **What this teaches.** Concurrency bounds are claims about runtime behavior, and the only way to verify them is to count at runtime. A fake fetch with a counter is the standard instrument, and the `finally` clause is part of the instrument, not decoration. The repository's own lab test does the same counting with a 0.001-second sleep; this version additionally checks the final active count.
 
+</details>
+
 ### Q4 · Intermediate: recognize ambiguous effects
 
 **Question.** A refund commits remotely, but its response is lost. The client times out. Is it safe to retry immediately?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The timeout says the client stopped waiting. It says nothing about whether the refund committed. If it did commit, an immediate retry charges the customer twice. If it did not, doing nothing leaves the refund undone. There is no information in the timeout that distinguishes the two cases, so no retry policy based on the timeout alone can be safe.
 
@@ -374,19 +490,35 @@ Run it from the lesson directory. The measured result matches the lab test: peak
 
 **What this teaches.** Reads and writes need different failure policies, and the difference is not in the error type — both produce a `TimeoutError` — but in what the operation does to the world. A client that retries writes like reads is a client that double-charges customers. The unknown-effect state from Section 7 exists so the code has somewhere to put this uncertainty instead of hiding it in a retry.
 
+</details>
+
 ### Q5 · Expert: design a fair experiment
 
 **Question.** How would you establish that the bounded client improves on serial and unbounded variants?
 
-**Reference experiment.** Freeze the controls: fixed durations, fixed inputs, a fixed seed, and a fake concurrency counter. Compare four variants on identical synthetic delays — serial, unbounded `gather`, semaphore-bounded `fetch_all`, and the fixed-worker `bounded_map` from Section 6. For each, measure peak active calls, peak queue depth, task count, p50 and p95 latency, timeout count, and cleanup: every accepted job either finishes or is cancelled, and no worker survives teardown. Then inject one failure among 100 jobs and measure how the failure propagates: does one failure cancel the rest, and how long does cleanup take? Then run a large input stream and measure memory against input size, to show the semaphore version's waiting-task cost growing while the bounded queue stays near flat. Cap all retries with a single shared deadline, and report the deadline behavior alongside the latency.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze the controls: fixed durations, fixed inputs, a fixed seed, and a fake concurrency counter. Compare four variants on identical synthetic delays — serial, unbounded `gather`, semaphore-bounded `fetch_all`, and the fixed-worker `bounded_map` from Section 6. For each, measure peak active calls, peak queue depth, task count, p50 and p95 latency, timeout count, and cleanup: every accepted job either finishes or is cancelled, and no worker survives teardown.
+
+Then inject one failure among 100 jobs and measure how the failure propagates: does one failure cancel the rest, and how long does cleanup take? Then run a large input stream and measure memory against input size, to show the semaphore version's waiting-task cost growing while the bounded queue stays near flat. Cap all retries with a single shared deadline, and report the deadline behavior alongside the latency.
 
 **Limits.** A sleep-based simulation measures the client's mechanism, not a production service's behavior. Real services have connection limits, variable latency, and ambiguous errors that a fake fetch cannot reproduce. A detector tuned on synthetic delays can still fail on a live service, and an async sleep experiment says nothing about CPU speedup — do not infer it. Production requires online evaluation against service-level objectives, which no frozen suite can provide. State these limits in the report, alongside the results.
+
+</details>
+
+<a name="chapter-section-13"></a>
 
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-Concurrency overlaps waiting, and a semaphore bounds how much overlap is allowed — the lab test proves the peak is exactly the limit, never more. `gather` preserves input order and propagates the first failure, but it does not clean up, so the `finally` block cancels every unfinished task and waits for the cancellations to finish. A per-call timeout starts after the permit is acquired, so it is not a deadline; a deadline is a single clock shared across admission, backoff, and I/O, recomputed as $remaining = deadline - now$. A semaphore bounds active work but not waiting work — 20,000 waiting tasks cost 17.0 MB against the bounded queue's 0.82 MB — so large or streaming inputs need fixed workers and a bounded queue. And a timeout after a write proves nothing about the write: reconcile with an idempotency key or an authoritative query, and never retry blindly.
+Concurrency overlaps waiting, and a semaphore bounds how much overlap is allowed — the lab test proves the peak is exactly the limit, never more. `gather` preserves input order and propagates the first failure, but it does not clean up, so the `finally` block cancels every unfinished task and waits for the cancellations to finish.
+
+A per-call timeout starts after the permit is acquired, so it is not a deadline; a deadline is a single clock shared across admission, backoff, and I/O, recomputed as $remaining = deadline - now$. A semaphore bounds active work but not waiting work — 20,000 waiting tasks cost 17.0 MB against the bounded queue's 0.82 MB — so large or streaming inputs need fixed workers and a bounded queue.
+
+And a timeout after a write proves nothing about the write: reconcile with an idempotency key or an authoritative query, and never retry blindly.
 
 **Self-check.** Can you explain the difference between concurrency and parallelism without mentioning threads? Can you trace `fetch_all` on four 100 ms calls at limit 2 and predict the 201 ms result before running it? Can you write a peak-concurrency test, add it to the suite, and show it failing on a client that drops the semaphore?
 

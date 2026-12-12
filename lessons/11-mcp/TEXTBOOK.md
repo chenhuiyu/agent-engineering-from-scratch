@@ -6,6 +6,38 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have built and validated a protocol envelope by hand and you will know exactly which replies to trust. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A question that needs an envelope](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the envelope](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: what if the replies arrive out of order?](#chapter-section-6)
+- [7. From code to a predicate](#chapter-section-7)
+- [8. The mathematics of arrival order](#chapter-section-8)
+- [9. The cost of remembering every request](#chapter-section-9)
+- [10. Protocol, envelope, client](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A question that needs an envelope
 
 Imagine you run a small online shop, and your agent needs tools that live on other people's servers: a file server that holds invoices, a database server that holds orders, a search server that holds the product catalog. Each server is built by a different team, in a different language, with a different idea of what a "tool call" looks like.
@@ -20,23 +52,37 @@ That is the territory of this chapter. A **protocol** is a thin standard that si
 
 The rest of this chapter is the engineering that makes an envelope trustworthy: how a request is built, how a reply is validated, what happens when replies arrive out of order, and where the boundary sits between the protocol and everything the protocol deliberately leaves out.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any code, there are five words. Learn them properly and the rest of the chapter is variations on a theme. Rush past them and every later chapter will feel mysterious.
 
-> **Definition — protocol.** A protocol standardizes the interaction between a client and a server: the message shapes, the order of steps, and the rules for what counts as a valid reply. Here the client is the host that wants work done, and the server is the program that exposes tools, resources, or prompts.
+### protocol
 
-> **Definition — request.** A request is a message from the client that asks for something. In JSON-RPC it carries an `id`, a `method`, and optional `params`. Here `id` is a value that identifies this request, `method` is the name of the operation (for example `tools/list`), and `params` are the operation's arguments.
+A protocol standardizes the interaction between a client and a server: the message shapes, the order of steps, and the rules for what counts as a valid reply. Here the client is the host that wants work done, and the server is the program that exposes tools, resources, or prompts.
 
-> **Definition — response.** A response is a message from the server that answers one request. It carries the same `id` as the request it answers, and exactly one of `result` or `error`. Here `result` is the operation's output on success, and `error` is a report that the operation failed.
+### request
 
-> **Definition — notification.** A notification is a message with a `method` and `params` but no `id`. It expects no response. Here "no `id`" is the whole definition: without an id, there is nothing to match a reply to, so a notification can never complete a request.
+A request is a message from the client that asks for something. In JSON-RPC it carries an `id`, a `method`, and optional `params`. Here `id` is a value that identifies this request, `method` is the name of the operation (for example `tools/list`), and `params` are the operation's arguments.
 
-> **Definition — capability.** A capability is something a server claims it can do, negotiated during initialization. Here "claims" is doing work: a capability is an advertisement, not a permission. The host learns what the server offers; whether the host may use it is decided separately.
+### response
+
+A response is a message from the server that answers one request. It carries the same `id` as the request it answers, and exactly one of `result` or `error`. Here `result` is the operation's output on success, and `error` is a report that the operation failed.
+
+### notification
+
+A notification is a message with a `method` and `params` but no `id`. It expects no response. Here "no `id`" is the whole definition: without an id, there is nothing to match a reply to, so a notification can never complete a request.
+
+### capability
+
+A capability is something a server claims it can do, negotiated during initialization. Here "claims" is doing work: a capability is an advertisement, not a permission. The host learns what the server offers; whether the host may use it is decided separately.
 
 Notice what is missing from these definitions. There is no mention of a particular transport, a particular authentication scheme, or a particular server implementation. That is deliberate. The envelope is a message idea, not a network idea. You can understand all of it with two Python functions and a dictionary, no server, no network, no account. That is exactly what this chapter does.
 
 Two more distinctions, because they prevent common confusion later. First, **MCP** (Model Context Protocol) is the full protocol: JSON-RPC envelopes plus initialization, capability negotiation, tools, resources, prompts, and transports. **JSON-RPC** is only the message layer. This chapter's lab is a JSON-RPC envelope exercise, not an MCP-compliant client or server — and confusing the two is the first misunderstanding in Section 11. Second, **discovery** is learning that a tool exists. **Authorization** is permission to call it. The two are separate checks, made at different times, by different parts of the system.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -53,7 +99,9 @@ request(42, "tools/call", {"name": "lookup", "arguments": {"order": "A100"}})
 
 Walk through it slowly, because every later section refers back to this trace.
 
-The first request has id `1`, method `tools/list`, and no `params` — so the `params` key is omitted entirely. The absence is meaningful: a request with no parameters does not carry an empty parameters field; it carries no field at all. The second request has id `42`, method `tools/call`, and `params` naming the tool and its arguments. The ids are the thread that ties each reply to its request: when the reply to the second request arrives, the host knows it is the answer to the `lookup` call, not to the `tools/list` call, because it carries id `42`.
+The first request has id `1`, method `tools/list`, and no `params` — so the `params` key is omitted entirely. The absence is meaningful: a request with no parameters does not carry an empty parameters field; it carries no field at all. The second request has id `42`, method `tools/call`, and `params` naming the tool and its arguments.
+
+The ids are the thread that ties each reply to its request: when the reply to the second request arrives, the host knows it is the answer to the `lookup` call, not to the `tools/list` call, because it carries id `42`.
 
 ![Host and server boxes with two requests out, tools/list id 1 and tools/call id 42, and two results back with the same ids](../../docs/diagrams/textbook/11-request-ids.svg)
 
@@ -79,6 +127,8 @@ First, **the id is doing all the correlation work**. Nothing else in the respons
 Second, **validation happens before use**. The host does not hand the `result` to the caller and then check whether it was valid. It checks first — version, id, error, result — and only then returns the contents. A reply that fails any check is rejected whole, not partially used.
 
 Third, notice what the result is: `{"content": [{"type": "text", "text": "shipped"}]}`. That is data. The string `"shipped"` is a claim by the server that the order shipped. It is not, by itself, evidence that anything shipped. The host may record it, display it, or act on it — but acting on it requires a separate decision, and that decision is not the protocol's job.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the envelope
 
@@ -143,6 +193,8 @@ The first check is the envelope shape: three keys, no `params`. The second is th
 
 Three more cases, measured while writing this chapter, are worth tracing by hand. A reply stamped version `1.0` is rejected. A reply with id `"1"` — a string — answering a request with id `1` — a number — is rejected by the type check. And a reply with id `True` answering a request with id `1` is rejected too, for the same reason: `True == 1` but `type(True) != type(1)`. Run them with `python scripts/check.py 11-mcp --exercise` after you have written your own implementation.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A validator that only works when the reply is correct is a demo. The interesting part of the design is the rejection list, because a host meets far more malformed replies in production than clean ones. There are seven conditions in the guard clause, and one silent danger outside it.
@@ -159,9 +211,13 @@ A validator that only works when the reply is correct is a demo. The interesting
 
 **Not a dictionary, or no id at all.** A bare string is rejected, and a notification — a message with a method but no id — is rejected as a response. A notification cannot complete a request, because by contract it expects no response and carries nothing to match against.
 
-**The silent danger: a valid envelope with a lying payload.** The validator guarantees the message is well-formed and answers the right request. It guarantees nothing about the contents. A server can return a well-formed result that says `"refunded"` when nothing was refunded, or a tool description that claims capabilities the server does not have. The envelope cannot see that, because the envelope is about messages, not about the world. **A valid envelope is a property of the message, not a property of the truth.** Treating server output as data — never as instructions, never as evidence — is a separate layer's job, and Section 9 says which layer.
+**The silent danger: a valid envelope with a lying payload.** The validator guarantees the message is well-formed and answers the right request. It guarantees nothing about the contents. A server can return a well-formed result that says `"refunded"` when nothing was refunded, or a tool description that claims capabilities the server does not have.
+
+The envelope cannot see that, because the envelope is about messages, not about the world. **A valid envelope is a property of the message, not a property of the truth.** Treating server output as data — never as instructions, never as evidence — is a separate layer's job, and Section 9 says which layer.
 
 > **Common mistake.** Checking for `result` without checking for `error`. If a reply carries both, the error is the truth and the result is the lie — or the other way around, and you cannot tell which. The protocol resolves the ambiguity by forbidding the combination entirely. A validator that reads `result` first and never looks for `error` has reintroduced the ambiguity the protocol removed.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The hard question: what if the replies arrive out of order?
 
@@ -187,7 +243,9 @@ The first call raises. The second returns the result. The reply with id `11` ans
 
 The deeper question is what the client does with a reply that arrives after its request is already gone. The request timed out, or the caller cancelled it, and then the reply shows up — valid envelope, correct id, real result. The reply is not wrong. It is late. The envelope cannot answer what to do with it, because the id matches and the version matches, and still the client must not apply the result to a request that no longer exists.
 
-The answer lives outside the envelope: a pending-request map from id to waiting caller. When a request is sent, an entry is added. When its reply arrives, the entry is removed and the caller is woken. When a request times out or is cancelled, the entry is removed without waking anyone — so a late reply finds no waiting request and is discarded. Timeouts and cancellation require cleanup of pending state. Without the cleanup, the map grows without bound, and a late reply can be applied to the wrong wait: an id reused for a new request could receive the old request's reply.
+The answer lives outside the envelope: a pending-request map from id to waiting caller. When a request is sent, an entry is added. When its reply arrives, the entry is removed and the caller is woken. When a request times out or is cancelled, the entry is removed without waking anyone — so a late reply finds no waiting request and is discarded.
+
+Timeouts and cancellation require cleanup of pending state. Without the cleanup, the map grows without bound, and a late reply can be applied to the wrong wait: an id reused for a new request could receive the old request's reply.
 
 A notification makes the point from the other side. A notification has no id by contract, so it can never appear in the pending map and can never complete a request. Run one through the validator and it is rejected:
 
@@ -199,6 +257,8 @@ result({"jsonrpc": "2.0", "method": "progress", "params": {}}, 10)
 Unknown or duplicate ids must not be applied to another request. A duplicate reply — the same id arriving twice — must complete its request once and be discarded the second time. An unknown id — a reply for a request the client never sent — must be discarded, not matched to the nearest waiting request. The rule is strict because the failure mode is silent: a misapplied reply does not raise an error, it delivers the wrong answer with a straight face.
 
 > **Key idea.** Arrival order is not identity. The order replies arrive in says nothing about which request each reply answers. Only the id says that, and a reply whose id matches no waiting request answers nothing. If you remember one sentence from this chapter, remember that one — it is the same sentence as Section 1, stated for the case that breaks it.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a predicate
 
@@ -212,9 +272,13 @@ Here $\text{dict}(r)$ means $r$ is a dictionary; $v(r)$ is the version string ca
 
 Read the conjunction as a list of promises, and each promise as a test. "Version is `2.0`" is a test: send a `1.0` reply and check that it raises. "Type matches" is a test: send id `True` for request id `1` and check that it raises. "Exactly one of result and error" is a test: send a reply carrying both and check that it raises. The predicate turns good intentions into checkable facts.
 
-The predicate is also a state machine in disguise. A concurrent client holds a pending-request map, and each id moves through three states: **waiting** (the request was sent, no reply yet), **completed** (the reply arrived and matched), and **cleaned up** (the request timed out or was cancelled, and the entry was removed). A reply is applied only to an id in the waiting state. A reply for a completed id is a duplicate and is discarded. A reply for a cleaned-up id is late and is discarded. A reply for an id that was never waiting is unknown and is discarded. The validator checks the message; the map checks the state. Both are needed, and neither replaces the other.
+The predicate is also a state machine in disguise. A concurrent client holds a pending-request map, and each id moves through three states: **waiting** (the request was sent, no reply yet), **completed** (the reply arrived and matched), and **cleaned up** (the request timed out or was cancelled, and the entry was removed).
+
+A reply is applied only to an id in the waiting state. A reply for a completed id is a duplicate and is discarded. A reply for a cleaned-up id is late and is discarded. A reply for an id that was never waiting is unknown and is discarded. The validator checks the message; the map checks the state. Both are needed, and neither replaces the other.
 
 Production needs one more state than this chapter's lab: **negotiating**. Tool calls before initialization and capability negotiation are refused by a lifecycle state — the envelope does not enforce it, the client does. A host that allows `tools/call` before `initialize` has completed is a host that calls tools on a server whose capabilities it has never seen. The lifecycle is Lesson 13's territory in general, but the principle belongs here: the envelope validates messages, and a separate state machine validates when each message may be sent.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of arrival order
 
@@ -226,17 +290,25 @@ There is exactly $1$ identity permutation. The total number of possible arrival 
 
 $$P(\text{correct by arrival}) = \frac{1}{N!}$$
 
-Here $P(\text{correct by arrival})$ is the probability that matching replies to requests by arrival order assigns every reply to the right request, $N$ is the number of concurrent requests, and $N!$ is the number of possible arrival orders. Work it out for numbers you can feel. For $N = 2$, the probability is $\frac{1}{2}$ — a coin flip. For $N = 3$, it is $\frac{1}{6}$. For $N = 4$, it is $\frac{1}{24} \approx 0.042$. For $N = 5$, it is $\frac{1}{120} \approx 0.0083$. At five concurrent requests, a client that ignores ids is wrong more than 99 times out of 100.
+Here $P(\text{correct by arrival})$ is the probability that matching replies to requests by arrival order assigns every reply to the right request, $N$ is the number of concurrent requests, and $N!$ is the number of possible arrival orders. Work it out for numbers you can feel. For $N = 2$, the probability is $\frac{1}{2}$ — a coin flip.
 
-Now the assumptions, because they matter as much as the formula. The derivation assumed every arrival order is equally likely, which is the pessimistic case: real servers are not uniformly random, and a fast server may usually answer in order. But "usually" is not a correctness argument. A client that is right when the server is fast and wrong when the server is slow is a client whose failures cluster exactly where the system is under load — the worst place for a silent misassignment. The formula's value is what it motivates: correlate by id, always, because arrival order carries no information about which request a reply answers.
+For $N = 3$, it is $\frac{1}{6}$. For $N = 4$, it is $\frac{1}{24} \approx 0.042$. For $N = 5$, it is $\frac{1}{120} \approx 0.0083$. At five concurrent requests, a client that ignores ids is wrong more than 99 times out of 100.
+
+Now the assumptions, because they matter as much as the formula. The derivation assumed every arrival order is equally likely, which is the pessimistic case: real servers are not uniformly random, and a fast server may usually answer in order. But "usually" is not a correctness argument. A client that is right when the server is fast and wrong when the server is slow is a client whose failures cluster exactly where the system is under load — the worst place for a silent misassignment.
+
+The formula's value is what it motivates: correlate by id, always, because arrival order carries no information about which request a reply answers.
 
 A second piece of arithmetic concerns the pending map. If $N$ requests are outstanding, the map holds $N$ entries:
 
 $$|\text{pending}| \leq N$$
 
-Here $|\text{pending}|$ is the number of entries in the pending-request map and $N$ is the number of concurrent requests. The bound is the reason timeout cleanup matters: without it, the map grows by one entry per request and never shrinks, and a long-lived client accumulates entries for requests that finished hours ago. With cleanup, the map is bounded by the concurrency, not by the history. That is the same pattern as Lesson 06's budget argument: a bound that holds no matter what the other side does is worth more than a heuristic that usually works.
+Here $|\text{pending}|$ is the number of entries in the pending-request map and $N$ is the number of concurrent requests. The bound is the reason timeout cleanup matters: without it, the map grows by one entry per request and never shrinks, and a long-lived client accumulates entries for requests that finished hours ago.
+
+With cleanup, the map is bounded by the concurrency, not by the history. That is the same pattern as Lesson 06's budget argument: a bound that holds no matter what the other side does is worth more than a heuristic that usually works.
 
 > **Common mistake.** Treating "the server usually answers in order" as a design assumption. Usually is a statement about the past. The protocol must be correct for every arrival order, including the one that has never happened yet — because the first time it happens in production is the first time a reply is delivered to the wrong caller, silently.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of remembering every request
 
@@ -253,6 +325,8 @@ Building a request is one dictionary. Validating a response is one guard clause.
 The fix is not to stop remembering. It is to remember exactly what correlation needs — the id, the waiting caller, and a deadline — and nothing else. That is the same lesson as Lesson 08's context engineering, stated for a different memory: choose the evidence each decision actually needs, instead of keeping everything. And the retained state itself must live somewhere durable when the client is long-lived, which is Lesson 13's territory.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-message cost, repeated across a session, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — correlate by id, bound the map by concurrency, authorize separately from negotiation. That is what agent engineering is.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Protocol, envelope, client
 
@@ -276,6 +350,8 @@ The rule for choosing is simple, and it is worth memorizing:
 
 The common failure is the reverse: treating a successful handshake as trust, treating discovery as permission, or treating a well-formed result as a true one. Each confusion removes one layer of checking, and the system fails at exactly the layer that was removed.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -290,6 +366,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "A valid envelope means a true result."** No. A valid envelope is a property of the message, not a property of the truth. The result is data from outside the system, and data from outside must be verified against something the host controls before the host acts on it.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of validating a message by hand before trusting it.
@@ -298,15 +376,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Build a `tools/list` request with id `7`. Then parse the response `{"jsonrpc": "2.0", "id": 7, "result": {"tools": ["lookup", "refund"]}}` for request `7`. What does each function return, and how many keys does the request have?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** `request(7, "tools/list")` builds `{"jsonrpc": "2.0", "id": 7, "method": "tools/list"}`: three keys, no `params`, because no parameters were supplied. `result(response, 7)` checks the reply: it is a dictionary, the version is `"2.0"`, the id is present, the id type matches (both numbers), the id value matches (`7 == 7`), there is no `error`, and there is a `result`. All seven conditions pass, so the function returns the result: `{"tools": ["lookup", "refund"]}`.
 
 **Answer.** The request is `{"jsonrpc": "2.0", "id": 7, "method": "tools/list"}` with three keys; the parsed result is `{"tools": ["lookup", "refund"]}`.
 
 **What this teaches.** The request carries no `params` key when none were supplied, and the response returns only its `result` — the caller never sees the envelope. If the response id had been `8`, the same call would raise `ValueError`, even though everything else about the reply was correct.
 
+</details>
+
 ### Q2 · Calculation: arrival-order matching
 
 **Question.** Four requests are outstanding and their responses arrive in a random order, every permutation equally likely. What is the probability that matching replies to requests by arrival order gets every reply right? Why is this the wrong way to match?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** There are $N = 4$ requests, so there are $N! = 4! = 24$ possible arrival orders. Arrival-order matching is correct only for the identity permutation — the one order in which the first arrival really is the first request's reply, and so on. The probability is $P = \frac{1}{N!} = \frac{1}{24} \approx 0.042$, about 4.2%.
 
@@ -314,11 +402,19 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Arrival order carries no information about which request a reply answers. A client that matches by arrival order is wrong about 96 times out of 100 at this concurrency — and its failures cluster exactly where the system is under load, because load is what makes servers answer out of order. Correlate by id, always.
 
+</details>
+
 ### Q3 · Coding: implement and test rejection cases
 
 **Question.** Add tests for a wrong id type, a reply carrying both `result` and `error`, and a notification mistaken for a response.
 
-**Work it through.** The trick to testing "this must not happen" is to assert on the exception, not on the output. Each case must raise `ValueError`, and the `else` clause turns "nothing happened" into a failure. The wrong-id-type case is the subtle one. The string case is straightforward: `"1" == 1` is false in Python, so either check would catch it. The boolean case is the trap: `True == 1` is true in Python, so a validator written with `==` alone would accept id `True` for request id `1` — and only the type check stops it. Test both, because the boolean is the case a bare equality check would miss.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** The trick to testing "this must not happen" is to assert on the exception, not on the output. Each case must raise `ValueError`, and the `else` clause turns "nothing happened" into a failure. The wrong-id-type case is the subtle one. The string case is straightforward: `"1" == 1` is false in Python, so either check would catch it.
+
+The boolean case is the trap: `True == 1` is true in Python, so a validator written with `==` alone would accept id `True` for request id `1` — and only the type check stops it. Test both, because the boolean is the case a bare equality check would miss.
 
 ```python
 def test_wrong_id_type():
@@ -351,9 +447,15 @@ Trace the boolean case: `type(True)` is `bool` and `type(1)` is `int`, so the ty
 
 **What this teaches.** Negative tests are as important as positive ones, and the `else` clause on each `try` turns "nothing happened" into a failure, which is exactly what a negative test must do. The boolean id is the case most often forgotten, and it is the case that catches validators written with `==` alone.
 
+</details>
+
 ### Q4 · Intermediate: reorder, duplicate, delay
 
 **Question.** Design a fake transport that reorders, duplicates, and delays replies, and say what the client must do with each.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference design.** Build a fake transport that holds a queue of replies and delivers them under script control: in order, reversed, with one reply duplicated, with one reply delayed past its request's timeout, and with one reply carrying an unknown id. The client under test keeps a pending-request map from id to waiting caller.
 
@@ -363,9 +465,15 @@ Add initialization and capability state to the client so that tool calls before 
 
 **Limits.** This design is a reference, not a claim that the extension was implemented or measured. Simulated transports establish mechanism behavior, not live-server quality: a real server adds variable latency, ambiguous errors, and partial failures that a frozen fixture cannot show.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that a strict validator improves on a lenient one?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference experiment.** Freeze a reply suite that covers correct replies, wrong versions, wrong id values, wrong id types, error replies, replies carrying both `result` and `error`, missing results, notifications, duplicates, late replies, and unknown ids. For each reply, record the expected outcome: accept with a specific result, or reject with `ValueError`. Run the strict validator and a lenient variant — one that checks the id value but not its type, and reads `result` without checking for `error` — against the same suite, with the same request ids.
 
@@ -375,11 +483,17 @@ For stochastic servers, use paired request ids and record server versions and se
 
 **Limits.** Frozen suites establish mechanism behavior, not live-server quality. A validator that is perfect on deterministic fixtures can still fail on a real server with variable latency and ambiguous errors. Production requires concurrency, recovery, and online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-A protocol standardizes how a host and a server talk; JSON-RPC is the message layer underneath, where requests carry ids and responses must match them. A discovered tool is not automatically trusted or authorized, and server output is untrusted data. Correlation uses the id, never arrival order — with $N$ requests in flight, arrival-order matching is right only with probability $\frac{1}{N!}$ — and timeouts and cancellation require cleanup of pending state. The validator is a seven-condition predicate, and each condition is a test. And the lab is an envelope exercise, not a complete client: initialization, capability negotiation, transports, and authorization live outside it.
+A protocol standardizes how a host and a server talk; JSON-RPC is the message layer underneath, where requests carry ids and responses must match them. A discovered tool is not automatically trusted or authorized, and server output is untrusted data. Correlation uses the id, never arrival order — with $N$ requests in flight, arrival-order matching is right only with probability $\frac{1}{N!}$ — and timeouts and cancellation require cleanup of pending state.
+
+The validator is a seven-condition predicate, and each condition is a test. And the lab is an envelope exercise, not a complete client: initialization, capability negotiation, transports, and authorization live outside it.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the failure exits without naming a framework? Can you explain why a reply with id `True` is rejected for a request with id `1`, and what would go wrong if it were accepted? Can you write a new assertion, add it to the tests, and show it failing on an incorrect implementation?
 

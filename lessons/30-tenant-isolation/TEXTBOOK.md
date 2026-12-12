@@ -4,7 +4,41 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 09 and 16, especially retrieval (Lesson 09) and security boundaries (Lesson 16)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a retriever that returns only its own tenant's documents or explicitly public ones, and a concrete sense of what a filter in the wrong place can and cannot leak. Second pass: Sections 5–9, then build the multi-tenant cache extension from the deep dive and change one scope at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the prefilter will feel earned rather than imposed.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a retriever that returns only its own tenant's documents or explicitly public ones, and a concrete sense of what a filter in the wrong place can and cannot leak.
+
+Second pass: Sections 5–9, then build the multi-tenant cache extension from the deep dive and change one scope at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the prefilter will feel earned rather than imposed.
+
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A private document that scored 99](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the retriever](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: how do you prove nothing leaked?](#chapter-section-6)
+- [7. From code to a state machine](#chapter-section-7)
+- [8. The mathematics of ranking after filtering](#chapter-section-8)
+- [9. The cost of remembering scope](#chapter-section-9)
+- [10. Prefilter, postfilter, generation filter, separate indexes](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
 
 ## 1. A private document that scored 99
 
@@ -12,29 +46,45 @@ Imagine you run a retrieval service shared by many customers. Each customer is a
 
 What should the service return? The answer is obvious once you say it out loud: tenant B's document must never appear in tenant A's results, no matter how well it matches. Relevance is not authorization. A document that matches perfectly and belongs to someone else is not a good result; it is a leak.
 
-But the obvious answer is not what a naive implementation does. A naive implementation retrieves the top results first and filters them afterwards: take the global top 5, remove the ones tenant A may not see, and return what is left. In the example above, the global top 5 are all tenant B's documents. Filtering afterwards leaves tenant A with nothing — an empty result for a question she has a perfectly good document for. The filter was in the wrong place, and the wrong place cost both correctness and privacy at once.
+But the obvious answer is not what a naive implementation does. A naive implementation retrieves the top results first and filters them afterwards: take the global top 5, remove the ones tenant A may not see, and return what is left. In the example above, the global top 5 are all tenant B's documents.
+
+Filtering afterwards leaves tenant A with nothing — an empty result for a question she has a perfectly good document for. The filter was in the wrong place, and the wrong place cost both correctness and privacy at once.
 
 > **Key idea.** Authorization is a data-plane invariant, not a display rule. Filter the candidates before ranking, never after it — and derive the tenant from trusted authentication, never from the request itself. If you remember one sentence from this chapter, remember that one.
 
 That is the whole idea. The rest of this chapter is the engineering that makes it hold: how the filter is written, how a cache can undo it, how a public flag can be misread, and where the guarantees stop.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any index, any cache, or any code, there are five words. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and every later section will feel mysterious.
 
-> **Definition — tenant.** A tenant is one customer of a shared system, with its own data, its own users, and its own authorization scope. Tenants share infrastructure; they must never share data.
+### tenant
 
-> **Definition — authorization.** Authorization is the decision whether a given actor may access a given resource. It is enforced by the system, from trusted identity, before the resource is used — not by asking the actor, and not by hoping the model will not mention it.
+A tenant is one customer of a shared system, with its own data, its own users, and its own authorization scope. Tenants share infrastructure; they must never share data.
 
-> **Definition — prefilter.** A prefilter restricts the candidate set to authorized documents before ranking. Only authorized documents are scored, sorted, and returned. The ranking never sees an unauthorized document.
+### authorization
 
-> **Definition — postfilter.** A postfilter ranks first and removes unauthorized documents afterwards. The ranking sees every document, and the filter can only subtract from a list that is already wrong.
+Authorization is the decision whether a given actor may access a given resource. It is enforced by the system, from trusted identity, before the resource is used — not by asking the actor, and not by hoping the model will not mention it.
 
-> **Definition — deny by default.** Deny by default means that access is refused unless it is explicitly granted. A document is visible only if its owner is the requester, or it is explicitly marked public. Everything else — including documents with no owner at all — is invisible.
+### prefilter
+
+A prefilter restricts the candidate set to authorized documents before ranking. Only authorized documents are scored, sorted, and returned. The ranking never sees an unauthorized document.
+
+### postfilter
+
+A postfilter ranks first and removes unauthorized documents afterwards. The ranking sees every document, and the filter can only subtract from a list that is already wrong.
+
+### deny by default
+
+Deny by default means that access is refused unless it is explicitly granted. A document is visible only if its owner is the requester, or it is explicitly marked public. Everything else — including documents with no owner at all — is invisible.
 
 Notice what is missing from these definitions. There is no mention of a particular vector database, a particular cache, or a particular framework. That is deliberate. Tenant isolation is an authorization idea, not a vendor idea. You can understand all of it with a list of dictionaries and a Python function, no index, no cluster, no account. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: filtering before ranking is a correctness property, and filtering after ranking is a display property. A display filter can hide a document from the answer while the document still influenced the ranking, the cache, the scores, or the trace. The prefilter prevents the influence. Section 6 measures the difference.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -65,7 +115,11 @@ Second, **the sort is deterministic**. Two documents with the same score are ord
 
 Third, notice what does not happen. The retriever never asks the model which documents the tenant may see. It never reads a tenant ID from the query text, and never trusts a document's own claim about who owns it. **Authorization is decided from the document's stored owner field and its explicit public flag, against the authenticated actor.** The model can propose the query, but only the filter can decide the candidates. That separation is what makes the isolation enforceable rather than decorative.
 
-Now consider the unhappy version of the same run. Suppose the retriever ranked first and filtered afterwards — the postfilter from Section 1. Measured on a store where tenant `a` owns one document scoring 1 and tenant `b` owns ten documents scoring 90 through 99: the global top 5 are all tenant `b`'s documents, and filtering afterwards leaves tenant `a` with nothing — an empty list. The prefilter returns `['a1']`, the one document she owns. Same store, same query, same top-5 request: one returns her document, the other returns nothing. Section 6 proves why.
+Now consider the unhappy version of the same run. Suppose the retriever ranked first and filtered afterwards — the postfilter from Section 1. Measured on a store where tenant `a` owns one document scoring 1 and tenant `b` owns ten documents scoring 90 through 99: the global top 5 are all tenant `b`'s documents, and filtering afterwards leaves tenant `a` with nothing — an empty list.
+
+The prefilter returns `['a1']`, the one document she owns. Same store, same query, same top-5 request: one returns her document, the other returns nothing. Section 6 proves why.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the retriever
 
@@ -80,9 +134,13 @@ def retrieve(actor,documents,k):
 
 This is the reference implementation in [solution.py](solution.py), and it is also the contract your lab implementation in [exercise.py](exercise.py) must satisfy. Let us take it apart line by line.
 
-The first line guards the request: `if not isinstance(actor,str) or not actor or k<0: raise ValueError('request')`. An actor that is not a string, or an empty string, is rejected. A negative `k` is rejected. Each of these is a shape check, and the shape is checked before anything else happens, because a retriever that runs on a malformed request is a retriever that can be confused about who is asking. Note what it does not check: it does not verify that the actor exists, or that the actor is authenticated. Authentication happens before this function is called, and the function trusts its input. Section 5 returns to what that trust costs.
+The first line guards the request: `if not isinstance(actor,str) or not actor or k<0: raise ValueError('request')`. An actor that is not a string, or an empty string, is rejected. A negative `k` is rejected. Each of these is a shape check, and the shape is checked before anything else happens, because a retriever that runs on a malformed request is a retriever that can be confused about who is asking.
 
-The second line is the prefilter: `allowed=[d for d in documents if d.get('owner')==actor or d.get('public') is True]`. A document is a candidate if its owner equals the actor, or if its `public` field is exactly `True`. Read the two conditions carefully, because each one carries a decision. `d.get('owner')==actor` uses `.get`, so a document with no owner field has an owner of `None`, which equals no actor — an ownerless document is invisible to everyone. `d.get('public') is True` uses `is`, not truthiness: a `public` value of `1` is not `True`, and a `public` value of `"yes"` is not `True`. Only the explicit boolean `True` makes a document public. That strictness is deliberate, and Section 5 shows what it prevents.
+Note what it does not check: it does not verify that the actor exists, or that the actor is authenticated. Authentication happens before this function is called, and the function trusts its input. Section 5 returns to what that trust costs.
+
+The second line is the prefilter: `allowed=[d for d in documents if d.get('owner')==actor or d.get('public') is True]`. A document is a candidate if its owner equals the actor, or if its `public` field is exactly `True`. Read the two conditions carefully, because each one carries a decision. `d.get('owner')==actor` uses `.get`, so a document with no owner field has an owner of `None`, which equals no actor — an ownerless document is invisible to everyone. `d.get('public') is True` uses `is`, not truthiness: a `public` value of `1` is not `True`, and a `public` value of `"yes"` is not `True`.
+
+Only the explicit boolean `True` makes a document public. That strictness is deliberate, and Section 5 shows what it prevents.
 
 The third line sorts and slices: `sorted(allowed,key=lambda d:(-d['score'],d['id']))[:k]`. The sort key is a pair: the negative score, so that higher scores come first, and the document ID, so that ties break alphabetically. The slice `[:k]` takes the first `k` after sorting — which is the prefilter's whole point. The top-k is taken from the authorized candidates, not from the global ranking, so the result is always full up to the number of authorized documents, and never padded with unauthorized ones.
 
@@ -101,13 +159,19 @@ with self.assertRaises(ValueError): retrieve('',docs,1)
 
 The first assertion is tenant `a` asking for the top 2: the candidates are `mine` and `pub`, sorted by score into `['pub', 'mine']`. The second is tenant `b` asking for the top 1: the candidates are `secret` and `pub`, and the top 1 is `['secret']`. The third is an empty actor, which raises `ValueError`. Run them with `python scripts/check.py 30-tenant-isolation`.
 
-The edge cases are worth measuring too, because they show what the filter actually does. Measured by running the reference: `k = 0` returns `[]`, an empty list, not an error — asking for nothing returns nothing. `k = 99` against two candidates returns both, `['pub', 'mine']` — asking for more than exists returns what exists, not an error. `k = -1` raises `ValueError`. A document with `public` set to `1` is excluded: measured, tenant `a` sees only `['real-pub']` from a store holding a `public: 1` document scoring 100, a `public: True` document scoring 50, and an unflagged document scoring 60 — the highest-scoring document in the store is invisible because its public flag is the integer `1`, not the boolean `True`. A document with no owner and no public flag is excluded for everyone: measured, an orphan document returns `[]`. And three documents tied at a score of 5 return in ID order, `['a', 'm', 'z']` — the tie-break is alphabetical, not insertion order.
+The edge cases are worth measuring too, because they show what the filter actually does. Measured by running the reference: `k = 0` returns `[]`, an empty list, not an error — asking for nothing returns nothing. `k = 99` against two candidates returns both, `['pub', 'mine']` — asking for more than exists returns what exists, not an error. `k = -1` raises `ValueError`.
+
+A document with `public` set to `1` is excluded: measured, tenant `a` sees only `['real-pub']` from a store holding a `public: 1` document scoring 100, a `public: True` document scoring 50, and an unflagged document scoring 60 — the highest-scoring document in the store is invisible because its public flag is the integer `1`, not the boolean `True`.
+
+A document with no owner and no public flag is excluded for everyone: measured, an orphan document returns `[]`. And three documents tied at a score of 5 return in ID order, `['a', 'm', 'z']` — the tie-break is alphabetical, not insertion order.
 
 ### What this code is not
 
 This is not a vector index. Nothing here embeds, searches, or ranks by similarity; the scores are given. This is not authentication: nothing here proves who the actor is, and an actor string supplied by the model is not trusted identity. And this is not a production retriever — it scans every document on every query, it has no cache, no pagination, and no protection against a document that is missing its score field.
 
 That spareness is the point. When you later use a real retrieval system, it will do many things at once: index documents, cache results, enforce quotas, log queries. Each of those features will be easier to understand because you have already seen the five lines underneath. Systems add scale. They do not change the filter: authorize first, rank second, return IDs.
+
+<a name="chapter-section-5"></a>
 
 ## 5. Everything that can go wrong
 
@@ -119,35 +183,51 @@ A retriever that only works when everything goes right is a demo. The interestin
 
 **Score leakage.** The retriever filters the documents but returns the scores, or the ranking positions, of the unfiltered set. Tenant A learns that a document scoring 99 exists, even though she cannot see it — and from the score, she may infer what it is about, or that it exists at all. Existence is information. A filtered answer must not carry the shape of the unfiltered one: no scores, no counts, no "5 results, 4 hidden."
 
-**Truthy public flag.** A document carries `public: 1`, or `public: "yes"`, and a truthiness check treats it as public. The `is True` check exists to prevent exactly this: only the explicit boolean `True` makes a document public. Measured: a `public: 1` document scoring 100 is invisible to tenant `a`, while a `public: True` document scoring 50 is visible. Data that arrives from another system — a JSON import, a migration, a sloppy writer — will carry `1` where you expected `True`, and the strict check is what stands between that sloppiness and a leak.
+**Truthy public flag.** A document carries `public: 1`, or `public: "yes"`, and a truthiness check treats it as public. The `is True` check exists to prevent exactly this: only the explicit boolean `True` makes a document public. Measured: a `public: 1` document scoring 100 is invisible to tenant `a`, while a `public: True` document scoring 50 is visible.
+
+Data that arrives from another system — a JSON import, a migration, a sloppy writer — will carry `1` where you expected `True`, and the strict check is what stands between that sloppiness and a leak.
 
 **Ownerless documents.** A document has no owner field. The `.get('owner')` returns `None`, which equals no actor, so the document is invisible to everyone — deny by default. That is the safe failure: an unowned document that nobody can see is a bug you can find, while an unowned document that everyone can see is a leak you may never notice.
 
-**Untrusted actor.** The actor string comes from the request, or from the model, rather than from authentication. A caller who can set her own actor to `b` can read `b`'s documents, and the filter — correct as written — will happily serve them, because it was given a lie and told it was the truth. The filter enforces authorization; authentication supplies the identity it enforces. **Test this by calling `retrieve` with actor `'b'` and watching it return `['secret']` — the function is correct, and the system is still broken, because the identity was never verified.**
+**Untrusted actor.** The actor string comes from the request, or from the model, rather than from authentication. A caller who can set her own actor to `b` can read `b`'s documents, and the filter — correct as written — will happily serve them, because it was given a lie and told it was the truth.
+
+The filter enforces authorization; authentication supplies the identity it enforces. **Test this by calling `retrieve` with actor `'b'` and watching it return `['secret']` — the function is correct, and the system is still broken, because the identity was never verified.**
 
 > **Common mistake.** Treating the model's words as the authorization. A model that says "this document is public" is reporting a claim, not a field. The filter reads the stored `public` flag, and nothing else. If the flag lives only in generated text, there is nothing to check, and the correct response is to fix the data, not to parse the sentence harder. Text about authorization is not authorization.
 
 One more detail deserves a second look: the error messages. The function raises `ValueError('request')` for an empty actor and a negative `k`, and nothing else. It never says "document not found" versus "document exists but you may not see it," because the distinction itself leaks existence. A generic error for both cases — the same message, the same timing, the same status — is the correct behavior, and Section 6 says why it matters for the count.
 
+<a name="chapter-section-6"></a>
+
 ## 6. The hard question: how do you prove nothing leaked?
 
 So far the chapter has said the prefilter prevents leaks, and now is the time to say what that claim means precisely enough to test. A leak is not a feeling; it is a set, and sets can be counted.
 
-Let $A$ be the set of documents the actor is authorized to see — her own plus the explicitly public ones — and let $R$ be the set of documents the retriever returned. Here $A$ is the authorized set and $R$ is the returned set. The isolation invariant is $R \subseteq A$: every returned document is authorized. The leak count is $|R \setminus A|$, the number of returned documents that are not authorized, where $\setminus$ reads as "excluding." **The invariant holds exactly when the leak count is zero.** That is a checkable fact: run the query, collect the returned IDs, and count how many fall outside the authorized set. Any count above zero is a leak, and there is no partial credit — one leaked document is a leak.
+Let $A$ be the set of documents the actor is authorized to see — her own plus the explicitly public ones — and let $R$ be the set of documents the retriever returned. Here $A$ is the authorized set and $R$ is the returned set. The isolation invariant is $R \subseteq A$: every returned document is authorized.
+
+The leak count is $|R \setminus A|$, the number of returned documents that are not authorized, where $\setminus$ reads as "excluding." **The invariant holds exactly when the leak count is zero.** That is a checkable fact: run the query, collect the returned IDs, and count how many fall outside the authorized set.
+
+Any count above zero is a leak, and there is no partial credit — one leaked document is a leak.
 
 Now measure the prefilter against the postfilter on recall, not just on leakage. Let $Rel$ be the set of authorized documents relevant to the query, and let $Ret$ be the returned set. Recall is $\text{recall} = \frac{|Ret \cap Rel|}{|Rel|}$, where $|Ret \cap Rel|$ is the number of returned documents that are both returned and relevant, and $|Rel|$ is the number of relevant authorized documents. The fraction reads as "how much of what you were allowed to find did you actually find."
 
-Work it out for the measured example from Section 3. Tenant `a` has one relevant authorized document, `a1`, so $|Rel| = 1$. The prefilter returns `['a1']`, so $|Ret \cap Rel| = 1$ and $\text{recall} = \frac{1}{1} = 1$. The postfilter returns `[]`, so $|Ret \cap Rel| = 0$ and $\text{recall} = \frac{0}{1} = 0$. Same store, same query, same top-5 request: the prefilter finds everything the tenant was allowed to find, and the postfilter finds nothing. The postfilter's recall is zero not because the tenant has no relevant documents, but because the ranking filled all five slots with unauthorized ones before the filter ran.
+Work it out for the measured example from Section 3. Tenant `a` has one relevant authorized document, `a1`, so $|Rel| = 1$. The prefilter returns `['a1']`, so $|Ret \cap Rel| = 1$ and $\text{recall} = \frac{1}{1} = 1$. The postfilter returns `[]`, so $|Ret \cap Rel| = 0$ and $\text{recall} = \frac{0}{1} = 0$.
+
+Same store, same query, same top-5 request: the prefilter finds everything the tenant was allowed to find, and the postfilter finds nothing. The postfilter's recall is zero not because the tenant has no relevant documents, but because the ranking filled all five slots with unauthorized ones before the filter ran.
 
 ![Two funnels: filter first finds a1, rank first clogs and finds nothing](../../docs/diagrams/textbook/30-funnels.svg)
 
 **Figure 30.2.** Filter first: five marbles pour through and a1 drops out. Rank first: the same five marbles clog the funnel and nothing comes out — recall 0.
 
-Now the assumptions, because they matter as much as the formulas. The recall arithmetic assumed the relevance set is known — in the lab it is, because the fixtures are tiny and hand-built. In production, relevance is judged, not given, and a recall of 1 on a frozen fixture is not a recall of 1 on live traffic. And the leak count assumes the returned IDs are the whole story: if scores, counts, or traces carry information about unauthorized documents, the leak count is zero while the leak is real. So $R \subseteq A$ is a necessary condition, not a sufficient one. Its value is what it motivates: test the invariant on every query path, including the cache path, the error path, and the background-job path — and audit the traces and the scores as well as the returned IDs.
+Now the assumptions, because they matter as much as the formulas. The recall arithmetic assumed the relevance set is known — in the lab it is, because the fixtures are tiny and hand-built. In production, relevance is judged, not given, and a recall of 1 on a frozen fixture is not a recall of 1 on live traffic.
+
+And the leak count assumes the returned IDs are the whole story: if scores, counts, or traces carry information about unauthorized documents, the leak count is zero while the leak is real. So $R \subseteq A$ is a necessary condition, not a sufficient one. Its value is what it motivates: test the invariant on every query path, including the cache path, the error path, and the background-job path — and audit the traces and the scores as well as the returned IDs.
 
 There is one more limit to state plainly. The invariant covers one query against one store. It says nothing about a second system downstream — a cache, a log, a training set — that also holds the documents. Each of those needs its own scoping, and a system that filters in the retriever but not in the cache still leaks through the cache. **Isolation is not a property you buy once; it is a property you re-establish at every boundary.**
 
 > **Key idea.** The invariant is $R \subseteq A$ and the leak count is $|R \setminus A| = 0$. The prefilter satisfies it by construction; the postfilter violates recall even when it satisfies the invariant — and a system that counts only leaks will miss the recall failure entirely.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a state machine
 
@@ -169,25 +249,39 @@ Read the invariant column as a list of promises. Each one is a property you can 
 
 A policy $\pi$ is not needed here, because nothing in this chapter proposes actions probabilistically. The filter is deterministic: given an actor and a store, the candidate set is fixed. That determinism is a feature. Tenant isolation moves the uncertainty out of the decision — there is no model choosing what is visible — and into the data, where the owner field and the public flag are explicit and checkable.
 
-Production needs a few more states than this chapter's retriever. A permission can be REVOKED between the query and the return, and the retriever must recheck before serving a cached result, or invalidate the cache on revocation. A document can be DELETED, and a cached ID must not resurrect it. And the request needs an AUDIT state: every query logs the actor, the returned IDs, and the policy version, so that a disputed access can be reconstructed — without logging the document contents, which would move the leak into the log.
+Production needs a few more states than this chapter's retriever. A permission can be REVOKED between the query and the return, and the retriever must recheck before serving a cached result, or invalidate the cache on revocation. A document can be DELETED, and a cached ID must not resurrect it.
+
+And the request needs an AUDIT state: every query logs the actor, the returned IDs, and the policy version, so that a disputed access can be reconstructed — without logging the document contents, which would move the leak into the log.
 
 > **Common mistake.** Treating a final answer as evidence about the world. Producing the text "here are your documents" does not prove the documents are yours. The text is a claim; the filter's candidate set and the audit log are the facts. If a user asked for a change, verify the final state and the authorization trace independently of whatever the model said. This is the same mistake as Lesson 06's silent danger, stated at the level of the whole system: text about actions is not actions.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of ranking after filtering
 
 Everything so far has been about one query and one leak. Now step back and ask what the prefilter costs, because a filter that is correct but too slow will be bypassed — and a bypassed filter is worse than a slow one, because it looks like protection while providing none.
 
-Let $N$ be the number of documents in the store, and let $M$ be the number of authorized candidates for this actor, where $M \leq N$. Here $N$ is the store size and $M$ is the candidate count. The prefilter scans all $N$ documents once, which costs $O(N)$, and then sorts the $M$ candidates, which costs $O(M \log M)$. The total is $O(N + M \log M)$, where $O$ reads as "on the order of." The postfilter also scans $N$ and sorts — but it sorts the global top-k, which costs $O(N \log k)$ in the worst case, and then filters. The two are the same order of magnitude; the prefilter is not slower in any way that matters.
+Let $N$ be the number of documents in the store, and let $M$ be the number of authorized candidates for this actor, where $M \leq N$. Here $N$ is the store size and $M$ is the candidate count. The prefilter scans all $N$ documents once, which costs $O(N)$, and then sorts the $M$ candidates, which costs $O(M \log M)$.
 
-Work it out for numbers you can feel. Take a store of $N = 1{,}000{,}000$ documents, and a tenant authorized to see $M = 1{,}000$ of them. The scan costs $1{,}000{,}000$ checks — one per document, each a comparison of two fields. The sort costs about $M \log_2 M = 1{,}000 \times \log_2 1{,}000 \approx 1{,}000 \times 10 = 10{,}000$ comparisons, because $\log_2 1{,}000$ is about $10$. The scan dominates, and the scan is linear: doubling the store doubles the scan, nothing more. The expensive part of retrieval is the ranking over $M$, and the prefilter makes $M$ small — which is the opposite of expensive. Filtering before ranking does not cost performance; it saves it, because the ranker never sees the documents it was never allowed to return.
+The total is $O(N + M \log M)$, where $O$ reads as "on the order of." The postfilter also scans $N$ and sorts — but it sorts the global top-k, which costs $O(N \log k)$ in the worst case, and then filters. The two are the same order of magnitude; the prefilter is not slower in any way that matters.
 
-Now the cache, because the cache is where the arithmetic changes. A cache key must include the tenant, the resource version, and the policy version, so the number of cache entries multiplies by the number of tenants: $T$ tenants with the same query produce $T$ entries, where $T$ is the tenant count. That is the price of isolation in the cache, and it is linear in $T$ — ten tenants cost ten entries, not a hundred. The alternative is one shared entry, which costs nothing in storage and everything in correctness, because the first tenant to fill it decides what every later tenant sees. **A shared cache entry is a leak with a hit rate.**
+Work it out for numbers you can feel. Take a store of $N = 1{,}000{,}000$ documents, and a tenant authorized to see $M = 1{,}000$ of them. The scan costs $1{,}000{,}000$ checks — one per document, each a comparison of two fields. The sort costs about $M \log_2 M = 1{,}000 \times \log_2 1{,}000 \approx 1{,}000 \times 10 = 10{,}000$ comparisons, because $\log_2 1{,}000$ is about $10$.
+
+The scan dominates, and the scan is linear: doubling the store doubles the scan, nothing more. The expensive part of retrieval is the ranking over $M$, and the prefilter makes $M$ small — which is the opposite of expensive. Filtering before ranking does not cost performance; it saves it, because the ranker never sees the documents it was never allowed to return.
+
+Now the cache, because the cache is where the arithmetic changes. A cache key must include the tenant, the resource version, and the policy version, so the number of cache entries multiplies by the number of tenants: $T$ tenants with the same query produce $T$ entries, where $T$ is the tenant count.
+
+That is the price of isolation in the cache, and it is linear in $T$ — ten tenants cost ten entries, not a hundred. The alternative is one shared entry, which costs nothing in storage and everything in correctness, because the first tenant to fill it decides what every later tenant sees. **A shared cache entry is a leak with a hit rate.**
 
 ![Lockers A, B, C hold their own papers; the shared shelf spills papers](../../docs/diagrams/textbook/30-lockers.svg)
 
 **Figure 30.3.** Lockers A, B, and C each hold their own papers; the open shelf labeled shared spills papers that belong to no one in particular. A shared shelf is a leak with a hit rate.
 
-Now the assumptions. The arithmetic assumed the scan is a single pass and the sort dominates only when $M$ is large. Real systems violate both: the store is indexed, so the scan is not a scan at all but an index lookup scoped by tenant — which is faster, not slower — and the ranking is approximate, not exact, so the sort cost is not the real cost. So $O(N + M \log M)$ is a teaching model, not a production measurement. Its value is what it motivates: push the filter into the index, so that unauthorized documents are never read from disk at all, and never let a performance argument move the filter after the ranking — because the ranking is where the leak happens, and moving the filter there is how the leak is built.
+Now the assumptions. The arithmetic assumed the scan is a single pass and the sort dominates only when $M$ is large. Real systems violate both: the store is indexed, so the scan is not a scan at all but an index lookup scoped by tenant — which is faster, not slower — and the ranking is approximate, not exact, so the sort cost is not the real cost.
+
+So $O(N + M \log M)$ is a teaching model, not a production measurement. Its value is what it motivates: push the filter into the index, so that unauthorized documents are never read from disk at all, and never let a performance argument move the filter after the ranking — because the ranking is where the leak happens, and moving the filter there is how the leak is built.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of remembering scope
 
@@ -195,13 +289,19 @@ There is a second piece of arithmetic in this chapter, quieter than the first bu
 
 Look again at the code. Every query re-derives the candidate set from the documents themselves: it reads each document's owner and public flag, fresh, on every call. Nothing is cached, nothing is remembered, and nothing can go stale. That is the safest possible design, and also the slowest: the scan is $O(N)$ on every query, and a store of a million documents pays that scan a million times a day.
 
-The usual answer is to cache the authorization decision — or better, to push it into the index, so that the query itself is scoped. But a cached decision can go stale: a permission revoked after the cache was filled is still served until the entry expires, and a document made public after the cache was filled is still hidden. The staleness window is the time between the change and the invalidation, and during that window the cache serves the old answer. **The cache trades correctness for speed, and the trade is measured in the staleness window, not in the hit rate.** A hit rate of 99% with a one-hour staleness window means that a revoked permission is honored for up to an hour after revocation — which is a leak with a deadline.
+The usual answer is to cache the authorization decision — or better, to push it into the index, so that the query itself is scoped. But a cached decision can go stale: a permission revoked after the cache was filled is still served until the entry expires, and a document made public after the cache was filled is still hidden.
+
+The staleness window is the time between the change and the invalidation, and during that window the cache serves the old answer. **The cache trades correctness for speed, and the trade is measured in the staleness window, not in the hit rate.** A hit rate of 99% with a one-hour staleness window means that a revoked permission is honored for up to an hour after revocation — which is a leak with a deadline.
 
 The fix is invalidation on change, or a fresh authority check on sensitive paths. Invalidation on change means the cache entry dies the moment the permission changes, so the window closes to zero — at the cost of a write path that must know about every cache. A fresh authority check means the cached result is re-verified before it is served, so the cache saves the ranking work but not the authorization work. Either way, the authorization decision is re-established at serving time, not only at fill time.
 
-There is a second cost, subtler than staleness: the audit log. Every query logs the actor, the returned IDs, and the policy version, and the log grows by one entry per query — linear in the number of queries, forever. A rough back-of-envelope estimate, not a measurement: a log line of a few hundred bytes, at a thousand queries a second, is a few hundred kilobytes a second, or tens of gigabytes a day. The growth is linear, so it never explodes; it just never stops. The question is not whether the log fits today, but what the retention policy is, and whether the log itself is scoped — because a log that records document contents has moved the leak into the log, and a log that records only IDs is safe to keep.
+There is a second cost, subtler than staleness: the audit log. Every query logs the actor, the returned IDs, and the policy version, and the log grows by one entry per query — linear in the number of queries, forever. A rough back-of-envelope estimate, not a measurement: a log line of a few hundred bytes, at a thousand queries a second, is a few hundred kilobytes a second, or tens of gigabytes a day.
+
+The growth is linear, so it never explodes; it just never stops. The question is not whether the log fits today, but what the retention policy is, and whether the log itself is scoped — because a log that records document contents has moved the leak into the log, and a log that records only IDs is safe to keep.
 
 The same lesson from Lesson 06 appears here in a gentler form. The history retained is linear in the number of queries, and the work per query is constant — one scan, one sort, one slice — as long as the filter runs first. The retriever scales because each query touches only its own candidates. That is the property to preserve when you extend it: never let a query read a document it was never allowed to return.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Prefilter, postfilter, generation filter, separate indexes
 
@@ -221,6 +321,8 @@ These four compose in history, not in code: the prefilter is the default, the po
 
 The common failure is the reverse: reaching for a separate index per tenant to solve a problem that one prefilter handles cleanly, or trusting the model to omit what it should never have seen. Each additional mechanism adds cost, latency, and failure surfaces. A shared store with a prefilter does not need a thousand indexes. If you find yourself designing a per-tenant fleet for a filter that fits in five lines, stop and write the filter first.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real privacy.
@@ -235,6 +337,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "The model can be trusted to omit unauthorized documents."** No. A model is not an enforcement boundary. It can quote, paraphrase, or leak a document it has seen, and no prompt makes that impossible. Authorization is enforced by the filter, in code, before the model ever sees the candidates.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a query by hand before trusting it.
@@ -243,15 +347,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A store holds `secret` (owner `b`, score 99), `mine` (owner `a`, score 1), and `pub` (public, score 2). What does `retrieve('a', docs, 2)` return, and what does `retrieve('b', docs, 1)` return? Which document is invisible to tenant `a`, and why?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** For tenant `a`, the candidates are the documents she owns or that are public: `mine` and `pub`. `secret` is owned by `b` and not public, so it is excluded before ranking. Sorting the candidates by score descending gives `pub` (2) before `mine` (1), and the top 2 are `['pub', 'mine']`. For tenant `b`, the candidates are `secret` and `pub`; sorting gives `secret` (99) first, and the top 1 is `['secret']`.
 
 **Answer.** `['pub', 'mine']` for `a`; `['secret']` for `b`. `secret` is invisible to `a` because it is owned by `b` and not marked public — its score of 99 is irrelevant.
 
 **What this teaches.** Authorization and relevance are different decisions, and the authorization decision runs first. If you traced the ranking first and then removed `secret`, you would have returned `['pub']` for `a` instead of `['pub', 'mine']` — the same store, the same query, a worse answer, because the filter ran in the wrong place.
 
+</details>
+
 ### Q2 · Calculation: recall of prefilter versus postfilter
 
 **Question.** Tenant `a` owns one relevant document, `a1`, scoring 1. Tenant `b` owns ten documents scoring 90 through 99. Both filters are asked for the top 5. What is the recall of each?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** Recall is $\text{recall} = \frac{|Ret \cap Rel|}{|Rel|}$, where $Rel$ is the set of relevant authorized documents and $Ret$ is the returned set. Here $|Rel| = 1$, because `a1` is the only relevant authorized document. The prefilter returns `['a1']`, so $|Ret \cap Rel| = 1$ and $\text{recall} = \frac{1}{1} = 1$. The postfilter ranks globally first: the top 5 are all `b`'s documents, and filtering afterwards leaves `[]`, so $|Ret \cap Rel| = 0$ and $\text{recall} = \frac{0}{1} = 0$.
 
@@ -259,9 +373,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Do not apply the recall numbers directly to production, for the reasons in Section 6: relevance is judged, not given, and a recall of 1 on a frozen fixture is not a recall of 1 on live traffic. The numbers are a teaching model. Their job is to make the ordering visible: the filter's position decides the recall, not the filter's care.
 
+</details>
+
 ### Q3 · Coding: implement and test the failure exits
 
 **Question.** Add tests for the tie-break, the truthy public flag, and the ownerless document.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick to testing "this must not be visible" is to put a high-scoring unauthorized document in the store and assert that it never appears — the score is the bait, and the assertion is the trap. Use the lab's own assertions as the model, and add the measured edge cases:
 
@@ -286,31 +406,55 @@ Trace the first assertion: `fake-pub` scores 100 but its `public` is the integer
 
 **What this teaches.** Negative tests are as important as positive ones, and the high-scoring unauthorized document is the standard technique for proving that a filter works: if the filter were absent, the bait would be returned first, and the test would fail loudly. Notice the `k = 10` in the first assertion: asking for more than exists returns what exists, and the assertion proves the result is exactly the authorized set, no more and no less.
 
+</details>
+
 ### Q4 · Intermediate: multi-tenant cache and revocation
 
 **Question.** Design a multi-tenant cache with scoped keys, and test identity confusion, deleted documents, revocation, and audit visibility.
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Reference design.** Start from the runnable minimal answer in [solution.py](solution.py): authorize first, rank second, return IDs. Then add a cache whose key is the tuple `(tenant, query, resource_version, policy_version)`, where the resource version changes when a document changes and the policy version changes when an authorization rule changes. Two tenants with the same query produce two entries, and a policy change invalidates every entry at once by bumping the policy version.
 
-Test identity confusion: store the same document ID under two tenants with different contents, and check that each tenant is served her own record — a cache key of just the document ID fails this test by serving the first tenant's record to the second. Test deleted documents: delete a document, then query, and check that a cached ID does not resurrect it — the serving path must re-verify existence, or the cache must be invalidated on delete. Test revocation: revoke a permission, then query, and check that the cached result is not served — either the revocation invalidates the entry, or the serving path re-checks authority. Test audit visibility: log the actor, the returned IDs, and the policy version for every query, and check that the log contains no document contents — a log that records contents has moved the leak into the log.
+Test identity confusion: store the same document ID under two tenants with different contents, and check that each tenant is served her own record — a cache key of just the document ID fails this test by serving the first tenant's record to the second. Test deleted documents: delete a document, then query, and check that a cached ID does not resurrect it — the serving path must re-verify existence, or the cache must be invalidated on delete.
+
+Test revocation: revoke a permission, then query, and check that the cached result is not served — either the revocation invalidates the entry, or the serving path re-checks authority. Test audit visibility: log the actor, the returned IDs, and the policy version for every query, and check that the log contains no document contents — a log that records contents has moved the leak into the log.
 
 **Limits.** A local cache establishes mechanism behavior, not production isolation. It has no real authentication, no concurrent writers, and no protection against a cache that is shared across services. Production requires tenant-scoped indexes, revocation propagation, and monitoring of cross-tenant hits — none of which a single-process simulation can provide. State these limits in the report, alongside the results.
+
+</details>
 
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that prefiltering actually helps, rather than merely adding a filter?
 
-**Reference experiment.** Freeze a store with two synthetic tenants, colliding document IDs, and different secrets, and a fixed set of queries with known relevant authorized documents. Run two retrievers against the same store and the same queries: one that prefilters before ranking, and one that ranks globally and postfilters. For each query, record the leak count $|R \setminus A|$, the recall $\frac{|Ret \cap Rel|}{|Rel|}$, and the number of returned IDs. The prefilter should show a leak count of zero and a recall of 1 on every query; the postfilter should show a recall of 0 whenever the unauthorized documents outrank the authorized ones. Repeat with several orderings of the documents and report the counts per ordering, so that a single lucky ordering cannot hide a systematic failure.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze a store with two synthetic tenants, colliding document IDs, and different secrets, and a fixed set of queries with known relevant authorized documents. Run two retrievers against the same store and the same queries: one that prefilters before ranking, and one that ranks globally and postfilters. For each query, record the leak count $|R \setminus A|$, the recall $\frac{|Ret \cap Rel|}{|Rel|}$, and the number of returned IDs.
+
+The prefilter should show a leak count of zero and a recall of 1 on every query; the postfilter should show a recall of 0 whenever the unauthorized documents outrank the authorized ones. Repeat with several orderings of the documents and report the counts per ordering, so that a single lucky ordering cannot hide a systematic failure.
 
 For the cache, run the same query from both tenants against a shared cache keyed by document ID alone, and against a scoped cache keyed by tenant, and count the cross-tenant hits each one serves. The shared cache should serve the wrong tenant's record; the scoped cache should serve none. If it does not, the key is not doing the job you think it is doing, and you should say so in the report rather than assuming the textbook is right.
 
 **Limits.** Synthetic tenants establish mechanism behavior, not live-system privacy. A retriever that is perfect on frozen fixtures can still fail against a real system with shared embeddings, cross-tenant training data, or a log that records contents. Production requires tenant-scoped indexes, revocation propagation, and online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-Authorization is a data-plane invariant: the candidates are decided before ranking, from the document's stored owner and its explicit public flag, against an actor supplied by trusted authentication — and a document scoring 99 that belongs to another tenant is invisible, because relevance never overrides ownership. The invariant is $R \subseteq A$ with a leak count of $|R \setminus A| = 0$, and the prefilter satisfies it by construction, while the postfilter violates recall even when it satisfies the invariant — measured, a recall of $\frac{1}{1} = 1$ against $\frac{0}{1} = 0$ on the same store and the same query. The sort is deterministic, ties broken by ID ascending, so the same query always returns the same order, and a `public` flag of `1` is not `True`, so only the explicit boolean makes a document public. Filtering before ranking costs $O(N + M \log M)$ against a store of $N$ documents with $M$ authorized candidates, and the ranking over the small $M$ is cheaper than ranking over $N$ — the filter saves performance, it does not cost it. And the guarantee covers one query against one store: the cache, the log, and every downstream system need their own scoping, their own invalidation, and their own audit, because isolation is re-established at every boundary, never inherited across one.
+Authorization is a data-plane invariant: the candidates are decided before ranking, from the document's stored owner and its explicit public flag, against an actor supplied by trusted authentication — and a document scoring 99 that belongs to another tenant is invisible, because relevance never overrides ownership. The invariant is $R \subseteq A$ with a leak count of $|R \setminus A| = 0$, and the prefilter satisfies it by construction, while the postfilter violates recall even when it satisfies the invariant — measured, a recall of $\frac{1}{1} = 1$ against $\frac{0}{1} = 0$ on the same store and the same query.
+
+The sort is deterministic, ties broken by ID ascending, so the same query always returns the same order, and a `public` flag of `1` is not `True`, so only the explicit boolean makes a document public. Filtering before ranking costs $O(N + M \log M)$ against a store of $N$ documents with $M$ authorized candidates, and the ranking over the small $M$ is cheaper than ranking over $N$ — the filter saves performance, it does not cost it.
+
+And the guarantee covers one query against one store: the cache, the log, and every downstream system need their own scoping, their own invalidation, and their own audit, because isolation is re-established at every boundary, never inherited across one.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the termination conditions without naming a database? Can you explain why a postfilter returns an empty list for a tenant who owns a relevant document, and what the prefilter returns instead? Can you write a new assertion, add it to the tests, and show it failing on an implementation that ranks first and filters afterwards?
 

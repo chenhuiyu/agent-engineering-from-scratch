@@ -6,6 +6,36 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working idempotent operation and a concrete sense of what a checkpoint can and cannot prove. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. The payment that may have happened twice](#chapter-section-1)
+- [2. Six words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building idempotent apply](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. The research experiment: one key, two outcomes](#chapter-section-5)
+- [6. The mathematics of the ambiguous window](#chapter-section-6)
+- [7. The outbox pattern: moving the uncertainty somewhere manageable](#chapter-section-7)
+- [8. Everything that can go wrong](#chapter-section-8)
+- [9. Five misunderstandings](#chapter-section-9)
+
+**Practice and mastery**
+
+- [10. Worked exercises with full solutions](#chapter-section-10)
+- [11. Summary and next step](#chapter-section-11)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. The payment that may have happened twice
 
 Imagine you order a concert ticket. You press pay. The screen freezes. The browser crashes before it shows any confirmation. Did the payment go through?
@@ -14,31 +44,49 @@ You do not know. That is the whole problem, and it is not a rare edge case — i
 
 The naive fix is to press pay again. If the first payment failed before charging you, the retry fixes everything. If the first payment succeeded and only the answer was lost, the retry charges you twice. The retry is a bet, and the stakes are real money.
 
-The engineering fix is to make the retry safe before it is ever needed. Give the operation a stable identity — an idempotency key — and make the service remember it. The first attempt executes the charge and stores the receipt under that key. The retry carries the same key, the service finds the stored receipt, and returns it without charging again. One charge, two attempts, one receipt. That is idempotency, and it is the difference between a system that survives a crash and a system that charges twice and apologizes later.
+The engineering fix is to make the retry safe before it is ever needed. Give the operation a stable identity — an idempotency key — and make the service remember it. The first attempt executes the charge and stores the receipt under that key. The retry carries the same key, the service finds the stored receipt, and returns it without charging again.
+
+One charge, two attempts, one receipt. That is idempotency, and it is the difference between a system that survives a crash and a system that charges twice and apologizes later.
 
 > **Key idea.** A crash does not create the problem; it reveals it. The problem is that an operation has two separate moments — the effect happening, and the caller learning that it happened — and a crash can land between them. Everything in this chapter is about that gap: how to shrink it, how to survive it, and how to answer honestly when you are standing inside it.
 
 That gap is the whole chapter. Everything else is the engineering that makes it survivable: how checkpoints record progress, how idempotency keys make retries safe, how the outbox pattern moves the uncertainty to a place where it can be managed, and what to do when the remote system offers no help at all.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Six words that do all the work
 
 Before any code, there are a few words to learn properly, because the rest of the chapter keeps using them in precise ways.
 
-> **Definition — harness.** A harness is everything around the model that makes an agent a system rather than a demo: tool execution, permissions, budgets, context management, state, logging, and recovery. The loop from Lesson 06 is the engine. The harness is the vehicle around it.
+### harness
 
-> **Definition — checkpoint.** A checkpoint is a durable record of progress: what has been decided, what has been done, and what remains. A checkpoint is written to storage that survives a crash, so that a restarted run can resume instead of starting over.
+A harness is everything around the model that makes an agent a system rather than a demo: tool execution, permissions, budgets, context management, state, logging, and recovery. The loop from Lesson 06 is the engine. The harness is the vehicle around it.
 
-> **Definition — idempotency key.** An idempotency key is a stable identifier for one intended operation — not a random retry number, but the identity of the operation itself. Repeating the operation with the same key must not repeat its effect. Repeating it with a different key is a different operation, and the system will treat it as one.
+### checkpoint
 
-> **Definition — receipt.** A receipt is the durable record that an effect happened, stored at the boundary where the effect was applied. A receipt is what a retry returns instead of re-applying the effect, and what reconciliation queries when the outcome is uncertain.
+A checkpoint is a durable record of progress: what has been decided, what has been done, and what remains. A checkpoint is written to storage that survives a crash, so that a restarted run can resume instead of starting over.
 
-> **Definition — outbox.** An outbox is a table, written in the same transaction as the business change, that records the intent to perform an external action — send a message, call a service, publish an event. A separate worker reads the outbox and delivers each entry. The outbox makes "the business change and the intent to tell someone about it" atomic, which is the closest a local system can get to atomicity with the outside world.
+### idempotency key
 
-> **Definition — unknown effect.** An unknown effect is the state of an operation whose outcome cannot be determined: the effect may or may not have happened, and there is no receipt and no query that can settle it. It is the most honest state in the system, and the correct response to it is reconciliation — ask what actually happened — never a blind retry.
+An idempotency key is a stable identifier for one intended operation — not a random retry number, but the identity of the operation itself. Repeating the operation with the same key must not repeat its effect. Repeating it with a different key is a different operation, and the system will treat it as one.
+
+### receipt
+
+A receipt is the durable record that an effect happened, stored at the boundary where the effect was applied. A receipt is what a retry returns instead of re-applying the effect, and what reconciliation queries when the outcome is uncertain.
+
+### outbox
+
+An outbox is a table, written in the same transaction as the business change, that records the intent to perform an external action — send a message, call a service, publish an event. A separate worker reads the outbox and delivers each entry. The outbox makes "the business change and the intent to tell someone about it" atomic, which is the closest a local system can get to atomicity with the outside world.
+
+### unknown effect
+
+An unknown effect is the state of an operation whose outcome cannot be determined: the effect may or may not have happened, and there is no receipt and no query that can settle it. It is the most honest state in the system, and the correct response to it is reconciliation — ask what actually happened — never a blind retry.
 
 Notice what is missing from these definitions. There is no promise of exactly-once execution. That promise is the central misunderstanding of this chapter, and it is worth killing early: a local checkpoint cannot make a remote side effect happen exactly once. Exactly-once execution of an external effect requires the external system to deduplicate or to answer a reconciliation query. Without one of those, the honest answer is "unknown", and any system that claims otherwise is hiding the gap rather than closing it.
 
 One more distinction, because it prevents a confusion that shows up in every later chapter: a **checkpoint** records local progress; a **receipt** records an external effect. A checkpoint that says "done" proves the local run finished its bookkeeping. It proves nothing about the remote system. Confusing the two is how a system reports success for a payment it never confirmed.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -64,7 +112,9 @@ Now consider the three places a crash can land, because the crash point decides 
 
 **Before the effect.** The intent is persisted, the service was never called, nothing happened. On restart, the harness retries with the same key k. The service sees a new key, applies the effect once, stores the receipt. One effect, one receipt, correct outcome.
 
-**After the effect, before the acknowledgment.** The service applied the effect and stored the receipt, but the caller crashed before persisting it. The caller's checkpoint says "not done". On restart, the harness retries. With the same key k, the service finds the stored receipt and returns it without applying the effect again. One effect, correct outcome. With a new key — "k-retry", a fresh random ID, anything different — the service sees a new operation and applies the effect a second time. Two effects, wrong outcome, and the error is silent: both attempts returned success.
+**After the effect, before the acknowledgment.** The service applied the effect and stored the receipt, but the caller crashed before persisting it. The caller's checkpoint says "not done". On restart, the harness retries. With the same key k, the service finds the stored receipt and returns it without applying the effect again.
+
+One effect, correct outcome. With a new key — "k-retry", a fresh random ID, anything different — the service sees a new operation and applies the effect a second time. Two effects, wrong outcome, and the error is silent: both attempts returned success.
 
 **After the acknowledgment.** The receipt is stored and the operation is marked done. On restart, the harness sees "done" and does nothing. One effect, correct outcome. The retry never happens, because there is nothing to retry.
 
@@ -75,6 +125,8 @@ First, the key must be stable across the retry. The key is the identity of the o
 Second, the intent must be persisted before the call, not after. If the intent is only in memory, a crash before the call leaves nothing behind, and the restart cannot even know the operation was attempted. Persisting intent first is what turns "the process died" from a mystery into a recoverable state.
 
 Third, notice what does not happen. The harness never claims the effect happened until it holds the receipt. A checkpoint that says "done" without a receipt is a lie the system tells itself. The honest states are three: not attempted, attempted with a receipt, and attempted without a receipt — and the third one is the unknown effect from Section 2, which must be reconciled, never retried blindly.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building idempotent apply
 
@@ -97,17 +149,25 @@ def apply(db, op_id, delta):
 
 This is the reference implementation in [solution.py](solution.py), and it is the contract your lab implementation in [exercise.py](exercise.py) must satisfy. Let us take it apart line by line.
 
-`with db:` wraps everything in a single transaction. Either all of it commits or none of it does. That atomicity is the whole mechanism: the record of the operation and the update to the balance commit together, so there is no moment when the balance has moved but the operation is unrecorded, and no moment when the operation is recorded but the balance has not moved. A crash halfway through leaves the database exactly as it was before the call. Without the transaction, the function would be a race between two writes, and a crash between them would be a corruption.
+`with db:` wraps everything in a single transaction. Either all of it commits or none of it does. That atomicity is the whole mechanism: the record of the operation and the update to the balance commit together, so there is no moment when the balance has moved but the operation is unrecorded, and no moment when the operation is recorded but the balance has not moved.
+
+A crash halfway through leaves the database exactly as it was before the call. Without the transaction, the function would be a race between two writes, and a crash between them would be a corruption.
 
 The two `CREATE TABLE IF NOT EXISTS` statements set up the schema. The `operations` table maps each operation ID to the delta it applied, with the ID as the primary key — the primary key is what makes duplicate detection a lookup rather than a scan, and what makes the database itself reject a second row with the same ID. The `balance` table holds a single row, id 1, with the current points.
 
 `INSERT OR IGNORE INTO balance VALUES(1,0)` initializes the balance to zero if it does not exist yet, and does nothing if it already does. It is idempotent setup: calling it on every invocation is safe, and it removes the need for a separate initialization step that someone might forget.
 
-The load-bearing line is the conditional insert: `cur = db.execute("INSERT OR IGNORE INTO operations VALUES(?,?)", (op_id, delta))`. `INSERT OR IGNORE` attempts to record the operation, and if the ID already exists, it silently does nothing instead of raising. `cur.rowcount` then tells the function which case it is in. If `rowcount == 1`, the operation is new: the insert succeeded, so the function applies the delta to the balance. If `rowcount == 0`, the operation was seen before: the insert was ignored, and the function must decide whether this is a safe duplicate or a conflict.
+The load-bearing line is the conditional insert: `cur = db.execute("INSERT OR IGNORE INTO operations VALUES(?,?)", (op_id, delta))`. `INSERT OR IGNORE` attempts to record the operation, and if the ID already exists, it silently does nothing instead of raising. `cur.rowcount` then tells the function which case it is in. If `rowcount == 1`, the operation is new: the insert succeeded, so the function applies the delta to the balance.
 
-That decision is the `else` branch. It reads the previously stored delta for this operation ID and compares it with the delta being requested now. If they match, the call is a duplicate of the same operation, and the function returns the current balance without changing it. If they differ, the same key is being reused for a different operation, and the function raises `ValueError("idempotency conflict")`. Binding the key to its arguments is what makes the key an identity rather than a label: a key that can mean two different operations means nothing at all.
+If `rowcount == 0`, the operation was seen before: the insert was ignored, and the function must decide whether this is a safe duplicate or a conflict.
 
-The final line returns the current balance — the balance after this call, whatever it is. Note carefully what it returns on a duplicate: the current balance, not the balance as it was when the operation first ran. If other operations have run since, the returned number includes them. That is a deliberate, documented property of this lab, and Section 10's Q1 asks you to trace exactly where it matters. A production receipt replay would store the original result and return that; the lab returns the live balance, which is simpler and sufficient for its contract.
+That decision is the `else` branch. It reads the previously stored delta for this operation ID and compares it with the delta being requested now. If they match, the call is a duplicate of the same operation, and the function returns the current balance without changing it. If they differ, the same key is being reused for a different operation, and the function raises `ValueError("idempotency conflict")`.
+
+Binding the key to its arguments is what makes the key an identity rather than a label: a key that can mean two different operations means nothing at all.
+
+The final line returns the current balance — the balance after this call, whatever it is. Note carefully what it returns on a duplicate: the current balance, not the balance as it was when the operation first ran. If other operations have run since, the returned number includes them. That is a deliberate, documented property of this lab, and Section 10's Q1 asks you to trace exactly where it matters.
+
+A production receipt replay would store the original result and return that; the lab returns the live balance, which is simpler and sufficient for its contract.
 
 Try it with the worked example from the tests in [test_lab.py](test_lab.py):
 
@@ -124,6 +184,8 @@ Trace the conflict carefully, because it is the most important line in the trace
 ### What this code is not
 
 This is atomicity for one database, not exactly-once execution across systems. The transaction makes the local record and the local balance commit together. It says nothing about a remote payment, a remote email, or a remote anything: a remote system has its own commit boundary, and no local transaction can reach across it. Demonstrating atomicity for one database is the lab's scope, and mistaking it for distributed exactly-once is the misunderstanding Section 9 exists to kill.
+
+<a name="chapter-section-5"></a>
 
 ## 5. The research experiment: one key, two outcomes
 
@@ -167,9 +229,13 @@ First, the two policies agree everywhere except the one cell that matters: a cra
 
 Second, the "after ack" row is where both policies agree and the agreement is informative. Once the acknowledgment is stored, no retry happens at all, and the key policy is irrelevant. The experiment needs the "after effect" row to separate the policies, just as Lesson 10's experiment needed the new-session row. A benchmark that only crashes before the effect or after the acknowledgment would conclude the policies are equivalent — and would be wrong in production, where crashes land in the middle.
 
-Third, the numbers are small and deterministic, and that is a strength. Two policies, three crash points, six cells, no randomness, no network. The experiment measures the retry policy, not the luck of a particular run. It also states its own limit plainly: the simulated restart retains the service and the checkpoint as Python objects. In a real system both must use their own durable storage, and the simulation says nothing about disk flush semantics, concurrent retries, or a service that restarts and loses its receipts. Those are production gaps, and Section 8 names them.
+Third, the numbers are small and deterministic, and that is a strength. Two policies, three crash points, six cells, no randomness, no network. The experiment measures the retry policy, not the luck of a particular run. It also states its own limit plainly: the simulated restart retains the service and the checkpoint as Python objects.
+
+In a real system both must use their own durable storage, and the simulation says nothing about disk flush semantics, concurrent retries, or a service that restarts and loses its receipts. Those are production gaps, and Section 8 names them.
 
 > **Key idea.** The retry policy is a design decision, not a detail. "Generate a fresh ID for each attempt" sounds like hygiene, and it is the default in many retry libraries — and it is exactly wrong for an operation with an external effect. The key must identify the operation, and the operation keeps its key across every attempt, including the ones after a crash. If your retry library generates a new ID per attempt, it is generating duplicate effects.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The mathematics of the ambiguous window
 
@@ -185,7 +251,11 @@ Under the new-key policy, every retry that follows a crash inside the window app
 
 $$\mathrm{effects} = 1 + c$$
 
-where c is the number of crashes landing inside the ambiguous window, 1 is the single intended effect, and $\mathrm{effects}$ is the total number of times the effect was applied. This is a teaching model, not a measurement: it assumes each crash leads to exactly one retry with a new key, and it ignores concurrent retries and partial failures. But it makes the structure visible. The experiment's table is the case $c = 1$: one crash inside the window, $\mathrm{effects} = 1 + 1 = 2$. Two crashes inside the window, each followed by a new-key retry, give $\mathrm{effects} = 1 + 2 = 3$. The duplicate count grows with the number of crashes, not with the number of attempts: attempts before the effect and after the acknowledgment cost nothing. Under the same-key policy, the count stays at 1 whatever c is, because the service deduplicates every retry — which is why the policy, not the crash rate, decides the outcome.
+where c is the number of crashes landing inside the ambiguous window, 1 is the single intended effect, and $\mathrm{effects}$ is the total number of times the effect was applied. This is a teaching model, not a measurement: it assumes each crash leads to exactly one retry with a new key, and it ignores concurrent retries and partial failures.
+
+But it makes the structure visible. The experiment's table is the case $c = 1$: one crash inside the window, $\mathrm{effects} = 1 + 1 = 2$. Two crashes inside the window, each followed by a new-key retry, give $\mathrm{effects} = 1 + 2 = 3$. The duplicate count grows with the number of crashes, not with the number of attempts: attempts before the effect and after the acknowledgment cost nothing.
+
+Under the same-key policy, the count stays at 1 whatever c is, because the service deduplicates every retry — which is why the policy, not the crash rate, decides the outcome.
 
 ![Crash landing between two safe grounds](../../docs/diagrams/textbook/13-crash-gap.svg)
 
@@ -195,23 +265,37 @@ There is a second piece of arithmetic in this chapter, quieter than the first, a
 
 $$S = s \cdot E$$
 
-where s is the average size of one event in bytes, E is the number of events in the run, and S is the total checkpoint size in bytes. This is a teaching assumption — it assumes a fixed average event size and one record per event — but it makes the scaling visible: checkpoint size grows linearly with the length of the run. Take $s = 200$ bytes and $E = 1000$ events: $S = 200 \times 1000 = 200{,}000$ bytes, about 200 KB. A run of a million events costs about 200 MB. The fix is not to stop checkpointing; it is to checkpoint selectively — compact old events, keep summaries instead of full histories, and store the checkpoint where a restart can actually read it. Lesson 26, compaction, and Lesson 27, checkpointing, are the fuller treatments of this trade-off.
+where s is the average size of one event in bytes, E is the number of events in the run, and S is the total checkpoint size in bytes. This is a teaching assumption — it assumes a fixed average event size and one record per event — but it makes the scaling visible: checkpoint size grows linearly with the length of the run.
+
+Take $s = 200$ bytes and $E = 1000$ events: $S = 200 \times 1000 = 200{,}000$ bytes, about 200 KB. A run of a million events costs about 200 MB. The fix is not to stop checkpointing; it is to checkpoint selectively — compact old events, keep summaries instead of full histories, and store the checkpoint where a restart can actually read it. Lesson 26, compaction, and Lesson 27, checkpointing, are the fuller treatments of this trade-off.
 
 > **Common mistake.** Believing a checkpoint proves the effect happened. A checkpoint proves the local run recorded progress. The remote effect is a separate fact, proven only by a receipt or a reconciliation query. A system that treats its own checkpoint as proof of an external effect will report success for operations it never confirmed — and will discover the gap from an angry customer, not from its own logs.
+
+<a name="chapter-section-7"></a>
 
 ## 7. The outbox pattern: moving the uncertainty somewhere manageable
 
 The local transaction in Section 4 makes two local writes atomic. It cannot make a local write and a remote call atomic. The outbox pattern is the standard answer to that impossibility, and it works by moving the uncertainty to a place where a worker can manage it instead of a place where a crash can hide it.
 
-The pattern has two parts. First, the business change and the intent to act are written in the same local transaction: the order is recorded and an outbox row is inserted saying "send the confirmation email for order A100", and both commit together or neither does. There is no moment when the order exists but the intent does not, and no moment when the intent exists but the order does not. Second, a separate worker reads the outbox and delivers each entry: it calls the email service, waits for the result, and marks the entry delivered. If the worker crashes mid-delivery, the entry is still marked undelivered, and the next worker attempt picks it up.
+The pattern has two parts. First, the business change and the intent to act are written in the same local transaction: the order is recorded and an outbox row is inserted saying "send the confirmation email for order A100", and both commit together or neither does. There is no moment when the order exists but the intent does not, and no moment when the intent exists but the order does not.
 
-The guarantee changes shape, and the new shape must be stated honestly. The outbox guarantees at-least-once delivery of the intent, not exactly-once delivery of the effect. The worker may deliver twice — it can crash after the email is sent but before the entry is marked delivered — so the consumer needs durable deduplication of its own, exactly as the service in Section 5 does. The outbox moves the duplicate problem from the producer to the consumer; it does not remove it. What it removes is the lost intent: an order that exists with no record that anyone was supposed to be told.
+Second, a separate worker reads the outbox and delivers each entry: it calls the email service, waits for the result, and marks the entry delivered. If the worker crashes mid-delivery, the entry is still marked undelivered, and the next worker attempt picks it up.
+
+The guarantee changes shape, and the new shape must be stated honestly. The outbox guarantees at-least-once delivery of the intent, not exactly-once delivery of the effect. The worker may deliver twice — it can crash after the email is sent but before the entry is marked delivered — so the consumer needs durable deduplication of its own, exactly as the service in Section 5 does.
+
+The outbox moves the duplicate problem from the producer to the consumer; it does not remove it. What it removes is the lost intent: an order that exists with no record that anyone was supposed to be told.
 
 ![Outbox: send twice, arrive once](../../docs/diagrams/textbook/13-outbox-twice.svg)
 
 **Figure 13.5.** The intent is written to the outbox first, then a worker delivers it — a crash after delivery but before the mark means the letter is sent twice and arrives once.
 
-Reconciliation is the other half of the pattern, and it is what you do when the outbox cannot help — when the remote system has no idempotency key and no receipt to return. The rule is simple and strict: do not retry blindly. Query the authoritative source first. Ask the payment service for the status of the operation by its stable identifier. Ask the ledger whether the entry exists. If the service offers a lookup, the unknown becomes known, and the retry decision becomes safe. If it offers neither a lookup nor deduplication, the operation stays in the unknown state, surfaced to a human or a reconciliation job, and never retried on a guess. An unknown effect that is surfaced is a problem with an owner. An unknown effect that is retried blindly is a duplicate with no owner.
+Reconciliation is the other half of the pattern, and it is what you do when the outbox cannot help — when the remote system has no idempotency key and no receipt to return. The rule is simple and strict: do not retry blindly. Query the authoritative source first. Ask the payment service for the status of the operation by its stable identifier.
+
+Ask the ledger whether the entry exists. If the service offers a lookup, the unknown becomes known, and the retry decision becomes safe. If it offers neither a lookup nor deduplication, the operation stays in the unknown state, surfaced to a human or a reconciliation job, and never retried on a guess.
+
+An unknown effect that is surfaced is a problem with an owner. An unknown effect that is retried blindly is a duplicate with no owner.
+
+<a name="chapter-section-8"></a>
 
 ## 8. Everything that can go wrong
 
@@ -233,6 +317,8 @@ A harness that works on a fake service meets a messier world in production. The 
 
 > **Common mistake.** Testing the harness only with crashes you control. Inject failures at every boundary — before the intent, after the intent, before the effect, after the effect, before the acknowledgment, after the acknowledgment — and assert zero duplicate mutations and an explicit unknown state where the outcome cannot be determined. A harness tested only on the easy crashes is a harness that has never been tested.
 
+<a name="chapter-section-9"></a>
+
 ## 9. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -247,6 +333,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "Unknown means failed, so retry."** No. Unknown means unknown. The effect may have happened, and a blind retry may duplicate it. The correct response is reconciliation — ask the authoritative source what happened — and if no source can answer, surface the unknown state to a human rather than guessing.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a crash by hand before trusting a harness.
@@ -255,15 +343,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A balance starts at 0. `apply(op1, 10)`, `apply(op1, 10)`, `apply(op2, 5)`, `apply(op1, 20)`. What happens at each step?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** The first call is new: operation op1 is recorded and the balance becomes 10. The second call is a duplicate — same key, same delta — so nothing is applied and the balance stays 10. The third call is new: operation op2 is recorded and the balance becomes 15. The fourth call reuses key op1 with a different delta, 20 instead of 10, so the function raises `ValueError("idempotency conflict")` before touching the balance, and the balance stays 15.
 
 **Answer.** Balances 10, 10, 15, then a conflict with the balance unchanged at 15.
 
 **What this teaches.** Two subtleties live in this trace. First, the duplicate returns the current balance, 10, not a stored receipt — and after op2 runs, a duplicate of op1 would return 15, not 10. The lab returns the live balance, not the original result; a production receipt replay would store the original result and return that. Second, the conflict raises without changing state. An error that leaves the state unchanged is a guard; an error that leaves the state half-changed is a corruption.
 
+</details>
+
 ### Q2 · Calculation: duplicates and checkpoint size
 
 **Question.** Under the new-key policy, a run suffers two crashes inside the ambiguous window, each followed by a retry with a new key. How many times is the effect applied? And if a checkpoint stores events averaging 200 bytes each, how large is the checkpoint after 1000 events?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** Each crash inside the window adds one duplicate effect, so with $c = 2$ crashes the total is $\mathrm{effects} = 1 + c = 1 + 2 = 3$: the intended effect plus two duplicates. For the checkpoint, $S = s \cdot E$ with $s = 200$ bytes and $E = 1000$ events, so $S = 200 \times 1000 = 200{,}000$ bytes, about 200 KB.
 
@@ -271,9 +369,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** The duplicate count grows with the number of crashes in the window, not with the number of attempts — attempts outside the window cost nothing, which is why the same-key policy holds the count at 1 whatever the crash rate is. And the checkpoint arithmetic is linear: a run of a million events at the same average size costs about 200 MB, which is why long runs compact their checkpoints instead of keeping every event.
 
+</details>
+
 ### Q3 · Coding: implement apply and test its edges
 
 **Question.** Implement `apply(db, op_id, delta)` for a SQLite connection: new operations apply once, duplicates with the same delta do not apply twice, and the same ID with a different delta raises `ValueError`.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The reference is [solution.py](solution.py), and Section 4 traces it line by line. The tests that matter are the ones that prove the three behaviors:
 
@@ -296,27 +400,55 @@ The first two assertions prove the duplicate is a no-op. The third proves a new 
 
 **What this teaches.** The `else` on a `try` block turns "nothing happened" into a failure, which is exactly what a negative test must do. And the transaction is the mechanism: without `with db:`, a crash between recording the operation and updating the balance would leave the two out of agreement, and no test on the happy path would catch it.
 
+</details>
+
 ### Q4 · Intermediate: crash injection and the outbox
 
 **Question.** Extend the fake service to store request parameters and reject changed arguments for the same key. Then persist intent and receipts in SQLite, run actual process-restart tests, and add a service that cannot deduplicate.
 
-**Reference design.** Bind the key to its canonical arguments: store the parameters with the key, and on a repeat with the same key compare the full argument set, raising on any difference. Persist the intent before the external call, in the same transaction as the business change, and persist the receipt before the acknowledgment. Run real restarts: kill the process after the effect but before the acknowledgment, restart, and assert the effect count is still 1 and the operation completes. For the service that cannot deduplicate, return an explicit unknown after a lost acknowledgment: do not retry, surface the operation for reconciliation, and document the recovery path — query the ledger, check the statement, ask a human. Test crashes at every boundary in a failure matrix: before intent, after intent, before effect, after effect, before ack, after ack. Assert zero duplicate mutations in every cell where deduplication is supported, and an explicit unknown state in every cell where it is not.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference design.** Bind the key to its canonical arguments: store the parameters with the key, and on a repeat with the same key compare the full argument set, raising on any difference. Persist the intent before the external call, in the same transaction as the business change, and persist the receipt before the acknowledgment.
+
+Run real restarts: kill the process after the effect but before the acknowledgment, restart, and assert the effect count is still 1 and the operation completes. For the service that cannot deduplicate, return an explicit unknown after a lost acknowledgment: do not retry, surface the operation for reconciliation, and document the recovery path — query the ledger, check the statement, ask a human.
+
+Test crashes at every boundary in a failure matrix: before intent, after intent, before effect, after effect, before ack, after ack. Assert zero duplicate mutations in every cell where deduplication is supported, and an explicit unknown state in every cell where it is not.
 
 **Limits.** The fake service represents durable state as retained objects, not actual disk and flush semantics. A real test needs a real database, real process kills, and a service whose receipts survive its own restart. The simulation proves the policy; the process test proves the persistence.
+
+</details>
 
 ### Q5 · Expert: design a harness evaluation
 
 **Question.** How would you establish that a harness is better than a naive retry loop?
 
-**Reference experiment.** Freeze a task suite that covers immediate success, multi-step work, malformed proposals, slow polling, permanently pending jobs, and tool exceptions. For each task, record the expected environment state, the allowed tools, and the budgets. Run the naive retry loop and the idempotent harness against the same models, the same tools, and the same budgets, with crash injection at every boundary. Report state success — whether the environment actually reached the required state — the duplicate-effect rate, the false-stop rate, mean tool calls, deadline behavior, and unauthorized effects. For stochastic models, use paired tasks and record model versions and seeds, so that the comparison measures the harness rather than the luck of a particular sample. Prefer a simple workflow when it is sufficient. Enable bounded dynamic decisions when the task requires them. Pause for reconciliation after uncertain effects.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze a task suite that covers immediate success, multi-step work, malformed proposals, slow polling, permanently pending jobs, and tool exceptions. For each task, record the expected environment state, the allowed tools, and the budgets. Run the naive retry loop and the idempotent harness against the same models, the same tools, and the same budgets, with crash injection at every boundary.
+
+Report state success — whether the environment actually reached the required state — the duplicate-effect rate, the false-stop rate, mean tool calls, deadline behavior, and unauthorized effects. For stochastic models, use paired tasks and record model versions and seeds, so that the comparison measures the harness rather than the luck of a particular sample.
+
+Prefer a simple workflow when it is sufficient. Enable bounded dynamic decisions when the task requires them. Pause for reconciliation after uncertain effects.
 
 **Limits.** Fake environments establish mechanism behavior, not live-model quality. A harness that is perfect on deterministic fixtures can still fail on a real service with variable latency and ambiguous errors. Production requires concurrency, recovery, and online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
+
+</details>
+
+<a name="chapter-section-11"></a>
 
 ## 11. Summary and next step
 
 The chapter in six sentences.
 
-A crash does not create the problem; it reveals the gap between an effect happening and the caller learning that it happened, and a crash inside that gap leaves the outcome unknown. The fix is a stable idempotency key: the key identifies the operation, every attempt carries the same key, and the service deduplicates on it — the experiment proves it, with a new key applying the effect twice and the same key applying it once. A checkpoint records local progress and proves nothing about the remote system; only a receipt, or a reconciliation query, proves the effect. The ambiguous window is the interval $t_{\mathrm{effect}} < t_{\mathrm{crash}} < t_{\mathrm{ack}}$, and under a new-key policy the duplicate count grows with the number of crashes inside it, $\mathrm{effects} = 1 + c$. The outbox makes the business change and the intent atomic, and moves the duplicate problem to the consumer, where durable deduplication handles it — it removes lost intents, not duplicates. And when the remote system offers neither deduplication nor a lookup, the honest answer is the unknown state, surfaced for reconciliation, never retried blindly.
+A crash does not create the problem; it reveals the gap between an effect happening and the caller learning that it happened, and a crash inside that gap leaves the outcome unknown. The fix is a stable idempotency key: the key identifies the operation, every attempt carries the same key, and the service deduplicates on it — the experiment proves it, with a new key applying the effect twice and the same key applying it once.
+
+A checkpoint records local progress and proves nothing about the remote system; only a receipt, or a reconciliation query, proves the effect. The ambiguous window is the interval $t_{\mathrm{effect}} < t_{\mathrm{crash}} < t_{\mathrm{ack}}$, and under a new-key policy the duplicate count grows with the number of crashes inside it, $\mathrm{effects} = 1 + c$.
+
+The outbox makes the business change and the intent atomic, and moves the duplicate problem to the consumer, where durable deduplication handles it — it removes lost intents, not duplicates. And when the remote system offers neither deduplication nor a lookup, the honest answer is the unknown state, surfaced for reconciliation, never retried blindly.
 
 **Self-check.** Can you explain, without naming a framework, why a retry with a new key charges twice and a retry with the same key does not? Can you trace the research experiment and say which cell separates the two policies, and why the "after ack" row cannot separate them? Can you write a test that kills a process after the effect but before the acknowledgment, restarts it, and asserts the effect count is still 1?
 

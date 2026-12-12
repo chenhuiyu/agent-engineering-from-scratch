@@ -6,6 +6,36 @@
 
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working fact store and a concrete sense of why scope matters more than recency. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A preference that followed her home](#chapter-section-1)
+- [2. Three kinds of memory](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the store](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. The research experiment: latest is not scoped](#chapter-section-5)
+- [6. The mathematics of versions](#chapter-section-6)
+- [7. Deletion is not erasure](#chapter-section-7)
+- [8. Everything that can go wrong](#chapter-section-8)
+- [9. Five misunderstandings](#chapter-section-9)
+
+**Practice and mastery**
+
+- [10. Worked exercises with full solutions](#chapter-section-10)
+- [11. Summary and next step](#chapter-section-11)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A preference that followed her home
 
 Imagine a user who chats with your assistant in English. One afternoon she starts a session and says, "Just for this session, answer in Chinese." The assistant switches to Chinese. The session ends. The next morning she opens a new session and says nothing about language. What should the assistant use?
@@ -20,15 +50,23 @@ Three events — a permanent setting, a temporary override, a deletion — and e
 
 That distinction is the whole chapter. Everything else is the engineering that makes it hold: how facts are stored with scope, how retrieval filters before it ranks, how versions order events that arrive out of order, and why deleting a fact from one place does not delete it from everywhere.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Three kinds of memory
 
 Before any code, there are a few words to learn properly, because the rest of the chapter keeps using them in precise ways.
 
-> **Definition — working memory.** Working memory is the active context of the current call: the prompt, the recent turns, the evidence packed for this decision. It lasts for one call and then it is gone. Lesson 08 is entirely about managing it.
+### working memory
 
-> **Definition — session history.** Session history is the record of one conversation: everything said and done in that session, in order. It is replayable, and it is scoped to that session. When the session ends, its history stops being the current context — but it may be mined for durable facts.
+Working memory is the active context of the current call: the prompt, the recent turns, the evidence packed for this decision. It lasts for one call and then it is gone. Lesson 08 is entirely about managing it.
 
-> **Definition — durable memory.** Durable memory is a store of selected facts that persist across sessions: preferences, names, constraints, things the user said to remember. It is the only one of the three that survives the end of a conversation, and that survival is what makes its rules matter.
+### session history
+
+Session history is the record of one conversation: everything said and done in that session, in order. It is replayable, and it is scoped to that session. When the session ends, its history stops being the current context — but it may be mined for durable facts.
+
+### durable memory
+
+Durable memory is a store of selected facts that persist across sessions: preferences, names, constraints, things the user said to remember. It is the only one of the three that survives the end of a conversation, and that survival is what makes its rules matter.
 
 Within durable memory, three more distinctions are worth making, because they describe different uses rather than different storage boxes:
 
@@ -47,6 +85,8 @@ A memory store needs five things attached to every fact, and a fact without them
 > **Common mistake.** Treating memory as a transcript. A transcript is everything that was said. A memory is a selection, and the selection is the product: every fact that is stored is a bet that it will still be true and still be wanted later. A system that stores everything has not built a memory; it has built a liability — including the liability of serving a fact the user asked to delete.
 
 One more distinction, because it prevents a confusion that shows up in every later chapter: a **session override** changes what happens in one session; a **permanent correction** changes what is stored. The two look identical in the moment — both change the assistant's behavior right now — and they mean opposite things about the future. A system that cannot tell them apart will do exactly what the opening story describes: it will follow a one-session request home.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -81,6 +121,8 @@ Second, time 2 and time 3 look the same in the moment and mean different things.
 
 Third, notice what does not happen. Nothing in this timeline promotes an inference to a fact. The system never concludes "she prefers Chinese" from the fact that she asked for Chinese once. An observed request is an event; a permanent preference is a claim the user made, or a correction she confirmed. Confusing the two is how a system ends up remembering things the user never asked it to remember — which is the memory version of the retrieval error in Lesson 09, where similarity was mistaken for support.
 
+<a name="chapter-section-4"></a>
+
 ## 4. Building the store
 
 Here is the complete store. It is a small class backed by SQLite, and you should read every line of it, because the contract it implements — one fact per user and key, scoped by the composite key, deleted cleanly — is the contract the rest of the chapter tests.
@@ -105,13 +147,19 @@ class Memory:
 
 This is the reference implementation in [solution.py](solution.py), and it is the contract your lab implementation in [exercise.py](exercise.py) must satisfy. Let us take it apart line by line.
 
-`__init__` opens a SQLite connection — to a file if a path is given, to memory if the path is `":memory:"` — and creates a table with three text columns and a composite primary key on `(user, key)`. The composite key is the whole design in one line: a fact is identified by who it belongs to and what it is about, together. Two users can each have a `language` fact, and neither can see the other's, because the key includes the user. A primary key on `key` alone would let one user's write overwrite another user's fact. A primary key on `user` alone would allow only one fact per user. The composite key is what makes the store multi-user by construction rather than by convention.
+`__init__` opens a SQLite connection — to a file if a path is given, to memory if the path is `":memory:"` — and creates a table with three text columns and a composite primary key on `(user, key)`. The composite key is the whole design in one line: a fact is identified by who it belongs to and what it is about, together.
 
-`put` inserts a fact, and the `ON CONFLICT(user, key) DO UPDATE` clause makes the insert an upsert: if a fact with the same user and key already exists, its value is replaced. That is last-write-wins in one statement — the new value overwrites the old one, unconditionally. Note what it does not do: it does not check whether the new value is newer than the old one, and it does not record that an overwrite happened. Section 6 explains why that unconditional overwrite is a teaching simplification and what production must do instead.
+Two users can each have a `language` fact, and neither can see the other's, because the key includes the user. A primary key on `key` alone would let one user's write overwrite another user's fact. A primary key on `user` alone would allow only one fact per user. The composite key is what makes the store multi-user by construction rather than by convention.
+
+`put` inserts a fact, and the `ON CONFLICT(user, key) DO UPDATE` clause makes the insert an upsert: if a fact with the same user and key already exists, its value is replaced. That is last-write-wins in one statement — the new value overwrites the old one, unconditionally. Note what it does not do: it does not check whether the new value is newer than the old one, and it does not record that an overwrite happened.
+
+Section 6 explains why that unconditional overwrite is a teaching simplification and what production must do instead.
 
 `with self.db:` wraps the write in a transaction. Either the whole statement commits or none of it does, and the connection is left in a clean state either way. For a single-statement write this looks like ceremony. It is not: it is the habit that makes multi-statement writes safe, and multi-statement writes are where a crash halfway through leaves the store inconsistent. Lesson 13 is entirely about that halfway crash.
 
-`get` selects the value for one user and one key, with both values passed as parameters — the `?` placeholders — rather than interpolated into the SQL string. Parameterized SQL treats input as data, never as code. A key containing a quote, a semicolon, or a fragment of SQL cannot escape its placeholder and rewrite the query. This is the same boundary as Lesson 05's authority rule, stated at the level of the database: untrusted text is data, and data never becomes an instruction. If no row matches, `fetchone()` returns `None`, and `get` returns `None`. Absence is a value: it means "no fact stored", not "the fact is empty" and not "the fact is the default".
+`get` selects the value for one user and one key, with both values passed as parameters — the `?` placeholders — rather than interpolated into the SQL string. Parameterized SQL treats input as data, never as code. A key containing a quote, a semicolon, or a fragment of SQL cannot escape its placeholder and rewrite the query.
+
+This is the same boundary as Lesson 05's authority rule, stated at the level of the database: untrusted text is data, and data never becomes an instruction. If no row matches, `fetchone()` returns `None`, and `get` returns `None`. Absence is a value: it means "no fact stored", not "the fact is empty" and not "the fact is the default".
 
 `delete` removes exactly one row: the fact for this user and this key. The `WHERE` clause carries both parts of the composite key, so deleting one user's fact cannot touch another user's fact with the same key. And `delete` on a fact that does not exist is a silent no-op, not an error — deleting something already gone is already the desired state.
 
@@ -135,7 +183,11 @@ Trace the persistence carefully, because it is the point of the exercise. The st
 
 ### What this code costs
 
-Storage grows with the number of facts stored. With F facts, the table holds F rows, so storage costs $O(F)$, where F is the number of stored facts and $O(F)$ means the storage grows proportionally to F. Lookup by the composite primary key uses the table's index, so a single `get` does not scan the whole table. Those costs are fine for a personal assistant and worth stating explicitly, because the alternative — storing the whole conversation and scanning it on every read — costs $O(T)$ per read, where T is the total number of turns ever recorded, and $O(T)$ means the work grows proportionally to T. The store exists precisely to avoid paying the transcript's price on every question.
+Storage grows with the number of facts stored. With F facts, the table holds F rows, so storage costs $O(F)$, where F is the number of stored facts and $O(F)$ means the storage grows proportionally to F. Lookup by the composite primary key uses the table's index, so a single `get` does not scan the whole table.
+
+Those costs are fine for a personal assistant and worth stating explicitly, because the alternative — storing the whole conversation and scanning it on every read — costs $O(T)$ per read, where T is the total number of turns ever recorded, and $O(T)$ means the work grows proportionally to T. The store exists precisely to avoid paying the transcript's price on every question.
+
+<a name="chapter-section-5"></a>
 
 ## 5. The research experiment: latest is not scoped
 
@@ -182,13 +234,21 @@ where $\mathrm{correct}$ is the number of queries answered correctly, $\mathrm{t
 
 Three things in this table deserve attention.
 
-First, the two policies agree on four of the five queries, and the one they disagree on is the most informative row in the experiment: prefix 2, session s2, expected English. The latest policy returns Chinese, because the most recent event was the session-s1 override to Chinese. The scoped policy returns English, because the override was scoped to s1 and s2 is a different session. One error out of five, and it is exactly the error from the opening story — a temporary override following the user home. A policy that scores 0.8 can still be wrong in precisely the way that erodes trust, because the user experiences the error as "it remembered something I never told it to remember", not as a statistic.
+First, the two policies agree on four of the five queries, and the one they disagree on is the most informative row in the experiment: prefix 2, session s2, expected English. The latest policy returns Chinese, because the most recent event was the session-s1 override to Chinese. The scoped policy returns English, because the override was scoped to s1 and s2 is a different session.
 
-Second, the delete row is where both policies agree and the agreement is informative. After the delete event, both policies return None. The latest policy gets it right by accident: the last event is a delete with a None value, so returning the last event's value happens to be correct. The scoped policy gets it right by design: it cleared the permanent value and the overrides. An experiment with only this row would conclude the policies are equivalent. The experiment needs the s2 row to separate them — which is why the query set was designed to include a new session asking after a scoped override, the exact case where the policies differ.
+One error out of five, and it is exactly the error from the opening story — a temporary override following the user home. A policy that scores 0.8 can still be wrong in precisely the way that erodes trust, because the user experiences the error as "it remembered something I never told it to remember", not as a statistic.
 
-Third, the numbers are small and deterministic, and that is a strength, not a weakness. Five queries, no randomness, no model in the loop. The experiment measures the policy, not the luck of a particular sample. Extend it by one query — a new session s3 asking after the delete — and both policies answer None correctly: latest rises to $\frac{5}{6} \approx 0.833$ and scoped stays at $\frac{6}{6} = 1.0$. The gap narrows, which is itself a lesson: adding easy queries dilutes the difference between policies. A memory evaluation must weight the hard cases — the scoped override, the out-of-order correction, the delete — or it will certify a policy that fails exactly where it matters.
+Second, the delete row is where both policies agree and the agreement is informative. After the delete event, both policies return None. The latest policy gets it right by accident: the last event is a delete with a None value, so returning the last event's value happens to be correct.
+
+The scoped policy gets it right by design: it cleared the permanent value and the overrides. An experiment with only this row would conclude the policies are equivalent. The experiment needs the s2 row to separate them — which is why the query set was designed to include a new session asking after a scoped override, the exact case where the policies differ.
+
+Third, the numbers are small and deterministic, and that is a strength, not a weakness. Five queries, no randomness, no model in the loop. The experiment measures the policy, not the luck of a particular sample. Extend it by one query — a new session s3 asking after the delete — and both policies answer None correctly: latest rises to $\frac{5}{6} \approx 0.833$ and scoped stays at $\frac{6}{6} = 1.0$.
+
+The gap narrows, which is itself a lesson: adding easy queries dilutes the difference between policies. A memory evaluation must weight the hard cases — the scoped override, the out-of-order correction, the delete — or it will certify a policy that fails exactly where it matters.
 
 > **Key idea.** A memory evaluation that only checks fact recall will pass a system that fails on scope, correction, and deletion. Measure stale-fact errors, correct use of overrides, false memory injection, and deletion coverage separately. A store that recalls 100 percent of facts and serves a deleted one is not a good memory; it is a privacy failure with a good recall score.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The mathematics of versions
 
@@ -206,7 +266,11 @@ The fix is to make identity carry the ordering information. A record is not iden
 
 $$(\mathrm{tenant}, \mathrm{user}, \mathrm{key}, \mathrm{revision})$$
 
-where $\mathrm{tenant}$ is the organization or account the fact belongs to, $\mathrm{user}$ is the person the fact belongs to, $\mathrm{key}$ is what the fact is about, $\mathrm{revision}$ is a version number that orders updates to this fact, and the whole tuple is the identity of one version of one fact. The first three parts say who the fact belongs to and what it is about; the revision says which version it is. Two writes to the same key with different revisions are two versions of one fact, and the rule is simple: a write is applied only when its revision is newer than the revision already stored. An older correction arriving late is rejected, not applied. A delete is not the absence of a record; it is a record of its own — a tombstone — carrying a revision, so that a stale pre-delete fact arriving later is recognized as older than the delete and discarded.
+where $\mathrm{tenant}$ is the organization or account the fact belongs to, $\mathrm{user}$ is the person the fact belongs to, $\mathrm{key}$ is what the fact is about, $\mathrm{revision}$ is a version number that orders updates to this fact, and the whole tuple is the identity of one version of one fact.
+
+The first three parts say who the fact belongs to and what it is about; the revision says which version it is. Two writes to the same key with different revisions are two versions of one fact, and the rule is simple: a write is applied only when its revision is newer than the revision already stored.
+
+An older correction arriving late is rejected, not applied. A delete is not the absence of a record; it is a record of its own — a tombstone — carrying a revision, so that a stale pre-delete fact arriving later is recognized as older than the delete and discarded.
 
 Expiry adds a second eligibility condition, this time on time rather than order. A fact with an expiry timestamp is eligible only while it is still valid:
 
@@ -222,17 +286,25 @@ Notice the pattern across this section. Each fix moves a decision from a convent
 
 > **Common mistake.** Treating an overwrite as a correction. Overwriting a fact destroys the information that the old value existed, when it was true, and what replaced it. A correction should create a new version and keep the lineage: the old version, the new version, the revision that ordered them, and the source that made the change. Without lineage, a dispute about what the system knew and when it knew it has no evidence — and without evidence, the system cannot defend itself, or be corrected.
 
+<a name="chapter-section-7"></a>
+
 ## 7. Deletion is not erasure
 
 Section 3 said deletion means no saved value should be used. That is the logical statement. The physical statement is harder: deleting a fact from one table does not delete it from everywhere it has gone.
 
-A derived summary is the first place a deleted fact survives. Suppose the system summarized the user's preferences into a paragraph — "prefers English, likes morning sessions" — and stored the summary. Deleting the underlying fact does not rewrite the summary. The summary still contains the deleted preference, and the next answer built from the summary will serve it. Deletion must invalidate derived artifacts by lineage: every derived record keeps a pointer to the facts it was built from, and when a source fact is deleted, every derived record that depends on it is invalidated or rebuilt. A store that deletes the fact but keeps the summary has performed theater, not deletion.
+A derived summary is the first place a deleted fact survives. Suppose the system summarized the user's preferences into a paragraph — "prefers English, likes morning sessions" — and stored the summary. Deleting the underlying fact does not rewrite the summary. The summary still contains the deleted preference, and the next answer built from the summary will serve it.
 
-A replica is the second place. A fact that was replicated to a second store before the delete will be served by that store until the delete replicates too. And a stale replica can do worse than serve an old value: it can deliver the pre-delete fact back to the primary store after the delete, resurrecting it. That is why Section 6's tombstone matters. A tombstone is a durable record that says "this fact was deleted at revision 4". When the stale copy arrives with revision 2, the tombstone's revision is newer, and the copy is discarded. Without a tombstone, the primary store has no way to know the arriving fact is a ghost.
+Deletion must invalidate derived artifacts by lineage: every derived record keeps a pointer to the facts it was built from, and when a source fact is deleted, every derived record that depends on it is invalidated or rebuilt. A store that deletes the fact but keeps the summary has performed theater, not deletion.
+
+A replica is the second place. A fact that was replicated to a second store before the delete will be served by that store until the delete replicates too. And a stale replica can do worse than serve an old value: it can deliver the pre-delete fact back to the primary store after the delete, resurrecting it.
+
+That is why Section 6's tombstone matters. A tombstone is a durable record that says "this fact was deleted at revision 4". When the stale copy arrives with revision 2, the tombstone's revision is newer, and the copy is discarded. Without a tombstone, the primary store has no way to know the arriving fact is a ghost.
 
 A backup is the third place, and the honest answer is that backups are a separate policy, not an oversight. A backup that restores a deleted fact is a deletion failure, and a backup that cannot restore anything is not a backup. Production systems document this explicitly: how long backups retain data, whether deletion propagates to backups, and what the retention window is. The lab's in-memory store has no backups, which is a fine teaching simplification — and a dangerous production assumption if it is carried over unexamined.
 
 > **Key idea.** Logical exclusion and physical erasure are different promises. Logical exclusion says the fact will not be served. Physical erasure says the fact is gone from storage. A user who asks for deletion usually means the first, and may legally require the second. Say which one your system provides, in writing, and say what the retention window is for everything that is not yet erased.
+
+<a name="chapter-section-8"></a>
 
 ## 8. Everything that can go wrong
 
@@ -252,6 +324,8 @@ A memory system that works on five toy events meets a messier world in productio
 
 > **Common mistake.** Measuring memory by recall alone. A system can recall 100 percent of stored facts and still be a bad memory, because it recalls the deleted fact, the superseded preference, and the other tenant's data with the same fidelity as the right ones. Recall measures the store. Scope, correction, and deletion measure the system. Report them separately.
 
+<a name="chapter-section-9"></a>
+
 ## 9. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real trust.
@@ -266,6 +340,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "If the system remembers it, the user wanted it remembered."** No. An observed request is an event, not a preference. Promoting inferences to permanent facts without confirmation is how a system ends up confidently serving things the user never asked it to remember — and confidently resisting when she asks it to forget.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing scope and versions by hand before trusting a store.
@@ -274,15 +350,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Using the five-event timeline from Section 3 — permanent English, session s1 Chinese, permanent Chinese, delete — what should session s1 use at time 2, what should session s2 use at time 2, and what should any session use at time 4?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** At time 2, the visible events are the permanent English setting and the session-s1 override to Chinese. Session s1 reads its own override: Chinese. Session s2 has no override, so it falls back to the permanent value: English. At time 4, the delete has cleared the permanent value and all overrides, so any session reads no saved value: None.
 
 **Answer.** s1 at time 2: Chinese. s2 at time 2: English. Any session at time 4: no saved value.
 
 **What this teaches.** The same moment gives different answers to different sessions, and the difference is entirely in the scope attached to each event. A policy that ignores scope cannot produce these three answers from the same event list — it can only produce one, and for s2 at time 2 that one is wrong.
 
+</details>
+
 ### Q2 · Calculation: accuracy, and why easy queries dilute the difference
 
 **Question.** The `latest` policy scores 0.8 and the `scoped` policy scores 1.0 on the five queries. Add a sixth query: a new session s3 asking after the delete, expecting None. What are the new accuracies, and what does the change show?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** After the delete, both policies return None for s3, and None is correct. The latest policy now has 5 correct out of 6, so its accuracy is $\frac{5}{6} \approx 0.833$. The scoped policy has 6 correct out of 6, so its accuracy is $\frac{6}{6} = 1.0$. Both numbers moved toward each other: latest rose from 0.8 to about 0.833, while scoped stayed perfect. The gap narrowed from 0.2 to about 0.167, even though neither policy changed.
 
@@ -290,9 +376,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** Adding easy queries dilutes the measured difference between policies. An evaluation that is mostly easy queries will certify a policy that fails exactly on the hard cases — the scoped override, the out-of-order correction, the delete. Weight the hard cases, or report them separately, or the accuracy number will hide the failure that matters.
 
+</details>
+
 ### Q3 · Coding: implement the store and test its edges
 
 **Question.** Implement `Memory` with `put(user, key, value)`, `get(user, key)`, `delete(user, key)`, and `close()`, backed by SQLite, and prove the contract's edges.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The reference is [solution.py](solution.py), and Section 4 traces it line by line. The tests that matter are the ones that prove the three guarantees — persistence, isolation, and clean deletion:
 
@@ -315,27 +407,53 @@ Add at least two negative cases of your own. Two that the contract implies: `get
 
 **What this teaches.** The composite primary key is the design. If the key were `key` alone, u2's write would overwrite u1's fact; if it were `user` alone, each user could store only one fact. The test that catches a wrong key is the isolation test: two users, same key, different values, both surviving.
 
+</details>
+
 ### Q4 · Intermediate: out-of-order corrections and stale replicas
 
 **Question.** A correction written offline arrives after a newer correction. A replica delivers a pre-delete fact after the delete. Design the store so neither corrupts the truth.
 
-**Reference design.** Extend the record identity to $(\mathrm{tenant}, \mathrm{user}, \mathrm{key}, \mathrm{revision})$, where $\mathrm{tenant}$ is the organization, $\mathrm{user}$ is the person, $\mathrm{key}$ is what the fact is about, and $\mathrm{revision}$ is a version number ordering updates. A write is applied only when its revision is newer than the stored revision; an older correction arriving late is rejected and the rejection is logged. Deletion writes a tombstone carrying a revision, not an absence: a stale pre-delete fact arriving later has an older revision than the tombstone and is discarded. Reads filter by authorized scope and tombstone before ranking, so an ineligible fact is never a candidate. Store an expiry timestamp on session overrides and enforce $t_{\mathrm{now}} \le t_{\mathrm{expiry}}$ at read time, where $t_{\mathrm{now}}$ is the current time and $t_{\mathrm{expiry}}$ is the fact's expiry time. Invalidate derived summaries by lineage: every derived record keeps pointers to its source facts, and deleting a source fact invalidates or rebuilds every derived record that depends on it.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference design.** Extend the record identity to $(\mathrm{tenant}, \mathrm{user}, \mathrm{key}, \mathrm{revision})$, where $\mathrm{tenant}$ is the organization, $\mathrm{user}$ is the person, $\mathrm{key}$ is what the fact is about, and $\mathrm{revision}$ is a version number ordering updates. A write is applied only when its revision is newer than the stored revision; an older correction arriving late is rejected and the rejection is logged.
+
+Deletion writes a tombstone carrying a revision, not an absence: a stale pre-delete fact arriving later has an older revision than the tombstone and is discarded. Reads filter by authorized scope and tombstone before ranking, so an ineligible fact is never a candidate. Store an expiry timestamp on session overrides and enforce $t_{\mathrm{now}} \le t_{\mathrm{expiry}}$ at read time, where $t_{\mathrm{now}}$ is the current time and $t_{\mathrm{expiry}}$ is the fact's expiry time.
+
+Invalidate derived summaries by lineage: every derived record keeps pointers to its source facts, and deleting a source fact invalidates or rebuilds every derived record that depends on it.
 
 **Limits.** This design handles ordering and deletion within one logical store. Physical erasure from backups needs a separately documented retention policy, and cross-region replication needs a documented conflict rule for writes that arrive concurrently with the same revision. Neither is solved by the revision check alone.
+
+</details>
 
 ### Q5 · Expert: design a memory evaluation
 
 **Question.** How would you establish that a memory system is good, beyond checking that it recalls stored facts?
 
-**Reference experiment.** Generate multi-session traces for several users, with permanent settings, temporary overrides, corrections arriving out of order, and deletions. Compare three policies: no memory, latest-only, and version-aware scoped memory. Measure four things separately: stale-fact errors (serving a superseded value), correct use of overrides (a session override applied in its session and nowhere else), false memory injection (serving a fact the user never confirmed), and deletion coverage (no served value after a delete, in the store or in any derived summary). Filter tenant and scope before ranking in every policy, so the comparison measures the policy rather than the filter. Report per-case outcomes, not just an aggregate accuracy: an aggregate of 0.95 can hide a deletion failure, and a deletion failure is a privacy failure, not a rounding error.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Generate multi-session traces for several users, with permanent settings, temporary overrides, corrections arriving out of order, and deletions. Compare three policies: no memory, latest-only, and version-aware scoped memory. Measure four things separately: stale-fact errors (serving a superseded value), correct use of overrides (a session override applied in its session and nowhere else), false memory injection (serving a fact the user never confirmed), and deletion coverage (no served value after a delete, in the store or in any derived summary).
+
+Filter tenant and scope before ranking in every policy, so the comparison measures the policy rather than the filter. Report per-case outcomes, not just an aggregate accuracy: an aggregate of 0.95 can hide a deletion failure, and a deletion failure is a privacy failure, not a rounding error.
 
 **Limits.** Synthetic traces establish mechanism behavior, not live-user quality. Real users phrase corrections ambiguously, change their minds without saying so, and share accounts. Production requires online evaluation against real corrections and deletions, with the user's own confirmation as the ground truth — none of which a frozen suite can provide. State these limits in the report, alongside the results.
+
+</details>
+
+<a name="chapter-section-11"></a>
 
 ## 11. Summary and next step
 
 The chapter in six sentences.
 
-Memory is not a transcript: it is a selection of facts, each stored with provenance, scope, timestamp, revision, and a deletion record, and a system that remembers everything remembers wrong. Working memory lasts one call, session history records one conversation, and durable memory persists selected facts across sessions — and the three have different consistency and scope rules. A session override and a permanent correction look identical in the moment and mean opposite things about the future, which is why scope must be recorded at write time and checked before ranking, not after. The experiment proves it: the latest-only policy scores 0.8 and its single error is exactly the override leaking into a new session, while the scoped policy scores 1.0. Last-write-wins is safe only when writes arrive in order, so production orders versions by revision, records deletion as a tombstone, and invalidates derived summaries by lineage. And deletion from one table is not erasure: replicas, summaries, and backups can all resurrect a fact, so say in writing whether your system promises logical exclusion or physical erasure, and what the retention window is.
+Memory is not a transcript: it is a selection of facts, each stored with provenance, scope, timestamp, revision, and a deletion record, and a system that remembers everything remembers wrong. Working memory lasts one call, session history records one conversation, and durable memory persists selected facts across sessions — and the three have different consistency and scope rules.
+
+A session override and a permanent correction look identical in the moment and mean opposite things about the future, which is why scope must be recorded at write time and checked before ranking, not after. The experiment proves it: the latest-only policy scores 0.8 and its single error is exactly the override leaking into a new session, while the scoped policy scores 1.0.
+
+Last-write-wins is safe only when writes arrive in order, so production orders versions by revision, records deletion as a tombstone, and invalidates derived summaries by lineage. And deletion from one table is not erasure: replicas, summaries, and backups can all resurrect a fact, so say in writing whether your system promises logical exclusion or physical erasure, and what the retention window is.
 
 **Self-check.** Can you explain, without naming a framework, why session s2 must use English at time 2 while session s1 uses Chinese? Can you trace the research experiment and say which query separates the two policies, and why adding an easy query narrows the gap? Can you write a test that catches a store whose key forgets the user, so that one user's write overwrites another's?
 

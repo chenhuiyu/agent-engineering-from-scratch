@@ -4,7 +4,41 @@
 
 **Level:** Advanced · **Suggested time:** 2–4 hours with the exercises · **Prerequisites:** Lessons 19 and 58, especially streaming (Lesson 19) and continuous batching (Lesson 58)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have measured time to first token, mean inter-token latency, and throughput by hand and in code. Second pass: Sections 5–9, then rerun the lab with your own traces and watch which number moves when you change one thing. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have measured time to first token, mean inter-token latency, and throughput by hand and in code. Second pass: Sections 5–9, then rerun the lab with your own traces and watch which number moves when you change one thing.
+
+The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+
+<!-- book-navigation:start -->
+
+## Chapter map
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A blank screen, then words](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the measurement](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: what does the mean hide?](#chapter-section-6)
+- [7. From code to a timeline](#chapter-section-7)
+- [8. The mathematics of weighting](#chapter-section-8)
+- [9. The cost of batching](#chapter-section-9)
+- [10. Batch, stream, buffer](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
 
 ## 1. A blank screen, then words
 
@@ -12,29 +46,45 @@ Imagine you ask two chatbots the same question. The first one thinks for eight s
 
 The second one, and it is not close. The user does not experience "total time". The user experiences the wait before anything appears, and then the rhythm of the words arriving. A streaming agent lives or dies by those two experiences, and this chapter is about measuring them honestly.
 
-The measurement has three numbers, and they answer three different questions. **Time to first token** answers: how long did the user stare at a blank screen? **Inter-token latency** answers: once the words started, how steadily did they arrive? **Throughput** answers: how much text did the system produce per second of wall-clock time? Confuse them and you will optimize the wrong one. A system with a fast first token and a four-second stall in the middle feels broken, and a system with a slow first token and a smooth stream feels sluggish, and the three numbers are what let you tell those two failures apart.
+The measurement has three numbers, and they answer three different questions. **Time to first token** answers: how long did the user stare at a blank screen? **Inter-token latency** answers: once the words started, how steadily did they arrive? **Throughput** answers: how much text did the system produce per second of wall-clock time?
+
+Confuse them and you will optimize the wrong one. A system with a fast first token and a four-second stall in the middle feels broken, and a system with a slow first token and a smooth stream feels sluggish, and the three numbers are what let you tell those two failures apart.
 
 > **Key idea.** The first token is a promise. It tells the user the system heard them and is working. Everything after that is the system keeping the promise, one gap at a time. If you remember one sentence from this chapter, remember that one.
 
 This chapter is the last stretch of the course's measurement arc. Lesson 19 taught you to stream. Lesson 58 taught you to batch. This chapter teaches you to measure what both of those do to a real user, with three numbers you can compute from a list of timestamps and nothing else.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any formula, there are five ideas. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and every latency number you ever read will blur into every other one.
 
-> **Definition — request start.** The request start, written $t_0$, is the timestamp when the request begins, measured on a monotonic clock. Here $t_0$ is the start time and a monotonic clock is a clock that never goes backwards, unlike a wall clock that can jump when the system time is corrected. Every latency in this chapter is a difference from $t_0$, never an absolute clock reading.
+### request start
 
-> **Definition — time to first token (TTFT).** Time to first token, written $F$, is the first token's timestamp minus the request start: $F = t_1 - t_0$, where $t_1$ is the timestamp of the first token and $t_0$ is the request start. Here $F$ is the blank-screen wait. A TTFT of $0.5$ seconds means the user waited half a second before seeing anything.
+The request start, written $t_0$, is the timestamp when the request begins, measured on a monotonic clock. Here $t_0$ is the start time and a monotonic clock is a clock that never goes backwards, unlike a wall clock that can jump when the system time is corrected. Every latency in this chapter is a difference from $t_0$, never an absolute clock reading.
 
-> **Definition — inter-token latency (ITL).** Inter-token latency is the sequence of gaps between successive tokens: $g_i = t_{i+1} - t_i$, where $t_i$ and $t_{i+1}$ are the timestamps of two consecutive tokens and $g_i$ is the gap between them. Here $i$ counts tokens from the first. The mean gap, written $\bar{g}$, is the average of these gaps. One gap is a stall; the mean gap is the rhythm.
+### time to first token (TTFT)
 
-> **Definition — elapsed time.** Elapsed time, written $T$, is the last token's timestamp minus the request start: $T = t_n - t_0$, where $t_n$ is the timestamp of the last of $n$ tokens and $t_0$ is the request start. Here $T$ is the whole run, blank wait included. Elapsed time is the denominator of throughput, and it is the only time span that includes everything the user waited for.
+Time to first token, written $F$, is the first token's timestamp minus the request start: $F = t_1 - t_0$, where $t_1$ is the timestamp of the first token and $t_0$ is the request start. Here $F$ is the blank-screen wait. A TTFT of $0.5$ seconds means the user waited half a second before seeing anything.
 
-> **Definition — throughput.** Throughput, written $R$, is the number of tokens divided by the elapsed time: $R = n / T$, where $n$ is the number of tokens and $T$ is the elapsed time. Here $R$ is measured in tokens per second. A throughput of $3$ tokens per second means the system produced three tokens for every second the user waited, first-token wait included.
+### inter-token latency (ITL)
+
+Inter-token latency is the sequence of gaps between successive tokens: $g_i = t_{i+1} - t_i$, where $t_i$ and $t_{i+1}$ are the timestamps of two consecutive tokens and $g_i$ is the gap between them. Here $i$ counts tokens from the first. The mean gap, written $\bar{g}$, is the average of these gaps. One gap is a stall; the mean gap is the rhythm.
+
+### elapsed time
+
+Elapsed time, written $T$, is the last token's timestamp minus the request start: $T = t_n - t_0$, where $t_n$ is the timestamp of the last of $n$ tokens and $t_0$ is the request start. Here $T$ is the whole run, blank wait included. Elapsed time is the denominator of throughput, and it is the only time span that includes everything the user waited for.
+
+### throughput
+
+Throughput, written $R$, is the number of tokens divided by the elapsed time: $R = n / T$, where $n$ is the number of tokens and $T$ is the elapsed time. Here $R$ is measured in tokens per second. A throughput of $3$ tokens per second means the system produced three tokens for every second the user waited, first-token wait included.
 
 Notice what is missing from these definitions. There is no model, no GPU, no batch size, no queue. That is deliberate. These five ideas are pure measurement: timestamps in, three numbers out. They apply to a local model, a remote API, or a toy list of numbers in a test, and they mean the same thing in all three cases.
 
 One more distinction, because it prevents the most common confusion in this chapter: **TTFT is not elapsed time, and elapsed time is not TTFT**. TTFT is the wait before the first word. Elapsed time is the wait before the last word. Throughput divides by elapsed time, never by TTFT. Section 5 shows the arithmetic error that follows from mixing them up.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -43,7 +93,9 @@ Let us measure one run by hand. The request starts at $t_0 = 0$ seconds, and thr
 ![A horizontal timeline with a start flag at 0, three word bubbles at 0.5, 0.7 and 1.0 seconds, a TTFT bracket from 0 to 0.5, and gap brackets 0.2 and 0.3](../../docs/diagrams/textbook/98-timeline.svg)
 **Figure 98.1.** Three tokens at 0.5, 0.7 and 1.0 s: TTFT is 0.5 s, the gaps are 0.2 and 0.3 s, the elapsed time is 1.0 s.
 
-The first token arrives at $0.5$, so the time to first token is $F = 0.5 - 0 = 0.5$ seconds. The user stared at a blank screen for half a second. The gaps are $g_1 = 0.7 - 0.5 = 0.2$ seconds and $g_2 = 1.0 - 0.7 = 0.3$ seconds. The mean gap is $\bar{g} = (0.2 + 0.3) / 2 = 0.25$ seconds. The elapsed time is $T = 1.0 - 0 = 1.0$ second. The throughput is $R = 3 / 1.0 = 3$ tokens per second.
+The first token arrives at $0.5$, so the time to first token is $F = 0.5 - 0 = 0.5$ seconds. The user stared at a blank screen for half a second. The gaps are $g_1 = 0.7 - 0.5 = 0.2$ seconds and $g_2 = 1.0 - 0.7 = 0.3$ seconds.
+
+The mean gap is $\bar{g} = (0.2 + 0.3) / 2 = 0.25$ seconds. The elapsed time is $T = 1.0 - 0 = 1.0$ second. The throughput is $R = 3 / 1.0 = 3$ tokens per second.
 
 | Quantity | Symbol | Computation | Value |
 |---|---|---|---|
@@ -68,11 +120,15 @@ Now run the same function on more cases, all computed by the reference code. Eac
 
 Three things in this table deserve attention.
 
-First, **the single-token row is the one people get wrong**. With one token there is no gap, so the mean gap is `None`, not zero. A zero would claim the tokens arrived with no delay between them, which is false: there was only one token, so "between them" has no meaning. But throughput is still defined: one token in $0.3$ seconds is about $3.33$ tokens per second. `None` means "undefined", and it means something different in each column. Read each `None` as a sentence: no gap exists, or no elapsed time exists, or no tokens exist.
+First, **the single-token row is the one people get wrong**. With one token there is no gap, so the mean gap is `None`, not zero. A zero would claim the tokens arrived with no delay between them, which is false: there was only one token, so "between them" has no meaning.
+
+But throughput is still defined: one token in $0.3$ seconds is about $3.33$ tokens per second. `None` means "undefined", and it means something different in each column. Read each `None` as a sentence: no gap exists, or no elapsed time exists, or no tokens exist.
 
 Second, **the shifted case proves the measurement is translation-invariant**. Moving the start from $0$ to $2$ and every token by the same $2$ seconds leaves the TTFT at $0.5$ and changes only the numbers that depend on the gaps. Latency is about differences, never about absolute clock readings. That is why the definition insists on a monotonic clock: what matters is that differences are honest, not that the clock agrees with the wall.
 
 Third, **the two-tokens-at-once row shows that throughput can be low even when the gaps are zero**. The tokens arrived together at $2.0$ seconds, so the mean gap is $0.0$ — a perfect rhythm, if you only look at gaps. But the user waited two seconds for anything to appear, so the throughput is $2 / 2.0 = 1$ token per second. Gaps measure the stream. Throughput measures the whole wait. You need both, and Section 6 shows a case where the mean gap actively misleads you.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the measurement
 
@@ -94,13 +150,19 @@ This is the reference implementation in [solution.py](solution.py), and it is al
 
 `times = list(times)` copies the input into a list. The copy matters for one reason: the function indexes `times[0]` and `times[-1]` and zips the list with itself, and all of that is simpler and safer on a real list than on an arbitrary iterable that might be consumed once. It also freezes the input: if the caller keeps appending timestamps while the function runs, the measurement still describes one fixed snapshot.
 
-The guard clause checks the inputs before any arithmetic happens. `math.isfinite(x)` rejects infinities and `NaN` for the start and every timestamp, because a single non-finite number would silently poison every difference. Then two ordering checks: `times[0] < start` rejects a first token that arrived before the request started, which means the clocks are inconsistent or the timestamps come from different runs; `any(b < a for a, b in zip(times, times[1:]))` rejects any timestamp that goes backwards, which means the list is not in arrival order. Anything failing these checks raises `ValueError("invalid timestamps")` before a number is ever returned. The guard is the measurement's honesty: it refuses to compute a latency from timestamps that cannot describe a real run.
+The guard clause checks the inputs before any arithmetic happens. `math.isfinite(x)` rejects infinities and `NaN` for the start and every timestamp, because a single non-finite number would silently poison every difference. Then two ordering checks: `times[0] < start` rejects a first token that arrived before the request started, which means the clocks are inconsistent or the timestamps come from different runs; `any(b < a for a, b in zip(times, times[1:]))` rejects any timestamp that goes backwards, which means the list is not in arrival order.
+
+Anything failing these checks raises `ValueError("invalid timestamps")` before a number is ever returned. The guard is the measurement's honesty: it refuses to compute a latency from timestamps that cannot describe a real run.
 
 `if not times: return None, None, None` handles the empty run. No tokens means no first token, no gaps, and no throughput. Returning three `None` values is a deliberate choice: it says "nothing was measured" instead of inventing a zero. A zero TTFT would claim the first token arrived instantly, which is false — there was no first token at all. Section 5 returns to why this distinction matters for SLO accounting.
 
 `elapsed = times[-1] - start` is the whole run in one subtraction: the last token's timestamp minus the request start. Here `times[-1]` is the last token and `start` is the request start. Every other number in the return value is built from this and the first timestamp.
 
-The return line computes all three numbers at once. `times[0] - start` is the TTFT, the first token minus the start. The mean gap is `(times[-1] - times[0]) / (len(times) - 1)`: here `times[-1] - times[0]` is the span from the first token to the last, and `len(times) - 1` is the number of gaps between $n$ tokens. That division is a shortcut worth understanding: the sum of all the gaps telescopes to the span from first to last token, so the mean gap is the span divided by the gap count, with no need to build the gap list. The `if len(times) > 1 else None` protects the single-token case, where `len(times) - 1` is zero and the division would fail. The throughput is `len(times) / elapsed if elapsed > 0 else None`: here `len(times)` is the token count $n$ and `elapsed` is $T$, and the `else None` protects the zero-elapsed case, where the last token arrived at the very start instant and there is no time to divide by.
+The return line computes all three numbers at once. `times[0] - start` is the TTFT, the first token minus the start. The mean gap is `(times[-1] - times[0]) / (len(times) - 1)`: here `times[-1] - times[0]` is the span from the first token to the last, and `len(times) - 1` is the number of gaps between $n$ tokens.
+
+That division is a shortcut worth understanding: the sum of all the gaps telescopes to the span from first to last token, so the mean gap is the span divided by the gap count, with no need to build the gap list. The `if len(times) > 1 else None` protects the single-token case, where `len(times) - 1` is zero and the division would fail.
+
+The throughput is `len(times) / elapsed if elapsed > 0 else None`: here `len(times)` is the token count $n$ and `elapsed` is $T$, and the `else None` protects the zero-elapsed case, where the last token arrived at the very start instant and there is no time to divide by.
 
 ### Trying it with the worked cases
 
@@ -117,6 +179,8 @@ These assertions are the contract, written as checks. If your implementation in 
 ### What this code is not
 
 This is not a benchmark. It measures one run from a list of timestamps, and it says nothing about what the next run will do. It is not a server: it does not generate tokens, batch requests, or manage a queue. And it is not a percentile computation — the mean gap is one summary, and Section 6 shows why one summary is never enough. The function is a ruler. What you measure with it, and how many runs you measure, is the subject of the rest of the chapter.
+
+<a name="chapter-section-5"></a>
 
 ## 5. Everything that can go wrong
 
@@ -136,6 +200,8 @@ A measurement that only works when the timestamps are clean is a demo. The inter
 
 **The silent danger: the wall clock.** The function trusts that the timestamps share one clock, and it cannot check that trust. If the start was recorded with a wall clock that jumped backwards by a daylight-saving correction mid-run, the differences are garbage and the function will happily return them. In production, record all timestamps on a monotonic clock, and record the wall-clock time separately if you need it for display. The measurement is only as honest as the clock behind it.
 
+<a name="chapter-section-6"></a>
+
 ## 6. The hard question: what does the mean hide?
 
 So far the mean gap has looked like a good summary. Now watch it lie. Take four tokens at $0.1$, $0.11$, $0.12$, and $5.0$ seconds, with the request starting at $0$. Here the first three tokens arrive almost instantly, and the fourth arrives nearly five seconds later. Run the function:
@@ -150,17 +216,27 @@ The TTFT is $0.1$ seconds — an excellent first impression. The mean gap is abo
 ![Three word bubbles bunched at the left of a timeline, a long empty stretch with an orange THE STALL starburst, and one lonely bubble at the far right](../../docs/diagrams/textbook/98-the-stall.svg)
 **Figure 98.2.** Three tokens arrive almost at once, then a 4.88 s freeze. The mean gap of 1.63 s describes none of the three real gaps (0.01, 0.01, 4.88 s).
 
-The same trap appears across runs, not just inside one run. Take ten requests with TTFTs, in seconds, of $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, $0.9$, $1.2$, $1.5$, and $2.0$. The mean is $0.86$ seconds. The median, by the nearest-rank method, is the 5th value in sorted order, $0.6$ seconds. The 95th percentile, by the same method, is the 10th value, $2.0$ seconds. The maximum is $2.0$ seconds. Now ask which number describes the user experience. The mean says $0.86$ seconds, which no user actually waited: half the users waited $0.6$ seconds or less, and one user waited $2.0$ seconds. The p50 of $0.6$ seconds describes the typical user. The p95 of $2.0$ seconds describes the unlucky user. An SLO written on the mean is an SLO that the unlucky user never sees enforced.
+The same trap appears across runs, not just inside one run. Take ten requests with TTFTs, in seconds, of $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, $0.9$, $1.2$, $1.5$, and $2.0$. The mean is $0.86$ seconds. The median, by the nearest-rank method, is the 5th value in sorted order, $0.6$ seconds.
+
+The 95th percentile, by the same method, is the 10th value, $2.0$ seconds. The maximum is $2.0$ seconds. Now ask which number describes the user experience. The mean says $0.86$ seconds, which no user actually waited: half the users waited $0.6$ seconds or less, and one user waited $2.0$ seconds.
+
+The p50 of $0.6$ seconds describes the typical user. The p95 of $2.0$ seconds describes the unlucky user. An SLO written on the mean is an SLO that the unlucky user never sees enforced.
 
 > **Key idea.** A mean is a summary, not a measurement. It compresses a distribution into one number, and the compression destroys exactly the information you need: how bad the bad cases are. Report the distribution — p50, p95, maximum — or report nothing and say so.
 
-This is why the deep dive for this lesson asks for p50 and p95 TTFT, the ITL distribution, throughput, and SLO goodput as separate numbers. Goodput is the count that ties them together: the number of requests that met their SLOs per unit of time. With an SLO of TTFT at most $1$ second, seven of the ten requests above meet it — $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, and $0.9$ — so the goodput is $7$ out of $10$, or 70 percent. A system can raise its throughput while its goodput falls, if the extra requests are the ones that miss the SLO. Throughput counts work. Goodput counts work that was good enough.
+This is why the deep dive for this lesson asks for p50 and p95 TTFT, the ITL distribution, throughput, and SLO goodput as separate numbers. Goodput is the count that ties them together: the number of requests that met their SLOs per unit of time. With an SLO of TTFT at most $1$ second, seven of the ten requests above meet it — $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, and $0.9$ — so the goodput is $7$ out of $10$, or 70 percent.
+
+A system can raise its throughput while its goodput falls, if the extra requests are the ones that miss the SLO. Throughput counts work. Goodput counts work that was good enough.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a timeline
 
 The three numbers are not independent. They are tied together by one identity, and the identity is worth deriving, because it shows exactly which lever moves which number.
 
-Start from the definitions. The elapsed time is the last token minus the start: $T = t_n - t_0$, where $t_n$ is the last token's timestamp, $t_0$ is the request start, and $n$ is the token count. Split that span into two pieces: from the start to the first token, and from the first token to the last. The first piece is the TTFT: $F = t_1 - t_0$, where $t_1$ is the first token's timestamp. The second piece is the sum of the gaps: $\sum_{i=1}^{n-1} g_i = t_n - t_1$, where $g_i$ is the gap between token $i$ and token $i+1$ and the sum telescopes — every intermediate timestamp cancels. Adding the pieces:
+Start from the definitions. The elapsed time is the last token minus the start: $T = t_n - t_0$, where $t_n$ is the last token's timestamp, $t_0$ is the request start, and $n$ is the token count. Split that span into two pieces: from the start to the first token, and from the first token to the last.
+
+The first piece is the TTFT: $F = t_1 - t_0$, where $t_1$ is the first token's timestamp. The second piece is the sum of the gaps: $\sum_{i=1}^{n-1} g_i = t_n - t_1$, where $g_i$ is the gap between token $i$ and token $i+1$ and the sum telescopes — every intermediate timestamp cancels. Adding the pieces:
 
 $$T = F + \sum_{i=1}^{n-1} g_i$$
 
@@ -168,14 +244,20 @@ Here $T$ is the elapsed time, $F$ is the time to first token, $g_i$ is the $i$-t
 
 $$T = F + (n - 1)\bar{g}$$
 
-Here $T$ is the elapsed time, $F$ is the time to first token, $n$ is the token count, and $\bar{g}$ is the mean gap. Check it against the worked case: $F = 0.5$, $n = 3$, $\bar{g} = 0.25$, so $T = 0.5 + 2 \times 0.25 = 1.0$ seconds, which matches. And throughput follows directly: $R = n / T$, where $R$ is the throughput, $n$ is the token count, and $T$ is the elapsed time. So $R = 3 / 1.0 = 3$ tokens per second, which also matches.
+Here $T$ is the elapsed time, $F$ is the time to first token, $n$ is the token count, and $\bar{g}$ is the mean gap. Check it against the worked case: $F = 0.5$, $n = 3$, $\bar{g} = 0.25$, so $T = 0.5 + 2 \times 0.25 = 1.0$ seconds, which matches.
+
+And throughput follows directly: $R = n / T$, where $R$ is the throughput, $n$ is the token count, and $T$ is the elapsed time. So $R = 3 / 1.0 = 3$ tokens per second, which also matches.
 
 Read the identity as a story about levers. For a long response, $n$ is large, so the $(n-1)\bar{g}$ term dominates and the TTFT barely matters: a ten-token response at $\bar{g} = 0.1$ spends $0.9$ seconds in gaps against $0.1$ seconds of TTFT. For a short response, the TTFT dominates: a one-token response spends everything on $F$ and nothing on gaps. That is why short answers feel sensitive to TTFT and long answers feel sensitive to gap rhythm, and why a single latency number can never describe both.
 
-The identity also shows what halving the TTFT buys. Take the worked case and cut $F$ from $0.5$ to $0.25$: $T = 0.25 + 0.5 = 0.75$ seconds, and $R = 3 / 0.75 = 4$ tokens per second. The throughput rose from $3$ to $4$, not to $6$, because the gaps did not change. Anyone promising that a faster first token doubles throughput has forgotten the second term. And anyone promising that smoother gaps fix a slow first token has forgotten the first term. Both terms are always there, and the identity keeps them honest.
+The identity also shows what halving the TTFT buys. Take the worked case and cut $F$ from $0.5$ to $0.25$: $T = 0.25 + 0.5 = 0.75$ seconds, and $R = 3 / 0.75 = 4$ tokens per second. The throughput rose from $3$ to $4$, not to $6$, because the gaps did not change.
+
+Anyone promising that a faster first token doubles throughput has forgotten the second term. And anyone promising that smoother gaps fix a slow first token has forgotten the first term. Both terms are always there, and the identity keeps them honest.
 
 ![A bar split into a short orange TTFT segment and a longer black gaps segment, the whole bar labeled elapsed time T, with T = F + (n - 1) x mean gap underneath](../../docs/diagrams/textbook/98-elapsed-bar.svg)
 **Figure 98.3.** Elapsed time splits into TTFT plus the gaps: T = F + (n − 1) × mean gap. For the worked case, 1.0 = 0.5 + 2 × 0.25.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of weighting
 
@@ -187,11 +269,21 @@ The **token-weighted mean** pools every gap from every request and averages: $\b
 
 The **request mean** averages each request's mean gap, giving each request one vote: $\bar{g}_{\text{req}} = \frac{1}{M} \sum_{j=1}^{M} \bar{g}_j$, where $M$ is the number of requests and $\bar{g}_j$ is request $j$'s mean gap. Here that is $(0.1 + 0.2) / 2 = 0.15$ seconds. The request mean answers: "how long is the gap in a typical request?"
 
-The two answers differ — $0.199$ against $0.15$ — and neither is wrong. They measure different things. A long response dominates the token-weighted mean, which is correct if you care about tokens, and invisible in the request mean, which is correct if you care about users. Report which one you computed, because a reader who assumes the other will conclude your numbers are wrong when they are merely different. The same split applies to TTFT: a per-token average of TTFT is meaningless, because TTFT is a per-request quantity, but a per-request average of TTFT is exactly the right summary of blank-screen waits.
+The two answers differ — $0.199$ against $0.15$ — and neither is wrong. They measure different things. A long response dominates the token-weighted mean, which is correct if you care about tokens, and invisible in the request mean, which is correct if you care about users. Report which one you computed, because a reader who assumes the other will conclude your numbers are wrong when they are merely different.
 
-There is a second piece of standard queueing arithmetic that belongs here, because it connects latency to capacity. **Little's law** says $L = \lambda W$, where $L$ is the average number of requests in the system, $\lambda$ is the arrival rate in requests per second, and $W$ is the average time a request spends in the system in seconds. This is a standard result from queueing theory, not a measurement from this chapter's code. Work it for numbers you can feel: if requests arrive at $\lambda = 2$ per second and each spends $W = 5$ seconds in the system, then on average $L = 2 \times 5 = 10$ requests are in flight at once. If the system can only hold $10$ requests, it is exactly full at that arrival rate, and any faster arrivals must queue — which raises $W$, which raises TTFT. Little's law is the reason a latency problem and a capacity problem are often the same problem seen from two sides.
+The same split applies to TTFT: a per-token average of TTFT is meaningless, because TTFT is a per-request quantity, but a per-request average of TTFT is exactly the right summary of blank-screen waits.
 
-The capacity form is just as useful. With $C$ concurrent slots and a mean service time of $W$ seconds, the maximum sustainable throughput is $\lambda_{\max} = C / W$, where $C$ is the concurrency and $W$ is the mean service time. With $C = 10$ slots and $W = 5$ seconds, that is $10 / 5 = 2$ requests per second. Push arrivals past that rate and the queue grows without bound, TTFT grows with it, and no amount of gap-smoothing will help. When TTFT rises with load, check the queue first and the model second.
+There is a second piece of standard queueing arithmetic that belongs here, because it connects latency to capacity. **Little's law** says $L = \lambda W$, where $L$ is the average number of requests in the system, $\lambda$ is the arrival rate in requests per second, and $W$ is the average time a request spends in the system in seconds.
+
+This is a standard result from queueing theory, not a measurement from this chapter's code. Work it for numbers you can feel: if requests arrive at $\lambda = 2$ per second and each spends $W = 5$ seconds in the system, then on average $L = 2 \times 5 = 10$ requests are in flight at once.
+
+If the system can only hold $10$ requests, it is exactly full at that arrival rate, and any faster arrivals must queue — which raises $W$, which raises TTFT. Little's law is the reason a latency problem and a capacity problem are often the same problem seen from two sides.
+
+The capacity form is just as useful. With $C$ concurrent slots and a mean service time of $W$ seconds, the maximum sustainable throughput is $\lambda_{\max} = C / W$, where $C$ is the concurrency and $W$ is the mean service time. With $C = 10$ slots and $W = 5$ seconds, that is $10 / 5 = 2$ requests per second.
+
+Push arrivals past that rate and the queue grows without bound, TTFT grows with it, and no amount of gap-smoothing will help. When TTFT rises with load, check the queue first and the model second.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of batching
 
@@ -199,13 +291,19 @@ There is a second piece of arithmetic in this chapter, quieter than the first bu
 
 A bigger batch raises throughput: the system produces more tokens per second of wall-clock time, because the fixed costs of one forward pass are shared across more requests. But a bigger batch also raises TTFT: a request waits for the batch to fill, waits for the prefill of the requests ahead of it, and waits for its own prefill while the batch computes. The TTFT term grows while the gap term shrinks, and whether the user experience improves depends on which term dominates for that response length.
 
-Consider a teaching example, with numbers chosen to illustrate the trade-off rather than measured from any server: a single request alone has TTFT $0.5$ seconds and mean gap $0.25$ seconds. Batched with seven others, suppose the TTFT rises to $1.2$ seconds while the mean gap falls to $0.1$ seconds, because the hardware is now shared efficiently. For a 3-token response, the batched elapsed time is $1.2 + 2 \times 0.1 = 1.4$ seconds, worse than the unbatched $1.0$ seconds. For a 100-token response, the batched elapsed time is $1.2 + 99 \times 0.1 = 11.1$ seconds, better than the unbatched $0.5 + 99 \times 0.25 = 25.25$ seconds. The same batching decision helps the long response and hurts the short one. There is no universally right batch size; there is only the response-length mix your users actually send, and the identity from Section 7 is how you decide.
+Consider a teaching example, with numbers chosen to illustrate the trade-off rather than measured from any server: a single request alone has TTFT $0.5$ seconds and mean gap $0.25$ seconds. Batched with seven others, suppose the TTFT rises to $1.2$ seconds while the mean gap falls to $0.1$ seconds, because the hardware is now shared efficiently.
+
+For a 3-token response, the batched elapsed time is $1.2 + 2 \times 0.1 = 1.4$ seconds, worse than the unbatched $1.0$ seconds. For a 100-token response, the batched elapsed time is $1.2 + 99 \times 0.1 = 11.1$ seconds, better than the unbatched $0.5 + 99 \times 0.25 = 25.25$ seconds.
+
+The same batching decision helps the long response and hurts the short one. There is no universally right batch size; there is only the response-length mix your users actually send, and the identity from Section 7 is how you decide.
 
 Continuous batching, from Lesson 58, softens the trade-off by admitting new requests as soon as a slot frees, instead of waiting for a whole batch to finish. It does not remove the trade-off: admission still waits for a slot, and prefill still competes with decode. What it removes is the worst case, the request that waits for a full batch to drain before it even starts.
 
 The measurement itself has a cost, and it is small but not zero. Storing one timestamp per token costs $O(n)$ memory for $n$ tokens, and computing the three numbers costs $O(n)$ time. For a million-token trace that is a million timestamps, which is why production systems aggregate per request — TTFT, mean gap, token count — and keep the raw timestamps only for sampled traces. Aggregate early, keep the raw data for a sample, and never let the measurement cost more than the thing it measures.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: one number that looks like a complete description — a mean gap, a throughput — turns out to hide a weighting choice or a trade-off, and the honest response is to report the split rather than the single number. That is what latency engineering is: not faster numbers, but numbers that say what they mean.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Batch, stream, buffer
 
@@ -223,6 +321,8 @@ These three compose in practice: a system can stream tokens to its own client an
 
 The common failure is the reverse: streaming everything because streaming feels modern, including the two-second answers where the TTFT dominates and the stream buys nothing. A two-token answer delivered by token streaming has the same TTFT as the same answer delivered as a batch, and the extra machinery bought nothing but failure modes.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real users.
@@ -237,6 +337,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "One latency number is enough."** No. TTFT, mean gap, and throughput answer different questions, and p50 and p95 answer different questions again. A dashboard with one latency number is a dashboard that cannot tell a slow start from a mid-stream stall from an overloaded queue.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of measuring a trace by hand before trusting a dashboard.
@@ -245,15 +347,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A request starts at $0$ and five tokens arrive at $0.2$, $0.4$, $0.6$, $0.8$, and $1.0$ seconds. Compute the TTFT, the mean gap, and the throughput. Here the TTFT is the first token minus the start, the mean gap is the average of the gaps between successive tokens, and the throughput is the token count divided by the elapsed time.
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** The TTFT is $0.2 - 0 = 0.2$ seconds. The gaps are $0.2$, $0.2$, $0.2$, and $0.2$ seconds — four gaps of $0.2$ each — so the mean gap is $0.2$ seconds. The elapsed time is $1.0 - 0 = 1.0$ second, so the throughput is $5 / 1.0 = 5$ tokens per second. Check with the identity: $T = F + (n-1)\bar{g} = 0.2 + 4 \times 0.2 = 1.0$ seconds, which matches.
 
 **Answer.** $(0.2, 0.2, 5.0)$.
 
 **What this teaches.** An even stream is the easy case: every summary agrees, because there is no stall to hide. It is the baseline you compare ragged streams against. If your implementation returns anything else for this input, the implementation is wrong, not the arithmetic.
 
+</details>
+
 ### Q2 · Calculation: the mean that lies
 
 **Question.** Tokens arrive at $0.1$, $0.11$, $0.12$, and $5.0$ seconds, with the request starting at $0$. Compute the mean gap, the median gap, and the throughput. Which summary describes the user experience, and why?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The gaps are $0.11 - 0.1 = 0.01$, $0.12 - 0.11 = 0.01$, and $5.0 - 0.12 = 4.88$ seconds. The mean gap is $(0.01 + 0.01 + 4.88) / 3 = 4.9 / 3 \approx 1.63$ seconds. The median gap is the middle value of the sorted gaps, $0.01$ seconds. The elapsed time is $5.0$ seconds, so the throughput is $4 / 5.0 = 0.8$ tokens per second. Verify with code: `latency(0, [0.1, 0.11, 0.12, 5.0])` returns `(0.1, 1.6333333333333335, 0.8)`.
 
@@ -261,9 +373,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** A single summary of a skewed distribution is a fiction. When the gaps vary by orders of magnitude, report the distribution — or at least the maximum gap alongside the mean — because the maximum is the stall the user remembers.
 
+</details>
+
 ### Q3 · Coding: implement and test the measurement
 
 **Question.** Implement `latency(start, times)` and add tests for the worked case, an empty run, a single token, and one invalid input.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The reference implementation is in [solution.py](solution.py): validate that all timestamps are finite and non-decreasing with the first not before the start, return `(None, None, None)` for an empty list, and otherwise return the TTFT, the mean gap or `None` for one token, and the throughput or `None` for zero elapsed time. The tests in [test_lab.py](test_lab.py) check the worked case, the single-token case, the empty case, and the out-of-order case. Add a test of your own for a first token before the start:
 
@@ -275,27 +393,51 @@ def test_first_token_before_start(self):
 
 **What this teaches.** The guard clause is part of the contract, not decoration. A test that only checks correct values cannot catch an implementation that silently accepts impossible timestamps. Negative tests — tests that something *must* fail — are how you prove the guard works. And the `None` cases are tests too: asserting `latency(0, [0.3])[1] is None` proves the implementation distinguishes "undefined" from "zero".
 
+</details>
+
 ### Q4 · Intermediate: design an SLO and its goodput
 
 **Question.** Design a latency SLO for a chat product and the measurement that enforces it. Use the ten TTFT values $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, $0.9$, $1.2$, $1.5$, and $2.0$ seconds. Here the TTFT values are one per request, in seconds.
 
-**Work it through.** Pick an SLO the user can feel: TTFT at most $1$ second, and p95 TTFT at most $1.5$ seconds. Count the requests meeting the TTFT bound: $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, and $0.9$ — seven of ten, so the goodput is 70 percent. The p95 by the nearest-rank method is the 10th value, $2.0$ seconds, which breaches the $1.5$-second bound. The mean is $0.86$ seconds, which passes everything and tells you nothing: it hides the three requests that missed. Report all three numbers — goodput, p95, mean — and let the SLO fail loudly on the p95.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** Pick an SLO the user can feel: TTFT at most $1$ second, and p95 TTFT at most $1.5$ seconds. Count the requests meeting the TTFT bound: $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, and $0.9$ — seven of ten, so the goodput is 70 percent. The p95 by the nearest-rank method is the 10th value, $2.0$ seconds, which breaches the $1.5$-second bound.
+
+The mean is $0.86$ seconds, which passes everything and tells you nothing: it hides the three requests that missed. Report all three numbers — goodput, p95, mean — and let the SLO fail loudly on the p95.
 
 **Reference design.** Measure per request, on a monotonic clock: TTFT, token count, mean gap, and maximum gap. Aggregate per minute: p50 and p95 TTFT, p95 maximum gap, and goodput, the fraction of requests meeting every bound. Alert on p95 and goodput, never on the mean alone. Keep raw timestamp traces for a sampled 1 percent of requests, so a breached SLO can be investigated gap by gap. Exclude empty runs from the latency aggregates and count them as failures in a separate counter, so they never look like instant successes.
+
+</details>
 
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that one batching mode is better than another, rather than merely different?
 
-**Reference experiment.** Freeze a set of traces: short, medium, and long responses, with TTFTs and gap sequences recorded from the same prompts. Run the same traces through two batching modes — for example, fixed batches of 8 against continuous batching — on identical hardware and identical prompts. For each mode and each trace, record TTFT, mean gap, maximum gap, elapsed time, throughput, and goodput against a fixed SLO. Compare per trace length: the mode that wins on long responses may lose on short ones, and the identity $T = F + (n-1)\bar{g}$ predicts exactly where the crossover falls. Report the crossover response length alongside the aggregate numbers.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference experiment.** Freeze a set of traces: short, medium, and long responses, with TTFTs and gap sequences recorded from the same prompts. Run the same traces through two batching modes — for example, fixed batches of 8 against continuous batching — on identical hardware and identical prompts. For each mode and each trace, record TTFT, mean gap, maximum gap, elapsed time, throughput, and goodput against a fixed SLO.
+
+Compare per trace length: the mode that wins on long responses may lose on short ones, and the identity $T = F + (n-1)\bar{g}$ predicts exactly where the crossover falls. Report the crossover response length alongside the aggregate numbers.
 
 **Limits.** Frozen traces establish mechanism behavior, not production performance. Real traffic has variable arrival rates, variable prompt lengths, and queueing that frozen traces cannot reproduce. A mode that wins on frozen traces can lose under bursty arrivals, because queueing dominates TTFT when the system saturates. State these limits in the report, alongside the results, and do not present trace numbers as evidence about live traffic. Production requires load testing against service-level objectives, not just replay.
+
+</details>
+
+<a name="chapter-section-13"></a>
 
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-The first token is a promise: TTFT measures the blank-screen wait, the gaps measure how the promise is kept, and throughput divides the token count by the whole elapsed time, never by the TTFT alone. The three numbers are tied by one identity, $T = F + (n-1)\bar{g}$, where $T$ is the elapsed time, $F$ is the time to first token, $n$ is the token count, and $\bar{g}$ is the mean gap, so a faster first token and smoother gaps are different levers with different payoffs. A mean is a summary, not a measurement: the mean gap can invent a gap nobody waited, and only the distribution — p50, p95, maximum — shows the stall the user remembers. Averaging across requests hides a weighting choice, with the token-weighted mean at $0.199$ seconds against the request mean at $0.15$ seconds for the same two requests, so always say which one you computed. Batching pulls the two terms of the identity in opposite directions, raising TTFT while shrinking gaps, which is why the same batch size helps long responses and hurts short ones. And a measurement is only as honest as its clock and its guard clause: non-decreasing timestamps on a monotonic clock, `None` for undefined quantities, and empty runs counted as failures, never as instant successes.
+The first token is a promise: TTFT measures the blank-screen wait, the gaps measure how the promise is kept, and throughput divides the token count by the whole elapsed time, never by the TTFT alone. The three numbers are tied by one identity, $T = F + (n-1)\bar{g}$, where $T$ is the elapsed time, $F$ is the time to first token, $n$ is the token count, and $\bar{g}$ is the mean gap, so a faster first token and smoother gaps are different levers with different payoffs.
+
+A mean is a summary, not a measurement: the mean gap can invent a gap nobody waited, and only the distribution — p50, p95, maximum — shows the stall the user remembers. Averaging across requests hides a weighting choice, with the token-weighted mean at $0.199$ seconds against the request mean at $0.15$ seconds for the same two requests, so always say which one you computed.
+
+Batching pulls the two terms of the identity in opposite directions, raising TTFT while shrinking gaps, which is why the same batch size helps long responses and hurts short ones. And a measurement is only as honest as its clock and its guard clause: non-decreasing timestamps on a monotonic clock, `None` for undefined quantities, and empty runs counted as failures, never as instant successes.
 
 **Self-check.** Can you compute TTFT, mean gap, and throughput for a five-token trace without looking at the table? Can you explain why the mean gap of $1.63$ seconds describes none of the gaps in the burst example, and what you would report instead? Can you derive $T = F + (n-1)\bar{g}$ from the definitions, and use it to predict whether a batching change helps a 3-token response or a 100-token one?
 
