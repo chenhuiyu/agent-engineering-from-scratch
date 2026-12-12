@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">两堆硬币：二次与线性</title><desc id="desc">每块之后都重扫描的硬币堆又高又陡、二次增长；一次缓冲区遍历的堆又矮又平、直线增长。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="84" font-size="30" font-weight="400" fill="#111111">同一条流，两张账单。</text><text x="70" y="148" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">重扫描贵得离谱。</text><text x="235" y="250" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">每块之后</text><text x="235" y="292" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">都重扫描</text><text x="235" y="344" font-size="33" font-weight="700" fill="#9A5707" text-anchor="middle">二次增长</text><ellipse cx="235" cy="700" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="696" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="674" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="670" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="648" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="644" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="622" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="618" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="596" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="592" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="570" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="566" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="544" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="540" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="235" cy="518" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="235" cy="514" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><path d="M360.0 700.0 L395.0 610.0 L420.0 500.0 L435.0 390.0" fill="none" stroke="#9A5707" stroke-width="9"/><path d="M435.0 390.0 L436.0 380.0 L437.9 370.1 L438.9 360.1 L440.3 350.2 L440.9 340.1 L440.0 330.0" fill="none" stroke="#9A5707" stroke-width="9"/><path d="M 440.0 330.0 L 448.7 356.8 L 427.0 355.0 Z" fill="#9A5707"/><text x="665" y="250" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">一次缓冲区</text><text x="665" y="292" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">遍历</text><text x="665" y="344" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">直线增长</text><ellipse cx="665" cy="700" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="665" cy="696" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><ellipse cx="665" cy="674" rx="95" ry="24" fill="#FFFFFF" stroke="#111111" stroke-width="7"/><ellipse cx="665" cy="670" rx="77" ry="15" fill="none" stroke="#111111" stroke-width="4"/><path d="M770.0 690.0 L784.6 680.9 L799.9 673.2 L814.8 664.6 L830.8 658.1 L845.8 649.8 L860.0 640.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 860.0 640.0 L 843.9 660.5 L 834.1 642.8 Z" fill="#111111"/><path d="M60.0 730.0 L193.3 729.0 L326.7 728.1 L460.0 729.5 L593.3 728.5 L726.7 728.1 L860.0 730.0" fill="none" stroke="#111111" stroke-width="6"/><text x="70" y="860" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">重扫描：n²。缓冲区：一遍 n。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">两堆硬币：二次与线性</title>
+<desc id="desc">每块之后都重扫描的硬币堆又高又陡、二次增长；一次缓冲区遍历的堆又矮又平、直线增长。</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="93.3" y="100.8" font-size="30" fill="#111111">同一条流，两张账单。</text>
+<text x="93.3" y="177.6" font-size="44" font-weight="700" fill="#111111">重扫描贵得离谱。</text>
+<text x="313.3" y="300.0" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">每块之后</text>
+<text x="313.3" y="350.4" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">都重扫描</text>
+<text x="313.3" y="412.8" font-size="33" font-weight="700" fill="#9A5707" text-anchor="middle">二次增长</text>
+<text x="886.7" y="300.0" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">一次缓冲区</text>
+<text x="886.7" y="350.4" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">遍历</text>
+<text x="886.7" y="412.8" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">直线增长</text>
+<ellipse cx="313.3" cy="840.0" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="835.2" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="808.8" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="804.0" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="777.6" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="772.8" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="746.4" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="741.6" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="715.2" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="710.4" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="684.0" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="679.2" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="652.8" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="648.0" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="313.3" cy="621.6" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="313.3" cy="616.8" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="886.7" cy="840.0" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="886.7" cy="835.2" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<ellipse cx="886.7" cy="808.8" rx="126.7" ry="28.8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<ellipse cx="886.7" cy="804.0" rx="102.7" ry="18.0" fill="none" stroke="#111111" stroke-width="4"/>
+<path d="M 480.0 840.0 L 526.7 732.0 L 560.0 600.0 L 580.0 468.0" fill="none" stroke="#9A5707" stroke-width="9"/>
+<line x1="580.0" y1="468.0" x2="586.7" y2="396.0" stroke="#9A5707" stroke-width="9"/>
+<path d="M 586.7 396.0 L 593.1 414.9 L 576.9 413.4 Z" fill="#9A5707"/>
+<line x1="1026.7" y1="828.0" x2="1146.7" y2="768.0" stroke="#111111" stroke-width="8"/>
+<path d="M 1146.7 768.0 L 1132.7 785.0 L 1124.7 769.0 Z" fill="#111111"/>
+<line x1="80.0" y1="876.0" x2="1146.7" y2="876.0" stroke="#111111" stroke-width="6"/>
+<text x="93.3" y="1032.0" font-size="34" font-weight="700" fill="#111111">重扫描：n²。缓冲区：一遍 n。</text>
+</g>
+</svg>
