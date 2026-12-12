@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-part-2-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-part-2-3 — generated from docs/diagrams/mermaid/foundations-02-http-part-2-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Service allows 10 QPS", "label_zh": "Service allows 10 QPS"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Semaphore = 5, latency 200 ms<br/>max throughput 5 / 0.2 = 25 QPS", "label_zh": "Semaphore = 5, latency 200 ms<br/>max throughput 5 / 0.2 = 25 QPS"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Semaphore = 5, latency 20 ms<br/>max throughput 5 / 0.02 = 250 QPS", "label_zh": "Semaphore = 5, latency 20 ms<br/>max throughput 5 / 0.02 = 250 QPS"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "250 QPS blows past the<br/>10 QPS limit 25x over", "label_zh": "250 QPS blows past the<br/>10 QPS limit 25x over"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Semaphore bounds concurrency,<br/>not rate", "label_zh": "Semaphore bounds concurrency,<br/>not rate"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Token bucket or fixed delay<br/>enforces the provider QPS<br/>e.g. 1 request per 100 ms", "label_zh": "Token bucket or fixed delay<br/>enforces the provider QPS<br/>e.g. 1 request per 100 ms"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Use both: semaphore protects<br/>your sockets, bucket protects<br/>the provider", "label_zh": "Use both: semaphore protects<br/>your sockets, bucket protects<br/>the provider"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Little's Law: L = rate x latency<br/>10 QPS x 0.2 s = 2 in flight<br/>100 QPS x 0.5 s = 50 in flight", "label_zh": "Little's Law: L = rate x latency<br/>10 QPS x 0.2 s = 2 in flight<br/>100 QPS x 0.5 s = 50 in flight"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-part-2-3", "title": {"en": "a semaphore bounds concurrency, not rate: semaphore 5 at 20 ms latency allows 250 QPS against a 10 QPS limit."}, "desc": {"en": "Flowchart: Service allows 10 QPS to Little's Law: L = rate x latency (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-part-2-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

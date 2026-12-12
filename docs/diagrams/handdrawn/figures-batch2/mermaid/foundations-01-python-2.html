@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-2 — generated from docs/diagrams/mermaid/foundations-01-python-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "History: 10,000 messages<br/>200-char bodies each", "label_zh": "History: 10,000 messages<br/>200-char bodies each"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Shallow copy<br/>list(history)", "label_zh": "Shallow copy<br/>list(history)"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Deep copy<br/>copy.deepcopy(history)", "label_zh": "Deep copy<br/>copy.deepcopy(history)"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "35 microseconds per call<br/>80 KB of new pointers<br/>100 turns: 3.5 ms total", "label_zh": "35 microseconds per call<br/>80 KB of new pointers<br/>100 turns: 3.5 ms total"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "35 ms per call<br/>rebuilds every nested dict<br/>100 turns: 3.5 s total", "label_zh": "35 ms per call<br/>rebuilds every nested dict<br/>100 turns: 3.5 s total"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "About 1,000x cheaper<br/>but nested dicts still shared", "label_zh": "About 1,000x cheaper<br/>but nested dicts still shared"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Safe, but at 100,000 messages<br/>about 350 ms per turn", "label_zh": "Safe, but at 100,000 messages<br/>about 350 ms per turn"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Rule: copy at the boundary<br/>where another component<br/>may mutate", "label_zh": "Rule: copy at the boundary<br/>where another component<br/>may mutate"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-2", "title": {"en": "shallow vs deep copy on a 10,000-message history: about 1,000x apart in cost, and only the deep copy is safe from nested mutation."}, "desc": {"en": "Flowchart: History: 10,000 messages to Rule: copy at the boundary (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

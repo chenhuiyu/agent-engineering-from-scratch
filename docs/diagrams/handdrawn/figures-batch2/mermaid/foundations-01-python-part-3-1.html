@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-part-3-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-part-3-1 — generated from docs/diagrams/mermaid/foundations-01-python-part-3-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Validator test matrix", "label_zh": "Validator test matrix"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "3 argument shapes<br/>valid, missing field, wrong type", "label_zh": "3 argument shapes<br/>valid, missing field, wrong type"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "2 roles<br/>owner, stranger", "label_zh": "2 roles<br/>owner, stranger"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "2 transports<br/>well-formed JSON, malformed JSON", "label_zh": "2 transports<br/>well-formed JSON, malformed JSON"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "3 x 2 x 2 = 12 cases<br/>small enough to enumerate", "label_zh": "3 x 2 x 2 = 12 cases<br/>small enough to enumerate"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "The case people forget:<br/>stranger + valid shape<br/>must raise PermissionError", "label_zh": "The case people forget:<br/>stranger + valid shape<br/>must raise PermissionError"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Past about 30 cases:<br/>stop hand-enumerating,<br/>switch to property checks", "label_zh": "Past about 30 cases:<br/>stop hand-enumerating,<br/>switch to property checks"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-part-3-1", "title": {"en": "the validator test matrix: 3 shapes x 2 roles x 2 transports = 12 cases, including the stranger-with-valid-shape authorization test."}, "desc": {"en": "Flowchart: Validator test matrix to Past about 30 cases: (7 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-part-3-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

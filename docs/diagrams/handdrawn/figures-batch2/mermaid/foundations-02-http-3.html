@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-3 — generated from docs/diagrams/mermaid/foundations-02-http-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "collect_pages(fetch, max_pages=50)", "label_zh": "collect_pages(fetch, max_pages=50)"}, {"id": "B", "shape": "diamond", "sub": null, "label_en": "Cursor in visited set?", "label_zh": "Cursor in visited set?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Fail loudly<br/>ValueError: cursor repeated", "label_zh": "Fail loudly<br/>ValueError: cursor repeated"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Add cursor to visited", "label_zh": "Add cursor to visited"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "For each item:<br/>id in seen set?", "label_zh": "For each item:<br/>id in seen set?"}, {"id": "F", "role": "g", "shape": "rect", "sub": null, "label_en": "Skip the duplicate", "label_zh": "Skip the duplicate"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Add id to seen, append item", "label_zh": "Add id to seen, append item"}, {"id": "H", "shape": "diamond", "sub": null, "label_en": "next_cursor is None?", "label_zh": "next_cursor is None?"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Return all items", "label_zh": "Return all items"}, {"id": "J", "shape": "diamond", "sub": null, "label_en": "Pages used up?", "label_zh": "Pages used up?"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "TimeoutError:<br/>pagination exceeded 50 pages", "label_zh": "TimeoutError:<br/>pagination exceeded 50 pages"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "H", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "J", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}], "subgraphs": [], "id": "foundations-02-http-3", "title": {"en": "the collector's four defenses: a seen set of IDs, a visited set of cursors, a page budget of 50, and a time cap."}, "desc": {"en": "Flowchart: collect_pages(fetch, max_pages=50) to TimeoutError: (11 steps, 12 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

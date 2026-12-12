@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm — generated from docs/diagrams/mermaid/foundations-03-llm.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Input text", "label_zh": "Input text"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Tokenizer: text → token IDs", "label_zh": "Tokenizer: text → token IDs"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Transformer: IDs → hidden states", "label_zh": "Transformer: IDs → hidden states"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "LM head: logits over vocabulary", "label_zh": "LM head: logits over vocabulary"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Softmax ÷ temperature → probabilities", "label_zh": "Softmax ÷ temperature → probabilities"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Sample / greedy-pick one token", "label_zh": "Sample / greedy-pick one token"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Append token, repeat until stop", "label_zh": "Append token, repeat until stop"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm", "title": {"en": "LLM foundations: prediction is the whole trick; the rest is scaffolding"}, "desc": {"en": "Flowchart: Input text to Append token, repeat until stop (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

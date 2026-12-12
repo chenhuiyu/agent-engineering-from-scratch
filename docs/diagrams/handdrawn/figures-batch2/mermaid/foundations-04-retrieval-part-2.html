@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-part-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-part-2 — generated from docs/diagrams/mermaid/foundations-04-retrieval-part-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Documents", "label_zh": "Documents"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Chunk + embed + index", "label_zh": "Chunk + embed + index"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "User query", "label_zh": "User query"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Retrieve candidates: BM25 + dense", "label_zh": "Retrieve candidates: BM25 + dense"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Filter by tenant / ACL", "label_zh": "Filter by tenant / ACL"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Rerank top candidates", "label_zh": "Rerank top candidates"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Pack evidence into prompt", "label_zh": "Pack evidence into prompt"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Model answers with citations", "label_zh": "Model answers with citations"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-part-2", "title": {"en": "the RAG pipeline. Filtering happens before ranking reaches the model; anything after the filter is already trusted to be shown."}, "desc": {"en": "Flowchart: Documents to Model answers with citations (8 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-part-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-part-3-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-part-3-1 — generated from docs/diagrams/mermaid/foundations-03-llm-part-3-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "32k context window<br/>one turn's budget", "label_zh": "32k context window<br/>one turn's budget"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "System instructions: 2k", "label_zh": "System instructions: 2k"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Tool schemas: 4k", "label_zh": "Tool schemas: 4k"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Retrieved evidence: 8k", "label_zh": "Retrieved evidence: 8k"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Conversation history: 8k", "label_zh": "Conversation history: 8k"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Working notes: 2k", "label_zh": "Working notes: 2k"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Reserved for output: 8k", "label_zh": "Reserved for output: 8k"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Every item competes<br/>with every other", "label_zh": "Every item competes<br/>with every other"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "History grows each turn:<br/>truncate, summarize,<br/>or checkpoint and restart", "label_zh": "History grows each turn:<br/>truncate, summarize,<br/>or checkpoint and restart"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-part-3-1", "title": {"en": "one turn's 32k budget: 2k system, 4k schemas, 8k evidence, 8k history, 2k notes, 8k reserved for output."}, "desc": {"en": "Flowchart: 32k context window to History grows each turn: (9 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-part-3-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

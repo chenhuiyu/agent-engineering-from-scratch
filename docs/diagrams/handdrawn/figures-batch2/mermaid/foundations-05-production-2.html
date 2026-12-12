@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-05-production-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-05-production-2 — generated from docs/diagrams/mermaid/foundations-05-production-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "20 sorted latencies (ms)<br/>120 ... 450, 1200", "label_zh": "20 sorted latencies (ms)<br/>120 ... 450, 1200"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Mean = 5,605 / 20 = 280.25 ms<br/>one 1,200 ms outlier pulls it up", "label_zh": "Mean = 5,605 / 20 = 280.25 ms<br/>one 1,200 ms outlier pulls it up"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "p50 = 10th value = 210 ms<br/>half of users wait about 210 ms", "label_zh": "p50 = 10th value = 210 ms<br/>half of users wait about 210 ms"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "p95 = 19th value = 450 ms<br/>1 in 20 waits 450 ms", "label_zh": "p95 = 19th value = 450 ms<br/>1 in 20 waits 450 ms"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "p99 = 20th value = 1,200 ms<br/>1 in 100 waits about 6x the median", "label_zh": "p99 = 20th value = 1,200 ms<br/>1 in 100 waits about 6x the median"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Report only the mean and you<br/>conclude the service is fine<br/>while the slowest users get<br/>a different product", "label_zh": "Report only the mean and you<br/>conclude the service is fine<br/>while the slowest users get<br/>a different product"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "With n = 20, p99 is just the<br/>maximum: never quote p99<br/>from a small sample", "label_zh": "With n = 20, p99 is just the<br/>maximum: never quote p99<br/>from a small sample"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-05-production-2", "title": {"en": "percentiles on 20 samples: mean 280.25 ms, p50 210 ms, p95 450 ms, p99 1,200 ms — the mean hides the tail."}, "desc": {"en": "Flowchart: 20 sorted latencies (ms) to With n = 20, p99 is just the (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-05-production-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

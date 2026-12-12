@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-part-2-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-part-2-2 — generated from docs/diagrams/mermaid/foundations-04-retrieval-part-2-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "N = 1,000 docs, refund in n = 50<br/>avgdl = 250 tokens, k1 = 1.2, b = 0.75", "label_zh": "N = 1,000 docs, refund in n = 50<br/>avgdl = 250 tokens, k1 = 1.2, b = 0.75"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "IDF = ln(1 + 950.5/50.5)<br/>= ln(19.822) = 2.987", "label_zh": "IDF = ln(1 + 950.5/50.5)<br/>= ln(19.822) = 2.987"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "d1: f = 3, length 200<br/>TF 1.642, score 4.904", "label_zh": "d1: f = 3, length 200<br/>TF 1.642, score 4.904"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "d2: f = 1, length 400<br/>TF 0.803, score 2.398", "label_zh": "d2: f = 1, length 400<br/>TF 0.803, score 2.398"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "d3: f = 3, length 100<br/>TF 1.803, score 5.386", "label_zh": "d3: f = 3, length 100<br/>TF 1.803, score 5.386"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Term frequency saturates:<br/>tripling f doubles the score", "label_zh": "Term frequency saturates:<br/>tripling f doubles the score"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Length normalization: d3 beats d1<br/>same term count, shorter doc", "label_zh": "Length normalization: d3 beats d1<br/>same term count, shorter doc"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Exact IDs and rare terms dominate BM25<br/>dense retrieval is needed for paraphrases", "label_zh": "Exact IDs and rare terms dominate BM25<br/>dense retrieval is needed for paraphrases"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-part-2-2", "title": {"en": "BM25 step by step: IDF 2.987, d1 scores 4.904, d2 scores 2.398, d3 scores 5.386; term frequency saturates and length is normalized."}, "desc": {"en": "Flowchart: N = 1,000 docs, refund in n = 50 to Exact IDs and rare terms dominate BM25 (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-part-2-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

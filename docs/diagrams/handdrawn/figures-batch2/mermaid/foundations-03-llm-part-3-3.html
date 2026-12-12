@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-part-3-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-part-3-3 — generated from docs/diagrams/mermaid/foundations-03-llm-part-3-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Six LLM failure modes", "label_zh": "Six LLM failure modes"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Temperature confusion:<br/>T = 0 still hallucinates", "label_zh": "Temperature confusion:<br/>T = 0 still hallucinates"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "JSON valid, factually wrong:<br/>wrong tenant's order ID", "label_zh": "JSON valid, factually wrong:<br/>wrong tenant's order ID"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Prompt-cache staleness:<br/>old instructions still apply", "label_zh": "Prompt-cache staleness:<br/>old instructions still apply"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Context overflow mid-loop:<br/>dies on turn six", "label_zh": "Context overflow mid-loop:<br/>dies on turn six"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Tool-schema drift:<br/>model calls a tool that<br/>no longer exists", "label_zh": "Tool-schema drift:<br/>model calls a tool that<br/>no longer exists"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Sampling non-determinism:<br/>evals flap with no code change", "label_zh": "Sampling non-determinism:<br/>evals flap with no code change"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Common thread: the fix lives<br/>in the runtime, not in the prompt", "label_zh": "Common thread: the fix lives<br/>in the runtime, not in the prompt"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-part-3-3", "title": {"en": "six LLM failure modes, one common thread: the fix lives in the runtime, not in the prompt."}, "desc": {"en": "Flowchart: Six LLM failure modes to Common thread: the fix lives (8 steps, 12 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-part-3-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

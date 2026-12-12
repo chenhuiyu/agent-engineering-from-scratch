@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-05-production — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-05-production — generated from docs/diagrams/mermaid/foundations-05-production.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Client request", "label_zh": "Client request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "API gateway: auth + rate limit", "label_zh": "API gateway: auth + rate limit"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Worker: build context", "label_zh": "Worker: build context"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Model: propose next step", "label_zh": "Model: propose next step"}, {"id": "E", "shape": "diamond", "sub": null, "label_en": "Tool call?", "label_zh": "Tool call?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Validate + authorize + execute", "label_zh": "Validate + authorize + execute"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Final answer", "label_zh": "Final answer"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Telemetry + audit log", "label_zh": "Telemetry + audit log"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "F", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-05-production", "title": {"en": "the request path. The model proposes; the worker validates, authorizes, and executes. Telemetry is emitted by the worker, not by the model."}, "desc": {"en": "Flowchart: Client request to Telemetry + audit log (8 steps, 10 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-05-production');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

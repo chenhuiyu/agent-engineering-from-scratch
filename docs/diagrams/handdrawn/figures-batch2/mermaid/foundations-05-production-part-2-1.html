@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-05-production-part-2-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-05-production-part-2-1 — generated from docs/diagrams/mermaid/foundations-05-production-part-2-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "SLO: 99.9% success over 30 days<br/>30 days = 43,200 minutes", "label_zh": "SLO: 99.9% success over 30 days<br/>30 days = 43,200 minutes"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Allowed failure = 0.1% x 43,200<br/>= 43.2 minutes of downtime", "label_zh": "Allowed failure = 0.1% x 43,200<br/>= 43.2 minutes of downtime"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "At 10 requests per second:<br/>25,920,000 requests per month", "label_zh": "At 10 requests per second:<br/>25,920,000 requests per month"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Budget allows 25,920<br/>failed requests", "label_zh": "Budget allows 25,920<br/>failed requests"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "One 45-minute outage exhausts<br/>the whole month's budget", "label_zh": "One 45-minute outage exhausts<br/>the whole month's budget"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Burning errors at 2x rate:<br/>budget gone in 15 days", "label_zh": "Burning errors at 2x rate:<br/>budget gone in 15 days"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Burn rate 4x: 144 errors per hour<br/>vs 36 budgeted, budget lasts<br/>7.5 days", "label_zh": "Burn rate 4x: 144 errors per hour<br/>vs 36 budgeted, budget lasts<br/>7.5 days"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "After the budget is gone:<br/>freeze risky deploys<br/>alert on rate, not on the total", "label_zh": "After the budget is gone:<br/>freeze risky deploys<br/>alert on rate, not on the total"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-05-production-part-2-1", "title": {"en": "error budget for a 99.9% SLO over 30 days: 43.2 minutes of downtime, or 25,920 failed requests at 10 requests per second."}, "desc": {"en": "Flowchart: SLO: 99.9% success over 30 days to After the budget is gone: (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-05-production-part-2-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

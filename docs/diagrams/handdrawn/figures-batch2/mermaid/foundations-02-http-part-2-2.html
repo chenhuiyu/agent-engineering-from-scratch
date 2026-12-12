@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-part-2-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-part-2-2 — generated from docs/diagrams/mermaid/foundations-02-http-part-2-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Attempt 1, timeout 2 s", "label_zh": "Attempt 1, timeout 2 s"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Backoff cap 0.25 s<br/>seed 42 drew 0.16 s", "label_zh": "Backoff cap 0.25 s<br/>seed 42 drew 0.16 s"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Attempt 2, timeout 2 s", "label_zh": "Attempt 2, timeout 2 s"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Backoff cap 0.5 s<br/>drew 0.01 s", "label_zh": "Backoff cap 0.5 s<br/>drew 0.01 s"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Attempt 3, timeout 2 s", "label_zh": "Attempt 3, timeout 2 s"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Backoff cap 1 s<br/>drew 0.28 s", "label_zh": "Backoff cap 1 s<br/>drew 0.28 s"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Attempt 4, timeout 2 s", "label_zh": "Attempt 4, timeout 2 s"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Backoff cap 2 s<br/>drew 0.45 s", "label_zh": "Backoff cap 2 s<br/>drew 0.45 s"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Attempt 5, timeout 2 s", "label_zh": "Attempt 5, timeout 2 s"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Backoff cap 4 s<br/>drew 2.95 s", "label_zh": "Backoff cap 4 s<br/>drew 2.95 s"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Worst case: 5 x 2 s + 7.75 s<br/>= 17.75 s end to end<br/>actual draws total 3.84 s", "label_zh": "Worst case: 5 x 2 s + 7.75 s<br/>= 17.75 s end to end<br/>actual draws total 3.84 s"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "A retry policy without<br/>an overall deadline turns<br/>a 2 s operation into 18 s", "label_zh": "A retry policy without<br/>an overall deadline turns<br/>a 2 s operation into 18 s"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "K", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-part-2-2", "title": {"en": "the retry schedule: caps 0.25/0.5/1/2/4 s sum to 7.75 s of backoff, so five 2 s attempts can take 17.75 s end to end."}, "desc": {"en": "Flowchart: Attempt 1, timeout 2 s to A retry policy without (12 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-part-2-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-3 — generated from docs/diagrams/mermaid/foundations-04-retrieval-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Embeddings from different models<br/>live in different spaces", "label_zh": "Embeddings from different models<br/>live in different spaces"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Same dimension does NOT mean<br/>compatible: never mix versions<br/>in one index", "label_zh": "Same dimension does NOT mean<br/>compatible: never mix versions<br/>in one index"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Model upgrade:<br/>re-embed the whole corpus", "label_zh": "Model upgrade:<br/>re-embed the whole corpus"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "An embedding is not a reversible<br/>copy of the text", "label_zh": "An embedding is not a reversible<br/>copy of the text"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "But it can still leak information", "label_zh": "But it can still leak information"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Treat stored embeddings<br/>as sensitive data", "label_zh": "Treat stored embeddings<br/>as sensitive data"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Similar meanings land near<br/>each other: reset my password<br/>near forgot my login credentials", "label_zh": "Similar meanings land near<br/>each other: reset my password<br/>near forgot my login credentials"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-3", "title": {"en": "embedding warnings: different models live in different spaces, and embeddings can leak information."}, "desc": {"en": "Flowchart: Embeddings from different models to Similar meanings land near (7 steps, 5 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

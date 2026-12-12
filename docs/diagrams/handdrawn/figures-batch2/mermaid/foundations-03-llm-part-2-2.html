@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-part-2-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-part-2-2 — generated from docs/diagrams/mermaid/foundations-03-llm-part-2-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Same workload: 6,000 input<br/>+ 500 output tokens", "label_zh": "Same workload: 6,000 input<br/>+ 500 output tokens"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Small: $0.0012 per run<br/>$36.00 per 30 days", "label_zh": "Small: $0.0012 per run<br/>$36.00 per 30 days"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Medium: $0.0160 per run<br/>$480.00 per 30 days", "label_zh": "Medium: $0.0160 per run<br/>$480.00 per 30 days"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Large: $0.1275 per run<br/>$3,825.00 per 30 days", "label_zh": "Large: $0.1275 per run<br/>$3,825.00 per 30 days"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Large costs about 106x<br/>the small one per run", "label_zh": "Large costs about 106x<br/>the small one per run"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Latency: TTFT 0.4 s<br/>+ 500 tokens / 40 tok/s<br/>= 12.9 s per turn", "label_zh": "Latency: TTFT 0.4 s<br/>+ 500 tokens / 40 tok/s<br/>= 12.9 s per turn"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "5-turn loop: about 65 s<br/>cut turns, cut output tokens,<br/>or use a faster model", "label_zh": "5-turn loop: about 65 s<br/>cut turns, cut output tokens,<br/>or use a faster model"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-part-2-2", "title": {"en": "same workload, three model sizes: $0.0012 vs $0.0160 vs $0.1275 per run, and a 5-turn loop at 12.9 s per turn is about 65 s."}, "desc": {"en": "Flowchart: Same workload: 6,000 input to 5-turn loop: about 65 s (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-part-2-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-2 — generated from docs/diagrams/mermaid/foundations-04-retrieval-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Query q = 0.6, 0.8, 0<br/>length 1", "label_zh": "Query q = 0.6, 0.8, 0<br/>length 1"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "d1 = 0.8, 0.6, 0<br/>cos = 0.48 + 0.48 = 0.96", "label_zh": "d1 = 0.8, 0.6, 0<br/>cos = 0.48 + 0.48 = 0.96"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "d2 = 1, 0, 0<br/>cos = 0.60", "label_zh": "d2 = 1, 0, 0<br/>cos = 0.60"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "d3 = 8, 6, 0<br/>same direction as d1, length 10", "label_zh": "d3 = 8, 6, 0<br/>same direction as d1, length 10"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Ranking: d1 (0.96)<br/>above d2 (0.60)", "label_zh": "Ranking: d1 (0.96)<br/>above d2 (0.60)"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Dot product with q = 9.6<br/>ten times d1, yet cos = 0.96", "label_zh": "Dot product with q = 9.6<br/>ten times d1, yet cos = 0.96"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Raw dot product rewards long vectors<br/>cosine does not<br/>normalize at index time", "label_zh": "Raw dot product rewards long vectors<br/>cosine does not<br/>normalize at index time"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-2", "title": {"en": "Foundations 04 retrieval (2)"}, "desc": {"en": "Flowchart: Query q = 0.6, 0.8, 0 to Raw dot product rewards long vectors (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-05-production-part-2-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-05-production-part-2-2 — generated from docs/diagrams/mermaid/foundations-05-production-part-2-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Prompt change: success 80% to 90%<br/>is it real?", "label_zh": "Prompt change: success 80% to 90%<br/>is it real?"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "n = 100 tasks: 95% CI is +/-7.0 pp<br/>intervals overlap: could be noise", "label_zh": "n = 100 tasks: 95% CI is +/-7.0 pp<br/>intervals overlap: could be noise"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "n = 400 tasks: CI is +/-3.5 pp<br/>the two rates separate", "label_zh": "n = 400 tasks: CI is +/-3.5 pp<br/>the two rates separate"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Two-proportion test, 95% confidence<br/>80% power: n = 196 per variant<br/>about 400 tasks total", "label_zh": "Two-proportion test, 95% confidence<br/>80% power: n = 196 per variant<br/>about 400 tasks total"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Below about 100 tasks, only huge<br/>differences (over 15 pp) are believable", "label_zh": "Below about 100 tasks, only huge<br/>differences (over 15 pp) are believable"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Paired evals: same tasks, both variants<br/>removes task-difficulty variance<br/>needs fewer tasks", "label_zh": "Paired evals: same tasks, both variants<br/>removes task-difficulty variance<br/>needs fewer tasks"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Always report the denominator<br/>and a confidence interval<br/>never a bare percentage", "label_zh": "Always report the denominator<br/>and a confidence interval<br/>never a bare percentage"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-05-production-part-2-2", "title": {"en": "distinguishing 80% from 90% success: n = 100 gives a +/-7.0 pp interval, and the test needs 196 tasks per variant."}, "desc": {"en": "Flowchart: Prompt change: success 80% to 90% to Always report the denominator (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-05-production-part-2-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

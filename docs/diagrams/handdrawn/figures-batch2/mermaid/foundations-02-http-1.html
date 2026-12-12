@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-1 — generated from docs/diagrams/mermaid/foundations-02-http-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request: method + URL<br/>+ headers + body", "label_zh": "Request: method + URL<br/>+ headers + body"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Response: status<br/>+ headers + body", "label_zh": "Response: status<br/>+ headers + body"}, {"id": "C", "shape": "diamond", "sub": null, "label_en": "Status class?", "label_zh": "Status class?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "200 OK, 201 Created<br/>204 No Content", "label_zh": "200 OK, 201 Created<br/>204 No Content"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "400 / 403: never retry<br/>the request itself is wrong", "label_zh": "400 / 403: never retry<br/>the request itself is wrong"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Retry only after<br/>the Retry-After delay", "label_zh": "Retry only after<br/>the Retry-After delay"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Retry with<br/>exponential backoff", "label_zh": "Retry with<br/>exponential backoff"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "401 = identity unknown<br/>403 = known, answer is no<br/>retrying 403 can lock the account", "label_zh": "401 = identity unknown<br/>403 = known, answer is no<br/>retrying 403 can lock the account"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "2xx success", "label_zh": "2xx success"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "4xx client error", "label_zh": "4xx client error"}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "429 rate-limited", "label_zh": "429 rate-limited"}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "5xx server error", "label_zh": "5xx server error"}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-1", "title": {"en": "status class decides the retry policy: never retry 400/403, retry 429 only after Retry-After, retry 5xx with backoff."}, "desc": {"en": "Flowchart: Request: method + URL to 401 = identity unknown (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

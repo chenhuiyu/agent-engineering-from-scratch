@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-3 — generated from docs/diagrams/mermaid/foundations-03-llm-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "The model hands you a distribution<br/>probabilities sum to 1", "label_zh": "The model hands you a distribution<br/>probabilities sum to 1"}, {"id": "B", "shape": "diamond", "sub": null, "label_en": "How is one token picked?", "label_zh": "How is one token picked?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Always the top token<br/>deterministic, repeatable", "label_zh": "Always the top token<br/>deterministic, repeatable"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Reshape the distribution,<br/>then draw at random<br/>same prompt, different outputs", "label_zh": "Reshape the distribution,<br/>then draw at random<br/>same prompt, different outputs"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Low entropy, near 0:<br/>the model is effectively certain", "label_zh": "Low entropy, near 0:<br/>the model is effectively certain"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "High entropy:<br/>the model is guessing<br/>among many options", "label_zh": "High entropy:<br/>the model is guessing<br/>among many options"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Confidently wrong is possible:<br/>low entropy, wrong answer<br/>entropy measures spread, not truth", "label_zh": "Confidently wrong is possible:<br/>low entropy, wrong answer<br/>entropy measures spread, not truth"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "Greedy", "label_zh": "Greedy"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "Temperature sampling", "label_zh": "Temperature sampling"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-3", "title": {"en": "greedy vs temperature sampling: low entropy means the model is certain, not that it is right."}, "desc": {"en": "Flowchart: The model hands you a distribution to Confidently wrong is possible: (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

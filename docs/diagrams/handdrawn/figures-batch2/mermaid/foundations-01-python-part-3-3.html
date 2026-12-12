@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-part-3-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-part-3-3 — generated from docs/diagrams/mermaid/foundations-01-python-part-3-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Unit test", "label_zh": "Unit test"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Inject fake fetch<br/>returns status shipped", "label_zh": "Inject fake fetch<br/>returns status shipped"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Inject fake clock<br/>no real sleeping", "label_zh": "Inject fake clock<br/>no real sleeping"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Inject seeded RNG<br/>random.Random(42)", "label_zh": "Inject seeded RNG<br/>random.Random(42)"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Function under test<br/>order_status(fetch, A100)", "label_zh": "Function under test<br/>order_status(fetch, A100)"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Deterministic, milliseconds<br/>no live API, no model call", "label_zh": "Deterministic, milliseconds<br/>no live API, no model call"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-part-3-3", "title": {"en": "dependency injection: inject a fake fetch, a fake clock and a seeded RNG, and the test runs in milliseconds with no live call."}, "desc": {"en": "Flowchart: Unit test to Deterministic, milliseconds (6 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-part-3-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-part-2-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-part-2-1 — generated from docs/diagrams/mermaid/foundations-03-llm-part-2-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "KV cache per token:<br/>2 x layers x d_model x 2 bytes", "label_zh": "KV cache per token:<br/>2 x layers x d_model x 2 bytes"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "32 layers, d = 4096<br/>524,288 bytes per token<br/>about 0.5 MB", "label_zh": "32 layers, d = 4096<br/>524,288 bytes per token<br/>about 0.5 MB"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "80 layers, d = 8192<br/>2,621,440 bytes per token<br/>about 2.5 MB", "label_zh": "80 layers, d = 8192<br/>2,621,440 bytes per token<br/>about 2.5 MB"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "8k tokens: 4.19 GB<br/>32k tokens: 16.78 GB<br/>128k tokens: 67.11 GB", "label_zh": "8k tokens: 4.19 GB<br/>32k tokens: 16.78 GB<br/>128k tokens: 67.11 GB"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "8k tokens: 20.97 GB<br/>32k tokens: 83.89 GB<br/>128k tokens: 335.54 GB", "label_zh": "8k tokens: 20.97 GB<br/>32k tokens: 83.89 GB<br/>128k tokens: 335.54 GB"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "128k tokens on the larger shape<br/>cannot fit on one 80 GB GPU<br/>without GQA or offloading", "label_zh": "128k tokens on the larger shape<br/>cannot fit on one 80 GB GPU<br/>without GQA or offloading"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "GQA shares key/value heads<br/>and cuts memory substantially", "label_zh": "GQA shares key/value heads<br/>and cuts memory substantially"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-part-2-1", "title": {"en": "KV-cache memory per token: 0.5 MB for a 32-layer, d = 4096 model and 2.5 MB for an 80-layer, d = 8192 model."}, "desc": {"en": "Flowchart: KV cache per token: to GQA shares key/value heads (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-part-2-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

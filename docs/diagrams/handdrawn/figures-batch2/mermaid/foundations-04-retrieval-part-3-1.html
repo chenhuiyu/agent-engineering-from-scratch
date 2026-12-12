@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-part-3-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-part-3-1 — generated from docs/diagrams/mermaid/foundations-04-retrieval-part-3-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Relevant set: d2, d5, d7, d9<br/>Retrieved top 5: d1, d2, d5, d3, d7", "label_zh": "Relevant set: d2, d5, d7, d9<br/>Retrieved top 5: d1, d2, d5, d3, d7"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Recall@5 = 3/4 = 0.75<br/>d9 was missed entirely", "label_zh": "Recall@5 = 3/4 = 0.75<br/>d9 was missed entirely"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Precision@5 = 3/5 = 0.60<br/>40% of what we showed<br/>was irrelevant", "label_zh": "Precision@5 = 3/5 = 0.60<br/>40% of what we showed<br/>was irrelevant"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "MRR = 1/2 = 0.50<br/>first good hit was second", "label_zh": "MRR = 1/2 = 0.50<br/>first good hit was second"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "nDCG@5 = 1.518 / 2.562 = 0.593<br/>ranking is mediocre overall", "label_zh": "nDCG@5 = 1.518 / 2.562 = 0.593<br/>ranking is mediocre overall"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "No single metric tells the story<br/>and none measures whether<br/>the final answer was right", "label_zh": "No single metric tells the story<br/>and none measures whether<br/>the final answer was right"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-part-3-1", "title": {"en": "the metrics worked example: recall@5 0.75, precision@5 0.60, MRR 0.50, nDCG@5 0.593 — no single metric tells the story."}, "desc": {"en": "Flowchart: Relevant set: d2, d5, d7, d9 to No single metric tells the story (6 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-part-3-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-04-retrieval-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-04-retrieval-1 — generated from docs/diagrams/mermaid/foundations-04-retrieval-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Query vector 1, 0", "label_zh": "Query vector 1, 0"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Doc 1, 1: cosine 0.707<br/>partly the same direction", "label_zh": "Doc 1, 1: cosine 0.707<br/>partly the same direction"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Doc 0, 1: cosine 0.0<br/>perpendicular, unrelated", "label_zh": "Doc 0, 1: cosine 0.0<br/>perpendicular, unrelated"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Cosine = cosine of the angle<br/>1 = same direction<br/>0 = unrelated<br/>-1 = opposite", "label_zh": "Cosine = cosine of the angle<br/>1 = same direction<br/>0 = unrelated<br/>-1 = opposite"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Normalized vectors:<br/>cosine = dot product", "label_zh": "Normalized vectors:<br/>cosine = dot product"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Zero vector:<br/>cosine is undefined", "label_zh": "Zero vector:<br/>cosine is undefined"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-04-retrieval-1", "title": {"en": "cosine similarity: the cosine of the angle between two vectors; 1 is the same direction, 0 is unrelated, -1 is opposite."}, "desc": {"en": "Flowchart: Query vector 1, 0 to Zero vector: (6 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-04-retrieval-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

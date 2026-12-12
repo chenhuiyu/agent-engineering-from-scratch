@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-05-production-part-2-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-05-production-part-2-3 — generated from docs/diagrams/mermaid/foundations-05-production-part-2-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Assets: customer order data<br/>refund capability, model API key", "label_zh": "Assets: customer order data<br/>refund capability, model API key"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Actors: authenticated user<br/>model (untrusted proposer)<br/>tool outputs and documents (untrusted data)", "label_zh": "Actors: authenticated user<br/>model (untrusted proposer)<br/>tool outputs and documents (untrusted data)"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Attacker plants text in a document<br/>or a product review", "label_zh": "Attacker plants text in a document<br/>or a product review"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Trust boundaries", "label_zh": "Trust boundaries"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Gateway to worker: authenticated", "label_zh": "Gateway to worker: authenticated"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Worker to model: model sees data<br/>but authorizes nothing", "label_zh": "Worker to model: model sees data<br/>but authorizes nothing"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Worker to tools: scoped credential<br/>per tool, never a master key", "label_zh": "Worker to tools: scoped credential<br/>per tool, never a master key"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Controls: allowlisted tools<br/>server-side argument validation<br/>approvals bound to actor, action,<br/>object, amount, expiry", "label_zh": "Controls: allowlisted tools<br/>server-side argument validation<br/>approvals bound to actor, action,<br/>object, amount, expiry"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-05-production-part-2-3", "title": {"en": "threat model: assets, actors and three trust boundaries — gateway to worker, worker to model, worker to tools."}, "desc": {"en": "Flowchart: Assets: customer order data to Controls: allowlisted tools (8 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-05-production-part-2-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

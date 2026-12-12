@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-part-2-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-part-2-3 — generated from docs/diagrams/mermaid/foundations-01-python-part-2-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Model emits quantity: true<br/>a JSON boolean, not a number", "label_zh": "Model emits quantity: true<br/>a JSON boolean, not a number"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "isinstance(True, int) is True<br/>bool subclasses int", "label_zh": "isinstance(True, int) is True<br/>bool subclasses int"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "True * 100 = 100<br/>a price computed from True", "label_zh": "True * 100 = 100<br/>a price computed from True"}, {"id": "D", "role": "r", "shape": "rect", "sub": null, "label_en": "Bug passes every<br/>happy-path test", "label_zh": "Bug passes every<br/>happy-path test"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Strict check at the boundary:<br/>type(value) is int", "label_zh": "Strict check at the boundary:<br/>type(value) is int"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "True is rejected<br/>ValueError raised", "label_zh": "True is rejected<br/>ValueError raised"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "price(True, 100) must fail<br/>price(3, 100) = 300", "label_zh": "price(True, 100) must fail<br/>price(3, 100) = 300"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-part-2-3", "title": {"en": "True is not an integer: isinstance(True, int) is True, so a strict type(value) is int check is needed at the boundary."}, "desc": {"en": "Flowchart: Model emits quantity: true to price(True, 100) must fail (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-part-2-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

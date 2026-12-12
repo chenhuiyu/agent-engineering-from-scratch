@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-part-3-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-part-3-2 — generated from docs/diagrams/mermaid/foundations-02-http-part-3-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Refund order A100", "label_zh": "Refund order A100"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "One DB transaction:<br/>record the refund<br/>and write the outbox intent", "label_zh": "One DB transaction:<br/>record the refund<br/>and write the outbox intent"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Commit: both or neither", "label_zh": "Commit: both or neither"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Separate worker reads the outbox<br/>and calls the payment API", "label_zh": "Separate worker reads the outbox<br/>and calls the payment API"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Mark the intent delivered", "label_zh": "Mark the intent delivered"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Process dies between DB and API?<br/>Worker retries from the outbox<br/>no double refund, no lost refund", "label_zh": "Process dies between DB and API?<br/>Worker retries from the outbox<br/>no double refund, no lost refund"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "A transaction covers the database,<br/>not the world", "label_zh": "A transaction covers the database,<br/>not the world"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-part-3-2", "title": {"en": "a transaction covers the database, not the world: the outbox writes the intent and the record in one transaction, then a worker delivers it."}, "desc": {"en": "Flowchart: Refund order A100 to Process dies between DB and API? (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-part-3-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

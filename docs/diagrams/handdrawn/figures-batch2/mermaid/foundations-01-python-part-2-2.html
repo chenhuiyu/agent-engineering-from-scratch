@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-part-2-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-part-2-2 — generated from docs/diagrams/mermaid/foundations-01-python-part-2-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "def run(history=[])<br/>one list shared by every call", "label_zh": "def run(history=[])<br/>one list shared by every call"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Call 1: fresh conversation<br/>history = [hi]", "label_zh": "Call 1: fresh conversation<br/>history = [hi]"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Call 2: a different conversation<br/>history already holds hi", "label_zh": "Call 2: a different conversation<br/>history already holds hi"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Turn 2 inherits turn 1 history<br/>silently, no error raised", "label_zh": "Turn 2 inherits turn 1 history<br/>silently, no error raised"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Same trap, second form:<br/>live history handed to a worker<br/>that appends or trims in place", "label_zh": "Same trap, second form:<br/>live history handed to a worker<br/>that appends or trims in place"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Fix: history=None<br/>copy inside the function", "label_zh": "Fix: history=None<br/>copy inside the function"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "h1 and h2 each have length 1<br/>no shared state", "label_zh": "h1 and h2 each have length 1<br/>no shared state"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-part-2-2", "title": {"en": "the mutable-default trap: one shared list makes turn 2 inherit turn 1's history; the fix is history=None plus a copy inside."}, "desc": {"en": "Flowchart: def run(history=[]) to h1 and h2 each have length 1 (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-part-2-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-03-llm-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-03-llm-2 — generated from docs/diagrams/mermaid/foundations-03-llm-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Logits 2.0, 1.0, 0.0<br/>Paris, London, Rome", "label_zh": "Logits 2.0, 1.0, 0.0<br/>Paris, London, Rome"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "T = 0.7<br/>Paris 0.771, London 0.185, Rome 0.044<br/>entropy 0.651 nats", "label_zh": "T = 0.7<br/>Paris 0.771, London 0.185, Rome 0.044<br/>entropy 0.651 nats"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "T = 1.0<br/>Paris 0.665, London 0.245, Rome 0.090<br/>entropy 0.832 nats", "label_zh": "T = 1.0<br/>Paris 0.665, London 0.245, Rome 0.090<br/>entropy 0.832 nats"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "T = 1.5<br/>Paris 0.563, London 0.289, Rome 0.148<br/>entropy 0.965 nats", "label_zh": "T = 1.5<br/>Paris 0.563, London 0.289, Rome 0.148<br/>entropy 0.965 nats"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "T 0.7 to 1.5 triples the<br/>third-ranked token: 0.044 to 0.148", "label_zh": "T 0.7 to 1.5 triples the<br/>third-ranked token: 0.044 to 0.148"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Top-p = 0.9 at T = 1.0:<br/>Paris + London = 0.910<br/>Rome is never sampled", "label_zh": "Top-p = 0.9 at T = 1.0:<br/>Paris + London = 0.910<br/>Rome is never sampled"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Temperature controls spread,<br/>not truth", "label_zh": "Temperature controls spread,<br/>not truth"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-03-llm-2", "title": {"en": "Foundations 03 llm (2)"}, "desc": {"en": "Flowchart: Logits 2.0, 1.0, 0.0 to Temperature controls spread, (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-03-llm-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

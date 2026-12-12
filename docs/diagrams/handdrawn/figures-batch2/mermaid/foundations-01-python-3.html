@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-3 — generated from docs/diagrams/mermaid/foundations-01-python-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Bytes on the wire<br/>UTF-8: 5 bytes, not 4 chars", "label_zh": "Bytes on the wire<br/>UTF-8: 5 bytes, not 4 chars"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Decode at the<br/>input boundary", "label_zh": "Decode at the<br/>input boundary"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Work in str<br/>everywhere inside", "label_zh": "Work in str<br/>everywhere inside"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Encode at the<br/>output boundary", "label_zh": "Encode at the<br/>output boundary"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Bytes on the wire", "label_zh": "Bytes on the wire"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Records: frozen dataclass<br/>ToolCall(id, name, arguments)<br/>immutable events, no aliasing", "label_zh": "Records: frozen dataclass<br/>ToolCall(id, name, arguments)<br/>immutable events, no aliasing"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Wrong codec = mojibake<br/>slicing mid-character breaks", "label_zh": "Wrong codec = mojibake<br/>slicing mid-character breaks"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-01-python-3", "title": {"en": "the str/bytes boundary: decode on input, work in str, encode on output; records are frozen dataclasses."}, "desc": {"en": "Flowchart: Bytes on the wire to Wrong codec = mojibake (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

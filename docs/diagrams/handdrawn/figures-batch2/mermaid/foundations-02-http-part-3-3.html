@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-part-3-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-part-3-3 — generated from docs/diagrams/mermaid/foundations-02-http-part-3-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Pool: 10 connections<br/>50 concurrent requests", "label_zh": "Pool: 10 connections<br/>50 concurrent requests"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "10 requests run queries<br/>40 wait for a connection", "label_zh": "10 requests run queries<br/>40 wait for a connection"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Each query 200 ms<br/>pool serves 10 / 0.2<br/>= 50 queries per second", "label_zh": "Each query 200 ms<br/>pool serves 10 / 0.2<br/>= 50 queries per second"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Request at the back of the queue<br/>waits about 40 / 10 x 0.2<br/>= 0.8 s before its query starts", "label_zh": "Request at the back of the queue<br/>waits about 40 / 10 x 0.2<br/>= 0.8 s before its query starts"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Fix: size the pool from<br/>rate x latency, set a checkout<br/>timeout, fail fast", "label_zh": "Fix: size the pool from<br/>rate x latency, set a checkout<br/>timeout, fail fast"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Never open unbounded<br/>connections: each costs the DB<br/>memory and file descriptors", "label_zh": "Never open unbounded<br/>connections: each costs the DB<br/>memory and file descriptors"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Log pool wait time separately<br/>from query time", "label_zh": "Log pool wait time separately<br/>from query time"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-part-3-3", "title": {"en": "the connection pool: 10 connections and 50 concurrent requests leave 40 waiting, about 0.8 s at the back of the queue."}, "desc": {"en": "Flowchart: Pool: 10 connections to Log pool wait time separately (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-part-3-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

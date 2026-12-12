@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-01-python-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-01-python-1 — generated from docs/diagrams/mermaid/foundations-01-python-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "User message<br/>dict: role, content", "label_zh": "User message<br/>dict: role, content"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "messages: list of dicts<br/>history keeps event order", "label_zh": "messages: list of dicts<br/>history keeps event order"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Model decides<br/>the next step", "label_zh": "Model decides<br/>the next step"}, {"id": "D", "shape": "diamond", "sub": null, "label_en": "Tool call?", "label_zh": "Tool call?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "args: dict<br/>e.g. order_id = A100", "label_zh": "args: dict<br/>e.g. order_id = A100"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Function call<br/>returns a value", "label_zh": "Function call<br/>returns a value"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Final answer<br/>appended to history", "label_zh": "Final answer<br/>appended to history"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}], "subgraphs": [], "id": "foundations-01-python-1", "title": {"en": "the agent loop in plain Python: a list of message dicts, a dict of tool arguments, and a function that returns a value."}, "desc": {"en": "Flowchart: User message to Final answer (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-01-python-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

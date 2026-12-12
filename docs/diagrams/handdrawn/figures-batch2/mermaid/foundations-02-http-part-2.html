@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>foundations-02-http-part-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// foundations-02-http-part-2 — generated from docs/diagrams/mermaid/foundations-02-http-part-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Start request", "label_zh": "Start request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Send HTTP request", "label_zh": "Send HTTP request"}, {"id": "C", "shape": "diamond", "sub": null, "label_en": "Response received?", "label_zh": "Response received?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Return result", "label_zh": "Return result"}, {"id": "E", "shape": "diamond", "sub": null, "label_en": "Retries left and<br/>within deadline?", "label_zh": "Retries left and<br/>within deadline?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Wait backoff + jitter", "label_zh": "Wait backoff + jitter"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Fail with last status", "label_zh": "Fail with last status"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Outcome unknown:<br/>do NOT retry blindly", "label_zh": "Outcome unknown:<br/>do NOT retry blindly"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Reconcile by idempotency key<br/>or reference lookup", "label_zh": "Reconcile by idempotency key<br/>or reference lookup"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes, 429 / 5xx", "label_zh": "Yes, 429 / 5xx"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes, 2xx", "label_zh": "Yes, 2xx"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "Yes", "label_zh": "Yes"}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "No", "label_zh": "No"}, {"a": "C", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "Timeout", "label_zh": "Timeout"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "foundations-02-http-part-2", "title": {"en": "one request's lifecycle — success, retryable failure, and the timeout branch that must reconcile instead of retrying."}, "desc": {"en": "Flowchart: Start request to Reconcile by idempotency key<br/>or reference lookup (9 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('foundations-02-http-part-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
