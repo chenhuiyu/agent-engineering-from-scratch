@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>readme-overview — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// readme-overview — generated from docs/diagrams/mermaid/readme-overview.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "L0 Systems", "label_zh": "L0 Systems"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "L1 LLM apps", "label_zh": "L1 LLM apps"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "L2 Runtime", "label_zh": "L2 Runtime"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "L3 Context and memory", "label_zh": "L3 Context and memory"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "L4 Production", "label_zh": "L4 Production"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "L5 Architecture", "label_zh": "L5 Architecture"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Support capstone", "label_zh": "Support capstone"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Knowledge capstone", "label_zh": "Knowledge capstone"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Durable workflow capstone", "label_zh": "Durable workflow capstone"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Research and release capstone", "label_zh": "Research and release capstone"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "readme-overview", "title": {"en": "Course map: six phases from systems foundations to architecture, feeding four capstones"}, "desc": {"en": "Flowchart: L0 Systems to Research and release capstone (10 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('readme-overview');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
