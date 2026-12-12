@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>99-iou — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 99-iou: window 1-3, event 2-5. Overlap 1, union 4, IoU = 1/4.
+// Scale: time t -> x = 110 + t * 110.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('99-iou:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 730;
+  const X = (t) => 60 + t * 135;
+  if (zh) {
+    b.push(D.T(70, 130, '重叠 1，并集 4。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Overlap 1, union 4.', 44, { weight: 700, fatten: true }));
+  }
+  // Window bar: 1 to 3.
+  b.push(D.path(D.wrect(R, X(1), 220, X(3) - X(1), 60, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, X(2), 220, X(3) - X(2), 60, 12, 1.0), { fill: '#DDF5F1', stroke: 'none' }));
+  b.push(D.path(D.wrect(R, X(1), 220, X(3) - X(1), 60, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(X(3) + 24, 262, zh ? '窗口' : 'window', 33, { weight: 700 }));
+  // Event bar: 2 to 5.
+  b.push(D.path(D.wrect(R, X(2), 420, X(5) - X(2), 60, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, X(2), 420, X(3) - X(2), 60, 12, 1.0), { fill: '#DDF5F1', stroke: 'none' }));
+  b.push(D.path(D.wrect(R, X(2), 420, X(5) - X(2), 60, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(X(5) + 24, 462, zh ? '事件' : 'event', 33, { weight: 700 }));
+  // Overlap bracket in the gap between the bars: 2 to 3.
+  b.push(D.path(D.wline(R, X(2), 340, X(3), 340, 2.0), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, X(2), 340, X(2), 326, 1.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, X(3), 340, X(3), 326, 1.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.T((X(2) + X(3)) / 2, 312, zh ? '重叠 1' : 'overlap 1', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Union bracket below the event bar: 1 to 5.
+  b.push(D.path(D.wline(R, X(1), 530, X(5), 530, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, X(1), 530, X(1), 516, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, X(5), 530, X(5), 516, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T((X(1) + X(5)) / 2, 578, zh ? '并集 4' : 'union 4', 30, { weight: 700, anchor: 'middle' }));
+  // Big fraction.
+  b.push(D.T(450, 700, 'IoU = 1 / 4', 56, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  const title = zh ? '窗口与事件的重叠与并集' : 'Overlap and union of a window and an event';
+  const desc = zh
+    ? '窗口是 1 到 3，事件是 2 到 5：重叠是 1，并集是 4，所以 IoU 是 1/4。'
+    : 'The window is 1 to 3 and the event is 2 to 5: they overlap by 1 and together span 4, so IoU is 1/4.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>99-window-edges — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 99-window-edges: window 2-5 against three candidate bars.
+// Scale: time t -> x = 110 + t * 85.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('99-window-edges:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 700;
+  const X = (t) => 70 + t * 100;
+  if (zh) {
+    b.push(D.T(70, 130, '窗口是 2 到 5。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'The window is 2 to 5.', 44, { weight: 700, fatten: true }));
+  }
+  // Teal bracket for the window, above the axis.
+  b.push(D.path(D.wline(R, X(2), 200, X(5), 200, 2.0), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, X(2), 200, X(2), 184, 1.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, X(5), 200, X(5), 184, 1.5), { stroke: D.STATE, sw: 7 }));
+  b.push(D.T((X(2) + X(5)) / 2, 168, zh ? '窗口' : 'window', 33, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Timeline axis with ticks 0..8.
+  b.push(D.path(D.wline(R, X(0), 240, X(8), 240, 2.0), { stroke: D.INK, sw: 7 }));
+  for (let t = 0; t <= 8; t++) {
+    b.push(D.path(D.wline(R, X(t), 240, X(t), 254, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 282, String(t), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Bar A: 1-3, overlaps the left edge of the window.
+  b.push(D.path(D.wrect(R, X(1), 330, X(3) - X(1), 54, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, X(2), 322, X(2), 392, 1.5), { stroke: D.STATE, sw: 6 }));
+  b.push(D.T(X(3) + 18, 368, zh ? '1–3 · 压住左缘' : '1–3 · overlaps', 27));
+  // Bar B: 5-7, just touches the right edge, with an X at the touch point.
+  b.push(D.path(D.wrect(R, X(5), 424, X(7) - X(5), 54, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.crossMark(R, X(5), 451, 36, D.INK, 9));
+  b.push(D.T(X(5) - 18, 462, zh ? '5–7 · 恰好碰到' : '5–7 · touches', 27, { anchor: 'end' }));
+  // Bar C: 2-5, exactly matching the window.
+  b.push(D.path(D.wrect(R, X(2), 518, X(5) - X(2), 54, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(X(5) + 18, 556, zh ? '2–5 · 严丝合缝' : '2–5 · exact match', 27));
+  if (zh) {
+    b.push(D.T(70, 652, '碰到不等于重叠。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 652, 'Touching is not overlapping.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '窗口 2 到 5 与三条候选横条' : 'Window 2 to 5 against three candidate bars';
+  const desc = zh
+    ? '1 到 3 的条压住窗口左缘，5 到 7 的条只碰到右缘，只有 2 到 5 的条严丝合缝。'
+    : 'A bar from 1 to 3 overlaps the left edge, a bar from 5 to 7 only touches the right edge, and only the bar from 2 to 5 matches exactly.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

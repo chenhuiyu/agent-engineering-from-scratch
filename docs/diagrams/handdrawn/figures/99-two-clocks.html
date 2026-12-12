@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>99-two-clocks — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 99-two-clocks: the same event on an audio clock and a video clock,
+// one second apart. Scale: time t -> x = 110 + t * 85.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('99-two-clocks:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 700;
+  const X = (t) => 70 + t * 100;
+  if (zh) {
+    b.push(D.T(70, 130, '同一个事件，两只时钟。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Same event, two clocks.', 44, { weight: 700, fatten: true }));
+  }
+  // Audio clock.
+  b.push(D.T(70, 232, zh ? '音频时钟' : 'audio clock', 33, { weight: 700 }));
+  b.push(D.path(D.wline(R, X(0), 290, X(8), 290, 2.0), { stroke: D.INK, sw: 7 }));
+  for (let t = 0; t <= 8; t++) {
+    b.push(D.path(D.wline(R, X(t), 290, X(t), 304, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 332, String(t), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // The event on the audio clock: 1 to 2.
+  b.push(D.path(D.wrect(R, X(1), 245, X(2) - X(1), 40, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T((X(1) + X(2)) / 2, 274, zh ? '事件' : 'event', 24, { weight: 700, anchor: 'middle' }));
+  // Video clock.
+  b.push(D.T(70, 462, zh ? '视频时钟' : 'video clock', 33, { weight: 700 }));
+  b.push(D.path(D.wline(R, X(0), 520, X(8), 520, 2.0), { stroke: D.INK, sw: 7 }));
+  for (let t = 0; t <= 8; t++) {
+    b.push(D.path(D.wline(R, X(t), 520, X(t), 534, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(X(t), 562, String(t), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // The same event on the video clock: 2 to 3.
+  b.push(D.path(D.wrect(R, X(2), 475, X(3) - X(2), 40, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T((X(2) + X(3)) / 2, 504, zh ? '事件' : 'event', 24, { weight: 700, anchor: 'middle' }));
+  // Dashed connector: the same event, shifted one second.
+  b.push(`<path d="${D.wline(R, (X(1) + X(2)) / 2, 296, (X(2) + X(3)) / 2, 468, 2.0)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="12 10"/>`);
+  // Big teal question mark over the one-second gap.
+  b.push(D.T(500, 480, '?', 120, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  b.push(D.T(580, 470, zh ? '1 秒' : '1 second', 30, { weight: 700, fill: D.STATE }));
+  if (zh) {
+    b.push(D.T(70, 652, '先对齐时钟。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 652, 'Align the clocks first.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '音频时钟与视频时钟上的同一个事件' : 'The same event on an audio clock and a video clock';
+  const desc = zh
+    ? '同一个事件在音频时钟上是 1 到 2，在视频时钟上是 2 到 3，两只时钟差了一秒。'
+    : 'The same event sits at 1 to 2 on the audio clock and at 2 to 3 on the video clock, one second apart.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

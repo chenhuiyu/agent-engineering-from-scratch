@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>99-tolerance — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 99-tolerance: short window with dashed tolerance extensions on both
+// sides; the event touches the original edge but lands inside the extension.
+// Scale: time t -> x = 110 + t * 85.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('99-tolerance:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 650;
+  const X = (t) => 40 + t * 125;
+  if (zh) {
+    b.push(D.T(70, 130, '差一点，也算对上。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'A near miss still counts.', 44, { weight: 700, fatten: true }));
+  }
+  const dash = (x, y, w, h) =>
+    `<path d="${D.wrect(R, x, y, w, h, 12, 2.0)}" fill="none" stroke="${D.INK}" stroke-width="6" stroke-dasharray="12 10"/>`;
+  // Dashed tolerance extensions: 2-3 and 5-6.
+  b.push(dash(X(2), 240, X(3) - X(2), 60));
+  b.push(dash(X(5), 240, X(6) - X(5), 60));
+  b.push(D.T((X(2) + X(3)) / 2, 205, zh ? '容差' : 'tolerance', 27, { anchor: 'middle' }));
+  b.push(D.T((X(5) + X(6)) / 2, 205, zh ? '容差' : 'tolerance', 27, { anchor: 'middle' }));
+  // Solid window bar: 3 to 5.
+  b.push(D.path(D.wrect(R, X(3), 240, X(5) - X(3), 60, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T((X(3) + X(5)) / 2, 205, zh ? '窗口' : 'window', 33, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Dashed original edge at 5, running down to the event bar.
+  b.push(`<path d="${D.wline(R, X(5), 305, X(5), 385, 1.5)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="10 8"/>`);
+  // Warning triangle over the event bar.
+  const tx = 705;
+  b.push(`<path d="M ${tx} 312 L ${tx - 40} 362 L ${tx + 40} 362 Z" fill="#DDF5F1" stroke="${D.STATE}" stroke-width="7" stroke-linejoin="round"/>`);
+  b.push(D.T(tx, 354, '!', 36, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  // Event bar: 5 to 6, touching the original edge, inside the extension.
+  b.push(D.path(D.wrect(R, X(5), 440, 80, 60, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(X(5) + 98, 480, zh ? '事件' : 'event', 33, { weight: 700 }));
+  if (zh) {
+    b.push(D.T(70, 630, '落在容差里，就算对上。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 630, 'Inside tolerance still counts.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '窗口、容差与擦边的事件' : 'Window, tolerance, and an event that just touches the edge';
+  const desc = zh
+    ? '事件碰到了窗口原来的边缘，却落在虚线容差带里，所以仍然算对上。'
+    : 'The event touches the original edge of the window but lands inside the dashed tolerance band, so it still counts as aligned.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

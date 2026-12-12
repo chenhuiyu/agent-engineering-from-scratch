@@ -494,5 +494,11 @@
     "97-timeline-flag",
     "97-two-budgets",
     "97-number-line"
+  ],
+  "99-temporal-alignment": [
+    "99-window-edges",
+    "99-two-clocks",
+    "99-iou",
+    "99-tolerance"
   ]
 }

@@ -40,7 +40,9 @@ One more distinction, because it prevents the most common confusion in this chap
 
 Let us align evidence to a window by hand. The window is $[2, 5)$ — from second 2 to second 5 — and three events compete for it: event `a` spans $[1, 3)$, event `b` spans $[5, 7)$, and event `c` spans $[2, 5)$. Here the window is 3 seconds long, and the events are a partial overlap, a touching boundary, and a perfect fit. Take each one slowly, because every later section refers back to these numbers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw a horizontal timeline with a teal bracket from 2 to 5 labeled window, three bars below it: a bar from 1 to 3 overlapping the left edge, a bar from 5 to 7 just touching the right edge with a small X at the touch point, and a bar from 2 to 5 exactly matching the window.]
+![Window 2 to 5 with three candidate bars](../../docs/diagrams/textbook/99-window-edges.svg)
+
+**Figure 99.1.** The window is 2 to 5. A bar from 1 to 3 overlaps its left edge, a bar from 5 to 7 only touches its right edge, and only the bar from 2 to 5 matches exactly.
 
 Event `c` spans $[2, 5)$, exactly the window. Its overlap is $\min(5, 5) - \max(2, 2) = 5 - 2 = 3$ seconds. It covers the whole window. Event `a` spans $[1, 3)$. Its overlap is $\min(5, 3) - \max(2, 1) = 3 - 2 = 1$ second. It covers only the first second of the window. Event `b` spans $[5, 7)$. Its overlap is $\min(5, 7) - \max(2, 5) = 5 - 5 = 0$ seconds. It starts exactly where the window ends, and the overlap is zero. Touching is not overlapping.
 
@@ -145,7 +147,9 @@ An alignment that only works when the intervals are clean is a demo. The interes
 
 So far every alignment has assumed a shared clock. Now remove that assumption and watch the arithmetic break. Take the window $[2, 5)$ and an event that truly spans $[5, 7)$ — the same touching event `b` from Section 3, with a true overlap of zero. Now suppose the event's clock runs one second behind the window's clock, so the event is recorded as $[4, 6)$ instead of $[5, 7)$. Here the recording is shifted one second earlier, because a clock that runs behind stamps earlier times. Compute the apparent overlap: $\min(5, 6) - \max(2, 4) = 5 - 4 = 1$ second. A true non-overlap has become an apparent overlap of one second, and the function cannot tell the difference. It returns `[("b", 1)]` with the same confidence as a genuine overlap.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw two horizontal timelines, one labeled audio clock and one labeled video clock, offset by one second; the same event bar appears in different positions on each, and a big teal question mark sits over the one-second gap between the two clocks.]
+![The same event on an audio clock and a video clock, one second apart](../../docs/diagrams/textbook/99-two-clocks.svg)
+
+**Figure 99.2.** The same event sits at different positions on the audio clock and the video clock, one second apart. Align the clocks before aligning the events.
 
 That is the central failure of this chapter, and it is worth stating plainly: **no overlap formula can detect a clock offset**. The formula measures shared time under the assumption that the times are comparable. When they are not, the output is wrong in a way that looks exactly like a right answer. The only defense is outside the function: calibrate the clocks, record the calibration, and carry the uncertainty into the result.
 
@@ -169,7 +173,9 @@ Read the IoU as a story about two different questions. Overlap answers "how much
 
 The geometry also explains a fact from Section 3 that may have looked odd: **the sum of overlaps can exceed the window length**. Take the window $[0, 10)$ and events `a` $[0, 4)$, `b` $[2, 6)$, `c` $[5, 9)$. Each overlaps by $4$ seconds, so the sum is $12$ seconds — more than the window's $10$. That is not an error. The events overlap each other as well as the window, so the same seconds are counted three times over. The union of the three events covers $[0, 9)$, which is $9$ seconds, so the coverage of the window is $9 / 10 = 0.9$, or 90 percent. Sum of overlaps, union coverage, and IoU are three different numbers, and they answer three different questions: how much evidence is there in total, how much of the window is covered at all, and how tightly one event matches the window.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw two overlapping bars, one labeled window and one labeled event, with the shared middle section shaded teal and labeled overlap 1, the full span labeled union 4, and a big fraction underneath reading IoU equals 1 over 4.]
+![Window 1 to 3 and event 2 to 5: overlap 1, union 4, IoU 1/4](../../docs/diagrams/textbook/99-iou.svg)
+
+**Figure 99.3.** The window is 1 to 3 and the event is 2 to 5: they overlap by 1 and together span 4, so IoU is 1/4.
 
 ## 8. The mathematics of the overlap
 
@@ -197,7 +203,9 @@ Widening bought recall: an event that shared no time with the original window no
 
 The price grows with the tolerance. Widen by $\delta$ on both sides and the window grows by $2\delta$ seconds, so every event within $\delta$ of either edge is newly admitted. For a window of length $L$ and a tolerance $\delta$, the widened window is $L + 2\delta$ seconds long, and the fraction of the widened window that is not the original window is $2\delta / (L + 2\delta)$. For $L = 3$ and $\delta = 1$, that is $2 / 5 = 0.4$: forty percent of the widened window is outside the question. For $L = 100$ and $\delta = 1$, it is $2 / 102 \approx 0.02$: two percent. Short windows pay far more for tolerance than long ones, which is why a one-second tolerance is cheap on a hundred-second window and expensive on a three-second one.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw a short window bar with dashed extensions on both sides labeled tolerance, and an event bar that touches the original edge but lands inside the dashed extension, with a small warning triangle over it.]
+![An event touches the window edge but lands inside the tolerance band](../../docs/diagrams/textbook/99-tolerance.svg)
+
+**Figure 99.4.** The event touches the window’s edge but lands inside the tolerance band, so it still counts as aligned.
 
 The honest way to use tolerance is to report it. State the original window, the tolerance, and the widened window, and mark which results came from the widened part. An answer that says "event `b` overlaps the widened window by 1 second" is honest. An answer that says "event `b` overlaps the window" without mentioning the widening is not. And never widen silently in a loop until something appears: that is not alignment, it is searching until you find an answer you like, and it will always succeed, which is exactly the problem.
 

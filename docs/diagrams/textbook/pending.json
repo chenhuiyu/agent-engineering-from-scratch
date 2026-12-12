@@ -6,6 +6,5 @@
   "23-hybrid",
   "29-approval",
   "31-rate-limit",
-  "38-backpressure",
-  "99-temporal-alignment"
+  "38-backpressure"
 ]
