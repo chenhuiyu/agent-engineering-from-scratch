@@ -16,3 +16,5 @@ jobs:
       - run: python scripts/check.py
 
       - run: python -m unittest discover -s projects -t . -v
+
+      - run: python scripts/check_deep_dives.py

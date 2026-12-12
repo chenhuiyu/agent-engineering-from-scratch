@@ -4,7 +4,7 @@
 
 **从第一性原理实现 Agent，而不只是导入框架。**
 
-v0.6 · 100 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
+v0.7 · 100 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
 
 面向零 Agent 经验开发者；专家阶段是能力训练路线，不保证职业级别。高级实验为教学组件而非生产系统。
 
@@ -23,6 +23,10 @@ graph LR
 ```
 
 </details>
+
+## 100 门课程进阶研读
+
+[完整双语进阶研读目录](docs/DEEP_DIVES.zh-CN.md) · 每课新增第一性原理、手算反例、扩展实验与设计评审。原有图示、基础实验及 Notebook 保留。
 
 ## 快速开始
 
@@ -68,10 +72,10 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [01. Python 数据与消息协议](lessons/01-python-data/README.zh-CN.md) | 结构化消息、类型记录、JSON 与错误处理：Agent runtime 的 Python 基础。 |
-| [02. HTTP、REST API 与游标分页](lessons/02-http-pagination/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) | 方法、状态码与游标分页：可靠的 API 客户端。 |
-| [03. 异步 I/O、超时与并发](lessons/03-async-resilience/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) | asyncio、信号量与超时：不阻塞事件循环的并发。 |
-| [39. SQL 事务与原子状态更新](lessons/39-sql-transactions/README.zh-CN.md) | 决策记录与预算扣减一次提交或回滚：条件 UPDATE 与操作 ID。 |
+| [01. Python 数据与消息协议](lessons/01-python-data/README.zh-CN.md) · [进阶](lessons/01-python-data/DEEP_DIVE.zh-CN.md) | 结构化消息、类型记录、JSON 与错误处理：Agent runtime 的 Python 基础。 |
+| [02. HTTP、REST API 与游标分页](lessons/02-http-pagination/README.zh-CN.md) · [进阶](lessons/02-http-pagination/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) | 方法、状态码与游标分页：可靠的 API 客户端。 |
+| [03. 异步 I/O、超时与并发](lessons/03-async-resilience/README.zh-CN.md) · [进阶](lessons/03-async-resilience/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) | asyncio、信号量与超时：不阻塞事件循环的并发。 |
+| [39. SQL 事务与原子状态更新](lessons/39-sql-transactions/README.zh-CN.md) · [进阶](lessons/39-sql-transactions/DEEP_DIVE.zh-CN.md) | 决策记录与预算扣减一次提交或回滚：条件 UPDATE 与操作 ID。 |
 
 ### L1 · LLM 应用工程
 
@@ -79,10 +83,10 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [18. 数值稳定性与采样](lessons/18-sampling/README.zh-CN.md) | 数值稳定的 softmax、温度与 nucleus 采样。 |
-| [04. LLM 基础与结构化输出](lessons/04-llm-foundations/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) | 自回归预测、token 化与 schema 约束输出。 |
-| [19. 流式响应与事件组装](lessons/19-streaming/README.zh-CN.md) | 把分块缓存成完整事件：以显式结束信号为准。 |
-| [20. Deadline、重试与抖动](lessons/20-retry/README.zh-CN.md) | 分类重试、带抖动的指数退避、单一单调 deadline。 |
+| [18. 数值稳定性与采样](lessons/18-sampling/README.zh-CN.md) · [进阶](lessons/18-sampling/DEEP_DIVE.zh-CN.md) | 数值稳定的 softmax、温度与 nucleus 采样。 |
+| [04. LLM 基础与结构化输出](lessons/04-llm-foundations/README.zh-CN.md) · [进阶](lessons/04-llm-foundations/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) | 自回归预测、token 化与 schema 约束输出。 |
+| [19. 流式响应与事件组装](lessons/19-streaming/README.zh-CN.md) · [进阶](lessons/19-streaming/DEEP_DIVE.zh-CN.md) | 把分块缓存成完整事件：以显式结束信号为准。 |
+| [20. Deadline、重试与抖动](lessons/20-retry/README.zh-CN.md) · [进阶](lessons/20-retry/DEEP_DIVE.zh-CN.md) | 分类重试、带抖动的指数退避、单一单调 deadline。 |
 
 ### L2 · Agent 运行时与编排
 
@@ -90,11 +94,11 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [05. Tool Calling 与工具契约](lessons/05-tool-calling/README.zh-CN.md) | 命名、可校验的工具注册表：模型提议，代码决定。 |
-| [06. Agent Loop 与终止条件](lessons/06-agent-loop/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb) | 观察—行动循环：显式终止条件与步数预算。 |
-| [07. Workflow、规划与 DAG](lessons/07-workflows-planning/README.zh-CN.md) | 顺序链、路由、fan-out 与 DAG 规划：依赖须校验。 |
-| [11. MCP 与 JSON-RPC 基础](lessons/11-mcp/README.zh-CN.md) | MCP 背后的 JSON-RPC 信封、生命周期与能力协商。 |
-| [12. Multi-Agent 路由与交接](lessons/12-multi-agent/README.zh-CN.md) | 专业角色、路由与交接：副作用须有唯一负责人。 |
+| [05. Tool Calling 与工具契约](lessons/05-tool-calling/README.zh-CN.md) · [进阶](lessons/05-tool-calling/DEEP_DIVE.zh-CN.md) | 命名、可校验的工具注册表：模型提议，代码决定。 |
+| [06. Agent Loop 与终止条件](lessons/06-agent-loop/README.zh-CN.md) · [进阶](lessons/06-agent-loop/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb) | 观察—行动循环：显式终止条件与步数预算。 |
+| [07. Workflow、规划与 DAG](lessons/07-workflows-planning/README.zh-CN.md) · [进阶](lessons/07-workflows-planning/DEEP_DIVE.zh-CN.md) | 顺序链、路由、fan-out 与 DAG 规划：依赖须校验。 |
+| [11. MCP 与 JSON-RPC 基础](lessons/11-mcp/README.zh-CN.md) · [进阶](lessons/11-mcp/DEEP_DIVE.zh-CN.md) | MCP 背后的 JSON-RPC 信封、生命周期与能力协商。 |
+| [12. Multi-Agent 路由与交接](lessons/12-multi-agent/README.zh-CN.md) · [进阶](lessons/12-multi-agent/DEEP_DIVE.zh-CN.md) | 专业角色、路由与交接：副作用须有唯一负责人。 |
 
 ### L3 · 上下文、检索与记忆
 
@@ -102,17 +106,17 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [08. Context Engineering 与预算分配](lessons/08-context-engineering/README.zh-CN.md) | 每次模型调用放什么内容，以及如何做预算。 |
-| [09. Embedding、向量检索与 RAG](lessons/09-rag-retrieval/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb) | 稀疏、稠密与混合检索，支撑有证据的生成。 |
-| [21. 文档切分、索引与溯源](lessons/21-chunking/README.zh-CN.md) | 带来源、偏移与版本的重叠切片。 |
-| [22. BM25 关键词检索](lessons/22-bm25/README.zh-CN.md) | IDF、词频饱和与长度归一化：精确词项检索。 |
-| [23. 混合检索与 RRF](lessons/23-hybrid/README.zh-CN.md) | RRF 融合稀疏与稠密排序，无需比较原始分数。 |
-| [24. 召回、MRR 与 nDCG](lessons/24-retrieval-metrics/README.zh-CN.md) | 检索指标：空标注需有明确策略。 |
-| [10. 短期、长期记忆与 SQLite](lessons/10-memory/README.zh-CN.md) | 工作记忆、情景、语义与程序记忆：带来源与删除机制。 |
-| [25. 版本化记忆与冲突处理](lessons/25-memory-versioning/README.zh-CN.md) | 乐观并发：版本化写入、显式冲突、合并或拒绝。 |
-| [26. 上下文压缩与证据保留](lessons/26-compaction/README.zh-CN.md) | 压缩保留目标、决策与原始证据引用。 |
-| [37. 证据溯源与引用验证](lessons/37-grounding/README.zh-CN.md) | 引用须指向可访问来源并真正支持主张。 |
-| [43. 记忆血缘、删除传播与派生产物](lessons/43-memory-lineage/README.zh-CN.md) | 删除影响是派生图上的传递闭包。 |
+| [08. Context Engineering 与预算分配](lessons/08-context-engineering/README.zh-CN.md) · [进阶](lessons/08-context-engineering/DEEP_DIVE.zh-CN.md) | 每次模型调用放什么内容，以及如何做预算。 |
+| [09. Embedding、向量检索与 RAG](lessons/09-rag-retrieval/README.zh-CN.md) · [进阶](lessons/09-rag-retrieval/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb) | 稀疏、稠密与混合检索，支撑有证据的生成。 |
+| [21. 文档切分、索引与溯源](lessons/21-chunking/README.zh-CN.md) · [进阶](lessons/21-chunking/DEEP_DIVE.zh-CN.md) | 带来源、偏移与版本的重叠切片。 |
+| [22. BM25 关键词检索](lessons/22-bm25/README.zh-CN.md) · [进阶](lessons/22-bm25/DEEP_DIVE.zh-CN.md) | IDF、词频饱和与长度归一化：精确词项检索。 |
+| [23. 混合检索与 RRF](lessons/23-hybrid/README.zh-CN.md) · [进阶](lessons/23-hybrid/DEEP_DIVE.zh-CN.md) | RRF 融合稀疏与稠密排序，无需比较原始分数。 |
+| [24. 召回、MRR 与 nDCG](lessons/24-retrieval-metrics/README.zh-CN.md) · [进阶](lessons/24-retrieval-metrics/DEEP_DIVE.zh-CN.md) | 检索指标：空标注需有明确策略。 |
+| [10. 短期、长期记忆与 SQLite](lessons/10-memory/README.zh-CN.md) · [进阶](lessons/10-memory/DEEP_DIVE.zh-CN.md) | 工作记忆、情景、语义与程序记忆：带来源与删除机制。 |
+| [25. 版本化记忆与冲突处理](lessons/25-memory-versioning/README.zh-CN.md) · [进阶](lessons/25-memory-versioning/DEEP_DIVE.zh-CN.md) | 乐观并发：版本化写入、显式冲突、合并或拒绝。 |
+| [26. 上下文压缩与证据保留](lessons/26-compaction/README.zh-CN.md) · [进阶](lessons/26-compaction/DEEP_DIVE.zh-CN.md) | 压缩保留目标、决策与原始证据引用。 |
+| [37. 证据溯源与引用验证](lessons/37-grounding/README.zh-CN.md) · [进阶](lessons/37-grounding/DEEP_DIVE.zh-CN.md) | 引用须指向可访问来源并真正支持主张。 |
+| [43. 记忆血缘、删除传播与派生产物](lessons/43-memory-lineage/README.zh-CN.md) · [进阶](lessons/43-memory-lineage/DEEP_DIVE.zh-CN.md) | 删除影响是派生图上的传递闭包。 |
 
 ### L4 · 可靠、安全的生产系统
 
@@ -120,21 +124,21 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [13. Harness、事务与幂等](lessons/13-harness/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb) | 模型之外的 runtime：持久状态、幂等键与恢复。 |
-| [27. 持久化任务检查点](lessons/27-checkpoint/README.zh-CN.md) | 成功后持久化：崩溃后从检查点恢复，而非重跑。 |
-| [28. 事务 Outbox 与去重](lessons/28-outbox/README.zh-CN.md) | 业务变更与 outbox 事件同一事务：至少一次投递。 |
-| [16. 安全、权限与人工审批](lessons/16-security/README.zh-CN.md) | Prompt 注入防御：权限在模型之外执行。 |
-| [29. 审批绑定与防重放](lessons/29-approval/README.zh-CN.md) | 审批绑定 actor、action、规范化参数、有效期与 nonce。 |
-| [30. 多租户隔离与检索 ACL](lessons/30-tenant-isolation/README.zh-CN.md) | 排序前执行授权，而非生成后过滤。 |
-| [17. 生产可靠性与 Circuit Breaker](lessons/17-production/README.zh-CN.md) | Liveness 与 readiness、超时、熔断与限流。 |
-| [31. Token Bucket 限流与准入](lessons/31-rate-limit/README.zh-CN.md) | 按补充速率准入：允许突发，其余拒绝。 |
-| [32. 成本预算与预留](lessons/32-budget/README.zh-CN.md) | 调用前预留最坏成本，结束后按真实用量结算。 |
-| [15. Tracing、Metrics 与 Debugging](lessons/15-observability/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb) | 日志、指标与 trace：把一次请求内的 span 串起来。 |
-| [38. 有界队列与背压](lessons/38-backpressure/README.zh-CN.md) | Little 定律、有界准入与过载时显式拒绝。 |
-| [40. 确定性重放与事件溯源执行](lessons/40-deterministic-replay/README.zh-CN.md) | 按顺序折叠事件历史重建状态：记录非确定性输入，永不重执行。 |
-| [41. 分布式 Worker 租约与 Fencing Token](lessons/41-fencing-tokens/README.zh-CN.md) | 单调递增的 fencing token：拒绝过期 worker 的写入。 |
-| [42. Prompt Injection 与权限信任边界](lessons/42-authority-boundaries/README.zh-CN.md) | 工具输出只是数据，不是授权：runtime 是引用监控器。 |
-| [44. Trace 采样与无偏指标估计](lessons/44-trace-sampling/README.zh-CN.md) | Head 与 tail 采样；Horvitz–Thompson 加权恢复无偏估计。 |
+| [13. Harness、事务与幂等](lessons/13-harness/README.zh-CN.md) · [进阶](lessons/13-harness/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb) | 模型之外的 runtime：持久状态、幂等键与恢复。 |
+| [27. 持久化任务检查点](lessons/27-checkpoint/README.zh-CN.md) · [进阶](lessons/27-checkpoint/DEEP_DIVE.zh-CN.md) | 成功后持久化：崩溃后从检查点恢复，而非重跑。 |
+| [28. 事务 Outbox 与去重](lessons/28-outbox/README.zh-CN.md) · [进阶](lessons/28-outbox/DEEP_DIVE.zh-CN.md) | 业务变更与 outbox 事件同一事务：至少一次投递。 |
+| [16. 安全、权限与人工审批](lessons/16-security/README.zh-CN.md) · [进阶](lessons/16-security/DEEP_DIVE.zh-CN.md) | Prompt 注入防御：权限在模型之外执行。 |
+| [29. 审批绑定与防重放](lessons/29-approval/README.zh-CN.md) · [进阶](lessons/29-approval/DEEP_DIVE.zh-CN.md) | 审批绑定 actor、action、规范化参数、有效期与 nonce。 |
+| [30. 多租户隔离与检索 ACL](lessons/30-tenant-isolation/README.zh-CN.md) · [进阶](lessons/30-tenant-isolation/DEEP_DIVE.zh-CN.md) | 排序前执行授权，而非生成后过滤。 |
+| [17. 生产可靠性与 Circuit Breaker](lessons/17-production/README.zh-CN.md) · [进阶](lessons/17-production/DEEP_DIVE.zh-CN.md) | Liveness 与 readiness、超时、熔断与限流。 |
+| [31. Token Bucket 限流与准入](lessons/31-rate-limit/README.zh-CN.md) · [进阶](lessons/31-rate-limit/DEEP_DIVE.zh-CN.md) | 按补充速率准入：允许突发，其余拒绝。 |
+| [32. 成本预算与预留](lessons/32-budget/README.zh-CN.md) · [进阶](lessons/32-budget/DEEP_DIVE.zh-CN.md) | 调用前预留最坏成本，结束后按真实用量结算。 |
+| [15. Tracing、Metrics 与 Debugging](lessons/15-observability/README.zh-CN.md) · [进阶](lessons/15-observability/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb) | 日志、指标与 trace：把一次请求内的 span 串起来。 |
+| [38. 有界队列与背压](lessons/38-backpressure/README.zh-CN.md) · [进阶](lessons/38-backpressure/DEEP_DIVE.zh-CN.md) | Little 定律、有界准入与过载时显式拒绝。 |
+| [40. 确定性重放与事件溯源执行](lessons/40-deterministic-replay/README.zh-CN.md) · [进阶](lessons/40-deterministic-replay/DEEP_DIVE.zh-CN.md) | 按顺序折叠事件历史重建状态：记录非确定性输入，永不重执行。 |
+| [41. 分布式 Worker 租约与 Fencing Token](lessons/41-fencing-tokens/README.zh-CN.md) · [进阶](lessons/41-fencing-tokens/DEEP_DIVE.zh-CN.md) | 单调递增的 fencing token：拒绝过期 worker 的写入。 |
+| [42. Prompt Injection 与权限信任边界](lessons/42-authority-boundaries/README.zh-CN.md) · [进阶](lessons/42-authority-boundaries/DEEP_DIVE.zh-CN.md) | 工具输出只是数据，不是授权：runtime 是引用监控器。 |
+| [44. Trace 采样与无偏指标估计](lessons/44-trace-sampling/README.zh-CN.md) · [进阶](lessons/44-trace-sampling/DEEP_DIVE.zh-CN.md) | Head 与 tail 采样；Horvitz–Thompson 加权恢复无偏估计。 |
 
 ### L5 · 评估、优化与架构
 
@@ -142,13 +146,13 @@ python capstone/demo.py
 
 | 课程 | 内容要点 |
 |---|---|
-| [14. Evaluation 与回归测试](lessons/14-evaluation/README.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb) | 黄金数据集与留出用例：任务成功与表达流畅分开度量。 |
-| [33. 配对评估与 Bootstrap 置信区间](lessons/33-paired-evals/README.zh-CN.md) | 相同任务上的配对比较与 bootstrap 区间。 |
-| [34. 轨迹评估与状态验证](lessons/34-trace-evals/README.zh-CN.md) | 评估 trace 与最终状态，而非流畅的最终答案。 |
-| [35. 灰度发布与门槛](lessons/35-release-gates/README.zh-CN.md) | 小流量 canary：监控、回滚与预定义门槛。 |
-| [36. 模型级联与质量成本前沿](lessons/36-model-routing/README.zh-CN.md) | 简单任务走低成本模型，不确定时升级；质量—时延—成本 Pareto 前沿。 |
-| [45. 置信度校准与选择性预测](lessons/45-calibration-abstention/README.zh-CN.md) | Brier 分数、覆盖率与选择性风险；阈值只在验证集上拟合。 |
-| [46. 评估数据泄漏与分组留出](lessons/46-grouped-eval-splits/README.zh-CN.md) | 按 group ID 划分，而非按行：近重复样本不跨越训练/测试边界。 |
+| [14. Evaluation 与回归测试](lessons/14-evaluation/README.zh-CN.md) · [进阶](lessons/14-evaluation/DEEP_DIVE.zh-CN.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb) | 黄金数据集与留出用例：任务成功与表达流畅分开度量。 |
+| [33. 配对评估与 Bootstrap 置信区间](lessons/33-paired-evals/README.zh-CN.md) · [进阶](lessons/33-paired-evals/DEEP_DIVE.zh-CN.md) | 相同任务上的配对比较与 bootstrap 区间。 |
+| [34. 轨迹评估与状态验证](lessons/34-trace-evals/README.zh-CN.md) · [进阶](lessons/34-trace-evals/DEEP_DIVE.zh-CN.md) | 评估 trace 与最终状态，而非流畅的最终答案。 |
+| [35. 灰度发布与门槛](lessons/35-release-gates/README.zh-CN.md) · [进阶](lessons/35-release-gates/DEEP_DIVE.zh-CN.md) | 小流量 canary：监控、回滚与预定义门槛。 |
+| [36. 模型级联与质量成本前沿](lessons/36-model-routing/README.zh-CN.md) · [进阶](lessons/36-model-routing/DEEP_DIVE.zh-CN.md) | 简单任务走低成本模型，不确定时升级；质量—时延—成本 Pareto 前沿。 |
+| [45. 置信度校准与选择性预测](lessons/45-calibration-abstention/README.zh-CN.md) · [进阶](lessons/45-calibration-abstention/DEEP_DIVE.zh-CN.md) | Brier 分数、覆盖率与选择性风险；阈值只在验证集上拟合。 |
+| [46. 评估数据泄漏与分组留出](lessons/46-grouped-eval-splits/README.zh-CN.md) · [进阶](lessons/46-grouped-eval-splits/DEEP_DIVE.zh-CN.md) | 按 group ID 划分，而非按行：近重复样本不跨越训练/测试边界。 |
 
 ## 基础知识长讲义
 

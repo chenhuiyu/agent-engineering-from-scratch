@@ -4,7 +4,7 @@
 
 **Learn AI agents by building them, not just by importing them.**
 
-v0.6 · 100 bilingual hands-on labs · Python 3.11+ · offline-first
+v0.7 · 100 bilingual hands-on labs · Python 3.11+ · offline-first
 
 For learners with no agent experience; expert-level outcomes require substantial independent production practice. Labs are teaching components, not production services.
 
@@ -23,6 +23,10 @@ graph LR
 ```
 
 </details>
+
+## Deep dives for all 100 lessons
+
+[Full advanced reading catalog](docs/DEEP_DIVES.md) · Every lesson now has a bilingual companion with first principles, worked counterexamples, extension experiments and design review. Existing diagrams, labs and notebooks are preserved.
 
 ## Quickstart
 
@@ -68,10 +72,10 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [01. Python for agent engineers](lessons/01-python-data/README.md) | Structured messages, typed records, JSON and error handling: the Python an agent runtime is built from. |
-| [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) | Methods, status codes and cursor pagination for reliable API clients. |
-| [03. Async I/O and bounded concurrency](lessons/03-async-resilience/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) | asyncio, semaphores and timeouts without stalling the event loop. |
-| [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/README.md) | One commit or rollback for decision plus budget debit; conditional UPDATEs and operation IDs. |
+| [01. Python for agent engineers](lessons/01-python-data/README.md) · [Deep dive](lessons/01-python-data/DEEP_DIVE.md) | Structured messages, typed records, JSON and error handling: the Python an agent runtime is built from. |
+| [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/README.md) · [Deep dive](lessons/02-http-pagination/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) | Methods, status codes and cursor pagination for reliable API clients. |
+| [03. Async I/O and bounded concurrency](lessons/03-async-resilience/README.md) · [Deep dive](lessons/03-async-resilience/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) | asyncio, semaphores and timeouts without stalling the event loop. |
+| [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/README.md) · [Deep dive](lessons/39-sql-transactions/DEEP_DIVE.md) | One commit or rollback for decision plus budget debit; conditional UPDATEs and operation IDs. |
 
 ### L1 · LLM application engineering
 
@@ -79,10 +83,10 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [18. Numerical stability and sampling](lessons/18-sampling/README.md) | Stable softmax, temperature and nucleus sampling. |
-| [04. LLMs, tokens and structured outputs](lessons/04-llm-foundations/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) | Autoregressive prediction, tokenization and schema-constrained outputs. |
-| [19. Streaming responses and event assembly](lessons/19-streaming/README.md) | Buffering partial chunks into complete events with an explicit done signal. |
-| [20. Deadlines, retries and jitter](lessons/20-retry/README.md) | Classified retries, exponential backoff with jitter under one monotonic deadline. |
+| [18. Numerical stability and sampling](lessons/18-sampling/README.md) · [Deep dive](lessons/18-sampling/DEEP_DIVE.md) | Stable softmax, temperature and nucleus sampling. |
+| [04. LLMs, tokens and structured outputs](lessons/04-llm-foundations/README.md) · [Deep dive](lessons/04-llm-foundations/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) | Autoregressive prediction, tokenization and schema-constrained outputs. |
+| [19. Streaming responses and event assembly](lessons/19-streaming/README.md) · [Deep dive](lessons/19-streaming/DEEP_DIVE.md) | Buffering partial chunks into complete events with an explicit done signal. |
+| [20. Deadlines, retries and jitter](lessons/20-retry/README.md) · [Deep dive](lessons/20-retry/DEEP_DIVE.md) | Classified retries, exponential backoff with jitter under one monotonic deadline. |
 
 ### L2 · Agent runtime and orchestration
 
@@ -90,11 +94,11 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [05. Tool calling and typed contracts](lessons/05-tool-calling/README.md) | A registry of named, validated tools; the model proposes, code decides. |
-| [06. The agent loop: observe, act, stop](lessons/06-agent-loop/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb) | The observe–act loop with explicit termination and a step budget. |
-| [07. Workflows, routing and planning](lessons/07-workflows-planning/README.md) | Chaining, routing, fan-out and DAG planning with validated dependencies. |
-| [11. MCP and interoperability](lessons/11-mcp/README.md) | JSON-RPC envelopes, lifecycle and capability negotiation behind MCP. |
-| [12. Multi-agent routing and handoffs](lessons/12-multi-agent/README.md) | Specialized roles, routers and handoffs with a single owner for side effects. |
+| [05. Tool calling and typed contracts](lessons/05-tool-calling/README.md) · [Deep dive](lessons/05-tool-calling/DEEP_DIVE.md) | A registry of named, validated tools; the model proposes, code decides. |
+| [06. The agent loop: observe, act, stop](lessons/06-agent-loop/README.md) · [Deep dive](lessons/06-agent-loop/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb) | The observe–act loop with explicit termination and a step budget. |
+| [07. Workflows, routing and planning](lessons/07-workflows-planning/README.md) · [Deep dive](lessons/07-workflows-planning/DEEP_DIVE.md) | Chaining, routing, fan-out and DAG planning with validated dependencies. |
+| [11. MCP and interoperability](lessons/11-mcp/README.md) · [Deep dive](lessons/11-mcp/DEEP_DIVE.md) | JSON-RPC envelopes, lifecycle and capability negotiation behind MCP. |
+| [12. Multi-agent routing and handoffs](lessons/12-multi-agent/README.md) · [Deep dive](lessons/12-multi-agent/DEEP_DIVE.md) | Specialized roles, routers and handoffs with a single owner for side effects. |
 
 ### L3 · Context, retrieval and memory
 
@@ -102,17 +106,17 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [08. Context engineering and budgeting](lessons/08-context-engineering/README.md) | What enters each model call, and how to budget for it. |
-| [09. Embeddings, retrieval and RAG](lessons/09-rag-retrieval/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb) | Sparse, dense and hybrid retrieval feeding grounded generation. |
-| [21. Chunking, indexing and provenance](lessons/21-chunking/README.md) | Overlapping chunks that keep source, offsets and version. |
-| [22. Lexical retrieval with BM25](lessons/22-bm25/README.md) | IDF, term saturation and length normalization for exact-term search. |
-| [23. Hybrid search and reciprocal rank fusion](lessons/23-hybrid/README.md) | RRF merges sparse and dense rankings without comparing raw scores. |
-| [24. Recall, MRR and nDCG](lessons/24-retrieval-metrics/README.md) | Retrieval metrics with a declared policy for empty ground truth. |
-| [10. Session and long-term memory](lessons/10-memory/README.md) | Working, episodic, semantic and procedural memory with provenance and deletion. |
-| [25. Versioned memory and conflict resolution](lessons/25-memory-versioning/README.md) | Optimistic concurrency: versioned writes, explicit conflicts, merge or reject. |
-| [26. Context compaction and evidence preservation](lessons/26-compaction/README.md) | Compaction that keeps goals, decisions and references to original evidence. |
-| [37. Evidence grounding and citation validation](lessons/37-grounding/README.md) | Citations that point to accessible sources and actually support the claim. |
-| [43. Memory lineage, deletion and derived artifacts](lessons/43-memory-lineage/README.md) | Deletion impact as a transitive closure over the derivation graph. |
+| [08. Context engineering and budgeting](lessons/08-context-engineering/README.md) · [Deep dive](lessons/08-context-engineering/DEEP_DIVE.md) | What enters each model call, and how to budget for it. |
+| [09. Embeddings, retrieval and RAG](lessons/09-rag-retrieval/README.md) · [Deep dive](lessons/09-rag-retrieval/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb) | Sparse, dense and hybrid retrieval feeding grounded generation. |
+| [21. Chunking, indexing and provenance](lessons/21-chunking/README.md) · [Deep dive](lessons/21-chunking/DEEP_DIVE.md) | Overlapping chunks that keep source, offsets and version. |
+| [22. Lexical retrieval with BM25](lessons/22-bm25/README.md) · [Deep dive](lessons/22-bm25/DEEP_DIVE.md) | IDF, term saturation and length normalization for exact-term search. |
+| [23. Hybrid search and reciprocal rank fusion](lessons/23-hybrid/README.md) · [Deep dive](lessons/23-hybrid/DEEP_DIVE.md) | RRF merges sparse and dense rankings without comparing raw scores. |
+| [24. Recall, MRR and nDCG](lessons/24-retrieval-metrics/README.md) · [Deep dive](lessons/24-retrieval-metrics/DEEP_DIVE.md) | Retrieval metrics with a declared policy for empty ground truth. |
+| [10. Session and long-term memory](lessons/10-memory/README.md) · [Deep dive](lessons/10-memory/DEEP_DIVE.md) | Working, episodic, semantic and procedural memory with provenance and deletion. |
+| [25. Versioned memory and conflict resolution](lessons/25-memory-versioning/README.md) · [Deep dive](lessons/25-memory-versioning/DEEP_DIVE.md) | Optimistic concurrency: versioned writes, explicit conflicts, merge or reject. |
+| [26. Context compaction and evidence preservation](lessons/26-compaction/README.md) · [Deep dive](lessons/26-compaction/DEEP_DIVE.md) | Compaction that keeps goals, decisions and references to original evidence. |
+| [37. Evidence grounding and citation validation](lessons/37-grounding/README.md) · [Deep dive](lessons/37-grounding/DEEP_DIVE.md) | Citations that point to accessible sources and actually support the claim. |
+| [43. Memory lineage, deletion and derived artifacts](lessons/43-memory-lineage/README.md) · [Deep dive](lessons/43-memory-lineage/DEEP_DIVE.md) | Deletion impact as a transitive closure over the derivation graph. |
 
 ### L4 · Reliable and secure production systems
 
@@ -120,21 +124,21 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [13. Harnesses, checkpoints and idempotency](lessons/13-harness/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb) | The runtime around the model: durable state, idempotency keys, recovery. |
-| [27. Durable workflow checkpoints](lessons/27-checkpoint/README.md) | Persist after success so a crash resumes instead of restarting. |
-| [28. Transactional outbox and deduplication](lessons/28-outbox/README.md) | Business change and outbox event in one transaction; at-least-once delivery. |
-| [16. Security, permissions and human approval](lessons/16-security/README.md) | Prompt-injection defense: permissions enforced outside the model. |
-| [29. Approval binding and replay protection](lessons/29-approval/README.md) | Approvals bound to actor, action, canonical arguments, expiry and nonce. |
-| [30. Tenant isolation and retrieval ACLs](lessons/30-tenant-isolation/README.md) | Authorization enforced before ranking, not after generation. |
-| [17. Production serving and reliability](lessons/17-production/README.md) | Liveness vs readiness, deadlines, circuit breakers and load limits. |
-| [31. Token bucket and admission control](lessons/31-rate-limit/README.md) | Refill-rate admission that allows bursts and denies the rest. |
-| [32. Cost budgets and reservations](lessons/32-budget/README.md) | Reserve worst-case cost before a call, settle with actual usage after. |
-| [15. Tracing, metrics and debugging](lessons/15-observability/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb) | Logs, metrics and traces that connect spans within a request. |
-| [38. Bounded queues and backpressure](lessons/38-backpressure/README.md) | Little's Law, bounded admission and explicit rejection under overload. |
-| [40. Deterministic replay and event-sourced execution](lessons/40-deterministic-replay/README.md) | Rebuild state by folding an ordered event history; record nondeterminism, never re-execute it. |
-| [41. Worker leases and fencing tokens](lessons/41-fencing-tokens/README.md) | Monotonic fencing tokens reject writes from stale workers after a lease expires. |
-| [42. Prompt injection and authority boundaries](lessons/42-authority-boundaries/README.md) | Tool output is data, not authorization; the runtime is the reference monitor. |
-| [44. Trace sampling and unbiased metrics](lessons/44-trace-sampling/README.md) | Head vs tail sampling; Horvitz–Thompson weighting restores unbiased rates. |
+| [13. Harnesses, checkpoints and idempotency](lessons/13-harness/README.md) · [Deep dive](lessons/13-harness/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb) | The runtime around the model: durable state, idempotency keys, recovery. |
+| [27. Durable workflow checkpoints](lessons/27-checkpoint/README.md) · [Deep dive](lessons/27-checkpoint/DEEP_DIVE.md) | Persist after success so a crash resumes instead of restarting. |
+| [28. Transactional outbox and deduplication](lessons/28-outbox/README.md) · [Deep dive](lessons/28-outbox/DEEP_DIVE.md) | Business change and outbox event in one transaction; at-least-once delivery. |
+| [16. Security, permissions and human approval](lessons/16-security/README.md) · [Deep dive](lessons/16-security/DEEP_DIVE.md) | Prompt-injection defense: permissions enforced outside the model. |
+| [29. Approval binding and replay protection](lessons/29-approval/README.md) · [Deep dive](lessons/29-approval/DEEP_DIVE.md) | Approvals bound to actor, action, canonical arguments, expiry and nonce. |
+| [30. Tenant isolation and retrieval ACLs](lessons/30-tenant-isolation/README.md) · [Deep dive](lessons/30-tenant-isolation/DEEP_DIVE.md) | Authorization enforced before ranking, not after generation. |
+| [17. Production serving and reliability](lessons/17-production/README.md) · [Deep dive](lessons/17-production/DEEP_DIVE.md) | Liveness vs readiness, deadlines, circuit breakers and load limits. |
+| [31. Token bucket and admission control](lessons/31-rate-limit/README.md) · [Deep dive](lessons/31-rate-limit/DEEP_DIVE.md) | Refill-rate admission that allows bursts and denies the rest. |
+| [32. Cost budgets and reservations](lessons/32-budget/README.md) · [Deep dive](lessons/32-budget/DEEP_DIVE.md) | Reserve worst-case cost before a call, settle with actual usage after. |
+| [15. Tracing, metrics and debugging](lessons/15-observability/README.md) · [Deep dive](lessons/15-observability/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb) | Logs, metrics and traces that connect spans within a request. |
+| [38. Bounded queues and backpressure](lessons/38-backpressure/README.md) · [Deep dive](lessons/38-backpressure/DEEP_DIVE.md) | Little's Law, bounded admission and explicit rejection under overload. |
+| [40. Deterministic replay and event-sourced execution](lessons/40-deterministic-replay/README.md) · [Deep dive](lessons/40-deterministic-replay/DEEP_DIVE.md) | Rebuild state by folding an ordered event history; record nondeterminism, never re-execute it. |
+| [41. Worker leases and fencing tokens](lessons/41-fencing-tokens/README.md) · [Deep dive](lessons/41-fencing-tokens/DEEP_DIVE.md) | Monotonic fencing tokens reject writes from stale workers after a lease expires. |
+| [42. Prompt injection and authority boundaries](lessons/42-authority-boundaries/README.md) · [Deep dive](lessons/42-authority-boundaries/DEEP_DIVE.md) | Tool output is data, not authorization; the runtime is the reference monitor. |
+| [44. Trace sampling and unbiased metrics](lessons/44-trace-sampling/README.md) · [Deep dive](lessons/44-trace-sampling/DEEP_DIVE.md) | Head vs tail sampling; Horvitz–Thompson weighting restores unbiased rates. |
 
 ### L5 · Evaluation, optimization and architecture
 
@@ -142,13 +146,13 @@ Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.
 
 | Lesson | What you build / learn |
 |---|---|
-| [14. Evaluation and regression testing](lessons/14-evaluation/README.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb) | Golden datasets, held-out cases, task success measured separately from eloquence. |
-| [33. Paired evaluation and bootstrap intervals](lessons/33-paired-evals/README.md) | Same-task comparisons with bootstrap intervals over paired differences. |
-| [34. Trajectory evaluation and state-based checks](lessons/34-trace-evals/README.md) | Judge the trace and end state, not just the fluent final answer. |
-| [35. Canary rollout and release guardrails](lessons/35-release-gates/README.md) | Small-cohort canaries with monitoring, rollback and predefined gates. |
-| [36. Model cascades and quality-cost frontiers](lessons/36-model-routing/README.md) | Cheap model first, escalate on uncertainty; Pareto frontiers in quality, latency and cost. |
-| [45. Calibrated confidence and selective prediction](lessons/45-calibration-abstention/README.md) | Brier score, coverage and selective risk; fit thresholds on validation only. |
-| [46. Evaluation leakage and grouped holdouts](lessons/46-grouped-eval-splits/README.md) | Split by group ID, not by row, so near-duplicates never cross the train/test boundary. |
+| [14. Evaluation and regression testing](lessons/14-evaluation/README.md) · [Deep dive](lessons/14-evaluation/DEEP_DIVE.md) · [📓 Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb) | Golden datasets, held-out cases, task success measured separately from eloquence. |
+| [33. Paired evaluation and bootstrap intervals](lessons/33-paired-evals/README.md) · [Deep dive](lessons/33-paired-evals/DEEP_DIVE.md) | Same-task comparisons with bootstrap intervals over paired differences. |
+| [34. Trajectory evaluation and state-based checks](lessons/34-trace-evals/README.md) · [Deep dive](lessons/34-trace-evals/DEEP_DIVE.md) | Judge the trace and end state, not just the fluent final answer. |
+| [35. Canary rollout and release guardrails](lessons/35-release-gates/README.md) · [Deep dive](lessons/35-release-gates/DEEP_DIVE.md) | Small-cohort canaries with monitoring, rollback and predefined gates. |
+| [36. Model cascades and quality-cost frontiers](lessons/36-model-routing/README.md) · [Deep dive](lessons/36-model-routing/DEEP_DIVE.md) | Cheap model first, escalate on uncertainty; Pareto frontiers in quality, latency and cost. |
+| [45. Calibrated confidence and selective prediction](lessons/45-calibration-abstention/README.md) · [Deep dive](lessons/45-calibration-abstention/DEEP_DIVE.md) | Brier score, coverage and selective risk; fit thresholds on validation only. |
+| [46. Evaluation leakage and grouped holdouts](lessons/46-grouped-eval-splits/README.md) · [Deep dive](lessons/46-grouped-eval-splits/DEEP_DIVE.md) | Split by group ID, not by row, so near-duplicates never cross the train/test boundary. |
 
 ## Foundations
 
