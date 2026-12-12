@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-atomic-commit — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 39-atomic-commit: wallet, two changes, one COMMIT; crash -> ROLLBACK.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-atomic-commit:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '钱包开局有 10 枚硬币。', 30));
+    b.push(D.T(70, 138, '两处改动，一次提交。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A wallet starts the day with 10 coins.', 30));
+    b.push(D.T(70, 138, 'Two changes. One commit.', 44, { weight: 700, fatten: true }));
+  }
+  // Wallet (top left).
+  b.push(D.T(60, 218, zh ? '钱包 · 10 枚硬币' : 'wallet · 10 coins', 27, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 60, 235, 240, 150, 18, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 60, 290, 300, 290, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 258, 285, 52, 44, 10, 2.0), { stroke: D.INK, sw: 7, fill: '#FFF0D6' }));
+  for (let row = 0; row < 2; row++) {
+    for (let i = 0; i < 5; i++) {
+      // coins live in the lower half of the wallet, two rows of five
+      const cx = 88 + i * 38, cy2 = 318 + row * 30;
+      b.push(`<circle cx="${cx}" cy="${cy2}" r="13" fill="#FFF0D6" stroke="${D.INK}" stroke-width="5"/>`);
+    }
+  }
+  // Fork arrows from wallet to the two boxes.
+  b.push(D.arrow(R, 305, 310, 385, 310, { color: D.INK }));
+  b.push(D.arrow(R, 390, 310, 455, 252, { color: D.INK }));
+  b.push(D.arrow(R, 390, 310, 455, 368, { color: D.INK }));
+  // Two change boxes.
+  b.push(D.path(D.wrect(R, 460, 212, 380, 80, 16, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(650, 264, zh ? '扣掉 7' : 'deduct 7', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 460, 328, 380, 80, 16, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(650, 380, zh ? '记下这次扣款' : 'record the deduction', 30, { weight: 700, anchor: 'middle' }));
+  // Arrows into the COMMIT stamp.
+  b.push(D.arrow(R, 560, 292, 560, 462, { color: D.INK }));
+  b.push(D.arrow(R, 740, 408, 740, 462, { color: D.INK }));
+  b.push(D.path(D.wrect(R, 460, 468, 380, 92, 16, 2.5), { stroke: D.SUCCESS, sw: 9, fill: '#E1F4E6' }));
+  b.push(D.path(D.wrect(R, 472, 480, 356, 68, 12, 2.0), { stroke: D.SUCCESS, sw: 5 }));
+  b.push(D.T(650, 530, 'COMMIT', 44, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+  // Divider.
+  b.push(D.path(D.wline(R, 60, 610, 840, 610, 2.0), { stroke: D.FAINT, sw: 5 }));
+  // Crash path: lightning between the two steps, ROLLBACK stamp, back to 10.
+  b.push(D.T(60, 672, zh ? '如果机器在这里崩溃：' : 'If the machine crashes here:', 30, { weight: 700 }));
+  const bolt = 'M 462 690 L 432 740 L 454 740 L 424 800 L 478 730 L 454 730 L 482 690 Z';
+  b.push(D.path(bolt, { fill: D.FAILURE, stroke: null }));
+  b.push(D.arrow(R, 486, 742, 512, 712, { color: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 520, 652, 320, 92, 16, 2.5), { stroke: D.FAILURE, sw: 9, fill: '#FCE9EB' }));
+  b.push(D.path(D.wrect(R, 532, 664, 296, 68, 12, 2.0), { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.T(680, 714, 'ROLLBACK', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  // Return arrow: down from the stamp, left, up into the wallet.
+  b.push(D.path(D.wline(R, 600, 744, 600, 820, 2.0), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 600, 820, 180, 820, 2.0), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.arrow(R, 180, 820, 180, 396, { color: D.FAILURE }));
+  b.push(D.T(390, 856, zh ? '回到 10 枚硬币' : 'back to 10 coins', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 936, '要么提交，要么回滚——没有扣了一半的余额。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 936, 'COMMIT or ROLLBACK. No half-deducted balance.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '钱包、两次改动、一次提交' : 'Wallet, two changes, one commit';
+  const desc = zh
+    ? '扣款和记账一起提交；中途崩溃就回滚，余额回到 10。'
+    : 'Deduct and record commit together; a crash rolls everything back to 10.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

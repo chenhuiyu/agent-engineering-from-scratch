@@ -18,7 +18,9 @@ That is the problem a transaction solves, and the solution is smaller than the w
 
 The mechanism that does this is one SQL statement — `BEGIN IMMEDIATE` — plus a disciplined habit: check the result of every write, and roll back on any failure. But that one statement hides a distinction that confuses almost everyone the first time they meet it: atomicity is not isolation. A transaction guarantees that your own changes commit together. It does not by itself guarantee what happens when two writers act at the same time. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a wallet with 10 coins, an arrow splitting into two boxes — "deduct 7" and "record the deduction" — both feeding into a single big stamp that says COMMIT, and a second arrow below showing a crash lightning bolt hitting between the two boxes with a red ROLLBACK stamp sending everything back to 10 coins.]
+![Wallet, two changes, one commit; a crash rolls back to 10 coins](../../docs/diagrams/textbook/39-atomic-commit.svg)
+
+**Figure 39.1.** Two changes, one commit: deduct 7 and record the deduction commit together, and a crash between them rolls everything back to 10 coins.
 
 ## 2. Five words that do all the work
 
@@ -65,7 +67,9 @@ Third, notice what does not happen. No call ever leaves the balance deducted wit
 
 Now consider the unhappy version of the same run, the one the tests in [test_lab.py](test_lab.py) actually check. A database trigger is installed that fails every insert into the operations table. The debit deducts 2 from a balance of 10, then the insert fails, and the transaction rolls back. The measured result: the balance is back to 8 after the first successful debit — wait, read that again, because the numbers matter. The first debit of 2 succeeds, leaving 8. The second debit, which hits the failing trigger, raises an error and the balance stays at 8. The failed debit changed nothing, not even partially. Section 5 is entirely about these endings.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a ledger with two columns, "balance" and "operations", and four rows for the four calls in the table above: 10 → 3 with a green check on row a, a replay arrow looping back with "no second charge", a red X on the conflicting 8, and a faded b that never gets written.]
+![Ledger of the four calls: one debit, one replay, one conflict, one never written](../../docs/diagrams/textbook/39-ledger-four-calls.svg)
+
+**Figure 39.2.** The four calls of Section 3: a debits once, its replay charges nothing, the conflicting 8 is refused, and b is never written.
 
 ## 4. Building the debit
 
@@ -178,7 +182,9 @@ debit(c2, "b", 7)  # False: B waited for A's lock, then saw balance 3
 
 The second debit returns `False` instead of silently overwriting the first. The `BEGIN IMMEDIATE` made the second writer wait for the first writer's lock, and the conditional update then evaluated `balance >= 7` against the new balance of 3, not the stale 10. The lock serialized the writers; the condition decided on fresh state. Both parts were necessary: the lock without the condition would still let the second writer deduct from 3, and the condition without the lock would still let it read 10 first.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two workers, A and B, both reading a big "10" off the same wall at the same time, then both writing "3" on top of each other, with 7 coins falling off the side into a crack labeled "lost update"; next to it, the same two workers standing in a queue behind a single lock, A going first and B seeing "3" and stopping.]
+![Two writers both read 10 and both write 3; behind one lock, B sees 3 and stops](../../docs/diagrams/textbook/39-lost-update.svg)
+
+**Figure 39.3.** Without a lock both writers read 10 and both write 3, losing one debit; behind one lock, B waits, sees 3, and stops.
 
 The waiting itself is measurable. With the second connection's timeout set to 0.05 seconds, its `BEGIN IMMEDIATE` fails after 0.051 seconds with `OperationalError: database is locked`. That is the cost of serialization made visible: a writer that cannot get the lock within its timeout fails loudly instead of waiting forever. The default timeout in Python's `sqlite3` module is 5.0 seconds, which is why the guarded experiment above completed without error — the second writer simply waited a millisecond for the first to finish. A timeout is a budget, not a guarantee: set it too short and legitimate writers fail; set it too long and a stuck writer blocks everyone behind it.
 
@@ -243,7 +249,9 @@ Every path preserves the equation, so it holds after any sequence of calls. That
 
 Two consequences follow that are worth stating plainly. First, the invariant lets you audit the wallet without trusting the code: read the balance, read the operations table, and check the equation. If it fails, something wrote outside the transaction. Second, the invariant is about the database, not about the world. It says the books balance. It does not say the external effect the debit was paying for actually happened. A debit of 7 with a perfect invariant and a payment that never left the building is still a failure — just a failure this chapter's mechanism cannot see. That is why Lesson 28 pairs the transaction with an outbox.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a balance scale: on the left pan a stack of coins labeled "opening balance minus current balance", on the right pan a stack of small receipts labeled "sum of recorded operations", perfectly level, with a little check mark above and a caption "the equation holds after every call".]
+![Balance scale: opening balance minus current balance equals the sum of recorded operations](../../docs/diagrams/textbook/39-balance-scale.svg)
+
+**Figure 39.4.** After every call, opening balance minus current balance equals the sum of recorded operations; the scale stays level.
 
 The lost-update experiment from Section 6 is the counterexample that shows what the invariant looks like when it breaks. Two naive debits of 7 from 10 left a final balance of 3 with two recorded operations: $B_0 - B = 10 - 3 = 7$, but $\sum O = 7 + 7 = 14$. The equation fails by 7 — exactly one vanished debit. The gap between the two sides is the size of the corruption, and it is measurable from the database alone, without knowing anything about the interleaving that caused it.
 

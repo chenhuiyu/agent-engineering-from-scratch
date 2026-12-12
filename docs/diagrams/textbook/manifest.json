@@ -359,5 +359,11 @@
     "14-shop-counter",
     "14-paired-runners",
     "14-three-evaluators"
+  ],
+  "39-sql-transactions": [
+    "39-atomic-commit",
+    "39-ledger-four-calls",
+    "39-lost-update",
+    "39-balance-scale"
   ]
 }

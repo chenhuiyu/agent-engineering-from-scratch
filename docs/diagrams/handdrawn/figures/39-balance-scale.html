@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-balance-scale — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 39-balance-scale: B0 - B = sum of recorded operations, level after every call.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-balance-scale:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '余额和账本，永远对得上。', 30));
+    b.push(D.T(70, 138, '等式在每次调用后都成立。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Balance and ledger always agree.', 30));
+    b.push(D.T(70, 138, 'The equation holds after every call.', 44, { weight: 700, fatten: true }));
+  }
+  // Check mark above the scale.
+  b.push(D.checkMark(R, 450, 240, 70, D.SUCCESS));
+  // Pole and beam.
+  b.push(D.path(D.wline(R, 450, 280, 450, 700, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 100, 330, 800, 330, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="450" cy="330" r="12" fill="${D.INK}"/>`);
+  // Base.
+  b.push(D.path(D.wline(R, 380, 700, 520, 700, 2.0), { stroke: D.INK, sw: 9 }));
+  // Left pan: strings + bowl + coin stack.
+  b.push(D.path(D.wline(R, 200, 330, 120, 470, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 200, 330, 280, 470, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 110 470 Q 200 540 290 470', { stroke: D.INK, sw: 8 }));
+  for (let i = 0; i < 5; i++) {
+    const cx = 200, cy = 452 - i * 26;
+    b.push(`<circle cx="${cx}" cy="${cy}" r="15" fill="#FFF0D6" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  // (coin stack speaks for itself — no number on top of it)
+  // Right pan: strings + bowl + receipt stack.
+  b.push(D.path(D.wline(R, 700, 330, 620, 470, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 700, 330, 780, 470, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 610 470 Q 700 540 790 470', { stroke: D.INK, sw: 8 }));
+  const receipts = [[662, 400, 10], [672, 424, -8], [666, 448, 6]];
+  for (const [rx, ry, tilt] of receipts) {
+    b.push(D.path(D.wrect(R, rx, ry, 76, 34, 8, 2.0), { stroke: D.INK, sw: 6, fill: '#FFFFFF' }));
+  }
+  // Pan labels.
+  if (zh) {
+    b.push(D.T(200, 600, '开户余额', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(200, 644, '减去当前余额', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(700, 600, '已记操作', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(700, 644, '金额之和', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(200, 600, 'opening balance', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(200, 644, 'minus current balance', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(700, 600, 'sum of recorded', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(700, 644, 'operations', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Equation line.
+  b.push(D.T(450, 740, zh ? 'B₀ − B ＝ 已记金额之和' : 'B₀ − B = sum of operations', 33, { weight: 700, anchor: 'middle', fill: D.STATE }));
+  if (zh) {
+    b.push(D.T(70, 850, '天平不倾斜，账就没错。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'If the scale stays level, the books are right.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '余额天平' : 'Balance scale';
+  const desc = zh
+    ? '左盘是开户余额减当前余额，右盘是已记操作之和，两边水平。'
+    : 'Left pan: opening balance minus current balance. Right pan: sum of recorded operations. Level.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

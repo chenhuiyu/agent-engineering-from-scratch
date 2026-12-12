@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-ledger-four-calls — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 39-ledger-four-calls: the four-call ledger from Section 3.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-ledger-four-calls:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '四次调用，只记一行。', 30));
+    b.push(D.T(70, 138, '账本从不说谎。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four calls, one row recorded.', 30));
+    b.push(D.T(70, 138, 'The ledger never lies.', 44, { weight: 700, fatten: true }));
+  }
+  // Ledger frame: two columns, header + four rows.
+  const x0 = 60, x1 = 840, col = 380, y0 = 200, rh = 118;
+  b.push(D.path(D.wrect(R, x0, y0, x1 - x0, rh * 5, 18, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, col, y0, col, y0 + rh * 5, 2.0), { stroke: D.INK, sw: 7 }));
+  for (let i = 1; i < 5; i++) {
+    b.push(D.path(D.wline(R, x0, y0 + rh * i, x1, y0 + rh * i, 2.0), { stroke: D.INK, sw: 6 }));
+  }
+  b.push(D.T(220, y0 + 72, zh ? '余额' : 'balance', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(610, y0 + 72, zh ? '操作' : 'operations', 33, { weight: 700, anchor: 'middle' }));
+  const rows = zh ? [
+    ['10 → 3', 'a · 7', 'check', null],
+    ['3 → 3', 'a 又来了', 'replay', '不再收第二次'],
+    ['3 → 3', 'a · 8', 'cross', '金额冲突'],
+    ['3 → 3', 'b · 4', 'faded', '始终没写进去'],
+  ] : [
+    ['10 → 3', 'a · 7', 'check', null],
+    ['3 → 3', 'a again', 'replay', 'no second charge'],
+    ['3 → 3', 'a · 8', 'cross', 'amount conflicts'],
+    ['3 → 3', 'b · 4', 'faded', 'never written'],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const y = y0 + rh * (i + 1);
+    const [bal, op, mark, note] = rows[i];
+    const faded = mark === 'faded';
+    const fill = faded ? D.FAINT : D.INK;
+    b.push(D.T(100, y + 62, bal, 33, { weight: 700, fill }));
+    if (mark === 'check') {
+      b.push(D.checkMark(R, 320, y + 52, 64, D.SUCCESS));
+    } else if (mark === 'cross') {
+      b.push(D.crossMark(R, 320, y + 52, 56, D.FAILURE));
+    } else if (mark === 'replay') {
+      // small loop arrow under the row, looping back left
+      b.push(D.path('M 336 ' + (y + 25) + ' Q 374 ' + (y + 59) + ' 336 ' + (y + 93), { stroke: D.STATE, sw: 6 }));
+      b.push(D.path('M 336 ' + (y + 93) + ' L 322 ' + (y + 78) + ' L 350 ' + (y + 78) + ' Z', { fill: D.STATE }));
+    }
+    if (faded) {
+      b.push(D.T(420, y + 62, op, 33, { weight: 700, fill: D.FAINT }));
+      b.push(D.path(D.wline(R, 410, y + 55, 520, y + 55, 1.5), { stroke: D.FAINT, sw: 5 }));
+    } else {
+      b.push(D.T(420, y + 62, op, 33, { weight: 700 }));
+    }
+    if (note) {
+      b.push(D.T(560, y + 62, note, 27, { fill: mark === 'cross' ? D.FAILURE : D.STATE, weight: 700 }));
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 920, '重放不是第二次扣款；', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, '失败的调用不留痕迹。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'A replay is not a second debit.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, 'A failed call leaves no trace.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四次调用的账本' : 'Ledger of the four calls';
+  const desc = zh
+    ? 'a 扣款成功，重放不收第二次，冲突的 8 被拒绝，b 从未写进去。'
+    : 'Call a debits once, its replay charges nothing, the conflicting 8 is refused, b is never written.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

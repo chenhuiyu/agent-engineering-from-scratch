@@ -7,7 +7,6 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "39-sql-transactions",
   "43-memory-lineage",
   "46-grouped-eval-splits",
   "48-gae",

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-lost-update — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 39-lost-update: two writers, one lost update; then one lock, serialized.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-lost-update:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+  if (zh) {
+    b.push(D.T(70, 78, '先读后写，锁外就是竞态。', 30));
+    b.push(D.T(70, 138, '两个人同时读到 10。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Read-then-write outside a lock is a race.', 30));
+    b.push(D.T(70, 138, 'Two writers both read 10.', 44, { weight: 700, fatten: true }));
+  }
+  // --- Top panel: no lock, lost update.
+  b.push(D.T(70, 218, zh ? '没有锁：丢失更新' : 'No lock: lost update', 30, { weight: 700, fill: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 70, 235, 140, 130, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(140, 322, '10', 56, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.T(70, 405, zh ? '墙' : 'the wall', 24, { fill: D.MUTED }));
+  b.push(D.stick(R, 300, 300, 38, { expr: 'surprised' }));
+  b.push(D.T(300, 420, 'A', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.stick(R, 440, 300, 38, { expr: 'surprised' }));
+  b.push(D.T(440, 420, 'B', 30, { weight: 700, anchor: 'middle' }));
+  // Both write "3" on top of each other.
+  b.push(D.T(560, 340, '3', 64, { weight: 700, fatten: true }));
+  b.push(D.T(592, 352, '3', 64, { weight: 700, fill: D.FAILURE, fatten: true }));
+  b.push(D.T(560, 405, zh ? '都写下 3' : 'both write 3', 24, { fill: D.MUTED }));
+  // 7 coins falling into a crack.
+  for (let i = 0; i < 7; i++) {
+    const cx = 700 + i * 18, cy = 250 + i * 22;
+    b.push(`<circle cx="${cx}" cy="${cy}" r="11" fill="#FFF0D6" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  b.push(D.path(D.wline(R, 700, 420, 760, 380, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 760, 380, 800, 420, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 800, 420, 840, 390, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(770, 470, zh ? '丢失更新' : 'lost update', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // --- Bottom panel: one lock, serialized.
+  b.push(D.T(70, 560, zh ? '一把锁：排队写' : 'One lock: writers queue', 30, { weight: 700, fill: D.SUCCESS }));
+  // Padlock.
+  b.push(D.path('M 130 640 Q 130 590 175 590 Q 220 590 220 640', { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wrect(R, 115, 640, 120, 95, 14, 2.5), { stroke: D.INK, sw: 9, fill: '#E1F4E6' }));
+  b.push(`<circle cx="175" cy="680" r="10" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 175, 690, 175, 712, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(175, 790, zh ? '锁' : 'lock', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.stick(R, 360, 660, 38, { expr: 'calm' }));
+  b.push(D.T(360, 780, 'A', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(360, 580, zh ? 'A 先走' : 'A goes first', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.stick(R, 520, 660, 38, { expr: 'calm' }));
+  b.push(D.T(520, 780, 'B', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(520, 580, zh ? 'B 排队' : 'B waits', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 560, 700, 640, 700, { color: D.INK }));
+  b.push(D.path(D.wrect(R, 650, 650, 130, 110, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(715, 722, '3', 56, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.T(715, 800, zh ? 'B 看到 3，停下' : 'B sees 3, stops', 24, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '检查必须发生在写的地方——数据库里，锁里面。', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 952, '否则它什么都没检查。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'The check must happen where the write happens —', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 952, 'inside the database, inside the lock.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '丢失更新与一把锁' : 'Lost update, then one lock';
+  const desc = zh
+    ? '两人同时读 10、都写 3，一次扣款丢了；排队之后，B 看到 3 就停下。'
+    : 'Both read 10 and both write 3, losing one debit; queued behind a lock, B sees 3 and stops.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
