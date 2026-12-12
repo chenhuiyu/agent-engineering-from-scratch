@@ -44,6 +44,9 @@ Notice the first two definitions. Retrieval and generation are separate jobs, an
 - Generation can fail while retrieval is perfect. The retriever returns the exact paragraph that says "30 days", and the model still writes "60 days", because it misread the passage or fell back on what it memorized during training.
 - Both can fail at once, which is the common case in practice, and the only way to tell which one failed is to look at the retrieved evidence separately from the final answer.
 
+![Two failure cards and one grounded answer: retrieval fails with only the shipping policy found, generation fails by writing 60 days despite finding 30 days, and the grounded answer says 30 days with source A](../../docs/diagrams/textbook/09-evidence.svg)
+**Figure 9.1.** Same question, two different failures. Retrieval fails when only the shipping paragraph is found — the honest answer is to abstain. Generation fails when the retriever found "30 days" and the model still writes "60 days". The grounded answer cites its source.
+
 > **Common mistake.** Judging a RAG system by whether its final answers look right. A right-looking answer can be right for the wrong reason — the model guessed from memory while the retriever failed silently. Judge retrieval and generation separately, or you will fix the wrong half of the system.
 
 One more distinction, because it prevents a confusion that shows up in every later chapter: retrieval proposes evidence; it does not prove entailment. A document can be highly similar to a question and still say the opposite of what the question needs. "Refund allowed" and "Refund not allowed" share almost every word. Similarity is a ranking signal, not a logical guarantee.
@@ -52,8 +55,8 @@ One more distinction, because it prevents a confusion that shows up in every lat
 
 Let us watch a single question go through the whole pipeline. A customer asks: "How long is the return window?" The system is allowed to retrieve at most two documents. Here is the whole run:
 
-![All-evidence fraction](../../docs/diagrams/textbook/09-concept.svg)
-**Figure 9.1.** Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.
+![RAG pipeline in three steps: retrieve the top two documents, pack source spans with their IDs, and verify each claim against the spans](../../docs/diagrams/textbook/09-concept.svg)
+**Figure 9.2.** Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.
 
 Walk through it slowly, because every later section refers back to this pipeline.
 
@@ -97,7 +100,8 @@ $$\cos(q, d) = \frac{q \cdot d}{\|q\| \|d\|}$$
 
 where q is the query vector, d is the document vector, $q \cdot d$ is their dot product, and $\|q\|$ and $\|d\|$ are their lengths. Work it out: $\|q\| = 1$, $\|a\| = \sqrt{2}$, $\|b\| = \sqrt{8}$, $\|c\| = 1$. So $\cos(q, a) = 1 / \sqrt{2} \approx 0.707$, $\cos(q, b) = 2 / \sqrt{8} \approx 0.707$, and $\cos(q, c) = 0 / 1 = 0$. By cosine, a and b tie — identical direction gives identical cosine, whatever the length — and c scores zero, because it is perpendicular to the query.
 
-[FIGURE NEEDED: a hand-drawn doodle — four thick black arrows from one dot: q pointing right, a and b pointing up-right with b twice as long as a, c pointing straight up; a big bold label reads "same direction, same cosine" and the numbers 0.707, 0.707 and 0 are in bright blue.]
+![Four arrows from one dot: q pointing right, a and b pointing up-right with b twice as long as a, c pointing straight up; cosine values 0.707, 0.707, and 0](../../docs/diagrams/textbook/09-cosine.svg)
+**Figure 9.3.** Four vectors from one origin: q points right, a and b point up-right with b twice as long as a, and c points straight up. Cosine is 0.707 for both a and b and 0 for c — cosine measures direction, not length.
 
 That difference is the whole point. The dot product confuses "pointing the same way" with "being long". Cosine separates them: it measures direction only, and ignores magnitude entirely. Which one you want depends on what your embedding model was trained to mean. Some models are trained so that the dot product is the right score; others are trained so that cosine is. There is no universally best metric — the metric is part of the contract with the embedding model, and using the wrong one silently degrades ranking.
 
@@ -214,11 +218,11 @@ Second, raising k from 1 to 2 without the rewrite helps nothing at all. Both num
 
 Third, the fourth query — "return and reimbursement" — is the one that exposes k = 1 as structurally insufficient. It needs two facts, from two different documents. With k = 1, no retriever in the world can cover both, whatever its ranking. The coverage of 0.75 at rewrite, k = 1 is exactly three of four queries covered, and the uncovered one is the two-fact query. Only k = 2 with the rewrite reaches 1.0. The lesson generalizes: the k you choose must be at least as large as the number of distinct facts your hardest question needs, and that number is a property of the questions, not of the retriever.
 
-![All-evidence fraction](../../docs/diagrams/textbook/09-worked.svg)
-**Figure 9.2.** A handcrafted alias maps reimbursement to refund; it is not a trained embedding. The alias fixes exactly the query it was written for.
+![One synonym fixes one query: without the rewrite, reimbursement matches nothing and the retriever returns document a; rewriting it to refund retrieves document c](../../docs/diagrams/textbook/09-worked.svg)
+**Figure 9.4.** A handcrafted alias maps reimbursement to refund; it is not a trained embedding. The alias fixes exactly the query it was written for.
 
-![All-evidence fraction](../../docs/diagrams/textbook/09-quantitative.svg)
-**Figure 9.3.** Four synthetic queries; one requires two sources, so k = 1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k = 1, and 1.0 with the rewrite at k = 2.
+![Bar chart of all-evidence coverage for four synthetic queries: 0.5 with no rewrite, 0.75 with the rewrite at k=1, and 1.0 with the rewrite at k=2](../../docs/diagrams/textbook/09-quantitative.svg)
+**Figure 9.5.** Four synthetic queries; one requires two sources, so k = 1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k = 1, and 1.0 with the rewrite at k = 2.
 
 > **Key idea.** A synonym rewrite is a handcrafted patch, not a learned retriever. It works on the four queries it was written for and says nothing about the fifth query, which will use a synonym nobody wrote down. The real fix is a dense retriever that learns relatedness from data — and the real danger is tuning the patch on the same questions you use to evaluate it. Never tune synonyms, thresholds, or weights on the test questions.
 

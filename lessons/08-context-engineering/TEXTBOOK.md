@@ -41,6 +41,9 @@ One more distinction, because it prevents a common confusion later: **relevance 
 
 Let us pack one context window by hand. The total window is 16 abstract units. Four units are required: the system instructions and the current task. Two units are reserved for output: the model's answer has to go somewhere. That leaves an input budget for optional evidence of $B = 16 - 4 - 2 = 10$, where $B$ is the budget available for optional items, 16 is the total window, 4 is the mandatory input, and 2 is the output reserve. The subtraction happens first, before any optional item is considered. That ordering is the whole discipline of this chapter in miniature: mandatory first, reserve second, ranking last.
 
+![A 16-unit context window split into 4 units of instructions, 10 of evidence, and 2 reserved for output; instructions first, output reserve second, evidence last](../../docs/diagrams/textbook/08-budget.svg)
+**Figure 8.2.** A 16-unit window: 4 units of mandatory instructions, 10 for evidence, 2 reserved for the answer. Instructions go in first, the output reserve second, and evidence last — whatever fits in the 10 that remain.
+
 Three optional items compete for those 10 units. Item A costs 6 and has utility 12. Item B costs 5 and has utility 9. Item C costs 5 and has utility 9. Costs and utilities are teaching numbers, invented to make the arithmetic visible — not measurements of how much a real model would improve.
 
 A value-per-cost greedy rule picks A first. Its ratio is $12/6 = 2$, where 12 is item A's utility and 6 is its cost, against $9/5 = 1.8$ for B and C, where 9 is the utility and 5 is the cost of each. Four units remain after A, and neither B nor C fits in 4, so the greedy packing is just A, with total utility 12 and 4 units wasted.
@@ -127,7 +130,7 @@ $$D[i, b] = \max(D[i-1, b], v_i + D[i-1, b - c_i])$$
 where $D[i-1, b]$ is the best utility without item $i$, $v_i$ is the utility of item $i$, $c_i$ is the cost of item $i$, and $D[i-1, b - c_i]$ is the best utility with the remaining capacity after taking item $i$. The first term skips item $i$; the second takes it, when it fits. The base case is $D[0, b] = 0$ for every capacity $b$, because with no items the best utility is zero. Every entry depends only on the previous row, which is why the one-dimensional implementation in [research.py](research.py) works — and why the direction of its inner loop matters.
 
 ![Teaching utility](../../docs/diagrams/textbook/08-worked.svg)
-**Figure 8.2.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
+**Figure 8.3.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
 
 Here is the full table for the Section 3 example, with items A $(6, 12)$, B $(5, 9)$, and C $(5, 9)$, where each pair is (cost, utility). Read it row by row: each row adds one item to the choice set, and each column is a capacity.
 
@@ -160,7 +163,7 @@ Each random instance has 12 items with costs drawn uniformly from 1 to 10 and ut
 Read those numbers carefully. A mean gap of 1.09 utility points on instances where typical total utility is in the thirties or forties is small — greedy is usually close. But 30 out of 100 instances are nonoptimal, which is not rare at all: nearly one time in three, the fast rule leaves utility on the table. The two numbers together are the honest summary: **greedy is usually nearly right and frequently not exactly right.** Whether that matters depends on what the utility points buy. If the missing item is a redundant paraphrase, nothing is lost. If it is the order date that determines return eligibility, the answer is wrong.
 
 ![Teaching utility](../../docs/diagrams/textbook/08-quantitative.svg)
-**Figure 8.3.** Artificial utility under an identical budget, not model answer accuracy.
+**Figure 8.4.** Artificial utility under an identical budget, not model answer accuracy.
 
 Three cautions before you generalize from this table. First, the utilities are invented numbers, not measured answer accuracy. A gap of 1.09 in teaching utility says nothing about how much a real model's answers would improve. The experiment measures the packing rule, not the model. Second, the instances are small — 12 items, budget 20 — because the exact solver needs to run on every one. Real context windows have hundreds of candidate items, where the exact solver is impractical and the greedy gap is unknown. Third, the random items are independent, with utilities drawn separately from costs. Real evidence has dependencies and diminishing returns, which change the problem entirely — and that is Section 7.
 
