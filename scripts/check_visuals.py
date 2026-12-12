@@ -1,8 +1,9 @@
 """Check migrated figures, not the legacy backlog.
 
-Visual standard v2.0 (hand-drawn doodle style): SVG viewBox width 900,
+Visual standard v4.0 (cute flat characters style): SVG viewBox width 1200,
 height up to 1300; allowed elements path/circle/ellipse/rect/line/text;
-palette is the semantic set plus doodle ink/panel/steel.
+palette is the cute set plus the semantic series colors. One flat <g> with
+primitive children only: no nested <g>, no <polygon> (use path), no gradients.
 """
 from pathlib import Path
 import importlib.util
@@ -51,14 +52,16 @@ chart("57-speculative-sampling",[row["expected_accept"] for row in r["rows"]])
 palette = {"#F2EAFE","#7043B8","#E5F0FE","#245FBB","#DDF5F1","#087C78",
            "#E1F4E6","#177245","#FCE9EB","#B4233A","#FFF0D6","#9A5707",
            "#18283D","#536579","#8292A6","#DDE4EC","#FFFFFF","none",
-           "#111111","#DCE9FF","#6E8FB8","#8A94A6"}  # v2.0 doodle: ink, panel, steel, faint
+           "#111111","#DCE9FF","#6E8FB8","#8A94A6",
+           "#2E2E2E","#FFD66B","#A8D8EA","#FF9E9E","#6FA8DC","#FFFDF5",
+           "#F7FBFF","#F7FCF7","#DBEAFE","#93C5FD","#60A5FA"}  # v4.0 cute: blob characters, macaron fills, flat icons
 
 def inspect(p, zh):
     root = ET.parse(p).getroot()
     assert root.tag == NS+"svg" and root.get("role") == "img", p
     assert root.find(NS+"title").text and root.find(NS+"desc").text, p
     _, _, w, h = map(float, root.get("viewBox").split())
-    assert w == 900 and 0 < h <= 1300, p  # v2.0 doodle: portrait figures run tall
+    assert w == 1200 and 0 < h <= 1300, p  # v4.0 cute: landscape figures, sample is 1200x900
     group = root.find(NS+"g")
     assert group is not None, p
     if zh:
@@ -93,7 +96,7 @@ def inspect(p, zh):
             x,y,rx,ry = (float(node.get(k)) for k in ("cx","cy","rx","ry"))
             points.extend([(x-rx,y-ry),(x+rx,y+ry)])
         elif name == "path":
-            # v2.0 doodle: wobbly strokes are paths. Approximate bounds from
+            # v4.0 cute: clean flat strokes are paths. Approximate bounds from
             # the numbers in d, paired as (x, y); Q control points are
             # included, which only widens the box (conservative).
             nums = [float(v) for v in re.findall(r"-?\d+\.?\d*", node.get("d") or "")]
@@ -105,7 +108,7 @@ def inspect(p, zh):
     assert points and all(0<=x<=w and 0<=y<=h for x,y in points),p
     xs,ys=zip(*points)
     outer=1-(max(xs)-min(xs))*(max(ys)-min(ys))/(w*h)
-    assert outer<=.30, (p,"estimated outer whitespace",round(outer,3))  # v2.0 doodle: whitespace-heavy by design; 20% was too tight for left-aligned lists
+    assert outer<=.30, (p,"estimated outer whitespace",round(outer,3))  # v4.0 cute: whitespace-heavy by design; 20% was too tight for left-aligned lists
     return (w,h)
 
 # Chapters whose TEXTBOOK.md exists but whose figures are still pending live in
