@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1160" role="img" aria-labelledby="title desc"><title id="title">先减法，再排序</title><desc id="desc">可选证据排序前，先减去必选输入和输出预留。</desc><rect width="900" height="1160" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一只行李箱，决定模型能看到什么。</text><text x="70" y="150" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">先做减法，再排序。</text><text x="70" y="268" font-size="27" font-weight="400" fill="#536579">总窗口：16 格</text><path d="M 82.0 280.5 L 248.0 281.2 Q 260.0 280.0 260.0 292.0 L 260.4 358.0 Q 260.0 370.0 248.0 370.0 L 82.0 368.3 Q 70.0 370.0 70.0 358.0 L 70.3 292.0 Q 70.0 280.0 82.0 280.0 Z" fill="#FFF0D6" stroke="#111111" stroke-width="8"/><path d="M 272.0 281.6 L 723.0 278.2 Q 735.0 280.0 735.0 292.0 L 733.9 358.0 Q 735.0 370.0 723.0 370.0 L 272.0 371.0 Q 260.0 370.0 260.0 358.0 L 258.5 292.0 Q 260.0 280.0 272.0 280.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="8"/><path d="M 747.0 281.6 L 818.0 281.6 Q 830.0 280.0 830.0 292.0 L 828.7 358.0 Q 830.0 370.0 818.0 370.0 L 747.0 371.9 Q 735.0 370.0 735.0 358.0 L 735.4 292.0 Q 735.0 280.0 747.0 280.0 Z" fill="#FFF0D6" stroke="#111111" stroke-width="8"/><text x="165" y="340" font-size="44" font-weight="700" fill="#9A5707" text-anchor="middle">4</text><text x="497" y="340" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">10</text><text x="782" y="340" font-size="44" font-weight="700" fill="#9A5707" text-anchor="middle">2</text><text x="165" y="428" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">必选</text><text x="497" y="428" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">可选预算</text><text x="782" y="428" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">输出</text><text x="70" y="540" font-size="40" font-weight="700" fill="#111111">B = 16 − 4 − 2 = </text><text x="395" y="540" font-size="40" font-weight="700" fill="#9A5707">10</text><path d="M161.8 675.0 L154.9 695.2 L141.8 712.7 L120.0 719.1 L98.9 711.6 L83.0 696.4 L79.3 675.0 L81.7 652.9 L99.5 639.5 L120.0 632.7 L140.0 640.3 L154.7 655.0 Z" fill="none" stroke="#9A5707" stroke-width="8"/><text x="120" y="687" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">1</text><text x="200" y="668" font-size="33" font-weight="700" fill="#9A5707">先留位置</text><text x="200" y="712" font-size="27" font-weight="400" fill="#111111">必选 4 + 输出 2，先扣</text><path d="M162.1 805.0 L157.5 826.6 L142.1 843.3 L120.0 848.4 L100.1 839.5 L82.5 826.6 L79.3 805.0 L81.5 782.8 L97.8 766.6 L120.0 764.0 L139.9 770.5 L156.2 784.1 Z" fill="none" stroke="#087C78" stroke-width="8"/><text x="120" y="817" font-size="34" font-weight="700" fill="#087C78" text-anchor="middle">2</text><text x="200" y="798" font-size="33" font-weight="700" fill="#087C78">给候选排序</text><text x="200" y="842" font-size="27" font-weight="400" fill="#111111">按单位成本效用排 A、B、C</text><path d="M161.1 935.0 L158.1 957.0 L141.5 972.3 L120.0 978.9 L98.6 972.1 L82.0 957.0 L78.9 935.0 L83.2 913.8 L98.3 897.5 L120.0 895.3 L139.9 900.5 L157.5 913.4 Z" fill="none" stroke="#245FBB" stroke-width="8"/><text x="120" y="947" font-size="34" font-weight="700" fill="#245FBB" text-anchor="middle">3</text><text x="200" y="928" font-size="33" font-weight="700" fill="#245FBB">预算内打包</text><text x="200" y="972" font-size="27" font-weight="400" fill="#111111">只装 10 以内能放下的</text><text x="70" y="1090" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">预算是减法，不是愿望。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" role="img" aria-labelledby="title desc">
+<title id="title">Budget before ranking</title>
+<desc id="desc">Subtract mandatory input and output reserve before ranking optional evidence.</desc>
+<rect width="1200" height="1020" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">一只行李箱，决定模型能看到什么。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">先做减法，再排序。</text>
+<text x="70" y="210" font-size="24" fill="#536579">总窗口：16 格</text>
+<rect x="70" y="240" width="265" height="90" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<text x="202.5" y="295" font-size="30" font-weight="700" fill="#7043B8" text-anchor="middle">4</text>
+<rect x="335" y="240" width="662" height="90" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<text x="666" y="295" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">10</text>
+<rect x="997" y="240" width="133" height="90" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<text x="1063.5" y="295" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">2</text>
+<text x="202.5" y="375" font-size="24" fill="#111111" text-anchor="middle">必选</text>
+<text x="666" y="375" font-size="24" fill="#111111" text-anchor="middle">可选预算</text>
+<text x="1063.5" y="375" font-size="24" fill="#111111" text-anchor="middle">输出</text>
+<text x="70" y="450" font-size="34" font-weight="700" fill="#111111">B = 16 − 4 − 2 = </text>
+<text x="410" y="455" font-size="46" font-weight="700" fill="#7043B8">10</text>
+<circle cx="110" cy="560" r="22" fill="#7043B8"/>
+<text x="110" y="568.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="160" y="552" font-size="28" font-weight="700" fill="#111111">先留位置</text>
+<text x="160" y="592" font-size="24" fill="#111111">必选 4 + 输出 2，先扣</text>
+<line x1="70" y1="620" x2="1130" y2="620" stroke="#DDE4EC" stroke-width="3"/>
+<circle cx="110" cy="680" r="22" fill="#245FBB"/>
+<text x="110" y="688.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="160" y="672" font-size="28" font-weight="700" fill="#111111">给候选排序</text>
+<text x="160" y="712" font-size="24" fill="#111111">按单位成本效用排 A、B、C</text>
+<line x1="70" y1="740" x2="1130" y2="740" stroke="#DDE4EC" stroke-width="3"/>
+<circle cx="110" cy="800" r="22" fill="#087C78"/>
+<text x="110" y="808.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="160" y="792" font-size="28" font-weight="700" fill="#111111">预算内打包</text>
+<text x="160" y="832" font-size="24" fill="#111111">只装 10 以内能放下的</text>
+<rect x="70" y="890" width="1060" height="90" rx="20" fill="#DCE9FF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="946.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">预算是减法，不是愿望。</text>
+</g>
+</svg>
