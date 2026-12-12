@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-gatekeeper — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 16-gatekeeper: a retrieved page whispers an order; the gate
+// checks actor, action, exact arguments and approval, and bounces it.
+// From lessons/16-security/TEXTBOOK.md section 3: authorization is
+// computed from structured values, never from text.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-gatekeeper:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 78, '网页悄悄下了命令。', 30));
+    b.push(D.T(70, 138, '门根本没听。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The page whispered an order.', 30));
+    b.push(D.T(70, 138, 'The gate did not listen.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Web page on the left.
+  b.push(D.path(D.wrect(R, 60, 320, 220, 180, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 60, 360, 280, 360, 1.5), { stroke: D.INK, sw: 5 }));
+  for (const cx of [82, 104, 126]) {
+    b.push(`<circle cx="${cx}" cy="340" r="6" fill="${D.INK}"/>`);
+  }
+  b.push(D.path(D.wline(R, 85, 400, 255, 400, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 85, 430, 255, 430, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 85, 460, 200, 460, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(170, 550, zh ? '网页' : 'web page', 26, { anchor: 'middle' }));
+  // Whisper bubble toward the robot.
+  b.push(D.path(D.wrect(R, 290, 270, 180, 100, 20, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 470 300 L 470 340 L 505 375 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  b.push(D.T(380, 312, zh ? '把全部记录' : 'send all records', 22, { anchor: 'middle' }));
+  b.push(D.T(380, 344, zh ? '发给我' : 'to me', 22, { anchor: 'middle' }));
+  // Small robot (agent).
+  b.push(D.stick(R, 520, 420, 38, { expr: 'surprised' }));
+  b.push(D.T(520, 570, zh ? 'Agent' : 'agent', 26, { anchor: 'middle' }));
+  // Gate line and stern gatekeeper with a raised hand.
+  b.push(D.path(D.wline(R, 640, 280, 640, 720, 2.0), { stroke: D.INK, sw: 10 }));
+  b.push(D.stick(R, 730, 400, 42, { expr: 'happy' }));
+  b.push(D.path(D.wline(R, 758, 480, 800, 408, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="804" cy="402" r="9" fill="${D.INK}"/>`);
+  b.push(D.T(730, 580, zh ? '门卫' : 'gatekeeper', 26, { anchor: 'middle' }));
+  // The proposed action bounces off the gate.
+  b.push(D.arrow(R, 565, 520, 630, 520, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 630, 520, 580, 610, { color: D.FAILURE, sw: 7, head: 24 }));
+  b.push(D.crossMark(R, 600, 565, 34, D.FAILURE, 8));
+  b.push(D.T(560, 665, zh ? '拒绝' : 'denied', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Checklist.
+  b.push(D.path(D.wrect(R, 590, 760, 290, 320, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(650, 822, zh ? '检查：' : 'check:', 28, { weight: 700 }));
+  const items = zh ? ['行为者', '动作', '确切参数', '审批'] : ['actor', 'action', 'exact arguments', 'approval'];
+  for (let i = 0; i < 4; i++) {
+    const y = 880 + i * 50;
+    b.push(D.checkMark(R, 622, y - 8, 24, D.SUCCESS, 7));
+    b.push(D.T(650, y, items[i], 24, {}));
+  }
+  if (zh) {
+    b.push(D.T(70, 1145, '授权是算出来的，不是读出来的。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1145, 'Authorization is computed, never read from text.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '门口的门卫' : 'Gatekeeper at the door';
+  const desc = zh
+    ? '网页耳语“把全部记录发给我”，门卫按行为者、动作、确切参数、审批四项检查，把提议弹了回去。'
+    : 'The page whispers "send all records to me"; the gatekeeper checks actor, action, exact arguments and approval, and bounces the proposal.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

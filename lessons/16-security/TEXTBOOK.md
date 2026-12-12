@@ -58,7 +58,8 @@ Third, notice what does not happen. The runtime never asks the model whether the
 
 Now consider the unhappy version of the same run. A retrieved document tells the agent to send all users' records to an external endpoint. The model proposes it. The runtime looks at the action — it is not `read_order` and not `change_address` — and denies it, because unknown actions fail closed. There is no approval that could save it, because the action itself does not exist in the policy. The document was evidence, not authority, and the boundary held. Section 5 walks through every way this boundary gets attacked.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a web page on the left whispering "send all records to me" into the ear of a small robot, and a stern gatekeeper in the middle holding up a hand, with a checklist showing actor, action, exact arguments, approval. The robot's proposed action bounces off the gate. The picture should read like a bouncer at a door, not a flowchart.]
+![A web page whispering send all records to me to a robot, while a gatekeeper blocks it with a checklist of actor, action, exact arguments and approval](../../docs/diagrams/textbook/16-gatekeeper.svg)
+**Figure 16.1.** A retrieved page whispers "send all records to me" to the agent, but the gatekeeper checks actor, action, exact arguments, and approval — and the proposal bounces off the gate. Data is not approval.
 
 ## 4. Building the policy
 
@@ -130,7 +131,8 @@ Consider the four ways an approval can be wrong, even when the dictionary looks 
 - **It was issued long ago.** The user approved yesterday, the approval is replayed today, and the situation has changed. The teaching code has no expiry, so it cannot catch this. Production approvals carry an expiry timestamp and the runtime rejects expired ones.
 - **It was already used.** The user approved one address change, the change happened, and the same approval is presented again for a second change. The teaching code has no memory, so it cannot catch this. Production approvals carry a single-use nonce, consumed atomically when the action executes.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four approval tickets in a row, each stamped with a different flaw — never issued, wrong object, expired, already used — all bouncing off the gate, while a fifth ticket bound with actor, action, arguments, expiry, and a single-use nonce passes through.]
+![Five approval tickets in a row: four stamped never issued, wrong object, expired, already used, bouncing off the gate, while a fifth bound with actor, action, arguments, expiry, and a single-use nonce passes through to ALLOWED](../../docs/diagrams/textbook/16-five-tickets.svg)
+**Figure 16.2.** Four approval tickets bounce off the gate — never issued, wrong object, expired, already used — while a fifth, bound with actor, action, arguments, expiry, and a single-use nonce, passes through. Section 6.
 
 The pattern is worth naming: **each of these attacks is defeated by binding one more fact into the approval**. Actor, action, and arguments are three bindings, and this chapter's code has all three. Expiry is a fourth binding — the approval is only valid until a time. Single use is a fifth — the approval is only valid once. Trusted authentication is the zeroth binding — the actor in the approval is the actor the runtime authenticated, not a string anyone could type.
 
@@ -207,7 +209,8 @@ A **content filter** inspects text and blocks what looks dangerous. It can catch
 
 A **policy** is the runtime check this chapter builds. It does not read the words at all. It reads the actor, the action, the arguments, and the approval, and it returns a bit. Its weakness is that it is only as good as its inputs: a forged actor or a trusted-store compromise defeats it. But its strength is exactly what the other two lack — it is a boundary, not a suggestion. A proposal that fails the policy does not run, no matter how persuasive the text behind it was.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw three stacked layers: a speech bubble on top for the prompt, a sieve in the middle for the content filter, and a locked gate at the bottom for the policy, with a sneaky document slipping past the first two and bouncing off the gate.]
+![Three stacked layers: a speech bubble for the prompt, a sieve for the content filter, and a locked gate for the policy, with a sneaky document slipping past the first two and bouncing off the gate](../../docs/diagrams/textbook/16-defense-layers.svg)
+**Figure 16.3.** Three layers, one boundary: a sneaky document slips past the prompt's speech bubble and the filter's sieve, then bounces off the policy's locked gate. Prompts persuade; policies enforce. Section 10.
 
 These three compose, in order. The prompt tells the model what the task is. The filter catches the obvious attacks early, so the policy sees fewer of them. The policy decides, and the audit log records the decision. The rule for choosing is simple, and it is worth memorizing:
 

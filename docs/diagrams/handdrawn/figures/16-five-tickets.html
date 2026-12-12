@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-five-tickets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 16-five-tickets: four flawed approval tickets bounce off the gate,
+// one fully bound ticket passes. From lessons/16-security/TEXTBOOK.md
+// section 6: never issued, issued for something else (wrong object),
+// issued long ago (expired), already used; the good ticket binds actor,
+// action, arguments, expiry, and a single-use nonce.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-five-tickets:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '四张假票被弹回，一张真票通过。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Four fakes bounce. One ticket passes.', 38, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const tickets = zh ? [
+    { x: 20, flaw: '从未签发', good: false },
+    { x: 192, flaw: '批错对象', good: false },
+    { x: 364, flaw: '已过期', good: false },
+    { x: 536, flaw: '已用过', good: false },
+    { x: 708, flaw: '全部绑牢', good: true },
+  ] : [
+    { x: 20, flaw: 'NEVER ISSUED', good: false },
+    { x: 192, flaw: 'WRONG OBJECT', good: false },
+    { x: 364, flaw: 'EXPIRED', good: false },
+    { x: 536, flaw: 'ALREADY USED', good: false },
+    { x: 708, flaw: 'FULLY BOUND', good: true },
+  ];
+  for (const t of tickets) {
+    const cx = t.x + 80;
+    b.push(D.path(D.wrect(R, t.x, 250, 160, 200, 12, 2.0), {
+      fill: '#FFFFFF', stroke: t.good ? D.SUCCESS : D.INK, sw: 7,
+    }));
+    b.push(D.T(cx, 292, zh ? '审批票' : 'APPROVAL', 20, { weight: 700, anchor: 'middle' }));
+    if (t.good) {
+      b.push(D.checkMark(R, cx, 355, 36, D.SUCCESS, 9));
+    } else {
+      b.push(D.crossMark(R, cx, 355, 36, D.FAILURE, 9));
+    }
+    b.push(D.T(cx, 425, t.flaw, t.good ? 20 : 19, { weight: 700, fill: t.good ? D.SUCCESS : D.FAILURE, anchor: 'middle' }));
+  }
+  b.push(D.T(788, 490, zh ? '行为者 · 动作 · 参数' : 'actor · action · args', 18, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(788, 516, zh ? '有效期 · 一次性随机数' : 'expiry · nonce', 18, { fill: D.MUTED, anchor: 'middle' }));
+  // Gate: a wall covering the first four tickets, open at the fifth.
+  b.push(D.path(D.wrect(R, 20, 600, 660, 44, 10, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(350, 632, 'GATE', 26, { weight: 700, anchor: 'middle' }));
+  for (const cx of [100, 272, 444, 616]) {
+    b.push(D.arrow(R, cx, 455, cx, 595, { color: D.FAILURE, sw: 7, head: 22 }));
+    b.push(D.crossMark(R, cx, 565, 26, D.FAILURE, 8));
+  }
+  b.push(D.arrow(R, 788, 530, 788, 720, { color: D.SUCCESS, sw: 7, head: 22 }));
+  b.push(D.path(D.wrect(R, 688, 730, 200, 90, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(788, 788, zh ? '通过 ✓' : 'ALLOWED ✓', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(350, 700, zh ? '弹回——拒绝' : 'bounced — denied', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 960, '多绑一个事实，并在门口查验。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, 'Bind one more fact — check it at the gate.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '五张审批票' : 'Five approval tickets';
+  const desc = zh
+    ? '四张审批票各带一个毛病——从未签发、批错对象、已过期、已用过——全被门弹回；第五张绑着行为者、动作、参数、有效期和一次性随机数，通过了门。'
+    : 'Four approval tickets each carry a flaw — never issued, wrong object, expired, already used — and all bounce off the gate, while a fifth ticket bound with actor, action, arguments, expiry, and a single-use nonce passes through.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

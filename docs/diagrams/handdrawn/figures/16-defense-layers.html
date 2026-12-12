@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-defense-layers — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 16-defense-layers: three stacked layers — prompt (speech bubble),
+// content filter (sieve), policy (locked gate). From
+// lessons/16-security/TEXTBOOK.md section 10: a sneaky document slips past
+// the first two layers and bounces off the gate. The document travels down
+// an open corridor on the right; the policy layer spans the full width.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-defense-layers:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1030;
+  if (zh) {
+    b.push(D.T(70, 78, '三层防线，一道门。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '一份狡猾的文档溜过了前两层。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'Three layers. One gate.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'A sneaky document slips past the first two.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const rows = zh ? [
+    { y: 250, name: '提示词', note: '能被说服', icon: 'bubble' },
+    { y: 410, name: '过滤器', note: '换个说法就漏网', icon: 'sieve' },
+    { y: 570, name: '策略', note: '查行为者 · 动作 · 参数 · 审批', icon: 'gate' },
+  ] : [
+    { y: 250, name: 'PROMPT', note: 'can be persuaded', icon: 'bubble' },
+    { y: 410, name: 'FILTER', note: 'paraphrase slips through', icon: 'sieve' },
+    { y: 570, name: 'POLICY', note: 'checks actor · action · args · approval', icon: 'gate' },
+  ];
+  for (const r of rows) {
+    const wide = r.icon === 'gate';
+    const w = wide ? 780 : 600;
+    b.push(D.path(D.wrect(R, 60, r.y, w, 120, 12, 2.0), {
+      fill: wide ? '#E1F4E6' : '#DCE9FF', stroke: wide ? D.SUCCESS : D.INK, sw: 7,
+    }));
+    b.push(D.T(90, r.y + 52, r.name, 30, { weight: 700, fill: wide ? D.SUCCESS : D.INK }));
+    b.push(D.T(90, r.y + 92, r.note, 22, { fill: wide ? D.SUCCESS : D.MUTED }));
+    if (r.icon === 'bubble') {
+      b.push(D.path(D.wrect(R, 430, r.y + 28, 180, 56, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+      b.push(D.path('M 460 ' + (r.y + 84) + ' L 500 ' + (r.y + 84) + ' L 478 ' + (r.y + 108) + ' Z', { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+      b.push(D.T(520, r.y + 64, zh ? '别发出去！' : 'do not send!', 22, { weight: 700, anchor: 'middle' }));
+    } else if (r.icon === 'sieve') {
+      for (const hx of [450, 510, 570]) {
+        b.push(`<circle cx="${hx}" cy="${r.y + 60}" r="16" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+      }
+      b.push(D.T(450, r.y + 100, zh ? '筛子' : 'sieve', 20, { fill: D.MUTED, anchor: 'middle' }));
+    } else {
+      b.push(D.path(D.wrect(R, 540, r.y + 28, 110, 64, 8, 2.0), { fill: '#FFFFFF', stroke: D.SUCCESS, sw: 7 }));
+      b.push(D.path(D.wcircle(R, 595, r.y + 46, 16, 2.0), { fill: 'none', stroke: D.SUCCESS, sw: 6 }));
+      b.push(D.T(595, r.y + 78, zh ? '上锁' : 'locked', 18, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    }
+  }
+  // The sneaky document travels down the corridor on the right.
+  b.push(D.path(D.wrect(R, 690, 180, 130, 55, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(755, 216, zh ? '狡猾文档' : 'sneaky doc', 20, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 755, 240, 755, 400, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 755, 400, 755, 560, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.crossMark(R, 755, 620, 32, D.FAILURE, 9));
+  b.push(D.arrow(R, 700, 665, 580, 790, { color: D.FAILURE, sw: 7, head: 22 }));
+  b.push(D.T(430, 810, zh ? '撞上门，弹回' : 'bounces off the gate', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 960, '提示词只能劝说，策略才能执行。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 960, 'Prompts persuade; policies enforce.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三道防线' : 'Three layers of defense';
+  const desc = zh
+    ? '三层叠在一起：顶上是提示词的气泡，中间是过滤器的筛子，底下是策略的上锁的门；一份狡猾的文档溜过前两层，撞上门被弹回。'
+    : 'Three stacked layers: a speech bubble on top for the prompt, a sieve in the middle for the content filter, and a locked gate at the bottom for the policy; a sneaky document slips past the first two and bounces off the gate.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
