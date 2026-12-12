@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>70-value-iteration-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 70-value-iteration-1 — generated from docs/diagrams/mermaid/70-value-iteration-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Transition model", "label_zh": "Transition model"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Expected action values", "label_zh": "Expected action values"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Bellman max", "label_zh": "Bellman max"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Repeated update", "label_zh": "Repeated update"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "70-value-iteration-1", "title": {"en": "MDP value iteration and Bellman optimality"}, "desc": {"en": "Flowchart: Transition model to Repeated update (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('70-value-iteration-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
