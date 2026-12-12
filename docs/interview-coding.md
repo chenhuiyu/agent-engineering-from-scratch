@@ -6,33 +6,56 @@
 
 ## A. Coding
 
-![Coding drills map: 20 questions by theme](diagrams/mermaid/interview-coding-1.svg)
+![Coding drills map: correctness under failure (6 questions)](diagrams/mermaid/interview-coding-map-correctness.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
 ```
 flowchart TD
-    A["Coding drills: 20 questions"] --> B["Correctness under failure"]
-    A --> C["Retrieval and ranking"]
-    A --> D["Agent runtime"]
-    A --> E["Evaluation and observability"]
-    B --> B1["Q1 cursor pagination"]
+    B["Correctness under failure"] --> B1["Q1 cursor pagination"]
     B --> B2["Q2 HTTP timeout on a write"]
     B --> B3["Q9 exactly-once"]
     B --> B4["Q15 retry policy"]
     B --> B5["Q16 idempotent tools"]
     B --> B6["Q8 checkpoints"]
-    C --> C1["Q5 RRF rank fusion"]
+```
+</details>
+
+![Coding drills map: retrieval and ranking (3 questions)](diagrams/mermaid/interview-coding-map-retrieval.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    C["Retrieval and ranking"] --> C1["Q5 RRF rank fusion"]
     C --> C2["Q6 retrieval evaluation"]
     C --> C3["Q18 chunk size and BM25"]
-    D --> D1["Q4 stop the agent loop"]
+```
+</details>
+
+![Coding drills map: agent runtime (7 questions)](diagrams/mermaid/interview-coding-map-runtime.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    D["Agent runtime"] --> D1["Q4 stop the agent loop"]
     D --> D2["Q12 minimal agent loop"]
     D --> D3["Q13 MCP client over JSON-RPC"]
     D --> D4["Q14 timeouts and concurrency"]
     D --> D5["Q20 streaming with tool calls"]
     D --> D6["Q19 compaction"]
     D --> D7["Q7 stale memory"]
-    E --> E1["Q11 stochastic agent evaluation"]
+```
+</details>
+
+![Coding drills map: evaluation and observability (4 questions)](diagrams/mermaid/interview-coding-map-eval.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    E["Evaluation and observability"] --> E1["Q11 stochastic agent evaluation"]
     E --> E2["Q17 tracing and context"]
     E --> E3["Q3 structured output vs authorization"]
     E --> E4["Q10 prompt injection"]

@@ -169,7 +169,13 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 60 questions with answer outlines, plus mock-interview plans. Start at the [landing page](docs/INTERVIEW.md).
 
-![Coding drills map: 20 questions by theme](docs/diagrams/mermaid/interview-coding-1.svg)
+![Coding drills map: correctness under failure (6 questions)](docs/diagrams/mermaid/interview-coding-map-correctness.svg)
+
+![Coding drills map: retrieval and ranking (3 questions)](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
+
+![Coding drills map: agent runtime (7 questions)](docs/diagrams/mermaid/interview-coding-map-runtime.svg)
+
+![Coding drills map: evaluation and observability (4 questions)](docs/diagrams/mermaid/interview-coding-map-eval.svg)
 
 | Part | What it covers |
 |---|---|

@@ -14,7 +14,13 @@ Coding: choose three labs for 60 minutes without solutions. Design: 45 minutes c
 ## Visual map
 
 
-![Coding questions grouped by theme — 20 questions.](diagrams/mermaid/interview-coding-1.svg)
+![Coding questions grouped by theme — correctness under failure (6 questions).](diagrams/mermaid/interview-coding-map-correctness.svg)
+
+![Coding questions grouped by theme — retrieval and ranking (3 questions).](diagrams/mermaid/interview-coding-map-retrieval.svg)
+
+![Coding questions grouped by theme — agent runtime (7 questions).](diagrams/mermaid/interview-coding-map-runtime.svg)
+
+![Coding questions grouped by theme — evaluation and observability (4 questions).](diagrams/mermaid/interview-coding-map-eval.svg)
 
 ![System design questions grouped by theme — 20 questions.](diagrams/mermaid/interview-system-design-1.svg)
 

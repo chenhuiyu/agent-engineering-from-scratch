@@ -14,7 +14,13 @@ Coding：从主页任选 3 题，60 分钟闭卷实现；设计：45 分钟说�
 ## 图解总览
 
 
-![Coding 题目按主题分组——20 道。](diagrams/mermaid/interview-coding-1.svg)
+![Coding 题目按主题分组——正确性与失败（6 道）。](diagrams/mermaid/interview-coding-map-correctness.svg)
+
+![Coding 题目按主题分组——检索与排序（3 道）。](diagrams/mermaid/interview-coding-map-retrieval.svg)
+
+![Coding 题目按主题分组——Agent 运行时（7 道）。](diagrams/mermaid/interview-coding-map-runtime.svg)
+
+![Coding 题目按主题分组——评测与可观测性（4 道）。](diagrams/mermaid/interview-coding-map-eval.svg)
 
 ![系统设计题目按主题分组——20 道。](diagrams/mermaid/interview-system-design-1.svg)
 

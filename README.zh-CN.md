@@ -169,7 +169,13 @@ python capstone/demo.py
 
 60 道题，附答案提纲，另有模拟面试方案。先看[总览页](docs/INTERVIEW.zh-CN.md)。
 
-![Coding 题库地图：20 道题按主题分组](docs/diagrams/mermaid/interview-coding-1.svg)
+![Coding 题库地图：正确性与失败（6 道）](docs/diagrams/mermaid/interview-coding-map-correctness.svg)
+
+![Coding 题库地图：检索与排序（3 道）](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
+
+![Coding 题库地图：Agent 运行时（7 道）](docs/diagrams/mermaid/interview-coding-map-runtime.svg)
+
+![Coding 题库地图：评测与可观测性（4 道）](docs/diagrams/mermaid/interview-coding-map-eval.svg)
 
 | 部分 | 内容要点 |
 |---|---|
