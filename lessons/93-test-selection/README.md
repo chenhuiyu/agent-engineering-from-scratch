@@ -1,108 +1,61 @@
+<!-- landing-page -->
 # Regression test selection from coverage
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../90-change-impact/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Given changed units and historical coverage sets, choose tests that cover changed units under a cost budget. Greedy maximum marginal coverage per second is a practical approximation. Coverage is neither assertion strength nor guarantee of no regression; a full suite still belongs in release gates. Uncovered units are explicit risk.
+**Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 14 and 90, especially evaluation and change impact
 
-![Regression test selection from coverage](../../docs/diagrams/mermaid/93-test-selection-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a changed unit, a coverage set, a cost, a budget, and density are, and how they fit together.
+- How the greedy selector picks tests, and why density is computed against the missing set.
+- Why ties are broken by test name, and why that determinism matters.
+- Why density beats cheapest-first and most-coverage-first, and where it still fails.
+- How a cheap test can block an expensive test that covers a hundred units.
+- What an uncovered unit means, and why it is a report rather than a failure.
+- Why coverage is execution evidence, not assertion evidence.
+- What selection itself costs, and when the time it saves is worth the risk.
+- How mandatory tests, risk weighting, and the full-suite gate fit around greedy selection.
+- How to test a selector, including the guard clause and the tie-break.
 
-```
-graph LR
-    A["Changed units"] -->
-    B["Historical coverage"] -->
-    C["Budgeted selection"] -->
-    D["Uncovered risk"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute densities and trace a selection by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-t1 covers a,b costs 2; t2 covers c costs 1; budget 3 covers a,b,c.
+## Run the lab
 
-## 3. Hands-on lab
-
-select_tests(changed,tests,budget) maps test ID→(cost,covered set); returns selected and missing units with deterministic ties.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 93-test-selection --exercise
-python scripts/check.py 93-test-selection
-```
-
-## 4. Ablation and research assignment
-
-Inject seeded code faults, compare selected and full test detection rates, and document stale coverage risks.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://coverage.readthedocs.io/
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Regression selection balances time budget and risk. Historical coverage records executed code, not assertion quality. Greedy changed-code coverage per time may pick cheap shallow tests over important expensive tests. Mandatory safety/release suites override discretionary optimization.
-
-### Predict before revealing the answer
-
-**Question:** Budget3s: smoke1s covers A,B,C but no assertions; focused3s covers A and catches bug. Which is better for bug detection?
-
-<details><summary>Worked answer</summary>
-
-Focused. Coverage greedy would favor smoke but mutation testing exposes its weakness. Select risk-critical tests first and use coverage as a heuristic for remaining budget, not proof of correctness.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def select_tests(changed,tests,budget):
-    import math
-    if not math.isfinite(budget) or budget<0 or any(not math.isfinite(c) or c<=0 for c,_ in tests.values()):raise ValueError("invalid cost")
-    missing=set(changed);pool=dict(tests);chosen=[]
-    while missing:
-        feasible=[name for name,(c,covered) in pool.items() if c<=budget and missing&covered]
-        if not feasible:break
-        name=min(feasible,key=lambda t:(-len(missing&pool[t][1])/pool[t][0],t))
-        cost,covered=pool.pop(name);budget-=cost;missing-=covered;chosen.append(name)
-    return chosen,missing
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `select_tests(changed, tests, budget)` in [exercise.py](exercise.py): validate the costs, then loop, picking the highest-density feasible test until the missing set is empty or nothing is feasible.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 93-test-selection
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 93-test-selection --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: add a mandatory-test layer that runs before the greedy rule spends anything, and a singleton comparison that keeps whichever covers more. The reference design is in the textbook, §12, Q4.
 
-Seed mutations in a trusted toy repo; compare full, coverage-greedy and risk-weighted test sets at fixed time. Report mutation kill, false green, runtime and uncovered changed units. Simulate stale coverage; keep mandatory and full release checks.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

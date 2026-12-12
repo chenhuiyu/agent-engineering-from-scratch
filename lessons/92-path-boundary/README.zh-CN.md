@@ -1,105 +1,60 @@
-# 仓库路径边界与符号链接
+<!-- landing-page -->
+# 仓库路径包含与符号链接
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../42-authority-boundaries/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.md)
 
-**L4 · 90–180 分钟 · Python 3.11+ 标准库**
+**读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、讲过的例子、失败模式、数学，以及带完整解答的练习 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，用本页跑实验。
 
-代码工具需授权规范路径而非字符串前缀。解析根目录与候选路径，逐路径组件检查包含关系。拒绝绝对路径及逃逸，包括符号链接逃逸。读取时校验并非完整沙箱：并发替换链接可造成 TOCTOU，文件权限仍重要。
+**级别：** 进阶 · **建议时间：** 含练习 3–5 小时 · **先修：** 第 42 课，尤其是权限边界
 
-![Repository path containment and symlinks](../../docs/diagrams/mermaid/92-path-boundary-1.svg)
+## 学完之后你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 知道根目录、相对路径、规范路径、包含和符号链接是什么，以及它们如何配合。
+- 知道路径为什么必须先解析再比较，以及解析对圆点和符号链接做了什么。
+- 知道字符串前缀检查为什么会以三种不同的方式失败：兄弟名字、圆点分量和符号链接。
+- 知道给定深度的根目录需要几个前导圆点分量才能逃出去。
+- 知道包含检查要花多少代价，以及代价如何随路径深度增长。
+- 知道检查做不到什么：它不是沙箱、不是权限系统，也防不住竞态。
+- 知道应该打开检查返回的那条路径，而不是被请求的那条路径。
+- 知道规范检查与词法检查、真正的沙箱相比各有什么不同。
+- 知道怎么测试边界检查，包括大多数实现都会漏掉的兄弟目录情况。
 
-```
-graph LR
-    A["Trusted root"] -->
-    B["Resolve candidate"] -->
-    C["Containment check"] -->
-    D["Authorized path"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清关键思想和它们的取舍。
+- [ ] 我能手工追踪爬出去、兄弟目录逃逸和符号链接逃逸。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了边界用例，并尝试了拓展作业。
+- [ ] 我能说出生产部署还缺什么。
 
-根目录 /repo，src/a.py 通过；../secret 及指向外部的链接拒绝。
+## 跑实验
 
-## 3. 动手实验
-
-resolve_inside 返回规范 Path，拒绝绝对及根外路径；不打开文件。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 92-path-boundary --exercise
-python scripts/check.py 92-path-boundary
-```
-
-## 4. 消融与研究作业
-
-威胁建模文件系统竞态、硬链接、挂载与进程隔离，设计无任意执行的只读沙箱契约。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.python.org/3/library/pathlib.html#pathlib.Path.resolve
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-路径为组件非字符串前缀。解析符号链接比可信根祖先；词法包含不足。规范校验仍有检查使用竞态；真实沙箱需 OS 权限/挂载。
-
-### 先预测，再看答案
-
-**问题：** 根 /repo，候选 ../repo2/a 或 /repo/link 指外部，稳定 FS 稳健检查允？
-
-<details><summary>完整参考解析</summary>
-
-都不允，/repo2非后代，链接解析外部。读写独查；简单解析后还需抗竞态描述符或隔离。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def resolve_inside(root,relative):
-    from pathlib import Path
-    base=Path(root).resolve(strict=True);r=Path(relative)
-    if r.is_absolute():raise PermissionError("absolute path")
-    target=(base/r).resolve()
-    if not target.is_relative_to(base):raise PermissionError("outside root")
-    return target
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，在运行任何东西之前预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 中实现 `resolve_inside(root, relative)`：严格解析根目录，拒绝绝对路径，拼接并解析候选路径，测试分量祖先关系，返回规范目标。
+3. 用下面的 `--exercise` 命令对你的实现运行验收测试。
+4. 给测试至少加两个否定或边界用例。
+5. 先自己尝试实验，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考解答运行验收测试
 python scripts/check.py 92-path-boundary
+
+# 对 exercise.py 中你自己的实现运行同样的测试
 python scripts/check.py 92-path-boundary --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考解答运行测试，第二条对你的实现运行同样的测试，两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+如果测试失败，先读失败信息：它指明了哪条契约被打破了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：做一个玩具文件读取工具，先检查路径，再打开返回的规范目标，并加一个在检查和打开之间调换符号链接的测试。参考设计在教材第 12 节 Q4。
 
-临时目录测兄弟相对链接缺文件，比前缀与规范祖先。仅受控样例模拟检查使用竞态；定义可信根读写政策平台限及 OS 沙箱。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材章节：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考解答：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

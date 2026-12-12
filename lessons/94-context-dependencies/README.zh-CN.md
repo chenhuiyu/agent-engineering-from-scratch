@@ -1,117 +1,61 @@
+<!-- landing-page -->
 # 依赖感知的上下文打包
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../08-context-engineering/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、讲过的例子、失败模式、数学，以及带完整解答的练习 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，用本页跑实验。
 
-上下文片段可能依赖定义或证据。选择高价值片段却遗漏依赖会产生悬空引用。候选视为传递前置闭包，仅计算新加入 token 成本。单位边际成本价值贪心是启发式非精确背包；依赖需事先授权。
+**级别：** 进阶 · **建议时间：** 含练习 3–5 小时 · **先修：** 第 8 课，尤其是上下文工程
 
-![Dependency-aware context packing](../../docs/diagrams/mermaid/94-context-dependencies-1.svg)
+## 学完之后你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 知道条目、依赖、闭包、预算和边际密度是什么，以及它们如何配合。
+- 知道一段片段的价格为什么是它的闭包的价格，而不是它的文本的价格。
+- 知道两个共享前置条件的片段，加在一起为什么比单独算便宜。
+- 知道按单位代价的价值独立排序为什么失败，以及它错了两次错在哪里。
+- 知道一张小依赖图有多少个可行子集，以及精确搜索为什么要花 2 的条目数次方。
+- 知道贪心打包离最优能差多远，以及是哪个平局规则决定的。
+- 知道打包本身要花多少代价，以及它省下的 token 什么时候值得冒这个风险。
+- 知道环为什么会终止、零价值条目为什么永远不会被单独选中、缺失的前置条件为什么是硬失败。
+- 知道授权为什么适用于闭包里的每个节点，而不只是被问到的那个条目。
+- 知道怎么测试打包器，包括环和整数预算守卫子句。
 
-```
-graph LR
-    A["Candidate snippets"] -->
-    B["Transitive closure"] -->
-    C["Marginal token cost"] -->
-    D["Closed context"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清关键思想和它们的取舍。
+- [ ] 我能手工算闭包、追踪打包过程。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了边界用例，并尝试了拓展作业。
+- [ ] 我能说出生产部署还缺什么。
 
-A 成本 4 依赖 B 成本 3，预算 6 无法含 A；B 可独立放入。
+## 跑实验
 
-## 3. 动手实验
-
-pack 输入 ID→(成本,效用) 与依赖；在整数预算按正边际效用/成本贪心选依赖闭合集合，拒绝未知依赖。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 94-context-dependencies --exercise
-python scripts/check.py 94-context-dependencies
-```
-
-## 4. 消融与研究作业
-
-比较仅相关性打包与依赖闭包打包，在等 token 预算测缺定义率与成功率。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://docs.python.org/3/library/graphlib.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-某上下文依他项才有用：函数需定义、Claim 需源。可行集对前置边闭合，共享前置只计一次，边际成本依已选；闭包每点授权。
-
-### 先预测，再看答案
-
-**问题：** A/B各4值8，均需 C成本3值0，单 A 与 A+B 成本？预算8/11？
-
-<details><summary>完整参考解析</summary>
-
-单闭包7、双11非14；8一项、11双。C越权两无效。独立比率贪心忽共享；小 oracle 穷闭子集。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def pack(items,deps,budget):
-    import math
-    if type(budget) is not int or budget<0 or set(deps)-set(items) or any(p not in items for ps in deps.values() for p in ps) or any(type(c) is not int or c<=0 or not math.isfinite(v) or v<0 for c,v in items.values()):
-        raise ValueError("invalid items")
-    def closure(x):
-        seen={x};stack=[x]
-        while stack:
-            for p in deps.get(stack.pop(),()):
-                if p not in seen:seen.add(p);stack.append(p)
-        return seen
-    selected=set()
-    while True:
-        choices=[]
-        for x in set(items)-selected:
-            added=closure(x)-selected;c=sum(items[i][0] for i in added);v=sum(items[i][1] for i in added)
-            if c<=budget and v>0:choices.append((-v/c,x,c,added))
-        if not choices:break
-        _,_,cost,added=min(choices,key=lambda x:(x[0],x[1]));selected|=added;budget-=cost
-    return selected
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，在运行任何东西之前预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 中实现 `pack(items, deps, budget)`：先验证图，再用已访问集合定义闭包遍历，然后循环，每次挑边际密度最高的可行闭包，直到没有剩下的。
+3. 用下面的 `--exercise` 命令对你的实现运行验收测试。
+4. 给测试至少加两个否定或边界用例。
+5. 先自己尝试实验，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考解答运行验收测试
 python scripts/check.py 94-context-dependencies
+
+# 对 exercise.py 中你自己的实现运行同样的测试
 python scripts/check.py 94-context-dependencies --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考解答运行测试，第二条对你的实现运行同样的测试，两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+如果测试失败，先读失败信息：它指明了哪条契约被打破了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：加一层强制优先，让必需的闭包在贪心规则运行之前先打包，再加一个穷举 oracle，在十个条目或更少的图上报告贪心差距。参考设计在教材第 12 节 Q4 和 Q5。
 
-visited 传递闭包/拒缺前置，比边际闭包增益比与小穷举。含环必选共享越权；报效用差及缺定义证据。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材章节：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考解答：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
