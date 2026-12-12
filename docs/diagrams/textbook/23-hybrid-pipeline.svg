@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Hybrid search and reciprocal rank fusion</title>
+<desc id="desc">A query runs BM25 search and dense search in parallel, reciprocal rank fusion merges them, a reranker orders the top k, and the final ranked list comes out.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Sparse and dense run in parallel; RRF merges them.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Two retrievers, one fused list.</text>
+<rect x="380" y="170" width="440" height="80" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="222" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">Query</text>
+<line x1="500" y1="250" x2="330.4" y2="295.8" stroke="#111111" stroke-width="5"/><path d="M 315 300 L 327.8 286.2 L 333.1 305.5 Z" fill="#111111"/>
+<line x1="700" y1="250" x2="869.6" y2="295.8" stroke="#111111" stroke-width="5"/><path d="M 885 300 L 866.9 305.5 L 872.2 286.2 Z" fill="#111111"/>
+<rect x="70" y="300" width="490" height="100" rx="16" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="315" y="360" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">BM25 search</text>
+<rect x="640" y="300" width="490" height="100" rx="16" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="885" y="360" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">Dense search</text>
+<line x1="315" y1="400" x2="484.6" y2="445.8" stroke="#111111" stroke-width="5"/><path d="M 500 450 L 481.9 455.5 L 487.2 436.2 Z" fill="#111111"/>
+<line x1="885" y1="400" x2="715.4" y2="445.8" stroke="#111111" stroke-width="5"/><path d="M 700 450 L 712.8 436.2 L 718.1 455.5 Z" fill="#111111"/>
+<rect x="380" y="450" width="440" height="90" rx="16" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="600" y="506" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">RRF fusion</text>
+<line x1="600" y1="540" x2="600" y2="574" stroke="#111111" stroke-width="5"/><path d="M 600 590 L 590 572 L 610 572 Z" fill="#111111"/>
+<rect x="380" y="590" width="440" height="90" rx="16" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<text x="600" y="646" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">Rerank top k</text>
+<line x1="600" y1="680" x2="600" y2="714" stroke="#111111" stroke-width="5"/><path d="M 600 730 L 590 712 L 610 712 Z" fill="#111111"/>
+<rect x="330" y="730" width="540" height="200" rx="16" fill="#F7FCF7" stroke="#177245" stroke-width="6"/>
+<text x="600" y="778" font-size="24" font-weight="700" fill="#177245" text-anchor="middle">Final ranked list</text>
+<text x="420" y="800" font-size="24" font-weight="700" fill="#111111">1</text>
+<text x="480" y="800" font-size="24" fill="#111111">A</text>
+<path d="M 800.0 776.0 L 804.2 786.2 L 815.2 787.1 L 806.8 794.2 L 809.4 804.9 L 800.0 799.2 L 790.6 804.9 L 793.2 794.2 L 784.8 787.1 L 795.8 786.2 Z" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<text x="420" y="840" font-size="24" font-weight="700" fill="#111111">2</text>
+<text x="480" y="840" font-size="24" fill="#111111">C</text>
+<text x="420" y="880" font-size="24" font-weight="700" fill="#111111">3</text>
+<text x="480" y="880" font-size="24" fill="#111111">B</text>
+<path d="M 1053.35 871.55 Q 1037.10 847.50 1042.30 826.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 871.55 Q 1122.90 847.50 1117.70 826.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 906.65 L 1067.65 919.65" fill="none" stroke="#2E2E2E" stroke-width="7.8"/>
+<path d="M 1091.05 906.65 L 1092.35 919.65" fill="none" stroke="#2E2E2E" stroke-width="7.8"/>
+<ellipse cx="1067.7" cy="920.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="920.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="876.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1080.0" cy="815.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1074.80 789.65 Q 1080.00 780.55 1085.20 789.65" fill="none" stroke="#2E2E2E" stroke-width="2.6"/>
+<circle cx="1070.2" cy="811.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="811.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="822.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="822.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 823.45 Q 1080.00 832.55 1089.75 823.45" fill="none" stroke="#2E2E2E" stroke-width="2.9"/>
+<text x="70" y="1020" font-size="32" font-weight="700" fill="#111111">The fusion is trivial; the two retrievals dominate the cost.</text>
+</g>
+</svg>

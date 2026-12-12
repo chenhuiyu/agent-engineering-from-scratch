@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Agreement wins down to rank 61</title>
+<desc id="desc">A document ranked 10th by both retrievers scores 2/70 and beats a document ranked 1st by one retriever scoring 1/61; the ruler marks the threshold r &lt; c + 2 = 62 where agreement stops winning.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">两次第 10：2/70；一次第 1：1/61。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">一致赢到第 61 名。</text>
+<rect x="70" y="180" width="1060" height="330" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="300" y="262" font-size="24" fill="#111111" text-anchor="middle">两个检索器都排第 10</text>
+<text x="300" y="360" font-size="64" font-weight="700" fill="#087C78" text-anchor="middle">2/70</text>
+<text x="300" y="430" font-size="24" fill="#536579" text-anchor="middle">≈ 0.02857</text>
+<path d="M 160.0 308.0 L 165.8 322.0 L 180.9 323.2 L 169.4 333.1 L 172.9 347.8 L 160.0 339.9 L 147.1 347.8 L 150.6 333.1 L 139.1 323.2 L 154.2 322.0 Z" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 440.0 308.0 L 445.8 322.0 L 460.9 323.2 L 449.4 333.1 L 452.9 347.8 L 440.0 339.9 L 427.1 347.8 L 430.6 333.1 L 419.1 323.2 L 434.2 322.0 Z" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<text x="600" y="348" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">胜过</text>
+<text x="900" y="262" font-size="24" fill="#111111" text-anchor="middle">一个检索器排第 1</text>
+<text x="900" y="360" font-size="64" font-weight="700" fill="#536579" text-anchor="middle">1/61</text>
+<text x="900" y="430" font-size="24" fill="#536579" text-anchor="middle">≈ 0.01639</text>
+<line x1="110" y1="600" x2="1090" y2="600" stroke="#111111" stroke-width="5"/>
+<line x1="110.0" y1="600" x2="110.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="110.0" y="648" font-size="20" fill="#536579" text-anchor="middle">1</text>
+<line x1="199.1" y1="600" x2="199.1" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="199.1" y="648" font-size="20" fill="#536579" text-anchor="middle">10</text>
+<line x1="298.1" y1="600" x2="298.1" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="298.1" y="648" font-size="20" fill="#536579" text-anchor="middle">20</text>
+<line x1="397.1" y1="600" x2="397.1" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="397.1" y="648" font-size="20" fill="#536579" text-anchor="middle">30</text>
+<line x1="496.1" y1="600" x2="496.1" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="496.1" y="648" font-size="20" fill="#536579" text-anchor="middle">40</text>
+<line x1="595.1" y1="600" x2="595.1" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="595.1" y="648" font-size="20" fill="#536579" text-anchor="middle">50</text>
+<line x1="694.0" y1="600" x2="694.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="694.0" y="648" font-size="20" fill="#536579" text-anchor="middle">60</text>
+<line x1="793.0" y1="600" x2="793.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="793.0" y="648" font-size="20" fill="#536579" text-anchor="middle">70</text>
+<line x1="892.0" y1="600" x2="892.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="892.0" y="648" font-size="20" fill="#536579" text-anchor="middle">80</text>
+<line x1="991.0" y1="600" x2="991.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="991.0" y="648" font-size="20" fill="#536579" text-anchor="middle">90</text>
+<line x1="1090.0" y1="600" x2="1090.0" y2="618" stroke="#111111" stroke-width="4"/>
+<text x="1090.0" y="648" font-size="20" fill="#536579" text-anchor="middle">100</text>
+<line x1="713.8" y1="560" x2="713.8" y2="618" stroke="#B4233A" stroke-width="5" stroke-dasharray="7 7"/>
+<text x="713.8" y="548" font-size="22" font-weight="700" fill="#B4233A" text-anchor="middle">r = 62</text>
+<text x="600" y="700" font-size="24" font-weight="700" fill="#087C78" text-anchor="middle">r &lt; c + 2 = 62，超过它一致就不再赢</text>
+<path d="M 1053.35 871.55 Q 1037.10 847.50 1042.30 826.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 871.55 Q 1122.90 847.50 1117.70 826.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 906.65 L 1067.65 919.65" fill="none" stroke="#2E2E2E" stroke-width="7.8"/>
+<path d="M 1091.05 906.65 L 1092.35 919.65" fill="none" stroke="#2E2E2E" stroke-width="7.8"/>
+<ellipse cx="1067.7" cy="920.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="920.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="876.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1080.0" cy="815.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1074.80 789.65 Q 1080.00 780.55 1085.20 789.65" fill="none" stroke="#2E2E2E" stroke-width="2.6"/>
+<circle cx="1070.2" cy="811.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="811.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="822.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="822.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 823.45 Q 1080.00 832.55 1089.75 823.45" fill="none" stroke="#2E2E2E" stroke-width="2.9"/>
+<text x="70" y="960" font-size="32" font-weight="700" fill="#111111">c = 60 时，一致赢到第 61 名。</text>
+</g>
+</svg>

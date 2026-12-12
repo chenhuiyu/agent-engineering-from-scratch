@@ -531,6 +531,13 @@
     "22-saturation-curve",
     "22-saturation-math"
   ],
+  "23-hybrid": [
+    "23-candidate-set",
+    "23-worked-example",
+    "23-hybrid-pipeline",
+    "23-agreement-trophy",
+    "23-threshold"
+  ],
   "31-rate-limit": [
     "31-bucket-flow",
     "31-worked-trace",

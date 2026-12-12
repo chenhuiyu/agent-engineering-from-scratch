@@ -34,7 +34,8 @@ Before any formula, any code, or any trade-off, there are five words. Learn them
 
 > **Definition — candidate.** A candidate is a document that appears in at least one input ranking. Here the candidate set is the union of the rankings: a document ranked by either retriever is a candidate, and a document ranked by neither is not. Fusion can only reorder candidates; it can never recover a document that both retrievers missed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two ranked ladders side by side, one labelled BM25 and one labelled dense, circle the union of their documents as the candidate set, and grey out a document that appears in neither list with a label saying fusion can never recover it. The picture should read like a scoreboard, not a flowchart.]
+![Two ranked ladders, one candidate set](../../docs/diagrams/textbook/23-candidate-set.svg)
+**Figure 23.1.** Two ranked ladders, BM25 and dense; the union of their documents is the candidate set, and a document in neither list can never be recovered by fusion.
 
 Notice what is missing from these definitions. There is no mention of scores, of embeddings, or of any particular model. That is deliberate. Fusion is a ranking idea, not a scoring idea. You can understand all of it with counting and a four-document example, no GPU, no API key, no account. That is exactly what this chapter does.
 
@@ -44,8 +45,8 @@ One more distinction, because it prevents a common confusion later: **fusion reo
 
 Let us watch two rankings go through the fusion function. The lexical ranker returns `['A', 'B', 'C']` and the dense ranker returns `['C', 'A', 'D']`. The fusion constant is $c = 60$. Here is the whole run, as measured by running the reference code:
 
-![RRF worked example: second place twice beats first place once](../../docs/diagrams/mermaid/23-hybrid-2.svg)
-**Figure 23.1.** Doc X ranked 2nd by both retrievers scores $1/(60+2) + 1/(60+2) = 0.0323$, beating doc Y ranked 1st by one at $1/(60+1) = 0.0164$; ranks start at 1 and $c = 60$.
+![RRF worked example: second place twice beats first place once](../../docs/diagrams/textbook/23-worked-example.svg)
+**Figure 23.2.** Doc X ranked 2nd by both retrievers scores $1/(60+2) + 1/(60+2) = 0.0323$, beating doc Y ranked 1st by one at $1/(60+1) = 0.0164$; ranks start at 1 and $c = 60$.
 
 The candidate set is the union: A, B, C, D. Four documents, each scored by adding one reciprocal per ranking it appears in. A document absent from a ranking contributes zero from that ranking — not a small number, exactly zero.
 
@@ -165,10 +166,11 @@ Second place twice wins at every value of $c$ — and Section 8 proves why: $\fr
 
 But the margin changes. With $c = 10$, second-twice beats first-once by a factor of $0.16667/0.09091 \approx 1.83$. With $c = 600$, the factor is $0.00332/0.00166 \approx 2.00$. And the contest that does depend on $c$ is rank 1 once against rank 3 twice: $\frac{1}{c+1}$ versus $\frac{2}{c+3}$. At $c = 60$, rank 3 twice wins, $0.03175$ against $0.01639$. At $c = 10$, rank 3 twice still wins, $0.15385$ against $0.09091$. The crossover is at $c = 1$: below it, a single first place beats two third places; above it, agreement wins. The default $c = 60$ sits far above that crossover, deep in agreement-wins territory.
 
-![Hybrid search and reciprocal rank fusion](../../docs/diagrams/mermaid/23-hybrid.svg)
-**Figure 23.2.** Sparse and dense retrieval run in parallel, reciprocal rank fusion merges them, and a reranker orders the final list.
+![Hybrid search and reciprocal rank fusion](../../docs/diagrams/textbook/23-hybrid-pipeline.svg)
+**Figure 23.3.** Sparse and dense retrieval run in parallel, reciprocal rank fusion merges them, and a reranker orders the final list.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two horizontal ranked lists side by side, one labelled BM25 and one labelled dense, with the same document appearing as a star in second place on both lists and a different document as a circle in first place on one list only; draw arrows from both stars converging on a trophy at the top of a merged list, and the lone circle sitting below it. The picture should read like a scoreboard, not a flowchart.]
+![Two stars converge on a trophy above the merged list](../../docs/diagrams/textbook/23-agreement-trophy.svg)
+**Figure 23.4.** The same document appears as a star in second place on both lists, while a different document is a circle in first place on one list only; both stars converge on a trophy above the merged list, and the lone circle sits below it.
 
 There is no formula that outputs the right $c$, and anyone who sells you one is selling a default, not a derivation. The honest procedure is a sweep on validation data, and the editorial extension for this lesson states it: evaluate lexical-only, dense-only, and RRF on identical held-out data, at a fixed candidate budget and top- $k$, tuning the fusion constant on validation only. Track unique relevant additions, duplicate candidates, query class — identifier versus synonym — latency, and downstream coverage. A reranker cannot recover documents excluded from both lists. Section 12, Q4 turns this into a concrete design.
 
@@ -202,7 +204,8 @@ Now the general case. Compare a document ranked $r$th in two rankings with a doc
 
 That threshold, $r < c + 2$, is the whole meaning of the constant. It says how deep into the rankings agreement still counts: with $c = 60$, agreement down to rank 61 still beats a single first place. With $c = 10$, the threshold is $r < 12$: only agreement in the top 11 beats a lone first. With $c = 600$, it is $r < 602$. A large $c$ is a vote for breadth — for counting appearances across lists — and a small $c$ is a vote for depth — for rewarding the very top ranks.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a scoreboard where a document ranked 10th by both retrievers scores 2/70 and beats a document ranked 1st by one retriever scoring 1/61, with a ruler underneath marking the threshold r < c + 2 = 62 where agreement stops winning. The picture should read like a scoreboard, not a flowchart.]
+![Scoreboard: 2/70 beats 1/61, threshold r < c + 2 = 62](../../docs/diagrams/textbook/23-threshold.svg)
+**Figure 23.5.** A document ranked 10th by both retrievers scores 2/70 and beats a document ranked 1st by one retriever scoring 1/61; the ruler marks the threshold r < c + 2 = 62, where agreement stops winning.
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed the rankings are independent witnesses — that agreement between them is evidence, rather than two retrievers making the same mistake. Real rankers violate this: a lexical ranker and a dense ranker trained on the same corpus can share the same blind spots, and their agreement can be correlated error rather than independent confirmation. RRF has no way to know. So the inequality is not a prediction that agreement is always right. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: measure per-query wins and losses on labelled data, split by query class, and check whether the fused ranking actually beats each ranker alone before deploying it.
 
