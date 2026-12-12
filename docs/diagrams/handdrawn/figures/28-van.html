@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-van — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 28-van: the forgetful postman — the van delivers the same parcel 3 times,
+// the house opens it once.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-van:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 910;
+
+  if (zh) {
+    b.push(D.T(70, 78, '健忘的邮递员。', 30));
+    b.push(D.T(70, 140, '送了三次，只打开一次。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The forgetful postman.', 30));
+    b.push(D.T(70, 140, 'Three deliveries. One opening.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- the loop road around the house ----
+  b.push(D.path('M 120 500 C 120 300, 780 300, 780 500 C 780 700, 120 700, 120 500 Z',
+    { stroke: D.INK, sw: 6 }));
+  // arrowhead on the loop: bottom, pointing left (direction of travel)
+  b.push('<path d="M 428 700 L 462 690 L 462 710 Z" fill="' + D.INK + '"/>');
+
+  // ---- parcels dropped along the loop ----
+  function parcel(cx, cy, s) {
+    return D.path(D.wrect(R, cx - s / 2, cy - s / 2, s, s, 6, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }) +
+      D.path(D.wline(R, cx, cy - s / 2, cx, cy + s / 2, 1), { stroke: D.BUDGET, sw: 4 });
+  }
+  b.push(parcel(180, 470, 44));
+  b.push(parcel(430, 312, 44));
+  // NOTE (verify wave 1): only two parcels dropped — the third is the one
+  // on the van roof (trip 3, in progress). Three dropped + one carried
+  // showed four parcels for three deliveries.
+
+  // ---- the house ----
+  b.push(D.path(D.wrect(R, 500, 380, 220, 180, 10, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  b.push(`<path d="M 480 385 L 610 292 L 740 385 Z" fill="#DCE9FF" stroke="${D.INK}" stroke-width="8" stroke-linejoin="round"/>`);
+  // door
+  b.push(D.path(D.wrect(R, 545, 460, 60, 100, 8, 2), { stroke: D.INK, sw: 7 }));
+  b.push(`<circle cx="592" cy="515" r="5" fill="${D.INK}"/>`);
+  // counter above the door: 1, 2, 3 — the 3rd is the current count
+  const counter = ['1', '2', '3'];
+  for (let i = 0; i < 3; i++) {
+    const x = 540 + i * 44;
+    const cur = i === 2;
+    b.push(D.path(D.wrect(R, x, 405, 36, 36, 8, 1.5), {
+      fill: cur ? '#FFF0D6' : '#FFFFFF', stroke: cur ? D.BUDGET : D.INK, sw: 6,
+    }));
+    b.push(D.T(x + 18, 432, counter[i], 24, { weight: 700, anchor: 'middle', fill: cur ? D.BUDGET : D.INK }));
+  }
+  // window on the wall, beside the door: inside, a single tick mark
+  b.push(D.path(D.wrect(R, 650, 470, 55, 55, 8, 2), { stroke: D.INK, sw: 6 }));
+  b.push(D.checkMark(R, 677, 498, 34, D.SUCCESS, 8));
+  b.push(D.T(610, 748, zh ? '里面：只打开过一次' : 'inside: opened just once', 24, { fill: D.SUCCESS, anchor: 'middle' }));
+
+  // ---- the delivery van, on the loop at the top left ----
+  const vx = 200, vy = 330;
+  b.push(D.path(D.wrect(R, vx, vy, 110, 58, 8, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, vx + 110, vy + 14, 48, 44, 8, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, vx + 122, vy + 22, 26, 22, 4, 1.5), { fill: '#DCE9FF', stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wrect(R, vx + 18, vy - 26, 44, 26, 6, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }));
+  for (const wx of [vx + 32, vx + 130]) {
+    b.push(D.path(D.wcircle(R, wx, vy + 60, 14, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(`<circle cx="${wx}" cy="${vy + 60}" r="4" fill="${D.INK}"/>`);
+  }
+  b.push(D.T(vx + 55, vy - 40, zh ? '第 3 趟' : 'trip 3', 22, { fill: D.MUTED, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 810, 'D 数的是投递，E 数的是效果。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 858, '货车会忘，去重表不会忘。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 810, 'D counts deliveries. E counts effects.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 858, 'The van forgets. The dedup table remembers.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '健忘的邮递员：送三次，开一次' : 'Forgetful postman: delivered three times, opened once';
+  const desc = zh
+    ? '小货车绕着房子一圈圈送同一个包裹，门上计数器跳到 1、2、3，房子里墙上却只有一个勾：只打开过一次。'
+    : 'A van loops around the house dropping the same parcel again and again while the counter above the door ticks up 1, 2, 3 — but inside, a single tick on the wall shows it was only ever opened once.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

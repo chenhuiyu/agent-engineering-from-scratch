@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-postman — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 28-postman: same envelope twice — delivered twice, applied once.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-postman:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+
+  function piggy(cx, cy) {
+    const p = [];
+    p.push(`<ellipse cx="${cx}" cy="${cy}" rx="68" ry="46" fill="#FFFFFF" stroke="${D.INK}" stroke-width="8"/>`);
+    // ear
+    p.push(`<path d="M ${cx - 30} ${cy - 40} L ${cx - 14} ${cy - 62} L ${cx - 2} ${cy - 40} Z" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6" stroke-linejoin="round"/>`);
+    // snout (faces left, toward the postman)
+    p.push(`<circle cx="${cx - 66}" cy="${cy}" r="14" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6"/>`);
+    // slot on top
+    p.push(D.path(D.wline(R, cx - 12, cy - 44, cx + 16, cy - 44, 1), { stroke: D.INK, sw: 6 }));
+    // legs
+    for (const dx of [-40, 40]) {
+      p.push(D.path(D.wline(R, cx + dx, cy + 42, cx + dx, cy + 58, 1), { stroke: D.INK, sw: 7 }));
+    }
+    // tail curl
+    p.push(`<path d="M ${cx + 66} ${cy - 6} Q ${cx + 84} ${cy - 8} ${cx + 78} ${cy + 6} Q ${cx + 74} ${cy + 16} ${cx + 66} ${cy + 12}" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+    // eye
+    p.push(`<circle cx="${cx - 38}" cy="${cy - 14}" r="5" fill="${D.INK}"/>`);
+    return p.join('');
+  }
+  function postman(cx, headCy, envLabel) {
+    const p = [];
+    p.push(D.stick(R, cx, headCy, 30, { expr: 'calm' }));
+    // cap
+    p.push(`<path d="M ${cx - 32} ${headCy - 22} Q ${cx} ${headCy - 52} ${cx + 32} ${headCy - 22}" fill="none" stroke="${D.INK}" stroke-width="7"/>`);
+    p.push(D.path(D.wline(R, cx - 32, headCy - 22, cx + 34, headCy - 22, 1), { stroke: D.INK, sw: 6 }));
+    // envelope in the outstretched hand (hand at cx+66, headCy+72)
+    p.push(D.path(D.wrect(R, cx + 42, headCy + 48, 72, 48, 8, 2), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+    p.push(D.T(cx + 78, headCy + 80, envLabel, 24, { weight: 700, anchor: 'middle' }));
+    return p.join('');
+  }
+  function coin(cx, cy, label) {
+    return D.path(D.wcircle(R, cx, cy, 28, 2), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }) +
+      D.T(cx, cy + 9, label, 24, { weight: 700, fill: D.BUDGET, anchor: 'middle' });
+  }
+
+  if (zh) {
+    b.push(D.T(70, 78, '同一封信，送两次。', 30));
+    b.push(D.T(70, 140, '送到两次，只生效一次。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same envelope, twice.', 30));
+    b.push(D.T(70, 140, 'Delivered twice. Applied once.', 44, { weight: 700, fatten: true }));
+  }
+
+  const panels = [70, 350, 630];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, panels[i], 210, 250, 430, 14, 2), { stroke: D.INK, sw: 7 }));
+  }
+  // panel 1: first delivery, +10 goes in
+  b.push(postman(150, 310, 'e1'));
+  b.push(piggy(245, 520));
+  b.push(coin(245, 432, '+10'));
+  b.push(D.arrow(R, 245, 462, 245, 472, { color: D.BUDGET }));
+  // panel 2: second delivery, same envelope, already seen
+  b.push(postman(430, 310, 'e1'));
+  b.push(piggy(525, 520));
+  const stamp = [[476, 492], [574, 484], [578, 532], [480, 540]];
+  b.push(`<path d="M ${stamp.map(([x, y]) => `${x} ${y}`).join(' L')} Z" fill="#FCE9EB" stroke="${D.FAILURE}" stroke-width="6" stroke-linejoin="round"/>`);
+  b.push(D.T(528, 512, zh ? '已见过' : 'already', 20, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (!zh) b.push(D.T(528, 532, 'seen', 20, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // panel 3: third envelope, +5 goes in normally
+  b.push(postman(710, 310, 'e2'));
+  b.push(piggy(805, 520));
+  b.push(coin(805, 432, '+5'));
+  b.push(D.arrow(R, 805, 462, 805, 472, { color: D.BUDGET }));
+
+  const caps = zh ? [
+    ['第一次投递：', '+10 进账'], ['第二次投递：', '什么都没加'], ['第三次投递：', '+5 进账'],
+  ] : [
+    ['1st delivery:', '+10 goes in'], ['2nd delivery:', 'nothing added'], ['3rd delivery:', '+5 goes in'],
+  ];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(panels[i] + 125, 680, caps[i][0], 24, { anchor: 'middle' }));
+    b.push(D.T(panels[i] + 125, 712, caps[i][1], 24, { weight: 700, anchor: 'middle' }));
+  }
+
+  b.push(D.T(450, 800, zh ? '余额：0 → 10 → 10 → 15' : 'balance: 0 → 10 → 10 → 15', 30, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 890, '信可以到两次，效果只发生一次。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 890, 'The envelope can arrive twice.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 938, 'The effect happens once.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '邮递员：同一封信送两次' : 'Postman: the same envelope twice';
+  const desc = zh
+    ? '第一次投递 +10 进账，第二次同一封信被“已见过”印章挡住，第三封信 +5 正常进账；余额 0 → 10 → 10 → 15。'
+    : 'First delivery puts +10 in, the second delivery of the same envelope is stopped by the already-seen stamp, the third envelope +5 goes in normally; balance 0 → 10 → 10 → 15.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -42,7 +42,9 @@ One more distinction, because it prevents a common confusion later: the outbox g
 
 Let us watch a single refund go through the whole path. A relay delivers event `e1`, a credit of S\$10, to a consumer whose balance starts at S\$0. Then the relay crashes before marking the row delivered, and delivers `e1` again. Then it delivers a second event, `e2`, a credit of S\$5. Here is the whole run, measured by running the reference code:
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a little postman carrying the same envelope twice: first delivery drops a +10 coin into a piggy bank, second delivery holds up the same envelope and the piggy bank shows a small "already seen" stamp instead of a second coin. A third envelope +5 goes in normally. The picture should read like a cartoon strip with three panels, not a flowchart.]
+![Postman delivers the same envelope twice; the piggy bank credits it once](../../docs/diagrams/textbook/28-postman.svg)
+
+**Figure 28.1.** The same envelope e1 is delivered twice but credited once (+10, then nothing); e2 credits +5. Balance: 0 → 10 → 10 → 15.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -149,9 +151,13 @@ Now ask how large $D$ can get. Suppose each relay attempt crashes after sending 
 
 Work it out for numbers you can feel. If $c = 0.1$, one attempt in ten crashes after sending, then $E[N] = \frac{1}{0.9} \approx 1.11$ deliveries per event — barely more than one. If $c = 0.5$, half the attempts crash, then $E[N] = \frac{1}{0.5} = 2$ deliveries. If $c = 0.9$, a relay that crashes nine times out of ten, then $E[N] = \frac{1}{0.1} = 10$ deliveries for a single event. The balance is still correct in every case — $E = 1$ regardless — but the wasted work grows fast as $c$ grows.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a simple x-y chart sketched by hand on graph paper: the curve starts flat near 1 on the left and bends sharply upward on the right, with three hand-written dots labeled c=0.1 → 1.11, c=0.5 → 2, c=0.9 → 10. The picture should read like a notebook sketch, not a printed chart.]
+![Hand-drawn curve of expected deliveries against crash probability](../../docs/diagrams/textbook/28-geometric.svg)
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a small delivery van driving in a loop around a house, dropping the same parcel again and again while a counter above the door ticks up 1, 2, 3 — but inside the house a single tick mark on the wall shows the parcel was only ever opened once. The picture should read like a joke about a forgetful postman, not a chart.]
+**Figure 28.2.** Expected deliveries E[N] = 1/(1 − c) against crash probability c, with the three hand-computed points c = 0.1 → 1.11, c = 0.5 → 2, c = 0.9 → 10.
+
+![Delivery van loops around a house dropping the same parcel three times; inside, one tick mark](../../docs/diagrams/textbook/28-van.svg)
+
+**Figure 28.3.** The van delivers the same parcel three times (counter 1, 2, 3) but the house opens it once: D counts deliveries, E counts effects.
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed each attempt crashes independently with the same probability $c$, and that a crash after sending is the only failure. Real relays violate both. Crashes cluster — a broker outage makes many consecutive attempts fail — and a relay can also crash before sending, which costs a retry but no duplicate. So $E[N] = \frac{1}{1-c}$ is not a prediction of a real relay's duplicate rate. Treat anyone who quotes it as one with suspicion. It is a teaching model, and its value is what it motivates: keep $c$ small by marking delivered promptly, and never let the correctness of the balance depend on $c$ being small, because the dedup table is what protects the balance, not the relay's reliability.
 

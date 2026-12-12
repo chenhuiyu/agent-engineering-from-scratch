@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-geometric — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 28-geometric: E[N] = 1/(1-c) — expected deliveries vs crash probability.
+// Curve data is exact: E[N] = 1/(1-c); dots at c=0.1 -> 1.11, c=0.5 -> 2, c=0.9 -> 10.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-geometric:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 930;
+
+  if (zh) {
+    b.push(D.T(70, 78, '一次崩溃会买来几次投递？', 30));
+    b.push(D.T(70, 140, '十次崩一次：1.11 次。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'How many deliveries does one crash buy?', 30));
+    b.push(D.T(70, 140, 'One crash in ten: 1.11 tries.', 44, { weight: 700, fatten: true }));
+  }
+
+  // plot area: x 150..820 maps c 0..1; y 680..180 maps E[N] 1..12
+  const x0 = 150, y0 = 680, x1 = 820, y1 = 180;
+  const X = (c) => x0 + (x1 - x0) * c;
+  const Y = (v) => y0 - ((v - 1) * (y0 - y1)) / 11;
+  // graph-paper grid (faint, thin)
+  for (let i = 0; i <= 10; i++) {
+    const gx = x0 + ((x1 - x0) * i) / 10;
+    b.push(D.path(D.wline(R, gx, y1, gx, y0, 1), { stroke: '#DDE4EC', sw: 2 }));
+  }
+  for (let i = 0; i <= 11; i++) {
+    const gy = y0 - ((y0 - y1) * i) / 11;
+    b.push(D.path(D.wline(R, x0, gy, x1, gy, 1), { stroke: '#DDE4EC', sw: 2 }));
+  }
+  // axes with ticks (labels in MUTED 20px via helper)
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    xticks: [{ x: X(0), label: '0' }, { x: X(0.5), label: '0.5' }, { x: X(1), label: '1.0' }],
+    yticks: [{ y: Y(1), label: '1' }, { y: Y(2), label: '2' }, { y: Y(5), label: '5' }, { y: Y(10), label: '10' }],
+  }));
+  // axis titles
+  b.push(D.T(x1, y0 + 68, zh ? 'c（崩溃概率）' : 'c  (crash probability)', 24, { fill: D.MUTED, anchor: 'end' }));
+  b.push(D.T(170, 168, zh ? 'E[N] —— 期望投递次数' : 'E[N] — expected deliveries', 20, { fill: D.MUTED }));
+  // exact curve E[N] = 1/(1-c), c from 0 to 0.9
+  const pts = [];
+  for (let i = 0; i <= 18; i++) {
+    const c = (i * 0.9) / 18;
+    pts.push([X(c), Y(1 / (1 - c))]);
+  }
+  b.push(D.curveLine(pts, { color: D.INK, sw: 7 }));
+  // three hand-written dots
+  const dots = [[0.1, 1.11], [0.5, 2], [0.9, 10]];
+  for (const [c, v] of dots) {
+    b.push(`<circle cx="${X(c).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="10" fill="${D.FAILURE}"/>`);
+    b.push(`<circle cx="${X(c).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="10" fill="none" stroke="${D.INK}" stroke-width="4"/>`);
+  }
+  b.push(D.T(X(0.1) + 18, Y(1.11) - 18, 'c=0.1 → 1.11', 27, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(X(0.5) + 18, Y(2) - 18, 'c=0.5 → 2', 27, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(X(0.9), Y(10) - 28, 'c=0.9 → 10', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 830, 'c 越大，浪费的活儿涨得越快——', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 878, '但余额始终是对的。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 830, 'Wasted work grows fast as c grows.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 878, 'The balance stays right.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '期望投递次数随崩溃概率增长' : 'Expected deliveries grow with crash probability';
+  const desc = zh
+    ? '笔记本草图：E[N] = 1/(1-c)，三个点 c=0.1 → 1.11、c=0.5 → 2、c=0.9 → 10。'
+    : 'Notebook sketch: E[N] = 1/(1-c), with dots at c=0.1 → 1.11, c=0.5 → 2, c=0.9 → 10.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
