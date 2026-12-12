@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>61-retry-curve — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 61-retry-curve (Figure 61.3). Expected attempts E = 1 / (1 − q).
+// Exact values from Section 7: q = 0.1 -> 1.11, q = 0.5 -> 2, q = 0.9 -> 10.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('61-retry-curve:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(67, 70, '期望尝试次数 = 1 / (1 − q)', 40, { weight: 700, fatten: true }));
+    b.push(D.T(67, 116, '冲突少时乐观很便宜，冲突多时很贵。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(67, 70, 'Expected attempts = 1 / (1 − q)', 40, { weight: 700, fatten: true }));
+    b.push(D.T(67, 116, 'Optimism is cheap when conflicts are rare.', 26, { fill: D.MUTED }));
+  }
+  const x0 = 130, y0 = 780, x1 = 850, y1 = 300;
+  const X = (q) => x0 + q * (x1 - x0);
+  const Y = (e) => y0 - ((e - 1) / 9) * (y0 - y1);
+  b.push(D.axes(R, x0, y0, x1, y1, {
+    xticks: [
+      { x: X(0), label: 'q = 0' },
+      { x: X(0.5), label: '0.5' },
+      { x: X(1), label: '1' },
+    ],
+    yticks: [
+      { y: Y(1), label: '1' },
+      { y: Y(2), label: '2' },
+      { y: Y(5), label: '5' },
+      { y: Y(10), label: '10' },
+    ],
+  }));
+  b.push(D.T(x0, 272, zh ? '期望尝试次数' : 'Expected attempts', 24, { fill: D.MUTED }));
+  b.push(D.T(850, 830, zh ? '冲突概率 q' : 'conflict probability q', 24, { fill: D.MUTED, anchor: 'end' }));
+  // Exact curve E = 1 / (1 − q), q from 0 to 0.9.
+  const pts = [];
+  for (let q = 0; q <= 0.9; q += 0.025) pts.push([X(q), Y(1 / (1 - q))]);
+  b.push(D.curveLine(pts, { color: D.MODEL, sw: 8 }));
+  // Three labelled dots.
+  const dots = [
+    [0.1, 1.11, 'q = 0.1: 1.11'],
+    [0.5, 2, 'q = 0.5: 2'],
+    [0.9, 10, 'q = 0.9: 10'],
+  ];
+  for (const [q, e, lab] of dots) {
+    b.push(`<circle cx="${X(q)}" cy="${Y(e)}" r="11" fill="${D.MODEL}" stroke="#FFFFFF" stroke-width="3"/>`);
+    b.push(D.T(X(q), Y(e) - 26, lab, 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(202, 700, '次尝试', 22, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(490, 660, '次尝试', 22, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(778, 246, '次尝试', 22, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(202, 700, 'attempts', 22, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(490, 660, 'attempts', 22, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(778, 246, 'attempts', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Lock: past here, lock instead. Padlock at (640, 360), clear of the curve.
+  const lx = 640, ly = 360;
+  b.push(D.path(`M ${lx + 12} ${ly} L ${lx + 12} ${ly - 26} Q ${lx + 12} ${ly - 46} ${lx + 35} ${ly - 46} Q ${lx + 58} ${ly - 46} ${lx + 58} ${ly - 26} L ${lx + 58} ${ly}`,
+    { stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wrect(R, lx, ly, 70, 56, 10, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(`<circle cx="${lx + 35}" cy="${ly + 24}" r="8" fill="${D.MODEL}"/>`);
+  b.push(D.path(D.wline(R, lx + 35, ly + 30, lx + 35, ly + 44, 1.0), { stroke: D.MODEL, sw: 7 }));
+  if (zh) {
+    b.push(D.T(lx + 35, ly + 96, '过了这里，', 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+    b.push(D.T(lx + 35, ly + 128, '改用锁', 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  } else {
+    b.push(D.T(lx + 35, ly + 96, 'past here,', 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+    b.push(D.T(lx + 35, ly + 128, 'lock instead', 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(67, 920, 'q 接近 0.9 时，乐观比一把锁还贵。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 920, 'Near q = 0.9, optimism costs more than a lock.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '乐观变贵了' : 'Optimism gets expensive';
+  const desc = zh
+    ? '期望尝试次数 1/(1−q)：q=0.1 时 1.11 次，q=0.5 时 2 次，q=0.9 时 10 次。'
+    : 'Expected attempts 1/(1−q): 1.11 at q=0.1, 2 at q=0.5, 10 at q=0.9.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

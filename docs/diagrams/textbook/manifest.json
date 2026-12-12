@@ -264,5 +264,10 @@
     "60-cap-window",
     "60-three-designs",
     "60-number-line"
+  ],
+  "61-guarded-edits": [
+    "61-fingerprint-digest",
+    "61-line-vs-file-hash",
+    "61-retry-curve"
   ]
 }

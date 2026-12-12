@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>61-fingerprint-digest — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 61-fingerprint-digest (Figure 61.1). One character changes
+// (x=1 -> x=2) and 60 of the 64 digest characters differ — the avalanche
+// property. Digests from the prose (Section 5).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('61-fingerprint-digest:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(67, 70, '改一个字符，指纹彻底变了。', 30));
+  } else {
+    b.push(D.T(67, 70, 'One character changes the fingerprint completely.', 30));
+  }
+  // Fingerprint: wobbly vertical ridges inside a rounded frame.
+  const fp = (x, y, w, h, seedOff) => {
+    const R2 = D.Rng('61-fp:' + seedOff + ':' + locale);
+    b.push(D.path(D.wrect(R2, x, y, w, h, 14, 2.0), { stroke: D.INK, sw: 7 }));
+    const n = 9;
+    for (let i = 0; i < n; i++) {
+      const lx = x + 18 + (i * (w - 36)) / (n - 1);
+      const top = y + 14 + R2.uniform(0, 18);
+      const bot = y + h - 14 - R2.uniform(0, 18);
+      b.push(D.path(D.wline(R2, lx, top, lx, bot, 4.0), { stroke: D.SUCCESS, sw: 5 }));
+    }
+    // A couple of short arcs, like ridge endings.
+    b.push(D.path(`M ${x + 40} ${y + h - 30} Q ${x + 70} ${y + h - 8} ${x + 100} ${y + h - 28}`,
+      { stroke: D.SUCCESS, sw: 5 }));
+    b.push(D.path(`M ${x + w - 110} ${y + 34} Q ${x + w - 70} ${y + 12} ${x + w - 40} ${y + 32}`,
+      { stroke: D.SUCCESS, sw: 5 }));
+  };
+  // Left card: x=1.
+  b.push(D.path(D.wrect(R, 67, 150, 353, 130, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(243, 232, 'x = 1', 44, { weight: 700, anchor: 'middle', fatten: true }));
+  fp(67, 310, 353, 130, 'a');
+  if (zh) {
+    b.push(D.T(243, 492, '摘要：1f206b11…4493f', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  } else {
+    b.push(D.T(243, 492, 'digest: 1f206b11…4493f', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  }
+  // Right card: x=2.
+  b.push(D.path(D.wrect(R, 480, 150, 353, 130, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(656, 232, 'x = 2', 44, { weight: 700, anchor: 'middle', fatten: true }));
+  fp(480, 310, 353, 130, 'b');
+  if (zh) {
+    b.push(D.T(656, 492, '摘要：93188956…8172', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  } else {
+    b.push(D.T(656, 492, 'digest: 93188956…8172', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  }
+  // Big check + verdict below.
+  b.push(D.checkMark(R, 250, 640, 90, D.SUCCESS, 12));
+  if (zh) {
+    b.push(D.T(320, 622, '改了一个字符，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(320, 676, '64 个字符里有 60 个不同', 34, { weight: 700, fill: D.SUCCESS, fatten: true }));
+    b.push(D.T(67, 800, '这就是雪崩效应。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(320, 622, 'one character changed,', 34, { weight: 700, fatten: true }));
+    b.push(D.T(320, 676, '60 of 64 characters differ', 34, { weight: 700, fill: D.SUCCESS, fatten: true }));
+    b.push(D.T(67, 800, 'That is the avalanche property.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '指纹彻底变了' : 'The fingerprint changes completely';
+  const desc = zh
+    ? 'x=1 变成 x=2，摘要里 64 个字符有 60 个不同。'
+    : 'x=1 becomes x=2, and 60 of the 64 digest characters differ.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

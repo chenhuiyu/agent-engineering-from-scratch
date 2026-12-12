@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>61-line-vs-file-hash — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 61-line-vs-file-hash (Figure 61.2). A line-only hash sees line 1
+// unchanged and allows the edit — and destroys the collaborator's change to
+// line 5. A whole-file hash refuses. Story from Section 6.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('61-line-vs-file-hash:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(67, 70, '只看一行的检查，漏掉了第 5 行的变化。', 30));
+  } else {
+    b.push(D.T(67, 70, 'A check that sees one line misses the change on line 5.', 30));
+  }
+  // Left card: line-only hash, edit allowed.
+  b.push(D.path(D.wrect(R, 67, 140, 353, 300, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(243, 190, '只对行做哈希', 28, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(243, 190, 'line-only hash', 28, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(110, 270, '1   x = 1', 30, { weight: 700 }));
+  b.push(D.T(110, 350, '5   y = 1', 30, { weight: 700 }));
+  // Magnifier over line 1.
+  b.push(D.path(D.wcircle(R, 150, 262, 48, 2.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 185, 298, 225, 338, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.checkMark(R, 110, 540, 56, D.SUCCESS, 10));
+  if (zh) {
+    b.push(D.T(155, 528, '第 1 行没变，', 28, { weight: 700 }));
+    b.push(D.T(155, 572, '允许编辑', 28, { weight: 700, fill: D.SUCCESS }));
+  } else {
+    b.push(D.T(155, 528, 'line 1 unchanged,', 28, { weight: 700 }));
+    b.push(D.T(155, 572, 'edit allowed', 28, { weight: 700, fill: D.SUCCESS }));
+  }
+  // Right card: whole-file hash, edit refused.
+  b.push(D.path(D.wrect(R, 480, 140, 353, 300, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(656, 190, '整文件哈希', 28, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(656, 190, 'whole-file hash', 28, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(523, 270, '1   x = 1', 30, { weight: 700 }));
+  b.push(D.T(523, 350, '5   y = ', 30, { weight: 700 }));
+  b.push(D.T(640, 350, '2', 30, { weight: 700, fill: D.FAILURE, fatten: true }));
+  // Big red X over the whole card.
+  b.push(D.crossMark(R, 656, 290, 170, D.FAILURE, 14));
+  b.push(D.crossMark(R, 523, 540, 56, D.FAILURE, 10));
+  if (zh) {
+    b.push(D.T(568, 528, '有东西变了，', 28, { weight: 700 }));
+    b.push(D.T(568, 572, '拒绝编辑', 28, { weight: 700, fill: D.FAILURE }));
+  } else {
+    b.push(D.T(568, 528, 'something changed,', 28, { weight: 700 }));
+    b.push(D.T(568, 572, 'edit refused', 28, { weight: 700, fill: D.FAILURE }));
+  }
+  if (zh) {
+    b.push(D.T(67, 700, '只看一行的检查，看不见别处的改动。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 700, 'A check that sees one line cannot see the rest.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '只看一行 vs 看整个文件' : 'One line vs the whole file';
+  const desc = zh
+    ? '只对行做哈希放行了编辑，整文件哈希因第 5 行变了而拒绝。'
+    : 'A line-only hash allows the edit; a whole-file hash refuses because line 5 changed.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
