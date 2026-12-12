@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-model-routing — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 36-model-routing — generated from docs/diagrams/mermaid/36-model-routing.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Task arrives", "label_zh": "Task arrives"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Router scores task", "label_zh": "Router scores task"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Easy task?", "label_zh": "Easy task?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Small model", "label_zh": "Small model"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Large model", "label_zh": "Large model"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Answer", "label_zh": "Answer"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Log cost and quality", "label_zh": "Log cost and quality"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "36-model-routing", "title": {"en": "Model cascades and quality-cost frontiers — diagram"}, "desc": {"en": "Flowchart: Task arrives to Log cost and quality (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-model-routing');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

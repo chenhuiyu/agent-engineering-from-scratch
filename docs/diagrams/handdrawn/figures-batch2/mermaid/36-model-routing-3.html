@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>36-model-routing-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 36-model-routing-3 — generated from docs/diagrams/mermaid/36-model-routing-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Options: quality, cost, latency", "label_zh": "Options: quality, cost, latency"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Option X dominated?", "label_zh": "Option X dominated?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Drop X", "label_zh": "Drop X"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Keep X on frontier", "label_zh": "Keep X on frontier"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "frontier(options)", "label_zh": "frontier(options)"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Return sorted non-dominated IDs", "label_zh": "Return sorted non-dominated IDs"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Cheap model confidently wrong", "label_zh": "Cheap model confidently wrong"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Confidence thresholds need calibration", "label_zh": "Confidence thresholds need calibration"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "36-model-routing-3", "title": {"en": "Pareto frontier: dominated options drop out"}, "desc": {"en": "Flowchart: Options: quality, cost, latency to Return sorted non-dominated IDs (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('36-model-routing-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
