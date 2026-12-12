@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-jar-scale — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 29.3: a huge jar 2^128 full of grains, one amber grain, a
+// blindfolded hand reaching in; next to it a tiny thimble 2^32.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-jar-scale:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 80, '猜测难度，全看数量级。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Guessing is a matter of scale.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Huge jar, left: open top (U-shape), label under it.
+  b.push(D.path(D.wline(R, 90, 230, 90, 610, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 90, 610, 470, 610, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 470, 610, 470, 230, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(280, 690, '2^128', 44, { weight: 700, anchor: 'middle', fatten: true }));
+  // Grains inside the jar: many tiny dots.
+  for (let i = 0; i < 90; i++) {
+    const gx = 110 + R.uniform(0, 340), gy = 260 + R.uniform(0, 320);
+    b.push(`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="5" fill="${D.MUTED}"/>`);
+  }
+  // The one amber grain.
+  b.push(`<circle cx="300" cy="470" r="13" fill="${D.BUDGET}"/>`);
+  b.push(D.path(D.wcircle(R, 300, 470, 20, 1.5), { stroke: D.BUDGET, sw: 5 }));
+  // Blindfolded head above the jar, arm reaching in from the open top.
+  b.push(D.path(D.wcircle(R, 280, 168, 32, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 252, 162, 308, 162, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 280, 200, 280, 320, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="280" cy="332" r="13" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.T(280, 800, zh ? '蒙着眼睛摸' : 'blindfolded', 26, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(280, 884, '一次猜测，值一百万亿亿年', 27, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(280, 884, 'about ten billion', 27, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(280, 920, 'trillion years to guess', 27, { weight: 700, anchor: 'middle' }));
+  }
+
+  // Tiny thimble, right.
+  b.push(D.path(D.wrect(R, 620, 480, 130, 160, 22, 2.5), { fill: 'none', stroke: D.INK, sw: 9 }));
+  b.push(D.T(685, 452, '2^32', 40, { weight: 700, anchor: 'middle', fatten: true }));
+  for (let i = 0; i < 14; i++) {
+    const gx = 635 + R.uniform(0, 100), gy = 520 + R.uniform(0, 100);
+    b.push(`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="5" fill="${D.MUTED}"/>`);
+  }
+  b.push(`<circle cx="685" cy="570" r="13" fill="${D.BUDGET}"/>`);
+  b.push(D.path(D.wcircle(R, 685, 570, 20, 1.5), { stroke: D.BUDGET, sw: 5 }));
+  if (zh) {
+    b.push(D.T(685, 700, '大约四秒', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(685, 700, 'about four seconds', 30, { weight: 700, anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 980, '随机才安全；长度在干活。', 30, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 980, 'Random is safe. The length does the work.', 30, { fill: D.MUTED }));
+  }
+  const title = zh ? '2 的 128 次方与 2 的 32 次方' : '2^128 versus 2^32';
+  const desc = zh
+    ? '大罐子 2^128 里一颗琥珀色颗粒，蒙眼摸中要一百万亿亿年；小顶针 2^32 里同样一颗，约四秒。'
+    : 'In the huge 2^128 jar, one amber grain takes ten billion trillion years to find blindfolded; in the tiny 2^32 thimble, the same grain takes about four seconds.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

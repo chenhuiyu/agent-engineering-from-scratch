@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-cents-dollars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 29.2: spot-the-difference. "100 cents" vs "100 dollars",
+// big red X between them, magnifying glasses over cents / dollars.
+function magnifier(R, D, cx, cy, r) {
+  return D.path(D.wcircle(R, cx, cy, r, 2.0), { stroke: D.INK, sw: 8 }) +
+    D.path(D.wline(R, cx + r * 0.7, cy + r * 0.7, cx + r * 1.5, cy + r * 1.5, 1.5), { stroke: D.INK, sw: 9 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-cents-dollars:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 80, '数字一样，钱不一样。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Same digits, different money.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Left slip: 100 cents.
+  b.push(D.path(D.wrect(R, 70, 260, 330, 240, 16, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(235, 360, '100', 64, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.T(235, 440, 'cents', 56, { weight: 700, anchor: 'middle', fatten: true }));
+  // Right slip: 100 dollars.
+  b.push(D.path(D.wrect(R, 500, 260, 330, 240, 16, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(665, 360, '100', 64, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.T(665, 440, 'dollars', 56, { weight: 700, anchor: 'middle', fatten: true }));
+
+  // Big red X between the slips.
+  b.push(D.crossMark(R, 450, 380, 110, D.FAILURE, 14));
+
+  // Magnifying glasses hovering over "cents" and "dollars".
+  b.push(magnifier(R, D, 330, 520, 34));
+  b.push(magnifier(R, D, 570, 520, 34));
+  b.push(D.T(330, 620, 'cents', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(570, 620, 'dollars', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 660, '≠', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+
+  if (zh) {
+    b.push(D.T(70, 770, '100 cents ≠ 100 dollars。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 824, '单位也是合同的一部分。', 30, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 770, '100 cents ≠ 100 dollars.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 824, 'The unit is part of the contract.', 30, { fill: D.MUTED }));
+  }
+  const title = zh ? '100 美分与 100 美元' : '100 cents versus 100 dollars';
+  const desc = zh
+    ? '两张纸条只差一个词：cents 对 dollars；放大镜下，单位不同，金额差一百倍。'
+    : 'The two slips differ by one word: cents versus dollars; under the magnifying glass, the unit differs, and the amount differs a hundredfold.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

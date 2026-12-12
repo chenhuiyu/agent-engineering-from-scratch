@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-bouncer — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 29.1: five-panel cartoon strip. One guest's ticket matches exactly
+// and walks in; the next four are each wrong in one detail.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-bouncer:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 80, '只有一个完全一致能进门，', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '四个差一点的都不行。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'One exact match gets in.', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Four almosts do not.', 40, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 166, 855, 166, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const rows = zh ? [
+    ['a · change · id 1', '完全一致', true, '放行 ✓'],
+    ['b · change · id 1', '名字错了', false, '摇头 ✗'],
+    ['a · change · id 2', '订单错了', false, '摇头 ✗'],
+    ['a · id 1 · 已过期', '日期过期了', false, '摇头 ✗'],
+    ['a · id 1 · 已用过', '票已被撕过', false, '摇头 ✗'],
+  ] : [
+    ['a · change · id 1', 'exact match', true, 'in ✓'],
+    ['b · change · id 1', 'wrong name', false, 'no ✗'],
+    ['a · change · id 2', 'wrong order', false, 'no ✗'],
+    ['a · id 1 · expired', 'expired date', false, 'no ✗'],
+    ['a · id 1 · used', 'already torn', false, 'no ✗'],
+  ];
+  const y0 = 190, rh = 178;
+  for (let i = 0; i < rows.length; i++) {
+    const [ticket, why, ok, verdict] = rows[i];
+    const y = y0 + i * rh;
+    const cy = y + 62;
+    // Panel frame.
+    b.push(D.path(D.wrect(R, 60, y, 780, 150, 14, 2.0), { fill: 'none', stroke: D.INK, sw: 6 }));
+    b.push(D.T(84, y + 40, String(i + 1), 30, { weight: 700, fill: D.MUTED }));
+    // Guest stick figure.
+    b.push(D.stick(R, 180, cy, 24, { expr: ok ? 'happy' : 'surprised', tie: ok ? D.SUCCESS : D.FAILURE }));
+    // Ticket slip.
+    b.push(D.path(D.wrect(R, 250, cy - 38, 250, 76, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+    b.push(D.T(375, cy + 8, ticket, 23, { weight: 700, anchor: 'middle' }));
+    // Bouncer: head + clipboard.
+    b.push(D.path(D.wcircle(R, 600, cy - 12, 34, 2.5), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, 600, cy + 22, 600, cy + 62, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.notepad(R, 668, cy + 8, 64));
+    // Verdict.
+    if (ok) {
+      b.push(D.checkMark(R, 768, cy, 56, D.SUCCESS, 10));
+    } else {
+      b.push(D.crossMark(R, 768, cy, 56, D.FAILURE, 10));
+    }
+    b.push(D.T(375, cy + 72, why, 25, { weight: 700, fill: ok ? D.SUCCESS : D.FAILURE, anchor: 'middle' }));
+    void verdict;
+  }
+  if (zh) {
+    b.push(D.T(70, 1110, '匹配要么全对，要么不算。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1110, 'Match is all-or-nothing.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '门口的保安：五张票' : 'The bouncer: five tickets';
+  const desc = zh
+    ? '第一张票和名单完全一致，放行；后面四张各错一个细节——名字、订单、日期、已撕过——都被摇头拒绝。'
+    : 'The first ticket matches the list exactly and walks in; the next four are each wrong in one detail — name, order, date, already torn — and the bouncer shakes his head at each.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

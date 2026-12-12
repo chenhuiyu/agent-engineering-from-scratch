@@ -501,5 +501,10 @@
     "99-two-clocks",
     "99-iou",
     "99-tolerance"
+  ],
+  "29-approval": [
+    "29-bouncer",
+    "29-cents-dollars",
+    "29-jar-scale"
   ]
 }

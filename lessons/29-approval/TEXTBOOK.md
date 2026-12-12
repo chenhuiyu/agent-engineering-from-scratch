@@ -40,7 +40,8 @@ One more distinction, because it prevents a common confusion later: the approval
 
 Let us watch a single approval go through the whole path. A human approves actor `a` changing order `1`, with nonce `n` and expiry `10`. The current time is `1`. Five presentations are attempted, in order, and here is the whole run, measured by running the reference code:
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a bouncer at a velvet rope holding a clipboard: the first guest's ticket matches the list exactly and walks in, the next four guests hold tickets that are wrong in one detail each — wrong name, wrong seat, expired date, already torn — and the bouncer shakes his head at each. The picture should read like a cartoon strip with five panels, not a flowchart.]
+![Five tickets checked by a bouncer at a velvet rope](../../docs/diagrams/textbook/29-bouncer.svg)
+**Figure 29.1.** Five tickets at the rope: only the exact match walks in. Each of the other four is wrong in exactly one detail — name, order, date, already used — and a failed check never consumes the nonce.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -155,7 +156,8 @@ where $\land$ reads as "and" and $\iff$ reads as "if and only if". The formula s
 
 Now the representation question. Python dictionary comparison ignores key order: `{'id': 1, 'x': 2}` equals `{'x': 2, 'id': 1}`, and the checker accepts both. That is correct, because key order carries no meaning in a dictionary. But consider a JSON representation: `{"amount": 1.00}` and `{"amount": 1}`. As JSON text they differ. As numbers they may or may not be equal — in Python, `1.00 == 1` is `True`, but in a system with typed money, 1.00 dollars and 1 cent are different amounts, and a checker that canonicalizes one to the other has just approved a hundredfold change. The deep dive's counterexample is exactly this: an approval for 100 cents cannot approve 100 dollars, and sorting JSON keys preserves object semantics while converting `1.00` to `1` can change a contract.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw two paper slips side by side: the left slip says "100 cents" and the right slip says "100 dollars", with a big red X between them and a small magnifying glass hovering over the word "cents" versus "dollars". The picture should read like a spot-the-difference puzzle, not a diagram.]
+![Two slips reading 100 cents and 100 dollars with a red X between them](../../docs/diagrams/textbook/29-cents-dollars.svg)
+**Figure 29.2.** 100 cents is not 100 dollars. Canonicalization must only merge representations the contract documents as equivalent; the unit is part of the amount, and normalizing it away approves a hundredfold change.
 
 The rule is: canonicalize only documented equivalent representations. Key order in a dictionary is documented as irrelevant, so ignoring it is safe. Number formatting is not documented as irrelevant unless the contract says so, so normalizing it is unsafe. When in doubt, do not canonicalize — reject, and ask for a new approval. A rejected approval costs a human a few seconds. A wrongly canonicalized approval costs whatever the action costs.
 
@@ -197,7 +199,8 @@ Work it out for numbers you can feel. Take an attacker who can try $10^9$ guesse
 
 Now the other side of the same coin. The nonce space is large only if the nonce is random. A nonce built from a timestamp, a counter, or a short random string has a far smaller space, and the same division gives a far smaller time. A 32-bit nonce has $2^{32} \approx 4.3 \times 10^9$ values, and at $10^9$ guesses per second it falls in about $4.3$ seconds. The lesson is not "nonces are safe"; it is "random nonces of sufficient length are safe," and the length is doing the work.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a huge jar labeled "2^128" full of tiny grains, with one single grain painted in the accent colour and a tiny hand reaching in blindfolded, captioned "one guess in ten billion trillion years". Next to it a tiny thimble labeled "2^32" with the same accent-coloured grain, captioned "about four seconds". The picture should read like a joke about scale, not a chart.]
+![A huge jar labeled 2^128 with one amber grain, and a tiny thimble labeled 2^32](../../docs/diagrams/textbook/29-jar-scale.svg)
+**Figure 29.3.** One amber grain in a jar of $2^{128}$ takes about $1.1 \times 10^{22}$ years — ten billion trillion years — to find blindfolded at a billion guesses a second; the same grain in a $2^{32}$ thimble takes about four seconds. Randomness and length do the work.
 
 Next, the lifetime of an approval. Let $W$ be the validity window, $W = expires - issued$, where $issued$ is the time the approval was created and $expires$ is its expiry. Here $W$ is the window length in seconds. An approval with $issued = 0$ and $expires = 10$ has $W = 10 - 0 = 10$ seconds of life. The window is the attack surface in time: a stolen approval is useful only inside it, and a replay is possible only inside it. Shortening $W$ shrinks the surface linearly — halving the window halves the time an attacker has — while the human cost grows only slowly, because a human who approves promptly does not notice a window of ten seconds versus ten minutes. That asymmetry is why short expiries are cheap security: the defender pays little, and the attacker loses much.
 
