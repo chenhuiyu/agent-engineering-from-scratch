@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-out-of-order — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 11-out-of-order: replies 11 and 10 arrive swapped.
+// From lessons/11-mcp/TEXTBOOK.md section 6: reply id 11 answers
+// request 11 only; matching it to request 10 raises.
+function env(R, D, x, y, w, h, label) {
+  const parts = [D.path(D.wrect(R, x, y, w, h, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 })];
+  parts.push(D.path(D.wline(R, x + 6, y + 8, x + w / 2, y + h * 0.45, 1.5), { stroke: D.INK, sw: 5 }));
+  parts.push(D.path(D.wline(R, x + w - 6, y + 8, x + w / 2, y + h * 0.45, 1.5), { stroke: D.INK, sw: 5 }));
+  parts.push(D.T(x + w / 2, y + h - 18, label, 44, { weight: 700, anchor: 'middle' }));
+  return parts.join('');
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-out-of-order:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '快的回复先到。', 30));
+    b.push(D.T(70, 138, '到达顺序不等于身份。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The fast reply arrives first.', 30));
+    b.push(D.T(70, 138, 'Arrival order is not identity.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Request envelopes on the left.
+  b.push(D.T(160, 305, zh ? '请求' : 'request', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(env(R, D, 60, 320, 200, 110, '10'));
+  b.push(D.T(160, 505, zh ? '请求' : 'request', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(env(R, D, 60, 520, 200, 110, '11'));
+  // Reply envelopes on the right, swapped arrival order.
+  b.push(D.T(740, 305, zh ? '先到' : 'arrives first', 24, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(env(R, D, 640, 320, 200, 110, '11'));
+  b.push(D.T(740, 505, zh ? '后到' : 'arrives second', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(env(R, D, 640, 520, 200, 110, '10'));
+  // Wrong match: reply 11 to request 10, crossed out in red.
+  b.push(D.arrow(R, 630, 375, 270, 375, { color: D.INK, sw: 7, head: 26 }));
+  b.push(D.crossMark(R, 450, 375, 80, D.FAILURE, 12));
+  b.push(D.T(450, 300, zh ? '配错了' : 'wrong match', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Correct match: reply 11 to request 11.
+  b.push(D.arrow(R, 630, 420, 280, 560, { color: D.TOOL, sw: 8, head: 28 }));
+  b.push(D.T(520, 545, zh ? '配对了' : 'correct', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 800, '只有 id 能说明', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 855, '回复属于哪个请求。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Only the id says which request', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 855, 'a reply answers.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '回复乱序到达' : 'Replies arrive out of order';
+  const desc = zh
+    ? '回复 11 先到，但它只回答请求 11；配给请求 10 是错的。'
+    : 'Reply 11 arrives first, but it answers request 11 only; matching it to request 10 is wrong.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

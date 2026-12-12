@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-request-ids — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 11-request-ids: host and server, two requests and two replies.
+// From lessons/11-mcp/TEXTBOOK.md section 3: tools/list id 1,
+// tools/call id 42 (lookup order A100); replies carry the same ids.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-request-ids:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '两个请求，两个回复。', 30));
+    b.push(D.T(70, 138, 'id 把它们系在一起。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Two requests, two replies.', 30));
+    b.push(D.T(70, 138, 'The id ties them together.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Host and server boxes.
+  b.push(D.path(D.wrect(R, 50, 320, 250, 500, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(175, 395, zh ? '宿主' : 'HOST', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 600, 320, 250, 500, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(725, 395, zh ? '服务器' : 'SERVER', 40, { weight: 700, anchor: 'middle' }));
+  // Four arrows; the circled id sits on each shaft (white fill hides it).
+  const rows = [
+    [450, 'tools/list', '1', 1],
+    [560, 'tools/call', '42', 1],
+    [670, 'result', '1', -1],
+    [780, 'result', '42', -1],
+  ];
+  for (const [y, label, id, dir] of rows) {
+    if (dir === 1) b.push(D.arrow(R, 310, y, 590, y, { color: D.INK, sw: 7, head: 26 }));
+    else b.push(D.arrow(R, 590, y, 310, y, { color: D.INK, sw: 7, head: 26 }));
+    b.push(D.T(450, y - 42, label, 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wcircle(R, 450, y, 36, 2.0), { fill: '#FFFFFF', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(450, y + 15, id, 40, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 860, '按 id 配对，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 915, '别按到达顺序。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 860, 'Match by id,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 915, 'never by arrival order.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '请求与回复的 id' : 'Request and reply ids';
+  const desc = zh
+    ? 'tools/list 用 id 1，tools/call 用 id 42；回复带着同样的 id 回来。'
+    : 'tools/list uses id 1, tools/call uses id 42; each reply comes back carrying the same id.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

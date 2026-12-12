@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-nested-boxes — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 11-nested-boxes: protocol > client > envelope.
+// From lessons/11-mcp/TEXTBOOK.md section 10: a protocol standardizes
+// what envelopes may contain; trust and authorization live outside.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-nested-boxes:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '三层，各管一件事。', 30));
+    b.push(D.T(70, 138, '信封在最里面。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three layers, one job each.', 30));
+    b.push(D.T(70, 138, 'The envelope is the innermost.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Three nested boxes.
+  b.push(D.path(D.wrect(R, 60, 280, 560, 540, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(90, 345, zh ? '协议' : 'protocol', 36, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 110, 380, 460, 380, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(140, 445, zh ? '客户端' : 'client', 36, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 160, 480, 360, 220, 18, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(190, 545, zh ? '信封' : 'envelope', 36, { weight: 700, fill: D.TOOL }));
+  // Mini envelope glyph inside the innermost box.
+  b.push(D.path(D.wrect(R, 260, 580, 200, 90, 10, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 266, 588, 360, 628, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 454, 588, 360, 628, 1.5), { stroke: D.INK, sw: 5 }));
+  // Shield (trust) outside the outer box.
+  const shield = 'M 730 330 L 782 352 L 782 405 Q 782 445 730 465 Q 678 445 678 405 L 678 352 Z';
+  b.push(D.path(shield, { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(730, 510, zh ? '信任' : 'trust', 30, { weight: 700, anchor: 'middle' }));
+  // Key (authorization) outside the outer box.
+  b.push(`<circle cx="712" cy="600" r="24" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7"/>`);
+  b.push(D.path(D.wline(R, 730, 618, 778, 666, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 758, 646, 742, 662, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 772, 660, 756, 676, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(730, 715, zh ? '授权' : 'authorization', 28, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '信任和授权', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 955, '不在任何一个方框里面。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Trust and authorization', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 955, 'are not inside any box.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '协议、客户端、信封' : 'Protocol, client, envelope';
+  const desc = zh
+    ? '信封在客户端里面，客户端在协议里面；信任和授权在所有方框外面。'
+    : 'The envelope lives inside the client, the client inside the protocol; trust and authorization live outside all of them.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

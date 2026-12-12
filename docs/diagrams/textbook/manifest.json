@@ -79,5 +79,10 @@
     "03-serial-vs-parallel",
     "03-lost-reply",
     "03-semaphore-queue"
+  ],
+  "11-mcp": [
+    "11-request-ids",
+    "11-out-of-order",
+    "11-nested-boxes"
   ]
 }

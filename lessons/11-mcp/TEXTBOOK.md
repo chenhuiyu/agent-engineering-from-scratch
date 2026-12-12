@@ -55,7 +55,9 @@ Walk through it slowly, because every later section refers back to this trace.
 
 The first request has id `1`, method `tools/list`, and no `params` — so the `params` key is omitted entirely. The absence is meaningful: a request with no parameters does not carry an empty parameters field; it carries no field at all. The second request has id `42`, method `tools/call`, and `params` naming the tool and its arguments. The ids are the thread that ties each reply to its request: when the reply to the second request arrives, the host knows it is the answer to the `lookup` call, not to the `tools/list` call, because it carries id `42`.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a host box on the left and a server box on the right. Two arrows go from host to server, labelled tools/list id 1 and tools/call id 42, and two arrows come back labelled result id 1 and result id 42. The id numbers are drawn large and circled, to show they are what ties each reply to its request.]
+![Host and server boxes with two requests out, tools/list id 1 and tools/call id 42, and two results back with the same ids](../../docs/diagrams/textbook/11-request-ids.svg)
+
+**Figure 11.1.** Two requests go out — tools/list with id 1, tools/call with id 42 — and each reply comes back carrying the same id. The id is what ties a reply to its request.
 
 Now the reply. The server answers the second request, and the host validates it before using it:
 
@@ -179,7 +181,9 @@ result({"jsonrpc": "2.0", "id": 11, "result": {"tools": ["lookup"]}}, 11)
 
 The first call raises. The second returns the result. The reply with id `11` answers request `11` and nothing else — not because of anything in its contents, but because of its id. **Correlate response id to pending request, not arrival order.** A reply is matched to the request whose id it carries, and a reply whose id matches no waiting request matches nothing.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two request envelopes on the left labelled 10 and 11, and two reply envelopes arriving on the right in swapped order: 11 first, then 10. Draw a big crossed-out arrow from the first-arriving reply 11 to request 10, and a correct arrow from reply 11 to request 11. The message is that arrival order is not identity.]
+![Request envelopes 10 and 11 on the left; reply 11 arrives first on the right and matches request 11, not request 10](../../docs/diagrams/textbook/11-out-of-order.svg)
+
+**Figure 11.2.** Reply 11 arrives first, but it answers request 11, not request 10. Arrival order is not identity — only the id says which request a reply answers.
 
 The deeper question is what the client does with a reply that arrives after its request is already gone. The request timed out, or the caller cancelled it, and then the reply shows up — valid envelope, correct id, real result. The reply is not wrong. It is late. The envelope cannot answer what to do with it, because the id matches and the version matches, and still the client must not apply the result to a request that no longer exists.
 
@@ -262,7 +266,9 @@ A **client** is the whole program: envelopes plus initialization, capability neg
 
 These three compose. An envelope lives inside a client. A client speaks a protocol. A protocol standardizes what envelopes may contain.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three nested boxes: the outermost labelled protocol, the middle one labelled client, and the innermost labelled envelope. Outside the outer box, draw a small shield labelled trust and a small key labelled authorization, with a note that they are not inside any box.]
+![Three nested boxes labelled protocol, client and envelope, with trust and authorization outside all of them](../../docs/diagrams/textbook/11-nested-boxes.svg)
+
+**Figure 11.3.** The envelope lives inside the client, the client inside the protocol. Trust and authorization live outside all three: a successful handshake is not trust, and discovery is not permission.
 
 The rule for choosing is simple, and it is worth memorizing:
 
