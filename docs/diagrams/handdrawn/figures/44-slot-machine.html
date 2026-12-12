@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>44-slot-machine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 44-slot-machine: each sampled trace is a coin in; out comes a stack —
+// 1 coin for p = 1, 10 coins for p = 0.1. Each coin stands for 1/p coins.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('44-slot-machine:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 940;
+
+  if (zh) {
+    b.push(D.T(70, 78, '一条被抽到的 trace，代表总体里的多条 trace。', 30));
+    b.push(D.T(70, 140, '每枚硬币代表 1/p 枚硬币。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One sampled trace, many population traces.', 30));
+    b.push(D.T(70, 140, 'Each coin stands for 1/p coins.', 44, { weight: 700, fatten: true }));
+  }
+
+  function coin(cx, cy, r) {
+    return D.path(D.wcircle(R, cx, cy, r, 2), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }) +
+      D.T(cx, cy + 8, '$', 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' });
+  }
+  // ---- coins going in ----
+  b.push(D.T(350, 205, 'p = 1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(coin(350, 250, 30));
+  b.push(D.T(550, 205, 'p = 0.1', 28, { weight: 700, anchor: 'middle' }));
+  b.push(coin(550, 250, 30));
+  b.push(D.arrow(R, 350, 286, 350, 320, { color: D.BUDGET }));
+  b.push(D.arrow(R, 550, 286, 550, 320, { color: D.BUDGET }));
+
+  // ---- the machine ----
+  b.push(D.path(D.wrect(R, 250, 330, 400, 320, 20, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  // coin slots on top
+  for (const cx of [350, 550]) {
+    b.push(D.path(D.wline(R, cx - 26, 330, cx + 26, 330, 1), { stroke: D.INK, sw: 8 }));
+  }
+  // display: what each p pays out
+  b.push(D.path(D.wrect(R, 290, 370, 320, 120, 12, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.T(450, 418, zh ? 'p = 1 → 1 枚硬币' : 'p = 1 → 1 coin', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 462, zh ? 'p = 0.1 → 10 枚硬币' : 'p = 0.1 → 10 coins', 28, { weight: 700, anchor: 'middle' }));
+  // output tray
+  b.push(D.path(D.wrect(R, 290, 540, 320, 70, 12, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(450, 584, zh ? '出币口' : 'payout tray', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // lever on the right
+  b.push(D.path(D.wline(R, 650, 380, 700, 320, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 704, 314, 14, 1.5), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 6 }));
+
+  // ---- coins coming out ----
+  b.push(coin(350, 715, 30));
+  b.push(D.T(350, 775, zh ? '1 枚' : '1 coin out', 24, { weight: 700, anchor: 'middle' }));
+  // stack of 10 coins (ellipses)
+  for (let i = 0; i < 10; i++) {
+    const cy = 792 - i * 11;
+    b.push(`<ellipse cx="550" cy="${cy}" rx="30" ry="9" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="5"/>`);
+  }
+  b.push(D.T(550, 835, zh ? '10 枚' : '10 coins out', 24, { weight: 700, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 900, '一条被保留的 trace 是一叠硬币，不是一枚硬币。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'A kept trace is a stack, not a single coin.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '老虎机：每枚硬币代表 1/p 枚' : 'Slot machine: each coin stands for 1/p coins';
+  const desc = zh
+    ? '每条被抽到的 trace 是一枚投进去的硬币；以 p = 1 保留的出来 1 枚，以 p = 0.1 保留的出来 10 枚。'
+    : 'Each sampled trace is a coin going in; a trace kept with p = 1 pays out one coin, a trace kept with p = 0.1 pays out ten.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

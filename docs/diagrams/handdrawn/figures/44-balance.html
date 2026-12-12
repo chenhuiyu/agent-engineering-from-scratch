@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>44-balance — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 44-balance: 20 red errors x1 balance 98 gray successes x10 — 20 out of 1000 = 2%.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('44-balance:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+
+  if (zh) {
+    b.push(D.T(70, 78, '二十个错误，九十八个成功。', 30));
+    b.push(D.T(70, 140, '每个按 1/p 加权——天平就平了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Twenty errors, ninety-eight successes.', 30));
+    b.push(D.T(70, 140, 'Weight by 1/p — and it balances.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- scale: pole, beam, two pans ----
+  // centre pole
+  b.push(D.path(D.wline(R, 450, 240, 450, 700, 2), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 450, 232, 10, 1.5), { fill: D.INK }));
+  // base
+  b.push(D.path(D.wline(R, 380, 700, 520, 700, 2), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 395, 700, 380, 722, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 505, 700, 520, 722, 1.5), { stroke: D.INK, sw: 7 }));
+  // beam
+  b.push(D.path(D.wline(R, 220, 300, 680, 300, 2), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 450, 300, 12, 1.5), { fill: D.INK }));
+  // hangers + deep bowls (dots sit inside the bowl, below the rim)
+  const pans = [[220, 148, 292], [680, 580, 780]];
+  for (const [cx, x0, x1] of pans) {
+    b.push(D.path(D.wline(R, cx, 300, x0, 382, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, cx, 300, x1, 382, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(`<path d="M ${x0} 380 Q ${cx} 540 ${x1} 380" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  }
+  // ---- left pan: 20 red error dots, each x1 (pyramid inside the bowl) ----
+  const redRows = [[386, 7], [398, 6], [410, 4], [422, 3]];
+  for (const [y, count] of redRows) {
+    for (let i = 0; i < count; i++) {
+      const x = 220 - ((count - 1) * 15) / 2 + i * 15 + R.uniform(-1.5, 1.5);
+      b.push(`<circle cx="${x.toFixed(1)}" cy="${y + R.uniform(-1.5, 1.5)}" r="6.5" fill="${D.FAILURE}"/>`);
+    }
+  }
+  b.push(D.T(220, 500, zh ? '每个 ×1' : 'each ×1', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(220, 536, zh ? '20 个错误' : '20 errors', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // ---- right pan: 98 gray success dots, each x10 (rows narrow toward the bowl bottom) ----
+  const grayRows = [[386, 14], [396, 14], [406, 14], [416, 13], [426, 12], [436, 11], [446, 10], [454, 6], [460, 4]];
+  for (const [y, count] of grayRows) {
+    for (let i = 0; i < count; i++) {
+      const x = 680 - ((count - 1) * 9.5) / 2 + i * 9.5 + R.uniform(-1.2, 1.2);
+      b.push(`<circle cx="${x.toFixed(1)}" cy="${(y + R.uniform(-1, 1)).toFixed(1)}" r="4.5" fill="#8292A6"/>`);
+    }
+  }
+  b.push(D.T(680, 500, zh ? '每个 ×10' : 'each ×10', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.T(680, 536, zh ? '98 个成功' : '98 successes', 24, { fill: D.MUTED, anchor: 'middle' }));
+
+  // ---- little flag: 20 out of 1000 = 2% (below the scale base) ----
+  b.push(D.path(D.wline(R, 300, 725, 300, 775, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push('<path d="M 300 725 L 335 737 L 300 749 Z" fill="#DDF5F1" stroke="' + D.STATE + '" stroke-width="5" stroke-linejoin="round"/>');
+  b.push(D.T(490, 768, '20 out of 1000 = 2%', 30, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 860, '每个被抽到的单位，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 908, '代表总体里的 1/p 个单位。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 860, 'Each sampled unit stands for 1/p units', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 908, 'in the population.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '天平：20 × 1 对 98 × 10' : 'Balance: 20 × 1 against 98 × 10';
+  const desc = zh
+    ? '左盘 20 个红色错误点各 ×1，右盘 98 个灰色成功点各 ×10，天平在“20 out of 1000 = 2%”处平衡。'
+    : 'Left pan: twenty red error dots, each ×1; right pan: ninety-eight gray success dots, each ×10; the scale balances at 20 out of 1000 = 2%.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -195,5 +195,10 @@
     "42-gatekeeper",
     "42-scoreboard",
     "42-lattice"
+  ],
+  "44-trace-sampling": [
+    "44-funnel",
+    "44-balance",
+    "44-slot-machine"
   ]
 }

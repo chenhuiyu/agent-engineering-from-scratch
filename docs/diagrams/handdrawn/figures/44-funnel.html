@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>44-funnel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 44-funnel: 1000 requests in (20 errors), 118 sampled out — the dashboard shouts 17%, the truth is 2%.
+// Dot counts are literal at the bottom (20 red + 98 gray = 118); the top cloud is a
+// scaled sketch of 1000 (20 red + 80 gray shown) labelled with the exact counts.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('44-funnel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+
+  if (zh) {
+    b.push(D.T(70, 78, '一千个请求走进来。', 30));
+    b.push(D.T(70, 140, '仪表盘说 17%，真相是 2%。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A thousand requests walk in.', 30));
+    b.push(D.T(70, 140, 'Dashboard: 17%. Truth: 2%.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- dots pouring in (top cloud, 100 dots: 20 red, 80 gray) ----
+  b.push(D.T(335, 172, zh ? '1000 个请求进来：20 个错误，980 个成功' : '1000 in: 20 errors, 980 ok', 24, { fill: D.MUTED, anchor: 'middle' }));
+  for (let i = 0; i < 100; i++) {
+    const x = 120 + R.uniform(0, 430);
+    const y = 190 + R.uniform(0, 80);
+    const red = i < 20;
+    b.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${red ? D.FAILURE : '#8292A6'}"/>`);
+  }
+  // ---- funnel ----
+  b.push(D.path('M 110 300 L 560 300 L 420 520 L 250 520 Z', { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 250, 520, 250, 560, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 420, 520, 420, 560, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 250, 560, 420, 560, 1.5), { stroke: D.INK, sw: 8 }));
+  // ---- dashboard, shouting ----
+  b.push(D.path(D.wrect(R, 600, 175, 260, 105, 14, 2), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(730, 240, '17% errors!', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(730, 320, zh ? '真的只有 2%' : 'really 2%', 27, { fill: D.MUTED, anchor: 'middle' }));
+  // ---- dots coming out (118 dots: 20 red, 98 gray, grid + jitter) ----
+  b.push(D.T(450, 600, zh ? '只出来 118 个：20 个红色，98 个灰色' : '118 out: 20 red, 98 gray', 24, { fill: D.MUTED, anchor: 'middle' }));
+  let n = 0;
+  for (let row = 0; row < 10 && n < 118; row++) {
+    const cols = row === 9 ? 10 : 12;
+    for (let col = 0; col < cols && n < 118; col++, n++) {
+      const x = 290 + col * 26 + R.uniform(-3, 3);
+      const y = 625 + row * 19 + R.uniform(-2, 2);
+      const red = n < 20;
+      b.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${red ? D.FAILURE : '#8292A6'}"/>`);
+    }
+  }
+
+  if (zh) {
+    b.push(D.T(70, 885, '错误被过度抽样，比例就虚高。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 933, '加权能修回来。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 885, 'Oversampling errors inflates the rate.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 933, 'Weighting fixes it.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '漏斗：1000 进，118 出' : 'Funnel: 1000 in, 118 out';
+  const desc = zh
+    ? '1000 个请求进来（20 个错误），只出来 118 个（20 红、98 灰）；仪表盘喊 17% errors，真相是 2%。'
+    : 'A thousand requests pour in (20 errors), only 118 come out (20 red, 98 gray); the dashboard shouts 17% errors while the truth is 2%.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -38,7 +38,9 @@ Notice what is missing from these definitions. There is no mention of a particul
 
 One more distinction, because it prevents a common confusion later: **head sampling** decides whether to keep a trace before the trace finishes, so it cannot favor errors — it does not know yet whether the request will fail. **Tail sampling** decides after the trace finishes, so it can keep every error and one in ten successes, which is the policy in this chapter.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a funnel: a thousand little dots pour in at the top, twenty red and nine hundred and eighty gray; at the bottom only a hundred and eighteen dots come out, twenty red and ninety-eight gray, and a big dashboard above them shouts "17% errors!" while a small true label next to it says "really 2%". The picture should read like a magic trick, not a flowchart.]
+![Funnel: 1000 requests in, 118 sampled out; dashboard shouts 17% errors, truth is 2%](../../docs/diagrams/textbook/44-funnel.svg)
+
+**Figure 44.1.** A thousand requests pour in (20 errors); only 118 come out (20 red, 98 gray), so the dashboard reads 17% errors while the truth is 2%.
 
 ## 3. One complete run, step by step
 
@@ -72,7 +74,9 @@ Second, **the Horvitz–Thompson rate is exact here only because the errors were
 
 Third, notice what the estimator needs and what it does not need. It needs the population size $N$ and the inclusion probability of every sampled trace, and it needs both to be known exactly. It does not need the inclusion probabilities of the traces that were not sampled, and it does not need to know how the sampling decision was made — only what probability each kept trace had. **Known probabilities and a known population are the whole contract.** If either is unknown, the estimator cannot be computed, and Section 5 is entirely about the ways that contract can break.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a balance scale: on the left pan twenty red error dots each labeled "×1", on the right pan ninety-eight gray success dots each labeled "×10", and the scale balances at a little flag that says "20 out of 1000 = 2%". The picture should read like a weighing, not a flowchart.]
+![Balance scale: twenty red errors times 1 balance ninety-eight gray successes times 10](../../docs/diagrams/textbook/44-balance.svg)
+
+**Figure 44.2.** Twenty red errors weighted ×1 balance ninety-eight gray successes weighted ×10: 20 out of 1000 = 2%.
 
 ## 4. Building the estimator
 
@@ -180,7 +184,9 @@ Now the assumptions, because they matter as much as the proof. The derivation as
 > **Key idea.** Weighting by $1/\pi_i$ is not a fudge factor. It is the unique weight that makes the expectation come out right: the indicator has expected value $\pi_i$, so dividing by $\pi_i$ makes each term's expectation exactly $y_i$, and the sum's expectation exactly $Y$. Any other weight leaves a bias behind. No other choice of weights fixes the raw rate, because the raw rate is the estimator with all weights equal to one — and equal weights are correct only when all the probabilities are equal.
 
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a tiny slot machine: each sampled trace is a coin going in, and out comes a stack of coins — one coin for a trace kept with p = 1, ten coins for a trace kept with p = 0.1 — with a small label "each coin stands for 1/p coins". The picture should read like a magic trick, not a flowchart.]
+![Slot machine: a coin in for p = 1 pays one coin out, for p = 0.1 pays ten coins out](../../docs/diagrams/textbook/44-slot-machine.svg)
+
+**Figure 44.3.** Each sampled trace is a coin in; a trace kept with p = 1 pays out one coin, a trace kept with p = 0.1 pays out ten — each coin stands for 1/p coins.
 
 ## 7. From code to variance
 
