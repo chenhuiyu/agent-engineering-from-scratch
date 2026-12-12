@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-bootstrap-hills — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-bootstrap-hills: paired bootstrap is a narrow hill, independent is twice as wide.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-bootstrap-hills:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '同样的 2,000 个点，两种宽度。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '配对让山变窄。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Same 2,000 dots, two widths.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Pairing keeps the hill narrow.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Bell-shaped pile of dots: x spread by width, y under a bell curve.
+  function hill(cx, baseY, spread, peakH, color) {
+    for (let i = 0; i < 90; i++) {
+      const n = (R.uniform(0, 1) + R.uniform(0, 1) + R.uniform(0, 1) - 1.5) / 1.5; // ~N(0,1) in [-1,1]
+      const x = cx + n * spread;
+      const h = peakH * Math.max(0, 1 - n * n);
+      const y = baseY - h * R.uniform(0.15, 1.0);
+      b.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${color}"/>`);
+    }
+    b.push(D.path(D.wline(R, cx - spread - 14, baseY + 14, cx + spread + 14, baseY + 14, 2.0), { stroke: D.INK, sw: 6 }));
+  }
+  // Left: paired — narrow tall hill.
+  hill(240, 560, 110, 210, D.TOOL);
+  b.push(D.T(240, 215, zh ? '配对 bootstrap' : 'paired bootstrap', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Flag on top: pole + flag + 0.02
+  b.push(D.path(D.wline(R, 240, 340, 240, 240, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(`<path d="M 240 240 L 306 258 L 240 282 Z" fill="${D.TOOL}"/>`);
+  b.push(D.T(320, 272, '0.02', 34, { weight: 700, fill: D.TOOL }));
+  // Bracket underneath spanning -0.03 to 0.08
+  b.push(D.path(D.wline(R, 130, 620, 350, 620, 1.5), { stroke: D.TOOL, sw: 6 }));
+  b.push(D.path(D.wline(R, 130, 620, 130, 644, 1.0), { stroke: D.TOOL, sw: 6 }));
+  b.push(D.path(D.wline(R, 350, 620, 350, 644, 1.0), { stroke: D.TOOL, sw: 6 }));
+  b.push(D.T(240, 690, '-0.03  to  0.08', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(240, 740, zh ? '宽度 0.11' : 'width 0.11', 26, { fill: D.MUTED, anchor: 'middle' }));
+
+  // Right: independent — same dots, flat and twice as wide.
+  hill(660, 560, 220, 105, D.FAILURE);
+  b.push(D.T(660, 250, zh ? '独立 bootstrap' : 'independent bootstrap', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(660, 690, zh ? '同样 2,000 个点' : 'same 2,000 dots', 26, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(660, 740, zh ? '宽度翻倍' : 'width doubles', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // width arrows under both hills
+  b.push(D.arrow(R, 130, 800, 350, 800, { color: D.TOOL, sw: 6, head: 18 }));
+  b.push(D.arrow(R, 440, 800, 880, 800, { color: D.FAILURE, sw: 6, head: 18 }));
+
+  if (zh) {
+    b.push(D.T(70, 920, '扯散配对，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, '宽度翻倍。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Break the pairing,', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, 'double the width.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '配对 bootstrap 的山窄一半' : 'Paired bootstrap hill is half as wide';
+  const desc = zh ? '配对 bootstrap 的 2,000 个差值挤成窄山，旗标 0.02，括号 -0.03 到 0.08；独立 bootstrap 同样多的点摊得宽一倍。'
+    : 'The paired bootstrap piles 2,000 deltas into a narrow hill flagged 0.02 with bracket -0.03 to 0.08; the independent bootstrap spreads the same dots twice as wide.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

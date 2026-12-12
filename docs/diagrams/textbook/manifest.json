@@ -50,7 +50,10 @@
   "33-paired-evals": [
     "33-concept",
     "33-worked",
-    "33-quantitative"
+    "33-paired-bags",
+    "33-bootstrap-hills",
+    "33-quantitative",
+    "33-resample-people"
   ],
   "49-ppo-objective": [
     "49-concept",

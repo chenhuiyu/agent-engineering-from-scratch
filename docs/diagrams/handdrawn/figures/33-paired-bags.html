@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-paired-bags — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-paired-bags: one bag keeps the pairing, two bags destroy it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-paired-bags:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '同一道题，同一次抽。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '不然比较就是编的。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Same task, same draw.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Or the comparison is fiction.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+  // divider between panels
+  b.push(D.path(D.wline(R, 450, 200, 450, 800, 2.0), { stroke: D.INK, sw: 5 }));
+
+  function bag(cx, cy, r) {
+    // sack: wobbly circle with a tied neck on top
+    b.push(D.path(D.wcircle(R, cx, cy, r, 3.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, cx - 16, cy - r - 4, cx - 8, cy - r - 30, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 16, cy - r - 4, cx + 8, cy - r - 30, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx - 22, cy - r - 28, cx + 22, cy - r - 28, 1.5), { stroke: D.INK, sw: 7 }));
+  }
+  function ball(cx, cy, r, num, color) {
+    b.push(D.path(D.wcircle(R, cx, cy, r, 2.0), { fill: '#FFFFFF', stroke: color, sw: 8 }));
+    b.push(D.T(cx, cy + 12, num, 32, { weight: 700, fill: color, anchor: 'middle' }));
+  }
+
+  // LEFT panel: one bag, the same ball 7 goes to OLD and NEW.
+  bag(240, 330, 78);
+  b.push(D.T(240, 212, zh ? '一个袋子' : 'ONE BAG', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.arrow(R, 200, 410, 165, 500, { color: D.TOOL, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 280, 410, 315, 500, { color: D.TOOL, sw: 7, head: 20 }));
+  ball(150, 560, 42, '7', D.TOOL);
+  ball(330, 560, 42, '7', D.TOOL);
+  b.push(D.T(150, 650, 'OLD', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(330, 650, 'NEW', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 395, 300, 90, D.SUCCESS));
+  b.push(D.T(240, 730, zh ? '7 号题的旧分' : 'old task 7', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(240, 772, zh ? '对上 7 号题的新分' : 'meets new task 7', 28, { weight: 700, anchor: 'middle' }));
+
+  // RIGHT panel: two bags, ball 7 vs ball 41.
+  bag(580, 330, 62);
+  bag(770, 330, 62);
+  b.push(D.T(675, 212, zh ? '两个袋子' : 'TWO BAGS', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 560, 395, 545, 500, { color: D.FAILURE, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 790, 395, 805, 500, { color: D.FAILURE, sw: 7, head: 20 }));
+  ball(545, 560, 42, '7', D.FAILURE);
+  ball(805, 560, 42, '41', D.FAILURE);
+  b.push(D.T(545, 650, 'OLD', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(805, 650, 'NEW', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 675, 278, 84, D.FAILURE));
+  b.push(D.T(675, 730, zh ? '7 号题的旧分' : 'old task 7', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(675, 772, zh ? '对上 41 号题的新分' : 'meets new task 41', 28, { weight: 700, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 920, '只有左边保留了配对。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, '右边比的是两道不同的题。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Only the left side', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, 'keeps the pairing.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个袋子配对，两个袋子拆散' : 'One bag pairs, two bags break the pairing';
+  const desc = zh ? '从一个袋子抽球，同一道题的两个得分待在一起；从两个袋子抽，7 号题的旧分会拿去和 41 号题的新分比。'
+    : 'Drawing from one bag keeps the same task\'s two scores together; drawing from two bags compares old task 7 against new task 41.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

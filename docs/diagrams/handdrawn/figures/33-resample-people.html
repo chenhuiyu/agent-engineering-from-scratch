@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-resample-people — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 33-resample-people: resample the person (cluster), not the balloon (item).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-resample-people:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '抽样抽人，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '不抽气球。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Resample the person,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'not the balloon.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 450, 200, 450, 820, 2.0), { stroke: D.INK, sw: 5 }));
+
+  const fills = [D.MODEL, D.TOOL, D.STATE, D.SUCCESS];
+  // A person with a bunch of 5 same-coloured balloons above.
+  function person(cx, groundY, color, scale) {
+    const r = 15 * scale;
+    const headY = groundY - 78 * scale;
+    // balloons: 5 circles in a cluster above the head
+    const offs = [[-34, -52], [0, -66], [34, -52], [-18, -26], [18, -26]];
+    for (const [dx, dy] of offs) {
+      const bx = cx + dx * scale, by = headY + dy * scale;
+      b.push(D.path(D.wcircle(R, bx, by, 13 * scale, 1.5), { fill: color, stroke: D.INK, sw: 5 }));
+      b.push(D.path(D.wline(R, bx, by + 13 * scale, cx, headY - r, 1.0), { stroke: D.INK, sw: 4 }));
+    }
+    // head + body
+    b.push(D.path(D.wcircle(R, cx, headY, r, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx, headY + r, cx, groundY, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx, groundY, cx - 20 * scale, groundY + 26 * scale, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, cx, groundY, cx + 20 * scale, groundY + 26 * scale, 1.5), { stroke: D.INK, sw: 6 }));
+  }
+  // A big hand reaching down from the top.
+  function hand(cx, cy, color) {
+    b.push(D.path(D.wline(R, cx - 14, cy - 70, cx - 14, cy - 10, 1.5), { stroke: color, sw: 9 }));
+    b.push(D.path(D.wline(R, cx + 14, cy - 70, cx + 14, cy - 10, 1.5), { stroke: color, sw: 9 }));
+    b.push(`<path d="M ${cx - 34} ${cy - 8} Q ${cx} ${cy + 34} ${cx + 34} ${cy - 8} L ${cx + 14} ${cy - 10} L ${cx - 14} ${cy - 10} Z" fill="none" stroke="${color}" stroke-width="9"/>`);
+  }
+
+  // LEFT panel: 4 people, a hand plucks single balloons out of different bunches.
+  const leftXs = [110, 200, 290, 380];
+  for (let i = 0; i < 4; i++) person(leftXs[i], 560, fills[i], 0.85);
+  hand(245, 300, D.FAILURE);
+  // a plucked balloon, torn away above the hand
+  b.push(D.path(D.wcircle(R, 245, 218, 15, 1.5), { fill: D.TOOL, stroke: D.INK, sw: 5 }));
+  b.push(D.crossMark(R, 395, 250, 70, D.FAILURE));
+  b.push(D.T(245, 660, zh ? '一个一个拽气球' : 'pluck balloons one by one', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(245, 700, zh ? '气球串被扯散了' : 'the bunches get torn apart', 26, { anchor: 'middle' }));
+
+  // RIGHT panel: a hand grabs whole people, balloons and all.
+  person(590, 560, D.MODEL, 0.85);
+  person(740, 560, D.TOOL, 0.85);
+  // big grabbing hand around the left person of the pair
+  b.push(D.path(D.wcircle(R, 590, 470, 106, 3.0), { stroke: D.SUCCESS, sw: 8 }));
+  hand(590, 330, D.SUCCESS);
+  b.push(D.checkMark(R, 800, 250, 80, D.SUCCESS));
+  b.push(D.T(665, 660, zh ? '整个人连气球一起抓' : 'grab whole people', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(665, 700, zh ? '每串都完整' : 'every bunch stays whole', 26, { anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 830, '每人 5 句改写，', 34, { weight: 700 }));
+    b.push(D.T(70, 880, '是一串，不是一把散气球。', 34, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 830, 'Five paraphrases per person', 34, { weight: 700 }));
+    b.push(D.T(70, 880, 'is one bunch, not loose balloons.', 34, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1010, '抽人，别抽气球。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, '区间才会说实话。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'Resample the person,', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, 'and the interval stays honest.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '抽样抽人，不抽气球' : 'Resample the person, not the balloon';
+  const desc = zh ? '4 个人每人 5 个同色气球。左边一只手从不同人手里各拽走一个气球，气球串被扯散；右边一只手整个人整个人地抓，连气球一起带走。'
+    : 'Four people hold five same-coloured balloons each. The left hand plucks single balloons from different bunches and tears them apart; the right hand grabs whole people, balloons and all.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@ Now consider a third possibility. The 100 questions are not 100 independent ques
 This chapter is about the discipline that separates "the number went up" from "the agent got better." It has three parts, and they fit in one sentence: **compare on identical tasks, count wins and losses separately, and put an honest interval around the difference.**
 
 ![Freeze tasks, pair results, resample pairs](../../docs/diagrams/textbook/33-concept.svg)
+
 **Figure 33.1.** Freeze the task set, run both versions on the same tasks, pair the results per task, and resample the pairs. Each step protects the comparison from a different kind of self-deception.
 
 ## 2. Six words that do all the work
@@ -65,6 +66,7 @@ Four numbers do all the work:
 - **3 tasks where only the old version succeeds.** These are the **losses**, or regressions. The change hurt here.
 
 ![Both succeed 77, 5 improved and 3 regressed, both fail 15](../../docs/diagrams/textbook/33-worked.svg)
+
 **Figure 33.2.** The 100 tasks split into four groups. Only the 8 discordant tasks — 5 wins and 3 losses — carry information about the difference. The other 92 measure difficulty, not improvement.
 
 Now compute delta. Each task contributes a difference $d_i = B_i - A_i$, where $B_i$ is the new version's score on task $i$ (1 for correct, 0 for wrong) and $A_i$ is the old version's score on the same task: $+1$ for a win, $-1$ for a loss, 0 for the other 92 tasks. The sum is 5 − 3 = 2. Divide by 100 tasks:
@@ -133,7 +135,9 @@ Then comes the line that decides whether the comparison is honest:
 
 Each draw computes one mean difference, `statistics.mean(new[b] - old[a] for a, b in zip(i, j))`. After 2,000 draws there are 2,000 plausible deltas. Sorting them and taking the 2.5th and 97.5th percentiles gives the interval: the middle 95% of the plausible values.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Left: draw one hand pulling the same numbered balls from one bag for both the old and new columns, with a big check mark — the same task's two scores stay together. Right: draw two hands pulling from two separate bags, with a big cross mark — old task 7 gets compared against new task 41. The picture should make it obvious at a glance that only the left side keeps the pairing.]
+![One bag pairs, two bags break the pairing](../../docs/diagrams/textbook/33-paired-bags.svg)
+
+**Figure 33.3.** Drawing both scores from one bag keeps task 7's old score paired with task 7's new score; drawing from two bags compares old task 7 against new task 41, and the pairing is destroyed.
 
 `experiment` builds the fixture from Section 3. Look at how `new` is constructed: `[1]*77 + [0]*3 + [1]*5 + [0]*15`. The four blocks are the four cells of the table — 77 both succeed, 3 only old, 5 only new, 15 both fail — laid out in the same order as `old = [1]*80 + [0]*20`. The order is arbitrary but the alignment is not: position 78 in `old` is 0 and position 78 in `new` is 1, a win; position 81 is 1 in `old` and 0 in `new`, a loss. If you shuffle one list without shuffling the other, the pairing breaks and every number downstream is garbage. That alignment is the entire content of "paired."
 
@@ -198,10 +202,13 @@ Both intervals contain zero. That is the most important fact in the output, and 
 - **It does not mean the new version is no better.** "Consistent with zero" is not "equal to zero." The interval also contains $+0.08$, a respectable improvement. The data cannot distinguish those possibilities at this sample size.
 - **It does not mean the two versions are equivalent.** Equivalence is a much stronger claim, and it needs a different design: a pre-chosen equivalence margin and enough tasks to show the whole interval fits inside it. Section 9 returns to this.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a pile of 2,000 little dots squished into a hill for the paired bootstrap, with a flag on top labeled 0.02 and a blue bracket underneath spanning -0.03 to 0.08. Next to it draw a second hill, the same dots but spread out flat and twice as wide, for the independent bootstrap. The picture should make the width doubling obvious at a glance.]
+![Paired bootstrap hill is half as wide](../../docs/diagrams/textbook/33-bootstrap-hills.svg)
+
+**Figure 33.4.** The paired bootstrap piles 2,000 deltas into a narrow hill, 0.02 with interval [−0.03, 0.08]; the independent bootstrap spreads the same dots twice as wide.
 
 ![Old accuracy 0.80, new accuracy 0.82](../../docs/diagrams/textbook/33-quantitative.svg)
-**Figure 33.3.** The two marginal accuracies, 0.80 and 0.82, as bars. The gap between them is the delta, 0.02 — but the bars alone cannot show the wins, the losses, or the width of the interval around the gap.
+
+**Figure 33.5.** The two marginal accuracies, 0.80 and 0.82, as bars. The gap between them is the delta, 0.02 — but the bars alone cannot show the wins, the losses, or the width of the interval around the gap.
 
 There is a second way to see the same uncertainty, and it is worth knowing because it explains *why* the interval has the width it does. The per-task differences $d_i$ have a standard deviation $\sigma_d$, and the standard error of their mean is
 
@@ -262,7 +269,9 @@ bootstrap([0]*100, [1]*5 + [0]*95)   # (0.05, (0.01, 0.09))
 
 Same 5 wins, honest interval, width 0.08. The difference between the two calls is not the data — it is what the resampling unit pretends the data are. **When tasks come in clusters, resample the clusters.** Draw whole users (or whole source documents, or whole question families) with replacement, and take all their tasks together. The interval will get wider, and the wider interval is the honest one. The deep dive's intermediate exercise asks you to build exactly this: five paraphrases per user, bootstrap the users, watch the interval widen.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw 4 little people, each holding a bunch of 5 same-coloured balloons (their paraphrases). Left: a hand plucking single balloons out of different bunches, with a big cross mark — the bunches get torn apart. Right: a hand grabbing whole people with all their balloons together, with a big check mark. The picture should say: resample the person, not the balloon.]
+![Resample the person, not the balloon](../../docs/diagrams/textbook/33-resample-people.svg)
+
+**Figure 33.6.** Each person holds five same-coloured balloons — their paraphrases. Plucking single balloons tears the bunches apart; grabbing whole people keeps every bunch intact. Resample the cluster, not the item.
 
 **Repeated tuning on the same set.** Every time you look at the test set, change something, and look again, the test set stops being a neutral judge. The best-looking change after twenty tries is partly the change and partly the luck of those particular tasks. The interval does not know about the nineteen tries that came before it, so it reports the certainty of one comparison, not twenty. The symptom is a delta that looks real on the tuning set and vanishes on fresh tasks. The fix is a holdout: a task set nobody tunes against, evaluated once, at the end. Section 9 makes this a launch gate.
 
