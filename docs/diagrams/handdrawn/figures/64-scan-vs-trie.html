@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>64-scan-vs-trie — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 64-scan-vs-trie: scan cost grows, trie cost stays flat after one build.
+// Accent: muted budget ochre on the one build payment.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('64-scan-vs-trie:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 790;
+
+  function coin(cx, cy, fill, stroke) {
+    b.push(`<ellipse cx="${cx}" cy="${cy}" rx="110" ry="24" fill="${fill}" stroke="${stroke}" stroke-width="7"/>`);
+  }
+
+  // tall pile: scan cost
+  b.push(D.T(250, 90, zh ? '扫描成本' : 'scan cost', 36, { weight: 700, fatten: true, anchor: 'middle' }));
+  const scanY = [620, 572, 524, 476, 428, 380, 332, 284];
+  scanY.forEach((y, i) => coin(250 + (i % 2 ? 4 : -4), y, '#FFFFFF', D.INK));
+  b.push(D.T(250, 293, '$', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(380, 400, zh ? '× 语言大小' : '× language size', 27));
+  b.push(D.T(380, 470, zh ? '× 步数' : '× steps', 27));
+
+  // short flat pile: trie cost
+  b.push(D.T(680, 90, zh ? 'trie 成本' : 'trie cost', 36, { weight: 700, fatten: true, anchor: 'middle' }));
+  b.push(D.T(680, 460, zh ? '一直很低' : 'stays low', 27, { fill: D.MUTED, anchor: 'middle' }));
+  coin(680, 516, '#FFFFFF', D.INK);
+  coin(680, 568, '#FFFFFF', D.INK);
+  coin(680, 620, '#FFF0D6', D.BUDGET);
+  b.push(D.T(680, 630, zh ? '建树一次' : 'build · once', 26, { fill: D.BUDGET, weight: 700, anchor: 'middle' }));
+
+  b.push(D.T(60, 730, zh ? '建树只付一次，之后每步都便宜。' : 'Pay once to build; every step after is cheap.', 30, { weight: 700, fatten: true }));
+  const title = zh ? '扫描成本 vs trie 成本' : 'Scan cost vs trie cost';
+  const desc = zh
+    ? '扫描成本是一摞高高的硬币，随语言大小和步数一起长高；trie 成本在付过一次建树费用后一直保持很低。'
+    : 'Scan cost is a tall pile of coins that grows with language size and steps; trie cost stays low after one build payment.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

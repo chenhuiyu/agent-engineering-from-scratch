@@ -403,5 +403,10 @@
     "59-qualified-tree",
     "59-name-only",
     "59-file-bar"
+  ],
+  "64-constrained-decoding": [
+    "64-renormalize",
+    "64-guardrail",
+    "64-scan-vs-trie"
   ]
 }

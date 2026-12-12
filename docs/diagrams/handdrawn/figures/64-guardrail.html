@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>64-guardrail — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 64-guardrail: the mask as a fenced road.
+// Accent: muted success green on the fence and the finish flag; the dead
+// end is marked with the failure red X (the only red in the figure).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('64-guardrail:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+
+  // left path: one step, then a dead end
+  b.push(D.path(D.wline(R, 420, 700, 150, 280, 3.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.crossMark(R, 150, 245, 110, D.FAILURE, 12));
+  b.push(D.T(150, 165, zh ? '死胡同' : 'dead end', 34, { fill: D.FAILURE, weight: 700, fatten: true, anchor: 'middle' }));
+
+  // right path: fenced on both sides, to the finish flag
+  b.push(D.path(D.wline(R, 480, 700, 760, 280, 3.0), { stroke: D.INK, sw: 9 }));
+  // fence rails, offset perpendicular to the path
+  b.push(D.path(D.wline(R, 505, 711, 785, 291, 2.0), { stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.path(D.wline(R, 454, 688, 734, 268, 2.0), { stroke: D.SUCCESS, sw: 7 }));
+  // fence posts — only near the two ends, so the walker mid-path
+  // stands clear between the rails
+  for (const t of [0.18, 0.82]) {
+    const px = 480 + 280 * t, py = 700 - 420 * t;
+    b.push(D.path(D.wline(R, px + 25, py + 11, px - 25, py - 11, 1.5), { stroke: D.SUCCESS, sw: 7 }));
+  }
+  b.push(D.T(775, 480, zh ? '护栏' : 'guardrail', 27, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  // finish flag
+  b.push(D.path(D.wline(R, 760, 280, 760, 150, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 760 150 L 840 172 L 760 198 Z', { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(760, 122, zh ? '终点' : 'finish', 30, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+
+  // small character walking the fenced path, standing clear of the posts
+  b.push(D.stick(R, 620, 490, 22, { expr: 'calm', tie: D.INK }));
+
+  // fork / start
+  b.push(D.T(450, 782, zh ? '起点' : 'start', 28, { weight: 700, anchor: 'middle' }));
+  const title = zh ? '掩码是护栏，不是流程图' : 'The mask is a guardrail, not a flowchart';
+  const desc = zh
+    ? '左边的路走一步就撞上红叉死胡同；右边的路两边有护栏，小人沿着它走到终点旗。'
+    : 'The left path ends in a red X after one step; the right path is fenced on both sides and a small character walks it to the finish flag.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

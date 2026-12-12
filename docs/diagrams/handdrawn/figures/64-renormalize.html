@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>64-renormalize — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 64-renormalize: ban token 1, rescale the survivors to sum to 1.
+// Accent: muted failure red on the crossed-out bar.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('64-renormalize:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  const bx = 250, scale = 480; // bar for p = 1 is 480 wide
+
+  function hbar(x, y, w, fill, stroke) {
+    b.push(D.path(D.wrect(R, x, y, w, 52, 10, 2.0), { fill: fill || '#FFFFFF', stroke: stroke || D.INK, sw: 8 }));
+  }
+
+  // --- before ---
+  b.push(D.T(60, 64, zh ? '之前' : 'before', 36, { weight: 700, fatten: true }));
+  const before = [
+    ['token 1', 0.6, true],
+    ['token 2', 0.3, false],
+    ['token 3', 0.1, false],
+  ];
+  before.forEach(([tok, p, banned], i) => {
+    const y = 100 + i * 80;
+    b.push(D.T(60, y + 36, tok, 28));
+    hbar(bx, y, p * scale, '#FFFFFF');
+    b.push(D.T(bx + p * scale + 16, y + 37, String(p), 30, { weight: 700 }));
+    if (banned) b.push(D.crossMark(R, bx + (p * scale) / 2, y + 26, 110, D.FAILURE, 12));
+  });
+
+  // --- renormalize arrow ---
+  b.push(D.arrow(R, 450, 350, 450, 405, { color: D.INK, sw: 8, head: 26 }));
+  b.push(D.T(490, 392, zh ? '重缩放' : 'renormalize', 30, { weight: 700 }));
+
+  // --- after ---
+  b.push(D.T(60, 470, zh ? '之后' : 'after', 36, { weight: 700, fatten: true }));
+  hbar(bx, 510, 0.75 * scale, '#FFFFFF');
+  b.push(D.T(bx + 0.75 * scale + 16, 547, '0.75', 30, { weight: 700 }));
+  hbar(bx, 590, 0.25 * scale, '#FFFFFF');
+  b.push(D.T(bx + 0.25 * scale + 16, 627, '0.25', 30, { weight: 700 }));
+  // the two pieces add up to one full bar
+  b.push(D.path(D.wrect(R, bx, 670, scale, 52, 10, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.path(D.wline(R, bx + 0.75 * scale, 670, bx + 0.75 * scale, 722, 1.5), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(bx + 0.375 * scale, 707, '0.75', 30, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  b.push(D.T(bx + 0.875 * scale, 707, '0.25', 30, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  b.push(D.T(bx + scale + 16, 707, '= 1', 30, { fill: D.SUCCESS, weight: 700 }));
+
+  b.push(D.T(60, 810, zh ? '被禁 token 的份额，分给了幸存者。' : "The banned token's share goes to the survivors.", 30, { weight: 700, fatten: true }));
+  const title = zh ? '重缩放：0.6、0.3、0.1 变成 0.75、0.25' : 'Renormalization: 0.6, 0.3, 0.1 become 0.75, 0.25';
+  const desc = zh
+    ? '禁掉概率 0.6 的 token 1，剩下的 0.3 和 0.1 除以 0.4，得到 0.75 和 0.25，两者相加又等于 1。'
+    : 'Banning token 1 with probability 0.6 leaves 0.3 and 0.1; dividing by 0.4 gives 0.75 and 0.25, which sum to 1 again.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
