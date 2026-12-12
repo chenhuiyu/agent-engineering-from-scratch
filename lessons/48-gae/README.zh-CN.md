@@ -1,109 +1,71 @@
+<!-- landing-page -->
 # 广义优势估计 GAE
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../47-discounted-returns/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md) · [前置知识](../47-discounted-returns/README.zh-CN.md)
+
+> **读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)** —— 完整的教材正文，包括引入故事、概念定义、手算例子、代码逐行讲解、失效模式、数学推导，以及带完整解答的习题 Q1–Q5。
 
 **L5 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学
+## 学什么
 
-TD 残差 δ_t=r_t+γ(1-d_t)V_{t+1}-V_t。GAE 以 γλ 和终止掩码反向累积残差。λ=0 为一步残差，λ=1 望远镜化为 bootstrap 回报减 V。真实收集器在截断边界要区分 bootstrap 与跨 episode trace 掩码。
+- TD 残差：某一步的意外，以及它怎么评判一个动作。
+- 优势：意外的加权和，以及它是拿来干什么的。
+- Lambda：在信任价值函数和信任采样未来之间的旋钮。
+- 终态掩码：为什么下一集的价值绝不能漏进来。
+- 望远镜恒等式：优势怎么连回折扣回报。
 
-![Generalized advantage estimation](../../docs/diagrams/mermaid/48-gae-1.svg)
+## 需要什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 或更新，只用标准库。
+- 不需要 GPU、API key、账号和联网。
+- 一个终端和一个文本编辑器。
+- 约 90–180 分钟，含练习。
 
-```
-graph LR
-    A["Rewards and values"] -->
-    B["TD residual"] -->
-    C["Backward γλ scan"] -->
-    D["Advantages"]
-```
-</details>
+## 本课的位置
 
-## 2. 手算案例
+- 基于：[第 47 课，折扣回报](../47-discounted-returns/README.zh-CN.md)。
+- 通向：[第 49 课，PPO 目标](../49-ppo-objective/README.zh-CN.md)，它把这些优势变成策略更新。
+- 在教材的弧线里，这是 RL 训练数学三章里的第二章：回报（47）、优势（48），然后是 PPO 目标（49）和 DPO 损失（50）。
 
-奖励 [1,2]、价值 [.5,1,9]、终止 [False,True]、γ=.9 时残差 [1.4,1]，λ=.5 时优势 [1.85,1]。
+## 学完标准
 
-## 3. 动手实验
+- 实验测试全部通过（见下）。
+- 不看表，能手算本章的 worked 例子。
+- 能用自己的话说清 lambda 从 0 变到 1 时发生了什么变化，以及付出了什么代价。
+- 能说出 values 列表为什么比 rewards 列表长一个，以及忘了终态掩码会出什么问题。
 
-实现 GAE，价值数组长度 T+1，终止处清空累积。
+## 跑实验
 
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
+1. 先读 [test_lab.py](test_lab.py)：每个测试都写明了它保护的是哪条契约。
+2. 在 [exercise.py](exercise.py) 里实现 `gae(rewards, values, done, gamma, lam)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 48-gae --exercise
+```
+
+4. 和参考实现对照：
+
+```bash
 python scripts/check.py 48-gae
 ```
 
-## 4. 消融与进阶研究
+第二条命令用 [solution.py](solution.py) 跑同一套测试。
 
-在固定种子的噪声价值估计上扫描 λ，测相对于精确回报的方差和误差。
+## 实验之后
 
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，这是本章的进阶研读。
+- 继续[第 49 课，PPO 目标](../49-ppo-objective/README.zh-CN.md)。
 
-## 5. 验收
+## 文件
 
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) —— 完整教材正文，从这里开始。
+- [exercise.py](exercise.py) —— 实验：实现 GAE。
+- [solution.py](solution.py) —— 参考实现。
+- [test_lab.py](test_lab.py) —— 你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) —— 进阶研读：偏差–方差取舍，以及对带噪声的价值估计器扫 lambda 的分层实验。
 
-## 6. 一手阅读
+## 主要阅读
 
 - https://arxiv.org/abs/1506.02438
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-GAE 将 TD 残差 δ=r+γVnext−V 按 (γλ)^k 衰减和，λ 在短 TD 与长回报间插。价值不准有偏方差取舍；终态 mask 防混 Episode。
-
-### 先预测，再看答案
-
-**问题：** δ=[1,2,3]、γ=.9、λ=.5，末终止。A0？
-
-<details><summary>完整参考解析</summary>
-
-γλ=.45，A2=3、A1=3.35、A0=2.5075。λ0 为 δ；正确终值 λ1 望远镜为折扣回报减 V。截断另定义 Bootstrap。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def gae(rewards,values,done,gamma,lam):
-    if len(values)!=len(rewards)+1 or len(done)!=len(rewards) or not (0<=gamma<=1 and 0<=lam<=1):
-        raise ValueError("invalid trajectory")
-    out=[0.0]*len(rewards)
-    a=0
-    for t in reversed(range(len(rewards))):
-        m=not done[t]
-        delta=rewards[t]+gamma*m*values[t+1]-values[t]
-        a=delta+gamma*lam*m*a
-        out[t]=a
-    return out
-```
-
-</details>
-
-```bash
-python scripts/check.py 48-gae
-python scripts/check.py 48-gae --exercise
-```
-
-### 进阶作业：从反例到验证
-
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
-
-<details><summary>参考设计、实验方案及验收</summary>
-
-逆扫比显式加权和，测终态截断 γ/λ 极值。模拟真价值及偏价值环境，多种子优势偏方差；冻结奖/值假设，数值验证区别训练收益。
-
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->

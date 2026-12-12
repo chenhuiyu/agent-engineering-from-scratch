@@ -1,109 +1,71 @@
+<!-- landing-page -->
 # Generalized advantage estimation
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../47-discounted-returns/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematics
+## What you will learn
 
-The TD residual is δ_t=r_t+γ(1-d_t)V_{t+1}-V_t. GAE recursively sums residuals with factor γλ and terminal masks. λ=0 gives the one-step residual; λ=1 telescopes to a bootstrapped return minus V. At a time-limit boundary, distinguish bootstrap masking from cross-episode trace masking in real collectors.
+- The TD residual: the surprise at one step, and how it judges an action.
+- The advantage: a weighted sum of surprises, and what it is for.
+- Lambda: the knob between trusting the value function and trusting the sampled future.
+- Terminal masks: why the next episode's value must never leak in.
+- The telescoping identity: how the advantage connects back to the discounted return.
 
-![Generalized advantage estimation](../../docs/diagrams/mermaid/48-gae-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Rewards and values"] -->
-    B["TD residual"] -->
-    C["Backward γλ scan"] -->
-    D["Advantages"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 47, discounted returns](../47-discounted-returns/README.md).
+- Leads to: [Lesson 49, the PPO objective](../49-ppo-objective/README.md), which turns these advantages into a policy update.
+- In the textbook arc, this is the second of three chapters on the mathematics of RL training: returns (47), advantages (48), then the PPO objective (49) and the DPO loss (50).
 
-Rewards [1,2], values [.5,1,9], done [False,True], γ=.9 give δ=[1.4,1]. λ=.5 gives [1.85,1].
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can compute the chapter's worked example by hand, without looking at the table.
+- You can explain, in your own words, what changes when lambda moves from 0 to 1 — and what it costs.
+- You can state why the values list is one longer than the rewards list, and what goes wrong when the terminal mask is forgotten.
 
-Implement gae(rewards,values,done,gamma,lam) with T+1 values and terminal resets.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `gae(rewards, values, done, gamma, lam)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 48-gae --exercise
+```
+
+4. Compare with the reference implementation:
+
+```bash
 python scripts/check.py 48-gae
 ```
 
-## 4. Ablation and advanced study
+The second command runs the same tests against [solution.py](solution.py).
 
-Sweep λ on a seeded noisy value estimator; measure variance and error against exact returns.
+## After the lab
 
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 49, the PPO objective](../49-ppo-objective/README.md).
 
-## 5. Mastery check
+## Files
 
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement GAE.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: the bias–variance trade-off and a layered experiment sweeping lambda against a noisy value estimator.
 
-## 6. Primary reading
+## Primary reading
 
 - https://arxiv.org/abs/1506.02438
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Generalized advantage estimation combines TD residuals δ_t=r_t+γV_{t+1}−V_t with decaying weights (γλ)^k. λ interpolates between short-horizon TD and longer returns; imperfect value estimates create bias and variance trade-offs. Terminal masking prevents mixing episodes.
-
-### Predict before revealing the answer
-
-**Question:** δ=[1,2,3], γ=.9, λ=.5, terminal after last. Compute A0.
-
-<details><summary>Worked answer</summary>
-
-γλ=.45. A2=3,A1=2+.45*3=3.35,A0=1+.45*3.35=2.5075. λ=0 gives δ; with proper terminal value λ=1 telescopes to discounted return minus V. Truncation needs separate bootstrap convention.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def gae(rewards,values,done,gamma,lam):
-    if len(values)!=len(rewards)+1 or len(done)!=len(rewards) or not (0<=gamma<=1 and 0<=lam<=1):
-        raise ValueError("invalid trajectory")
-    out=[0.0]*len(rewards)
-    a=0
-    for t in reversed(range(len(rewards))):
-        m=not done[t]
-        delta=rewards[t]+gamma*m*values[t+1]-values[t]
-        a=delta+gamma*lam*m*a
-        out[t]=a
-    return out
-```
-
-</details>
-
-```bash
-python scripts/check.py 48-gae
-python scripts/check.py 48-gae --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Compare reverse scan to explicit weighted sum; test terminals, truncation, γ/λ extremes. Simulate known-value and biased-value environments, estimate advantage bias/variance across seeds. Freeze reward/value assumptions and distinguish numerical validation from training returns.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->

@@ -1,107 +1,71 @@
+<!-- landing-page -->
 # Discounted returns and terminal masks
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../18-sampling/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematics
+## What you will learn
 
-In an episodic MDP, G_t=r_t+γ(1-d_t)G_{t+1}. A true terminal resets the future return; a time-limit truncation may bootstrap from a value estimate. Backward recursion costs O(T), unlike independently summing each suffix.
+- How one number scores a whole future: the discounted return.
+- Terminal masks: where one episode ends and the next begins.
+- Bootstrap values: what to do when a rollout is cut short by a time limit.
+- The reverse scan: why returns are computed backwards.
+- The discount factor as a horizon knob: how far ahead a decision is judged.
 
-![Discounted returns and terminal masks](../../docs/diagrams/mermaid/47-discounted-returns-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Reward sequence"] -->
-    B["Terminal mask"] -->
-    C["Backward return"] -->
-    D["Target"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 18, sampling](../18-sampling/README.md).
+- Leads to: [Lesson 48, generalized advantage estimation](../48-gae/README.md), which turns these returns into advantages.
+- In the textbook arc, this is the first of three chapters on the mathematics of RL training: returns (47), advantages (48), then the PPO objective (49) and the DPO loss (50).
 
-For rewards [1,2,3], done=[False,True,False], γ=.5 and bootstrap=4, returns are [2,2,5].
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can compute the chapter's worked example by hand, without looking at the table.
+- You can explain, in your own words, the difference between a true terminal state and a time-limit truncation — and what each one does to the return.
+- You can state the cost of the naive suffix sum versus the reverse scan, and why the scan is the one to implement.
 
-Implement returns(rewards,done,gamma,bootstrap=0); reject inconsistent lengths and invalid gamma.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `returns(rewards, done, gamma, bootstrap=0)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 47-discounted-returns --exercise
+```
+
+4. Compare with the reference implementation:
+
+```bash
 python scripts/check.py 47-discounted-returns
 ```
 
-## 4. Ablation and advanced study
+The second command runs the same tests against [solution.py](solution.py).
 
-Compare Monte Carlo returns with bootstrapped targets on a truncated chain; track bias when the value estimate is wrong.
+## After the lab
 
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 48, generalized advantage estimation](../48-gae/README.md).
 
-## 5. Mastery check
+## Files
 
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the returns function.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: termination semantics and a layered experiment on truncation bias.
 
-## 6. Primary reading
+## Primary reading
 
 - https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A return sums future rewards with discount γ, prioritizing nearer rewards and bounding infinite series when rewards are bounded and γ<1. G_t=r_t+γG_{t+1}. Terminal state has no future reward unless a bootstrap value is explicitly used for a truncated trajectory. Reward and return differ.
-
-### Predict before revealing the answer
-
-**Question:** Rewards [1,0,2], γ=.5. Compute returns for each position.
-
-<details><summary>Worked answer</summary>
-
-Backwards: G2=2,G1=0+.5*2=1,G0=1+.5*1=1.5. A terminal flag resets future continuation; truncation is not always terminal. Reverse scan is O(T) vs naive all suffix sums O(T²).
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def returns(rewards, done, gamma, bootstrap=0):
-    if len(rewards)!=len(done) or not 0<=gamma<=1:
-        raise ValueError("invalid trajectory")
-    out=[]
-    g=bootstrap
-    for r,d in zip(reversed(rewards),reversed(done)):
-        g=r+gamma*(not d)*g
-        out.append(g)
-    return out[::-1]
-```
-
-</details>
-
-```bash
-python scripts/check.py 47-discounted-returns
-python scripts/check.py 47-discounted-returns --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Compare reverse recurrence to direct summation on random finite sequences and γ=0,1 boundaries. Add done masks and bootstrap value for truncation; verify no reward from next episode crosses boundary. Sweep γ, report effective horizon and numerical error, not policy improvement without training.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
