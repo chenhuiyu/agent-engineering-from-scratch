@@ -1,150 +1,60 @@
+<!-- landing-page -->
 # Memory lineage, deletion and derived artifacts
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../25-memory-versioning/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../42-authority-boundaries/) · [Course home](../../README.md) · [Next lesson](../44-trace-sampling/)
 
-**L3 · 90–150 minutes · standard-library Python**
+**Level:** L3 · **Suggested time:** 90–150 minutes · **Prerequisites:** Lesson 25, especially memory versioning (Lesson 25); Lesson 10, memory · **Python:** standard library only
 
-## 1. Why this matters and how it works
+## Read the full chapter
 
-A memory may appear in raw messages, extracted facts, summaries, retrieval indexes and cached prompts. Deleting one row cannot guarantee removal from derived artifacts. Represent derivation as a directed graph from source to dependent. The transitive closure of a deletion target identifies affected artifacts in O(V+E) time; shared summaries may require regeneration from retained sources instead of blanket erasure. Production systems also need access checks, retention policy, tombstones, cache invalidation, backup expiration and audit evidence. This lab computes an impact set, not physical deletion or legal compliance.
+Start here: **[Textbook: Memory lineage — deleting a memory means deleting everything it became](TEXTBOOK.md)** — the complete book-style chapter. It starts from a user who asks to delete a trip to Lisbon and finds the memory alive in a fact, a summary, a vector, and a cache, defines the five ideas the chapter rests on (lineage, derivation graph, impact set, tombstone, regeneration), builds the impact-set search one line at a time, explains why deletion must be transitive, proves the linear running time, measures it at scale, and compares four ways to delete. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-Figure: derivation is a directed graph from source to dependent; the transitive closure of a deletion target is the impact set, in O(V+E).
+After this lesson you will be able to trace any deletion through the queue by hand and say exactly which layer each node is discovered in — see Done when below. One warning up front: deletion is a graph problem, not a row problem, and deleting the row only deletes the evidence that a deletion was requested.
 
-![Derivation graph and the transitive impact set](../../docs/diagrams/mermaid/43-memory-lineage-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the research experiment in the deep dive — the mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does.
 
-```
-graph TD
-    A["Sources"] --> B["Derived artifacts"]
-    B --> C["Derivation DAG"]
-    C --> D["affected(edges, targets)"]
-    D --> E["Transitive closure"]
-    E --> F["Impact set in O(V+E)"]
-    F --> G["Delete target + all dependents"]
-```
-</details>
+## What you will learn
 
-## 2. Worked example
+- The five ideas the chapter rests on: lineage, derivation graph, impact set, tombstone, and regeneration.
+- How to compute an impact set with a breadth-first search, and why the `seen` set is the termination condition.
+- Why deletion must follow every edge to the end, and what direct-only invalidation leaves behind.
+- How to prove the search runs in linear time, and how to check that bound with measured timings.
+- How to classify affected nodes after the search: delete, regenerate under a new revision, or tombstone.
+- What the search deliberately does not do: delete rows, write tombstones, expire backups, or enforce a retention policy.
 
-message1 feeds fact1 and summary1; fact1 feeds vector1; summary1 and vector1 feed cached_context. Deleting message1 affects all five nodes, but unrelated message2 survives.
+## Before you start
 
-Figure: message1 feeds fact1, summary1, vector1 and cached_context; unrelated message2 survives.
+You should be comfortable with Lesson 25's memory versioning and Lesson 10's memory, because this lesson assumes derivation is recorded as edges and focuses on what a deletion must follow. If you have not done Lesson 25 yet, do it first: the impact set only makes sense once you know where lineage comes from and how versions are tracked.
 
-![Worked example: deleting message1 affects five nodes](../../docs/diagrams/mermaid/43-memory-lineage-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## Hands-on lab
 
-```
-graph LR
-    A["message1"] --> B["fact1"]
-    A --> C["summary1"]
-    B --> D["vector1"]
-    C --> E["cached_context"]
-    D --> E
-    F["Delete message1"] --> G["Affects: message1, fact1, summary1, vector1, cached_context"]
-    H["message2"] --> I["Unrelated: survives"]
-```
-</details>
-
-## 3. Implementation lab
-
-Implement affected(edges, targets) where edges are (source, dependent) pairs. Include the targets themselves, handle multiple parents, duplicate edges and cycles, and return a set.
-
-Read the [tests](test_lab.py) and implement [exercise.py](exercise.py) before inspecting [solution.py](solution.py).
+Implement `affected(edges, targets)` in [exercise.py](exercise.py): return the set of all nodes reachable from the targets by following edges forward, including the targets themselves, handling cycles, duplicate edges, and missing targets. Read [test_lab.py](test_lab.py) first, implement the contract without copying the reference solution, then compare with [solution.py](solution.py). Python 3.11+ standard library only.
 
 ```bash
-python scripts/check.py 43-memory-lineage --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 43-memory-lineage
-```
-
-## 4. Failure-driven advanced assignment
-
-Add a regeneration planner that separates exclusive derived data from mixed-source summaries. Simulate stale replicas and out-of-order deletion events. Specify a verification query that checks every online index without treating eventual backup expiration as immediate erasure.
-
-Figure: a summary mixing sources must be regenerated from retained sources; backup expiration is not immediate erasure.
-
-![Shared summaries: regenerate, do not blanket-erase](../../docs/diagrams/mermaid/43-memory-lineage-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Shared summary mixes sources"] --> B["Blanket erasure destroys retained data"]
-    B --> C["Regenerate from retained sources"]
-    C --> D["Exclusive derived data: erase"]
-    D --> E["Mixed summaries: rebuild, not just delete"]
-    F["Backups and caches"] --> G["Expiration is not immediate erasure"]
-    G --> E
-```
-</details>
-
-## 5. Mastery check
-
-Submit the passing tests, at least one original counterexample, an experiment or failure trace, and a short design review explaining assumptions, trade-offs and limitations. Distinguish what the code proves from production guarantees it does not provide.
-
-## 6. Primary reading
-
-- https://www.w3.org/TR/prov-dm/
-
-Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A derived summary or embedding depends on source facts. Lineage records that relationship so updates or deletion invalidate every dependent record. A single-source delete is insufficient if stale derived artifacts remain retrievable. The dependency graph may have cycles or shared descendants; traverse with visited set.
-
-### Predict before revealing the answer
-
-**Question:** Source A feeds summary B and embedding C; B feeds answer cache D. Delete A. Which must be invalidated?
-
-<details><summary>Worked answer</summary>
-
-A,B,C,D, unless a derived artifact is recomputed without A and reauthorized. Use reverse dependency reachability and versioned source IDs. Logical invalidation must happen before retrieval, while physical removal may be asynchronous.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def affected(edges, targets):
-    from collections import defaultdict, deque
-    children = defaultdict(set)
-    for source, dependent in edges:
-        children[source].add(dependent)
-    seen = set(targets)
-    pending = deque(seen)
-    while pending:
-        node = pending.popleft()
-        for child in children[node]:
-            if child not in seen:
-                seen.add(child)
-                pending.append(child)
-    return seen
-```
-
-</details>
-
-```bash
-python scripts/check.py 43-memory-lineage
+# Check your implementation against the acceptance tests
 python scripts/check.py 43-memory-lineage --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The lab computes an impact set, not physical deletion or legal compliance. Deleting the rows, invalidating the cache, expiring the backups, and writing the tombstone are separate operations, performed by separate components after this function returns. A shared summary built from a deleted source and a retained source should be regenerated, not deleted — that classification is the subject of Section 9.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** build a larger graph with a shared dependent and a cycle, run the reference search on it, and confirm the shared node is counted once and the cycle terminates. Then add one original counterexample — for example a deletion where direct-only invalidation misses the most user-visible artifact — and a hand derivation of the running-time bound.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Record the baseline first: run the reference checks before you change anything, so a later failure is a change you made and not a broken starting point.
 
-Build graph with shared dependencies and cycles; invalidate transitive dependents in O(V+E) reachable subgraph. Compare direct-only and closure invalidation, track stale retrieval and unnecessary invalidation. Test recomputation with new revision, missing lineage fail-closed policy and backup retention separately.
+## Done when
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+- [ ] I can trace a deletion through the queue by hand and name the layer each node is discovered in.
+- [ ] I can explain why direct-only invalidation misses the cache on the lab graph, and why no depth limit fixes that.
+- [ ] My exercise passes the provided tests.
+- [ ] I added one original counterexample and a hand derivation with a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment: lineage completeness, tombstones, backup expiry, and audit.
 
-</details>
-<!-- editorial-v1:end -->
+## Links
+
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+
+Bring your failing test to the discussion, not just the error message.

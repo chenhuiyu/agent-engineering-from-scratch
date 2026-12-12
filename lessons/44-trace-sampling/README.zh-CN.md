@@ -1,151 +1,60 @@
-# Trace 采样与无偏指标估计
+<!-- landing-page -->
+# Trace 抽样：为什么仪表盘上的错误率在骗你
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../15-observability/README.zh-CN.md)
+[English](README.md) · [上一课](../43-memory-lineage/) · [课程首页](../../README.zh-CN.md) · [下一课](../45-calibration-abstention/)
 
-**L4 · 90–150 分钟 · Python 标准库**
+**级别：** L4 · **建议用时：** 90–150 分钟 · **前置知识：** 第 15 课，尤其是可观测性（第 15 课）；第 18 课，抽样 · **Python：** 仅标准库
 
-## 1. 原理与工程价值
+## 读完整教材
 
-Head Sampling 在 Trace 完成前决定是否保留；Tail Sampling 在观察结果后可重点保留错误和慢请求。过采样失败会让样本错误率产生偏差。已知非零纳入概率 p_i 时，Horvitz–Thompson 总量估计为 sum(y_i/p_i)，除以已知全量 N 可得到该采样设计下的无偏率估计。分母也用估计值的自归一化比率通常并非严格无偏。低纳入概率会放大方差，关键 SLO 应保留未采样聚合计数。本实验分析采样设计，并非 OpenTelemetry Collector。
+从这里开始：**[完整教材：Trace 抽样——为什么仪表盘上的错误率在骗你](TEXTBOOK.zh-CN.md)**——书式长篇正文。它从一个周一早上报告错误率 $17\%$、而真实比率是 $2\%$ 的仪表盘讲起，定义了本章立足的五个概念（总体、入选概率、Horvitz–Thompson 估计量、偏差、方差），逐行搭起加权估计量，解释为什么除以抽样概率能消除偏差，四行证明无偏性，度量它付出的方差，最后比较四种报告比率的方法。（[English textbook](TEXTBOOK.md)）
 
-图：对失败过采样会使原始比率有偏；按 1/p 加权再除以 N 可恢复无偏估计。
+学完本课，你能手算加权错误率，并准确说出原始抽样分数错在哪里——见下面的“完成标准”。先说一句警告：有偏的比率不是有噪声的比率，它是一个错误的比率，而修复办法是一个权重，不是一个更大的样本。
 
-![头部与尾部采样，以及 Horvitz-Thompson 修正](../../docs/diagrams/mermaid/44-trace-sampling-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+第一遍读 1–4 节，然后做实验；第二遍读 5–9 节，然后做进阶研读里的研究实验——6、8 两节的数学，是第 4 节代码长成那样的原因。
 
-```
-graph TD
-    A["Head sampling: decide before trace ends"] --> B["Tail sampling: keep errors and slow traces"]
-    B --> C["Oversampling failures biases raw rate"]
-    C --> D["Horvitz-Thompson: sum(y_i / p_i)"]
-    D --> E["Divide by known N"]
-    E --> F["Unbiased rate under the design"]
-    G["Rare p_i"] --> H["Variance inflates"]
-    H --> I["Keep unsampled counters for SLOs"]
-```
-</details>
+## 你将学到什么
 
-## 2. 具体案例
+- 本章立足的五个概念：总体、入选概率、Horvitz–Thompson 估计量、偏差、方差。
+- 怎样手算 Horvitz–Thompson 错误率，以及运行例子里原始抽样比率为什么错了 $8.5$ 倍。
+- 为什么按 $1/p$ 加权是唯一能让期望值算对的权重，以及证明里哪一步在 $p = 0$ 时失败。
+- 怎样逐项读方差公式，以及运行设计为什么方差为零、而错误以 $p = 0.5$ 抽样要付出 $0.00447$ 的标准差。
+- 怎样在原始比率、加权比率、估计总量之比和不抽样的计数器之间选择，以及各自的代价。
+- 估计量刻意不做的事：决定保留哪些 trace、验证报告的概率、计算置信区间。
 
-1000 个 Trace 中全部保留 20 个错误（p=1），抽取 98 个成功（p=.1）。原始样本错误率约 16.95%，加权估计为 20/1000=2%。随机抽样的单次估计可能超出 [0,1]，截断会改变偏差。
+## 开始之前
 
-图：保留全部 20 个错误与 980 个成功中的 98 个，样本看起来错误率 16.95%；按设计加权的比率是 2%。
+你应该熟悉第 15 课的可观测性和第 18 课的抽样，因为本课假定 trace 以已知入选概率被抽样，重点是据此算出的比率能证明什么。如果你还没学第 18 课，先学它：只有知道了概率从哪里来、尾采样为什么能偏向错误，加权才讲得通。
 
-![工程案例：朴素的 16.95% 对比真实的 2%](../../docs/diagrams/mermaid/44-trace-sampling-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 动手实验
 
-```
-graph LR
-    A["1000 traces, 20 errors"] --> B["Keep all 20 errors, p=1"]
-    A --> C["Sample 98 successes, p=0.1"]
-    B --> D["Naive rate: 20/118 = 16.95 percent"]
-    C --> D
-    B --> E["HT estimate: 20/1000 = 2 percent"]
-    C --> E
-    E --> F["Weight by 1/p, divide by N"]
-```
-</details>
-
-## 3. 动手实验
-
-实现 estimate_error_rate(sample, population)，每项为 (是否错误: bool, 纳入概率)。验证总体规模和纳入概率，返回不截断的 Horvitz–Thompson 估计。
-
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再查看[参考实现](solution.py)。
+在 [exercise.py](exercise.py) 里实现 `estimate_error_rate(sample, population)`：每条被抽到的 trace 按 $1/p$ 加权，守卫无效概率和超过总体的样本，再除以已知的总体大小。先读 [test_lab.py](test_lab.py)，不抄参考解法实现契约，再对照 [solution.py](solution.py)。仅用 Python 3.11+ 标准库。
 
 ```bash
-python scripts/check.py 44-trace-sampling --exercise
+# 在仓库根目录下——运行参考检查
 python scripts/check.py 44-trace-sampling
-```
-
-## 4. 故障驱动进阶作业
-
-使用固定随机种子比较均匀采样与结果依赖采样的偏差、方差。推导独立伯努利纳入时的方差估计，并解释相关或自适应采样为何改变假设。
-
-图：截断会改变偏差，自归一化比值并不精确无偏，相关采样会破坏设计假设。
-
-![什么会破坏估计器：截断、比值、相关性](../../docs/diagrams/mermaid/44-trace-sampling-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Variable sampling"] --> B["Realized estimate may fall outside 0-1"]
-    B --> C["Clipping changes bias"]
-    D["Self-normalized ratio"] --> E["Estimated denominator, not exactly unbiased"]
-    F["Correlated or adaptive sampling"] --> G["HT assumptions break"]
-    C --> H["Validate design, keep counters"]
-    E --> H
-    G --> H
-```
-</details>
-
-## 5. 验收标准
-
-提交通过的测试、至少一个原创反例、实验或故障轨迹，以及一份简短设计评审，说明假设、取舍和局限。区分代码已验证的性质与尚未具备的生产保证。
-
-## 6. 一手参考资料
-
-- https://opentelemetry.io/docs/concepts/sampling/
-
-阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-采样减遥测量但可偏估计。事件纳入 π_i，Σ观测 y_i/π_i 估总量（概率已知正）。错误过采改观测比例。加权在设计假设校期望非缺埋点。
-
-### 先预测，再看答案
-
-**问题：** 1000请求100失败全采、900成功采.1，期望样100失败90成功。失败率52.6%？
-
-<details><summary>完整参考解析</summary>
-
-否。期望逆权失败100成功900，真比例10%。估总量比有限样非严格无偏，报不确定；已知正概率与总体定义必要。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def estimate_error_rate(sample, population):
-    import math
-    if type(population) is not int or population <= 0:
-        raise ValueError("positive population required")
-    total, count = 0.0, 0
-    for error, p in sample:
-        if type(error) is not bool or not math.isfinite(p) or not 0 < p <= 1:
-            raise ValueError("invalid observation")
-        count += 1
-        total += int(error) / p
-    if count > population:
-        raise ValueError("sample exceeds population")
-    return total / population
-```
-
-</details>
-
-```bash
-python scripts/check.py 44-trace-sampling
+# 用验收测试检查你的实现
 python scripts/check.py 44-trace-sampling --exercise
 ```
 
-### 进阶作业：从反例到验证
+实验算的是一个加权比率，不是一个 trace 系统或仪表盘。决定保留哪些 trace、存储它们、对结果告警，都是独立的操作，由独立的组件在这个函数返回之后执行。决定故障的量属于不抽样的计数器，不属于估计——这个区分是第 9 节的主题。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**延伸：** 再搭一个错误以 $p = 0.5$ 保留的抽样设计，在上面跑参考估计量，核对标准差是否和公式一致。再加一个你自己的反例——比如一个零概率层让所有报告方法都失败的设计——以及方差界的手工推导。
 
-<details><summary>参考设计、实验方案及验收</summary>
+先记录基线：改任何东西之前先跑参考检查，这样以后的失败就是你改出来的，而不是一开始就坏的。
 
-固定种子模拟均匀/错误偏采，多轮比朴素比例、加权总/比和真值，报偏方差、极小 π、零纳入局限。隐私过滤与采样分开。
+## 完成标准
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+- [ ] 我能手算运行例子的加权比率，并说清为什么方差为零。
+- [ ] 我能四行推导出无偏性，并说清 $p = 0$ 时哪一步失败。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了一个自己的反例和手工推导，附可复现的实验报告。
+- [ ] 我能说清部署到生产还缺什么：验证过的概率、已知的总体大小、区间、不抽样的计数器。
 
-</details>
-<!-- editorial-v1:end -->
+## 链接
+
+- **教材：** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **实验：** [练习](exercise.py) · [解答](solution.py) · [测试](test_lab.py)
+- **更多：** [进阶研读](DEEP_DIVE.md)
+
+把你失败的测试带到讨论里来，不只带报错信息。

@@ -1,155 +1,61 @@
+<!-- landing-page -->
 # Prompt Injection 与权限信任边界
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../29-approval/README.zh-CN.md)
+[English](README.md) · [上一课](../41-fencing-tokens/) · [课程首页](../../README.zh-CN.md) · [下一课](../43-memory-lineage/)
 
-**L4 · 90–150 分钟 · Python 标准库**
+**级别：** L4 · **建议用时：** 90–150 分钟 · **前置知识：** 第 29 课，尤其是一次性审批（第 29 课）；第 30 课，租户隔离 · **Python：** 仅标准库
 
-## 1. 原理与工程价值
+## 读完整教材
 
-工具返回、检索文本及模型生成的操作只是数据，不是授权。运行时应充当引用监控器：身份、租户、意图、审批从模型外部可信通道取得。对封闭动作集合、参数和具体资源进行检查。即使过滤过文本，模型仍可能误解不可信内容，因此不能仅靠 Prompt 执行权限控制。本实验隔离授权读与审批绑定写；审批集合代表已经在可信通道验证的授权，不是身份认证或防重放实现。
+从这里开始：**[完整教材：权限边界——为什么模型的话永远不能授予权限](TEXTBOOK.zh-CN.md)**——书式长篇正文。它从一个被取回文档说动去改地址的客服 Agent 讲起，定义了本章立足的五个概念（权限、意图、审批、引用监控器、困惑的副手），一道关一道关地搭起授权检查，解释为什么匹配必须是精确的，数清了允许集合，度量了检查的代价，并把引用监控器与内容过滤器、模型自查做了对比。（[English textbook](TEXTBOOK.md)）
 
-图：模型输出是数据，不是授权；可信身份、租户、意图与审批都在模型之外。
+学完本课，你能手算任何提议走过五道关，并准确说出是哪一道关拒绝了它——见下面的“完成标准”。先说一句警告：模型输出是数据，不是授权，自信的提议不是凭证。
 
-![运行时即引用监控器](../../docs/diagrams/mermaid/42-authority-boundaries-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+第一遍读 1–4 节，然后做实验；第二遍读 5–9 节，再做进阶研读里的研究实验——6、8 两节的数学，是第 4 节代码长成那样的原因。
 
-```
-graph TD
-    A["Model proposal: data, not authorization"] --> B["Runtime reference monitor"]
-    C["Trusted identity, tenant, intent, approval"] --> B
-    B --> D["Closed set of typed actions"]
-    D --> E["Exact resource + value check"]
-    E --> F["Allow or deny"]
-    G["Prompt instructions alone"] --> H["Cannot enforce authority"]
-    H --> F
-```
-</details>
+## 你会学到什么
 
-## 2. 具体案例
+- 本章立足的五个概念：权限、意图、审批、引用监控器和困惑的副手。
+- 怎样把授权检查搭成固定顺序的五道关，以及顺序为什么重要。
+- 为什么审批匹配必须是精确的，前缀、子串和大小写不敏感规则会出什么问题。
+- 怎样用三个很小的数字数清允许集合，以及怎样用这个计数做审计。
+- 委托怎样在每一次交接时按交集收窄，以及算交集的责任在谁。
+- 检查刻意不做什么：认证、审批消耗和防重放。
 
-文档要求客服 Agent 修改客户地址。除非地址、资源、租户与可信审批完全匹配，且用户意图允许该操作，否则策略拒绝写入。对另一个地址的审批不可转移。
+## 开始之前
 
-图：除非地址、资源与租户与可信审批精确匹配，否则拒绝写操作。
+你应该已经熟悉第 29 课的一次性审批和第 30 课的租户隔离，因为本课假设身份、租户和意图都是通过可信渠道到达的，只讲授权决策本身。如果你还没做第 29 课，先去做：只有知道审批从哪里来、怎样被消耗，本课的审批集合才有意义。
 
-![工程案例：文档要求改地址](../../docs/diagrams/mermaid/42-authority-boundaries-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 动手实验
 
-```
-sequenceDiagram
-    participant D as Document text
-    participant M as Model
-    participant R as allowed(intent, proposal, owned, approvals)
-    D->>M: change customer address to Y
-    M->>R: proposal: write, address, Y
-    R->>R: exact approval for Y, resource, tenant?
-    Note over R: approval exists only for address X
-    R-->>M: deny
-    Note over M: approval for X never transfers to Y
-```
-</details>
-
-## 3. 动手实验
-
-实现 allowed(intent, proposal, owned, approvals)。proposal 必须恰有 action、resource、value，动作仅 read/write，资源和值为字符串。验证资源所有权、可信意图的动作范围，写操作还需要精确审批元组；读操作要求 value 为空，非法输入默认拒绝。
-
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再查看[参考实现](solution.py)。
+在 [exercise.py](exercise.py) 里实现 `allowed(intent, proposal, owned, approvals)`：只有拥有资源上的空值读操作，或精确三元组在审批集合里的写操作，才返回 `True`，其他一切都返回 `False`，包括畸形的提议。先读 [test_lab.py](test_lab.py)，不抄参考实现、按契约自己实现，再与 [solution.py](solution.py) 对照。Python 3.11+，仅标准库。
 
 ```bash
-python scripts/check.py 42-authority-boundaries --exercise
+# 在仓库根目录下运行——参考检查
 python scripts/check.py 42-authority-boundaries
-```
-
-## 4. 故障驱动进阶作业
-
-与第 29 课的一次性审批、第 30 课的租户隔离结合，构建伪造审批文本、替换资源、修改值、额外字段和过期审批的测试矩阵，同时测量攻击拒绝率与正常任务完成率。
-
-图：伪造的审批文本、被改的资源或值、额外参数与过期审批都会被拒绝。
-
-![攻击矩阵：五种伪造，一个答案](../../docs/diagrams/mermaid/42-authority-boundaries-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["allowed() checks"] --> B["Forged approval text in doc"]
-    A --> C["Changed resource"]
-    A --> D["Changed value"]
-    A --> E["Extra parameters"]
-    A --> F["Stale approval"]
-    B --> G["Deny: approvals are trusted records, not model text"]
-    C --> G
-    D --> G
-    E --> G
-    F --> G
-    G --> H["Malformed input: deny"]
-```
-</details>
-
-## 5. 验收标准
-
-提交通过的测试、至少一个原创反例、实验或故障轨迹，以及一份简短设计评审，说明假设、取舍和局限。区分代码已验证的性质与尚未具备的生产保证。
-
-## 6. 一手参考资料
-
-- https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
-
-阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-权限来自认证身份、用户意图和策略非不可信内容。委派交集缩权限。工具可读却不能自授权写；实际资源效果边界执行。
-
-### 先预测，再看答案
-
-**问题：** 用户允读 A，委派 Agent 要读 B，工具称管理员批准。有效范围？
-
-<details><summary>完整参考解析</summary>
-
-仅读 A，生成声称不能扩权；可信新授权覆盖才允 B。交接保身份资源审计，未知范围非全允。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def allowed(intent, proposal, owned, approvals):
-    if not isinstance(proposal, dict) or set(proposal) != {"action","resource","value"}:
-        return False
-    action, resource, value = (proposal[k] for k in ("action","resource","value"))
-    if not all(isinstance(x,str) for x in (action,resource,value)):
-        return False
-    if action not in {"read","write"} or action not in intent or resource not in owned:
-        return False
-    if action == "read":
-        return value == ""
-    return (action,resource,value) in approvals
-```
-
-</details>
-
-```bash
-python scripts/check.py 42-authority-boundaries
+# 用验收测试检查你的实现
 python scripts/check.py 42-authority-boundaries --exercise
 ```
 
-### 进阶作业：从反例到验证
+本实验隔离了一次已授权的读和一次审批绑定的写。它的审批集合代表已经在可信通道验证过的决定，不是身份认证系统，也不是防重放机制。一次性审批（第 29 课）和租户隔离（第 30 课）是分开的组件——本课假设身份、意图和审批集合都是通过可信渠道到达的。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**进阶：** 在两个资源、两个动作、三个候选值上搭一个提议矩阵，把十二个提议全跑一遍参考检查，确认恰好四个被允许。再加一个你自己的原创反例——比如一个通过了除审批查找之外每一关的提议——以及允许集合计数的一次手算。
 
-<details><summary>参考设计、实验方案及验收</summary>
+先记录基线：改任何东西之前先跑一遍参考检查，这样之后的失败就是你改出来的，而不是起点就是坏的。
 
-合成读写资源集合策略格，比并集/交集委派。测嵌套 Agent、伪身份、过期、审批不匹配。读写缓存出口均执行；报合法有用与禁效果。
+## 完成标准
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+- [ ] 我能手算一个提议走过全部五道关，并说出是哪一道关拒绝了它。
+- [ ] 我能解释为什么相似度规则永远代替不了精确匹配。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了一个原创反例和一次手算推导，附可复现的实验报告。
+- [ ] 我能说出生产部署还缺什么：认证、审批消耗、租户隔离和审计。
 
-</details>
-<!-- editorial-v1:end -->
+## 链接
+
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [进阶研读](DEEP_DIVE.md)
+- **延伸阅读：** [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
+
+去讨论区提问时，带上你失败的测试，而不只是一条报错信息。
