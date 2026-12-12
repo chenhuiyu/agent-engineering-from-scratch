@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-memory-versioning-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 25-memory-versioning-2 — generated from docs/diagrams/mermaid/25-memory-versioning-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "W1", "label": "Worker 1"}, {"id": "W2", "label": "Worker 2"}, {"id": "S", "label": "Store"}], "messages": [{"a": "W1", "b": "S", "label": "read key, version 2", "reply": false, "self": false}, {"a": "W2", "b": "S", "label": "read key, version 2", "reply": false, "self": false}, {"a": "W1", "b": "S", "label": "update(expected=2, value A)", "reply": false, "self": false}, {"a": "S", "b": "W1", "label": "ok, now version 3", "reply": true, "self": false}, {"a": "W2", "b": "S", "label": "update(expected=2, value B)", "reply": false, "self": false}, {"a": "S", "b": "W2", "label": "ValueError: version conflict", "reply": true, "self": false}, {"a": "W2", "b": "S", "label": "reread, merge, update(expected=3)", "reply": false, "self": false}, {"a": "S", "b": "W2", "label": "ok, now version 4", "reply": true, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "W1", "b": "S", "label": "read key, version 2", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "W2", "b": "S", "label": "read key, version 2", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "W1", "b": "S", "label": "update(expected=2, value A)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "W1", "label": "ok, now version 3", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "W2", "b": "S", "label": "update(expected=2, value B)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "W2", "label": "ValueError: version conflict", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "W2", "b": "S", "label": "reread, merge, update(expected=3)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "W2", "label": "ok, now version 4", "reply": true, "self": false}}], "id": "25-memory-versioning-2", "title": {"en": "Two workers, one stale version: the conflict"}, "desc": {"en": "Sequence diagram: Worker 1, Worker 2, Store exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-memory-versioning-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

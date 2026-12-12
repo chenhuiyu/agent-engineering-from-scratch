@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-memory-versioning-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 25-memory-versioning-3 — generated from docs/diagrams/mermaid/25-memory-versioning-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "v0: empty", "label_zh": "v0: empty"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "v1: fact A, source S1", "label_zh": "v1: fact A, source S1"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "v2: fact B, source S2", "label_zh": "v2: fact B, source S2"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "v3: fact A updated, source S3", "label_zh": "v3: fact A updated, source S3"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Read: latest version", "label_zh": "Read: latest version"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "History kept with provenance", "label_zh": "History kept with provenance"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Delete: tombstone, not silent erase", "label_zh": "Delete: tombstone, not silent erase"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "v1", "label_zh": "v1"}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "v2", "label_zh": "v2"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "25-memory-versioning-3", "title": {"en": "Version chain with provenance"}, "desc": {"en": "Flowchart: v0: empty to Delete: tombstone, not silent erase (7 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-memory-versioning-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

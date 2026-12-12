@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-memory-versioning — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 25-memory-versioning — generated from docs/diagrams/mermaid/25-memory-versioning.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Write fact", "label_zh": "Write fact"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "New version", "label_zh": "New version"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Store with version", "label_zh": "Store with version"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Concurrent write", "label_zh": "Concurrent write"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Version conflict?", "label_zh": "Version conflict?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Resolve explicitly", "label_zh": "Resolve explicitly"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Read latest version", "label_zh": "Read latest version"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "25-memory-versioning", "title": {"en": "Versioned memory and conflict resolution — diagram"}, "desc": {"en": "Flowchart: Write fact to Read latest version (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-memory-versioning');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
