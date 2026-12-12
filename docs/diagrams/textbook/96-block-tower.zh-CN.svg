@@ -1,1 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 840" role="img" aria-labelledby="title desc"><title id="title">从上往下拆一座三块积木的塔</title><desc id="desc">一座三块积木搭成的小塔，每块都压在下面那块上；一只手从上往下把积木拿掉，另一只手试图先抽走最下面那块，塔摇摇欲坠。</desc><rect width="900" height="840" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="130" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">从上往下拆塔。</text><path d="M660.0 320.0 L661.8 306.7 L661.4 293.3 L660.2 280.0 L658.0 266.7 L659.1 253.3 L660.0 240.0" fill="none" stroke="#087C78" stroke-width="8"/><path d="M 660.0 240.0 L 670.9 266.0 L 649.1 266.0 Z" fill="#087C78"/><text x="700" y="280" font-size="27" font-weight="700" fill="#087C78">从上面拿</text><path d="M560.0 220.0 L549.9 238.3 L538.7 256.0 L529.1 274.5 L520.5 293.6 L511.3 312.4 L500.0 330.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M600.0 210.0 L589.0 227.8 L579.7 246.5 L569.2 264.6 L561.5 284.1 L550.6 302.0 L540.0 320.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M529.1 352.0 L526.4 364.4 L517.3 373.4 L505.0 379.8 L492.7 373.3 L480.5 366.2 L478.3 352.0 L482.9 339.3 L492.2 329.9 L505.0 326.9 L517.4 330.6 L526.3 339.7 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 492 374 L 492 388 Q 492 398 505 398 Q 518 398 518 388 L 518 374" fill="none" stroke="#111111" stroke-width="7"/><path d="M 600.2 350.0 L 616.5 365.4 L 642.0 332.4" fill="none" stroke="#087C78" stroke-width="9"/><path d="M645.7 350.0 L645.4 364.7 L633.7 373.8 L620.0 378.1 L605.3 375.5 L595.7 364.1 L594.4 350.0 L594.9 335.5 L607.1 327.6 L620.0 322.3 L632.7 328.0 L645.1 335.5 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 366.0 402.8 L 562.0 402.8 Q 574.0 404.0 574.0 416.0 L 573.1 470.0 Q 574.0 482.0 562.0 482.0 L 366.0 483.3 Q 354.0 482.0 354.0 470.0 L 355.7 416.0 Q 354.0 404.0 366.0 404.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="464" y="454" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">3 · 出票</text><path d="M 352.0 482.3 L 548.0 482.6 Q 560.0 482.0 560.0 494.0 L 561.0 548.0 Q 560.0 560.0 548.0 560.0 L 352.0 560.2 Q 340.0 560.0 340.0 548.0 L 338.9 494.0 Q 340.0 482.0 352.0 482.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="450" y="532" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">2 · 占款</text><path d="M 352.0 560.7 L 548.0 558.9 Q 560.0 560.0 560.0 572.0 L 559.5 626.0 Q 560.0 638.0 548.0 638.0 L 352.0 638.1 Q 340.0 638.0 340.0 626.0 L 338.7 572.0 Q 340.0 560.0 352.0 560.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="450" y="610" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1 · 订座</text><path d="M 318 500 L 304 510 L 318 520 L 304 530" fill="none" stroke="#111111" stroke-width="6"/><path d="M 592 500 L 606 510 L 592 520 L 606 530" fill="none" stroke="#111111" stroke-width="6"/><path d="M300.0 644.0 L350.0 644.2 L400.0 644.4 L450.0 645.6 L500.0 642.4 L550.0 642.4 L600.0 644.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M170.0 680.0 L186.2 670.1 L202.7 660.8 L219.1 651.2 L235.1 640.9 L251.1 630.6 L268.0 622.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M190.0 640.0 L205.8 630.9 L223.2 625.1 L239.6 617.2 L255.8 608.9 L270.9 598.5 L288.0 592.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M325.0 600.0 L323.0 613.3 L312.4 621.5 L300.0 623.7 L286.1 624.0 L275.3 614.2 L272.2 600.0 L277.4 587.0 L287.1 577.7 L300.0 572.5 L311.8 579.6 L322.7 586.9 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 320 592 L 332 592 Q 340 600 332 608 L 320 608" fill="none" stroke="#111111" stroke-width="7"/><path d="M320.0 668.0 L303.3 666.5 L286.7 669.7 L270.0 667.3 L253.3 669.2 L236.7 668.2 L220.0 668.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 220.0 668.0 L 244.0 657.9 L 244.0 678.1 Z" fill="#111111"/><path d="M232.4 502.4 L239.1 507.5 L243.4 514.9 L250.4 519.6 L256.3 525.4 L261.5 532.0 L267.6 537.6" fill="none" stroke="#111111" stroke-width="9"/><path d="M267.6 502.4 L262.7 509.3 L255.6 513.9 L250.8 520.8 L243.8 525.5 L238.5 532.0 L232.4 537.6" fill="none" stroke="#111111" stroke-width="9"/><text x="60" y="730" font-size="27" font-weight="700" fill="#111111">别先抽最下面那块！</text><text x="70" y="800" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">先抽最下面那块，塔就倒了。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 890" role="img" aria-labelledby="title desc">
+<title id="title">从上往下拆一座三块积木的塔</title>
+<desc id="desc">一座三块积木搭成的小塔，每块都压在下面那块上；一只手从上往下把积木拿掉，另一只手试图先抽走最下面那块，塔摇摇欲坠。</desc>
+<rect width="1200" height="890" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="130" font-size="44" font-weight="700" fill="#111111">从上往下拆塔。</text>
+<rect x="250" y="410" width="340" height="70" rx="10" fill="#F7FCF7" stroke="#111111" stroke-width="6"/>
+<text x="420" y="456" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">3 · 出票</text>
+<rect x="250" y="490" width="340" height="70" rx="10" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="420" y="536" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">2 · 占款</text>
+<rect x="250" y="570" width="340" height="70" rx="10" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="420" y="616" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1 · 订座</text>
+<text x="1000" y="280" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">从上面拿</text>
+<line x1="950" y1="310" x2="640" y2="425" stroke="#087C78" stroke-width="5" stroke-dasharray="7 7"/>
+<path d="M 632 428 L 642.4 415.9 L 647.8 430.3 Z" fill="#087C78"/>
+<path d="M 984.7 556.9 L 982.9 574.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<path d="M 1015.3 556.9 L 1017.1 574.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<ellipse cx="982.9" cy="576.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<ellipse cx="1017.1" cy="576.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<path d="M 963.1 508.3 Q 940.6 475.0 947.8 446.2" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<path d="M 1036.9 508.3 Q 1059.4 475.0 1052.2 446.2" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<ellipse cx="1000" cy="515.5" rx="43.2" ry="46.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1000" cy="430" r="37.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 992.8 394.9 Q 1000 382.3 1007.2 394.9" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<circle cx="986.5" cy="425.5" r="5" fill="#2E2E2E"/>
+<circle cx="1013.5" cy="425.5" r="5" fill="#2E2E2E"/>
+<circle cx="975.7" cy="439.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1024.3" cy="439.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 986.5 441.7 Q 1000 454.3 1013.5 441.7" fill="none" stroke="#2E2E2E" stroke-width="4.05"/>
+<path d="M 137.25 770.75 L 135.75 785.75" fill="none" stroke="#2E2E2E" stroke-width="9.0"/>
+<path d="M 162.75 770.75 L 164.25 785.75" fill="none" stroke="#2E2E2E" stroke-width="9.0"/>
+<ellipse cx="135.8" cy="787.2" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<ellipse cx="164.2" cy="787.2" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<path d="M 119.25 730.25 Q 102.75 707.75 108.75 688.25" fill="none" stroke="#2E2E2E" stroke-width="8.25"/>
+<path d="M 180.75 730.25 Q 208.5 717.5 222.0 698.0" fill="none" stroke="#2E2E2E" stroke-width="8.25"/>
+<ellipse cx="150" cy="736.2" rx="36" ry="39" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="150" cy="665" r="31.5" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 132.0 650.0 Q 138.75 645.5 145.5 649.25" fill="none" stroke="#2E2E2E" stroke-width="3.0"/>
+<path d="M 154.5 649.25 Q 161.25 645.5 168.0 650.0" fill="none" stroke="#2E2E2E" stroke-width="3.0"/>
+<circle cx="138.8" cy="661.2" r="4.1" fill="#2E2E2E"/>
+<circle cx="161.2" cy="661.2" r="4.1" fill="#2E2E2E"/>
+<ellipse cx="150" cy="678.5" rx="6" ry="7.5" fill="#2E2E2E"/>
+<path d="M 111.0 639.5 Q 104.25 649.25 111.0 653.0 Q 117.75 649.25 111.0 639.5 Z" fill="#6FA8DC"/>
+<path d="M 189.0 635.0 Q 183.75 642.5 189.0 645.5 Q 194.25 642.5 189.0 635.0 Z" fill="#6FA8DC"/>
+<text x="350" y="745" font-size="27" font-weight="700" fill="#B4233A">别先抽最下面那块！</text>
+<text x="70" y="845" font-size="34" font-weight="700" fill="#111111">先抽最下面那块，塔就倒了。</text>
+</g>
+</svg>

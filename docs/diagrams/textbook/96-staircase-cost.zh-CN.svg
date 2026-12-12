@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title desc"><title id="title">三级台阶，每级挂着失败的价签</title><desc id="desc">一段三级台阶往上走，每一级标着在该处失败时的动作个数：第一步失败是 1 个，第二步是 3 个，第三步是 5 个，每往上一级加二。</desc><rect width="900" height="760" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="130" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">越晚失败，越贵。</text><path d="M 70 640 L 70 560 L 320 560 L 320 440 L 570 440 L 570 320 L 830 320 L 830 640 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M 132.0 479.6 L 248.0 478.7 Q 260.0 480.0 260.0 492.0 L 258.1 524.0 Q 260.0 536.0 248.0 536.0 L 132.0 535.0 Q 120.0 536.0 120.0 524.0 L 121.4 492.0 Q 120.0 480.0 132.0 480.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="190" y="519" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">1 个动作</text><path d="M 402.0 358.1 L 518.0 360.0 Q 530.0 360.0 530.0 372.0 L 530.6 404.0 Q 530.0 416.0 518.0 416.0 L 402.0 415.8 Q 390.0 416.0 390.0 404.0 L 390.5 372.0 Q 390.0 360.0 402.0 360.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="460" y="399" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">3 个动作</text><path d="M 662.0 240.1 L 778.0 238.6 Q 790.0 240.0 790.0 252.0 L 789.8 284.0 Q 790.0 296.0 778.0 296.0 L 662.0 297.3 Q 650.0 296.0 650.0 284.0 L 650.5 252.0 Q 650.0 240.0 662.0 240.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="720" y="279" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">5 个动作</text><path d="M290.0 420.0 L348.7 382.2 L407.0 343.8 L464.8 304.6 L523.3 266.6 L582.1 229.0 L640.0 190.0" fill="none" stroke="#9A5707" stroke-width="8"/><path d="M 640.0 190.0 L 624.3 213.4 L 612.3 195.2 Z" fill="#9A5707"/><text x="330" y="290" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">每上一级 +2</text><text x="195" y="610" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">第 1 步失败</text><text x="445" y="610" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">第 2 步失败</text><text x="700" y="610" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">第 3 步失败</text><text x="70" y="724" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">第三步失败，要花五个动作。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">三级台阶，每级挂着失败的价签</title>
+<desc id="desc">一段三级台阶往上走，每一级标着在该处失败时的动作个数：第一步失败是 1 个，第二步是 3 个，第三步是 5 个，每往上一级加二。</desc>
+<rect width="1200" height="800" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="130" font-size="44" font-weight="700" fill="#111111">越晚失败，越贵。</text>
+<rect x="100" y="500" width="330" height="140" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<rect x="430" y="400" width="330" height="240" fill="#DBEAFE" stroke="#111111" stroke-width="6"/>
+<rect x="760" y="300" width="330" height="340" fill="#93C5FD" stroke="#111111" stroke-width="6"/>
+<text x="265" y="570" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1 个动作</text>
+<text x="595" y="470" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">3 个动作</text>
+<text x="925" y="370" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">5 个动作</text>
+<text x="545" y="340" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">每上一级 +2</text>
+<text x="265" y="695" font-size="24" fill="#536579" text-anchor="middle">第 1 步失败</text>
+<text x="595" y="695" font-size="24" fill="#536579" text-anchor="middle">第 2 步失败</text>
+<text x="925" y="695" font-size="24" fill="#536579" text-anchor="middle">第 3 步失败</text>
+<text x="70" y="758" font-size="34" font-weight="700" fill="#111111">第三步失败，要花五个动作。</text>
+</g>
+</svg>

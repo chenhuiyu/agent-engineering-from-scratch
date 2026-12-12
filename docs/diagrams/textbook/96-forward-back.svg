@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 730" role="img" aria-labelledby="title desc"><title id="title">Three steps forward, then back along the undo loops</title><desc id="desc">Three boxes in a row for the three steps, each with a small curved arrow looping back underneath it labelled as its undo; a big arrow walks forward across the boxes, then a second arrow walks backward along the undo loops.</desc><rect width="900" height="730" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="130" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Three steps, three undos.</text><path d="M70.0 210.0 L196.7 208.9 L323.3 209.4 L450.0 208.2 L576.7 211.3 L703.3 211.3 L830.0 210.0" fill="none" stroke="#B4233A" stroke-width="9"/><path d="M 830.0 210.0 L 800.0 222.6 L 800.0 197.4 Z" fill="#B4233A"/><text x="450" y="180" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">forward</text><path d="M 84.0 280.5 L 266.0 280.4 Q 280.0 280.0 280.0 294.0 L 280.0 376.0 Q 280.0 390.0 266.0 390.0 L 84.0 389.7 Q 70.0 390.0 70.0 376.0 L 71.2 294.0 Q 70.0 280.0 84.0 280.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="175" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">1</text><text x="175" y="362" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">seat</text><path d="M 110 396 C 110 470, 240 470, 240 396" fill="none" stroke="#111111" stroke-width="7"/><path d="M 240 392 L 227 414 L 253 414 Z" fill="#111111"/><text x="175" y="512" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">undo</text><path d="M 349.0 281.6 L 531.0 280.7 Q 545.0 280.0 545.0 294.0 L 546.8 376.0 Q 545.0 390.0 531.0 390.0 L 349.0 388.1 Q 335.0 390.0 335.0 376.0 L 336.6 294.0 Q 335.0 280.0 349.0 280.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="440" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">2</text><text x="440" y="362" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">funds</text><path d="M 375 396 C 375 470, 505 470, 505 396" fill="none" stroke="#111111" stroke-width="7"/><path d="M 505 392 L 492 414 L 518 414 Z" fill="#111111"/><text x="440" y="512" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">undo</text><path d="M 614.0 279.7 L 796.0 281.7 Q 810.0 280.0 810.0 294.0 L 810.0 376.0 Q 810.0 390.0 796.0 390.0 L 614.0 388.8 Q 600.0 390.0 600.0 376.0 L 601.0 294.0 Q 600.0 280.0 614.0 280.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="705" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">3</text><text x="705" y="362" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">ticket</text><path d="M 640 396 C 640 470, 770 470, 770 396" fill="none" stroke="#111111" stroke-width="7"/><path d="M 770 392 L 757 414 L 783 414 Z" fill="#111111"/><text x="705" y="512" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">undo</text><path d="M830.0 570.0 L703.3 571.7 L576.7 571.2 L450.0 571.9 L323.3 570.1 L196.7 570.7 L70.0 570.0" fill="none" stroke="#B4233A" stroke-width="9"/><path d="M 70.0 570.0 L 100.0 557.4 L 100.0 582.6 Z" fill="#B4233A"/><text x="450" y="622" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">backward</text><text x="70" y="694" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The way back is the reverse of the way there.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">Three steps forward, then back along the undo loops</title>
+<desc id="desc">Three boxes in a row for the three steps, each with a small curved arrow looping back underneath it labelled as its undo; a big arrow walks forward across the boxes, then a second arrow walks backward along the undo loops.</desc>
+<rect width="1200" height="740" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="130" font-size="44" font-weight="700" fill="#111111">Three steps, three undos.</text>
+<text x="600" y="185" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">forward</text>
+<line x1="140" y1="215" x2="1050" y2="215" stroke="#087C78" stroke-width="7"/>
+<path d="M 1062 215 L 1046 223.8 L 1046 206.2 Z" fill="#087C78"/>
+<rect x="140" y="240" width="240" height="160" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="260" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<text x="260" y="366" font-size="27" fill="#111111" text-anchor="middle">seat</text>
+<path d="M 190 405 Q 260 475 330 405" fill="none" stroke="#536579" stroke-width="5"/>
+<path d="M 330 405 L 325.9 419.2 L 315.8 409.1 Z" fill="#536579"/>
+<text x="260" y="520" font-size="24" fill="#536579" text-anchor="middle">undo</text>
+<rect x="480" y="240" width="240" height="160" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+<text x="600" y="366" font-size="27" fill="#111111" text-anchor="middle">funds</text>
+<path d="M 530 405 Q 600 475 670 405" fill="none" stroke="#536579" stroke-width="5"/>
+<path d="M 670 405 L 665.9 419.2 L 655.8 409.1 Z" fill="#536579"/>
+<text x="600" y="520" font-size="24" fill="#536579" text-anchor="middle">undo</text>
+<rect x="820" y="240" width="240" height="160" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="940" y="322" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<text x="940" y="366" font-size="27" fill="#111111" text-anchor="middle">ticket</text>
+<path d="M 870 405 Q 940 475 1010 405" fill="none" stroke="#536579" stroke-width="5"/>
+<path d="M 1010 405 L 1005.9 419.2 L 995.8 409.1 Z" fill="#536579"/>
+<text x="940" y="520" font-size="24" fill="#536579" text-anchor="middle">undo</text>
+<line x1="1060" y1="575" x2="150" y2="575" stroke="#B4233A" stroke-width="7"/>
+<path d="M 138 575 L 154 566.2 L 154 583.8 Z" fill="#B4233A"/>
+<text x="600" y="632" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">backward</text>
+<text x="70" y="714" font-size="34" font-weight="700" fill="#111111">The way back is the reverse of the way there.</text>
+</g>
+</svg>
