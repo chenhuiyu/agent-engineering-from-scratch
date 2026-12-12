@@ -173,5 +173,10 @@
     "36-cascade-cost",
     "36-staircase",
     "36-checks-grid"
+  ],
+  "37-grounding": [
+    "37-claim-cards",
+    "37-three-doors",
+    "37-span-check"
   ]
 }

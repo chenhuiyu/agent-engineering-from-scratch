@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-claim-cards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 37-claim-cards: one answer sentence split into two claims. "30 days" is
+// supported by Doc A; "free shipping" points at nothing, so abstain there.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-claim-cards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  if (zh) {
+    b.push(D.T(70, 78, '一句话，两条主张。', 30));
+    b.push(D.T(70, 150, '一条一条查主张，别整句查。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One answer, two claims.', 30));
+    b.push(D.T(70, 150, 'Check each claim, not the sentence.', 44, { weight: 700, fatten: true }));
+  }
+  // The answer sentence, then the split.
+  b.push(D.path(D.wrect(R, 70, 210, 760, 84, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 264, zh ? '退货 30 天内有效，包邮。' : 'Returns take 30 days with free shipping.', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 245, 294, 245, 350, { sw: 7 }));
+  b.push(D.arrow(R, 655, 294, 655, 350, { sw: 7 }));
+  // Card 1: supported.
+  b.push(D.path(D.wrect(R, 70, 360, 350, 200, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(245, 440, '"30 days"', 36, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 245, 505, 46, D.TOOL, 10));
+  b.push(D.arrow(R, 245, 560, 245, 610, { color: D.TOOL, sw: 7 }));
+  b.push(D.path(D.wrect(R, 145, 620, 200, 84, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(245, 674, zh ? '文档 A' : 'Doc A', 30, { weight: 700, anchor: 'middle' }));
+  // Card 2: unsupported.
+  b.push(D.path(D.wrect(R, 480, 360, 350, 200, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(655, 440, '"free shipping"', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 655, 505, 46, D.FAILURE, 10));
+  b.push(D.arrow(R, 655, 560, 655, 610, { color: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wrect(R, 555, 620, 200, 84, 10, 2.0), { fill: 'none', stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(655, 674, zh ? '什么都没有' : 'nothing here', 26, { anchor: 'middle', fill: D.MUTED }));
+  // Speech bubble: abstain here.
+  b.push(D.path(D.wrect(R, 560, 750, 270, 90, 40, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 620, 838, 640, 872, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 660, 838, 640, 872, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(695, 808, zh ? '在这里弃答' : 'abstain here', 30, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  if (zh) {
+    b.push(D.T(70, 970, '一条没根据的主张，整句都不成立。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 970, 'One unsupported claim fails the answer.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一条一条查主张，别整句查' : 'Check each claim, not the sentence';
+  const desc = zh
+    ? '答案拆成两条主张：“30 天”有文档 A 支持，打勾；“包邮”指向一片空白，打叉——在这里弃答。'
+    : 'One answer splits into two claims: "30 days" is supported by Doc A, while "free shipping" points at empty space — abstain there.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

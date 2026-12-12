@@ -76,7 +76,9 @@ Second, **a list of claims fails if any claim fails**. The function checks `all(
 
 Third, **the checker never repairs**. When `('a', '10 days')` fails, the function does not try document `b`, where the quote actually lives. It returns `False` and stops. Repairing silently would hide a routing error — the claim cited the wrong document, and that error deserves to be visible. A checker that guesses is a checker that cannot be trusted, because its `True` might mean "supported" or it might mean "supported after I fixed it for you."
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw an answer sentence split into two claim cards: the first card labelled "30 days" has a blue checkmark and an arrow to document A, the second card labelled "free shipping" has a big red X and an arrow pointing at empty space, with a speech bubble saying "abstain here".]
+![One answer sentence split into two claim cards: "30 days" with a blue checkmark pointing to Doc A, and "free shipping" with a red X pointing at empty space, with a speech bubble saying "abstain here"](../../docs/diagrams/textbook/37-claim-cards.svg)
+
+**Figure 37.1.** One answer, two claims: "30 days" is supported by Doc A, while "free shipping" points at nothing — abstain there. One unsupported claim fails the whole answer.
 
 Now consider the subtler version of the same run. Suppose the claim is `('a', '30 day')` — a substring of the real quote, missing the final `s`. The checker returns `True`, because `'30 day' in 'Policy: 30 days'` is true. A substring match cannot tell a complete quote from a truncated one. That is a real limitation of the lab, and Section 5 is entirely about these edges.
 
@@ -171,7 +173,9 @@ Read the response column as a list of promises. Each one is a property you can w
 
 A verdict $V(c, e)$ describes the outcome for claim $c$ against evidence $e$. Here $V$ is the verdict function, $c$ is the claim, $e$ is the evidence, and the value is one of supported, contradicted, or insufficient. That notation draws the boundary between the two halves of the system precisely. The checker lives in verdicts: it classifies claims against evidence. The answer lives in statements: it decides what to say given the verdicts. When something goes wrong, that boundary tells you where to look. If a claim was misclassified, fix the checker. If a contradicted claim was stated anyway, fix the answer layer.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw three doors labelled SUPPORTED, CONTRADICTED and INSUFFICIENT. Behind the first door is a claim with a blue checkmark; behind the second, the same claim with a big red X; behind the third, an empty room with a question mark and a small sign saying "abstain".]
+![Three doors labeled SUPPORTED, CONTRADICTED, and INSUFFICIENT: behind the first the claim "30 days" with a blue checkmark, behind the second the same claim with a red X, behind the third an empty room with a question mark and an "abstain" sign](../../docs/diagrams/textbook/37-three-doors.svg)
+
+**Figure 37.2.** The same claim behind three doors: supported is stated with its citation, contradicted is corrected, not stated, and insufficient means abstain.
 
 Production needs a few more distinctions than this chapter's checker. A claim can be **partially supported**: the evidence supports the number but not the unit, or the date but not the condition. A claim can be supported by one version and contradicted by another, which needs an authority rule, not a recency rule. And a claim can be **correct but unsupported**: the world agrees with it, but the cited evidence does not say so. A correct-but-unsupported claim is still an unsupported claim — grounding is about the evidence, not about the world — and the correct response is to find better evidence or abstain, not to state it because it happens to be true. The verdict exists so that the code has somewhere to put its uncertainty instead of hiding it.
 
@@ -226,7 +230,9 @@ But the quadratic shape has a sharper edge when the documents are long. A quote 
 
 The same shape appears in a second place, and it is worth naming. An answer with $N$ claims needs $N$ checks, and each check is independent — so the checks parallelize trivially. But the verdicts do not compose trivially: one unsupported claim fails the whole answer, so the answer's verdict is only known when the last check finishes. The latency of grounding an answer is the latency of its slowest claim check, not the average. Keep the evidence short, keep the spans local, and the gate stays fast.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a tiny document labelled "span, 200 chars" with a magnifying glass and a blue checkmark next to it, and a huge book labelled "whole book, 1,000,000 chars" with a tired character pushing it uphill, and an arrow labelled "check the span, not the book" pointing from the book to the small document.]
+![A tiny document labeled "span, 200 chars" with a magnifying glass and a blue checkmark, and a huge book labeled "whole book, 1,000,000 chars" with a tired stick figure pushing it uphill; an arrow points from the book to the span](../../docs/diagrams/textbook/37-span-check.svg)
+
+**Figure 37.3.** Check the quote against the 200-character span, not the 1,000,000-character book: the same quote, 5,000× less work. Retrieve the span first, then check.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost or error, repeated across many claims, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — check the quote instead of counting the citation, report precision and recall separately, check spans instead of whole documents. That is what agent engineering is.
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-span-check — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 37-span-check: check the quote against the retrieved span (200 chars),
+// not the whole book (1,000,000 chars). Same quote, 5,000x less work.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-span-check:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '同一段引文，两种完全不同的活。', 30));
+    b.push(D.T(70, 150, '检查片段，别检查整本书。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same quote, two very different jobs.', 30));
+    b.push(D.T(70, 150, 'Check the span, not the book.', 44, { weight: 700, fatten: true }));
+  }
+  // Left: the tiny span document with a magnifier and a blue check.
+  b.push(D.path(D.wrect(R, 90, 260, 200, 260, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  for (const dy of [300, 330, 360, 390, 420, 450]) {
+    b.push(D.path(D.wline(R, 115, dy, 265, dy, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.path(D.wcircle(R, 330, 330, 42, 2.0), { stroke: D.TOOL, sw: 7 }));
+  b.push(D.path(D.wline(R, 360, 360, 405, 405, 1.5), { stroke: D.TOOL, sw: 8 }));
+  b.push(D.checkMark(R, 330, 460, 52, D.TOOL, 10));
+  b.push(D.T(190, 590, zh ? '片段' : 'span', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(190, 630, '200 chars', 28, { anchor: 'middle', fill: D.MUTED }));
+  // Right: the huge book.
+  b.push(D.path(D.wrect(R, 520, 260, 300, 320, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 520, 260, 545, 260, 1.5), { stroke: D.BUDGET, sw: 6 }));
+  for (const dy of [320, 350, 380, 410, 440, 470, 500, 530]) {
+    b.push(D.path(D.wline(R, 560, dy, 790, dy, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(670, 630, zh ? '整本书' : 'whole book', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(670, 670, '1,000,000 chars', 28, { anchor: 'middle', fill: D.MUTED }));
+  // Arrow from the book to the span: check here, not there.
+  b.push(D.arrow(R, 810, 745, 330, 745, { color: D.TOOL, sw: 7 }));
+  b.push(D.T(570, 727, zh ? '查这里，别查那里' : 'check here, not there', 28, { weight: 700, anchor: 'middle', fill: D.TOOL }));
+  // A tired stick figure pushes the book uphill.
+  b.push(D.path(D.wline(R, 480, 950, 850, 830, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.stick(R, 620, 830, 42, { expr: 'surprised', tie: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 690, 820, 90, 60, 8, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(735, 858, '1M', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(620, 985, zh ? '推着整本书上坡' : 'pushing the whole book uphill', 24, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 1070, '同一段引文，工作量少 5000 倍。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1070, 'Same quote, 5,000× less work.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '检查片段，别检查整本书' : 'Check the span, not the book';
+  const desc = zh
+    ? '引文只要对着 200 个字符的片段查，带放大镜和对勾；对着 1,000,000 个字符的整本书查，就是推着书上坡。先取回片段，再查引文。'
+    : 'Check the quote against the 200-character span, magnifier and checkmark included; checking it against the 1,000,000-character book is pushing the book uphill. Retrieve the span first, then check.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

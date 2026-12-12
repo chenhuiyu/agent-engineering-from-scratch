@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-three-doors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 37-three-doors: three verdicts for the same claim. Supported: check.
+// Contradicted: red X. Insufficient: an empty room, a question mark, abstain.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-three-doors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '同一条主张，三种裁决。', 30));
+    b.push(D.T(70, 150, '推开门，看裁决。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same claim, three verdicts.', 30));
+    b.push(D.T(70, 150, 'Open the door. Read the verdict.', 44, { weight: 700, fatten: true }));
+  }
+  const doors = zh
+    ? [['支持', D.SUCCESS], ['矛盾', D.FAILURE], ['证据不足', D.MUTED]]
+    : [['SUPPORTED', D.SUCCESS], ['CONTRADICTED', D.FAILURE], ['INSUFFICIENT', D.MUTED]];
+  const xs = [70, 340, 610];
+  for (let i = 0; i < 3; i++) {
+    const x = xs[i];
+    const cx = x + 110;
+    b.push(D.T(cx, 248, doors[i][0], 28, { weight: 700, anchor: 'middle', fill: doors[i][1] }));
+    // Door frame + open door panel (ajar, swung to the left).
+    b.push(D.path(D.wrect(R, x, 280, 220, 420, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, x + 30, 300, x + 62, 300, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x + 30, 300, x + 30, 680, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x + 30, 680, x + 62, 680, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x + 62, 300, x + 62, 680, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wcircle(R, x + 52, 500, 8, 1.5), { fill: D.INK, stroke: 'none', sw: 0 }));
+    if (i === 0) {
+      b.push(D.T(cx + 28, 420, '"30 days"', 30, { weight: 700, anchor: 'middle' }));
+      b.push(D.checkMark(R, cx + 28, 520, 56, D.TOOL, 10));
+    } else if (i === 1) {
+      b.push(D.T(cx + 28, 420, '"30 days"', 30, { weight: 700, anchor: 'middle' }));
+      b.push(D.crossMark(R, cx + 28, 520, 56, D.FAILURE, 10));
+    } else {
+      b.push(D.T(cx + 28, 440, '?', 90, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+      b.push(D.path(D.wrect(R, cx - 32, 540, 120, 64, 8, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+      b.push(D.T(cx + 28, 582, zh ? '弃答' : 'abstain', 24, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+    }
+  }
+  // What each verdict means, under the doors.
+  const notes = zh
+    ? ['照着说，附引用', '别这么说，去纠正', '别说，或标不确定']
+    : ['state it + cite', 'correct it', 'abstain / uncertain'];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(xs[i] + 110, 770, notes[i], 24, { anchor: 'middle', fill: D.MUTED }));
+  }
+  if (zh) {
+    b.push(D.T(70, 980, '证据不足就弃答，别猜。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 980, 'Insufficient means abstain, not guess.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '推开门，看裁决' : 'Open the door. Read the verdict';
+  const desc = zh
+    ? '同一条主张“30 天”：支持的门后是打勾的主张；矛盾的门后是同一条主张加大红叉；证据不足的门后是一间空屋子、一个问号和一块“弃答”牌子。'
+    : 'The same claim, "30 days", behind three doors: supported shows the claim with a check, contradicted shows it with a red X, insufficient shows an empty room, a question mark, and an "abstain" sign.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
