@@ -1,5 +1,7 @@
 # Visual standard / 图表视觉规范
 
+> **Historical standard.** [V4](VISUAL_STYLE-v4.md) takes precedence; see [figure ownership](FIGURE_PIPELINE.md). Do not run retired V1 generators on current artwork.
+
 Version 2.0 · Hand-drawn doodle style. Supersedes v1.0 (top-conference paper
 style, parked on branch `redraw-samples`, not merged). Scope: all textbook
 figures (12 chapters) first, then the 30 localized + 231 legacy diagrams.
