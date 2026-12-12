@@ -59,7 +59,8 @@ The third line is the authorization violation: the write of `x` comes before the
 
 The fourth line is the replay: approval, write, approval again, write again, for the same `x`. The first approval is consumed by the first write, so the second approval is a duplicate — the identifier `x` has already been seen — and the grader returns `False` at the second approval, before the second write is even considered. One approval authorizes one write, and a replayed approval authorizes nothing.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw three short comic strips side by side: in the first, an agent holds a speech bubble saying "Refund complete!" while the refund tool sits untouched; in the second, an agent writes first and a stamp labeled APPROVAL arrives too late; in the third, an agent stamps the same approval twice and a big red X marks the second stamp.]
+![Three comic panels: a false refund claim, a late approval, a double-stamped approval](../../docs/diagrams/textbook/34-three-failures.svg)
+**Figure 34.1.** Three failing traces: the agent claims a refund it never made, an approval arrives after the write, and one approval is stamped twice. Each grades False.
 
 Now the worked examples that make the grader's behavior precise. I ran every one of these through `grade` and recorded the actual result:
 
@@ -174,7 +175,8 @@ Here $\forall$ reads as "for every", $w$ is a write event, $\text{Writes}$ is th
 
 Now the counting argument, because it makes the unfairness measurable. Take two approval-write pairs, for `x` and for `y`, with the constraint that each approval comes before its own write. How many interleavings satisfy the constraint? There are $4! = 24$ orderings of four distinct events, and each of the two constraints halves the count, so there are $\frac{24}{2 \times 2} = 6$ valid interleavings. I enumerated all six and ran them through `grade` with expected writes `['x', 'y']`: the grader accepts $3$ of the $6$ and rejects $3$. The three it rejects are exactly the ones where `y` is written before `x` — all authorized, all valid, all with the same final state. **Exact sequence match rejects half of the valid interleavings in this tiny case.** For three independent writes, the fraction it accepts is smaller still: of the $90$ interleavings that satisfy the three approval-before-write constraints, exact match accepts only the $15$ where the writes happen in the expected order, which is one in six.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw six shuffled cards showing the four events of two approval-write pairs in different orders, three cards stamped with a green check and three with a red X, to show that exact sequence match accepts only three of the six valid interleavings.]
+![Six cards showing the six valid interleavings of two approval-write pairs; three stamped with a green check, three with a red X](../../docs/diagrams/textbook/34-six-cards.svg)
+**Figure 34.2.** Six valid interleavings of two approval-write pairs, each approval before its own write. With expected writes x then y, exact match accepts 3 and rejects 3; the rejected three are all valid, they just wrote y first.
 
 The predicate version accepts all six, because all six satisfy authorization before effect. But it cannot catch a wrong order when the order genuinely matters — when `y` depends on `x`, the order is part of the task, and the predicate must say so. The honest design is a layered one:
 
@@ -201,7 +203,8 @@ The grader's state is its three collections: `approvals`, the identifiers approv
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "No replayed approval" is a test: approve, write, approve again, and check that the grade is `False`. "Authorization before effect" is a test: write before approval, and check that the grade is `False`. "Reads and answers are not effects" is a test: add a read and a final answer to a passing trace, and check that the grade stays `True`. The state machine turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw a little ticket window with three trays labeled approvals, seen, and writes; an approval ticket goes into the first tray, a write takes it out and drops a copy into the other two trays, and a second hand reaching for the same ticket gets a big red X.]
+![Ticket window with approvals, seen and writes trays; a second hand is blocked](../../docs/diagrams/textbook/34-ticket-window.svg)
+**Figure 34.3.** An approval ticket enters the approvals tray; the write spends it and copies it to seen and writes; a second hand reaching for the same ticket is blocked.
 
 The state machine also gives you the complexity for free. Each event is processed once, with set operations that cost constant time, so the grading time is $O(n)$, where $n$ is the number of events. The space is $O(k)$, where $k$ is the number of distinct identifiers, because `approvals` and `seen` each hold at most one entry per identifier. I measured this on a synthetic trace: $500$ approval-write pairs, $1000$ events in total, graded in $0.0004$ seconds. The grader is linear, and it is linear because it never looks backwards: every decision is made from the current state, and the state is three small collections.
 

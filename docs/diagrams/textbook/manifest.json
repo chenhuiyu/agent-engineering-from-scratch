@@ -157,5 +157,10 @@
     "32-cookie-jar",
     "32-three-doors",
     "32-ledger"
+  ],
+  "34-trace-evals": [
+    "34-three-failures",
+    "34-six-cards",
+    "34-ticket-window"
   ]
 }

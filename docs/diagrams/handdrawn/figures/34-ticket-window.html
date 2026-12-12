@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-ticket-window — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 34-ticket-window: three trays — approvals, seen, writes.
+// An approval goes in, a write spends it and copies it to seen and writes;
+// a second hand reaching for the same ticket gets a red X.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-ticket-window:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+
+  if (zh) {
+    b.push(D.T(70, 78, '一次审批，一次写入。', 30));
+    b.push(D.T(70, 140, '三个托盘管着数。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One approval, one write.', 30));
+    b.push(D.T(70, 140, 'Three trays keep the count.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- ticket window: clerk + approval ticket ----
+  b.push(D.path(D.wrect(R, 70, 200, 760, 110, 14, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 180, 255, 26, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 145, 300, 215, 300, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 300, 235, 70, 55, 8, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.T(335, 272, 'x', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(420, 272, zh ? '审批票 x' : 'approval ticket x', 26, { anchor: 'start' }));
+  // counter with a slot over the approvals tray
+  b.push(D.path(D.wline(R, 70, 420, 170, 420, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 260, 420, 830, 420, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 70, 450, 170, 450, 2), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 260, 450, 830, 450, 2), { stroke: D.INK, sw: 8 }));
+  // arrow 1: ticket drops through the slot into the approvals tray
+  b.push(D.arrow(R, 335, 295, 200, 500, { color: D.STATE }));
+
+  // ---- three trays ----
+  const trays = [
+    ['approvals', 90], ['seen', 350], ['writes', 610],
+  ];
+  for (const [label, x] of trays) {
+    b.push(D.T(x + 100, 505, label, 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, x, 520, 200, 100, 12, 2), { stroke: D.INK, sw: 7 }));
+  }
+  // approvals tray: ticket x, spent (struck through)
+  b.push(D.path(D.wrect(R, 150, 550, 80, 50, 8, 2), { fill: '#DDF5F1', stroke: D.STATE, sw: 6 }));
+  b.push(D.T(190, 585, 'x', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 152, 552, 228, 598, 1.5), { stroke: D.MUTED, sw: 5 }));
+  b.push(D.T(190, 615, zh ? '已花掉' : 'spent', 18, { fill: D.MUTED, anchor: 'middle' }));
+  // seen tray: copy of x
+  b.push(D.path(D.wrect(R, 410, 550, 80, 50, 8, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(450, 585, 'x', 28, { weight: 700, anchor: 'middle' }));
+  // writes tray: copy of x
+  b.push(D.path(D.wrect(R, 670, 550, 80, 50, 8, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(710, 585, 'x', 28, { weight: 700, anchor: 'middle' }));
+  // the write spends the approval: arrows between trays
+  b.push(D.T(450, 472, zh ? '一次写入把它花掉' : 'the write spends it', 24, { anchor: 'middle' }));
+  b.push(D.miniArrow(R, 292, 566, D.INK, 0.6));
+  b.push(D.miniArrow(R, 552, 566, D.INK, 0.6));
+
+  // ---- second hand reaching for the same ticket: blocked ----
+  b.push(D.path(D.wline(R, 885, 455, 842, 498, 2), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="838" cy="503" r="10" fill="${D.INK}"/>`);
+  b.push(D.crossMark(R, 805, 478, 60, D.FAILURE, 10));
+  b.push(D.T(450, 690, zh ? '另一只手伸向同一张票——被挡住' : 'a second hand reaches for the same ticket — blocked', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 800, '审批被它授权的那次写入花掉。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'An approval is spent by the write it authorizes.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '票窗口：三个托盘' : 'Ticket window: three trays';
+  const desc = zh
+    ? '一张审批票放进 approvals 托盘，一次写入把它取出来、把复印件放进 seen 和 writes 托盘，另一只手伸向同一张票时被红叉挡住。'
+    : 'An approval ticket goes into the approvals tray; a write takes it out and drops a copy into the seen and writes trays; a second hand reaching for the same ticket gets a big red X.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

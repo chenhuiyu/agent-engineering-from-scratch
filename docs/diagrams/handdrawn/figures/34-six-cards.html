@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-six-cards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 34-six-cards: six shuffled cards of two approval-write pairs.
+// From lessons/34-trace-evals/TEXTBOOK.md section 6: there are 6 valid
+// interleavings of A_x W_x A_y W_y (each approval before its own write);
+// exact sequence match with expected writes ['x', 'y'] accepts 3 and
+// rejects 3 — the three it rejects did nothing wrong. One restrained
+// accent: deep teal (STATE) for approvals; verdicts in green / red.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-six-cards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(70, 78, '六张牌，三张过，三张错。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '六种合法顺序，精确匹配只放过其中三种。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Six cards: three pass, three fail.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Six valid orders. Exact match accepts only three of them.', 26));
+  }
+  // Each card: four event chips in order + writes verdict.
+  // A = approval (teal), W = write (white). Verdict by write order.
+  const cards = [
+    { seq: ['Ax', 'Wx', 'Ay', 'Wy'], ok: true },
+    { seq: ['Ax', 'Ay', 'Wx', 'Wy'], ok: true },
+    { seq: ['Ax', 'Ay', 'Wy', 'Wx'], ok: false },
+    { seq: ['Ay', 'Ax', 'Wx', 'Wy'], ok: true },
+    { seq: ['Ay', 'Ax', 'Wy', 'Wx'], ok: false },
+    { seq: ['Ay', 'Wy', 'Ax', 'Wx'], ok: false },
+  ];
+  cards.forEach((c, i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const x = 60 + col * 270, y = 180 + row * 340;
+    const fill = c.ok ? '#E1F4E6' : '#FCE9EB';
+    b.push(D.path(D.wrect(R, x, y, 250, 300, 14, 2.0), { fill, stroke: D.INK, sw: 6 }));
+    // Four chips in a 2x2 grid.
+    c.seq.forEach((ev, j) => {
+      const cx = x + 18 + (j % 2) * 112, cy = y + 22 + Math.floor(j / 2) * 78;
+      const isA = ev[0] === 'A';
+      b.push(D.path(D.wrect(R, cx, cy, 100, 62, 10, 1.5),
+        { fill: isA ? '#DDF5F1' : '#FFFFFF', stroke: isA ? D.STATE : D.INK, sw: 5 }));
+      b.push(D.T(cx + 50, cy + 42, ev[0] + ' ' + ev[1], 26, { weight: 700, fill: isA ? D.STATE : D.INK, anchor: 'middle' }));
+    });
+    const verdict = c.ok
+      ? (zh ? '写 x，再写 y ✓' : 'writes x, then y ✓')
+      : (zh ? '先写 y ✗' : 'writes y first ✗');
+    b.push(D.T(x + 125, y + 232, verdict, 24, { weight: 700, fill: c.ok ? D.SUCCESS : D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(x + 125, y + 272, zh ? (c.ok ? '放过' : '打回') : (c.ok ? 'accepted' : 'rejected'), 22, { fill: D.MUTED, anchor: 'middle' }));
+    if (c.ok) b.push(D.checkMark(R, x + 228, y + 16, 38));
+    else b.push(D.crossMark(R, x + 228, y + 16, 38));
+  });
+  if (zh) {
+    b.push(D.T(70, 900, '被打回的三张，什么都没做错。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'The three it rejects did nothing wrong.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '六张牌，三张过，三张错' : 'Six cards: three pass, three fail';
+  const desc = zh
+    ? '两对审批-写入的六种合法交错：审批在自己的写入之前。期望写入顺序是 x 再 y 时，精确匹配接受 3 种、拒绝 3 种；被拒绝的 3 种都合规，只是先写了 y。'
+    : 'Six valid interleavings of two approval-write pairs, each approval before its own write. With expected writes x then y, exact match accepts 3 and rejects 3; the rejected three are all valid, they just wrote y first.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

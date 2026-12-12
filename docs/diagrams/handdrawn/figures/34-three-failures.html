@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>34-three-failures — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 34-three-failures: three ways a trace can lie — words, order, replay.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('34-three-failures:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 950;
+
+  if (zh) {
+    b.push(D.T(70, 78, '一条 trace 三种撒谎法。', 30));
+    b.push(D.T(70, 140, '话语、顺序、重放。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three ways a trace can lie.', 30));
+    b.push(D.T(70, 140, 'Words, order, and replay.', 44, { weight: 700, fatten: true }));
+  }
+
+  const panels = [70, 350, 630];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, panels[i], 210, 250, 430, 14, 2), { stroke: D.INK, sw: 7 }));
+  }
+  // ---- panel 1: says "Refund complete!", refund tool untouched ----
+  b.push(D.stick(R, 150, 330, 30, { expr: 'calm' }));
+  b.push(D.path(D.wrect(R, 165, 240, 145, 80, 12, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push('<path d="M 175 320 L 160 345 L 195 320 Z" fill="#FFFFFF" stroke="' + D.INK + '" stroke-width="5" stroke-linejoin="round"/>');
+  if (zh) {
+    b.push(D.T(237, 272, '退款', 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(237, 302, '完成！', 24, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(237, 272, 'Refund', 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(237, 302, 'complete!', 24, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.cube(R, 200, 480, 64, D.TOOL, 8));
+  b.push(D.T(200, 560, zh ? '退款工具' : 'refund tool', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(200, 590, zh ? '没碰过' : 'untouched', 22, { fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(262, 440, 'z z', 22, { fill: D.MUTED }));
+  // ---- panel 2: writes first, APPROVAL arrives too late ----
+  b.push(D.stick(R, 430, 330, 30, { expr: 'calm' }));
+  const stamp2 = [[470, 245], [590, 238], [594, 292], [474, 299]];
+  b.push(`<path d="M ${stamp2.map(([x, y]) => `${x} ${y}`).join(' L')} Z" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="6" stroke-linejoin="round"/>`);
+  b.push(D.T(532, 274, 'APPROVAL', 20, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(465, 565, zh ? '来晚了！' : 'too late!', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // the write: a page with scribbles
+  b.push(D.path(D.wrect(R, 400, 430, 130, 95, 8, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(465, 470, 'write x', 24, { weight: 700, anchor: 'middle' }));
+  for (const dy of [492, 508]) {
+    b.push(D.path(D.wline(R, 418, dy, 512, dy, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.arrow(R, 532, 300, 480, 425, { color: D.BUDGET }));
+  // ---- panel 3: same approval stamped twice, second gets a red X ----
+  b.push(D.path(D.wrect(R, 650, 300, 100, 64, 10, 2), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(700, 338, 'APPROVAL', 16, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 760, 300, 100, 64, 10, 2), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(810, 338, 'APPROVAL', 16, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.crossMark(R, 810, 332, 62, D.FAILURE, 10));
+  // rubber stamp below
+  b.push(`<path d="M 735 430 L 785 430 L 775 470 L 745 470 Z" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7" stroke-linejoin="round"/>`);
+  b.push(D.path(D.wrect(R, 715, 470, 90, 34, 8, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(845, 455, '×2', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(755, 560, zh ? '同一张审批' : 'same approval', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(755, 590, zh ? '盖了两次' : 'stamped twice', 22, { fill: D.FAILURE, anchor: 'middle' }));
+
+  const caps = zh ? [
+    ['只说，', '不做'], ['审批在', '写入之后'], ['一次审批，', '用了两次'],
+  ] : [
+    ['says it,', 'never does it'], ['approval after', 'the write'], ['one approval,', 'used twice'],
+  ];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(panels[i] + 125, 678, caps[i][0], 24, { anchor: 'middle' }));
+    b.push(D.T(panels[i] + 125, 710, caps[i][1], 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(panels[i] + 125, 744, zh ? '✗ 判为 False' : '✗ grade: False', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 850, '最终答案不是效果，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 898, '顺序才是授权。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'The final answer is not the effect.', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 898, 'Order is the authorization.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三格漫画：话语、顺序、重放' : 'Three panels: words, order, replay';
+  const desc = zh
+    ? '第一格 Agent 说“退款完成！”而退款工具没碰过；第二格先写了，APPROVAL 章来晚了；第三格同一张审批盖了两次，第二次被打红叉。'
+    : 'First panel: the agent says "Refund complete!" while the refund tool sits untouched; second: the write comes first and the APPROVAL stamp arrives too late; third: the same approval is stamped twice and the second stamp gets a big red X.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
