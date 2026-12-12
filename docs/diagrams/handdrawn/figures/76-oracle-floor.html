@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>76-oracle-floor — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 76-oracle-floor (§6): the oracle finds a correct candidate whenever
+// one exists (0.7599); the first-candidate selector scores 0.3. The 0.4599
+// gap is everything a verifier could recover.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('76-oracle-floor:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  const ACC = D.FAILURE; // bright red accent
+  const SLIPY = 620, SLIPW = 160, SLIPH = 80;
+  const sx = [60, 255, 450, 645];
+  const letters = ['a', 'b', 'c', 'd'];
+  const correctIdx = 2;
+
+  function judge(cx, headCy, blindfold, label) {
+    b.push(D.T(cx, 172, label, blindfold ? 30 : 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.stick(R, cx, headCy, 40, { expr: 'surprised' }));
+    if (blindfold) {
+      b.push(D.path(D.wline(R, cx - 42, headCy - 4, cx + 42, headCy - 4, 1.0), { stroke: D.INK, sw: 14 }));
+      b.push(D.path(D.wline(R, cx + 42, headCy - 4, cx + 62, headCy + 14, 1.0), { stroke: D.INK, sw: 8 }));
+    }
+    // pointing arm straight down to the slip
+    b.push(D.path(D.wline(R, cx, headCy + 62, cx, SLIPY - 12, 1.5), { stroke: D.INK, sw: 8 }));
+    b.push(`<circle cx="${cx}" cy="${SLIPY - 12}" r="9" fill="${D.INK}"/>`);
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '上限与下限', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '全知 0.7599，永远选第一个 0.3，差距就是全部。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Ceiling and floor', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Oracle 0.7599, first candidate 0.3 — the gap is the whole game.', 26));
+  }
+  // gap arrow between the two judges
+  b.push(D.T(335, 268, '0.4599', 40, { weight: 700, fill: ACC, anchor: 'middle', fatten: true }));
+  b.push(D.T(335, 306, zh ? '验证器原则上能挽回的一切' : 'everything a verifier could recover', 21, { fill: ACC, anchor: 'middle' }));
+  b.push(D.arrow(R, 225, 340, 440, 340, { color: ACC, sw: 7, head: 22, amp: 1.2 }));
+  b.push(D.arrow(R, 445, 340, 230, 340, { color: ACC, sw: 7, head: 22, amp: 1.2 }));
+  // judges: oracle above slip c, first-candidate above slip a
+  judge(530, 250, true, 'oracle');
+  judge(140, 250, false, zh ? '永远选第一个' : 'first candidate');
+  // four slips
+  for (let i = 0; i < 4; i++) {
+    b.push(D.path(D.wrect(R, sx[i], SLIPY, SLIPW, SLIPH, 10, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(sx[i] + SLIPW / 2, SLIPY + 52, letters[i], 30, { weight: 700, anchor: 'middle' }));
+    const ccx = sx[i] + SLIPW / 2;
+    if (i === correctIdx) {
+      b.push(D.checkMark(R, ccx - 56, 745, 30, D.SUCCESS, 8));
+      b.push(D.T(ccx - 26, 754, zh ? '答对' : 'correct', 22, { weight: 700, fill: D.SUCCESS }));
+    } else {
+      b.push(D.crossMark(R, ccx - 52, 745, 26, ACC, 8));
+      b.push(D.T(ccx - 28, 754, zh ? '答错' : 'wrong', 22, { weight: 700, fill: ACC }));
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 836, '没有验证器能超过全知，', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 881, '也没有验证器会跌破选第一个。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 836, 'No verifier beats the oracle.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 881, 'None falls below the first candidate.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '上限与下限' : 'Ceiling and floor';
+  const desc = zh
+    ? '全知裁判只要有答对的候选就能找到（0.7599）；永远选第一个只有 0.3。0.4599 的差距就是验证器原则上能挽回的一切。'
+    : 'The oracle finds a correct candidate whenever one exists (0.7599); picking the first candidate scores 0.3. The 0.4599 gap is everything a verifier could recover.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

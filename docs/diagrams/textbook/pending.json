@@ -22,7 +22,6 @@
   "70-value-iteration",
   "74-ucb",
   "75-self-consistency",
-  "76-best-of-n",
   "77-a-star",
   "78-mcts",
   "79-critical-path",

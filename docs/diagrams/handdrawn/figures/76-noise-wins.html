@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>76-noise-wins — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 76-noise-wins (§8): the tallest noisy score (1.7) sits over a
+// candidate of quality 0 and wins, while the highest-quality candidate
+// scores modestly. Selection amplifies the verifier's noise.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('76-noise-wins:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  const ACC = D.MODEL; // bright purple accent
+  const SLIPY = 430, SLIPW = 180, SLIPH = 80;
+  const sx = [60, 260, 460, 660];
+  const ccx = (i) => sx[i] + SLIPW / 2;
+  // noisy scores (top bars) and true quality (bottom bars)
+  const scores = [1.7, 0.9, 1.2, 0.5];
+  const scoreH = [240, 120, 170, 80];
+  const qualH = [50, 170, 110, 50];
+  const qualLabel = ['0', '', '', ''];
+
+  if (zh) {
+    b.push(D.T(70, 75, '噪声打败了质量', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 130, '胜出者：分数 1.7，质量 0', 30, { weight: 700, fill: ACC, fatten: true }));
+  } else {
+    b.push(D.T(70, 75, 'Noise beats quality', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 130, 'winner: score 1.7, quality 0', 30, { weight: 700, fill: ACC, fatten: true }));
+  }
+  b.push(D.T(830, 130, zh ? '带噪声的分数' : 'noisy score', 24, { fill: D.MUTED, anchor: 'end' }));
+  // score bars on top
+  for (let i = 0; i < 4; i++) {
+    const bx = ccx(i) - 45;
+    b.push(D.path(D.wrect(R, bx, SLIPY - scoreH[i], 90, scoreH[i], 8, 2.0),
+      { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+    // the winner's value goes inside its bar: the purple circle crosses the top
+    const ly = i === 0 ? SLIPY - scoreH[i] + 36 : SLIPY - scoreH[i] - 14;
+    b.push(D.T(ccx(i), ly, scores[i].toFixed(1), 26, { weight: 700, anchor: 'middle' }));
+  }
+  // purple circle around the tallest score bar (candidate a)
+  b.push(D.path(D.wcircle(R, ccx(0), SLIPY - scoreH[0] / 2, 128, 3.0), { stroke: ACC, sw: 8 }));
+  // slips
+  const letters = ['a', 'b', 'c', 'd'];
+  for (let i = 0; i < 4; i++) {
+    b.push(D.path(D.wrect(R, sx[i], SLIPY, SLIPW, SLIPH, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(ccx(i), SLIPY + 52, letters[i], 30, { weight: 700, anchor: 'middle' }));
+  }
+  // true-quality bars underneath
+  for (let i = 0; i < 4; i++) {
+    const bx = ccx(i) - 45;
+    b.push(D.path(D.wrect(R, bx, SLIPY + SLIPH + 20, 90, qualH[i], 8, 2.0),
+      { fill: D.INK, stroke: D.INK, sw: 7 }));
+    if (qualLabel[i]) {
+      b.push(D.T(ccx(i), SLIPY + SLIPH + 20 + qualH[i] + 36, qualLabel[i], 26, { weight: 700, anchor: 'middle' }));
+    }
+  }
+  // sad face next to the tallest quality bar (candidate b)
+  const fx = 470, fy = 640;
+  b.push(D.path(D.wcircle(R, fx, fy, 30, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(`<circle cx="${fx - 11}" cy="${fy - 8}" r="4" fill="${D.INK}"/>`);
+  b.push(`<circle cx="${fx + 11}" cy="${fy - 8}" r="4" fill="${D.INK}"/>`);
+  b.push(`<path d="M ${fx - 12} ${fy + 14} Q ${fx} ${fy + 2} ${fx + 12} ${fy + 14}" fill="none" stroke="${D.INK}" stroke-width="6"/>`);
+  b.push(D.T(830, 780, zh ? '真实质量' : 'true quality', 24, { fill: D.MUTED, anchor: 'end' }));
+  if (zh) {
+    b.push(D.T(70, 846, '分数的最大值会随候选数长大，', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 891, '选择分不清噪声和质量。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 846, 'The maximum of noise grows with N.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 891, 'The selector cannot tell noise from quality.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '噪声打败了质量' : 'Noise beats quality';
+  const desc = zh
+    ? '最高的带噪声分数（1.7）落在一个质量为 0 的候选上并胜出，而质量最高的候选分数平平。选择会放大验证器的噪声。'
+    : 'The tallest noisy score (1.7) sits over a candidate of quality 0 and wins, while the highest-quality candidate scores modestly. Selection amplifies the verifier\'s noise.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

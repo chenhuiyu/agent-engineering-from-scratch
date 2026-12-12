@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>76-budget-doors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 76-budget-doors (§3): with budget 1 only candidate a (0.2) is ever
+// seen; with budget 2, b (0.9) appears and wins.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('76-budget-doors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 870;
+  const ACC = D.SUCCESS; // bright green accent
+
+  function slip(x, y, w, h, label) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + w / 2, y + h / 2 + 11, label, 30, { weight: 700, anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '预算决定你能看到什么', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '同样的候选、同样的分数，预算不同，答案不同。', 26));
+  } else {
+    b.push(D.T(70, 80, 'The budget decides what you see', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'Same candidates, same scores — different budget, different answer.', 26));
+  }
+  // door labels
+  b.push(D.T(240, 190, zh ? '预算 1' : 'budget 1', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(660, 190, zh ? '预算 2' : 'budget 2', 34, { weight: 700, anchor: 'middle' }));
+  // doors
+  b.push(D.path(D.wrect(R, 70, 220, 340, 400, 16, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 490, 220, 340, 400, 16, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="388" cy="420" r="10" fill="${D.INK}"/>`);
+  b.push(`<circle cx="808" cy="420" r="10" fill="${D.INK}"/>`);
+  // door 1: one slip + shrugging stick figure
+  slip(140, 280, 200, 80, 'a: 0.2');
+  b.push(D.stick(R, 240, 478, 42, { expr: 'surprised' }));
+  // door 2: two slips, second circled in green
+  slip(560, 260, 200, 70, 'a: 0.2');
+  slip(560, 420, 200, 80, 'b: 0.9');
+  b.push(D.path(D.wcircle(R, 660, 460, 112, 3.0), { stroke: ACC, sw: 8 }));
+  // big green arrow pointing at the circled slip
+  b.push(D.arrow(R, 700, 700, 648, 592, { color: ACC, sw: 9, head: 30, amp: 1.5 }));
+  b.push(D.T(726, 706, zh ? '胜出者' : 'winner', 36, { weight: 700, fill: ACC, fatten: true }));
+  if (zh) {
+    b.push(D.T(70, 800, '预算 1 永远看不见 b，预算 2 看见了，也就选了它。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Budget 1 never sees b. Budget 2 sees it — and picks it.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '预算决定你能看到什么' : 'The budget decides what you see';
+  const desc = zh
+    ? '预算为 1 时只看得见候选 a（0.2）；预算为 2 时，b（0.9）出现并胜出。同样的分数，预算不同，答案不同。'
+    : 'With budget 1 only candidate a (0.2) is ever seen; with budget 2, b (0.9) appears and wins. Same scores, different budget, different answer.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

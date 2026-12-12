@@ -299,5 +299,10 @@
     "73-marking-homework",
     "73-best-of-n",
     "73-funnel-certainty"
+  ],
+  "76-best-of-n": [
+    "76-budget-doors",
+    "76-oracle-floor",
+    "76-noise-wins"
   ]
 }

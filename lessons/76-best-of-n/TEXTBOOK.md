@@ -50,7 +50,8 @@ With a budget of 1, the selector considers only the first candidate. It sees `("
 
 With a budget of 2, the selector considers both. It sees `("a", 0.2)` first and holds it as the best. Then it sees `("b", 0.9)`, which is strictly greater than $0.2$, so the best becomes `("b", 0.9)`. It returns `("b", 0.9)`. Same candidates, same scores, different budget, different answer.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw two doors labeled "budget 1" and "budget 2": behind the first door only one candidate slip is visible, "a: 0.2", and a stick figure shrugs; behind the second door two slips are visible, "a: 0.2" and "b: 0.9" with the second circled in green and a big arrow pointing to it labeled "winner". The picture should show the budget deciding what is seen, not a chart.]
+![Two doors, budget 1 and budget 2: the second door reveals the winning candidate](../../docs/diagrams/textbook/76-budget-doors.svg)
+**Figure 76.1.** With budget 1 only candidate a (0.2) is ever seen; with budget 2, b (0.9) appears and wins. Same scores, different budget, different answer.
 
 Now the details that make this example worth studying. The first detail is the tie rule. With `[("a", 1), ("b", 1)]` and a budget of 2, both candidates score $1$, and the selector returns `("a", 1)` — the first one. The comparison is strict: a new candidate replaces the best only when its score is strictly greater. An equal score never displaces the incumbent. That is why the winner is deterministic, and why the earliest maximum wins.
 
@@ -146,7 +147,8 @@ Here $p$ is the per-candidate probability of being correct, $N$ is the number of
 
 Work it out for numbers you can feel. Take $p = 0.3$ and $N = 4$. The oracle succeeds with probability $1 - 0.7^4 = 1 - 0.2401 = 0.7599$. A single candidate is correct 30 percent of the time; the oracle, given four candidates, finds a correct one 75.99 percent of the time. The ceiling is high. Now consider a verifier that always selects the first candidate. It succeeds with probability $0.3$ — the same as a single sample. The gap between the oracle and the first-candidate selector is $0.7599 - 0.3 = 0.4599$. That gap is the whole game: it is everything a verifier could possibly recover, and no verifier can recover more than it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four candidate slips in a row, one marked correct in green and three marked wrong; above them draw a judge with a blindfold labeled "oracle" pointing straight at the correct slip, and beside it a second judge labeled "first candidate" pointing at the first slip regardless of its mark, with a big gap arrow between them labeled "0.4599: everything a verifier could recover". The picture should show the ceiling and the floor, not a chart.]
+![The oracle judge and the first-candidate judge, 0.4599 apart](../../docs/diagrams/textbook/76-oracle-floor.svg)
+**Figure 76.2.** The oracle finds a correct candidate whenever one exists (0.7599); picking the first candidate scores 0.3. The 0.4599 gap is everything a verifier could recover.
 
 Now watch the oracle ceiling grow with $N$, for $p = 0.3$:
 
@@ -205,7 +207,8 @@ That is also why the verifier must be independent of the generator, and why inde
 
 The second mathematical question is regret: how far is the selector from the oracle? Define **verifier regret** as the oracle's success rate minus the selector's success rate, measured on the same pool with the same budget. Here the oracle's success rate is the fraction of problems where a correct candidate exists in the pool, and the selector's success rate is the fraction where the selected candidate is correct. Regret is measured offline, with labels, on a frozen pool — never in production, where the labels do not exist. A regret of $0$ means the verifier finds the correct candidate whenever one exists. A regret of $0.4599$ means the verifier is no better than picking the first candidate, as in Section 6. Report regret alongside the selected accuracy, or the selection number is uninterpretable: a selected accuracy of $0.6$ is excellent when the oracle is $0.62$ and terrible when the oracle is $0.94$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright purple accent and big bold labels. Draw a row of four candidate slips with small true-quality bars underneath (short, tall, medium, short) and tall noisy score bars on top that do not match; the tallest score bar sits over a short quality bar, circled in purple with a big "winner: score 1.7, quality 0" label, while the tallest quality bar has a modest score and a small sad face. The picture should show noise beating quality, not a chart.]
+![Noisy scores on top, true quality below; the tallest score wins with quality 0](../../docs/diagrams/textbook/76-noise-wins.svg)
+**Figure 76.3.** The tallest noisy score (1.7) sits over a candidate of quality 0 and wins, while the highest-quality candidate scores modestly. Selection amplifies the verifier's noise.
 
 ## 9. The cost of more candidates
 
