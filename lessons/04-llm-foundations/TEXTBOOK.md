@@ -79,6 +79,8 @@ First, **tokens are not words**. `"unbelievable!"` becomes five tokens, and `"A1
 
 Second, **the same characters cost different amounts in different languages**. Measured with GPT-2, an English sentence of 66 characters takes 15 tokens, while a Chinese sentence of 33 characters takes 63 tokens — roughly 0.23 tokens per English character against 1.9 tokens per Chinese character. A 14-character Chinese sentence, "你好，请问我的订单到哪里了？", takes 31 tokens. Any budget that counts characters is mispricing Chinese text by nearly an order of magnitude. Count tokens with the actual tokenizer, or do not count at all.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw the word "unbelievable!" being snipped by scissors into five little pieces labeled un, bel, iev, able, !, next to a short Chinese sentence being snipped into a long pile of many tiny pieces, with a price tag on each pile showing how many tokens it costs. The picture should read like cutting paper into pieces, not a tokenizer diagram.]
+
 Third, **the JSON wrapper costs tokens too**. The message `{"role":"user","content":"Where is my order?"}` is 13 tokens, of which only 5 are the question itself. The other 8 are structure: braces, quotes, field names, punctuation. Structured output is not free, and its cost grows with the schema.
 
 Now the scoring step, with logits `[2, 1]` for two candidate tokens. The softmax gives `[0.731059, 0.268941]` — measured, not rounded from a table. The first candidate is about 2.7 times as likely as the second, because $e^2 / e^1 = e \approx 2.718$. That ratio is the entire content of the two numbers: softmax converts differences in logits into ratios of probabilities.
@@ -268,6 +270,8 @@ Measured on logits $[2, 1, 0]$:
 | 2.0 | 0.506 | 0.307 | 0.186 |
 
 At $T = 0.5$, the top token holds 86.7% of the probability. At $T = 2.0$, it holds 50.6%, and the bottom token has risen from 1.6% to 18.6%. The extremes confirm the shape: at $T = 0.1$, the distribution is $[1.0, 0.0, 0.0]$ to three decimals — nearly deterministic — and at $T = 10$, it is $[0.3672, 0.3322, 0.3006]$ — nearly uniform over three candidates. Temperature is a knob on concentration, not on correctness. A low temperature does not guarantee factual accuracy; it may consistently reproduce the same mistake.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three bar charts side by side for the same three tokens, labeled cold, warm, and hot: in the cold one the first bar towers over the others, in the warm one the bars are closer, and in the hot one the three bars are almost level, like ice melting into a flat puddle. The picture should read like ice melting as it gets hotter, not a statistics chart.]
 
 For the deep dive's two-logit example, logits $[2, 0]$ give a first-token probability of 0.881 at $T = 1$ and 0.731 at $T = 2$ — measured as $0.8807970779778823$ and $0.7310585786300049$. The same pair of numbers, the same formula, the same direction: hotter means flatter.
 
