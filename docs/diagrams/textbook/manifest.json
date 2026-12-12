@@ -254,5 +254,10 @@
     "53-beam-tree",
     "53-two-roads",
     "53-domino-logs"
+  ],
+  "55-kv-memory": [
+    "55-waste-last-page",
+    "55-page-size-waste",
+    "55-kv-glass"
   ]
 }

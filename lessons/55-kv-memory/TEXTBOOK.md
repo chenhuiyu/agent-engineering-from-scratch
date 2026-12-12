@@ -62,7 +62,8 @@ Second, **used and reserved answer different questions**. Used memory tells you 
 
 Third, **the waste is bounded and known in advance**. Each request wastes fewer than 16 slots, because the last page is at most 15 slots short of full. The allocator never wastes a whole page per request, and never wastes anything at all for a request whose length is an exact multiple of the page size. Section 8 turns this observation into a formula.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw two rows of square slots like a shelf: the top row has 32 slots, 17 filled green and 15 empty with a big "WASTE 15" label; the bottom row has 32 slots all filled. Under each row write "17 tokens" and "32 tokens". The picture should show that the waste lives in the half-empty last page, not spread across the row.]
+![Two rows of slots: 17 of 32 used with 15 wasted, and 32 of 32 used](../../docs/diagrams/textbook/55-waste-last-page.svg)
+**Figure 55.1.** Request A uses 17 of 32 slots and wastes 15; request B fills all 32 and wastes none. The waste lives in the half-empty last page, not spread across the row.
 
 Now scale the same arithmetic up, because the small numbers hide how fast this grows. At 131,072 bytes per token, 4,096 tokens cost $4096 \times 131072 = 536870912$ bytes, exactly 512 MiB, for a single request. Double the context to 8,192 tokens and the cost is exactly 1 GiB. A 32,768-token context costs 4 GiB. And a batch of 64 requests, each holding 2,048 tokens, costs $64 \times 2048 \times 131072 = 16384$ MiB, or 16 GiB, before a single weight or activation is counted. These are the numbers a serving engineer carries in their head, and every one of them comes from the same one-line formula.
 
@@ -161,7 +162,8 @@ for block in (1, 8, 16, 32, 64):
 
 The used column never moves: 6,422,528 bytes in every row, because used memory does not depend on the page size at all. The reserved column is where the choice lives, and it does not move monotonically in the way you might expect. Block 32 costs exactly the same as block 16 here, because both round 17 up to 32 and 32 up to 32. Block 64 more than doubles the reservation, to 16,777,216 bytes, wasting 79 slots — more waste than the two requests use between them.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw five shelves side by side labeled block 1, 8, 16, 32, 64, each holding the same two small stacks of filled slots, with the empty wasted slots shaded orange and growing taller toward the right, and a big "SAME TOKENS, MORE WASTE" banner across the top. The picture should show waste growing with page size, not a chart.]
+![Five shelves with the same tokens and waste growing with page size](../../docs/diagrams/textbook/55-page-size-waste.svg)
+**Figure 55.2.** The same 49 tokens under page sizes 1, 8, 16, 32, and 64 waste 0, 7, 15, 15, and 79 slots. Bigger pages, bigger waste — same tokens.
 
 Now the counterexample that breaks the naive rule "smaller is always better." A page size of 1 wastes nothing — but it also means the allocator manages one page per token. For a million-token workload that is a million pages to track, a million entries in whatever table maps pages to requests, and a million decisions the allocator must make. The bookkeeping itself becomes the cost, and it grows with the number of pages rather than with the number of tokens. A page size of 16 cuts that bookkeeping sixteen-fold while wasting at most 15 slots per request. A page size of 64 cuts it further, but the waste in the table above shows what that costs.
 
@@ -230,7 +232,8 @@ The dtype matters just as directly. At FP32, with $b = 4$, the Section 3 model c
 
 Second, the batch. The cache is per request, so the total grows with the number of concurrent requests as well as with their lengths. Sixty-four requests at 2,048 tokens each cost 16 GiB in the Section 3 model — and that is before weights, before activations, before allocator metadata. A card with 80 GiB of memory does not hold 80 GiB of KV cache. It holds 80 GiB minus everything else, and the subtraction is not small. This is why admission control exists: the question is never "how much does one request cost" but "how much do all of them cost together, and how much will they cost in a hundred tokens' time."
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a tall glass filling up with liquid labeled "KV cache" as more requests are poured in from the top, each pour labeled with a request length, and a red line near the top marked "80 GiB card" with the liquid about to spill over; a small stick figure holds back the next pour. The picture should show memory as a shared, finite container, not a chart.]
+![A glass filling with KV cache up to the 80 GiB card limit](../../docs/diagrams/textbook/55-kv-glass.svg)
+**Figure 55.3.** Every request pours into the same KV cache, and the 80 GiB card must also hold weights, activations, and metadata. Admission control is what holds the next pour back.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-unit cost, multiplied across a dimension — pages, heads, bytes, requests — becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — fewer KV heads, smaller dtype, pages instead of contiguous blocks, shared prefixes, admission control. That is what serving engineering is.
 

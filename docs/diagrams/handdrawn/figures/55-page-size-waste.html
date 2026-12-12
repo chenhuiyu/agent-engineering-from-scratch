@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>55-page-size-waste — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 55-page-size-waste (Figure 55.2). Same two requests (17 + 32 = 49
+// tokens) under page sizes 1, 8, 16, 32, 64. Reserved slots: 49, 56, 64, 64,
+// 128, so waste is 0, 7, 15, 15, 79 slots (prose table, Section 5).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('55-page-size-waste:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 950;
+  // Banner.
+  b.push(D.path(D.wrect(R, 67, 56, 766, 88, 14, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  if (zh) {
+    b.push(D.T(450, 114, '同样的 TOKEN，更多的浪费', 40, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+    b.push(D.T(67, 196, '两个请求，17 + 32 = 49 个 token——每个架子装的一样多。', 26));
+  } else {
+    b.push(D.T(450, 114, 'SAME TOKENS, MORE WASTE', 40, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+    b.push(D.T(67, 196, 'Two requests, 17 + 32 = 49 tokens — every shelf holds the same.', 26));
+  }
+  // Five shelves. Filled stack: 7 small squares (schematic for 49 used).
+  // Waste squares on top: 0, 1, 2, 2, 8 (schematic for 0, 7, 15, 15, 79).
+  const shelves = [
+    { label: 'block 1', waste: 0, wasteN: '0' },
+    { label: 'block 8', waste: 1, wasteN: '7' },
+    { label: 'block 16', waste: 2, wasteN: '15' },
+    { label: 'block 32', waste: 2, wasteN: '15' },
+    { label: 'block 64', waste: 8, wasteN: '79' },
+  ];
+  const floorY = 720, sq = 22, gap = 4, pitch = sq + gap;
+  const centers = [140, 295, 450, 605, 760];
+  shelves.forEach((s, k) => {
+    const cx = centers[k];
+    const x0 = cx - sq / 2;
+    // Filled squares, bottom up.
+    for (let i = 0; i < 7; i++) {
+      const y = floorY - (i + 1) * pitch + gap;
+      b.push(D.path(D.wrect(R, x0, y, sq, sq, 3, 1.0), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+    }
+    // Waste squares on top, orange.
+    for (let i = 0; i < s.waste; i++) {
+      const y = floorY - (7 + i + 1) * pitch + gap;
+      b.push(D.path(D.wrect(R, x0, y, sq, sq, 3, 1.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }));
+    }
+    // Shelf floor line.
+    b.push(D.path(D.wline(R, cx - 55, floorY + 4, cx + 55, floorY + 4, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, 766, s.label, 26, { weight: 700, anchor: 'middle' }));
+    if (zh) {
+      b.push(D.T(cx, 808, '浪费 ' + s.wasteN, 26, { weight: 700, fill: s.waste ? D.BUDGET : D.MUTED, anchor: 'middle' }));
+    } else {
+      b.push(D.T(cx, 808, 'waste ' + s.wasteN, 26, { weight: 700, fill: s.waste ? D.BUDGET : D.MUTED, anchor: 'middle' }));
+    }
+  });
+  if (zh) {
+    b.push(D.T(67, 890, '页越大，浪费越大——token 一个没多。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 890, 'Bigger pages, bigger waste — same tokens.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '页越大浪费越大' : 'Bigger pages, bigger waste';
+  const desc = zh
+    ? '同样的 49 个 token，页从 1 变到 64，浪费从 0 涨到 79 个格子。'
+    : 'The same 49 tokens: as the page grows from 1 to 64, waste grows from 0 to 79 slots.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

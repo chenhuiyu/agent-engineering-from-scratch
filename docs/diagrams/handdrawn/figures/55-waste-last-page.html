@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>55-waste-last-page — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 55-waste-last-page (Figure 55.1). Request A uses 17 of 32 slots,
+// so 15 slots sit empty in the half-empty last page; request B uses all 32.
+// Values from the prose table in Section 3.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('55-waste-last-page:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 760;
+  if (zh) {
+    b.push(D.T(67, 70, '请求 A 用了 32 个格子里的 17 个。', 28));
+    b.push(D.T(67, 128, '请求 A', 34, { weight: 700, fatten: true }));
+    b.push(D.T(642, 152, '最后一页 · 16 个格子', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(67, 70, 'Request A uses 17 of its 32 slots.', 28));
+    b.push(D.T(67, 128, 'Request A', 34, { weight: 700, fatten: true }));
+    b.push(D.T(642, 152, 'last page · 16 slots', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Bracket over the last 16 slots of row A (slots 17..32).
+  const bx0 = 67 + 16 * 24, bx1 = 67 + 31 * 24 + 22;
+  b.push(D.path(D.wline(R, bx0, 168, bx1, 168, 1.5), { stroke: D.MUTED, sw: 5 }));
+  b.push(D.path(D.wline(R, bx0, 168, bx0, 180, 1.0), { stroke: D.MUTED, sw: 5 }));
+  b.push(D.path(D.wline(R, bx1, 168, bx1, 180, 1.0), { stroke: D.MUTED, sw: 5 }));
+  // Row A: 17 filled, 15 empty.
+  const slot = (x, y, filled) => {
+    b.push(D.path(D.wrect(R, x, y, 22, 46, 4, 1.2),
+      { fill: filled ? '#E1F4E6' : '#FFFFFF', stroke: filled ? D.SUCCESS : D.INK, sw: filled ? 5 : 6 }));
+  };
+  for (let i = 0; i < 32; i++) slot(67 + i * 24, 192, i < 17);
+  // Green outline around the 15 empty slots.
+  b.push(D.path(D.wrect(R, 67 + 17 * 24 - 6, 186, 15 * 24 + 10, 58, 8, 2.0),
+    { stroke: D.SUCCESS, sw: 7 }));
+  if (zh) {
+    b.push(D.T(67, 296, '17 个 token', 30, { weight: 700 }));
+    b.push(D.T(833, 296, '浪费 15', 40, { weight: 700, fill: D.SUCCESS, anchor: 'end', fatten: true }));
+  } else {
+    b.push(D.T(67, 296, '17 tokens', 30, { weight: 700 }));
+    b.push(D.T(833, 296, 'WASTE 15', 40, { weight: 700, fill: D.SUCCESS, anchor: 'end', fatten: true }));
+  }
+  // Row B: all 32 filled.
+  if (zh) {
+    b.push(D.T(67, 400, '请求 B', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 400, 'Request B', 34, { weight: 700, fatten: true }));
+  }
+  for (let i = 0; i < 32; i++) slot(67 + i * 24, 424, true);
+  if (zh) {
+    b.push(D.T(67, 528, '32 个 token', 30, { weight: 700 }));
+    b.push(D.T(833, 528, '浪费 0', 40, { weight: 700, fill: D.SUCCESS, anchor: 'end', fatten: true }));
+  } else {
+    b.push(D.T(67, 528, '32 tokens', 30, { weight: 700 }));
+    b.push(D.T(833, 528, 'WASTE 0', 40, { weight: 700, fill: D.SUCCESS, anchor: 'end', fatten: true }));
+  }
+  if (zh) {
+    b.push(D.T(67, 640, '浪费住在没填满的最后一页，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 692, '而不是均匀摊开。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 640, 'The waste lives in the half-empty last page —', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 692, 'not spread across the row.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '浪费在最后一页' : 'Waste lives in the last page';
+  const desc = zh
+    ? '请求 A 用 17 个格子，剩下 15 个空着；请求 B 用满 32 个，浪费为零。'
+    : 'Request A uses 17 slots and leaves 15 empty; request B fills all 32 and wastes none.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

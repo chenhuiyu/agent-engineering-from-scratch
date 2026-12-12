@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>55-kv-glass — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 55-kv-glass (Figure 55.3). The KV cache is one shared glass: every
+// request pours in, and the card holds 80 GiB minus weights, activations and
+// metadata — not 80 GiB of cache.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('55-kv-glass:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1070;
+  if (zh) {
+    b.push(D.T(67, 70, '每个请求都倒进同一只杯子。', 30));
+    b.push(D.T(67, 112, '每次倒入加 2,048 个 token。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(67, 70, 'Every request pours into the same glass.', 30));
+    b.push(D.T(67, 112, 'Each pour adds 2,048 tokens.', 26, { fill: D.MUTED }));
+  }
+  // Pour streams from above the rim.
+  for (const x of [340, 450, 560]) {
+    b.push(D.arrow(R, x, 150, x, 330, { color: D.INK, sw: 6, head: 20 }));
+  }
+  // Glass outline: trapezoid, top y=200 (x 240..660), bottom y=860 (x 300..600).
+  const glass = 'M 240 200 L 660 200 L 600 860 L 300 860 Z';
+  // Liquid: top y=360, just below the red 80 GiB line at y=320.
+  const liquid = 'M 255 360 L 645 360 L 600 860 L 300 860 Z';
+  b.push(D.path(liquid, { fill: '#DCE9FF', stroke: 'none' }));
+  b.push(D.path(glass, { stroke: D.INK, sw: 9 }));
+  // Red line: the card's 80 GiB limit.
+  b.push(D.path(D.wline(R, 248, 320, 662, 320, 1.5), { stroke: D.FAILURE, sw: 8 }));
+  if (zh) {
+    b.push(D.T(676, 332, '80 GiB 的卡', 30, { weight: 700, fill: D.FAILURE, fatten: true }));
+    b.push(D.T(450, 560, 'KV 缓存', 36, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(676, 332, '80 GiB card', 30, { weight: 700, fill: D.FAILURE, fatten: true }));
+    b.push(D.T(450, 560, 'KV cache', 36, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  // Stick figure at the right, arm raised to hold back the next pour.
+  const fx = 770, headCy = 760;
+  b.push(D.path(D.wcircle(R, fx, headCy, 28, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="${fx - 10}" cy="${headCy - 4}" r="5" fill="${D.INK}"/>`);
+  b.push(`<circle cx="${fx + 10}" cy="${headCy - 4}" r="5" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, fx, headCy + 28, fx, headCy + 110, 2.0), { stroke: D.INK, sw: 9 }));
+  // Raised arm toward the glass.
+  b.push(D.path(D.wline(R, fx, headCy + 46, fx - 72, headCy - 30, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="${fx - 76}" cy="${headCy - 32}" r="9" fill="${D.INK}"/>`);
+  // Other arm down, legs.
+  b.push(D.path(D.wline(R, fx, headCy + 46, fx + 55, headCy + 70, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, fx, headCy + 110, fx - 40, headCy + 180, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, fx, headCy + 110, fx + 40, headCy + 180, 2.0), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(745, 680, '等一下！', 26, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(745, 680, 'hold on!', 26, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(67, 970, '同一只杯子——80 GiB 要先减掉权重、', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 1022, '激活和元数据。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(67, 970, 'One shared glass — 80 GiB minus weights,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(67, 1022, 'activations, and metadata.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'KV 缓存是一只共享的杯子' : 'The KV cache is one shared glass';
+  const desc = zh
+    ? '每次请求都往同一只杯子里倒水，杯口的红线是 80 GiB 的卡。'
+    : 'Every request pours into the same glass; the red line is the 80 GiB card.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
