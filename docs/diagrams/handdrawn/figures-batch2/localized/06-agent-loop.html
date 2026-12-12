@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-agent-loop — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 06-agent-loop — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "06-agent-loop", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Observe", "label_zh": "01  读取观察", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Decide", "label_zh": "02  模型决策", "shape": "rect", "role": "m", "sub": null}, {"id": "C", "label_en": "03  Final answer?", "label_zh": "03  最终答案？", "shape": "rect", "role": "b", "sub": null}, {"id": "D", "label_en": "04  Stop", "label_zh": "04  结束", "shape": "rect", "role": "g", "sub": null}, {"id": "E", "label_en": "05  Budget left?", "label_zh": "05  预算剩余？", "shape": "rect", "role": "b", "sub": null}, {"id": "F", "label_en": "06  Budget exhausted", "label_zh": "06  预算耗尽", "shape": "rect", "role": "r", "sub": null}, {"id": "G", "label_en": "07  Act through gateway", "label_zh": "07  通过网关执行", "shape": "rect", "role": "t", "sub": null}, {"id": "H", "label_en": "08  New observation", "label_zh": "08  新观察", "shape": "rect", "role": "s", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "E", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "H", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "The agent loop around the call: decide, act, observe, repeat.", "zh-CN": "调用之外的 agent 循环：决策、行动、观察、重复。"}, "desc": {"en": "Redesigned diagram: Observe → Decide → Final answer? → Stop → Budget left? → Budget exhausted → Act through gateway → New observation.", "zh-CN": "重绘示意图：读取观察 → 模型决策 → 最终答案？ → 结束 → 预算剩余？ → 预算耗尽 → 通过网关执行 → 新观察。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-agent-loop');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

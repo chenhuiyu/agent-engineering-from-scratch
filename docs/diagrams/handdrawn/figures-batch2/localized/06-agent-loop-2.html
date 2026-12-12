@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-agent-loop-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 06-agent-loop-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "06-agent-loop-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Start run", "label_zh": "01  开始执行", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Model decision", "label_zh": "02  模型决策", "shape": "rect", "role": "m", "sub": null}, {"id": "C", "label_en": "03  Valid final?", "label_zh": "03  合法终态？", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  Valid action and budget?", "label_zh": "05  动作及预算合法？", "shape": "rect", "role": "b", "sub": null}, {"id": "D", "label_en": "04  Return answer and events", "label_zh": "04  返回答案与轨迹", "shape": "rect", "role": "g", "sub": null}, {"id": "F", "label_en": "06  RuntimeError", "label_zh": "06  RuntimeError 异常", "shape": "rect", "role": "r", "sub": null}, {"id": "G", "label_en": "07  Call tool", "label_zh": "07  调用工具", "shape": "rect", "role": "t", "sub": null}, {"id": "H", "label_en": "08  Record result", "label_zh": "08  记录结果", "shape": "rect", "role": "s", "sub": null}, {"id": "I", "label_en": "09  Progress heuristic?", "label_zh": "09  停滞启发式判定？", "shape": "rect", "role": "b", "sub": null}, {"id": "J", "label_en": "10  Stop or escalate", "label_zh": "10  停止或升级处理", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "E", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "H", "b": "I", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "I", "b": "J", "label_en": "stuck", "label_zh": "停滞", "style": "solid", "aSub": false, "bSub": false}, {"a": "I", "b": "B", "label_en": "continue", "label_zh": "继续", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "F", "label_en": "exception", "label_zh": "工具异常", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "06 agent loop (2)", "zh-CN": "06 agent loop (2)"}, "desc": {"en": "Redesigned diagram: Start run → Model decision → Valid final? → Return answer and events → Valid action and budget? → RuntimeError → Call tool → Record result → Progress heuristic? → Stop or escalate.", "zh-CN": "重绘示意图：开始执行 → 模型决策 → 合法终态？ → 返回答案与轨迹 → 动作及预算合法？ → RuntimeError 异常 → 调用工具 → 记录结果 → 停滞启发式判定？ → 停止或升级处理。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-agent-loop-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
