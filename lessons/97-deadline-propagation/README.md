@@ -1,102 +1,61 @@
+<!-- landing-page -->
 # End-to-end deadline propagation
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../20-retry/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A timeout per RPC is not an end-to-end deadline: retries can multiply total wait. Pass one absolute monotonic deadline down the call tree and cap each child by its local maximum. No child starts if remaining time is nonpositive. Clock values must share one monotonic time domain; distributed services need relative budgets and transport semantics.
+**Level:** L4 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 06 and 20, especially the agent loop and retries
 
-![End-to-end deadline propagation](../../docs/diagrams/mermaid/97-deadline-propagation-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a deadline, a monotonic clock, remaining time, a local limit, and a reserve are, and how they fit together.
+- How one shared deadline bounds the whole task, while per-call timeouts only bound the parts.
+- How the remaining time is computed, and why a remaining time of zero means do not start.
+- How retries share the same deadline instead of resetting it, and what the overshoot costs.
+- Why the deadline must be read from a monotonic clock, not a wall clock.
+- Why the cleanup reserve is subtracted after the minimum, not before it.
+- What a deadline does not do: enforce itself, cancel remote work, or undo an effect.
+- How a shared deadline, a per-call timeout, no timeout, and a circuit breaker compare.
+- How to test a deadline calculation without any network: the timeout contract is checkable from the code alone.
+- What happens when a call is cancelled after it was sent.
 
-```
-graph LR
-    A["Root deadline"] -->
-    B["Read monotonic now"] -->
-    C["Cap local timeout"] -->
-    D["Stop exhausted calls"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute a child's timeout from a deadline by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-deadline=10, now=8, local limit=5 → 2 seconds; now=10 → 0.
+## Run the lab
 
-## 3. Hands-on lab
-
-remaining(deadline,now,local_limit) returns capped nonnegative timeout, reject nonfinite or negative local limit.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 97-deadline-propagation --exercise
-python scripts/check.py 97-deadline-propagation
-```
-
-## 4. Ablation and research assignment
-
-Combine with retries and a fake monotonic clock; prove the cumulative schedule never exceeds the root deadline when calls honor their timeout.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://grpc.io/docs/guides/deadlines/
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-An end-to-end deadline limits total elapsed time, not each attempt separately. Child call timeout is min(local cap, remaining budget minus cleanup reserve). A local monotonic timestamp is not comparable across processes; propagate remaining time or protocol deadline with transport accounting. Cancellation does not prove remote effects stopped.
-
-### Predict before revealing the answer
-
-**Question:** Root2s, retrieval takes1.4s, cleanup reserve .1s, child local cap1s. Timeout?
-
-<details><summary>Worked answer</summary>
-
-Remaining 2−1.4−.1=.5s, use .5s. Retry must share that remaining budget; reset1s violates root. If no remaining time stop before executing. Mutation canceled after send needs reconciliation.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def remaining(deadline,now,local_limit):
-    import math
-    if not all(math.isfinite(x) for x in (deadline,now,local_limit)) or local_limit<0:raise ValueError("invalid time")
-    return max(0.,min(local_limit,deadline-now))
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `remaining(deadline, now, local_limit)` in [exercise.py](exercise.py): reject non-finite inputs and a negative local limit, and return the remaining time capped by the local limit and floored at zero.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 97-deadline-propagation
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 97-deadline-propagation --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: build a fake clock with nested sequential and parallel calls, and show that the total never exceeds the root deadline. The reference design is in the textbook, §12, Q5.
 
-Fake clock nested sequential/parallel calls compare local timeouts and shared deadline. Record late-start work, total elapsed and premature timeouts. Inject late responses, cancellation and cleanup; classify ambiguous effects. Allocate subbudgets by expected duration and reserve terminal work.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

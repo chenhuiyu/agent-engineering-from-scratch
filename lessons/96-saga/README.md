@@ -1,111 +1,61 @@
+<!-- landing-page -->
 # Saga compensation for partial workflows
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../28-outbox/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A saga sequences local transactions with compensating actions. If a later step fails, run compensations for completed steps in reverse order. Compensation is a new business action, not rollback of an arbitrary external effect, and it can itself fail. Record compensation errors for reconciliation rather than claiming atomic cross-service execution.
+**Level:** L4 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 06 and 28, especially the agent loop and the outbox pattern
 
-![Saga compensation for partial workflows](../../docs/diagrams/mermaid/96-saga-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a saga, a local transaction, a compensation, a trace, and reconciliation are, and how they fit together.
+- How compensations undo completed steps in reverse order, and why forward order is wrong.
+- What the three statuses mean: `finished`, `compensated`, and `reconcile`.
+- Why the failed step is never compensated, and why the `done` list is the boundary.
+- How a compensation failure is recorded, why the saga keeps going, and when a human must step in.
+- Why a compensation must be idempotent, and what happens when it is not.
+- How the trace length and the expected number of compensations are counted.
+- What the saga does not do: atomicity, durability, retries, and unknown-effect reconciliation.
+- How a saga, a two-phase commit, a single transaction, and an outbox compare.
+- How to test a saga without any services: the status contract is checkable from the code alone.
 
-```
-graph LR
-    A["Execute local steps"] -->
-    B["Detect failure"] -->
-    C["Reverse compensations"] -->
-    D["Reconcile failures"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace a happy path, a compensated failure, and a reconcile case by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Reserve stock, reserve payment, fail shipment: compensate payment then stock.
+## Run the lab
 
-## 3. Hands-on lab
-
-saga(steps) where each (name,execute,compensate) uses trusted local functions; return status and trace, attempt all completed compensations even if one fails.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 96-saga --exercise
-python scripts/check.py 96-saga
-```
-
-## 4. Ablation and research assignment
-
-Persist saga events; inject failures before/after external actions and compensation, then specify idempotent compensation and reconciliation.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://dl.acm.org/doi/10.1145/38713.38742
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A saga coordinates multiple local transactions with compensating business actions if a later step fails. Compensation is not necessarily exact undo and may itself fail. A step with lost acknowledgment must be reconciled before deciding compensation. Persist saga events and stable operation IDs.
-
-### Predict before revealing the answer
-
-**Question:** Reserve seat, reserve funds, issue ticket times out. Should immediately release funds and seat?
-
-<details><summary>Worked answer</summary>
-
-No until issuance outcome is known. If ticket actually issued, releasing reservations could create inconsistent state. Query authoritative receipt by operation ID, then complete or compensate in reverse dependency order. Expose unknown/compensation failure for reconciliation.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def saga(steps):
-    done=[];trace=[]
-    for name,execute,compensate in steps:
-        try:execute()
-        except Exception as e:
-            trace.append((name,"failed",type(e).__name__))
-            bad=False
-            for n,undo in reversed(done):
-                try:undo();trace.append((n,"compensated"))
-                except Exception as ce:bad=True;trace.append((n,"compensation_failed",type(ce).__name__))
-            return {"status":"reconcile" if bad else "compensated","trace":trace}
-        done.append((name,compensate));trace.append((name,"completed"))
-    return {"status":"finished","trace":trace}
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `saga(steps)` in [exercise.py](exercise.py): run each step in order, and on failure compensate the completed steps in reverse, attempting every compensation and reporting `compensated` or `reconcile`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 96-saga
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 96-saga --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: make a compensation idempotent with a stable operation ID and a conditional write, and test it by running the compensation twice. The reference design is in the textbook, §12, Q4.
 
-Build fake booking services and persistent event log; inject crashes before/after effect and compensation, include irreversible steps and approval. Compare naive reverse compensation with reconciliation-aware saga, assert business invariant and report duplicate compensation, unresolved effects and recovery time.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
