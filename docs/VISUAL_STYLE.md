@@ -1,5 +1,7 @@
 # Visual standard / 图表视觉规范
 
+> **Historical standard.** [V4](VISUAL_STYLE-v4.md) takes precedence; see [figure ownership](FIGURE_PIPELINE.md). Do not run retired V1 generators on current artwork.
+
 Version 2.0 · Hand-drawn doodle style. Supersedes v1.0 (top-conference paper
 style, parked on branch `redraw-samples`, not merged). Scope: all textbook
 figures (12 chapters) first, then the 30 localized + 231 legacy diagrams.
@@ -106,15 +108,6 @@ direct labels; never imply success from a mathematical curve's color alone.
   must still match `research.py` output exactly).
 
 ## Enforcement and migration
-
-The shipped textbook SVGs use the flat-color v4 checks. The v1 Node
-generators are historical: do not run them against the migrated assets.
-CI validates the current manifest, bilingual SVGs and research data with
-`scripts/check_visuals.py`. The mobile-size example diagrams for chapters
-02 and 38 also have a reproducible source: regenerate with
-`python scripts/render_textbook_samples.py` and verify with `--check`.
-Keep essential labels large enough to read in a ~340 px content column.
-
 
 Run `python3 scripts/check.py` and `python3 scripts/check_visuals.py`.
 These checks cover bilingual figure coverage/captions, file existence, SVG

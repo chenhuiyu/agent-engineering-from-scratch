@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">先抽取并规范化 — 「4」、「 4 」、「4」 → 4 — 避免同一个答案分票 / 无效输出弃权 — 3 票给 4，1 票给 5 — 另一个样本无法解析 / 保留原始分母 — 4 获胜，支持率 3/5 — 这不是正确率保证</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">先抽取并规范化</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">「4」、「 4 」、「4」 → 4</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">避免同一个答案分票</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">无效输出弃权</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">3 票给 4，1 票给 5</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">另一个样本无法解析</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">保留原始分母</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">4 获胜，支持率 3/5</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">这不是正确率保证</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">已有两项提交 — 先租房间，再留设备 — 外部状态已经改变。 / 确认失败 — 先撤设备，再撤房间 — 补偿以相反顺序执行。 / 补偿也可能失败 — 例如设备仍未退回 — 进入对账，不能宣称已恢复。</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">已有两项提交</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">先租房间，再留设备</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">外部状态已经改变。</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">确认失败</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">先撤设备，再撤房间</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">补偿以相反顺序执行。</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">补偿也可能失败</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">例如设备仍未退回</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">进入对账，不能宣称已恢复。</text>
+</g>
+</svg>

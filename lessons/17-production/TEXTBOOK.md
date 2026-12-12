@@ -4,9 +4,49 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 13–15, especially the agent loop, harness engineering, and observability
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working circuit breaker and a concrete sense of when it opens. Second pass: Sections 5–9, then change one parameter at a time and watch which behavior flips. The mathematics in Sections 6 and 8 is the reason the code in Section 4 counts consecutive failures instead of total failures. Read them in that order and the threshold will feel earned rather than arbitrary.
 
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. The day the downstream died](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the breaker](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The hard question: why do retries make everything worse?](#chapter-section-6)
+- [7. From code to a state machine](#chapter-section-7)
+- [8. The mathematics of overload](#chapter-section-8)
+- [9. The cost of a breaker](#chapter-section-9)
+- [10. Breaker, retry, rate limit, and load shedding](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+</details>
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. The day the downstream died
+
+Inventory times out twice. With a ten-second breaker cooldown, when can the next call actually reach inventory?
+
+![Three-panel example: Second failure — t = 0: breaker opens — Record when it opened. / Still cooling down — t = 9: no upstream call — Fast-fail before making a request. / At the cooldown boundary — t = 10: a call is allowed — Success clears failures and closes it.](../../docs/diagrams/textbook/17-mobile-example.svg)
+**Figure 17.1.** Success clears failures and closes it.
 
 Imagine your agent is live, serving real users, and it depends on a payment service to confirm orders. One Tuesday afternoon, the payment service goes down. Not slowly, not partially — down. Every call to it fails.
 
@@ -14,29 +54,45 @@ Your agent does the natural thing: it retries. The model proposes the call again
 
 This is the exact failure that production engineering exists to prevent, and it is not a failure of the model. The model did nothing wrong. It proposed reasonable actions against a dependency that was not there. The failure is in the runtime: nothing stood between a failing dependency and the next call to it. No one said "stop."
 
-The mechanism that says "stop" is a circuit breaker, and it is smaller than the name suggests. It is a counter and a clock. Count consecutive failures; when the count reaches a threshold, stop calling the dependency for a while; when the while is over, send one probe to see if it recovered. That is the whole idea. The rest of this chapter is the engineering that makes it safe: how the count works, how the probe works, what the breaker cannot see, and why retrying without a breaker can turn a small outage into a large one.
+The mechanism that says "stop" is a circuit breaker, and it is smaller than the name suggests. It is a counter and a clock. Count consecutive failures; when the count reaches a threshold, stop calling the dependency for a while; when the while is over, send one probe to see if it recovered.
+
+That is the whole idea. The rest of this chapter is the engineering that makes it safe: how the count works, how the probe works, what the breaker cannot see, and why retrying without a breaker can turn a small outage into a large one.
 
 > **Key idea.** A breaker trades a few failed calls now for many saved calls later. It fails fast while the dependency is down, and it spends exactly one probe to learn that the dependency is back. If you remember one sentence from this chapter, remember that one.
 
 This chapter builds the smallest possible version of that mechanism: a class called `Breaker` with a threshold, a cooldown, and a clock you can control. It knows nothing about networks, nothing about queues, nothing about real services. Everything else is denied — or rather, everything else is measured, and the measurements are what the rest of the chapter is about.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any code, there are five words. Learn them properly and the rest of the chapter is bookkeeping. Rush past them and the breaker will look like a magic number generator.
 
-> **Definition — failure.** A failure is one call to the dependency that raised an exception instead of returning a result. In this chapter, every exception counts the same. Section 5 explains why production must distinguish kinds of failure, and why counting them all is a teaching simplification.
+### failure
 
-> **Definition — threshold.** The threshold is the number of consecutive failures that opens the breaker. Here the default is $2$: two failures in a row, and the breaker opens. Here $2$ is the count, "consecutive" means with no success in between, and "opens" means calls are refused without touching the dependency.
+A failure is one call to the dependency that raised an exception instead of returning a result. In this chapter, every exception counts the same. Section 5 explains why production must distinguish kinds of failure, and why counting them all is a teaching simplification.
 
-> **Definition — cooldown.** The cooldown is how long the breaker stays open after it trips, measured on the clock. Here the default is $10$: ten time units, after which the next call is allowed through as a probe. Here $10$ is a duration, not a count, and the units are whatever the clock measures — seconds in production, virtual ticks in the lab.
+### threshold
 
-> **Definition — probe.** A probe is the single call allowed through after the cooldown, whose only job is to learn whether the dependency recovered. If it succeeds, the breaker closes and normal traffic resumes. If it fails, the breaker opens again for another full cooldown.
+The threshold is the number of consecutive failures that opens the breaker. Here the default is $2$: two failures in a row, and the breaker opens. Here $2$ is the count, "consecutive" means with no success in between, and "opens" means calls are refused without touching the dependency.
 
-> **Definition — goodput.** Goodput is the rate of requests completed successfully within their objective, as opposed to requests merely accepted. A system can accept every request and complete none of them; its throughput looks fine and its goodput is zero. Section 6 returns to why goodput, not throughput, is the number that matters under overload.
+### cooldown
+
+The cooldown is how long the breaker stays open after it trips, measured on the clock. Here the default is $10$: ten time units, after which the next call is allowed through as a probe. Here $10$ is a duration, not a count, and the units are whatever the clock measures — seconds in production, virtual ticks in the lab.
+
+### probe
+
+A probe is the single call allowed through after the cooldown, whose only job is to learn whether the dependency recovered. If it succeeds, the breaker closes and normal traffic resumes. If it fails, the breaker opens again for another full cooldown.
+
+### goodput
+
+Goodput is the rate of requests completed successfully within their objective, as opposed to requests merely accepted. A system can accept every request and complete none of them; its throughput looks fine and its goodput is zero. Section 6 returns to why goodput, not throughput, is the number that matters under overload.
 
 Notice what is missing from these definitions. There is no mention of a particular service, a particular retry library, or a particular cloud. That is deliberate. The breaker is a runtime idea, not a vendor idea. You can understand all of it with a fake clock and a function that always raises, no network, no account, no deployment. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: a **breaker** limits calls after failures, a **retry** repeats a call after a failure, and a **rate limit** caps arrivals whether or not anything failed. They are three different tools that are often piled together, and Section 10 sorts out when each one is the right tool. A retry without a breaker is an amplifier. A breaker without a retry is a wall. Together, bounded, they are a policy.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -54,7 +110,9 @@ Let us watch a breaker handle a short outage, on a clock we control. The breaker
 
 Three things in this table deserve attention.
 
-First, **the breaker opens at time 1, not at time 10**. The cooldown starts when the threshold is reached, not when the first failure happens. At time 10, only $9$ units have passed since opening, so the call is still refused. The probe is allowed at time 11, when a full $10$ units have elapsed. An off-by-one error here — measuring the cooldown from the first failure instead of the opening — would let a probe through a unit early, and a unit early is a unit of load on a service that may still be down.
+First, **the breaker opens at time 1, not at time 10**. The cooldown starts when the threshold is reached, not when the first failure happens. At time 10, only $9$ units have passed since opening, so the call is still refused. The probe is allowed at time 11, when a full $10$ units have elapsed.
+
+An off-by-one error here — measuring the cooldown from the first failure instead of the opening — would let a probe through a unit early, and a unit early is a unit of load on a service that may still be down.
 
 Second, **the refused calls cost almost nothing**. At times 2, 3, 4, and 10, the breaker raises immediately, without touching the downstream. The downstream saw exactly $2$ calls in this run. Without the breaker, it would have seen $7$. The users behind those refused calls still failed — the breaker does not make their requests succeed — but they failed fast, with a clear error, instead of waiting for a timeout on a call that was never going to work. Failing fast is what keeps the queue short and the recovery quick.
 
@@ -64,7 +122,9 @@ Now consider the longer version of the same run. A sustained outage, one request
 
 ![Circuit breaker: switch at OFF, a short queue, one scout probing the sleeping server](../../docs/diagrams/textbook/17-circuit-breaker.svg)
 
-**Figure 17.1.** With the switch at OFF, refused calls fail fast, the queue stays a short line, and a single scout probes the sleeping server.
+**Figure 17.2.** With the switch at OFF, refused calls fail fast, the queue stays a short line, and a single scout probes the sleeping server.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the breaker
 
@@ -97,9 +157,13 @@ The next line stores the policy and the clock: `self.threshold,self.cooldown,sel
 
 The third line initializes the state: `self.failures,self.opened=0,None`. Two numbers, and nothing else. `failures` counts consecutive failures; `opened` records the time the breaker last opened, or nothing if it never has. That is the entire memory of the system. There is no queue, no history, no list of past calls. A breaker that needs to remember more than two numbers is a breaker doing something else's job.
 
-The `call` method is where the decisions live. Its first line is the open check: `if self.opened is not None and self.clock()-self.opened < self.cooldown: raise RuntimeError("circuit open")`. Two conditions, both load-bearing. The breaker must have opened at some point, and less than a full cooldown must have elapsed since then. If both hold, the call is refused immediately with a `RuntimeError`, and the downstream function is never invoked. Notice the strict inequality: at exactly one full cooldown, the probe is allowed. That is the boundary from Section 3, expressed as code — time 10 refused, time 11 allowed.
+The `call` method is where the decisions live. Its first line is the open check: `if self.opened is not None and self.clock()-self.opened < self.cooldown: raise RuntimeError("circuit open")`. Two conditions, both load-bearing. The breaker must have opened at some point, and less than a full cooldown must have elapsed since then.
 
-Then comes the attempt: `try: result=fn()`. The downstream runs inside a `try`, and the two outcomes split cleanly. On failure, the `except Exception` branch increments the counter, opens the breaker if the threshold is reached — recording the current time as the opening time — and re-raises the original exception. **The breaker never swallows an error.** The caller sees the same exception the downstream raised, so the failure is visible to whoever needs to handle it. On success, the last two lines reset both pieces of state to zero and nothing, and return the result. One success erases the whole failure history. That is a deliberate choice, and Section 5 asks whether it is the right one.
+If both hold, the call is refused immediately with a `RuntimeError`, and the downstream function is never invoked. Notice the strict inequality: at exactly one full cooldown, the probe is allowed. That is the boundary from Section 3, expressed as code — time 10 refused, time 11 allowed.
+
+Then comes the attempt: `try: result=fn()`. The downstream runs inside a `try`, and the two outcomes split cleanly. On failure, the `except Exception` branch increments the counter, opens the breaker if the threshold is reached — recording the current time as the opening time — and re-raises the original exception. **The breaker never swallows an error.** The caller sees the same exception the downstream raised, so the failure is visible to whoever needs to handle it.
+
+On success, the last two lines reset both pieces of state to zero and nothing, and return the result. One success erases the whole failure history. That is a deliberate choice, and Section 5 asks whether it is the right one.
 
 ### Trying it with a virtual clock
 
@@ -126,25 +190,41 @@ The two failures happen at time 0, so the breaker opens at time 0. The third cal
 
 ### What this code is not
 
-This is not a production breaker. Nothing here limits the probe: after the cooldown, every arriving call is allowed through until one succeeds, so a flood of arrivals becomes a flood of probes. Nothing here distinguishes a timeout from a refusal, a network error from a bad request, or one failing operation from another — every exception counts the same. Nothing here is shared across processes, so ten workers have ten breakers that open at ten different times. Those gaps are deliberate teaching choices: the lab isolates the state machine, and Section 5 explains what production must add around it. But do not mistake the teaching choice for a production design. A breaker that cannot tell a timeout from a bad request will open on user errors and stay closed on outages — exactly backwards.
+This is not a production breaker. Nothing here limits the probe: after the cooldown, every arriving call is allowed through until one succeeds, so a flood of arrivals becomes a flood of probes. Nothing here distinguishes a timeout from a refusal, a network error from a bad request, or one failing operation from another — every exception counts the same.
+
+Nothing here is shared across processes, so ten workers have ten breakers that open at ten different times. Those gaps are deliberate teaching choices: the lab isolates the state machine, and Section 5 explains what production must add around it. But do not mistake the teaching choice for a production design.
+
+A breaker that cannot tell a timeout from a bad request will open on user errors and stay closed on outages — exactly backwards.
+
+<a name="chapter-section-5"></a>
 
 ## 5. Everything that can go wrong
 
 A breaker that only works when the downstream is polite is a demo. The interesting part of the design is the tuning and the failure modes, because a breaker meets far more ambiguous situations in production than clean ones. There are five problems in this code, and one silent danger outside it.
 
-**Threshold too low.** With a threshold of $1$, a single failure opens the breaker. One slow request, one transient network blip, one bad response — and the breaker is open for a full cooldown. The measured behavior is exact: a `Breaker` built with threshold $1$ records `opened = 0` after the very first failure. A low threshold protects the downstream aggressively, and it punishes legitimate traffic for every hiccup. If the downstream fails one call in twenty on a normal day, a threshold of $1$ opens the breaker constantly, and users see refusals for a service that is mostly fine.
+**Threshold too low.** With a threshold of $1$, a single failure opens the breaker. One slow request, one transient network blip, one bad response — and the breaker is open for a full cooldown. The measured behavior is exact: a `Breaker` built with threshold $1$ records `opened = 0` after the very first failure.
 
-**Threshold too high.** With a threshold of $10$, the breaker tolerates nine failures before it acts. Nine failed calls are nine timeouts, nine wasted slots, nine users waiting for an answer that was never going to come. A high threshold is slow to protect, and the protection is the whole point. The default of $2$ is a compromise: one failure could be a fluke, two in a row is a signal. Whether that compromise is right depends on the downstream's normal failure rate, and the only honest way to set it is to measure that rate first.
+A low threshold protects the downstream aggressively, and it punishes legitimate traffic for every hiccup. If the downstream fails one call in twenty on a normal day, a threshold of $1$ opens the breaker constantly, and users see refusals for a service that is mostly fine.
+
+**Threshold too high.** With a threshold of $10$, the breaker tolerates nine failures before it acts. Nine failed calls are nine timeouts, nine wasted slots, nine users waiting for an answer that was never going to come. A high threshold is slow to protect, and the protection is the whole point.
+
+The default of $2$ is a compromise: one failure could be a fluke, two in a row is a signal. Whether that compromise is right depends on the downstream's normal failure rate, and the only honest way to set it is to measure that rate first.
 
 **Cooldown too short.** A short cooldown sends probes too often, and each probe is a call to a service that may still be down. If the cooldown is one unit and the outage lasts sixty, the breaker probes sixty times — barely better than no breaker at all. A short cooldown also reopens the gate before the downstream has had time to recover, so the first real traffic after the outage arrives while the service is still fragile.
 
 **Cooldown too long.** A long cooldown is the opposite failure: the downstream recovers, and the breaker keeps refusing calls. The measured recovery in Section 3 makes this concrete. The downstream recovers at time $25$, but the breaker does not learn that until its next probe at time $31$ — six units of a healthy service standing idle while users are refused. The probe grid quantizes recovery: the breaker only learns at probe times, never in between. A long cooldown trades protection during the outage for delay after it.
 
-**Success resets everything.** One success sets the failure count to zero, no matter how many failures came before. A downstream that fails nine times, succeeds once, and fails nine more times never opens a breaker with threshold $10$ — the counter never reaches the threshold, because the single success keeps resetting it. The reset is simple and it is the right default for a teaching breaker, but a production breaker often counts failures in a window — say, five failures in ten seconds — so that a flapping service cannot hide behind occasional successes.
+**Success resets everything.** One success sets the failure count to zero, no matter how many failures came before. A downstream that fails nine times, succeeds once, and fails nine more times never opens a breaker with threshold $10$ — the counter never reaches the threshold, because the single success keeps resetting it.
 
-**The silent danger: counting the wrong failures.** Every exception counts the same in this code, and that is the most dangerous simplification in the chapter. A bad request — a malformed argument, a missing field — is the caller's fault, not the downstream's. Counting it toward the threshold opens the breaker on user errors, which punishes every other user for one user's mistake. A timeout after a write is worse: the effect may or may not have happened, and the breaker has no way to know. Production breakers classify failures before counting them, and they count only the kinds that mean "the dependency is unhealthy." Section 6 returns to the classification, because it is the difference between a breaker that protects a service and a breaker that punishes its users.
+The reset is simple and it is the right default for a teaching breaker, but a production breaker often counts failures in a window — say, five failures in ten seconds — so that a flapping service cannot hide behind occasional successes.
+
+**The silent danger: counting the wrong failures.** Every exception counts the same in this code, and that is the most dangerous simplification in the chapter. A bad request — a malformed argument, a missing field — is the caller's fault, not the downstream's. Counting it toward the threshold opens the breaker on user errors, which punishes every other user for one user's mistake.
+
+A timeout after a write is worse: the effect may or may not have happened, and the breaker has no way to know. Production breakers classify failures before counting them, and they count only the kinds that mean "the dependency is unhealthy." Section 6 returns to the classification, because it is the difference between a breaker that protects a service and a breaker that punishes its users.
 
 > **Common mistake.** Treating the breaker as a fix for the outage. The breaker does not fix anything downstream. It protects the caller from waiting, it protects the downstream from load, and it buys time for the real fix — which is someone repairing the service. A breaker that opens and never closes is not a solution; it is a symptom with a clear error message.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The hard question: why do retries make everything worse?
 
@@ -162,14 +242,18 @@ $$B(t) = (\lambda - \mu) \times t$$
 
 Here $B(t)$ is the backlog after $t$ seconds, $\lambda$ is the arrival rate, $\mu$ is the service capacity, and $t$ is the elapsed time. With $\lambda = 120$ requests per second, $\mu = 100$ requests per second, and $t = 30$ seconds, the backlog is $(120 - 100) \times 30 = 600$ requests. Six hundred requests waiting, and the wait grows by twenty every second, because the queue is unbounded and the arrivals never stop.
 
-Now add one retry per request. The effective arrival rate doubles to $240$ requests per second, and the backlog after thirty seconds is $(240 - 100) \times 30 = 4200$ requests. One retry — the most reasonable-sounding resilience measure in the book — multiplied the backlog by seven. The retry did not help a single user: every retried request was retried into the same overloaded queue, and the queue is now seven times deeper. This is the arithmetic of overload, and it is why Section 8 says to measure goodput rather than throughput.
+Now add one retry per request. The effective arrival rate doubles to $240$ requests per second, and the backlog after thirty seconds is $(240 - 100) \times 30 = 4200$ requests. One retry — the most reasonable-sounding resilience measure in the book — multiplied the backlog by seven. The retry did not help a single user: every retried request was retried into the same overloaded queue, and the queue is now seven times deeper.
+
+This is the arithmetic of overload, and it is why Section 8 says to measure goodput rather than throughput.
 
 ![Three stacked layers, each tripling the attempts so one user request fans out into 27 downstream calls, next to a queue bar that grows from 600 waiting requests to 4200 when one retry per request is added](../../docs/diagrams/textbook/17-retry-storm.svg)
-**Figure 17.2.** Three layers, each tripling: one request becomes 3 attempts at the agent, 9 at the tool client, 27 at the load balancer — and the queue after 30 seconds grows from 600 waiting to 4200 with one retry per request. Section 6.
+**Figure 17.3.** Three layers, each tripling: one request becomes 3 attempts at the agent, 9 at the tool client, 27 at the load balancer — and the queue after 30 seconds grows from 600 waiting to 4200 with one retry per request. Section 6.
 
 > **Key idea.** A retry is a bet that the next attempt will meet a healthier world than the last one. During an outage, that bet is wrong, and every layer that makes it multiplies the load on the thing that is already broken. Retries need a breaker the way a car needs brakes: not because braking is the point, but because going faster into a wall is not a plan.
 
 The breaker breaks the multiplication. When it opens, the retry layers above it fail fast instead of re-attempting, and the twenty-seven attempts become one refusal. The queue stops growing, because arrivals are rejected instead of admitted. And the downstream, when it recovers, meets a probe instead of a wall of backed-up retries — which is why services that come back up stay up, instead of being knocked down a second time by their own backlog.
+
+<a name="chapter-section-7"></a>
 
 ## 7. From code to a state machine
 
@@ -196,7 +280,11 @@ Read the invariant column as a list of promises. Each one is a property you can 
 
 Notice the structure of the table. The teaching breaker has no explicit half-open state — the probe is not a state the breaker sits in, it is a single call that happens when the cooldown expires. A production breaker usually names that state explicitly, HALF-OPEN, and limits the number of probes allowed through at once, so that a flood of arrivals after the cooldown does not become a flood of probes. The shape stays the same, though: a small set of states, deterministic transitions, and an invariant per transition.
 
-Production needs a few more transitions than this chapter's machine. A breaker can be forced open by an operator, or forced closed for a deploy. A probe can time out, which is neither a clean success nor a clean failure, and the correct response is usually to treat it as a failure and reopen. And the breaker can be shared across processes, so that ten workers open together instead of one at a time. The shape stays the same: the state is small, the transitions are explicit, and the invariants are testable.
+Production needs a few more transitions than this chapter's machine. A breaker can be forced open by an operator, or forced closed for a deploy. A probe can time out, which is neither a clean success nor a clean failure, and the correct response is usually to treat it as a failure and reopen.
+
+And the breaker can be shared across processes, so that ten workers open together instead of one at a time. The shape stays the same: the state is small, the transitions are explicit, and the invariants are testable.
+
+<a name="chapter-section-8"></a>
 
 ## 8. The mathematics of overload
 
@@ -206,7 +294,9 @@ Start with the queue. A service handles $\mu$ requests per second and receives $
 
 $$L = \lambda \times W$$
 
-Here $L$ is the average number of requests in the system, $\lambda$ is the arrival rate, and $W$ is the average time a request spends in the system. With $\lambda = 100$ requests per second and $W = 0.5$ seconds, the system holds $L = 100 \times 0.5 = 50$ requests on average. Double the wait to one second, and the system holds $100$ — the same arrival rate, twice the occupancy, twice the memory, twice the contention. Little's law is the reason latency and capacity are the same problem seen from two sides: a slow system is a full system.
+Here $L$ is the average number of requests in the system, $\lambda$ is the arrival rate, and $W$ is the average time a request spends in the system. With $\lambda = 100$ requests per second and $W = 0.5$ seconds, the system holds $L = 100 \times 0.5 = 50$ requests on average.
+
+Double the wait to one second, and the system holds $100$ — the same arrival rate, twice the occupancy, twice the memory, twice the contention. Little's law is the reason latency and capacity are the same problem seen from two sides: a slow system is a full system.
 
 Now measure what the breaker buys. A sustained outage, one request per second for sixty seconds, downstream always failing. Without a breaker, the downstream sees $60$ calls. With the breaker — threshold $2$, cooldown $10$ — the downstream sees exactly $7$ calls, and $53$ requests are refused fast. The fraction of load that reaches the dying service is:
 
@@ -215,23 +305,35 @@ $$\frac{7}{60} \approx 0.117$$
 Here $7$ is the number of downstream calls with the breaker, $60$ is the number without it, and $0.117$ is the fraction: about one call in nine gets through, and eight in nine are refused at the gate. The seven that get through are two initial failures and five probes, one per cooldown window. Each probe is a real question — "are you back yet?" — and each refusal is load the downstream never had to carry.
 
 ![Two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes, with eight of nine arrows bouncing off the gate](../../docs/diagrams/textbook/17-breaker-bars.svg)
-**Figure 17.3.** Sixty failed calls without a breaker, seven with one — two failures plus five probes — and eight of nine arrows bounce off the gate, load the dying service never has to carry. Section 8.
+**Figure 17.4.** Sixty failed calls without a breaker, seven with one — two failures plus five probes — and eight of nine arrows bounce off the gate, load the dying service never has to carry. Section 8.
 
-The same arithmetic explains recovery. When the downstream comes back, the breaker learns only at probe times. In the measured run, the downstream recovers at time $25$, and the first successful call happens at time $31$ — six units later, because the probe grid is fixed at $11$, $21$, and $31$. Six units of a healthy service standing idle is the price of the protection. Shorten the cooldown and the price falls, but the probes during the outage rise. There is no cooldown that is right in general — only a trade-off, measured in refused calls on one side and idle recovery on the other.
+The same arithmetic explains recovery. When the downstream comes back, the breaker learns only at probe times. In the measured run, the downstream recovers at time $25$, and the first successful call happens at time $31$ — six units later, because the probe grid is fixed at $11$, $21$, and $31$.
+
+Six units of a healthy service standing idle is the price of the protection. Shorten the cooldown and the price falls, but the probes during the outage rise. There is no cooldown that is right in general — only a trade-off, measured in refused calls on one side and idle recovery on the other.
 
 Finally, the drain. When the overload ends, the backlog does not vanish; it drains at the spare capacity. Six hundred waiting requests, a service handling $100$ per second with no new arrivals, takes $600 / 100 = 6$ seconds to drain. With arrivals continuing at the old rate, it never drains at all. That is why shedding load matters more than adding capacity in the middle of an incident: capacity takes time to arrive, and shedding takes effect on the next request.
 
-Now the assumptions, because they matter as much as the formulas. Little's law assumes a stable system, averaged over time; it says nothing about the worst request, which is what users actually remember. The backlog formula assumes constant rates; real arrivals burst, and bursts are worse than averages. And the breaker measurement assumes one caller and one downstream; ten callers with ten independent breakers open at ten different times, and the downstream sees ten times the probes. The formulas are teaching models, and their value is what they motivate: bound the queue, shed early, measure goodput, and let the breaker fail fast. The arithmetic is the reason the engineering exists. It tells you that a system which accepts everything and completes nothing is not a system under load — it is a queue with a sign on it.
+Now the assumptions, because they matter as much as the formulas. Little's law assumes a stable system, averaged over time; it says nothing about the worst request, which is what users actually remember. The backlog formula assumes constant rates; real arrivals burst, and bursts are worse than averages. And the breaker measurement assumes one caller and one downstream; ten callers with ten independent breakers open at ten different times, and the downstream sees ten times the probes.
+
+The formulas are teaching models, and their value is what they motivate: bound the queue, shed early, measure goodput, and let the breaker fail fast. The arithmetic is the reason the engineering exists. It tells you that a system which accepts everything and completes nothing is not a system under load — it is a queue with a sign on it.
+
+<a name="chapter-section-9"></a>
 
 ## 9. The cost of a breaker
 
 There is a second piece of arithmetic in this chapter, quieter than the first but just as load-bearing. It concerns what the breaker costs, and what it costs to be wrong.
 
-Look again at the code. The breaker holds two numbers: a failure count and an opening time. Every call performs one clock read, one comparison, and at most one counter update. The total work per call is constant, and the total memory is constant — it does not grow with the number of requests, the number of users, or the length of the outage. In the usual notation, the breaker is $O(1)$ in time and $O(1)$ in space, where $O(1)$ means the cost stays bounded no matter how large the system grows. A breaker that logged every call or kept a history of failures would be a different story, and a slow breaker is a breaker engineers will be tempted to bypass.
+Look again at the code. The breaker holds two numbers: a failure count and an opening time. Every call performs one clock read, one comparison, and at most one counter update. The total work per call is constant, and the total memory is constant — it does not grow with the number of requests, the number of users, or the length of the outage.
 
-The expensive mistake is the one this chapter exists to prevent: calling a service that is already down, over and over, because nothing said stop. Each failed call costs a timeout, a slot, and a place in the queue. Sixty failed calls in sixty seconds cost sixty timeouts. Seven calls and fifty-three fast refusals cost seven timeouts and fifty-three immediate errors. The refusals are not free — every refused user still failed — but they failed in milliseconds instead of seconds, and their failure did not make the next user's wait longer.
+In the usual notation, the breaker is $O(1)$ in time and $O(1)$ in space, where $O(1)$ means the cost stays bounded no matter how large the system grows. A breaker that logged every call or kept a history of failures would be a different story, and a slow breaker is a breaker engineers will be tempted to bypass.
+
+The expensive mistake is the one this chapter exists to prevent: calling a service that is already down, over and over, because nothing said stop. Each failed call costs a timeout, a slot, and a place in the queue. Sixty failed calls in sixty seconds cost sixty timeouts. Seven calls and fifty-three fast refusals cost seven timeouts and fifty-three immediate errors.
+
+The refusals are not free — every refused user still failed — but they failed in milliseconds instead of seconds, and their failure did not make the next user's wait longer.
 
 The cost of being wrong cuts both ways, and the breaker can be wrong in both directions. Open too eagerly, and healthy traffic is refused: the service is fine, but the breaker says no, and users see errors for a problem that does not exist. Open too late, and the downstream drowns: the breaker says yes while the service is dying, and the retries finish the job the outage started. **A breaker is a bet about the future, priced in refusals on one side and timeouts on the other.** Measure both — the false refusals and the failed calls — and let the service owner decide the trade-off, because the right threshold for a payment service is not the right threshold for a search index.
+
+<a name="chapter-section-10"></a>
 
 ## 10. Breaker, retry, rate limit, and load shedding
 
@@ -251,6 +353,8 @@ These four compose, in order. The rate limit caps arrivals at the door. The load
 
 The common failure is the reverse: adding retries to fix an outage, and watching the outage get worse. Each additional retry layer multiplies the load, and the load is what keeps the service down. If you find yourself increasing retry counts during an incident, stop and open the breaker instead.
 
+<a name="chapter-section-11"></a>
+
 ## 11. Five misunderstandings
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real money.
@@ -265,6 +369,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "Throughput is the number that matters."** No. Throughput counts accepted requests, and a system can accept every request and complete none of them. Goodput counts requests completed successfully within their objective. Under overload, the two diverge, and only goodput tells you whether users are actually being served.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a breaker by hand before trusting it.
@@ -273,15 +379,27 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A breaker uses threshold $2$ and cooldown $10$, with failures at time $0$ and time $1$. A call arrives at time $10$, and another at time $11$. What happens to each, and how many times was the downstream called?
 
-**Work it through.** The first failure at time $0$ sets the count to $1$. The second failure at time $1$ sets the count to $2$, which reaches the threshold, so the breaker opens and records the opening time as $1$. The call at time $10$ checks the open condition: the breaker opened, and $10 - 1 = 9$ is less than the cooldown of $10$, so the call is refused with a `RuntimeError` and the downstream is never touched. The call at time $11$ checks again: $11 - 1 = 10$ is not less than $10$, so the probe is allowed through. The downstream was called exactly twice — the two failures — plus the probe, if the probe runs.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Work it through.** The first failure at time $0$ sets the count to $1$. The second failure at time $1$ sets the count to $2$, which reaches the threshold, so the breaker opens and records the opening time as $1$. The call at time $10$ checks the open condition: the breaker opened, and $10 - 1 = 9$ is less than the cooldown of $10$, so the call is refused with a `RuntimeError` and the downstream is never touched.
+
+The call at time $11$ checks again: $11 - 1 = 10$ is not less than $10$, so the probe is allowed through. The downstream was called exactly twice — the two failures — plus the probe, if the probe runs.
 
 **Answer.** The time $10$ call is refused fast; the time $11$ call is allowed as a probe. The downstream was called twice before the probe.
 
 **What this teaches.** The cooldown is measured from the opening, not from the first failure, and the boundary is a strict inequality: exactly one full cooldown allows the probe, one unit less refuses it. Off-by-one errors here are load on a service that may still be down.
 
+</details>
+
 ### Q2 · Calculation: backlog, amplification, and breaker load
 
 **Question.** A service handles $100$ requests per second and receives $120$ per second for $30$ seconds. What is the backlog? If each request is retried once, what is the backlog? And in a sixty-second sustained outage at one request per second, how many downstream calls does a breaker with threshold $2$ and cooldown $10$ allow, compared with no breaker?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The backlog grows by the difference between arrivals and capacity: $(120 - 100) \times 30 = 600$ requests. With one retry per request, the effective arrival rate doubles to $240$ per second, and the backlog becomes $(240 - 100) \times 30 = 4200$ requests — seven times deeper, from a single retry.
 
@@ -291,9 +409,15 @@ For the outage, run the breaker on a virtual clock for sixty seconds. It opens a
 
 **What this teaches.** Retries multiply load exactly when the system can least afford it, and the breaker is what breaks the multiplication. Measure the refused calls and the downstream calls separately — a breaker that refuses nothing is not protecting anything.
 
+</details>
+
 ### Q3 · Coding: implement and test the breaker contract
 
 **Question.** Add tests for an invalid policy, a success resetting the failure count, a failed probe reopening the breaker, and a threshold of $1$ opening on the first failure.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick to testing a breaker is the virtual clock: a list holding one number, advanced by hand, so that every timing behavior is deterministic. Each test changes one thing from the happy path, and the clock makes the timing exact rather than flaky.
 
@@ -346,19 +470,35 @@ Trace the failed probe: the breaker opens at time $0$ after two failures, the pr
 
 **What this teaches.** A virtual clock turns timing into data: every behavior is a number you can assert, not a duration you have to wait for. Negative tests are as important as positive ones, and the probe-failure test is the one most implementations get wrong, because it is the transition that reopens the breaker instead of closing it.
 
+</details>
+
 ### Q4 · Intermediate: from one breaker to a production design
 
 **Question.** The teaching breaker counts every exception, resets on any success, and allows unlimited probes after the cooldown. Design the production version, and say what changes and what stays the same.
 
-**Reference design.** Keep the state machine exactly as it is: count, open, refuse, probe, close or reopen. What changes is what goes into the count and what comes out of the probe. First, classify failures before counting them: timeouts and connection errors count toward the threshold; bad requests and authorization errors do not, because they are the caller's fault. Second, count failures in a window rather than consecutively — five failures in ten seconds, say — so that a flapping service cannot hide behind occasional successes. Third, limit the probes: after the cooldown, allow a fixed number of trial calls, and only reopen the gate fully when they succeed; this is the explicit half-open state the teaching code lacks. Fourth, share the breaker state across workers through a fast store, so that ten workers open together instead of one at a time. Fifth, propagate deadlines: a call that arrives with two seconds left should not start a ten-second downstream attempt.
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
+**Reference design.** Keep the state machine exactly as it is: count, open, refuse, probe, close or reopen. What changes is what goes into the count and what comes out of the probe. First, classify failures before counting them: timeouts and connection errors count toward the threshold; bad requests and authorization errors do not, because they are the caller's fault.
+
+Second, count failures in a window rather than consecutively — five failures in ten seconds, say — so that a flapping service cannot hide behind occasional successes. Third, limit the probes: after the cooldown, allow a fixed number of trial calls, and only reopen the gate fully when they succeed; this is the explicit half-open state the teaching code lacks.
+
+Fourth, share the breaker state across workers through a fast store, so that ten workers open together instead of one at a time. Fifth, propagate deadlines: a call that arrives with two seconds left should not start a ten-second downstream attempt.
 
 The teaching code's two numbers — failure count and opening time — become a small record with a windowed count, a classified failure tally, a probe budget, and a shared timestamp. The decision rule does not change: refuse while open, probe after the cooldown, close on success. The inputs get smarter; the shape stays the same.
 
 **Limits.** A breaker does not fix a bad threshold: a threshold tuned on yesterday's traffic is wrong for today's. It does not fix a shared-state failure: if the store holding breaker state goes down, every worker falls back to a local breaker, and the protection fragments. And it does not fix the outage: it buys time for the repair, and if nobody repairs the service, the breaker simply refuses calls forever with a clear error message. The breaker makes failure visible and bounded; it does not make the dependency healthy.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that adding a breaker improves on retry-only behavior?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference experiment.** Build a fake downstream with a virtual clock and three regimes: healthy, flapping, and down for sixty seconds. Compare three variants on identical traffic: no protection, retry-only with two retries per request, and retry plus breaker with threshold $2$ and cooldown $10$. Replay normal traffic, a burst, and a sustained overload. For each variant, report accepted requests, requests completed within the objective, rejected requests, the 95th-percentile latency, the peak queue depth, the number of downstream calls, and the time from downstream recovery to the first successful call.
 
@@ -368,11 +508,19 @@ For stochastic arrivals, use paired replays with recorded seeds, so that the com
 
 **Limits.** Fake downstreams establish mechanism behavior, not live-service quality. A breaker that is perfect on a virtual clock can still fail on a real service with variable latency, partial failures, and ambiguous errors. Production requires concurrency, shared state, and online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-A breaker is a counter and a clock: count consecutive failures, open at a threshold, refuse fast for a cooldown, and spend exactly one probe to learn whether the dependency recovered. The cooldown is measured from the opening, the boundary is a strict inequality, and one success resets the count — three details that are easy to get wrong and expensive when wrong. Retries multiply: three layers retrying three times produce twenty-seven downstream attempts, and one retry per request turns a backlog of six hundred into a backlog of four thousand two hundred. Little's law ties latency to occupancy, which is why a slow system is a full system, and why shedding load beats adding capacity in the middle of an incident. A breaker costs constant time and constant memory, and it is wrong in both directions — too eager refuses healthy traffic, too late drowns the downstream — so measure the false refusals and the failed calls and let the service owner choose. And the breaker does not fix the outage; it makes failure fast, visible, and bounded, which buys time for the repair that actually fixes it.
+A breaker is a counter and a clock: count consecutive failures, open at a threshold, refuse fast for a cooldown, and spend exactly one probe to learn whether the dependency recovered. The cooldown is measured from the opening, the boundary is a strict inequality, and one success resets the count — three details that are easy to get wrong and expensive when wrong.
+
+Retries multiply: three layers retrying three times produce twenty-seven downstream attempts, and one retry per request turns a backlog of six hundred into a backlog of four thousand two hundred. Little's law ties latency to occupancy, which is why a slow system is a full system, and why shedding load beats adding capacity in the middle of an incident.
+
+A breaker costs constant time and constant memory, and it is wrong in both directions — too eager refuses healthy traffic, too late drowns the downstream — so measure the false refusals and the failed calls and let the service owner choose. And the breaker does not fix the outage; it makes failure fast, visible, and bounded, which buys time for the repair that actually fixes it.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the transitions without naming a framework? Can you trace a failed probe through the code and say exactly which line reopens the breaker? Can you write a new assertion, add it to the tests, and show it failing on a breaker without a cooldown?
 

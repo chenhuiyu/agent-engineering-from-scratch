@@ -1,0 +1,37 @@
+name: Publish book layout refinement
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/edit_textbook_layout.py
+      - .github/workflows/book-layout-publication.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Edit, validate, publish without losing concurrent changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/edit_textbook_layout.py
+            python scripts/edit_textbook_layout.py --check
+            python scripts/check_tutorial_layout.py
+            python scripts/check_visuals.py
+            python scripts/check_homepage.py
+            git add lessons/*/TEXTBOOK*.md
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'docs: refine 100 bilingual textbooks without changing technical content'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

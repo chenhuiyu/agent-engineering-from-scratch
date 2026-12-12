@@ -1,16 +1,5 @@
-"""Structural checks for individually migrated bilingual long-form tutorials.
-
-The long-form tutorial now lives in TEXTBOOK.md (English) and
-TEXTBOOK.zh-CN.md (Chinese). The lesson README.md is a short landing page
-pointing at the textbook, so this check inspects the textbook files, not
-the READMEs. README-specific structure does not apply here: the textbook
-has no jump navigation, uses Q&A sections with full solutions instead of
-<details> worked answers, and its explanatory paragraphs run longer than
-the old tutorial prose limit. Figure completeness and captions are owned
-by scripts/check_visuals.py; this check only verifies that any figures
-embedded in a textbook are uniquely and sequentially numbered and
-locale-matched.
-"""
+"""Check all 100 bilingual textbooks, including navigation, reference-code equivalence, figures and links."""
+import ast
 import json
 import re
 from pathlib import Path
@@ -18,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ids = json.loads((ROOT/"editorial/longform-lessons.json").read_text(encoding="utf-8"))
 assert ids and len(ids) == len(set(ids))
-assert set(ids) <= {p.parent.name for p in (ROOT/"lessons").glob("*/test_lab.py")}
+assert set(ids) == {p.parent.name for p in (ROOT/"lessons").glob("*/test_lab.py")}
 
 def inspect(path, zh, chapter):
     text = path.read_text(encoding="utf-8")
@@ -34,7 +23,20 @@ def inspect(path, zh, chapter):
     assert "--exercise" in text,path
     # The actual reference must appear, not a different hypothetical solution.
     solution=(path.parent/"solution.py").read_text(encoding="utf-8").strip()
-    assert solution in text,(path,"reference code differs")
+    if solution not in text:
+        # Whitespace, parentheses and line wrapping do not change Python's AST.
+        # Require the actual solution's complete top-level statements in order.
+        expected=[ast.dump(n,include_attributes=False) for n in ast.parse(solution).body]
+        found=False
+        for snippet in re.findall(r"^\x60\x60\x60python[ \t]*\n(.*?)^\x60\x60\x60[ \t]*$",text,re.M|re.S):
+            try:
+                actual=[ast.dump(n,include_attributes=False) for n in ast.parse(snippet).body]
+            except SyntaxError:
+                continue
+            if any(actual[i:i+len(expected)]==expected for i in range(len(actual)-len(expected)+1)):
+                found=True
+                break
+        assert found,(path,"reference code AST differs")
     # Figure captions sit on the line right after the image (blank line
     # optional). Chapters whose figures are not embedded yet have none;
     # when figures exist they must be unique, sequentially numbered and
@@ -55,11 +57,7 @@ pending = []
 for lesson in ids:
     en = ROOT/"lessons"/lesson/"TEXTBOOK.md"
     zh = ROOT/"lessons"/lesson/"TEXTBOOK.zh-CN.md"
-    if not en.exists() or not zh.exists():
-        # Textbook not written yet: nothing to validate. The check starts
-        # covering a lesson once its TEXTBOOK.md lands.
-        pending.append(lesson)
-        continue
+    assert en.exists() and zh.exists(), lesson
     num=int(lesson.split("-",1)[0])
     a=inspect(en,False,num)
     b=inspect(zh,True,num)

@@ -4,9 +4,49 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 06, especially the agent loop
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working scheduler and a concrete sense of what a plan can and cannot guarantee. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 6 and 7 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. A refund that needs an order](#chapter-section-1)
+- [2. Five words that do all the work](#chapter-section-2)
+- [3. One complete run, step by step](#chapter-section-3)
+- [4. Building the scheduler](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The mathematics of time: how long does a plan take?](#chapter-section-6)
+- [7. The cost of scanning: what the simple scheduler pays](#chapter-section-7)
+- [8. Five patterns, and when each one fits](#chapter-section-8)
+- [9. Planning is not proof](#chapter-section-9)
+- [10. Workflow, agent, and the line between them](#chapter-section-10)
+- [11. Five misunderstandings](#chapter-section-11)
+
+**Practice and mastery**
+
+- [12. Worked exercises with full solutions](#chapter-section-12)
+- [13. Summary and next step](#chapter-section-13)
+
+</details>
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
+
 ## 1. A refund that needs an order
+
+A refund workflow has two ready steps, Order and Stock. Why can't the notification go out immediately?
+
+![Three-panel example: Two steps ready — Order and Stock — Use a stable order for ready tasks. / A dependency remains — Order done; Stock pending — Notify still isn't ready. / Both prerequisites done — Notify is ready — The notification can now be sent.](../../docs/diagrams/textbook/07-mobile-example.svg)
+**Figure 7.1.** The notification can now be sent.
 
 A customer writes in: "I want a refund for order A100." Answering that request is not one step. It is several, and they have an order of their own.
 
@@ -20,23 +60,39 @@ That is the territory of this chapter. A **workflow** is a plan for doing a mult
 
 The rest of this chapter is the engineering that makes a plan trustworthy: how an order is computed, how cycles and missing dependencies are rejected, how long a plan takes, and where the boundary sits between a workflow you control and a plan a model proposed.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Five words that do all the work
 
 Before any code, there are five words. Learn them properly and the rest of the chapter is variations on a theme. Rush past them and every later chapter will feel mysterious.
 
-> **Definition — workflow.** A workflow is a multi-step task whose control flow is specified in code. The programmer writes the steps and their order. The workflow does not decide what to do next at run time; it follows the plan.
+### workflow
 
-> **Definition — plan.** A plan is a decomposition of a task into steps plus the dependencies between them. A plan says what must happen before what. It does not say how long each step takes, and it does not guarantee that any step will succeed.
+A workflow is a multi-step task whose control flow is specified in code. The programmer writes the steps and their order. The workflow does not decide what to do next at run time; it follows the plan.
 
-> **Definition — dependency.** A dependency is a requirement that one step finish before another starts. If step $B$ depends on step $A$, then $A$ is a prerequisite of $B$. Here $A$ and $B$ are steps, and "depends on" means $B$ cannot start until $A$ has finished.
+### plan
 
-> **Definition — DAG.** A directed acyclic graph (DAG) is a set of nodes and directed edges with no cycles. Here each node is a step, each edge points from a prerequisite to the step that needs it, and "acyclic" means there is no path that leads back to where it started. A plan with a cycle cannot be executed, because every step in the cycle is waiting for another step in the cycle.
+A plan is a decomposition of a task into steps plus the dependencies between them. A plan says what must happen before what. It does not say how long each step takes, and it does not guarantee that any step will succeed.
 
-> **Definition — topological order.** A topological order is a listing of the nodes of a DAG such that every node appears after all of its dependencies. It is the execution order the runtime computes from the plan. A DAG has at least one topological order; a graph with a cycle has none.
+### dependency
+
+A dependency is a requirement that one step finish before another starts. If step $B$ depends on step $A$, then $A$ is a prerequisite of $B$. Here $A$ and $B$ are steps, and "depends on" means $B$ cannot start until $A$ has finished.
+
+### DAG
+
+A directed acyclic graph (DAG) is a set of nodes and directed edges with no cycles. Here each node is a step, each edge points from a prerequisite to the step that needs it, and "acyclic" means there is no path that leads back to where it started. A plan with a cycle cannot be executed, because every step in the cycle is waiting for another step in the cycle.
+
+### topological order
+
+A topological order is a listing of the nodes of a DAG such that every node appears after all of its dependencies. It is the execution order the runtime computes from the plan. A DAG has at least one topological order; a graph with a cycle has none.
 
 Notice what is missing from these definitions. There is no mention of a model, a framework, or a prompting trick. That is deliberate. Scheduling is a graph idea, not a model idea. You can understand all of it with a dictionary of task names and dependency lists, no GPU, no API key, no account. That is exactly what this chapter does.
 
-Two more distinctions, because they prevent common confusion later. First, **routing** is choosing one branch by a condition: a billing question goes to the billing path, a shipping question goes to the shipping path. Routing is a workflow pattern, not an agent decision — the condition is checked in code. Second, **parallel fan-out** is running independent steps at the same time. Fan-out is safe only when the steps really are independent: if two steps both write to the same record, running them together is a race, not a speedup. Section 8 returns to both patterns.
+Two more distinctions, because they prevent common confusion later. First, **routing** is choosing one branch by a condition: a billing question goes to the billing path, a shipping question goes to the shipping path. Routing is a workflow pattern, not an agent decision — the condition is checked in code.
+
+Second, **parallel fan-out** is running independent steps at the same time. Fan-out is safe only when the steps really are independent: if two steps both write to the same record, running them together is a race, not a speedup. Section 8 returns to both patterns.
+
+<a name="chapter-section-3"></a>
 
 ## 3. One complete run, step by step
 
@@ -56,7 +112,7 @@ Read it as prerequisites: `notify` needs `decide`; `decide` needs `policy`; `pol
 
 ![Refund plan dependency graph](../../docs/diagrams/textbook/07-refund-plan.svg)
 
-**Figure 7.1.** The refund plan as a dependency graph: fetch_order and fetch_profile are independent, and everything else is a chain — policy, then decide, then notify.
+**Figure 7.2.** The refund plan as a dependency graph: fetch_order and fetch_profile are independent, and everything else is a chain — policy, then decide, then notify.
 
 Run it through the reference scheduler and the result is a list of five names:
 
@@ -85,6 +141,8 @@ Second, **the scheduler never runs a task before its dependencies**. That is the
 
 Third, notice what the plan does not contain. There is no timing, no retry policy, no error handling, and no mention of what happens if `fetch_order` fails. The plan is a statement about order, and only about order. A plan that pretends to be more than that — a guarantee of success, a permission to act — is a plan that will be misread. Section 9 makes this precise.
 
+<a name="chapter-section-4"></a>
+
 ## 4. Building the scheduler
 
 Here is the complete scheduler. It is twelve lines long, and you should read every one of them, because there is nothing else hiding behind it — no framework, no hidden state, no magic.
@@ -107,7 +165,9 @@ This is the reference implementation in [solution.py](solution.py), and it is al
 
 `pending = {name: set(deps) for name, deps in graph.items()}` copies the plan into a working dictionary, converting each dependency list into a set. The set matters: checking whether one set is a subset of another is a single operation, and duplicate dependencies collapse to one entry. The copy also matters: the scheduler mutates `pending` as it goes, deleting tasks it has emitted, and it must not mutate the caller's graph while doing so.
 
-`if any(not deps <= pending.keys() for deps in pending.values())` is the validation step, and it runs before anything is emitted. For every task, it checks that every dependency names a task that exists in the graph. The expression `deps <= pending.keys()` is a subset test: it is true when every dependency is a key of the graph. If any task depends on a name that is not in the graph, the scheduler raises `ValueError("unknown dependency")` immediately, before a single task has run. **Validation happens before execution, always.** A plan with a missing dependency is a plan error, not a reason to execute the remaining tasks blindly and find out later.
+`if any(not deps <= pending.keys() for deps in pending.values())` is the validation step, and it runs before anything is emitted. For every task, it checks that every dependency names a task that exists in the graph. The expression `deps <= pending.keys()` is a subset test: it is true when every dependency is a key of the graph.
+
+If any task depends on a name that is not in the graph, the scheduler raises `ValueError("unknown dependency")` immediately, before a single task has run. **Validation happens before execution, always.** A plan with a missing dependency is a plan error, not a reason to execute the remaining tasks blindly and find out later.
 
 `done, order = set(), []` creates the two pieces of state the loop needs. `done` is the set of tasks already emitted. `order` is the output list, in emission order. Everything the scheduler knows lives in these two variables plus `pending`.
 
@@ -141,6 +201,8 @@ The first check is a chain: `answer` needs `policy`, `policy` needs `order`, `or
 
 Two more cases, measured while writing this chapter, are worth tracing by hand. A diamond — `a` depends on `b` and `c`, and both depend on `d` — comes out as `["d", "b", "c", "a"]`: `d` first, then `b` before `c` by the alphabetical tie-break, then `a`. An empty graph returns `[]`, and a single task returns `["x"]`. Run them with `python scripts/check.py 07-workflows-planning --exercise` after you have written your own implementation.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A scheduler that only works when the plan is correct is a demo. The interesting part of the design is the failure exits, because a runtime meets far more invalid plans in production than clean ones. There are two exits in the code, and one silent danger outside it.
@@ -149,11 +211,15 @@ A scheduler that only works when the plan is correct is a demo. The interesting 
 
 **Cycle.** Tasks remain, but none is ready. The scheduler raises `ValueError("cycle")`. Notice what the error does not do: it does not say which tasks form the cycle, and it does not try to break it. For a teaching scheduler that is enough. For a production scheduler it is not: an operator staring at a 200-node plan needs the cycle named, not just reported. Section 9 returns to what production adds.
 
-**The silent danger: a plan that is valid but wrong.** The scheduler guarantees the order respects the graph. It guarantees nothing else. A plan can be topologically perfect and still be useless: it can list tasks whose tools do not exist, it can order a write before the read that should have guarded it, and it can encode a decomposition that misses a step entirely. The scheduler cannot see any of that, because none of it is in the graph. **Topological order is a property of the graph, not a property of the world.** A plan that passes the scheduler has earned exactly one claim: its order is consistent. Everything else still needs checking.
+**The silent danger: a plan that is valid but wrong.** The scheduler guarantees the order respects the graph. It guarantees nothing else. A plan can be topologically perfect and still be useless: it can list tasks whose tools do not exist, it can order a write before the read that should have guarded it, and it can encode a decomposition that misses a step entirely.
+
+The scheduler cannot see any of that, because none of it is in the graph. **Topological order is a property of the graph, not a property of the world.** A plan that passes the scheduler has earned exactly one claim: its order is consistent. Everything else still needs checking.
 
 > **Common mistake.** Treating a scheduled plan as an executed plan. The scheduler returns a list of names. Nothing has happened yet. If a user asked for a refund, the words "the plan is ready" do not establish that anything was refunded. Execution, verification, and the authorization trace are separate steps, and they must be checked independently of the schedule.
 
 One more detail deserves a second look: the scheduler emits one task per pass and rescans every pending task on every pass. That is simple and correct, and it is also slow at scale. Section 7 measures exactly how slow, and what replaces it.
+
+<a name="chapter-section-6"></a>
 
 ## 6. The mathematics of time: how long does a plan take?
 
@@ -171,7 +237,9 @@ $$T_{\text{parallel}} = \max_{P} \sum_{i \in P} t_i$$
 
 Here $T_{\text{parallel}}$ is the time with unlimited workers, $P$ ranges over all dependency chains in the plan, and $\sum_{i \in P} t_i$ is the total duration along one chain. The $\max$ picks the slowest chain. No schedule with any number of workers can beat the critical path, because the chain itself is sequential: each step waits for the one before it.
 
-Work it out for numbers you can feel. Take the worked example from the core lesson: tasks $A$ and $B$ are independent and take $2$ and $3$ seconds, and task $C$ takes $4$ seconds and depends on both. Here $A$, $B$, and $C$ are the three tasks, and the numbers are their durations in seconds. The serial time is $T_{\text{serial}} = 2 + 3 + 4 = 9$ seconds. The critical path is the slower of the two chains: $A$ then $C$ takes $2 + 4 = 6$ seconds, $B$ then $C$ takes $3 + 4 = 7$ seconds, so $T_{\text{parallel}} = \max(6, 7) = 7$ seconds. Parallel execution saves $2$ seconds out of $9$.
+Work it out for numbers you can feel. Take the worked example from the core lesson: tasks $A$ and $B$ are independent and take $2$ and $3$ seconds, and task $C$ takes $4$ seconds and depends on both. Here $A$, $B$, and $C$ are the three tasks, and the numbers are their durations in seconds.
+
+The serial time is $T_{\text{serial}} = 2 + 3 + 4 = 9$ seconds. The critical path is the slower of the two chains: $A$ then $C$ takes $2 + 4 = 6$ seconds, $B$ then $C$ takes $3 + 4 = 7$ seconds, so $T_{\text{parallel}} = \max(6, 7) = 7$ seconds. Parallel execution saves $2$ seconds out of $9$.
 
 The speedup is the ratio of the two times:
 
@@ -185,13 +253,19 @@ Between unlimited workers and one worker sits the realistic case: $W$ workers, w
 
 $$T \geq \max\left(CP, \frac{W_{\text{total}}}{W}\right)$$
 
-Here $CP$ is the critical-path length and $W$ is the worker count. For the $A = 2$, $B = 5$, $C = 3$ example with $W = 2$ workers, the bounds are $CP = 8$ seconds and $\frac{W_{\text{total}}}{W} = \frac{10}{2} = 5$ seconds, so $T \geq \max(8, 5) = 8$ seconds. The critical path dominates, and the second worker is idle for much of the run: while $B$ runs for $5$ seconds, the other worker finishes $A$ in $2$ seconds and then waits $3$ seconds for $B$ before $C$ can start.
+Here $CP$ is the critical-path length and $W$ is the worker count. For the $A = 2$, $B = 5$, $C = 3$ example with $W = 2$ workers, the bounds are $CP = 8$ seconds and $\frac{W_{\text{total}}}{W} = \frac{10}{2} = 5$ seconds, so $T \geq \max(8, 5) = 8$ seconds.
+
+The critical path dominates, and the second worker is idle for much of the run: while $B$ runs for $5$ seconds, the other worker finishes $A$ in $2$ seconds and then waits $3$ seconds for $B$ before $C$ can start.
 
 ![Serial 10 s vs parallel 8 s timelines](../../docs/diagrams/textbook/07-serial-parallel.svg)
 
-**Figure 7.2.** A, B, and C take 2, 5, and 3 seconds: serial they cost 10 seconds, in parallel 8 — the saving is capped by the critical path, and A leaves an idle waiting gap.
+**Figure 7.3.** A, B, and C take 2, 5, and 3 seconds: serial they cost 10 seconds, in parallel 8 — the saving is capped by the critical path, and A leaves an idle waiting gap.
 
-Look at the numbers and notice two things. First, **the critical path is a property of the plan, not of the workforce**. If the critical path is long, the fix is to shorten the plan — split a slow step, remove an unnecessary dependency — not to add workers. Second, **failure changes the arithmetic**. If $A$ fails, $C$ is blocked even if $B$ succeeds: the critical path does not complete, and the makespan is not $8$ seconds but undefined, because the plan never finishes. Section 9 returns to failure propagation, because a schedule that assumes every step succeeds is a schedule that has not met production yet.
+Look at the numbers and notice two things. First, **the critical path is a property of the plan, not of the workforce**. If the critical path is long, the fix is to shorten the plan — split a slow step, remove an unnecessary dependency — not to add workers. Second, **failure changes the arithmetic**.
+
+If $A$ fails, $C$ is blocked even if $B$ succeeds: the critical path does not complete, and the makespan is not $8$ seconds but undefined, because the plan never finishes. Section 9 returns to failure propagation, because a schedule that assumes every step succeeds is a schedule that has not met production yet.
+
+<a name="chapter-section-7"></a>
 
 ## 7. The cost of scanning: what the simple scheduler pays
 
@@ -224,11 +298,15 @@ Wall-clock time follows the same curve. Running the unmodified reference schedul
 
 Doubling $N$ from 100 to 200 multiplies the time by about $3.3$; from 200 to 400 by about $4.5$; from 400 to 800 by about $2.9$. That is roughly the factor of $4$ that quadratic growth predicts, with measurement noise on top. These are teaching-machine timings, not production benchmarks — the absolute milliseconds depend on the machine — but the shape of the curve is the point: the work grows with the square of the plan size.
 
-The fix is the standard one, and it is worth stating precisely. Kahn's algorithm with adjacency lists and a heap costs $O(E + V \log V)$, where $V$ is the number of tasks, $E$ is the number of dependency edges, and the $V \log V$ term is the cost of repeatedly taking the smallest ready task from the heap. Each edge is processed once, when its source task finishes, instead of being rechecked on every pass. The reference scheduler's loose worst-case bound is $O(V^2 + VE)$: the $V^2$ comes from rescanning, and the $VE$ comes from re-testing subset membership against dependency sets on every pass.
+The fix is the standard one, and it is worth stating precisely. Kahn's algorithm with adjacency lists and a heap costs $O(E + V \log V)$, where $V$ is the number of tasks, $E$ is the number of dependency edges, and the $V \log V$ term is the cost of repeatedly taking the smallest ready task from the heap.
+
+Each edge is processed once, when its source task finishes, instead of being rechecked on every pass. The reference scheduler's loose worst-case bound is $O(V^2 + VE)$: the $V^2$ comes from rescanning, and the $VE$ comes from re-testing subset membership against dependency sets on every pass.
 
 > **Key idea.** The teaching scheduler trades speed for clarity: rescan everything, every time, and the code stays twelve lines. Production trades clarity for speed: maintain the ready set incrementally, and pay for it with more code. The trade is worth making only when plans get large — and "large" here means hundreds of tasks, not dozens.
 
 Notice the pattern across Sections 6 and 7. Both are the same kind of argument: a small per-step cost, repeated across a plan, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — shorter critical paths, incremental ready sets, bounded workers. That is what agent engineering is.
+
+<a name="chapter-section-8"></a>
 
 ## 8. Five patterns, and when each one fits
 
@@ -246,15 +324,21 @@ The rule for choosing is simple, and it is worth memorizing:
 
 The common failure is the reverse: reaching for an orchestrator and a fleet of workers to solve a problem that one chain handles cleanly. Each additional pattern adds cost, latency, and failure surfaces. A refund that needs five steps in a fixed order does not need a committee. If you find yourself designing a multi-agent system for a task you could describe in a paragraph, stop and write the workflow first. Lesson 12 returns to this, with the numbers.
 
+<a name="chapter-section-9"></a>
+
 ## 9. Planning is not proof
 
 A planner proposes a plan. The plan is a list of steps and dependencies. Three things people routinely believe about plans are false, and each one costs real money when it is believed in production.
 
 **A plan is not a permission.** Listing a step called `refund_customer` in a plan does not authorize the refund. Authorization comes from the user and from the runtime's permission checks, which run at execution time, not at plan time. A model that can propose plans can propose a plan containing any step it can name — including steps it must never execute. The runtime must check each step's authority separately when the step runs. Lesson 16, on security, makes this precise.
 
-**A plan is not a proof of feasibility.** A plan can be topologically perfect and still impossible to run: a step can name a tool that does not exist, a step can require data that no earlier step produces, and a step can depend on a service that is down. The scheduler checks the graph. It does not check tool access, data flow, or service health. Those checks belong in a validation step before execution, and a plan that skips validation is a plan that discovers its problems at run time, one failure at a time.
+**A plan is not a proof of feasibility.** A plan can be topologically perfect and still impossible to run: a step can name a tool that does not exist, a step can require data that no earlier step produces, and a step can depend on a service that is down.
 
-**A plan is not a proof of completion.** If step $A$ fails, every step that depends on $A$ is blocked — not complete, not skipped, blocked. In the refund example, if `fetch_order` fails, `policy` cannot run, `decide` cannot run, and `notify` cannot run, even though `fetch_profile` succeeded. The independent branch finished; the dependent chain did not. The correct final state for the blocked steps is "blocked", and the runtime must report it as such rather than claiming the task succeeded or silently dropping the remaining work. A failed prerequisite blocks its descendants, and the report must say so.
+The scheduler checks the graph. It does not check tool access, data flow, or service health. Those checks belong in a validation step before execution, and a plan that skips validation is a plan that discovers its problems at run time, one failure at a time.
+
+**A plan is not a proof of completion.** If step $A$ fails, every step that depends on $A$ is blocked — not complete, not skipped, blocked. In the refund example, if `fetch_order` fails, `policy` cannot run, `decide` cannot run, and `notify` cannot run, even though `fetch_profile` succeeded. The independent branch finished; the dependent chain did not.
+
+The correct final state for the blocked steps is "blocked", and the runtime must report it as such rather than claiming the task succeeded or silently dropping the remaining work. A failed prerequisite blocks its descendants, and the report must say so.
 
 What does production add, then? Four things, in order of importance:
 
@@ -265,6 +349,8 @@ What does production add, then? Four things, in order of importance:
 
 > **Common mistake.** Treating a model-generated plan as validated because it looks reasonable. A fluent plan is not a correct plan. The validation in Section 5 — unknown dependencies, cycles — is the minimum. A plan that has not been checked against the actual tools and the actual permissions has not been checked at all.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Workflow, agent, and the line between them
 
 Lesson 06 drew a line between a workflow, an agent, and a harness. Now that you have seen a scheduler working, that line is worth drawing again, because planning sits exactly on it.
@@ -273,17 +359,21 @@ A **workflow** specifies its major paths in code. The refund plan above is a wor
 
 An **agent** gives the next-step decision to a policy. The code owns the state, the permissions, and the stopping; the policy owns the choice. Agents handle branching that nobody enumerated, because the branching is decided at run time. Their weakness is everything in Lesson 06: a policy can propose nonsense, loop forever, fail silently, and compound errors across a long horizon.
 
-A **planner** is the middle ground, and it is also the trap. A planner proposes a workflow at run time, and then a workflow executes it. That composition inherits both sides' failure modes: the plan can be wrong in all the ways Section 9 lists, and the execution can fail in all the ways Lesson 06 lists. The composition is worth it only when the task structure genuinely varies from one request to the next — when no single fixed workflow covers the cases. If one fixed workflow covers 95% of requests, write the workflow and route the other 5% to a human or to a separate path. Do not pay for a planner to rediscover the same five steps on every request.
+A **planner** is the middle ground, and it is also the trap. A planner proposes a workflow at run time, and then a workflow executes it. That composition inherits both sides' failure modes: the plan can be wrong in all the ways Section 9 lists, and the execution can fail in all the ways Lesson 06 lists.
+
+The composition is worth it only when the task structure genuinely varies from one request to the next — when no single fixed workflow covers the cases. If one fixed workflow covers 95% of requests, write the workflow and route the other 5% to a human or to a separate path. Do not pay for a planner to rediscover the same five steps on every request.
 
 A **harness** is everything around the plan and the loop: durable state, recovery from crashes, budgets, evaluation, logging. It is the difference between a scheduler that works on your laptop and a scheduler you can deploy. The harness is not glamorous, and it is where most of the real engineering goes. Lesson 13 is about the harness.
 
 ![Harness, workflow, agent loop, planner layers](../../docs/diagrams/textbook/07-layers.svg)
 
-**Figure 7.3.** The harness holds up the workflow and the agent loop, while the planner drops a plan down into the workflow — the plan flows down, never up.
+**Figure 7.4.** The harness holds up the workflow and the agent loop, while the planner drops a plan down into the workflow — the plan flows down, never up.
 
 The decision rule, restated for this chapter:
 
 > **Key idea.** Start with the simplest verifiable workflow. Add a planner only when the task structure varies too much to fix in code. Add dynamic choice only when task feedback requires it. Add a second agent only when one agent demonstrably cannot do the job.
+
+<a name="chapter-section-11"></a>
 
 ## 11. Five misunderstandings
 
@@ -299,6 +389,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "If one branch succeeds, the task partly succeeded."** No. Success is defined by the task, not by the branch count. If the refund decision never ran because its prerequisite failed, the task did not "partly succeed" — it did not complete, and the report must say which steps are blocked and why. Partial progress is a fact to report, not a success to claim.
 
+<a name="chapter-section-12"></a>
+
 ## 12. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a scheduler by hand before trusting it.
@@ -307,15 +399,25 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Order the tasks in `{"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": []}`. Which task comes first, and why does `b` come before `c`?
 
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
+
 **Work it through.** Start with nothing done. The ready set is the tasks with no dependencies: only `d`. Emit `d`. Now `b` and `c` both become ready, because their only dependency, `d`, is done. The scheduler picks the alphabetically first, `b`. Emit `b`. Then `c` is the only ready task; emit it. Now `a` is ready, because both `b` and `c` are done. Emit `a`.
 
 **Answer.** `["d", "b", "c", "a"]`. `d` comes first because it is the only task with no dependencies. `b` comes before `c` because the scheduler breaks ties alphabetically, and `b` sorts before `c`.
 
 **What this teaches.** The order is fully determined by two rules: a task runs only after its dependencies, and ties break alphabetically. There is no hidden state and no randomness. If your implementation returns a different order for this graph, one of the two rules is wrong.
 
+</details>
+
 ### Q2 · Calculation: critical path and speedup
 
 **Question.** Tasks $A$ and $B$ are independent and take $2$ and $3$ seconds; task $C$ takes $4$ seconds and depends on both. What is the critical path with unlimited workers, and what is the speedup over serial execution?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The serial time is the sum: $T_{\text{serial}} = 2 + 3 + 4 = 9$ seconds. The two chains are $A$ then $C$, taking $2 + 4 = 6$ seconds, and $B$ then $C$, taking $3 + 4 = 7$ seconds. The critical path is the longer chain: $T_{\text{parallel}} = \max(6, 7) = 7$ seconds. The speedup is $S = \frac{T_{\text{serial}}}{T_{\text{parallel}}} = \frac{9}{7} \approx 1.29$.
 
@@ -323,9 +425,15 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **What this teaches.** The critical path, not the worker count, sets the limit. If $A$ fails, $C$ is blocked even if $B$ succeeds — the plan does not finish in $7$ seconds, it does not finish at all. A missing dependency or a cycle is a plan error, not a reason to execute the remaining nodes blindly.
 
+</details>
+
 ### Q3 · Coding: implement and test failure exits
 
 **Question.** Add tests for an unknown dependency, a cycle, and the empty graph.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Work it through.** The trick to testing "this must not happen" is to assert on the exception, not on the output. An unknown dependency and a cycle must both raise `ValueError`, and they must raise it before anything is emitted — which you can check by calling the scheduler on a graph where the bad case is the only content. The empty graph is the boundary case: it must return `[]`, not raise, because a plan with no tasks is valid, just empty.
 
@@ -356,9 +464,15 @@ Trace the cycle test: `{"a": ["a"]}` is a self-loop. The dependency `a` exists, 
 
 **What this teaches.** Negative tests are as important as positive ones, and the `else` clause on each `try` turns "nothing happened" into a failure, which is exactly what a negative test must do. Boundary cases — the empty graph, the single task, the self-loop — are where schedulers break, so test them first.
 
+</details>
+
 ### Q4 · Intermediate: bounded parallel execution
 
 **Question.** Extend the scheduler to run independent tasks in parallel with a capped pool of workers, and say what happens when one task fails.
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference design.** Keep the ordering logic unchanged: the ready set is still computed the same way. The change is in the execution layer, not the scheduler. Submit every ready task to a pool of at most $W$ workers, where $W$ is the worker cap. When a task finishes, recompute the ready set and submit newly ready tasks until the pool is full or nothing is ready. Record each task's outcome as SUCCEEDED or FAILED.
 
@@ -368,9 +482,15 @@ Tune the worker cap on frozen fixtures: a chain (no parallelism possible), a wid
 
 **Limits.** This design is a reference, not a claim that the extension was implemented or measured. Simulated timings are not production measurements: real tasks have variable durations, shared resource limits, and partial failures that a frozen fixture cannot show.
 
+</details>
+
 ### Q5 · Expert: evaluation and design
 
 **Question.** How would you establish that a planner plus scheduler improves on a fixed workflow?
+
+<!-- book-answer -->
+<details>
+<summary>Reveal full solution and code</summary>
 
 **Reference experiment.** Freeze a task suite that covers chains, diamonds, wide fan-outs, cycles, missing dependencies, and a task whose prerequisite fails mid-run. For each task, record the expected final state, the allowed tools, and the budgets. Run the fixed workflow and the planner-generated plan through the same scheduler, on the same tasks, with the same worker cap. Report state success — whether the environment actually reached the required state — the dependency-violation count, the makespan against the critical-path bound, and the number of blocked tasks with their causes.
 
@@ -378,11 +498,19 @@ For stochastic planners, use paired tasks and record model versions and seeds, s
 
 **Limits.** Frozen suites establish mechanism behavior, not live-model quality. A planner that is perfect on deterministic fixtures can still propose invalid plans on real requests with ambiguous requirements. Production requires online evaluation against service-level objectives — none of which a frozen suite can provide. State these limits in the report, alongside the results.
 
+</details>
+
+<a name="chapter-section-13"></a>
+
 ## 13. Summary and next step
 
 The chapter in six sentences.
 
-A workflow fixes its steps and their dependencies in code; a planner proposes that decomposition, and the runtime must verify it before trusting it. A DAG says what must happen before what, and a topological order is the execution order that respects it — deterministic when ties break alphabetically, impossible when the graph has a cycle. The scheduler validates before it executes: unknown dependencies and cycles are rejected before a single task runs. Time obeys the critical path: no workforce can beat the longest chain, and the makespan is bounded below by the maximum of the critical path and the total work divided by the worker count. The teaching scheduler rescans everything on every pass, so its work grows quadratically, and production replaces it with an incremental ready set. And a plan is a proposal, not a permission, not a proof of feasibility, and not a proof of completion — a failed prerequisite blocks its descendants, and the report must say so.
+A workflow fixes its steps and their dependencies in code; a planner proposes that decomposition, and the runtime must verify it before trusting it. A DAG says what must happen before what, and a topological order is the execution order that respects it — deterministic when ties break alphabetically, impossible when the graph has a cycle.
+
+The scheduler validates before it executes: unknown dependencies and cycles are rejected before a single task runs. Time obeys the critical path: no workforce can beat the longest chain, and the makespan is bounded below by the maximum of the critical path and the total work divided by the worker count.
+
+The teaching scheduler rescans everything on every pass, so its work grows quadratically, and production replaces it with an incremental ready set. And a plan is a proposal, not a permission, not a proof of feasibility, and not a proof of completion — a failed prerequisite blocks its descendants, and the report must say so.
 
 **Self-check.** Can you explain the inputs, the state, the outputs, and the failure exits without naming a framework? Can you compute a critical path and a speedup by hand, and say why adding workers past the critical path changes nothing? Can you write a new assertion, add it to the tests, and show it failing on an incorrect implementation?
 

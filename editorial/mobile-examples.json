@@ -1,0 +1,4118 @@
+{
+  "01": {
+    "zh": {
+      "hook": "你的消息接收器收到同样是合法 JSON 的三条输入；为什么只有一条能进入系统？",
+      "rows": [
+        [
+          "规范内容",
+          "用户说「 hi 」",
+          "去掉首尾空格，保留 hi。"
+        ],
+        [
+          "空白内容",
+          "用户说「   」",
+          "去空格后没有消息，拒绝。"
+        ],
+        [
+          "值类型不对",
+          "content = 42",
+          "数字不能当消息文本。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Three inputs are valid JSON. Why should a message receiver accept only one?",
+      "rows": [
+        [
+          "Valid content",
+          "User says “ hi ”",
+          "Trim edges; keep hi."
+        ],
+        [
+          "Whitespace only",
+          "User says “   ”",
+          "Blank after trimming; reject it."
+        ],
+        [
+          "Wrong value type",
+          "content = 42",
+          "A number isn't message text."
+        ]
+      ]
+    }
+  },
+  "03": {
+    "zh": {
+      "hook": "三个 API 请求都要等网络，限并发为 2。当前两个都在等时，第三个请求的超时计时开始了吗？",
+      "rows": [
+        [
+          "并发开始",
+          "A、B 占满两个槽",
+          "C 等槽，尚未开始计时。"
+        ],
+        [
+          "一个响应回来",
+          "A 释放，C 开始",
+          "C 拿到槽后才开始计时。"
+        ],
+        [
+          "请求超时",
+          "B 超过自身时限",
+          "本实验取消未完成请求。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Three API calls share two concurrency slots. Does call C's timeout begin while A and B are still using both slots?",
+      "rows": [
+        [
+          "Both slots in use",
+          "A and B run",
+          "C waits; its timer hasn't started."
+        ],
+        [
+          "A returns",
+          "A frees a slot; C starts",
+          "C's timer starts once it has the slot."
+        ],
+        [
+          "A request times out",
+          "B exceeds its own timeout",
+          "The lab cancels unfinished requests."
+        ]
+      ]
+    }
+  },
+  "04": {
+    "zh": {
+      "hook": "分诊模型会吐出 JSON，但结果要交给路由器执行。一个合法 JSON 值，什么时候仍不合法？",
+      "rows": [
+        [
+          "目标吻合",
+          "shipping / 0.8",
+          "类别在名单里，分数合法。"
+        ],
+        [
+          "类别越界",
+          "refund / 0.9",
+          "分数高也不能增加类别。"
+        ],
+        [
+          "数值陷阱",
+          "billing / true",
+          "布尔值不是置信度。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A triage model emits JSON for a router. When can valid JSON still be unusable for the task?",
+      "rows": [
+        [
+          "Valid intent and score",
+          "shipping / 0.8",
+          "Known class and in-range score."
+        ],
+        [
+          "Unknown intent",
+          "refund / 0.9",
+          "A high score can't add a new class."
+        ],
+        [
+          "Not a numeric score",
+          "billing / true",
+          "A boolean isn't a confidence value."
+        ]
+      ]
+    }
+  },
+  "05": {
+    "zh": {
+      "hook": "同一个库存工具收到三种 SKU 参数。它什么时候查目录，什么时候该停在参数检查？",
+      "rows": [
+        [
+          "参数格式正确",
+          "sku = A1",
+          "有该商品，返回库存。"
+        ],
+        [
+          "格式对但缺货号",
+          "sku = Z9",
+          "查过目录，才知道不存在。"
+        ],
+        [
+          "参数格式错误",
+          "sku = [A1]",
+          "不是字符串，不查目录。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The stock tool receives three SKU inputs. Which reach the catalog, and which should stop at validation?",
+      "rows": [
+        [
+          "Valid input",
+          "sku = A1",
+          "Known product; return the stock."
+        ],
+        [
+          "Well-formed but unknown",
+          "sku = Z9",
+          "Only the catalog can say it's absent."
+        ],
+        [
+          "Invalid argument type",
+          "sku = [A1]",
+          "Reject the list before any lookup."
+        ]
+      ]
+    }
+  },
+  "06": {
+    "zh": {
+      "hook": "查询订单用掉一次工具调用，模型还得再做一次决定才能交付答案。预算设成 1 会怎样？",
+      "rows": [
+        [
+          "模型提议查询",
+          "决策剩余：0",
+          "运行时调用工具。"
+        ],
+        [
+          "工具返回观察",
+          "订单已发货",
+          "有了观察，还没有最终答案。"
+        ],
+        [
+          "预算用完",
+          "任务未完成",
+          "需多一次决策才能正常结束。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Looking up an order takes one tool call, but delivering its status needs a second decision. What if the budget is one?",
+      "rows": [
+        [
+          "Model proposes a lookup",
+          "Decisions left: 0",
+          "The runtime calls the tool."
+        ],
+        [
+          "Tool returns an observation",
+          "Order shipped",
+          "An observation isn't a final answer."
+        ],
+        [
+          "Budget exhausted",
+          "Task incomplete",
+          "A second decision would finish it."
+        ]
+      ]
+    }
+  },
+  "07": {
+    "zh": {
+      "hook": "退款工作流里，「核对订单」和「查库存」都已就绪，为什么不能立刻发通知？",
+      "rows": [
+        [
+          "两项已就绪",
+          "Order、Stock",
+          "独立任务可以按规则排序。"
+        ],
+        [
+          "仍有前置依赖",
+          "Order 完成，Stock 未完",
+          "Notify 仍未就绪。"
+        ],
+        [
+          "两个前置都完成",
+          "Notify 就绪",
+          "现在才允许发通知。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A refund workflow has two ready steps, Order and Stock. Why can't the notification go out immediately?",
+      "rows": [
+        [
+          "Two steps ready",
+          "Order and Stock",
+          "Use a stable order for ready tasks."
+        ],
+        [
+          "A dependency remains",
+          "Order done; Stock pending",
+          "Notify still isn't ready."
+        ],
+        [
+          "Both prerequisites done",
+          "Notify is ready",
+          "The notification can now be sent."
+        ]
+      ]
+    }
+  },
+  "08": {
+    "zh": {
+      "hook": "一封工单有必留指令和两条可选证据。预算只剩 4 个 token，最重要但塞不下的证据该怎么办？",
+      "rows": [
+        [
+          "先放必需内容",
+          "总预算 10，已用 6",
+          "可选内容只剩 4。"
+        ],
+        [
+          "看优先级最高的",
+          "证据 A 需要 5",
+          "塞不下就跳过。"
+        ],
+        [
+          "再试短证据",
+          "证据 B 需要 4",
+          "B 刚好放下，不挤掉指令。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A ticket has mandatory instructions and two optional snippets. With four tokens left, what if the highest-priority snippet won't fit?",
+      "rows": [
+        [
+          "Pack required text first",
+          "Budget 10; used 6",
+          "Only four tokens remain."
+        ],
+        [
+          "Try the top priority",
+          "Snippet A costs 5",
+          "Skip it; it doesn't fit."
+        ],
+        [
+          "Try a shorter snippet",
+          "Snippet B costs 4",
+          "B fits without evicting instructions."
+        ]
+      ]
+    }
+  },
+  "09": {
+    "zh": {
+      "hook": "一个检索器同时拿到短向量和长向量。较大的点积一定意味着证据更相关吗？",
+      "rows": [
+        [
+          "查询方向",
+          "(1, 0)",
+          "比较方向，不比向量长度。"
+        ],
+        [
+          "文档 A 对齐",
+          "(2, 0) → 余弦 1",
+          "虽然点积只有 2，方向相同。"
+        ],
+        [
+          "文档 B 偏斜",
+          "(3, 4) → 余弦 0.6",
+          "点积更大，排名却更低。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A retriever compares short and long vectors. Does a larger dot product always mean a closer match?",
+      "rows": [
+        [
+          "Query direction",
+          "(1, 0)",
+          "Compare direction, not vector length."
+        ],
+        [
+          "A is aligned",
+          "(2, 0) → cosine 1",
+          "Only dot product 2, but same direction."
+        ],
+        [
+          "B points away",
+          "(3, 4) → cosine 0.6",
+          "Its dot product is larger; it ranks lower."
+        ]
+      ]
+    }
+  },
+  "10": {
+    "zh": {
+      "hook": "两位用户都设置了「语言」，其中一人删掉设置。另一人的语言会不会跟着消失？",
+      "rows": [
+        [
+          "用户甲保存",
+          "A / lang → 中文",
+          "存储键同时包含用户与字段。"
+        ],
+        [
+          "用户乙保存",
+          "B / lang → English",
+          "同字段，不是同一条记录。"
+        ],
+        [
+          "用户甲删除",
+          "A 无记录，B 仍是 English",
+          "删除只能影响 A 的那一条。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two users set their language preference. If one deletes it, will the other lose theirs too?",
+      "rows": [
+        [
+          "A saves a preference",
+          "A / lang → Chinese",
+          "The key includes both user and field."
+        ],
+        [
+          "B saves a preference",
+          "B / lang → English",
+          "Same field; different record."
+        ],
+        [
+          "A deletes the setting",
+          "A missing; B still has English",
+          "Only A's record is deleted."
+        ]
+      ]
+    }
+  },
+  "11": {
+    "zh": {
+      "hook": "编辑器并行发出两个 MCP 请求，响应倒序到达。返回结果看着正常，为何不能直接交给最先请求的人？",
+      "rows": [
+        [
+          "发送两个请求",
+          "A: id 7；B: id 8",
+          "用 ID 关联发出和返回。"
+        ],
+        [
+          "收到首个响应",
+          "id 8 → 交给 B",
+          "先到的是 B，不是 A。"
+        ],
+        [
+          "看似相同的 ID",
+          "字符串「7」≠ 数字 7",
+          "本实验还检验 ID 类型。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two MCP requests are in flight and their replies arrive in reverse. Why not hand the first reply to the oldest waiter?",
+      "rows": [
+        [
+          "Send both requests",
+          "A: id 7; B: id 8",
+          "Use IDs to correlate calls and replies."
+        ],
+        [
+          "First response arrives",
+          "id 8 → deliver to B",
+          "B's response arrived first."
+        ],
+        [
+          "Looks like the same ID",
+          "String “7” ≠ number 7",
+          "The lab matches ID types too."
+        ]
+      ]
+    }
+  },
+  "12": {
+    "zh": {
+      "hook": "路由员把问题交给账单助手，账单助手又退回来。还剩交接预算，是不是就能继续？",
+      "rows": [
+        [
+          "首次交接",
+          "Router → Billing",
+          "记录已访问 Router。"
+        ],
+        [
+          "对方退回",
+          "Billing → Router",
+          "Router 已经处理过。"
+        ],
+        [
+          "循环守卫",
+          "直接报错",
+          "不是等预算耗尽才停止。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A router hands a question to billing, then billing hands it back. Should the system continue if hop budget remains?",
+      "rows": [
+        [
+          "First handoff",
+          "Router → Billing",
+          "Record Router as visited."
+        ],
+        [
+          "Billing sends it back",
+          "Billing → Router",
+          "Router has already handled this task."
+        ],
+        [
+          "Cycle guard",
+          "Fail immediately",
+          "Don't wait for the hop budget to run out."
+        ]
+      ]
+    }
+  },
+  "13": {
+    "zh": {
+      "hook": "积分发放请求提交成功，但回包丢失。重试时怎么避免用户收到两份积分？",
+      "rows": [
+        [
+          "首次提交",
+          "op7：+5 → 余额 5",
+          "事务内记录操作和改余额。"
+        ],
+        [
+          "同一请求重试",
+          "op7：+5 → 余额还是 5",
+          "读到旧记录，不再发积分。"
+        ],
+        [
+          "请求内容变了",
+          "op7：+8 → 冲突",
+          "同一个操作号不能换金额。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A points award commits but its reply is lost. How can a retry avoid granting points twice?",
+      "rows": [
+        [
+          "First commit",
+          "op7: +5 → balance 5",
+          "Record the operation and balance together."
+        ],
+        [
+          "Retry the same request",
+          "op7: +5 → balance stays 5",
+          "Find the prior record; don't credit again."
+        ],
+        [
+          "Same ID, different request",
+          "op7: +8 → conflict",
+          "An operation ID can't change its amount."
+        ]
+      ]
+    }
+  },
+  "14": {
+    "zh": {
+      "hook": "一套测试有 9 个查询和 1 个退款；模型通过 9 个。为什么 90% 不能代表退款能力？",
+      "rows": [
+        [
+          "查询全部答对",
+          "9 / 9",
+          "这是大多数样本。"
+        ],
+        [
+          "退款答错",
+          "0 / 1",
+          "该类失败被平均数遮住。"
+        ],
+        [
+          "两层一起报",
+          "总体 90%，退款 0 / 1",
+          "样本太少，补退款测试。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A test set has nine lookups and one refund. The model passes nine cases. What does 90% conceal?",
+      "rows": [
+        [
+          "All lookups correct",
+          "9 / 9",
+          "The majority class dominates."
+        ],
+        [
+          "Refund is wrong",
+          "0 / 1",
+          "The aggregate hides this failure."
+        ],
+        [
+          "Report both levels",
+          "Overall 90%; refunds 0 / 1",
+          "One refund is too few; add cases."
+        ]
+      ]
+    }
+  },
+  "15": {
+    "zh": {
+      "hook": "20 次调用中，19 次耗时 10 毫秒，1 次耗时 1000 毫秒。实验里的 p95 会把最慢那次标出来吗？",
+      "rows": [
+        [
+          "给耗时排序",
+          "19 个 10 ms，1 个 1000 ms",
+          "尾部有一个长等待。"
+        ],
+        [
+          "按最近秩取 p95",
+          "第 19 项 → 10 ms",
+          "ceil(0.95 × 20) = 19。"
+        ],
+        [
+          "补充看尾部",
+          "最大值 → 1000 ms",
+          "不能只盯一个百分位。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Nineteen calls take 10 ms and one takes 1,000 ms. Does this lab's p95 expose the one slow call?",
+      "rows": [
+        [
+          "Sort call durations",
+          "19 × 10 ms; 1 × 1,000 ms",
+          "A single long wait sits in the tail."
+        ],
+        [
+          "Apply nearest-rank p95",
+          "Item 19 → 10 ms",
+          "ceil(0.95 × 20) = 19."
+        ],
+        [
+          "Inspect the rest of the tail",
+          "Maximum → 1,000 ms",
+          "One percentile doesn't tell the whole story."
+        ]
+      ]
+    }
+  },
+  "16": {
+    "zh": {
+      "hook": "用户批准把订单改寄到新地址。确认之后请求里的地址又变了，旧批准能不能继续沿用？",
+      "rows": [
+        [
+          "本人查订单",
+          "用户 A / 订单 A7",
+          "所有者和读取参数匹配。"
+        ],
+        [
+          "批准改到 X",
+          "用户 A / A7 / 地址 X",
+          "绑定动作与确切参数。"
+        ],
+        [
+          "改写为地址 Y",
+          "请求参数与批准不同",
+          "不执行，需要新批准。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An owner approves a shipping address change. If the request's address changes afterward, is that approval still valid?",
+      "rows": [
+        [
+          "Owner reads own order",
+          "User A / order A7",
+          "Owner and read arguments match."
+        ],
+        [
+          "Owner approves address X",
+          "User A / A7 / address X",
+          "Bind consent to action and exact inputs."
+        ],
+        [
+          "New request uses address Y",
+          "Arguments differ from approval",
+          "Don't apply it without fresh approval."
+        ]
+      ]
+    }
+  },
+  "17": {
+    "zh": {
+      "hook": "库存服务连续两次超时，断路器冷却 10 秒。下一次调用什么时候真正碰到服务？",
+      "rows": [
+        [
+          "第二次失败",
+          "t = 0：断路器打开",
+          "记录打开时刻。"
+        ],
+        [
+          "冷却未结束",
+          "t = 9：不调用",
+          "发请求前就返回错误。"
+        ],
+        [
+          "到达边界",
+          "t = 10：允许调用",
+          "成功就清零并关闭断路器。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Inventory times out twice. With a ten-second breaker cooldown, when can the next call actually reach inventory?",
+      "rows": [
+        [
+          "Second failure",
+          "t = 0: breaker opens",
+          "Record when it opened."
+        ],
+        [
+          "Still cooling down",
+          "t = 9: no upstream call",
+          "Fast-fail before making a request."
+        ],
+        [
+          "At the cooldown boundary",
+          "t = 10: a call is allowed",
+          "Success clears failures and closes it."
+        ]
+      ]
+    }
+  },
+  "18": {
+    "zh": {
+      "hook": "两个 token 分数为 0 和 2。如果温度翻倍，胜出的 token 变了吗？它的概率呢？",
+      "rows": [
+        [
+          "常温计算",
+          "T = 1：高分项约 88%",
+          "分数差 2。"
+        ],
+        [
+          "温度翻倍",
+          "T = 2：高分项约 73%",
+          "有效分差缩到 1。"
+        ],
+        [
+          "比较结果",
+          "排序相同，分布更平",
+          "高分项不再占那么多概率。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two tokens have logits 0 and 2. If temperature doubles, does the favored token change? What about its probability?",
+      "rows": [
+        [
+          "Baseline temperature",
+          "T = 1: higher logit ≈ 88%",
+          "The logit gap is 2."
+        ],
+        [
+          "Double the temperature",
+          "T = 2: higher logit ≈ 73%",
+          "The effective logit gap shrinks to 1."
+        ],
+        [
+          "Compare the outcomes",
+          "Same rank; flatter distribution",
+          "The higher logit gets less probability."
+        ]
+      ]
+    }
+  },
+  "19": {
+    "zh": {
+      "hook": "网络把一行 JSON 拆成两块，后面还有结束帧。收到第一块时，可以把它交给 JSON 解析器吗？",
+      "rows": [
+        [
+          "收到半行",
+          "只有一部分字节",
+          "暂存，等到换行。"
+        ],
+        [
+          "补齐这一行",
+          "完整 delta + 换行",
+          "解码 JSON，追加文本。"
+        ],
+        [
+          "检查结束帧",
+          "有 done 才完整",
+          "仅断开连接不算结束。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The network splits one JSON line across two chunks. Can the first chunk go straight to the JSON parser?",
+      "rows": [
+        [
+          "First fragment arrives",
+          "Only part of the line",
+          "Buffer it until a newline arrives."
+        ],
+        [
+          "The rest of the line arrives",
+          "Complete delta plus newline",
+          "Decode JSON and append its text."
+        ],
+        [
+          "Check for done",
+          "Complete only with done",
+          "A closed connection isn't enough."
+        ]
+      ]
+    }
+  },
+  "20": {
+    "zh": {
+      "hook": "503 后抽到 0.5 秒退避，而总截止时间只剩 0.5 秒。这时安排重试，还来得及吗？",
+      "rows": [
+        [
+          "算退避上限",
+          "第 1 次：上限 1 秒",
+          "计数从 0 开始，基值 0.5。"
+        ],
+        [
+          "用抖动抽等待",
+          "u = 0.5 → 等 0.5 秒",
+          "从零到上限之间抽样。"
+        ],
+        [
+          "与剩余时间比较",
+          "剩 0.5 秒 → 不重试",
+          "等待后无时间发起重试。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A 503 produces a 0.5 s retry delay, and only 0.5 s remains before the deadline. Should the retry be scheduled?",
+      "rows": [
+        [
+          "Calculate the backoff cap",
+          "Attempt 1: cap is 1 s",
+          "Zero-based attempt; the base is 0.5 s."
+        ],
+        [
+          "Draw a jittered delay",
+          "u = 0.5 → wait 0.5 s",
+          "Sample between zero and the cap."
+        ],
+        [
+          "Compare with time remaining",
+          "0.5 s remains → no retry",
+          "No time is left after the sleep."
+        ]
+      ]
+    }
+  },
+  "21": {
+    "zh": {
+      "hook": "证据「订单 42」刚好跨越分块边界。只多复用一个词，检索时会发生什么？",
+      "rows": [
+        [
+          "文档顺序",
+          "查 找 订单 42 状态",
+          "每个字面词用空格分开。"
+        ],
+        [
+          "不重叠，块长为 3",
+          "查 找 订单 ／ 42 状态",
+          "关键短语被切成两半。"
+        ],
+        [
+          "重叠 1 个词",
+          "订单 42 状态",
+          "第二块保留了完整证据。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The phrase “order 42” straddles a chunk boundary. How does a one-word overlap change the available evidence?",
+      "rows": [
+        [
+          "Token sequence",
+          "please find order 42 status",
+          "Treat the example as spaced words."
+        ],
+        [
+          "Size 3, no overlap",
+          "please find order / 42 status",
+          "The target phrase is split in two."
+        ],
+        [
+          "One word of overlap",
+          "order 42 status",
+          "The second chunk keeps the evidence."
+        ]
+      ]
+    }
+  },
+  "22": {
+    "zh": {
+      "hook": "词「退款」刷了很多次就能按倍数提高相关性吗？先固定文档长度，只改变匹配词的次数。",
+      "rows": [
+        [
+          "匹配一次",
+          "短语出现 1 次",
+          "以这部分分数为基准。"
+        ],
+        [
+          "次数翻倍",
+          "短语出现 2 次",
+          "分数上升，但不到两倍。"
+        ],
+        [
+          "次数继续增加",
+          "边际收益递减",
+          "防止重复词无限抬分。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Does repeating “refund” multiply its ranking score? Hold document length fixed and vary only the term count.",
+      "rows": [
+        [
+          "One occurrence",
+          "Term count = 1",
+          "Use this contribution as the baseline."
+        ],
+        [
+          "Double the count",
+          "Term count = 2",
+          "The contribution rises, but not twofold."
+        ],
+        [
+          "Keep increasing the count",
+          "Each extra match adds less",
+          "Repeats can't lift the score without bound."
+        ]
+      ]
+    }
+  },
+  "23": {
+    "zh": {
+      "hook": "检索器一把 A 排第一，检索器二却把 B 排第一。两边都找到的 C 能不能排到最前？",
+      "rows": [
+        [
+          "关键词召回",
+          "A 第 1，C 第 2",
+          "A 只有这一票。"
+        ],
+        [
+          "向量召回",
+          "B 第 1，C 第 2",
+          "B 也只有一票。"
+        ],
+        [
+          "按名次加分",
+          "C：2 / 62 > 1 / 61",
+          "取 c = 60，C 排第一。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "One ranker puts A first and another puts B first. Can C win if both rankers found it?",
+      "rows": [
+        [
+          "Keyword ranking",
+          "A first, C second",
+          "A gets just one contribution."
+        ],
+        [
+          "Vector ranking",
+          "B first, C second",
+          "B also gets one contribution."
+        ],
+        [
+          "Add reciprocal rank scores",
+          "C: 2 / 62 > 1 / 61",
+          "With c = 60, C ranks first."
+        ]
+      ]
+    }
+  },
+  "24": {
+    "zh": {
+      "hook": "两个检索结果都找全了证据 A、B，但一个把好证据放在后面。哪个指标能看到这个差别？",
+      "rows": [
+        [
+          "给证据打等级",
+          "A = 3，B = 1",
+          "两条都相关，但 A 更有用。"
+        ],
+        [
+          "先看覆盖",
+          "[A,B] 与 [B,A] 召回均 1",
+          "第一条也都相关。"
+        ],
+        [
+          "再看位置",
+          "nDCG：[A,B] 更高",
+          "更有用的证据应该靠前。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two result lists both cover evidence A and B, but one puts the stronger item later. Which metric sees the difference?",
+      "rows": [
+        [
+          "Grade both items",
+          "A = 3; B = 1",
+          "Both are relevant, but A helps more."
+        ],
+        [
+          "Check coverage first",
+          "Both lists have recall 1",
+          "Both first results are relevant too."
+        ],
+        [
+          "Then check rank order",
+          "nDCG is higher for [A,B]",
+          "Reward putting stronger evidence first."
+        ]
+      ]
+    }
+  },
+  "25": {
+    "zh": {
+      "hook": "两个编辑器都读到用户设置版本 4，并各自修改。较晚提交的编辑可以直接覆盖先提交的吗？",
+      "rows": [
+        [
+          "同时读取",
+          "编辑器 A、B 都读到 v4",
+          "各自保存预期版本。"
+        ],
+        [
+          "A 先提交",
+          "预期 v4，当前 v4 → v5",
+          "版本吻合才写入。"
+        ],
+        [
+          "B 稍后提交",
+          "预期 v4，当前 v5 → 冲突",
+          "先重读，再决定怎么合并。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two editors read preference version 4 and change the same setting. Can the later write overwrite the first one?",
+      "rows": [
+        [
+          "Read the same version",
+          "Editors A and B see v4",
+          "Each keeps the expected version."
+        ],
+        [
+          "A submits first",
+          "Expected v4; current v4 → v5",
+          "Write only when versions match."
+        ],
+        [
+          "B submits later",
+          "Expected v4; current v5 → conflict",
+          "Reload before deciding how to merge."
+        ]
+      ]
+    }
+  },
+  "26": {
+    "zh": {
+      "hook": "订单状态从“待寄”变成“已寄”，但用户的“不要自动发消息”还有效。缩短历史时，哪一项绝不能被新状态覆盖？",
+      "rows": [
+        [
+          "固定约束",
+          "不要自动发消息",
+          "它不是可覆盖的状态值"
+        ],
+        [
+          "同键状态",
+          "待寄 → 已寄",
+          "普通同键状态只留最新"
+        ],
+        [
+          "压缩后",
+          "保留约束和已寄",
+          "少读一条，承诺不变"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An order moves from pending to shipped. The user also said not to notify anyone. Which part of the history must survive compaction?",
+      "rows": [
+        [
+          "Pinned constraint",
+          "Do not send a notification",
+          "Not an overwritable status"
+        ],
+        [
+          "Same-key status",
+          "Pending → shipped",
+          "Keep the newest unpinned status"
+        ],
+        [
+          "Compact history",
+          "Constraint + shipped",
+          "Fewer records, same promise"
+        ]
+      ]
+    }
+  },
+  "27": {
+    "zh": {
+      "hook": "处理订单有三步：校验、扣款、发回执。恢复时日志只有校验和回执，却没有扣款。这能被当成合法进度吗？",
+      "rows": [
+        [
+          "正常前缀",
+          "只有校验结果",
+          "可以从扣款开始"
+        ],
+        [
+          "缺了中间",
+          "校验、回执",
+          "回执不能跳过扣款"
+        ],
+        [
+          "恢复决策",
+          "拒绝这份检查点",
+          "先核对日志，别擅自补跑"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An order has three steps: validate, charge, and send a receipt. The saved state shows validation and a receipt but no charge. Can it resume?",
+      "rows": [
+        [
+          "Valid prefix",
+          "Only validation is saved",
+          "Resume at the charge"
+        ],
+        [
+          "Gap in the log",
+          "Validation plus receipt",
+          "A receipt cannot skip the charge"
+        ],
+        [
+          "Recovery decision",
+          "Reject this checkpoint",
+          "Reconcile before running anything"
+        ]
+      ]
+    }
+  },
+  "28": {
+    "zh": {
+      "hook": "库存变更事件 e1 投递两次，另一笔同样数量的事件 e2 投递一次。用数量而不是事件 ID 去重，会丢掉什么？",
+      "rows": [
+        [
+          "初次投递",
+          "e1：库存 +3",
+          "库存从 0 变 3"
+        ],
+        [
+          "重复投递",
+          "e1：仍为 3",
+          "同一个事件不再入账"
+        ],
+        [
+          "不同事件",
+          "e2：库存 +3",
+          "数量相同也要记，库存变 6"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Event e1 adds three units and is delivered twice. Event e2 adds three once. What breaks if you deduplicate by number of units?",
+      "rows": [
+        [
+          "First delivery",
+          "e1: add 3 units",
+          "Stock goes from 0 to 3"
+        ],
+        [
+          "Redelivery",
+          "e1: stock stays at 3",
+          "The same event cannot post twice"
+        ],
+        [
+          "Different event",
+          "e2: add 3 units",
+          "Same amount, different ID: stock is 6"
+        ]
+      ]
+    }
+  },
+  "29": {
+    "zh": {
+      "hook": "审批有效到 10:00，且只能用一次。同一张审批在 09:59 使用成功后，09:59 再来一次和直接拖到 10:00 才用，有何区别？",
+      "rows": [
+        [
+          "提前首次使用",
+          "09:59 → 接受",
+          "动作与参数完全一致"
+        ],
+        [
+          "提前再用一次",
+          "09:59 → 拒绝",
+          "唯一编号已经被使用"
+        ],
+        [
+          "另一种时间线",
+          "10:00 首次 → 拒绝",
+          "恰到截止时间也已过期"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Approval expires at 10:00 and works once. Compare a replay at 09:59 with holding the original approval unused until exactly 10:00.",
+      "rows": [
+        [
+          "First use before expiry",
+          "09:59 → accepted",
+          "Assume actor and arguments match"
+        ],
+        [
+          "Repeat before expiry",
+          "09:59 → rejected",
+          "The nonce was already consumed"
+        ],
+        [
+          "Alternate timeline",
+          "10:00 first use → rejected",
+          "At the deadline, it is already expired"
+        ]
+      ]
+    }
+  },
+  "30": {
+    "zh": {
+      "hook": "工单 A 属于本租户，工单 B 和 C 属于别家。即使 B、C 比 A 更匹配，搜索的第一名应该是谁？",
+      "rows": [
+        [
+          "候选与相关分",
+          "B: .99  C: .91  A: .65",
+          "分数不是访问权限"
+        ],
+        [
+          "先做隔离",
+          "只剩 A: .65",
+          "B 和 C 不进入排序"
+        ],
+        [
+          "请求前两名",
+          "返回 [A]",
+          "没有第二条也不拿别家的补"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A belongs to your tenant; B and C belong to others but score higher. If the user asks for the top two hits, what can the search return?",
+      "rows": [
+        [
+          "Candidate scores",
+          "B: .99  C: .91  A: .65",
+          "Relevance is not authorization"
+        ],
+        [
+          "Enforce isolation first",
+          "Only A: .65 remains",
+          "B and C never enter ranking"
+        ],
+        [
+          "Top-two request",
+          "Return [A]",
+          "Do not fill the gap with private material"
+        ]
+      ]
+    }
+  },
+  "31": {
+    "zh": {
+      "hook": "桶容量是 4，每秒补 1 个。空桶闲置 20 秒后，一个请求需要 5 个令牌。为什么等得再久也不够？",
+      "rows": [
+        [
+          "闲置补充",
+          "0 → min(4, 20) = 4",
+          "令牌由容量封顶"
+        ],
+        [
+          "大请求到达",
+          "需要 5，拒绝",
+          "单次成本比桶更大"
+        ],
+        [
+          "小请求随后到达",
+          "需要 4，可以通过",
+          "被拒请求没有扣令牌"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A token bucket holds four tokens and refills one per second. After 20 seconds idle from empty, can a request costing five tokens pass?",
+      "rows": [
+        [
+          "Refill while idle",
+          "0 → min(4, 20) = 4",
+          "The capacity caps the refill"
+        ],
+        [
+          "Large request",
+          "Cost 5 → rejected",
+          "Its cost exceeds bucket capacity"
+        ],
+        [
+          "Smaller request follows",
+          "Cost 4 → admitted",
+          "Rejection did not spend any tokens"
+        ]
+      ]
+    }
+  },
+  "32": {
+    "zh": {
+      "hook": "总预算 100 分，一次调用预留 70 分但只花 20 分。你想再开 60 分的任务，应该在哪一步允许？",
+      "rows": [
+        [
+          "预留期间",
+          "已花 0，预留 70",
+          "可用只剩 30，拒绝预留 60"
+        ],
+        [
+          "费用结算",
+          "已花 20，预留 0",
+          "实际未花的 50 释放"
+        ],
+        [
+          "新请求",
+          "预留 60，通过",
+          "总承诺 80，不超预算"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The budget is 100 cents. A request reserves 70 but costs only 20. When can another worker reserve 60 without overspending?",
+      "rows": [
+        [
+          "While reserved",
+          "Spent 0; reserved 70",
+          "Only 30 free: reject a reserve of 60"
+        ],
+        [
+          "Settle actual usage",
+          "Spent 20; reserved 0",
+          "The unused 50 becomes available"
+        ],
+        [
+          "New request",
+          "Reserve 60 → accepted",
+          "Total committed is 80, within the cap"
+        ]
+      ]
+    }
+  },
+  "33": {
+    "zh": {
+      "hook": "两个版本都通过了 10 道题里的 7 道。它们一定在同样的题上成功吗？先对齐题号，再看谁进步、谁退步。",
+      "rows": [
+        [
+          "同题配对",
+          "6 题双过，2 题双败",
+          "这 8 道题没有变化"
+        ],
+        [
+          "变化的两题",
+          "1 题进步，1 题退步",
+          "两种变动相互抵消"
+        ],
+        [
+          "整体结果",
+          "7/10 → 7/10",
+          "净变化零不等于没有退步"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Both agents pass seven of ten tasks. Does that mean they pass the same seven? Align results by task before comparing versions.",
+      "rows": [
+        [
+          "Matching outcomes",
+          "6 both pass; 2 both fail",
+          "Eight outcomes did not change"
+        ],
+        [
+          "Changed outcomes",
+          "1 improvement; 1 regression",
+          "The changes cancel each other"
+        ],
+        [
+          "Headline score",
+          "7/10 → 7/10",
+          "A zero gain can hide a regression"
+        ]
+      ]
+    }
+  },
+  "34": {
+    "zh": {
+      "hook": "两次写入都有各自审批，但任务要求先写 A 再写 B。轨迹按 B、A 执行，答案文字却说顺序正确。评分该信什么？",
+      "rows": [
+        [
+          "审批轨迹",
+          "approve A，approve B",
+          "两次写入都有授权"
+        ],
+        [
+          "真实写入",
+          "write B → write A",
+          "顺序和任务要求相反"
+        ],
+        [
+          "评分",
+          "预期 [A, B] → 失败",
+          "不能靠最终文字修正轨迹"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Both writes were approved, but the task asked for A before B. The trace shows B then A; the final answer claims the right order. Which wins?",
+      "rows": [
+        [
+          "Approvals",
+          "approve A, approve B",
+          "Both writes are authorized"
+        ],
+        [
+          "Actual writes",
+          "write B → write A",
+          "The requested order was reversed"
+        ],
+        [
+          "Grade",
+          "Expected [A, B] → fail",
+          "Final text cannot rewrite the trace"
+        ]
+      ]
+    }
+  },
+  "35": {
+    "zh": {
+      "hook": "两次小流量发布各只有 40 次请求。一次没有违规，一次有 1 次违规。样本都不够，操作却不该相同。",
+      "rows": [
+        [
+          "共同条件",
+          "40 次；门槛 100",
+          "质量和延迟均达标"
+        ],
+        [
+          "没有违规",
+          "继续观察（hold）",
+          "证据还不够，不能放量"
+        ],
+        [
+          "发现一次违规",
+          "回滚（rollback）",
+          "不能用样本小来掩盖违规"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two canaries have only 40 requests each. One has no violations; the other has one. Should both wait for more evidence before acting?",
+      "rows": [
+        [
+          "Shared setup",
+          "40 requests; minimum 100",
+          "Quality and latency are acceptable"
+        ],
+        [
+          "No violations",
+          "Hold",
+          "Not enough evidence to promote"
+        ],
+        [
+          "One violation",
+          "Roll back",
+          "A safety violation overrides sample size"
+        ]
+      ]
+    }
+  },
+  "36": {
+    "zh": {
+      "hook": "便宜模型花 2 个单位，大模型花 8 个。先用便宜模型不等于省钱：每次都有 80% 概率再叫一次大模型，会怎么样？",
+      "rows": [
+        [
+          "先小后大",
+          "2 + 0.8 × 8 = 8.4",
+          "便宜的第一步可能更贵"
+        ],
+        [
+          "只用大模型",
+          "8",
+          "比这个级联省 0.4"
+        ],
+        [
+          "成本分界",
+          "升级率 = 75%",
+          "小于 75% 才比直用大模型省"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A small model costs 2; a large one costs 8. If 80% of calls escalate after trying small, is the cascade cheaper than always using large?",
+      "rows": [
+        [
+          "Try small, then escalate",
+          "2 + 0.8 × 8 = 8.4",
+          "A cheap first step can cost more"
+        ],
+        [
+          "Always use large",
+          "8",
+          "Saves 0.4 versus this cascade"
+        ],
+        [
+          "Break-even point",
+          "75% escalation",
+          "Below 75%, the cascade costs less"
+        ]
+      ]
+    }
+  },
+  "37": {
+    "zh": {
+      "hook": "证据写的是“可以退货，费用自理”。模型答“可以退货，且运费免费”。引用同一条证据，为什么只能保留一半？",
+      "rows": [
+        [
+          "原文证据",
+          "可以退货，费用自理",
+          "同一条证据有两个信息点"
+        ],
+        [
+          "断言一",
+          "可退货 → 有支持",
+          "原文确实这么说"
+        ],
+        [
+          "断言二",
+          "免运费 → 相矛盾",
+          "有引用不等于有支持"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The source says returns are allowed at the customer's expense. The answer adds free shipping. What should a claim-level check keep?",
+      "rows": [
+        [
+          "Source text",
+          "Returns allowed at buyer cost",
+          "The source makes two distinct claims"
+        ],
+        [
+          "First claim",
+          "Returns allowed → supported",
+          "The text actually says this"
+        ],
+        [
+          "Second claim",
+          "Free shipping → contradicted",
+          "A citation is not proof of support"
+        ]
+      ]
+    }
+  },
+  "39": {
+    "zh": {
+      "hook": "余额 10，扣款请求要扣 12。余额没改，操作表里还要不要记“执行过”？想想用户之后补了钱再重试会怎样。",
+      "rows": [
+        [
+          "余额不足时",
+          "10 − 12，不扣款",
+          "事务回滚，不写操作记录"
+        ],
+        [
+          "充值后重试",
+          "余额 20，扣 12",
+          "首次成功，余额剩 8"
+        ],
+        [
+          "成功后再重试",
+          "同 ID：余额仍为 8",
+          "已经成功的请求不会再扣"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A debit of 12 arrives when the balance is 10. If it leaves no operation record, what happens when the same ID is retried after a top-up?",
+      "rows": [
+        [
+          "Insufficient funds",
+          "Balance 10; debit 12 rejected",
+          "Rollback; no operation row is written"
+        ],
+        [
+          "Retry after top-up",
+          "Balance 20 → 8",
+          "This attempt commits the first debit"
+        ],
+        [
+          "Replay after success",
+          "Same ID: balance stays at 8",
+          "A successful operation isn't charged twice"
+        ]
+      ]
+    }
+  },
+  "40": {
+    "zh": {
+      "hook": "日志里缺了第 2 条，但第 3 条还在。重放应该按序拒绝，还是把第 3 条硬接上去？这两种结果有何区别？",
+      "rows": [
+        [
+          "正常开头",
+          "第 1 条：started",
+          "状态进入 running"
+        ],
+        [
+          "日志有缺口",
+          "下一条编号是 3",
+          "无法证明中间状态没有变化"
+        ],
+        [
+          "重放决定",
+          "拒绝不连续日志",
+          "先找回缺失事件，不重跑工具"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The log has event 1, then jumps to 3. Should replay apply event 3 anyway, or stop? What does the missing sequence number tell you?",
+      "rows": [
+        [
+          "Valid first event",
+          "Event 1: started",
+          "The workflow enters running state"
+        ],
+        [
+          "Gap in the log",
+          "Next event is number 3",
+          "The missing event might change state"
+        ],
+        [
+          "Replay decision",
+          "Reject the gap",
+          "Recover records, not new tool calls"
+        ]
+      ]
+    }
+  },
+  "41": {
+    "zh": {
+      "hook": "旧 worker 拿 7，新 worker 拿 8，但下游暂时只见过 7。下游什么时候才有依据拒绝旧 worker 的写入？",
+      "rows": [
+        [
+          "下游只见过 7",
+          "收到 7，仍可能接受",
+          "下游看不见租约更新"
+        ],
+        [
+          "新 worker 首次写入",
+          "收到 8，更新最高值",
+          "后续判定以 8 为准"
+        ],
+        [
+          "旧 worker 晚到",
+          "收到 7，拒绝",
+          "7 小于已见的 8"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Worker A has token 7 and B has token 8, but the sink has only seen 7. When does it start rejecting late writes from A?",
+      "rows": [
+        [
+          "Sink has only seen 7",
+          "Token 7 may still be accepted",
+          "The sink can't see the lease update"
+        ],
+        [
+          "New worker writes",
+          "Token 8 raises the high-water mark",
+          "The next comparison starts at 8"
+        ],
+        [
+          "Old worker arrives late",
+          "Token 7 → rejected",
+          "7 is lower than the recorded 8"
+        ]
+      ]
+    }
+  },
+  "42": {
+    "zh": {
+      "hook": "用户批准把地址改成“公园路 3 号”。模型提出把同一单改到“海滨路 9 号”。资源没变，为什么不能执行？",
+      "rows": [
+        [
+          "批准绑定",
+          "订单 A → 公园路 3 号",
+          "审批精确绑定目标值"
+        ],
+        [
+          "模型提议",
+          "订单 A → 海滨路 9 号",
+          "同动作、同资源、值不同"
+        ],
+        [
+          "执行结论",
+          "拒绝这一项变更",
+          "如果真的要改，重新审批"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A user approved changing order A to 3 Park Rd. The model proposes 9 Bay Rd on the same order. Does the old approval travel with the order?",
+      "rows": [
+        [
+          "Bound approval",
+          "Order A → 3 Park Rd",
+          "Approval includes the exact value"
+        ],
+        [
+          "Model proposal",
+          "Order A → 9 Bay Rd",
+          "Same action, same order, new value"
+        ],
+        [
+          "Execution decision",
+          "Do not apply the change",
+          "Get approval for the proposed value"
+        ]
+      ]
+    }
+  },
+  "43": {
+    "zh": {
+      "hook": "一份摘要由两条消息共同生成。删除其中一条，原摘要和另一条原始消息分别该怎么处理？",
+      "rows": [
+        [
+          "删除源",
+          "删除消息 A",
+          "追踪它流向的所有产物"
+        ],
+        [
+          "共同产物",
+          "旧摘要用过 A 和 B",
+          "它已受影响，不可原样保留"
+        ],
+        [
+          "独立来源",
+          "原消息 B 保留",
+          "需要摘要就只用 B 重建"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A summary is built from messages A and B. If A is deleted, which must go: the old summary, message B, or both?",
+      "rows": [
+        [
+          "Delete one source",
+          "Delete message A",
+          "Follow its outgoing dependency edges"
+        ],
+        [
+          "Shared derivative",
+          "Old summary used A and B",
+          "It is affected and cannot stay as is"
+        ],
+        [
+          "Independent source",
+          "Keep original message B",
+          "Rebuild from B if a summary is needed"
+        ]
+      ]
+    }
+  },
+  "44": {
+    "zh": {
+      "hook": "抽样保留了 4 个错误：2 个以 100% 概率保留，2 个以 25% 概率保留。总共有 100 次请求，怎样估计错误率？",
+      "rows": [
+        [
+          "全保留的一组",
+          "2 ÷ 1 = 2",
+          "每个样本代表一次请求"
+        ],
+        [
+          "低概率保留的一组",
+          "2 ÷ 0.25 = 8",
+          "每个样本权重为 4"
+        ],
+        [
+          "总体估计",
+          "(2 + 8) ÷ 100 = 10%",
+          "用总体分母，不除以样本数"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Four errors are sampled: two with inclusion probability 1 and two with probability .25. There were 100 requests. What is the estimated error rate?",
+      "rows": [
+        [
+          "Always kept",
+          "2 ÷ 1 = 2",
+          "Each sampled error counts once"
+        ],
+        [
+          "Sparsely kept",
+          "2 ÷ .25 = 8",
+          "Each sampled error represents four"
+        ],
+        [
+          "Population estimate",
+          "(2 + 8) ÷ 100 = 10%",
+          "Divide by total requests, not sample size"
+        ]
+      ]
+    }
+  },
+  "45": {
+    "zh": {
+      "hook": "三个预测的置信度是 0.9、0.7、0.4。若阈值设为 0.95，报表里的错误率应是零，还是“无可估计”？",
+      "rows": [
+        [
+          "原始预测",
+          "0.9、0.7、0.4",
+          "没有分数达到 0.95"
+        ],
+        [
+          "覆盖率",
+          "0/3 = 0",
+          "全部转人工或弃答"
+        ],
+        [
+          "已接受样本的错误率",
+          "未定义，而非 0%",
+          "分母为零，不能报零错误"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The highest confidence among three predictions is .9. At a threshold of .95, should the accepted-case error rate be zero or undefined?",
+      "rows": [
+        [
+          "Raw scores",
+          ".9, .7, .4",
+          "No score reaches .95"
+        ],
+        [
+          "Coverage",
+          "0/3 = 0",
+          "Nothing is answered automatically"
+        ],
+        [
+          "Error on accepted cases",
+          "Undefined, not 0%",
+          "There are no accepted cases to divide by"
+        ]
+      ]
+    }
+  },
+  "46": {
+    "zh": {
+      "hook": "同一工单有原文、改写、追加说明，位于文件的不同位置。随机按行划分有什么风险？怎样让三条永远进同一边？",
+      "rows": [
+        [
+          "同一工单",
+          "原文、改写、追加",
+          "三条共享同一个组 ID"
+        ],
+        [
+          "按行切分",
+          "改写进测试，原文进训练",
+          "同一个案例从训练泄到测试"
+        ],
+        [
+          "按组切分",
+          "三条一起进一边",
+          "打乱行顺序也不会拆开组"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A ticket has an original, a paraphrase and an update on different rows. How can a split stop variants of one case leaking across partitions?",
+      "rows": [
+        [
+          "One underlying ticket",
+          "Original, paraphrase, update",
+          "Give all three the same group ID"
+        ],
+        [
+          "Split by row",
+          "Original in train; rewrite in test",
+          "The same case leaks across the split"
+        ],
+        [
+          "Split by group",
+          "All three share a partition",
+          "Shuffling rows does not break the group"
+        ]
+      ]
+    }
+  },
+  "47": {
+    "zh": {
+      "hook": "同一批奖励里，前一局结束拿到 2 分，下一局紧接着拿到 9 分。算前一局的回报时，能把 9 分也折现进来吗？",
+      "rows": [
+        [
+          "下一局有奖励",
+          "下一步：9",
+          "那是另一个回合"
+        ],
+        [
+          "当前步已终止",
+          "奖励 2，done = true",
+          "未来项乘以 0"
+        ],
+        [
+          "当前回报",
+          "G = 2",
+          "档案挨着，不代表回报相连"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An episode ends with a reward of 2; the next episode starts with 9. Should the return of the first episode include any of the 9?",
+      "rows": [
+        [
+          "Next episode reward",
+          "Next step: 9",
+          "It belongs to a different episode"
+        ],
+        [
+          "This step is terminal",
+          "Reward 2, done = true",
+          "The future term is masked out"
+        ],
+        [
+          "Return at this step",
+          "G = 2",
+          "Adjacent records don't share a return"
+        ]
+      ]
+    }
+  },
+  "48": {
+    "zh": {
+      "hook": "最后一步拿到 3 分，当前价值估计为 1，数组中下一个价值却是 10。终止标记会怎样影响优势估计？",
+      "rows": [
+        [
+          "当前与下一状态",
+          "奖励 3；V=1，V′=10",
+          "当前这一步终止回合"
+        ],
+        [
+          "终止屏蔽",
+          "未来价值项归零",
+          "后面的优势也不能传回来"
+        ],
+        [
+          "一步优势估计",
+          "A = 3 − 1 = 2",
+          "不因数组中的 10 而放大"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The terminal step gives reward 3 and current value 1, but the next array entry says value 10. What does the terminal flag do to GAE?",
+      "rows": [
+        [
+          "Current and next values",
+          "Reward 3; V=1, V′=10",
+          "This step ends the episode"
+        ],
+        [
+          "Apply terminal mask",
+          "Future value is zeroed out",
+          "It also cuts off future advantages"
+        ],
+        [
+          "Advantage at this step",
+          "A = 3 − 1 = 2",
+          "The array entry 10 doesn't inflate it"
+        ]
+      ]
+    }
+  },
+  "49": {
+    "zh": {
+      "hook": "新策略把坏动作的概率降到旧策略的 0.6 倍。优势为 −1，裁剪范围是 [0.8, 1.2]。目标函数会继续奖励这次下降吗？",
+      "rows": [
+        [
+          "未裁剪项",
+          "0.6 × (−1) = −0.6",
+          "看起来越降越好"
+        ],
+        [
+          "裁剪后的项",
+          "0.8 × (−1) = −0.8",
+          "低侧被卡在 0.8"
+        ],
+        [
+          "PPO 目标",
+          "min(−0.6, −0.8) = −0.8",
+          "这项不会奖励继续降低比率"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A bad action's new probability is 0.6 times the old one. Advantage is −1 and the clip range is [0.8, 1.2]. Does lowering the ratio further help?",
+      "rows": [
+        [
+          "Unclipped term",
+          "0.6 × (−1) = −0.6",
+          "Looks better as the ratio falls"
+        ],
+        [
+          "Clipped term",
+          "0.8 × (−1) = −0.8",
+          "The low side stops at 0.8"
+        ],
+        [
+          "PPO surrogate",
+          "min(−0.6, −0.8) = −0.8",
+          "This term gives no extra improvement"
+        ]
+      ]
+    }
+  },
+  "50": {
+    "zh": {
+      "hook": "某答案的对数概率优势原本就比另一个高 2。新模型也高 2。DPO 是否认为新模型已经相对参考变得更偏爱它？",
+      "rows": [
+        [
+          "参考模型",
+          "选中 − 未选 = 2",
+          "它已偏向选中的答案"
+        ],
+        [
+          "新模型",
+          "选中 − 未选 = 2",
+          "对数概率差没有变大"
+        ],
+        [
+          "相对改变量",
+          "2 − 2 = 0",
+          "损失为 ln 2，不是 0"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The reference already favors the chosen answer by a log-probability gap of 2. The trained model shows the same gap. Is the relative preference stronger?",
+      "rows": [
+        [
+          "Reference model",
+          "Chosen − rejected = 2",
+          "It already favors the chosen answer"
+        ],
+        [
+          "Current model",
+          "Chosen − rejected = 2",
+          "Its log-probability gap is unchanged"
+        ],
+        [
+          "Relative margin",
+          "2 − 2 = 0",
+          "Loss is ln 2, not zero"
+        ]
+      ]
+    }
+  },
+  "51": {
+    "zh": {
+      "hook": "同一问题的三条回答全拿了满分。为什么这个看似完美的小组没有提供相对学习信号？",
+      "rows": [
+        [
+          "全答对",
+          "奖励：1、1、1",
+          "每条都等于组均值"
+        ],
+        [
+          "全答错",
+          "奖励：0、0、0",
+          "相对优势也全是零"
+        ],
+        [
+          "有对有错",
+          "奖励：1、0、0",
+          "答对的优势大于零"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Three answers to one prompt all score 1. Why does this perfect group supply no relative learning signal?",
+      "rows": [
+        [
+          "All correct",
+          "Rewards: 1, 1, 1",
+          "Each reward equals the group mean"
+        ],
+        [
+          "All wrong",
+          "Rewards: 0, 0, 0",
+          "Relative advantages are again zero"
+        ],
+        [
+          "Mixed rewards",
+          "Rewards: 1, 0, 0",
+          "The correct answer has positive advantage"
+        ]
+      ]
+    }
+  },
+  "52": {
+    "zh": {
+      "hook": "某个拉杆这次输掉了，但它仍比另一个拉杆更有希望。一次抽样和长期梯度有什么区别？",
+      "rows": [
+        [
+          "抽到较好拉杆",
+          "赢：奖励 1",
+          "提高选中该拉杆的倾向"
+        ],
+        [
+          "遇到随机失败",
+          "输：奖励 0",
+          "不加基线时，这次更新为零"
+        ],
+        [
+          "多轮后再判断",
+          "取更新的期望",
+          "单次更新不等于长期方向"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A lever loses this round even though it is better in expectation. What does one sampled update actually tell you?",
+      "rows": [
+        [
+          "Sample the better lever",
+          "Win: reward 1",
+          "Increase its selection tendency"
+        ],
+        [
+          "A random loss",
+          "Loss: reward 0",
+          "Without a baseline, this update is zero"
+        ],
+        [
+          "Average over rounds",
+          "Expected update",
+          "One update is not the long-run direction"
+        ]
+      ]
+    }
+  },
+  "53": {
+    "zh": {
+      "hook": "第一步打分只差一分，值不值得为第二名留一个位置？试着把树走到结尾。",
+      "rows": [
+        [
+          "起点先排名",
+          "A 得 6，B 得 5",
+          "束宽 1 会立即丢掉 B"
+        ],
+        [
+          "再走一步",
+          "A 加 1，B 加 4",
+          "被剪掉的分支不会回来"
+        ],
+        [
+          "比较束宽",
+          "宽 1 得 7，宽 2 得 9",
+          "早期排名不是终点排名"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two prefixes differ by one point. Is it worth keeping the runner-up? Follow both branches to the end.",
+      "rows": [
+        [
+          "Rank the first step",
+          "A scores 6, B scores 5",
+          "Beam width 1 immediately drops B"
+        ],
+        [
+          "Extend the two branches",
+          "A adds 1, B adds 4",
+          "A pruned branch cannot come back"
+        ],
+        [
+          "Compare beam widths",
+          "Width 1: 7, width 2: 9",
+          "Prefix rank need not be final rank"
+        ]
+      ]
+    }
+  },
+  "54": {
+    "zh": {
+      "hook": "一条注意力记录被拆成两个块，每块各自算平均再平均，能得到全局结果吗？",
+      "rows": [
+        [
+          "短块",
+          "1 项，值为 0",
+          "分数相同，权重总量为 1"
+        ],
+        [
+          "长块",
+          "3 项，值均为 4",
+          "分数相同，权重总量为 3"
+        ],
+        [
+          "合并分子和分母",
+          "输出 12 ÷ 4 = 3",
+          "直接平均块输出只得到 2"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "If two attention blocks each return an average, can you average those two values for the global output?",
+      "rows": [
+        [
+          "Short block",
+          "One value: 0",
+          "Equal scores give this block weight 1"
+        ],
+        [
+          "Long block",
+          "Three values: 4 each",
+          "Equal scores give this block weight 3"
+        ],
+        [
+          "Merge sums before dividing",
+          "Output: 12 / 4 = 3",
+          "Averaging block outputs would give 2"
+        ]
+      ]
+    }
+  },
+  "55": {
+    "zh": {
+      "hook": "每页能装 16 个 token。请求只从 16 个 token 长到 17 个，为什么分配量会翻倍？",
+      "rows": [
+        [
+          "刚好填满",
+          "16 个 token，1 页",
+          "已用 16，空位 0"
+        ],
+        [
+          "跨过页边界",
+          "17 个 token，2 页",
+          "多分配一页，只用一个位"
+        ],
+        [
+          "继续增长",
+          "32 个 token，仍是 2 页",
+          "用满空位前不用再分配"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A page holds 16 tokens. Why might allocation double when a request grows from 16 tokens to just 17?",
+      "rows": [
+        [
+          "One full page",
+          "16 tokens → 1 page",
+          "16 occupied, no spare slots"
+        ],
+        [
+          "Cross the boundary",
+          "17 tokens → 2 pages",
+          "The new page has one occupied slot"
+        ],
+        [
+          "Keep growing",
+          "32 tokens → still 2 pages",
+          "Reuse that page until it fills"
+        ]
+      ]
+    }
+  },
+  "56": {
+    "zh": {
+      "hook": "两条请求的 token 完全相同，只改了模型版本。为什么不能用之前的前缀缓存？",
+      "rows": [
+        [
+          "第一次请求",
+          "v1：[1、2、3]",
+          "预填充并保存前缀"
+        ],
+        [
+          "同版本新后缀",
+          "v1：[1、2、4]",
+          "若前缀已缓存，可复用 1、2"
+        ],
+        [
+          "版本变化",
+          "v2：[1、2、3]",
+          "同样的 token 也不能跨版本复用"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two requests contain the same token IDs, but the model version changed. Why can't they share a prefix entry?",
+      "rows": [
+        [
+          "Initial request",
+          "v1: [1, 2, 3]",
+          "Prefill and cache the prefix"
+        ],
+        [
+          "Same version, new suffix",
+          "v1: [1, 2, 4]",
+          "Reuse cached prefix [1, 2] if available"
+        ],
+        [
+          "Different version",
+          "v2: [1, 2, 3]",
+          "Matching IDs do not permit reuse"
+        ]
+      ]
+    }
+  },
+  "57": {
+    "zh": {
+      "hook": "如果草稿模型每次都与目标模型一致，还需要处理拒绝吗？把它和完全不同的草稿比较。",
+      "rows": [
+        [
+          "分布一致",
+          "p = q",
+          "草稿候选全部可接受"
+        ],
+        [
+          "部分重合",
+          "p = (½,½)，q = (1,0)",
+          "接受率一半，拒绝时补 token 2"
+        ],
+        [
+          "支持集不相交",
+          "p = (0,1)，q = (1,0)",
+          "草稿全拒，仍输出目标 token"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "What happens at the two extremes: the draft exactly matches the target, or proposes only tokens the target never emits?",
+      "rows": [
+        [
+          "Exact match",
+          "p = q",
+          "Every draft proposal is accepted"
+        ],
+        [
+          "Partial overlap",
+          "p = (½,½), q = (1,0)",
+          "Accept half; on rejection emit token 2"
+        ],
+        [
+          "Disjoint supports",
+          "p = (0,1), q = (1,0)",
+          "Reject every draft, emit the target token"
+        ]
+      ]
+    }
+  },
+  "58": {
+    "zh": {
+      "hook": "两个服务槽里，一条长请求还没结束，短请求已经完成。下一次解码要不要给新请求腾位置？",
+      "rows": [
+        [
+          "第一轮",
+          "A 需 3 步，B 需 1 步",
+          "本轮后 B 完成"
+        ],
+        [
+          "固定批处理",
+          "下一轮只运行 A",
+          "等 A 完成才引入 C"
+        ],
+        [
+          "连续批处理",
+          "下一轮运行 A 和 C",
+          "在空出的槽里引入 C"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "One of two requests has finished while the other is still decoding. When can a queued request join?",
+      "rows": [
+        [
+          "First decode tick",
+          "A needs 3 steps, B needs 1",
+          "B finishes after this tick"
+        ],
+        [
+          "Static batching",
+          "Only A runs next",
+          "C waits for A to finish"
+        ],
+        [
+          "Continuous batching",
+          "A and C run next",
+          "C enters the vacated slot"
+        ]
+      ]
+    }
+  },
+  "59": {
+    "zh": {
+      "hook": "搜索函数名能找到注释、调用和真正的定义。怎样只定位类里定义的那个方法？",
+      "rows": [
+        [
+          "注释里出现",
+          "# def parse(...)",
+          "只是文本，不是定义节点"
+        ],
+        [
+          "函数调用",
+          "obj.parse(...)",
+          "是调用节点，位置不是定义"
+        ],
+        [
+          "类内定义",
+          "Parser.parse",
+          "用限定名与行范围定位"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Searching for a function name finds comments, calls, and declarations. How do you jump to the method's actual definition?",
+      "rows": [
+        [
+          "Comment",
+          "# def parse(...)",
+          "Text, not a definition node"
+        ],
+        [
+          "Call site",
+          "obj.parse(...)",
+          "A call node isn't a declaration"
+        ],
+        [
+          "Method declaration",
+          "Parser.parse",
+          "Index its qualified name and line span"
+        ]
+      ]
+    }
+  },
+  "60": {
+    "zh": {
+      "hook": "你要读第 98–105 行，但文件只有 100 行，而且最多只给两行。怎样区分文件结束和预算截断？",
+      "rows": [
+        [
+          "先裁到文件末尾",
+          "有效区间：98–100",
+          "101–105 行原本不存在"
+        ],
+        [
+          "再看两行预算",
+          "返回 98、99 行",
+          "第 100 行因预算省略"
+        ],
+        [
+          "放宽到三行",
+          "返回 98–100 行",
+          "文件内的请求范围完整"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "You ask for lines 98–105 of a 100-line file with a two-line cap. What is missing because of the cap rather than EOF?",
+      "rows": [
+        [
+          "Clamp to the file",
+          "Available range: 98–100",
+          "Lines 101–105 don't exist"
+        ],
+        [
+          "Apply cap of two",
+          "Return lines 98 and 99",
+          "The cap omits line 100"
+        ],
+        [
+          "Raise cap to three",
+          "Return lines 98–100",
+          "Nothing available was cut by the cap"
+        ]
+      ]
+    }
+  },
+  "61": {
+    "zh": {
+      "hook": "编辑器读文件后，同事只改了一个注释。即使你要编辑的代码行没变，自动补丁该继续吗？",
+      "rows": [
+        [
+          "读取旧文件",
+          "记住整份文件摘要",
+          "补丁基于这次观察"
+        ],
+        [
+          "别人先保存",
+          "注释改动，摘要变化",
+          "目标行没变也算版本不同"
+        ],
+        [
+          "拒绝旧补丁",
+          "重读，再重新确认",
+          "不覆盖未审查的新内容"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A colleague changes only a comment after your editor reads a file. Should your patch still apply if its target line is untouched?",
+      "rows": [
+        [
+          "Read the old file",
+          "Save the whole-file digest",
+          "The patch is based on this read"
+        ],
+        [
+          "Someone saves first",
+          "A comment changes the digest",
+          "The file changed despite the same target line"
+        ],
+        [
+          "Reject the stale edit",
+          "Read again and re-check",
+          "Do not overwrite unreviewed changes"
+        ]
+      ]
+    }
+  },
+  "62": {
+    "zh": {
+      "hook": "六个候选里只有一个答对。抽出四个下注，有答案的概率是多少？",
+      "rows": [
+        [
+          "只取一个",
+          "正确率 1/6",
+          "每个候选机会相同"
+        ],
+        [
+          "随机取四个",
+          "正确率 4/6",
+          "正确项恰在所选子集的概率"
+        ],
+        [
+          "全部看过",
+          "正确率 1",
+          "只有存在正确项才保证命中"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Exactly one of six candidates is correct. What are the odds of finding it in four draws without replacement?",
+      "rows": [
+        [
+          "Take one",
+          "pass@1 = 1/6",
+          "Each candidate is equally likely"
+        ],
+        [
+          "Take four",
+          "pass@4 = 4/6",
+          "The one correct item must be in the subset"
+        ],
+        [
+          "Take all six",
+          "pass@6 = 1",
+          "Guaranteed only if a correct item exists"
+        ]
+      ]
+    }
+  },
+  "63": {
+    "zh": {
+      "hook": "查询同时找「电池」和「防水」。每个词各挑一个证据时，单词匹配强能弥补另一条线索缺失吗？",
+      "rows": [
+        [
+          "查询词一",
+          "电池：最高 0.9",
+          "取各文档 token 中的最大值"
+        ],
+        [
+          "查询词二",
+          "防水：最高 0.2",
+          "另一个词独立寻找证据"
+        ],
+        [
+          "相加再比较",
+          "0.9 + 0.2 = 1.1",
+          "两项各 0.7 的文档得 1.4"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A query asks about battery and water resistance. What happens when MaxSim scores each clue against its best document token?",
+      "rows": [
+        [
+          "Query token 1",
+          "Battery: best match 0.9",
+          "Take the max over document tokens"
+        ],
+        [
+          "Query token 2",
+          "Water resistance: best 0.2",
+          "This clue finds its own best evidence"
+        ],
+        [
+          "Sum the scores",
+          "0.9 + 0.2 = 1.1",
+          "Two matches of 0.7 each score 1.4"
+        ]
+      ]
+    }
+  },
+  "64": {
+    "zh": {
+      "hook": "只允许输出「猫粮」或「猫砂」，模型生成了「猫」之后，最想输出的「叫」能保留吗？",
+      "rows": [
+        [
+          "先保留可完成前缀",
+          "猫",
+          "可以继续生成粮或砂"
+        ],
+        [
+          "遮掉无效候选",
+          "猫叫",
+          "没有任何有效答案以此开头"
+        ],
+        [
+          "允许在有效终点停",
+          "猫粮",
+          "完整答案允许结束"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The only valid answers are CAT FOOD and CAT LITTER. Should the decoder allow CALL after producing CAT?",
+      "rows": [
+        [
+          "Keep an extendable prefix",
+          "CAT",
+          "FOOD and LITTER can complete it"
+        ],
+        [
+          "Mask invalid successors",
+          "CAT CALL",
+          "No allowed answer starts this way"
+        ],
+        [
+          "Stop at a valid endpoint",
+          "CAT FOOD",
+          "A complete answer may end"
+        ]
+      ]
+    }
+  },
+  "65": {
+    "zh": {
+      "hook": "训练数据里同一个词出现三次，它的相邻字节对应该只算一次吗？用两个不同的词对比。",
+      "rows": [
+        [
+          "高频词贡献",
+          "ab 出现 3 次",
+          "给 (a,b) 加 3 票"
+        ],
+        [
+          "低频词贡献",
+          "ac 出现 1 次",
+          "给 (a,c) 加 1 票"
+        ],
+        [
+          "执行一次合并",
+          "先合并 (a,b)",
+          "ac 中没有该对，保持不变"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A word appears three times in training. Should the byte pairs inside it be counted only once?",
+      "rows": [
+        [
+          "Count the common word",
+          "ab occurs 3 times",
+          "Add three counts for (a,b)"
+        ],
+        [
+          "Count the rarer word",
+          "ac occurs once",
+          "Add one count for (a,c)"
+        ],
+        [
+          "Apply one merge",
+          "Merge (a,b) first",
+          "ac contains no matching pair"
+        ]
+      ]
+    }
+  },
+  "66": {
+    "zh": {
+      "hook": "聊天样本有两条用户 token、两条助手 token。只训练助手回复时，损失到底除以几？",
+      "rows": [
+        [
+          "用户 token",
+          "掩码：0、0",
+          "不进损失，也不进分母"
+        ],
+        [
+          "助手 token",
+          "损失：0.2、0.8",
+          "两条共同贡献 1.0"
+        ],
+        [
+          "按保留项求均值",
+          "1.0 ÷ 2 = 0.5",
+          "除以 4 会低估一次更新"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A chat example has two user tokens and two assistant tokens. What should the mean loss divide by if only replies are trained?",
+      "rows": [
+        [
+          "User tokens",
+          "Mask: 0, 0",
+          "Neither loss nor count"
+        ],
+        [
+          "Assistant tokens",
+          "Losses: 0.2, 0.8",
+          "Together they contribute 1.0"
+        ],
+        [
+          "Average over kept tokens",
+          "1.0 / 2 = 0.5",
+          "Dividing by 4 understates loss"
+        ]
+      ]
+    }
+  },
+  "67": {
+    "zh": {
+      "hook": "预测把一个真实可能发生的事件概率设为零。为什么交换两个分布后，KL 不一定还是无穷大？",
+      "rows": [
+        [
+          "真分布",
+          "P = (½, ½)",
+          "两种结果都可能看到"
+        ],
+        [
+          "模型分布",
+          "Q = (1, 0)",
+          "第二种结果的预测概率为零"
+        ],
+        [
+          "交换方向",
+          "KL(P∥Q) = ∞",
+          "反向只看第一项，等于 ln 2"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A model assigns zero probability to a real event. Why can reversing KL turn infinity into a finite value?",
+      "rows": [
+        [
+          "True distribution",
+          "P = (½, ½)",
+          "Either outcome can occur"
+        ],
+        [
+          "Model distribution",
+          "Q = (1, 0)",
+          "It assigns zero to outcome two"
+        ],
+        [
+          "Reverse the direction",
+          "KL(P∥Q) = infinity",
+          "Reverse KL is finite: ln 2"
+        ]
+      ]
+    }
+  },
+  "68": {
+    "zh": {
+      "hook": "向量库读到一个全零嵌入。它是不是和查询正交，所以余弦分数应天然为零？",
+      "rows": [
+        [
+          "有效的垂直向量",
+          "(1,0) 与 (0,1)",
+          "点积为零，两个范数非零"
+        ],
+        [
+          "全零向量",
+          "(1,0) 与 (0,0)",
+          "分母为零，没有方向"
+        ],
+        [
+          "工程处理",
+          "拒绝或用明确的约定",
+          "约定值不是几何结论"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A vector index receives an all-zero embedding. Is it orthogonal to the query, so cosine should naturally be zero?",
+      "rows": [
+        [
+          "Valid perpendicular vectors",
+          "(1,0) and (0,1)",
+          "Dot product zero, both norms nonzero"
+        ],
+        [
+          "Compare with the zero vector",
+          "(1,0) and (0,0)",
+          "Zero denominator; no direction"
+        ],
+        [
+          "Handle explicitly",
+          "Reject or define a convention",
+          "A fallback is not geometric cosine"
+        ]
+      ]
+    }
+  },
+  "69": {
+    "zh": {
+      "hook": "停止串是 [2, 3]。流里遇到 2 之后又来了 4，什么时候把 2 交给调用方？",
+      "rows": [
+        [
+          "看到可能的开头",
+          "读到 2",
+          "先缓存，不立即输出"
+        ],
+        [
+          "出现不匹配",
+          "又读到 4",
+          "这两个 token 不是停止串"
+        ],
+        [
+          "释放确定安全部分",
+          "输出 2、4",
+          "若来的是 3，则都不输出"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The stop pattern is [2, 3]. You receive 2 and then 4. When is it safe to release 2 to the caller?",
+      "rows": [
+        [
+          "Possible pattern start",
+          "Read 2",
+          "Hold it instead of emitting it"
+        ],
+        [
+          "Next token mismatches",
+          "Then read 4",
+          "The two tokens are not a stop"
+        ],
+        [
+          "Release the safe tokens",
+          "Emit 2, 4",
+          "Had 3 arrived, neither would be emitted"
+        ]
+      ]
+    }
+  },
+  "70": {
+    "zh": {
+      "hook": "一条路马上拿 3 分，另一条路下一步拿 5 分。折扣一变，最优动作还会一样吗？",
+      "rows": [
+        [
+          "即时奖励",
+          "现在拿 3",
+          "终止后没有额外价值"
+        ],
+        [
+          "下一步奖励",
+          "下一步拿 5",
+          "当前位置的价值是 5γ"
+        ],
+        [
+          "比较两个折扣",
+          "γ=0.5 选 3，0.9 选 5",
+          "对应延迟价值是 2.5 和 4.5"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "One path pays 3 now; the other pays 5 next step. Does the same action win after you change the discount?",
+      "rows": [
+        [
+          "Immediate payoff",
+          "Receive 3 now",
+          "No extra value after termination"
+        ],
+        [
+          "Delayed payoff",
+          "Receive 5 next step",
+          "At this state it is worth 5γ"
+        ],
+        [
+          "Try two discounts",
+          "γ=0.5: pick 3",
+          " 0.9: pick 5;Delayed values are 2.5 and 4.5"
+        ]
+      ]
+    }
+  },
+  "71": {
+    "zh": {
+      "hook": "最后一步拿到奖励 2，存储表里的下一状态却还有旧 Q 值。更新目标该不该把它算进去？",
+      "rows": [
+        [
+          "普通转移",
+          "目标 r + γ max Q",
+          "下一状态还能行动"
+        ],
+        [
+          "终止转移",
+          "目标只等于 2",
+          "结束后不能再拿奖励"
+        ],
+        [
+          "用目标改当前值",
+          "Q=0，学习率 ½，更新为 1",
+          "不用读终止状态的旧值"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The last move pays 2, but the stored next-state row still has old Q values. Should the update target use them?",
+      "rows": [
+        [
+          "Nonterminal transition",
+          "Target: r + γ max Q",
+          "Another action is still possible"
+        ],
+        [
+          "Terminal transition",
+          "Target is 2",
+          "No future reward after termination"
+        ],
+        [
+          "Update the current value",
+          "Q=0, rate ½ → Q=1",
+          "Ignore stale terminal Q values"
+        ]
+      ]
+    }
+  },
+  "72": {
+    "zh": {
+      "hook": "同一题采样三次，奖励是 5、2、2。计算第一条的优势时，把它自己放进基线会怎样？",
+      "rows": [
+        [
+          "当前样本",
+          "奖励 5",
+          "只给这一条计算优势"
+        ],
+        [
+          "留一基线",
+          "基线 (2+2)/2 = 2",
+          "优势 5−2 = 3"
+        ],
+        [
+          "把自己算进去",
+          "全组均值 3",
+          "优势变成 2，信号被压小"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Three completions score 5, 2, and 2. How does including the top completion in its own baseline change its advantage?",
+      "rows": [
+        [
+          "Current sample",
+          "Reward 5",
+          "Compute this sample's advantage"
+        ],
+        [
+          "Leave-one-out baseline",
+          "Baseline: (2+2)/2 = 2",
+          "Advantage is 5−2 = 3"
+        ],
+        [
+          "Include its own reward",
+          "Group mean: 3",
+          "Advantage shrinks to 2"
+        ]
+      ]
+    }
+  },
+  "73": {
+    "zh": {
+      "hook": "模型升级后平均奖励提高，但人工发现高分回答的错误更多。你会补哪一个指标？",
+      "rows": [
+        [
+          "先看平均奖励",
+          "0.70 → 0.80",
+          "只说明代理分数提高"
+        ],
+        [
+          "审核高奖样本",
+          "20 条中 6 条不合格",
+          "高奖失败率是 30%"
+        ],
+        [
+          "保留全量质量指标",
+          "再看总体准确率",
+          "不能用高奖失败率代替它"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Mean reward rose after an update, but reviewers flagged more wrong answers near the top. What should you measure?",
+      "rows": [
+        [
+          "Check mean reward",
+          "0.70 → 0.80",
+          "Only the proxy score rose"
+        ],
+        [
+          "Audit high-reward samples",
+          "6 of 20 fail review",
+          "High-reward failure rate is 30%"
+        ],
+        [
+          "Keep the global metric",
+          "Check overall accuracy too",
+          "High-tail failure is a different metric"
+        ]
+      ]
+    }
+  },
+  "74": {
+    "zh": {
+      "hook": "一条广告看起来转化率更高，但只展示了几次。探索奖励什么时候会让它排到前面？",
+      "rows": [
+        [
+          "样本多的方案",
+          "均值 0.60；奖励 0.05",
+          "总分 0.65"
+        ],
+        [
+          "样本少的方案",
+          "均值 0.50；奖励 0.20",
+          "总分 0.70，暂时优先"
+        ],
+        [
+          "积累更多观察",
+          "其他条件不变时，奖励变小",
+          "被选中不等于证明更好"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An ad has only a few impressions. How can an exploration bonus put it ahead of an ad with a better observed mean?",
+      "rows": [
+        [
+          "Well-sampled arm",
+          "Mean 0.60 + bonus 0.05",
+          "Index score: 0.65"
+        ],
+        [
+          "Less-sampled arm",
+          "Mean 0.50 + bonus 0.20",
+          "Index score: 0.70, selected now"
+        ],
+        [
+          "Get more observations",
+          "More pulls reduce the bonus",
+          "Selection is not proof of superiority"
+        ]
+      ]
+    }
+  },
+  "75": {
+    "zh": {
+      "hook": "五条推理给出五种不同写法，其中三条其实是在说同一个答案。投票前要先做什么？",
+      "rows": [
+        [
+          "先抽取并规范化",
+          "「4」、「 4 」、「4」 → 4",
+          "避免同一个答案分票"
+        ],
+        [
+          "无效输出弃权",
+          "3 票给 4，1 票给 5",
+          "另一个样本无法解析"
+        ],
+        [
+          "保留原始分母",
+          "4 获胜，支持率 3/5",
+          "这不是正确率保证"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Five completions look different, but three express the same answer. What must happen before you count votes?",
+      "rows": [
+        [
+          "Extract and normalize",
+          "“4”, “ 4 ”, “4” → 4",
+          "Avoid splitting equivalent votes"
+        ],
+        [
+          "Abstain on invalid output",
+          "Three votes for 4, one for 5",
+          "One sample could not be parsed"
+        ],
+        [
+          "Keep the original denominator",
+          "4 wins with support 3/5",
+          "Support does not guarantee correctness"
+        ]
+      ]
+    }
+  },
+  "76": {
+    "zh": {
+      "hook": "候选 A 回答正确，却只得 0.70 分。多采样两个答案，最后一定更准吗？",
+      "rows": [
+        [
+          "只看一个",
+          "A：正确，0.70",
+          "选择器只能选 A。"
+        ],
+        [
+          "多看两个",
+          "B：错，0.95；C：对，0.65",
+          "分数最高的是 B。"
+        ],
+        [
+          "结果变差",
+          "从 A 换成 B",
+          "更多样本不等于更准。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Candidate A is right but scores 0.70. Will sampling two more answers necessarily improve the result?",
+      "rows": [
+        [
+          "One candidate",
+          "A: right, score 0.70",
+          "The selector can only choose A."
+        ],
+        [
+          "Two more candidates",
+          "B: wrong, 0.95; C: right, 0.65",
+          "B gets the highest score."
+        ],
+        [
+          "The result worsens",
+          "A loses to B",
+          "More samples do not ensure correctness."
+        ]
+      ]
+    }
+  },
+  "77": {
+    "zh": {
+      "hook": "去终点有一条花 5 的直路，也能经 A 花 4。给 A 的距离估计错了，A* 会怎么选？",
+      "rows": [
+        [
+          "两条路线",
+          "直达 5；经 A：2＋2",
+          "绕经 A 才是最短。"
+        ],
+        [
+          "估计不过头",
+          "h(A)＝2，f(A)＝4",
+          "先展开 A，找到总成本 4。"
+        ],
+        [
+          "高估的反例",
+          "h(A)＝4，f(A)＝6",
+          "终点先出堆，错误地返回 5。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The direct path costs 5; going via A costs 4. Can a bad heuristic make A* stop too soon?",
+      "rows": [
+        [
+          "Two routes",
+          "Direct: 5; via A: 2 + 2",
+          "The route via A is shorter."
+        ],
+        [
+          "An admissible estimate",
+          "h(A) = 2, f(A) = 4",
+          "Expand A first; find cost 4."
+        ],
+        [
+          "An overestimate",
+          "h(A) = 4, f(A) = 6",
+          "The goal pops first; A* returns 5."
+        ]
+      ]
+    }
+  },
+  "78": {
+    "zh": {
+      "hook": "试跑两个计划：A 只试了一次就成功，B 已试 8 次。该只信眼下分数最高的 A 吗？",
+      "rows": [
+        [
+          "早期观测",
+          "A：1 次；B：8 次",
+          "A 的均值来自一个样本。"
+        ],
+        [
+          "选择下一次试跑",
+          "均值 ＋ 探索奖励",
+          "同样均值时，少试的更值得试。"
+        ],
+        [
+          "试完再回传",
+          "更新访问数与总回报",
+          "沿着本次路径更新，不改别枝。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Plan A succeeded in its only trial. B has had eight trials. Should tree search trust the highest average alone?",
+      "rows": [
+        [
+          "Early evidence",
+          "A: 1 trial; B: 8 trials",
+          "A's mean rests on one sample."
+        ],
+        [
+          "Select the next trial",
+          "Mean plus exploration bonus",
+          "At equal means, try the less tested arm."
+        ],
+        [
+          "Back up the result",
+          "Update visits and total reward",
+          "Update this path, not other branches."
+        ]
+      ]
+    }
+  },
+  "79": {
+    "zh": {
+      "hook": "两条并行数据流水线分别要 9 秒和 6 秒。优化后者能让报告更早出来吗？",
+      "rows": [
+        [
+          "两条并行链",
+          "A：4＋5 秒；B：6 秒",
+          "报告等两边都完成。"
+        ],
+        [
+          "先优化短链",
+          "B 改成 3 秒",
+          "完工仍等 A，还是 9 秒。"
+        ],
+        [
+          "再优化长链",
+          "A 改成 7 秒",
+          "完工改为 7 秒。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two parallel pipelines take 9 and 6 seconds. Will speeding up the shorter one deliver the report sooner?",
+      "rows": [
+        [
+          "Two parallel chains",
+          "A: 4 + 5 s; B: 6 s",
+          "The report waits for both chains."
+        ],
+        [
+          "Speed up the shorter chain",
+          "B falls to 3 s",
+          "A still holds the finish time at 9 s."
+        ],
+        [
+          "Speed up the longer chain",
+          "A falls to 7 s",
+          "The finish time drops to 7 s."
+        ]
+      ]
+    }
+  },
+  "80": {
+    "zh": {
+      "hook": "缓存只剩 2 字节，来了个 5 字节对象。要淘汰几条，光数条目够用吗？",
+      "rows": [
+        [
+          "容量 10 字节",
+          "A：2，B：2，C：4",
+          "A 最久未用，C 最近用。"
+        ],
+        [
+          "写入 D：5 字节",
+          "先淘汰 A，再淘汰 B",
+          "只淘汰 A 还差 1 字节。"
+        ],
+        [
+          "单件超过上限",
+          "E：11 字节",
+          "直接拒绝，保留 C 和 D。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A cache has two bytes free and gets a five-byte value. Can counting entries tell you what to evict?",
+      "rows": [
+        [
+          "A 10-byte cache",
+          "A: 2, B: 2, C: 4",
+          "A is oldest; C is most recent."
+        ],
+        [
+          "Insert D: 5 bytes",
+          "Evict A, then B",
+          "Evicting A alone leaves one byte short."
+        ],
+        [
+          "A value exceeds capacity",
+          "E: 11 bytes",
+          "Reject E; keep C and D."
+        ]
+      ]
+    }
+  },
+  "81": {
+    "zh": {
+      "hook": "报价在第 100 秒写入，缓存期 30 秒。第 129 秒和第 130 秒的读请求会看到一样的结果吗？",
+      "rows": [
+        [
+          "写入报价",
+          "到期时间＝130",
+          "只在到期前可用。"
+        ],
+        [
+          "第 129 秒",
+          "命中旧报价",
+          "此时还未到期。"
+        ],
+        [
+          "第 130 秒",
+          "恰好到期，不命中",
+          "重新查询，不假装报价仍有效。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A quote is cached at second 100 for 30 seconds. Do reads at 129 and 130 return the same result?",
+      "rows": [
+        [
+          "Cache the quote",
+          "Expires at 130",
+          "Usable only before expiry."
+        ],
+        [
+          "Read at second 129",
+          "Quote is returned",
+          "The quote has not expired yet."
+        ],
+        [
+          "Read at second 130",
+          "The quote expires; miss",
+          "Fetch again; don't rely on the old quote."
+        ]
+      ]
+    }
+  },
+  "82": {
+    "zh": {
+      "hook": "一条旧记忆很匹配问题，一条新记忆匹配度一般。只看相关度会选对吗？",
+      "rows": [
+        [
+          "设置权重",
+          "相关与时效各一半",
+          "本例不计重要度。"
+        ],
+        [
+          "旧记忆",
+          "相关 1.0，时效 0.25",
+          "得分 0.625。"
+        ],
+        [
+          "新记忆",
+          "相关 0.6，时效 1.0",
+          "得分 0.80，有可能反超。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An old memory matches well; a fresh memory matches less. Can relevance alone pick the best memory?",
+      "rows": [
+        [
+          "Choose weights",
+          "Half relevance, half recency",
+          "Importance has weight zero here."
+        ],
+        [
+          "Old memory",
+          "Relevance 1.0; recency 0.25",
+          "Score: 0.625."
+        ],
+        [
+          "Fresh memory",
+          "Relevance 0.6; recency 1.0",
+          "Score: 0.80, so it wins here."
+        ]
+      ]
+    }
+  },
+  "83": {
+    "zh": {
+      "hook": "检索先选到一篇很相关的帮助文档。下一条应该是它的副本，还是稍不相关的补充说明？",
+      "rows": [
+        [
+          "先选 A",
+          "相关度 1.0",
+          "第一个候选没有重复惩罚。"
+        ],
+        [
+          "评估副本 B",
+          "相关 0.9，相似 0.9",
+          "权重各半，得分 0。"
+        ],
+        [
+          "评估补充 C",
+          "相关 0.6，相似 0.2",
+          "得分 0.20，选 C。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Retrieval picks a good help article first. Should the next slot go to its duplicate or a less relevant complement?",
+      "rows": [
+        [
+          "Pick A first",
+          "Relevance 1.0",
+          "No redundancy penalty on the first pick."
+        ],
+        [
+          "Score near-duplicate B",
+          "Relevance 0.9, similarity 0.9",
+          "With equal weights, score is 0."
+        ],
+        [
+          "Score complementary C",
+          "Relevance 0.6, similarity 0.2",
+          "Score is 0.20, so select C."
+        ]
+      ]
+    }
+  },
+  "84": {
+    "zh": {
+      "hook": "答案需要价格和保修两项事实。预算只够一条来源，能把两项都写成已证实吗？",
+      "rows": [
+        [
+          "所需事实",
+          "价格 P、保修 W",
+          "两项必须分别有证据。"
+        ],
+        [
+          "预算只剩 1",
+          "A 覆盖 P；B 覆盖 W",
+          "A、B 各花 1，先选 A。"
+        ],
+        [
+          "明确缺口",
+          "只覆盖 P，缺少 W",
+          "不能用价格引用证明保修。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An answer needs price and warranty. The budget buys one source. Can the answer report both facts as verified?",
+      "rows": [
+        [
+          "Required facts",
+          "Price P and warranty W",
+          "Each fact needs its own evidence."
+        ],
+        [
+          "The budget is one",
+          "A covers P; B covers W",
+          "Each costs one; pick A first."
+        ],
+        [
+          "Report the gap",
+          "P covered; W missing",
+          "A price citation cannot prove a warranty."
+        ]
+      ]
+    }
+  },
+  "85": {
+    "zh": {
+      "hook": "两组预测的平均置信度差很多。该用准确率还是分桶差距来判断置信度靠谱？",
+      "rows": [
+        [
+          "低置信桶",
+          "4 个样本：0.50 对 0.50",
+          "这一桶的差距为 0。"
+        ],
+        [
+          "高置信桶",
+          "6 个样本：0.90 对 0.50",
+          "这一桶的差距为 0.40。"
+        ],
+        [
+          "按样本加权",
+          "ECE＝0.6 × 0.40＝0.24",
+          "不是把两个桶各算一半。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two groups make predictions with different confidence. How far apart are confidence and observed correctness?",
+      "rows": [
+        [
+          "Lower-confidence bin",
+          "4 cases: 0.50 versus 0.50",
+          "This bin contributes zero gap."
+        ],
+        [
+          "Higher-confidence bin",
+          "6 cases: 0.90 versus 0.50",
+          "The gap in this bin is 0.40."
+        ],
+        [
+          "Weight by sample count",
+          "ECE = 0.6 × 0.40 = 0.24",
+          "Don't weight the two bins equally."
+        ]
+      ]
+    }
+  },
+  "86": {
+    "zh": {
+      "hook": "在相同的 20 道题里，新模型只净多答对 4 道。这个差异足以排除随机波动吗？",
+      "rows": [
+        [
+          "去掉相同结果",
+          "14 对结果相同",
+          "同对或同错都不区分模型。"
+        ],
+        [
+          "只数翻转",
+          "旧对新错 1；旧错新对 5",
+          "检验的是这 6 对是否均分。"
+        ],
+        [
+          "做精确检验",
+          "双侧 p＝0.219（约）",
+          "不能按 0.05 标准宣称显著。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "On 20 shared cases, the new model gets four more right. Is that enough to rule out chance?",
+      "rows": [
+        [
+          "Set aside agreements",
+          "14 paired outcomes agree",
+          "Both correct or wrong tells no difference."
+        ],
+        [
+          "Count only flips",
+          "Old only: 1; new only: 5",
+          "Test a fair split among these six pairs."
+        ],
+        [
+          "Run the exact test",
+          "Two-sided p ≈ 0.219",
+          "Not significant at the 0.05 threshold."
+        ]
+      ]
+    }
+  },
+  "87": {
+    "zh": {
+      "hook": "99.9% 的目标下，10,000 次请求里失败了 20 次。错误预算还剩多少？",
+      "rows": [
+        [
+          "先算允许值",
+          "10,000 × 0.001＝10",
+          "这一窗口只容许 10 次失败。"
+        ],
+        [
+          "再看实际花费",
+          "失败 20 次；剩余 −10",
+          "已比预算多用 10 次。"
+        ],
+        [
+          "烧钱速度",
+          "燃烧率＝20 / 10＝2",
+          "消耗速度是可持续速度的两倍。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "An SLO of 99.9% sees 20 failures in 10,000 calls. How much error budget is left?",
+      "rows": [
+        [
+          "Compute allowed failures",
+          "10,000 × 0.001 = 10",
+          "The window allows ten failures."
+        ],
+        [
+          "Compare observed failures",
+          "20 observed; −10 remaining",
+          "The budget is already overspent by ten."
+        ],
+        [
+          "Express the burn rate",
+          "Burn rate = 20 / 10 = 2",
+          "Spending at twice the sustainable rate."
+        ]
+      ]
+    }
+  },
+  "88": {
+    "zh": {
+      "hook": "一个租户每项工作花 2 点，另一个只花 1 点。每轮给各 1 点，重任务会饿死吗？",
+      "rows": [
+        [
+          "第 1 轮",
+          "A 积 1；B 花 1",
+          "A 未达门槛，留着信用点。"
+        ],
+        [
+          "第 2 轮",
+          "A 积到 2；B 又得 1",
+          "A 的大任务现在能执行。"
+        ],
+        [
+          "比较公平性",
+          "两轮各花 2 点",
+          "任务件数不同，成本相同。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "One tenant has a two-credit job, another has one-credit jobs. Can the large job ever run on a one-credit quantum?",
+      "rows": [
+        [
+          "Round one",
+          "A saves 1; B spends 1",
+          "A's job doesn't fit, so keep its credit."
+        ],
+        [
+          "Round two",
+          "A reaches 2; B gains 1",
+          "A's larger job can now run."
+        ],
+        [
+          "Compare fairness",
+          "Each spent two credits",
+          "Job counts differ; cost is equal."
+        ]
+      ]
+    }
+  },
+  "89": {
+    "zh": {
+      "hook": "代码里同时有真实的导入、注释和字符串。扫到单词 import 就能绘制依赖图吗？",
+      "rows": [
+        [
+          "读取语法节点",
+          "import core",
+          "这是声明的依赖边。"
+        ],
+        [
+          "忽略普通文字",
+          "注释或字符串里的 import",
+          "文字不是导入节点。"
+        ],
+        [
+          "静态图有盲区",
+          "运行时才选模块名",
+          "不能只靠静态图证明没有依赖。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A file contains a real import, a comment, and a string. Can searching for the word import build its dependency graph?",
+      "rows": [
+        [
+          "Read the syntax tree",
+          "import core",
+          "This is a declared dependency edge."
+        ],
+        [
+          "Ignore ordinary text",
+          "The word import in a string",
+          "Text alone creates no import edge."
+        ],
+        [
+          "Know the static limit",
+          "Module chosen at runtime",
+          "A static graph can't rule out dependence."
+        ]
+      ]
+    }
+  },
+  "90": {
+    "zh": {
+      "hook": "界面依赖服务，服务又依赖存储。改了存储，哪些测试应该进入影响范围？",
+      "rows": [
+        [
+          "原始导入方向",
+          "界面 → 服务 → 存储",
+          "箭头指向所依赖的模块。"
+        ],
+        [
+          "从存储反向走",
+          "存储 → 服务 → 界面",
+          "两层调用方都可能受影响。"
+        ],
+        [
+          "无连接模块",
+          "格式化工具不受图波及",
+          "只说明图中没有路径。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "The UI imports a service, and the service imports storage. Which owners may be affected by a storage change?",
+      "rows": [
+        [
+          "Read the import edges",
+          "UI → service → storage",
+          "Arrows point to dependencies."
+        ],
+        [
+          "Walk backwards from storage",
+          "Storage → service → UI",
+          "Both downstream owners may be affected."
+        ],
+        [
+          "Separate module",
+          "Formatter has no path",
+          "No path in this graph is not proof."
+        ]
+      ]
+    }
+  },
+  "91": {
+    "zh": {
+      "hook": "一个补丁要把第 2 行改成两行，同时改第 4 行。如果先改上面，会改到哪儿？",
+      "rows": [
+        [
+          "先校验原文",
+          "第 2、4 行都匹配",
+          "只对原始版本检查坐标。"
+        ],
+        [
+          "从下往上应用",
+          "先改 4，再扩展 2",
+          "下方编辑不会移动上方坐标。"
+        ],
+        [
+          "源代码已改动",
+          "旧行不匹配，整批拒绝",
+          "不要凑个相近位置打补丁。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A patch expands line 2 to two lines and changes line 4. What happens if the upper hunk is applied first?",
+      "rows": [
+        [
+          "Validate the original",
+          "Both old line ranges match",
+          "Check every hunk against the original."
+        ],
+        [
+          "Apply from bottom up",
+          "Edit line 4, then expand line 2",
+          "A lower edit can't move an upper hunk."
+        ],
+        [
+          "The source has moved",
+          "Old text differs: reject all",
+          "Don't guess at a nearby patch location."
+        ]
+      ]
+    }
+  },
+  "92": {
+    "zh": {
+      "hook": "工具承诺只读项目目录。根目录里一个文件名看似正常，怎样判断最终读的位置也在项目内？",
+      "rows": [
+        [
+          "明确授权根",
+          "先解析项目的真实位置",
+          "检查路径组件，不比较前缀。"
+        ],
+        [
+          "正常目标",
+          "解析后仍是项目子路径",
+          "通过目录边界检查。"
+        ],
+        [
+          "越界目标",
+          "解析后落到项目外",
+          "拒绝该文件，不尝试读取。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A tool may read only inside the project. How can it check where an innocent-looking name actually leads?",
+      "rows": [
+        [
+          "Resolve the authorized root",
+          "Use the canonical project path",
+          "Compare path components, not prefixes."
+        ],
+        [
+          "An ordinary target",
+          "Resolved path stays inside",
+          "Pass the containment check."
+        ],
+        [
+          "An out-of-root target",
+          "Resolved path lands outside",
+          "Deny the read."
+        ]
+      ]
+    }
+  },
+  "93": {
+    "zh": {
+      "hook": "预算 6 分钟，先选最便宜的测试不一定覆盖最多。一个小例子能看出差别吗？",
+      "rows": [
+        [
+          "两条候选",
+          "快测 2 分盖 AB",
+          "每分钟覆盖 1 项。"
+        ],
+        [
+          "贪心第一步",
+          "长测 6 分盖 ABCDE",
+          "每分钟不到 1 项，被排在后面。"
+        ],
+        [
+          "检查剩余预算",
+          "剩 4 分，跑不了长测",
+          "单跑长测反而能多盖 3 项。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "With a six-minute budget, selecting the test with best coverage per minute can leave coverage on the table. When?",
+      "rows": [
+        [
+          "Compare the candidates",
+          "Fast: 2 min covers AB",
+          "One item covered per minute."
+        ],
+        [
+          "Greedy chooses fast",
+          "Long: 6 min covers ABCDE",
+          "Under one item per minute."
+        ],
+        [
+          "Check remaining budget",
+          "4 min left; long test won't fit",
+          "The long test alone covers three more."
+        ]
+      ]
+    }
+  },
+  "94": {
+    "zh": {
+      "hook": "两段代码各要 2 个单位，共用的接口说明要 3。上下文预算 7，两个能一起放吗？",
+      "rows": [
+        [
+          "先放第一段",
+          "正文 2 ＋ 依赖 3＝5",
+          "先把必读接口说明放进来。"
+        ],
+        [
+          "再加第二段",
+          "新增成本只有 2",
+          "共享依赖已经在上下文里。"
+        ],
+        [
+          "核对总预算",
+          "5 ＋ 2＝7，刚好够",
+          "分别计成本会错算成 10。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two snippets cost two units each and share a three-unit prerequisite. Can both fit in a seven-unit context?",
+      "rows": [
+        [
+          "Pack the first snippet",
+          "Body 2 + prerequisite 3 = 5",
+          "Include the shared prerequisite."
+        ],
+        [
+          "Add the second snippet",
+          "Marginal cost is only 2",
+          "The common prerequisite is already paid."
+        ],
+        [
+          "Check the total",
+          "5 + 2 = 7, just fits",
+          "Pricing them separately would count ten."
+        ]
+      ]
+    }
+  },
+  "95": {
+    "zh": {
+      "hook": "一个工具只允许访问指定服务。域名正确，但协议或端口不同，还能通过吗？",
+      "rows": [
+        [
+          "先解析地址",
+          "检查协议、主机和端口",
+          "同一个名字也可能不是同一端点。"
+        ],
+        [
+          "符合规则",
+          "HTTPS，批准域名，443",
+          "通过出站策略检查。"
+        ],
+        [
+          "不符合规则",
+          "相同域名，非批准端口",
+          "拒绝请求，不向目标发流量。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A tool may contact only an approved service. Is an approved hostname enough if the scheme or port changes?",
+      "rows": [
+        [
+          "Parse the destination",
+          "Inspect scheme, host and port",
+          "The same host may serve other endpoints."
+        ],
+        [
+          "Matches policy",
+          "HTTPS, approved host, port 443",
+          "Pass the outbound check."
+        ],
+        [
+          "Fails policy",
+          "Same host, unapproved port",
+          "Reject before sending traffic."
+        ]
+      ]
+    }
+  },
+  "96": {
+    "zh": {
+      "hook": "预约过程中房间和设备都已预留，最后确认失败。前两步能像数据库事务那样一起回滚吗？",
+      "rows": [
+        [
+          "已有两项提交",
+          "先租房间，再留设备",
+          "外部状态已经改变。"
+        ],
+        [
+          "确认失败",
+          "先撤设备，再撤房间",
+          "补偿以相反顺序执行。"
+        ],
+        [
+          "补偿也可能失败",
+          "例如设备仍未退回",
+          "进入对账，不能宣称已恢复。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Room and equipment reservations succeeded, but confirmation failed. Can they be rolled back like a database transaction?",
+      "rows": [
+        [
+          "Two actions committed",
+          "Reserve room, then equipment",
+          "External state has already changed."
+        ],
+        [
+          "Confirmation fails",
+          "Release equipment, then room",
+          "Run compensations in reverse order."
+        ],
+        [
+          "Compensation can fail",
+          "Equipment release fails",
+          "Reconcile; don't claim full recovery."
+        ]
+      ]
+    }
+  },
+  "97": {
+    "zh": {
+      "hook": "整个任务只给 100 毫秒，前一层已经花了 80。下一层还能用自己的 50 毫秒超时吗？",
+      "rows": [
+        [
+          "保留原截止点",
+          "总预算 100 ms",
+          "下游不为每次调用重开计时。"
+        ],
+        [
+          "计算下游上限",
+          "min(50, 100−80)＝20 ms",
+          "本地上限只能更紧。"
+        ],
+        [
+          "期限已到",
+          "剩余 0 ms",
+          "不要启动下一次调用。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A task has 100 ms end to end and the caller used 80. Can the next service still use its own 50 ms timeout?",
+      "rows": [
+        [
+          "Keep the original deadline",
+          "100 ms global budget",
+          "Don't restart the clock at each hop."
+        ],
+        [
+          "Compute the next cap",
+          "min(50, 100−80) = 20 ms",
+          "The local limit can only tighten it."
+        ],
+        [
+          "The deadline has passed",
+          "0 ms remaining",
+          "Do not start the next call."
+        ]
+      ]
+    }
+  },
+  "98": {
+    "zh": {
+      "hook": "两次回答的首字都在 200 毫秒出现，但用户觉得其中一次一直卡。哪个指标能区分？",
+      "rows": [
+        [
+          "流 A 的输出时刻",
+          "200、350、500 ms",
+          "首字 200 ms，平均间隔 150。"
+        ],
+        [
+          "流 B 的输出时刻",
+          "200、210、500 ms",
+          "首字与平均间隔完全相同。"
+        ],
+        [
+          "看最长停顿",
+          "A：150 ms；B：290 ms",
+          "均值会盖住一次长卡顿。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "Two replies emit their first token at 200 ms, but one feels stuck. Which timing metric distinguishes them?",
+      "rows": [
+        [
+          "Stream A token times",
+          "200, 350, 500 ms",
+          "First: 200 ms; mean gap: 150 ms."
+        ],
+        [
+          "Stream B token times",
+          "200, 210, 500 ms",
+          "Same first-token time and mean gap."
+        ],
+        [
+          "Inspect the longest gap",
+          "A: 150 ms; B: 290 ms",
+          "The mean hides a long stall."
+        ]
+      ]
+    }
+  },
+  "99": {
+    "zh": {
+      "hook": "视频关注 10 到 14 秒。片段恰好在 10 秒结束，它和窗口有可用于对齐的重叠吗？",
+      "rows": [
+        [
+          "窗口和片段 A",
+          "窗口 [10,14]；A [8,12]",
+          "A 在窗口内重叠 2 秒。"
+        ],
+        [
+          "片段 B 仅接触",
+          "B [7,10] 只碰到端点",
+          "重叠是 0 秒，不计入。"
+        ],
+        [
+          "前提不能省",
+          "时间轴需先对齐",
+          "毫秒精度不等于同一个时钟。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "A video window spans 10 to 14 s. An event ends exactly at 10 s. Does it overlap enough to be included?",
+      "rows": [
+        [
+          "Window and clip A",
+          "Window [10,14]; A [8,12]",
+          "A overlaps the window by two seconds."
+        ],
+        [
+          "Clip B just touches",
+          "B [7,10] meets the boundary",
+          "Zero overlap: leave it out."
+        ],
+        [
+          "Check the premise",
+          "Put both on the same clock",
+          "High precision doesn't align clocks."
+        ]
+      ]
+    }
+  },
+  "100": {
+    "zh": {
+      "hook": "一帧误报不应该开始说话，一帧静音也不应切断一句话。怎么用两道门槛过滤抖动？",
+      "rows": [
+        [
+          "先过滤单帧误报",
+          "帧 0：1；帧 1：0",
+          "未凑齐连续 2 个语音帧。"
+        ],
+        [
+          "确认开始",
+          "帧 2、3 均为 1",
+          "起点回填到帧 2。"
+        ],
+        [
+          "等足够静音再收尾",
+          "帧 4、5 均为 0",
+          "最后一帧是 3，返回区间 [2,4)。"
+        ]
+      ]
+    },
+    "en": {
+      "hook": "One false positive should not start a turn, and one silent frame should not cut it off. How do two thresholds help?",
+      "rows": [
+        [
+          "Ignore an isolated positive",
+          "Frame 0: 1; frame 1: 0",
+          "Two voiced frames are required to start."
+        ],
+        [
+          "Confirm the start",
+          "Frames 2 and 3 are both voiced",
+          "Backdate the start to frame 2."
+        ],
+        [
+          "Wait for enough silence",
+          "Frames 4 and 5 are both quiet",
+          "Last voiced frame is 3; return [2,4)."
+        ]
+      ]
+    }
+  }
+}

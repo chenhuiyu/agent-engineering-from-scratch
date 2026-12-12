@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 779" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">去掉相同结果 — 14 对结果相同 — 同对或同错都不区分模型。 / 只数翻转 — 旧对新错 1；旧错新对 5 — 检验的是这 6 对是否均分。 / 做精确检验 — 双侧 p＝0.219（约） — 不能按 0.05 标准宣称显著。</desc>
+<rect width="1200" height="779" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="269" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">去掉相同结果</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">14 对结果相同</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">同对或同错都不区分模型。</text>
+<rect x="28" y="305" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="364" r="29" fill="#9A5707"/>
+<text x="81" y="376" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="375" font-size="44" font-weight="700" fill="#9A5707">只数翻转</text>
+<text x="136" y="428" font-size="49" font-weight="700" fill="#111111">旧对新错 1；旧错新对 5</text>
+<text x="136" y="488" font-size="42" font-weight="400" fill="#111111">检验的是这 6 对是否均分。</text>
+<rect x="28" y="544" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="603" r="29" fill="#087C78"/>
+<text x="81" y="615" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="614" font-size="44" font-weight="700" fill="#087C78">做精确检验</text>
+<text x="136" y="667" font-size="49" font-weight="700" fill="#111111">双侧 p＝0.219（约）</text>
+<text x="136" y="727" font-size="42" font-weight="400" fill="#111111">不能按 0.05 标准宣称显著。</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">同一工单 — 原文、改写、追加 — 三条共享同一个组 ID / 按行切分 — 改写进测试，原文进训练 — 同一个案例从训练泄到测试 / 按组切分 — 三条一起进一边 — 打乱行顺序也不会拆开组</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">同一工单</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">原文、改写、追加</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">三条共享同一个组 ID</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">按行切分</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">改写进测试，原文进训练</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">同一个案例从训练泄到测试</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">按组切分</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">三条一起进一边</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">打乱行顺序也不会拆开组</text>
+</g>
+</svg>

@@ -4,7 +4,38 @@
 
 **Level:** Foundation · **Suggested time:** 2–4 hours with the exercises · **Prerequisites:** Lesson 01, especially lists, dictionaries, and sets
 
-**Quick route:** [See the bug](#1-why-did-we-read-20-twice) → [Run the collector](#4-building-the-collector) → [Test failure cases](#5-everything-that-can-go-wrong). For the derivation, jump to [Section 7](#7-the-arithmetic-of-shifting-indices), then [try the exercises](#10-worked-exercises-with-full-solutions).
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
+New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
+
+**First pass · intuition and implementation**
+
+- [1. Why did we read 20 twice?](#chapter-section-1)
+- [2. Where does the next page start?](#chapter-section-2)
+- [3. Trace offset pagination by hand](#chapter-section-3)
+- [4. Building the collector](#chapter-section-4)
+
+**Second pass · mechanisms, mathematics and trade-offs**
+
+- [5. Everything that can go wrong](#chapter-section-5)
+- [6. The experiment: three strategies, one fixture](#chapter-section-6)
+- [7. The arithmetic of shifting indices](#chapter-section-7)
+- [8. Cost, order, and what a snapshot charges](#chapter-section-8)
+- [9. Five misunderstandings](#chapter-section-9)
+
+**Practice and mastery**
+
+- [10. Worked exercises with full solutions](#chapter-section-10)
+- [11. Summary and next step](#chapter-section-11)
+
+</details>
+<!-- book-navigation:end -->
+
+<a name="chapter-section-1"></a>
 
 ## 1. Why did we read 20 twice?
 
@@ -15,16 +46,20 @@ You're exporting orders two at a time. The first page returns `[10, 20]`. Before
 ![Three results after the same insertion: offset repeats 20, keyset misses the new 5, and snapshot keeps the old view](../../docs/diagrams/textbook/02-worked.svg)
 **Figure 2.1.** All three strategies start with the same orders. A snapshot doesn't return 5 because 5 wasn't part of the view it promised.
 
+<a name="chapter-section-2"></a>
+
 ## 2. Where does the next page start?
 
 - **Offset** counts positions: “Skip the first two.” An insertion or deletion before that position changes what it points to.
-- **Keyset** remembers the last sort key: “Give me orders with a key greater than 20.” It doesn't repeat 20, but it can't see order 5 behind its boundary. What if two timestamps tie? [Section 7](#7-the-arithmetic-of-shifting-indices) adds a second key.
+- **Keyset** remembers the last sort key: “Give me orders with a key greater than 20.” It doesn't repeat 20, but it can't see order 5 behind its boundary. What if two timestamps tie? [Section 7](#chapter-section-7) adds a second key.
 - **Snapshot** fixes a moment in time: “Keep reading the same frozen list.” The export trades freshness for a consistent result.
 
 **A cursor isn't a fourth strategy.** It's an opaque token issued by the server. It might encode an offset, a sort key, or a position in a snapshot. The client passes it back unchanged.
 
 ![Page numbers name positions; cursors are continuation tokens issued by the server](../../docs/diagrams/textbook/02-concept.svg)
 **Figure 2.2.** A page number names a position; a cursor leaves the meaning of “continue” to the server.
+
+<a name="chapter-section-3"></a>
 
 ## 3. Trace offset pagination by hand
 
@@ -48,6 +83,8 @@ Third, **record 5 is missing from the final collection.** It arrived after the c
 Now the keyset strategy on the same fixture. The first request asks for records after no key — the beginning — and receives `[10, 20]`. The cursor becomes the last key seen: 20. Then 5 is inserted at the front. The second request asks for records after 20 and receives `[30, 40]`. The cursor becomes 40. The third request asks for records after 40 and receives nothing. The walk stops after three requests with `[10, 20, 30, 40]`: no duplicates, but 5 is still missing. The keyset cannot see behind its boundary either — it just fails cleanly instead of duplicating.
 
 The snapshot strategy reads the original four records as they stood before the insertion: `[10, 20, 30, 40]`, in three requests, no duplicates. It also misses 5, but it misses 5 honestly: the snapshot was taken before 5 existed, so 5 was never part of the collection it promised. **A snapshot does not promise the latest data. It promises a consistent view of one moment.** That is a different promise, and for many tasks it is the right one.
+
+<a name="chapter-section-4"></a>
 
 ## 4. Building the collector
 
@@ -111,6 +148,8 @@ This is not a production HTTP client. There is no timeout, no authentication, no
 
 That spareness is the point. When you later use a real paginated API, it will do many things at once: authenticate, retry failures, honor rate limits, parse headers. Each of those features will be easier to understand because you have already seen the eleven lines underneath. Clients add convenience. They do not change the walk.
 
+<a name="chapter-section-5"></a>
+
 ## 5. Everything that can go wrong
 
 A collector that only works when the server behaves is a demo. The interesting part of the design is the failure exits, because a runtime meets far more broken servers in production than clean ones. There are five failure families, and each has a different correct response.
@@ -138,6 +177,8 @@ The common thread: **a retry replays the same cursor.** Advancing the cursor aft
 
 > **Common mistake.** Deduplicating the collected records and calling the result complete. Deduplication removes the duplicate, but it cannot recover the record that was skipped. In the Section 3 trace, deduplicating `[10, 20, 20, 30, 40]` gives `[10, 20, 30, 40]` — which looks perfect and is still missing 5. A duplicate is a symptom. Treating the symptom hides the disease. Record duplicates and omissions as separate measurements, reconcile against a stable source, and never let a clean-looking list stand in for a verified one.
 
+<a name="chapter-section-6"></a>
+
 ## 6. The experiment: three strategies, one fixture
 
 The research code in [research.py](research.py) runs all three strategies against the same fixture: the list `[10, 20, 30, 40]`, page size 2, record 5 inserted at the front after the first page. Each cell is a real run of the code, not a prediction.
@@ -164,6 +205,8 @@ The **requests** column measures cost. Offset needs 4 requests because the dupli
 
 Two cautions before you generalize from this table. First, the fixture inserts exactly one record, once, at the front. Real systems insert and delete continuously, at arbitrary positions, while the walk runs. The numbers here establish the mechanism — offset duplicates, keyset misses behind its boundary — not the magnitude you will see in production. Second, the snapshot in [research.py](research.py) is a frozen Python list, not a database snapshot. A real snapshot costs the server work: holding a consistent view while writes continue. Section 8 prices that cost.
 
+<a name="chapter-section-7"></a>
+
 ## 7. The arithmetic of shifting indices
 
 The experiment shows *that* offset pagination duplicates. This section shows *how much*, and why the amount is exactly predictable.
@@ -182,6 +225,8 @@ Tied keys break the simple version. If two records share the same timestamp, "af
 
 **Figure 2.5.** A snapshot freezes the list at one moment — 10, 20, 30 — while hands keep adding 5 and crossing out 20 and 30 on the live list beside it.
 
+<a name="chapter-section-8"></a>
+
 ## 8. Cost, order, and what a snapshot charges
 
 A cursor walk is sequential, and that is a structural fact, not an implementation detail. The next cursor depends on the last response, so page 3 cannot be fetched until page 2 has returned. There is no way to parallelize a cursor walk across pages. The total work is $O(p + n)$, where $p$ is the number of pages fetched and $n$ is the number of records collected: each page costs one request, and each record costs one append. The memory is also $O(p + n)$ in the reference implementation, because it keeps the `seen` set of $p$ cursors and the `out` list of $n$ records. For a full collection, $n$ dominates; for a walk over many empty pages, $p$ dominates.
@@ -189,6 +234,8 @@ A cursor walk is sequential, and that is a structural fact, not an implementatio
 An offset walk can jump to an arbitrary page, because any position can be named directly. That is its only structural advantage, and it is a real one: a user interface with "go to page 50" needs offsets, or a server-side count it can trust. But the jump is only cheap when the server can seek to position $o$ efficiently, and the walk is only correct when nothing moves underneath it. In practice, "go to page 50" interfaces accept small inconsistencies — a record appearing twice across two page loads — that an agent processing every record exactly once cannot accept.
 
 A snapshot costs the server work that the other strategies do not. Holding a consistent view while writes continue means the server must retain old versions of changed records, or block writers, or copy the data. The price is paid in storage, in write latency, or in staleness: the snapshot is correct as of the moment it was taken, and it gets older with every second the walk runs. **Choose the strategy by the promise you need.** If the task needs every record exactly once and the data changes while you read, a snapshot is the only strategy whose promise matches. If the task needs the latest data and can tolerate missing a record that arrives late, a keyset walk is cheaper. If the task needs random access to arbitrary pages and can tolerate duplicates, offsets are fine. There is no strategy that is best in general — only a strategy whose guarantee matches the task's requirement.
+
+<a name="chapter-section-9"></a>
 
 ## 9. Five misunderstandings
 
@@ -204,6 +251,8 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 5 — "Retrying a failed page is safe as long as you retry quickly."** No. Retrying is safe only if you retry the *same* cursor. A retry that advances the cursor skips the page that failed. Speed is irrelevant; the cursor is what makes the retry correct. A fast wrong retry is still wrong.
 
+<a name="chapter-section-10"></a>
+
 ## 10. Worked exercises with full solutions
 
 The core lesson's exercises are reproduced here with the reasoning spelled out. Do each one before reading its solution. The point is not the answer; it is the habit of tracing a walk by hand before trusting it.
@@ -212,6 +261,7 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A server returns pages `{None: ([1], "a"), "a": ([], "b"), "b": ([2], None)}`. What does `collect` return, and why does the empty middle page not end the walk?
 
+<!-- book-answer -->
 <details>
 <summary>Show the worked answer</summary>
 
@@ -227,6 +277,7 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** A walk fetches pages of size 2 from `[10, 20, 30, 40]`. After the first page, two records are inserted at the front. How many duplicates does the offset walk produce, and which records are they?
 
+<!-- book-answer -->
 <details>
 <summary>Show the worked answer</summary>
 
@@ -242,6 +293,7 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Write tests for the cycle guard, the page limit, and the empty-page rule.
 
+<!-- book-answer -->
 <details>
 <summary>Show the worked answer</summary>
 
@@ -268,6 +320,7 @@ Trace the second assertion: the first two fetches use `None` and `"a"` respectiv
 
 **Question.** A paginated read hits a 429 on the second page, then succeeds. Design the retry: which cursor do you replay, what do you honor, and what do you never do?
 
+<!-- book-answer -->
 <details>
 <summary>Show the worked answer</summary>
 
@@ -281,6 +334,7 @@ Trace the second assertion: the first two fetches use `None` and `"a"` respectiv
 
 **Question.** How would you establish that a keyset walk is better than an offset walk for a changing collection?
 
+<!-- book-answer -->
 <details>
 <summary>Show the worked answer</summary>
 
@@ -291,6 +345,8 @@ For the tied-timestamp case, use a compound key $(timestamp, id)$ and show that 
 **Limits.** A frozen list fixture establishes mechanism behavior, not production performance. A real server has variable latency, concurrent writers at arbitrary positions, and cursors that expire. Production requires reconciliation against a stable source — record IDs and overlap, not an assumed page count — and online measurement of duplicates and omissions per walk. State these limits in the report, alongside the results.
 
 </details>
+
+<a name="chapter-section-11"></a>
 
 ## 11. Summary and next step
 
