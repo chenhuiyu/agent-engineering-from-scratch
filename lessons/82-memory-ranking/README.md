@@ -1,108 +1,60 @@
-# Recency, relevance and importance scoring
+<!-- landing-page -->
+# Memory ranking: relevance, importance, and decay
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../81-memory-ttl/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A simple retrieval ranker combines normalized relevance, importance and exponential time decay exp(−ln2·age/half_life). The half-life is the age at which recency becomes .5. Weights encode a policy, not universal relevance. Authorization and expiration must filter candidates before scoring. The lab assumes candidates already pass those checks.
+**Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 81 (memory TTL), especially expiry and stale reads
 
-![Recency, relevance and importance scoring](../../docs/diagrams/mermaid/82-memory-ranking-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What relevance, importance, recency, half-life, and a weighted score mean, and how they fit together.
+- Why the decay halves every half-life and never reaches zero.
+- How one score per memory turns three signals into one order.
+- Why a tie is broken by identifier, and why that matters.
+- How a newer memory can overcome a relevance gap, and where the flip happens.
+- How the flip point is computed from the scores, in weights and in half-life.
+- Why equal weights do not mean equal influence without normalization.
+- Why a revoked fact can still rank first, and why that needs a hard filter.
+- What ranking costs at scale, and why cached rankings go stale.
+- How recency-only, relevance-only, weighted sum, and hard filters compare, and when to add each.
 
-```
-graph LR
-    A["Authorized candidates"] -->
-    B["Time decay"] -->
-    C["Weighted signals"] -->
-    D["Rank memories"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute two scores and a flip point by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
 
-Two equally relevant memories with equal importance: age 0 outranks age=half_life when recency weight is positive.
+## Run the lab
 
-## 3. Hands-on lab
-
-rank(rows,half_life,weights) rows=(id,relevance,importance,age); return sorted IDs by weighted score then ID.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 82-memory-ranking --exercise
-python scripts/check.py 82-memory-ranking
-```
-
-## 4. Ablation and research assignment
-
-Ablate recency, relevance and importance on labeled corrections and preference queries; evaluate stale facts separately.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2304.03442
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Memory ranking may combine relevance, importance and freshness. Exponential decay with half-life T gives freshness 2^(−age/T). Normalize signals before weighted sum; changed score scales alter effective weights. Corrections, revocation and eligibility should be hard filters, not merely soft rank penalties.
-
-### Predict before revealing the answer
-
-**Question:** Old relevance .9, age10; new .7,age0, T10, equal importance. When does new outrank old?
-
-<details><summary>Worked answer</summary>
-
-Old−new=.2w_r−.5w_t, so new wins if w_t>.4w_r. A revoked fact must never win regardless of weights. Historical queries may intentionally seek old eligible revisions.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def rank(rows,half_life,weights):
-    import math
-    if not math.isfinite(half_life) or half_life<=0 or len(weights)!=3 or any(not math.isfinite(w) or w<0 for w in weights) or sum(weights)<=0:
-        raise ValueError("invalid ranking settings")
-    scored=[]
-    for i,r,importance,age in rows:
-        if not all(math.isfinite(x) for x in (r,importance,age)) or not 0<=r<=1 or not 0<=importance<=1 or age<0:raise ValueError("invalid signals")
-        score=weights[0]*r+weights[1]*importance+weights[2]*2**(-age/half_life)
-        scored.append((-score,i))
-    return [i for _,i in sorted(scored)]
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `rank` in [exercise.py](exercise.py): validate settings and signals, score with the weighted sum, and sort by score with the identifier as tie-break.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 82-memory-ranking
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 82-memory-ranking --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: sweep half-life and weights on labeled queries and ablate each signal; report per-type top-k recall and the chosen setting. The reference design is in the textbook, §12, Q4.
 
-Label current, historical and stable preference queries; tune half-life/weights only on dev and ablate each signal. Report top-k relevant recall, stale retrieval and downstream use separately, including future timestamps, scale shifts and hard scope constraints.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

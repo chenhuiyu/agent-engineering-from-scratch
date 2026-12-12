@@ -1,114 +1,60 @@
-# TTL and time-aware memory retrieval
+<!-- landing-page -->
+# Memory TTL: how long a fact stays true
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../25-memory-versioning/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A fact can expire even when semantically relevant. Use explicit observation time, expiration and a caller-provided monotonic clock for relative TTL. An expired value must not appear in retrieval; TTL is not consent, physical deletion, or a substitute for lineage propagation. Keep time semantics separate from recency ranking.
+**Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 25 (memory versioning), especially explicit conflicts
 
-![TTL and time-aware memory retrieval](../../docs/diagrams/mermaid/81-memory-ttl-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a TTL, a deadline, a validity interval, logical expiry, and a monotonic clock mean, and how they fit together.
+- Why a fact written at 10 with TTL 5 is valid at 14.999 and expired at 15.
+- How the half-open interval puts the boundary on the expired side.
+- Why a backwards clock step is rejected before anything changes.
+- Why an overwrite replaces the value and the deadline together.
+- How a TTL trades misses for freshness at an exact rate per change window.
+- Why a TTL longer than the change interval only works with a reliable writer.
+- What logical expiry does not do: it never removes the stored bytes.
+- How the cost of dead rows grows, and why a TTL needs a sweeper.
+- How no TTL, fixed TTL, type-specific TTL, and invalidation compare, and when to add each.
 
-```
-graph LR
-    A["Write fact and expiry"] -->
-    B["Trusted monotonic clock"] -->
-    C["Expiration filter"] -->
-    D["Return valid fact"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace the boundary and the overwrite by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
 
-A fact stored at t=10 with TTL=5 is valid at 14.9 and invalid at 15.
+## Run the lab
 
-## 3. Hands-on lab
-
-Memory.put(key,value,now,ttl) and get(key,now); reject decreasing time and invalid ttl; return None when missing or expired.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 81-memory-ttl --exercise
-python scripts/check.py 81-memory-ttl
-```
-
-## 4. Ablation and research assignment
-
-Compare TTL policies on synthetic changing facts; report stale-answer rate and unnecessary forgetting, and integrate deletion lineage.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.python.org/3/library/time.html#time.monotonic
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-TTL bounds record freshness relative to a time source. It is not a deletion or consent policy. For in-process relative time use monotonic clock; across restarts use a defined persistent timestamp or authoritative service time. Filter expired records before ranking; lazy cleanup may retain bytes physically.
-
-### Predict before revealing the answer
-
-**Question:** Write t=10, TTL5. Valid at14.999? At15? Does expired necessarily mean erased?
-
-<details><summary>Worked answer</summary>
-
-Valid before15, expired at15 with half-open validity [10,15). Logical exclusion does not prove physical erasure, including caches, backups and derived summaries. Wall-clock rollback can extend naive TTL; use appropriate clock and explicit policy.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-class Memory:
-    def __init__(self):
-        self.data={};self.last=float("-inf")
-    def clock(self,now):
-        import math
-        if not math.isfinite(now) or now<self.last:raise ValueError("invalid clock")
-        self.last=now
-    def put(self,key,value,now,ttl):
-        import math
-        if not math.isfinite(ttl) or ttl<=0 or not math.isfinite(now+ttl):raise ValueError("invalid ttl")
-        self.clock(now);self.data[key]=(value,now+ttl)
-    def get(self,key,now):
-        self.clock(now)
-        row=self.data.get(key)
-        if row is None or now>=row[1]:return None
-        return row[0]
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `Memory` in [exercise.py](exercise.py): a monotonic clock guard, TTL validation, deadline storage, and expiry with `>=`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 81-memory-ttl
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 81-memory-ttl --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: replay the Section 6 experiment with a writer that stops halfway; add a sweeper and report live rows, dead rows, and stale reads. The reference design is in the textbook, §12, Q4.
 
-Virtual clock test exact boundary, overwrite, late ingestion and rollback. Compare no TTL, fixed and type-specific TTL on changing facts; report stale-use, unnecessary forgetting and refresh cost. Invalidate caches at expiry; document logical versus physical retention and deletion.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

@@ -1,108 +1,60 @@
-# 新鲜度、相关性与重要性记忆排序
+<!-- landing-page -->
+# 记忆排序：相关性、重要性与衰减
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../81-memory-ttl/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.zh-CN.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整讲授：故事、定义、手算例子、失败模式、数学和带完整解答的练习 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-简单记忆排序结合归一化相关性、重要性和指数时间衰减 exp(−ln2·age/half_life)，半衰期是新鲜度降至 .5 的年龄。权重体现策略而非通用相关性。授权与过期必须先过滤候选，本实验假设已通过。
+**级别：** L3 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 81 课（记忆 TTL），尤其是过期与过期读取
 
-![Recency, relevance and importance scoring](../../docs/diagrams/mermaid/82-memory-ranking-1.svg)
+## 学完你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 知道相关性、重要性、新鲜度、半衰期、加权分数是什么意思，以及它们如何配合。
+- 明白衰减为什么每过一个半衰期减半、永远到不了零。
+- 懂得每条记忆一个分数如何把三个信号变成一个顺序。
+- 明白平局为什么由标识符打破，以及为什么这很重要。
+- 懂得一条新记忆如何克服相关性差距，以及翻转发生在哪里。
+- 懂得翻转点如何从分数里算出来，用权重算、用半衰期算。
+- 明白没有归一化，权重相等不等于影响相等。
+- 明白一条被撤销的事实为什么还能排第一，以及为什么这需要一道硬过滤。
+- 知道大规模排序的代价，以及缓存的排序为什么会过期。
+- 会比较只按新鲜度、只按相关性、加权和与硬过滤，知道什么时候加哪一个。
 
-```
-graph LR
-    A["Authorized candidates"] -->
-    B["Time decay"] -->
-    C["Weighted signals"] -->
-    D["Rank memories"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能说清关键思想和它们的 trade-off。
+- [ ] 我能手算两个分数和一个翻转点。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
 
-相关性与重要性相同，年龄 0 在新鲜度权重大于零时胜过年龄等于半衰期的记忆。
+## 跑实验
 
-## 3. 动手实验
-
-rank：行=(ID,相关性,重要性,年龄)，按加权分降序及 ID 平局排序。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 82-memory-ranking --exercise
-python scripts/check.py 82-memory-ranking
-```
-
-## 4. 消融与研究作业
-
-在标注更正及偏好查询中逐项消融新鲜度、相关性和重要性，单独评价陈旧事实。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/2304.03442
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-记忆排序可合相关重要新鲜；半衰 T 得 2^(−age/T)。加权前归一，尺度变等效权变。更正撤销资格应硬过滤非软罚。
-
-### 先预测，再看答案
-
-**问题：** 旧相关.9年龄10、新.7年龄0，T10、同重要，新何时胜？
-
-<details><summary>完整参考解析</summary>
-
-旧−新=.2w_r−.5w_t，新胜 w_t>.4w_r。撤销事实任何权不胜；历史问可查合格旧版。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def rank(rows,half_life,weights):
-    import math
-    if not math.isfinite(half_life) or half_life<=0 or len(weights)!=3 or any(not math.isfinite(w) or w<0 for w in weights) or sum(weights)<=0:
-        raise ValueError("invalid ranking settings")
-    scored=[]
-    for i,r,importance,age in rows:
-        if not all(math.isfinite(x) for x in (r,importance,age)) or not 0<=r<=1 or not 0<=importance<=1 or age<0:raise ValueError("invalid signals")
-        score=weights[0]*r+weights[1]*importance+weights[2]*2**(-age/half_life)
-        scored.append((-score,i))
-    return [i for _,i in sorted(scored)]
-```
-
-</details>
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `rank`：验证设置与信号，用加权和打分，按分数排序、标识符打破平局。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 82-memory-ranking
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 82-memory-ranking --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：在标注查询上扫描半衰期和权重、消融每个信号，报告按类型分的 top-k 召回和选定的设置。参考设计在教材第 12 节 Q4。
 
-标当前/历史/稳定偏好，Dev 调半衰权重、消融各信号；分报相关召回、陈旧检索、下游使用含未来时间、尺度变、硬范围。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

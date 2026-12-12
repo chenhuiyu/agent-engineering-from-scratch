@@ -1,113 +1,60 @@
-# Byte-budgeted LRU cache
+<!-- landing-page -->
+# Weighted LRU: when entries are not all the same size
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../56-prefix-cache/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A count-limited cache fails when entries have unequal sizes. Weighted LRU evicts least-recently accessed entries until total bytes fit the budget. Reads update recency, replacing an entry subtracts its old weight, and oversize entries must not silently violate the budget. This single-process implementation does not address concurrency or distributed coherence.
+**Level:** L4 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 56 (prefix cache), especially caching basics
 
-![Byte-budgeted LRU cache](../../docs/diagrams/mermaid/80-weighted-lru-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What capacity, weight, size, recency, and admission mean, and how they fit together.
+- Why a count limit cannot bound memory when entries differ in size.
+- How the byte-budget invariant is maintained: check before storing, subtract on replacement, evict until it fits.
+- Why an oversized entry is refused with the cache untouched.
+- How a single read changes the eviction order and saves a hot entry.
+- How to read a hit-rate comparison fairly: hits, byte-hits, evictions, and peak bytes held.
+- Why eviction is O(1) amortized even though one put can evict many entries.
+- What eviction regret is, and why one large arrival can destroy many hot hits.
+- What the size counter does not count: per-entry overhead in real memory.
+- How count LRU, byte LRU, and size-aware admission compare, and when to add each.
 
-```
-graph LR
-    A["Incoming value bytes"] -->
-    B["Check byte budget"] -->
-    C["Evict oldest"] -->
-    D["Store and update weight"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace the capacity-5 cache and the 9-byte arrival by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
 
-Budget 5, a=2,b=3; access a, insert c=3 → evict b.
+## Run the lab
 
-## 3. Hands-on lab
-
-Cache(capacity), get(key)→bytes or None, put(key,value:bytes)→bool; oversized value rejected without modifying cache.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 80-weighted-lru --exercise
-python scripts/check.py 80-weighted-lru
-```
-
-## 4. Ablation and research assignment
-
-Replay a skewed access trace under entry-count LRU and byte-budget LRU; report byte hit rate and eviction count.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://docs.python.org/3/library/collections.html#collections.OrderedDict
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A cache bounded by entry count can exceed memory when entries vary in size. Weighted LRU tracks total byte cost and evicts least recently used items until the new one fits. An oversized object should be rejected without evicting useful entries; actual memory includes metadata and pinned references.
-
-### Predict before revealing the answer
-
-**Question:** Capacity10, a,b,c each3 bytes, insert x size9. What evicted? What if x size11?
-
-<details><summary>Worked answer</summary>
-
-All three must be evicted for x9. x11 cannot fit even alone; reject without mutation. Admission policy may avoid x9 if expected value low. A hit and each eviction amortized O(1) with hash+ordered list.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-class Cache:
-    def __init__(self,capacity):
-        from collections import OrderedDict
-        if type(capacity) is not int or capacity<1:raise ValueError("invalid capacity")
-        self.capacity=capacity;self.size=0;self.data=OrderedDict()
-    def get(self,key):
-        if key not in self.data:return None
-        self.data.move_to_end(key);return self.data[key]
-    def put(self,key,value):
-        if type(value) is not bytes:raise ValueError("bytes required")
-        if len(value)>self.capacity:return False
-        if key in self.data:self.size-=len(self.data.pop(key))
-        while self.size+len(value)>self.capacity:
-            _,old=self.data.popitem(last=False);self.size-=len(old)
-        self.data[key]=value;self.size+=len(value);return True
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `Cache` in [exercise.py](exercise.py): a byte budget, recency on read, subtract-on-replace, and refuse oversized values without mutating the cache.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 80-weighted-lru
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 80-weighted-lru --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: replay the Section 6 trace under count LRU and byte LRU; add a size-aware admission rule and report hits, byte-hits, evictions, and peak bytes. The reference design is in the textbook, §12, Q4.
 
-Replay mixed-size Zipf, scans and repeated large objects; compare count LRU, byte LRU and size-aware admission at equal byte caps. Measure object/byte hit rates, saved work and churn. Test replacement size, oversize, zero size and pinned entries; distinguish payload and actual memory.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
