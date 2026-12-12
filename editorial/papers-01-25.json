@@ -2,188 +2,461 @@
   {
     "id": "01",
     "lesson": "54-online-attention",
-    "concept": "Attention is a weighted sum whose weights come from query-key similarity. The original Transformer replaces recurrence with attention and feed-forward layers, while adding position information, residual connections and normalization. Multi-head attention learns separate projections; scaling by sqrt(d_k) mitigates growing dot-product variance under simplifying assumptions.|Attention 是由 Query-Key 相似度决定权重的加权和。原 Transformer 用注意力及前馈层替代循环结构，并加入位置信息、残差与归一化。多头学习不同投影；除 sqrt(d_k) 在简化假设下降低点积方差随维度增长的问题。",
-    "question": "For q=[1,0], k1=[1,0], k2=[0,1], values 2 and 4, derive one head output with d_k=2.|q=[1,0]、k1=[1,0]、k2=[0,1]，Value 为2和4，d_k=2，推导输出。",
-    "answer": "Scores are 1/sqrt(2) and 0; weights approximately .670 and .330; output≈2.660. With a causal mask excluding k2, its weight becomes zero and output=2. Mask before normalization, not after. A position-free unmasked attention layer is permutation equivariant, so order information needs a separate mechanism.|分数 1/sqrt(2) 与0，权重约 .670/.330，输出约2.660。因果 Mask 排除 k2 时权重0、输出2。先 Mask 再归一。无位置、无 Mask 注意力层具置换等变性，顺序需额外机制。",
-    "experiment": "Implement dense attention and stable tiled recurrence on fixed Q,K,V; test causal masking, all-masked policy and permutation equivariance. Compare exact outputs within dtype tolerances, count score elements N² and do not infer GPU speed from Python. Original encoder-decoder translation training requires original data and hyperparameters.|固定 QKV 实现全量及稳定分块递推，测试因果 Mask、全 Mask 策略、置换等变性。按 dtype 容差比输出，统计 N² 分数元素，不从 Python 推 GPU 速度。原编码器解码器翻译训练需原数据和超参。"
+    "concept": [
+      "Attention is a weighted sum whose weights come from query-key similarity. The original Transformer replaces recurrence with attention and feed-forward layers, while adding position information, residual connections and normalization. Multi-head attention learns separate projections; scaling by sqrt(d_k) mitigates growing dot-product variance under simplifying assumptions.",
+      "Attention 是由 Query-Key 相似度决定权重的加权和。原 Transformer 用注意力及前馈层替代循环结构，并加入位置信息、残差与归一化。多头学习不同投影；除 sqrt(d_k) 在简化假设下降低点积方差随维度增长的问题。"
+    ],
+    "question": [
+      "For q=[1,0], k1=[1,0], k2=[0,1], values 2 and 4, derive one head output with d_k=2.",
+      "q=[1,0]、k1=[1,0]、k2=[0,1]，Value 为2和4，d_k=2，推导输出。"
+    ],
+    "answer": [
+      "Scores are 1/sqrt(2) and 0; weights approximately .670 and .330; output≈2.660. With a causal mask excluding k2, its weight becomes zero and output=2. Mask before normalization, not after. A position-free unmasked attention layer is permutation equivariant, so order information needs a separate mechanism.",
+      "分数 1/sqrt(2) 与0，权重约 .670/.330，输出约2.660。因果 Mask 排除 k2 时权重0、输出2。先 Mask 再归一。无位置、无 Mask 注意力层具置换等变性，顺序需额外机制。"
+    ],
+    "experiment": [
+      "Implement dense attention and stable tiled recurrence on fixed Q,K,V; test causal masking, all-masked policy and permutation equivariance. Compare exact outputs within dtype tolerances, count score elements N² and do not infer GPU speed from Python. Original encoder-decoder translation training requires original data and hyperparameters.",
+      "固定 QKV 实现全量及稳定分块递推，测试因果 Mask、全 Mask 策略、置换等变性。按 dtype 容差比输出，统计 N² 分数元素，不从 Python 推 GPU 速度。原编码器解码器翻译训练需原数据和超参。"
+    ]
   },
   {
     "id": "02",
     "lesson": "04-llm-foundations",
-    "concept": "GPT-3 studies task adaptation through text instructions and demonstrations without updating weights at inference. Few-shot examples supply a task format and mapping; they do not create a persistent new parameter state. Scale, prompt format and task distribution interact, so in-context learning is not guaranteed to outperform zero-shot.|GPT-3 研究推理时不更新权重、利用文字指令和示例适配任务。Few-shot 提供任务格式及映射，并非持久参数更新。规模、Prompt 格式和任务分布相互影响，不保证优于零样本。",
-    "question": "A classifier has labels X,Y. Demonstrations map red→X, blue→Y; query red. What changes if demonstrations reverse both labels?|分类标签 X/Y，示例 red→X、blue→Y，查询 red。若示例两标签交换，会怎样？",
-    "answer": "The intended task label changes to Y; success is following the supplied mapping, not recalling color meaning. A model may ignore demonstrations, which must be measured. Order and class balance are confounders; identical examples with permuted order isolate order sensitivity.|预期标签变 Y；成功取决于遵循当前映射而非记住颜色含义。模型可能忽略示例，需实测。顺序与类别平衡是混杂因素；同示例打乱顺序隔离顺序敏感性。",
-    "experiment": "Use disjoint demonstrations and evaluation items; compare 0/1/4-shot at fixed model, answer parser and task set. Report accuracy, token count and order variance, and audit near duplicates. The offline lab explores token contracts, not GPT-3 scaling.|示例与评估题分离，固定模型、解析器、任务集比较0/1/4-shot。报准确、Token、顺序方差，检查近重复。离线课只探 Token 契约，非 GPT-3 规模复现。"
+    "concept": [
+      "GPT-3 studies task adaptation through text instructions and demonstrations without updating weights at inference. Few-shot examples supply a task format and mapping; they do not create a persistent new parameter state. Scale, prompt format and task distribution interact, so in-context learning is not guaranteed to outperform zero-shot.",
+      "GPT-3 研究推理时不更新权重、利用文字指令和示例适配任务。Few-shot 提供任务格式及映射，并非持久参数更新。规模、Prompt 格式和任务分布相互影响，不保证优于零样本。"
+    ],
+    "question": [
+      "A classifier has labels X,Y. Demonstrations map red→X, blue→Y; query red. What changes if demonstrations reverse both labels?",
+      "分类标签 X/Y，示例 red→X、blue→Y，查询 red。若示例两标签交换，会怎样？"
+    ],
+    "answer": [
+      "The intended task label changes to Y; success is following the supplied mapping, not recalling color meaning. A model may ignore demonstrations, which must be measured. Order and class balance are confounders; identical examples with permuted order isolate order sensitivity.",
+      "预期标签变 Y；成功取决于遵循当前映射而非记住颜色含义。模型可能忽略示例，需实测。顺序与类别平衡是混杂因素；同示例打乱顺序隔离顺序敏感性。"
+    ],
+    "experiment": [
+      "Use disjoint demonstrations and evaluation items; compare 0/1/4-shot at fixed model, answer parser and task set. Report accuracy, token count and order variance, and audit near duplicates. The offline lab explores token contracts, not GPT-3 scaling.",
+      "示例与评估题分离，固定模型、解析器、任务集比较0/1/4-shot。报准确、Token、顺序方差，检查近重复。离线课只探 Token 契约，非 GPT-3 规模复现。"
+    ]
   },
   {
     "id": "03",
     "lesson": "49-ppo-objective",
-    "concept": "InstructGPT combines supervised demonstrations, a learned reward model from human rankings, and policy optimization with a reference penalty. Human comparison labels are observations of preferences, not universal truth. Reward-model optimization can exploit prediction errors, which is why independent human evaluation remains necessary.|InstructGPT 结合监督示范、人类排序训练奖励模型及带参考惩罚的策略优化。人类比较是偏好观察，并非普遍真理。策略可能利用奖励预测误差，仍需独立人评。",
-    "question": "Two answers receive scores 2 and 0 in a Bradley-Terry comparison. What preference probability does sigmoid(score difference) give? Does this measure absolute quality?|两答案评分2和0，Bradley-Terry 比较的 sigmoid 分差概率？是否绝对质量？",
-    "answer": "sigmoid(2)≈.881. Adding 10 to both scores leaves the preference probability unchanged. A relative ranking cannot determine absolute reward without additional conventions. Higher predicted reward need not imply higher true task success.|sigmoid(2)≈.881。两分均加10概率不变。相对排名无额外约定不能确定绝对奖励。预测高奖不一定任务更成功。",
-    "experiment": "Construct synthetic pairwise preferences with known latent utility, fit a small logistic ranking model, then compare a policy under reference KL constraints on held-out utility. For full reproduction collect original-like demonstrations, rankings, checkpoints and independent evaluators; no live training is included.|合成已知潜在效用的偏好对，拟合小 logistic 排序，再以参考 KL 约束比较策略在留出真实效用上表现。完整复现需类似示范/排序、checkpoint 和独立评价器；未做真实训练。"
+    "concept": [
+      "InstructGPT combines supervised demonstrations, a learned reward model from human rankings, and policy optimization with a reference penalty. Human comparison labels are observations of preferences, not universal truth. Reward-model optimization can exploit prediction errors, which is why independent human evaluation remains necessary.",
+      "InstructGPT 结合监督示范、人类排序训练奖励模型及带参考惩罚的策略优化。人类比较是偏好观察，并非普遍真理。策略可能利用奖励预测误差，仍需独立人评。"
+    ],
+    "question": [
+      "Two answers receive scores 2 and 0 in a Bradley-Terry comparison. What preference probability does sigmoid(score difference) give? Does this measure absolute quality?",
+      "两答案评分2和0，Bradley-Terry 比较的 sigmoid 分差概率？是否绝对质量？"
+    ],
+    "answer": [
+      "sigmoid(2)≈.881. Adding 10 to both scores leaves the preference probability unchanged. A relative ranking cannot determine absolute reward without additional conventions. Higher predicted reward need not imply higher true task success.",
+      "sigmoid(2)≈.881。两分均加10概率不变。相对排名无额外约定不能确定绝对奖励。预测高奖不一定任务更成功。"
+    ],
+    "experiment": [
+      "Construct synthetic pairwise preferences with known latent utility, fit a small logistic ranking model, then compare a policy under reference KL constraints on held-out utility. For full reproduction collect original-like demonstrations, rankings, checkpoints and independent evaluators; no live training is included.",
+      "合成已知潜在效用的偏好对，拟合小 logistic 排序，再以参考 KL 约束比较策略在留出真实效用上表现。完整复现需类似示范/排序、checkpoint 和独立评价器；未做真实训练。"
+    ]
   },
   {
     "id": "04",
     "lesson": "75-self-consistency",
-    "concept": "Chain-of-thought prompting provides demonstrations containing intermediate steps before final answers. Such examples can help some multi-step tasks, but text is not evidence that the model follows a faithful internal algorithm. The paper compares prompts; it does not establish that more words always improve accuracy.|CoT Prompt 提供包含中间步骤再到答案的示例，可能帮助多步任务，但文字不证明内部算法忠实。原论文比较提示方式，并不证明字越多越准确。",
-    "question": "A task needs two necessary independent operations with correctness .9 each. What is their joint correctness? Is a fluent explanation sufficient evidence?|任务需两项独立必要操作，各正确率.9，联合正确率？流畅解释足够作证据吗？",
-    "answer": ".81 under independence. An answer with correct final arithmetic but an incorrect intermediate assumption is not a verified derivation. Real model errors may correlate; the toy product is not a measured CoT gain.|独立假设下 .81。终算对而中间假设错不算验证过的推导。真实错误可能相关；玩具乘积非 CoT 实测增益。",
-    "experiment": "Compare direct-answer and worked-example prompts with same model and test set; account for generation length and total budget. Verify final answers independently; for intermediate claims use externally checkable artifacts rather than asking for private model reasoning.|同模型同测试集比较直接回答与带解题示例提示，计生成长度和总预算。独立验证最终答案，中间事实用外部可检查产物而非要求私有思维链。"
+    "concept": [
+      "Chain-of-thought prompting provides demonstrations containing intermediate steps before final answers. Such examples can help some multi-step tasks, but text is not evidence that the model follows a faithful internal algorithm. The paper compares prompts; it does not establish that more words always improve accuracy.",
+      "CoT Prompt 提供包含中间步骤再到答案的示例，可能帮助多步任务，但文字不证明内部算法忠实。原论文比较提示方式，并不证明字越多越准确。"
+    ],
+    "question": [
+      "A task needs two necessary independent operations with correctness .9 each. What is their joint correctness? Is a fluent explanation sufficient evidence?",
+      "任务需两项独立必要操作，各正确率.9，联合正确率？流畅解释足够作证据吗？"
+    ],
+    "answer": [
+      ".81 under independence. An answer with correct final arithmetic but an incorrect intermediate assumption is not a verified derivation. Real model errors may correlate; the toy product is not a measured CoT gain.",
+      "独立假设下 .81。终算对而中间假设错不算验证过的推导。真实错误可能相关；玩具乘积非 CoT 实测增益。"
+    ],
+    "experiment": [
+      "Compare direct-answer and worked-example prompts with same model and test set; account for generation length and total budget. Verify final answers independently; for intermediate claims use externally checkable artifacts rather than asking for private model reasoning.",
+      "同模型同测试集比较直接回答与带解题示例提示，计生成长度和总预算。独立验证最终答案，中间事实用外部可检查产物而非要求私有思维链。"
+    ]
   },
   {
     "id": "05",
     "lesson": "75-self-consistency",
-    "concept": "Self-consistency samples multiple reasoning paths and aggregates final answers instead of relying on a single greedy path. The key assumption is that correct answers are sufficiently concentrated while errors diversify. Agreement can also amplify a shared misconception, so answer parsing and dependence matter.|Self-consistency 多次采样推理路径、聚合最终答案，不只用单贪心路径。假设正确答案相对集中、错误分散；共享误解也可被一致性放大，解析及相关性重要。",
-    "question": "Three independent binary answers have correctness p=.7. Calculate majority success and compare to one sample.|三个独立二元回答正确率 p=.7，算多数成功率并与单样本比较。",
-    "answer": "3p²(1−p)+p³=.784. If all three share exactly the same error, success stays .7. With multiple wrong answer categories, binary majority is not identical to plurality voting.|3p²(1−p)+p³=.784。若三次错误完全共享，成功仍 .7。多种错误标签下二元多数与相对多数不同。",
-    "experiment": "Use a fixed completion pool and vary aggregation; normalize equivalent answers, record abstention/ties and correlated error. Compare majority, first sample and oracle under equal generated tokens. Freeze evaluation prompts.|固定回答池改变聚合，规范等价答案，记录拒答、平局、相关错误。等生成 Token 比多数、首选、Oracle，冻结评估 Prompt。"
+    "concept": [
+      "Self-consistency samples multiple reasoning paths and aggregates final answers instead of relying on a single greedy path. The key assumption is that correct answers are sufficiently concentrated while errors diversify. Agreement can also amplify a shared misconception, so answer parsing and dependence matter.",
+      "Self-consistency 多次采样推理路径、聚合最终答案，不只用单贪心路径。假设正确答案相对集中、错误分散；共享误解也可被一致性放大，解析及相关性重要。"
+    ],
+    "question": [
+      "Three independent binary answers have correctness p=.7. Calculate majority success and compare to one sample.",
+      "三个独立二元回答正确率 p=.7，算多数成功率并与单样本比较。"
+    ],
+    "answer": [
+      "3p²(1−p)+p³=.784. If all three share exactly the same error, success stays .7. With multiple wrong answer categories, binary majority is not identical to plurality voting.",
+      "3p²(1−p)+p³=.784。若三次错误完全共享，成功仍 .7。多种错误标签下二元多数与相对多数不同。"
+    ],
+    "experiment": [
+      "Use a fixed completion pool and vary aggregation; normalize equivalent answers, record abstention/ties and correlated error. Compare majority, first sample and oracle under equal generated tokens. Freeze evaluation prompts.",
+      "固定回答池改变聚合，规范等价答案，记录拒答、平局、相关错误。等生成 Token 比多数、首选、Oracle，冻结评估 Prompt。"
+    ]
   },
   {
     "id": "07",
     "lesson": "05-tool-calling",
-    "concept": "Toolformer creates candidate tool-call annotations, executes calls, and retains examples where tool results improve prediction of following tokens. The mechanism is self-supervised data selection for training, not permission enforcement or an inference-time API wrapper alone.|Toolformer 生成候选工具调用标注、执行后保留能改善后续 Token 预测的样例。核心是训练数据自监督筛选，并非权限机制或单纯推理 API 包装。",
-    "question": "Without tool a target token has probability .1, with result .5. How much does its NLL improve?|无工具目标 Token 概率.1，有结果.5，NLL 改善多少？",
-    "answer": "−ln(.1)−(−ln(.5))=ln5≈1.609 nats. Improvement can come from leakage or spurious hints, so data filtering cannot replace authorization and held-out validation. The original filter scores a suffix, not just one token.|改善 ln5≈1.609 nat。泄漏或伪线索也可能提高概率，数据筛选不能替代授权与留出验证。原筛选计算后续序列，而非仅一个 Token。",
-    "experiment": "Construct a harmless calculator or catalog corpus; record candidate calls, compare suffix NLL without/with call and result, freeze thresholds on dev. Count invalid calls and utility on holdout. Train only if appropriate model access exists; local dispatcher is a component not the training method.|构造无害计算器/库存语料，记录候选调用，比较无/有调用及结果的后缀 NLL，Dev 冻阈值。留出测非法调用和效用。需模型才训练，本地分发器只是组件。"
+    "concept": [
+      "Toolformer creates candidate tool-call annotations, executes calls, and retains examples where tool results improve prediction of following tokens. The mechanism is self-supervised data selection for training, not permission enforcement or an inference-time API wrapper alone.",
+      "Toolformer 生成候选工具调用标注、执行后保留能改善后续 Token 预测的样例。核心是训练数据自监督筛选，并非权限机制或单纯推理 API 包装。"
+    ],
+    "question": [
+      "Without tool a target token has probability .1, with result .5. How much does its NLL improve?",
+      "无工具目标 Token 概率.1，有结果.5，NLL 改善多少？"
+    ],
+    "answer": [
+      "−ln(.1)−(−ln(.5))=ln5≈1.609 nats. Improvement can come from leakage or spurious hints, so data filtering cannot replace authorization and held-out validation. The original filter scores a suffix, not just one token.",
+      "改善 ln5≈1.609 nat。泄漏或伪线索也可能提高概率，数据筛选不能替代授权与留出验证。原筛选计算后续序列，而非仅一个 Token。"
+    ],
+    "experiment": [
+      "Construct a harmless calculator or catalog corpus; record candidate calls, compare suffix NLL without/with call and result, freeze thresholds on dev. Count invalid calls and utility on holdout. Train only if appropriate model access exists; local dispatcher is a component not the training method.",
+      "构造无害计算器/库存语料，记录候选调用，比较无/有调用及结果的后缀 NLL，Dev 冻阈值。留出测非法调用和效用。需模型才训练，本地分发器只是组件。"
+    ]
   },
   {
     "id": "08",
     "lesson": "10-memory",
-    "concept": "Reflexion uses feedback from prior attempts to construct verbal reflections stored as episodic memory, then conditions later attempts on them without gradient updates. It differs from updating model weights, and its benefit depends on informative feedback, retrieval and task repetition.|Reflexion 利用前次尝试反馈构建文字反思，存为情景记忆以条件化下一次尝试，不更新梯度。不同于模型权重更新，依赖有效反馈、检索及任务重复性。",
-    "question": "A first attempt fails because a form requires a date. Feedback says missing date; later task has no date field. Should memory always force filling it?|首次表单缺日期失败；反馈说缺日期；后续任务无日期字段。是否应永远填日期？",
-    "answer": "No. Store task scope, source and observed failure. A reflection is a hypothesis about future actions, not an authoritative rule; filter by task and schema. Negative transfer is a failure even if the reflection helped the initial task.|不应。保存任务范围、来源及观察失败。反思是假设非权威规则，按任务和 Schema 过滤。即使原题受益，负迁移仍是失败。",
-    "experiment": "Freeze task families and same retry budget; compare no memory, exact failure feedback and synthesized reflection. Separate repeated-task improvement from transfer to unseen tasks; include stale and incorrect feedback. Report state success and added tokens.|冻结任务族和相同重试预算，比无记忆、原失败反馈、合成反思。区分重复题改善与未见题迁移，加入陈旧/错误反馈，报终态成功与额外 Token。"
+    "concept": [
+      "Reflexion uses feedback from prior attempts to construct verbal reflections stored as episodic memory, then conditions later attempts on them without gradient updates. It differs from updating model weights, and its benefit depends on informative feedback, retrieval and task repetition.",
+      "Reflexion 利用前次尝试反馈构建文字反思，存为情景记忆以条件化下一次尝试，不更新梯度。不同于模型权重更新，依赖有效反馈、检索及任务重复性。"
+    ],
+    "question": [
+      "A first attempt fails because a form requires a date. Feedback says missing date; later task has no date field. Should memory always force filling it?",
+      "首次表单缺日期失败；反馈说缺日期；后续任务无日期字段。是否应永远填日期？"
+    ],
+    "answer": [
+      "No. Store task scope, source and observed failure. A reflection is a hypothesis about future actions, not an authoritative rule; filter by task and schema. Negative transfer is a failure even if the reflection helped the initial task.",
+      "不应。保存任务范围、来源及观察失败。反思是假设非权威规则，按任务和 Schema 过滤。即使原题受益，负迁移仍是失败。"
+    ],
+    "experiment": [
+      "Freeze task families and same retry budget; compare no memory, exact failure feedback and synthesized reflection. Separate repeated-task improvement from transfer to unseen tasks; include stale and incorrect feedback. Report state success and added tokens.",
+      "冻结任务族和相同重试预算，比无记忆、原失败反馈、合成反思。区分重复题改善与未见题迁移，加入陈旧/错误反馈，报终态成功与额外 Token。"
+    ]
   },
   {
     "id": "09",
     "lesson": "35-release-gates",
-    "concept": "Self-Refine alternates initial generation, feedback and revision using a model. Unlike a guaranteed optimization procedure, the feedback may be wrong and a new revision can regress. A stopping criterion and independent evaluator are essential in real applications.|Self-Refine 交替初生成、反馈和修订。不同于有保证的优化，反馈可能错、修订可能退步；真实应用需停止准则及独立评价。",
-    "question": "Version scores by external oracle are [.8,.9,.6]. What does last-only selection yield versus retaining the best verified result?|外部 Oracle 评分 [.8,.9,.6]，仅保最后与保最佳验证结果各得什么？",
-    "answer": "Last-only returns .6; verified best returns .9. If the evaluator is noisy or unavailable, best-so-far selection can overfit its errors. A model praising its own answer is not independent evidence.|仅最后 .6，已验证最佳 .9。评价器有噪声或缺失时保最佳也可能过拟合误差；模型自夸非独立证据。",
-    "experiment": "Compare single generation, fixed revisions and verified early stopping under matched total calls/tokens. Freeze independent checks, count improvements and regressions per round. Include noisy feedback and stopping on no progress.|等调用/Token 比一次生成、固定修订、验证后早停。冻结独立检查，逐轮计改善/退步；加入噪声反馈与无进展停机。"
+    "concept": [
+      "Self-Refine alternates initial generation, feedback and revision using a model. Unlike a guaranteed optimization procedure, the feedback may be wrong and a new revision can regress. A stopping criterion and independent evaluator are essential in real applications.",
+      "Self-Refine 交替初生成、反馈和修订。不同于有保证的优化，反馈可能错、修订可能退步；真实应用需停止准则及独立评价。"
+    ],
+    "question": [
+      "Version scores by external oracle are [.8,.9,.6]. What does last-only selection yield versus retaining the best verified result?",
+      "外部 Oracle 评分 [.8,.9,.6]，仅保最后与保最佳验证结果各得什么？"
+    ],
+    "answer": [
+      "Last-only returns .6; verified best returns .9. If the evaluator is noisy or unavailable, best-so-far selection can overfit its errors. A model praising its own answer is not independent evidence.",
+      "仅最后 .6，已验证最佳 .9。评价器有噪声或缺失时保最佳也可能过拟合误差；模型自夸非独立证据。"
+    ],
+    "experiment": [
+      "Compare single generation, fixed revisions and verified early stopping under matched total calls/tokens. Freeze independent checks, count improvements and regressions per round. Include noisy feedback and stopping on no progress.",
+      "等调用/Token 比一次生成、固定修订、验证后早停。冻结独立检查，逐轮计改善/退步；加入噪声反馈与无进展停机。"
+    ]
   },
   {
     "id": "10",
     "lesson": "77-a-star",
-    "concept": "Tree of Thoughts generalizes sequential solution generation into search over intermediate candidate states, using generation and evaluation to choose promising branches. Search can revisit alternatives instead of committing early; evaluator accuracy and branching budget dominate usefulness.|ToT 将顺序解题推广为中间候选状态搜索，通过生成及评价选择分支。可回看备选而非过早承诺；评价准确及分支预算决定效用。",
-    "question": "A branch A has local score .9 but no valid goal, B has .6 and a valid goal one step away. What happens with width 1 vs 2?|分支 A 局部分 .9 无合法目标；B .6 下一步有合法目标。宽度1与2如何？",
-    "answer": "Width1 may discard B and fail; width2 can preserve it if the budget allows expansion. Scores need not be admissible heuristics, so no general optimality theorem follows from calling it tree search.|宽1可能丢 B 失败，宽2预算允许时可保留。分数未必是可采纳启发式，不能仅因称树搜索就有最优保证。",
-    "experiment": "Build a finite arithmetic puzzle state graph with exact solver; compare greedy, breadth-first and heuristic beam at equal expansions. Then add LLM candidate generation only as separate experiment; record invalid states and evaluator cost.|造有限算术谜题状态图及精确解器，等扩展数比贪心、宽搜与启发式束搜。LLM 候选单独实验，报非法状态和评价成本。"
+    "concept": [
+      "Tree of Thoughts generalizes sequential solution generation into search over intermediate candidate states, using generation and evaluation to choose promising branches. Search can revisit alternatives instead of committing early; evaluator accuracy and branching budget dominate usefulness.",
+      "ToT 将顺序解题推广为中间候选状态搜索，通过生成及评价选择分支。可回看备选而非过早承诺；评价准确及分支预算决定效用。"
+    ],
+    "question": [
+      "A branch A has local score .9 but no valid goal, B has .6 and a valid goal one step away. What happens with width 1 vs 2?",
+      "分支 A 局部分 .9 无合法目标；B .6 下一步有合法目标。宽度1与2如何？"
+    ],
+    "answer": [
+      "Width1 may discard B and fail; width2 can preserve it if the budget allows expansion. Scores need not be admissible heuristics, so no general optimality theorem follows from calling it tree search.",
+      "宽1可能丢 B 失败，宽2预算允许时可保留。分数未必是可采纳启发式，不能仅因称树搜索就有最优保证。"
+    ],
+    "experiment": [
+      "Build a finite arithmetic puzzle state graph with exact solver; compare greedy, breadth-first and heuristic beam at equal expansions. Then add LLM candidate generation only as separate experiment; record invalid states and evaluator cost.",
+      "造有限算术谜题状态图及精确解器，等扩展数比贪心、宽搜与启发式束搜。LLM 候选单独实验，报非法状态和评价成本。"
+    ]
   },
   {
     "id": "11",
     "lesson": "78-mcts",
-    "concept": "Language Agent Tree Search combines model-guided action selection, external feedback, evaluation and search inspired by MCTS. A tree node represents a task history or state, and a backup estimates the value of explored branches. Simulated search must not duplicate real irreversible actions.|LATS 结合模型引导动作、外部反馈、评价与 MCTS 式搜索。节点表示历史或状态，回传估计已探索分支价值。模拟搜索不能重复真实不可逆操作。",
-    "question": "At parent N=100, child A has mean .8,n=90; B mean .6,n=10. Compare UCT = mean+sqrt(2lnN/n).|父 N=100，A均值.8,n90；B .6,n10，比较 UCT=均值+sqrt(2lnN/n)。",
-    "answer": "A≈1.12, B≈1.56, so explore B. This trades exploitation for uncertainty, not proof B is better. Backups must use the correct value perspective; a live tool call needs separate permission and deduplication.|A约1.12，B约1.56，探索 B；是利用/探索取舍非证明 B 更优。回传需正确价值视角，真实工具另需授权与去重。",
-    "experiment": "Use a cloned finite environment with exact optimal branch; compare random, greedy and UCT on matched simulated calls. Measure oracle gap, visits and latency. Only later integrate real model actions with read-only simulations and bounded budget.|克隆有限环境精确最优支，等模拟调用比随机、贪心、UCT，报最优差、访问、延迟。后续才接真实模型动作及只读模拟有界预算。"
+    "concept": [
+      "Language Agent Tree Search combines model-guided action selection, external feedback, evaluation and search inspired by MCTS. A tree node represents a task history or state, and a backup estimates the value of explored branches. Simulated search must not duplicate real irreversible actions.",
+      "LATS 结合模型引导动作、外部反馈、评价与 MCTS 式搜索。节点表示历史或状态，回传估计已探索分支价值。模拟搜索不能重复真实不可逆操作。"
+    ],
+    "question": [
+      "At parent N=100, child A has mean .8,n=90; B mean .6,n=10. Compare UCT = mean+sqrt(2lnN/n).",
+      "父 N=100，A均值.8,n90；B .6,n10，比较 UCT=均值+sqrt(2lnN/n)。"
+    ],
+    "answer": [
+      "A≈1.12, B≈1.56, so explore B. This trades exploitation for uncertainty, not proof B is better. Backups must use the correct value perspective; a live tool call needs separate permission and deduplication.",
+      "A约1.12，B约1.56，探索 B；是利用/探索取舍非证明 B 更优。回传需正确价值视角，真实工具另需授权与去重。"
+    ],
+    "experiment": [
+      "Use a cloned finite environment with exact optimal branch; compare random, greedy and UCT on matched simulated calls. Measure oracle gap, visits and latency. Only later integrate real model actions with read-only simulations and bounded budget.",
+      "克隆有限环境精确最优支，等模拟调用比随机、贪心、UCT，报最优差、访问、延迟。后续才接真实模型动作及只读模拟有界预算。"
+    ]
   },
   {
     "id": "12",
     "lesson": "76-best-of-n",
-    "concept": "OPRO uses a language model to propose new candidate solutions from earlier candidates and their scores, treating optimization as an iterative text-conditioned process. The score comes from a separate objective. Candidate feedback can overfit the objective dataset, especially for prompt optimization.|OPRO 让语言模型根据已有候选及分数提出新解，将优化看作文字条件化迭代。评分由独立目标给出。候选反馈会过拟合目标数据，Prompt 优化尤其如此。",
-    "question": "Candidate A scores .95 on dev and .70 on holdout, B .90 and .85. Which should be selected during tuning, and what can be concluded after holdout?|A Dev .95 留出 .70，B .90/.85。调参时选谁？留出后可得何结论？",
-    "answer": "Using the predeclared dev rule selects A; holdout reveals poorer generalization in this example. Repeatedly choosing on holdout converts it into dev. Use a fresh final test for a new selection rule.|按预定 Dev 规则选 A；留出显示本例泛化较差。反复用留出选会将其变 Dev；新规则需新最终测试。",
-    "experiment": "Compare random candidate search, heuristic mutation and model proposal under equal objective evaluations. Record candidate provenance, dev trajectory, final frozen test and compute cost. Use a synthetic objective before optimizing live prompts.|等目标评价次数比随机搜索、启发变异、模型提议。记候选来源、Dev 轨迹、冻结最终测试与成本。先用合成目标再优化真实 Prompt。"
+    "concept": [
+      "OPRO uses a language model to propose new candidate solutions from earlier candidates and their scores, treating optimization as an iterative text-conditioned process. The score comes from a separate objective. Candidate feedback can overfit the objective dataset, especially for prompt optimization.",
+      "OPRO 让语言模型根据已有候选及分数提出新解，将优化看作文字条件化迭代。评分由独立目标给出。候选反馈会过拟合目标数据，Prompt 优化尤其如此。"
+    ],
+    "question": [
+      "Candidate A scores .95 on dev and .70 on holdout, B .90 and .85. Which should be selected during tuning, and what can be concluded after holdout?",
+      "A Dev .95 留出 .70，B .90/.85。调参时选谁？留出后可得何结论？"
+    ],
+    "answer": [
+      "Using the predeclared dev rule selects A; holdout reveals poorer generalization in this example. Repeatedly choosing on holdout converts it into dev. Use a fresh final test for a new selection rule.",
+      "按预定 Dev 规则选 A；留出显示本例泛化较差。反复用留出选会将其变 Dev；新规则需新最终测试。"
+    ],
+    "experiment": [
+      "Compare random candidate search, heuristic mutation and model proposal under equal objective evaluations. Record candidate provenance, dev trajectory, final frozen test and compute cost. Use a synthetic objective before optimizing live prompts.",
+      "等目标评价次数比随机搜索、启发变异、模型提议。记候选来源、Dev 轨迹、冻结最终测试与成本。先用合成目标再优化真实 Prompt。"
+    ]
   },
   {
     "id": "13",
     "lesson": "10-memory",
-    "concept": "Generative Agents combines a stream of experiences, retrieval based on recency, relevance and importance, reflection into higher-level memories, and planning. The simulated social environment tests believable behavior, not a guarantee of accurate long-term factual memory or human cognition.|Generative Agents 组合经历流、基于近因/相关/重要度检索、高层反思和规划。模拟社交环境检验行为可信度，非保证长期事实准确或人类认知。",
-    "question": "Two memories have (relevance,recency,importance) A=(.9,.2,.2), B=(.5,.9,.7). Equal weights choose which? What if B belongs to another user?|记忆 A(.9,.2,.2)、B(.5,.9,.7)，等权选谁？若 B 属另一用户？",
-    "answer": "Scores 1.3 and 2.1 choose B only if eligible. Unauthorized B is filtered before scoring, so A wins. Reflection is a derived record and should carry source lineage; a summary may be wrong.|分1.3、2.1，B 仅资格合法才选；B 越权先过滤，A 胜。反思为派生记录，应带血缘，摘要可错。",
-    "experiment": "Generate timestamped event streams with explicit source IDs, compare recency-only, relevance-only and weighted retrieval, and ablate reflection. Measure fact retrieval, stale use, scope failures and behavior separately; real simulation reproduction needs original environment.|生成带来源 ID 的时序事件，比仅近因/相关/加权及反思消融。分测事实检索、陈旧、范围失败与行为；真实模拟需原环境。"
+    "concept": [
+      "Generative Agents combines a stream of experiences, retrieval based on recency, relevance and importance, reflection into higher-level memories, and planning. The simulated social environment tests believable behavior, not a guarantee of accurate long-term factual memory or human cognition.",
+      "Generative Agents 组合经历流、基于近因/相关/重要度检索、高层反思和规划。模拟社交环境检验行为可信度，非保证长期事实准确或人类认知。"
+    ],
+    "question": [
+      "Two memories have (relevance,recency,importance) A=(.9,.2,.2), B=(.5,.9,.7). Equal weights choose which? What if B belongs to another user?",
+      "记忆 A(.9,.2,.2)、B(.5,.9,.7)，等权选谁？若 B 属另一用户？"
+    ],
+    "answer": [
+      "Scores 1.3 and 2.1 choose B only if eligible. Unauthorized B is filtered before scoring, so A wins. Reflection is a derived record and should carry source lineage; a summary may be wrong.",
+      "分1.3、2.1，B 仅资格合法才选；B 越权先过滤，A 胜。反思为派生记录，应带血缘，摘要可错。"
+    ],
+    "experiment": [
+      "Generate timestamped event streams with explicit source IDs, compare recency-only, relevance-only and weighted retrieval, and ablate reflection. Measure fact retrieval, stale use, scope failures and behavior separately; real simulation reproduction needs original environment.",
+      "生成带来源 ID 的时序事件，比仅近因/相关/加权及反思消融。分测事实检索、陈旧、范围失败与行为；真实模拟需原环境。"
+    ]
   },
   {
     "id": "14",
     "lesson": "26-compaction",
-    "concept": "MemGPT draws an analogy between a limited model context and memory hierarchy, allowing explicit memory movement and external archival retrieval. Context is finite working storage; external storage can be larger but is not automatically understood. A memory controller must manage what is retained or evicted.|MemGPT 将有限上下文类比存储层次，显式搬运记忆与外部归档检索。上下文是有限工作存储，外部更大却不会自动被理解；控制器管理保留/驱逐。",
-    "question": "Window 100 units; mandatory 30, reserve 20, history 60. How much must be evicted at minimum? Can approval state be summarized away?|窗口100，必选30、预留20、历史60，最少驱逐多少？审批状态可摘要掉吗？",
-    "answer": "Optional capacity 50, so remove at least 10 from history. Approval state must remain in trusted runtime storage, and the model context must preserve necessary constraints. Lossy compaction can change meaning.|可选50，历史至少移10。审批状态必须保可信运行态，模型上下文保必要约束；有损压缩可能改语义。",
-    "experiment": "Use a sequence of tasks requiring older facts under fixed window. Compare FIFO, pinned critical state plus retrieval, and lossy summaries. Check source IDs, corrections, deletion, total tokens and actual final state. Distinguish memory paging from KV cache.|固定窗口构造需旧事实的任务序列，比 FIFO、固定关键态+检索、有损摘要。测来源、更正、删除、Token、真实终态。区分记忆分页和 KV cache。"
+    "concept": [
+      "MemGPT draws an analogy between a limited model context and memory hierarchy, allowing explicit memory movement and external archival retrieval. Context is finite working storage; external storage can be larger but is not automatically understood. A memory controller must manage what is retained or evicted.",
+      "MemGPT 将有限上下文类比存储层次，显式搬运记忆与外部归档检索。上下文是有限工作存储，外部更大却不会自动被理解；控制器管理保留/驱逐。"
+    ],
+    "question": [
+      "Window 100 units; mandatory 30, reserve 20, history 60. How much must be evicted at minimum? Can approval state be summarized away?",
+      "窗口100，必选30、预留20、历史60，最少驱逐多少？审批状态可摘要掉吗？"
+    ],
+    "answer": [
+      "Optional capacity 50, so remove at least 10 from history. Approval state must remain in trusted runtime storage, and the model context must preserve necessary constraints. Lossy compaction can change meaning.",
+      "可选50，历史至少移10。审批状态必须保可信运行态，模型上下文保必要约束；有损压缩可能改语义。"
+    ],
+    "experiment": [
+      "Use a sequence of tasks requiring older facts under fixed window. Compare FIFO, pinned critical state plus retrieval, and lossy summaries. Check source IDs, corrections, deletion, total tokens and actual final state. Distinguish memory paging from KV cache.",
+      "固定窗口构造需旧事实的任务序列，比 FIFO、固定关键态+检索、有损摘要。测来源、更正、删除、Token、真实终态。区分记忆分页和 KV cache。"
+    ]
   },
   {
     "id": "15",
     "lesson": "08-context-engineering",
-    "concept": "Lost in the Middle studies positional sensitivity when relevant evidence appears in long contexts. A model advertised as supporting long sequences does not necessarily use every position equally well. Length and evidence position must be controlled independently.|Lost in the Middle 研究长上下文中相关证据位置敏感性。支持长序列不等于同等利用各位置；长度与证据位置应独立控制。",
-    "question": "Same 20 passages, one relevant: move it from first to tenth to last. Which variable is changed? Why not compare 5 vs 20 passages at the same time?|同20段唯一相关，从首移第10再到尾。改变什么？为何不同时比5与20段？",
-    "answer": "Position changes while content and length remain fixed. Changing count confounds location with distractor load and budget. A U-shape is empirical, not a universal property of all models.|位置改变，内容与长度固定。改段数混淆位置、干扰量与预算。U形是实证现象，非所有模型普遍性质。",
-    "experiment": "Use fixed question/document sets, rotate relevant spans with controlled token positions, sweep context length separately, randomize distractor order and report paired accuracy with uncertainty. Include a no-evidence control to detect guessing.|固定题文档，旋转证据至受控 Token 位置，独立扫长度，随机干扰顺序，报配对准确与不确定性。加无证据控制识别猜测。"
+    "concept": [
+      "Lost in the Middle studies positional sensitivity when relevant evidence appears in long contexts. A model advertised as supporting long sequences does not necessarily use every position equally well. Length and evidence position must be controlled independently.",
+      "Lost in the Middle 研究长上下文中相关证据位置敏感性。支持长序列不等于同等利用各位置；长度与证据位置应独立控制。"
+    ],
+    "question": [
+      "Same 20 passages, one relevant: move it from first to tenth to last. Which variable is changed? Why not compare 5 vs 20 passages at the same time?",
+      "同20段唯一相关，从首移第10再到尾。改变什么？为何不同时比5与20段？"
+    ],
+    "answer": [
+      "Position changes while content and length remain fixed. Changing count confounds location with distractor load and budget. A U-shape is empirical, not a universal property of all models.",
+      "位置改变，内容与长度固定。改段数混淆位置、干扰量与预算。U形是实证现象，非所有模型普遍性质。"
+    ],
+    "experiment": [
+      "Use fixed question/document sets, rotate relevant spans with controlled token positions, sweep context length separately, randomize distractor order and report paired accuracy with uncertainty. Include a no-evidence control to detect guessing.",
+      "固定题文档，旋转证据至受控 Token 位置，独立扫长度，随机干扰顺序，报配对准确与不确定性。加无证据控制识别猜测。"
+    ]
   },
   {
     "id": "17",
     "lesson": "68-cosine-geometry",
-    "concept": "DPR trains separate question and passage encoders using a contrastive retrieval objective: score by dot product, increase positive score relative to negatives. Retrieval training needs relevant passage supervision; in-batch negatives are efficient but may include false negatives.|DPR 分别训练问句和段落编码器，以点积评分、对比目标提升正样本相对负样本分。需相关段落监督，批内负样本高效却可能假负。",
-    "question": "Positive score 2, negatives 1 and 0. Compute softmax probability and NLL of positive.|正分2、负分1和0，算正样本 Softmax 概率及 NLL。",
-    "answer": "p=e²/(e²+e+1)≈.6652; NLL≈.4076. Raising all scores equally changes neither. A false negative penalizes a genuinely relevant item; more negatives are not always beneficial.|p约.6652、NLL约.4076；全分同加不变。假负会惩罚真实相关项，负样本越多未必越好。",
-    "experiment": "Freeze qrels and test split, compare lexical, dense exact and ANN retrieval. For training compare random vs hard negatives with matched training data and steps; audit false negatives. Report task relevance recall and ANN neighbor recall separately.|冻结 qrels/测试集，比词法、精确稠密、ANN。训练等数据步数比随机/困难负样本，审计假负；任务相关召回和 ANN 邻居召回分报。"
+    "concept": [
+      "DPR trains separate question and passage encoders using a contrastive retrieval objective: score by dot product, increase positive score relative to negatives. Retrieval training needs relevant passage supervision; in-batch negatives are efficient but may include false negatives.",
+      "DPR 分别训练问句和段落编码器，以点积评分、对比目标提升正样本相对负样本分。需相关段落监督，批内负样本高效却可能假负。"
+    ],
+    "question": [
+      "Positive score 2, negatives 1 and 0. Compute softmax probability and NLL of positive.",
+      "正分2、负分1和0，算正样本 Softmax 概率及 NLL。"
+    ],
+    "answer": [
+      "p=e²/(e²+e+1)≈.6652; NLL≈.4076. Raising all scores equally changes neither. A false negative penalizes a genuinely relevant item; more negatives are not always beneficial.",
+      "p约.6652、NLL约.4076；全分同加不变。假负会惩罚真实相关项，负样本越多未必越好。"
+    ],
+    "experiment": [
+      "Freeze qrels and test split, compare lexical, dense exact and ANN retrieval. For training compare random vs hard negatives with matched training data and steps; audit false negatives. Report task relevance recall and ANN neighbor recall separately.",
+      "冻结 qrels/测试集，比词法、精确稠密、ANN。训练等数据步数比随机/困难负样本，审计假负；任务相关召回和 ANN 邻居召回分报。"
+    ]
   },
   {
     "id": "18",
     "lesson": "24-retrieval-metrics",
-    "concept": "BEIR collects diverse retrieval datasets to study zero-shot generalization. A model strong on one corpus may fail on another due to domain or relevance definition. Dataset-level metrics and aggregation choices determine the conclusion; never tune on a dataset advertised as held out.|BEIR 汇集不同检索任务研究零样本泛化。某语料强的模型可能因领域/相关定义不同而失败。按数据集指标及聚合方式影响结论，不在宣称留出的数据集调参。",
-    "question": "Dataset A has 100 queries and score .9; B has 10 and .1. Compute macro dataset mean and query-weighted mean.|数据 A 100题分.9，B 10题分.1，算数据集宏均及按题加权均。",
-    "answer": "Macro=.5; weighted=(90+1)/110≈.8273. Both can be valid but answer different questions. Report per-dataset results to expose heterogeneity.|宏均 .5，按题加权91/110约.8273。二者问题不同均可有效，需报告分数据集结果显示异质性。",
-    "experiment": "Run repository SciFact baseline with frozen qrels; add another public dataset only after recording version and split. Compare overlap/BM25, report nDCG@10 and recall, missing judgments and per-query errors. One dataset is not full BEIR reproduction.|跑仓库 SciFact 固定 qrels，增加公开数据前记录版本划分。比词重合/BM25，报 nDCG@10、召回、缺标注与逐题错误；单数据集非完整 BEIR。"
+    "concept": [
+      "BEIR collects diverse retrieval datasets to study zero-shot generalization. A model strong on one corpus may fail on another due to domain or relevance definition. Dataset-level metrics and aggregation choices determine the conclusion; never tune on a dataset advertised as held out.",
+      "BEIR 汇集不同检索任务研究零样本泛化。某语料强的模型可能因领域/相关定义不同而失败。按数据集指标及聚合方式影响结论，不在宣称留出的数据集调参。"
+    ],
+    "question": [
+      "Dataset A has 100 queries and score .9; B has 10 and .1. Compute macro dataset mean and query-weighted mean.",
+      "数据 A 100题分.9，B 10题分.1，算数据集宏均及按题加权均。"
+    ],
+    "answer": [
+      "Macro=.5; weighted=(90+1)/110≈.8273. Both can be valid but answer different questions. Report per-dataset results to expose heterogeneity.",
+      "宏均 .5，按题加权91/110约.8273。二者问题不同均可有效，需报告分数据集结果显示异质性。"
+    ],
+    "experiment": [
+      "Run repository SciFact baseline with frozen qrels; add another public dataset only after recording version and split. Compare overlap/BM25, report nDCG@10 and recall, missing judgments and per-query errors. One dataset is not full BEIR reproduction.",
+      "跑仓库 SciFact 固定 qrels，增加公开数据前记录版本划分。比词重合/BM25，报 nDCG@10、召回、缺标注与逐题错误；单数据集非完整 BEIR。"
+    ]
   },
   {
     "id": "19",
     "lesson": "63-maxsim",
-    "concept": "ColBERT uses token-level representations and late interaction: each query token finds its highest similarity among document tokens, then sums those maxima. This preserves more fine-grained matching than one vector per document but increases index size and scoring cost.|ColBERT 用 Token 级表示与后交互，每个查询 Token 在文档 Token 中取最高相似度再求和。较单文档向量保细粒度匹配，却增索引和评分成本。",
-    "question": "Similarity matrix for two query tokens and three doc tokens is [[.8,.2,.1],[.1,.7,.4]]. Compute MaxSim. What if one token is duplicated?|两查询 Token 与三文档 Token 相似矩阵 [[.8,.2,.1],[.1,.7,.4]]，MaxSim？重复一文档 Token 呢？",
-    "answer": ".8+.7=1.5. Duplicating a document token does not change maxima; duplicating a query token may change the sum. The score is asymmetric and not a metric distance.|.8+.7=1.5。重复文档 Token 不改最大值；重复查询 Token 可改和。评分不对称，非度量距离。",
-    "experiment": "Implement exact token scoring; compare pooled-vector ranking and MaxSim on labeled synthetic examples and real qrels separately. Mask padding and special tokens consistently. Count vector storage and score operations; no latency claim without measuring an index.|实现精确 Token 评分，比池化向量与 MaxSim 在人工样例和真实 qrels 上表现。统一 Mask padding/特殊 Token，计向量存储及运算；无索引实测不宣称延迟。"
+    "concept": [
+      "ColBERT uses token-level representations and late interaction: each query token finds its highest similarity among document tokens, then sums those maxima. This preserves more fine-grained matching than one vector per document but increases index size and scoring cost.",
+      "ColBERT 用 Token 级表示与后交互，每个查询 Token 在文档 Token 中取最高相似度再求和。较单文档向量保细粒度匹配，却增索引和评分成本。"
+    ],
+    "question": [
+      "Similarity matrix for two query tokens and three doc tokens is [[.8,.2,.1],[.1,.7,.4]]. Compute MaxSim. What if one token is duplicated?",
+      "两查询 Token 与三文档 Token 相似矩阵 [[.8,.2,.1],[.1,.7,.4]]，MaxSim？重复一文档 Token 呢？"
+    ],
+    "answer": [
+      ".8+.7=1.5. Duplicating a document token does not change maxima; duplicating a query token may change the sum. The score is asymmetric and not a metric distance.",
+      ".8+.7=1.5。重复文档 Token 不改最大值；重复查询 Token 可改和。评分不对称，非度量距离。"
+    ],
+    "experiment": [
+      "Implement exact token scoring; compare pooled-vector ranking and MaxSim on labeled synthetic examples and real qrels separately. Mask padding and special tokens consistently. Count vector storage and score operations; no latency claim without measuring an index.",
+      "实现精确 Token 评分，比池化向量与 MaxSim 在人工样例和真实 qrels 上表现。统一 Mask padding/特殊 Token，计向量存储及运算；无索引实测不宣称延迟。"
+    ]
   },
   {
     "id": "20",
     "lesson": "09-rag-retrieval",
-    "concept": "HyDE generates a hypothetical relevant document from the query and embeds that generated text to retrieve actual corpus documents. The hypothetical document is a retrieval representation, not a source of truth. Its errors can still move the query into an incorrect semantic neighborhood.|HyDE 从查询生成假想相关文档、编码后检索真实语料。假想文档是检索表示而非事实来源；错误仍可将查询带入错误语义邻域。",
-    "question": "A query asks about a policy named X, the hypothetical text guesses policy Y. Can Y be cited? What should happen to retrieval?|查询政策 X，假文档猜 Y。能引用 Y 吗？检索该如何？",
-    "answer": "No: cite only actual authorized retrieved source spans. Preserve exact identifiers through lexical or original-query retrieval, and compare fusion rather than trusting the generated guess. The generated document may be discarded after retrieval.|不能，只引用真实授权检索原文。通过词法或原查询检索保精确标识，比较融合不盲信猜测；假文档可检索后丢弃。",
-    "experiment": "Freeze queries and corpus; compare original dense, HyDE and hybrid with matched retrieval k, record added generation tokens, invalid concepts and recall. Use original query for final answer and verify citations. No model call in offline toy.|冻结题和语料，等 k 比原稠密/HyDE/混合，报额外生成 Token、错误概念、召回。最终按原题回答、验引用。离线样例无模型调用。"
+    "concept": [
+      "HyDE generates a hypothetical relevant document from the query and embeds that generated text to retrieve actual corpus documents. The hypothetical document is a retrieval representation, not a source of truth. Its errors can still move the query into an incorrect semantic neighborhood.",
+      "HyDE 从查询生成假想相关文档、编码后检索真实语料。假想文档是检索表示而非事实来源；错误仍可将查询带入错误语义邻域。"
+    ],
+    "question": [
+      "A query asks about a policy named X, the hypothetical text guesses policy Y. Can Y be cited? What should happen to retrieval?",
+      "查询政策 X，假文档猜 Y。能引用 Y 吗？检索该如何？"
+    ],
+    "answer": [
+      "No: cite only actual authorized retrieved source spans. Preserve exact identifiers through lexical or original-query retrieval, and compare fusion rather than trusting the generated guess. The generated document may be discarded after retrieval.",
+      "不能，只引用真实授权检索原文。通过词法或原查询检索保精确标识，比较融合不盲信猜测；假文档可检索后丢弃。"
+    ],
+    "experiment": [
+      "Freeze queries and corpus; compare original dense, HyDE and hybrid with matched retrieval k, record added generation tokens, invalid concepts and recall. Use original query for final answer and verify citations. No model call in offline toy.",
+      "冻结题和语料，等 k 比原稠密/HyDE/混合，报额外生成 Token、错误概念、召回。最终按原题回答、验引用。离线样例无模型调用。"
+    ]
   },
   {
     "id": "21",
     "lesson": "37-grounding",
-    "concept": "Self-RAG trains a model to use special reflection tokens for when to retrieve and to assess relevance, support and usefulness during generation. This is different from an external heuristic that always retrieves, and reflection scores are not automatically calibrated correctness probabilities.|Self-RAG 训练模型用特殊反思 Token 决定何时检索并评价相关性、支持、效用。不同于总检索外部启发式；反思分不自动是校准正确率。",
-    "question": "A question has no required external fact; retrieval adds an unrelated passage. What should a selective system do, and what is the risk of always skipping?|题无需外部事实，检索加入无关段。选择性系统应怎样？总跳过风险？",
-    "answer": "Skip retrieval if a trusted task policy and calibrated decision justify it; always skipping fails fresh/private facts. Relevance is not entailment, so validate each externally sourced claim independently.|可信任务策略及校准决策允许时可跳过；总跳过会失败于新/私有事实。相关非蕴含，外部事实逐条独立验证。",
-    "experiment": "Compare always, never and selective retrieval on a labeled mix; sweep gate threshold on dev, report cost, factual correctness, evidence support, abstention and retrieval rate. Reproduce original special-token training only with correct data/checkpoints.|混合标注题比总/不/选择检索，Dev 扫门槛，报成本、正确、支持、拒答、检索率。原特殊 Token 训练需正确数据/权重。"
+    "concept": [
+      "Self-RAG trains a model to use special reflection tokens for when to retrieve and to assess relevance, support and usefulness during generation. This is different from an external heuristic that always retrieves, and reflection scores are not automatically calibrated correctness probabilities.",
+      "Self-RAG 训练模型用特殊反思 Token 决定何时检索并评价相关性、支持、效用。不同于总检索外部启发式；反思分不自动是校准正确率。"
+    ],
+    "question": [
+      "A question has no required external fact; retrieval adds an unrelated passage. What should a selective system do, and what is the risk of always skipping?",
+      "题无需外部事实，检索加入无关段。选择性系统应怎样？总跳过风险？"
+    ],
+    "answer": [
+      "Skip retrieval if a trusted task policy and calibrated decision justify it; always skipping fails fresh/private facts. Relevance is not entailment, so validate each externally sourced claim independently.",
+      "可信任务策略及校准决策允许时可跳过；总跳过会失败于新/私有事实。相关非蕴含，外部事实逐条独立验证。"
+    ],
+    "experiment": [
+      "Compare always, never and selective retrieval on a labeled mix; sweep gate threshold on dev, report cost, factual correctness, evidence support, abstention and retrieval rate. Reproduce original special-token training only with correct data/checkpoints.",
+      "混合标注题比总/不/选择检索，Dev 扫门槛，报成本、正确、支持、拒答、检索率。原特殊 Token 训练需正确数据/权重。"
+    ]
   },
   {
     "id": "22",
     "lesson": "84-evidence-cover",
-    "concept": "RAPTOR builds a hierarchical retrieval structure by clustering text chunks and recursively summarizing groups. Different abstraction levels can help questions about broad themes versus exact details. Summaries can omit or distort specifics, and tree construction costs extra computation.|RAPTOR 聚类文本块并递归摘要构建层次检索。不同抽象层帮助主题题与精确细节题；摘要可能漏或歪曲细节，建树增加计算。",
-    "question": "Summary says returns allowed, leaves say only unopened items within 30 days. User asks if opened item is eligible. Is summary enough?|摘要说可退，叶子说仅未开封30天内。用户问已开封能否退，摘要足够？",
-    "answer": "No: retrieve the leaf and cite exact restriction. Higher-level summaries can route search but should not erase necessary conditions. Store provenance and invalidate parent summaries when children change.|不够，取叶子并引用精确限制。高层摘要可路由但不能抹必要条件；存血缘，叶变时父摘要失效。",
-    "experiment": "Compare flat chunks, summary-only and multilevel retrieval under equal evidence token budget. Label theme and detail questions separately; measure source coverage and answer support, plus build/update cost. Synthetic hierarchy is not neural summarizer reproduction.|等证据 Token 比平块、仅摘要、多层检索。分别标注主题/细节题，测来源覆盖、回答支持及构建更新成本。合成树非神经摘要复现。"
+    "concept": [
+      "RAPTOR builds a hierarchical retrieval structure by clustering text chunks and recursively summarizing groups. Different abstraction levels can help questions about broad themes versus exact details. Summaries can omit or distort specifics, and tree construction costs extra computation.",
+      "RAPTOR 聚类文本块并递归摘要构建层次检索。不同抽象层帮助主题题与精确细节题；摘要可能漏或歪曲细节，建树增加计算。"
+    ],
+    "question": [
+      "Summary says returns allowed, leaves say only unopened items within 30 days. User asks if opened item is eligible. Is summary enough?",
+      "摘要说可退，叶子说仅未开封30天内。用户问已开封能否退，摘要足够？"
+    ],
+    "answer": [
+      "No: retrieve the leaf and cite exact restriction. Higher-level summaries can route search but should not erase necessary conditions. Store provenance and invalidate parent summaries when children change.",
+      "不够，取叶子并引用精确限制。高层摘要可路由但不能抹必要条件；存血缘，叶变时父摘要失效。"
+    ],
+    "experiment": [
+      "Compare flat chunks, summary-only and multilevel retrieval under equal evidence token budget. Label theme and detail questions separately; measure source coverage and answer support, plus build/update cost. Synthetic hierarchy is not neural summarizer reproduction.",
+      "等证据 Token 比平块、仅摘要、多层检索。分别标注主题/细节题，测来源覆盖、回答支持及构建更新成本。合成树非神经摘要复现。"
+    ]
   },
   {
     "id": "23",
     "lesson": "09-rag-retrieval",
-    "concept": "This survey organizes retrieval-augmented systems and their design dimensions rather than introducing one benchmark-winning algorithm. Use it as a map of retrieval, augmentation and generation choices, then verify specific claims against original papers and versions.|综述梳理检索增强系统及设计维度，并非提出一个赢 Benchmark 的算法。作为检索/增强/生成选型地图，具体论断回原论文版本验证。",
-    "question": "A pipeline changes chunk size, embedding, reranker and model simultaneously, improving answer accuracy. Which component caused improvement?|流水线同时改分块、Embedding、重排和模型，回答准确提高，哪项导致？",
-    "answer": "The joint result alone cannot identify a component. Hold others fixed or use a factorial design and estimate interactions. Report retrieval and generation metrics, costs and held-out settings.|联合结果不能定位组件。固定其余或用析因实验估交互，报告检索/生成指标、成本和留出配置。",
-    "experiment": "Create a small comparison matrix (chunk size × retriever × reranker) with fixed generator and test set; compare oracle evidence separately. Trace each method to primary reference. Survey reading does not count as algorithm replication.|构建分块×检索×重排小矩阵，固定生成器/测试集，另比 Oracle 证据；每方法追一手来源。读综述不算算法复现。"
+    "concept": [
+      "This survey organizes retrieval-augmented systems and their design dimensions rather than introducing one benchmark-winning algorithm. Use it as a map of retrieval, augmentation and generation choices, then verify specific claims against original papers and versions.",
+      "综述梳理检索增强系统及设计维度，并非提出一个赢 Benchmark 的算法。作为检索/增强/生成选型地图，具体论断回原论文版本验证。"
+    ],
+    "question": [
+      "A pipeline changes chunk size, embedding, reranker and model simultaneously, improving answer accuracy. Which component caused improvement?",
+      "流水线同时改分块、Embedding、重排和模型，回答准确提高，哪项导致？"
+    ],
+    "answer": [
+      "The joint result alone cannot identify a component. Hold others fixed or use a factorial design and estimate interactions. Report retrieval and generation metrics, costs and held-out settings.",
+      "联合结果不能定位组件。固定其余或用析因实验估交互，报告检索/生成指标、成本和留出配置。"
+    ],
+    "experiment": [
+      "Create a small comparison matrix (chunk size × retriever × reranker) with fixed generator and test set; compare oracle evidence separately. Trace each method to primary reference. Survey reading does not count as algorithm replication.",
+      "构建分块×检索×重排小矩阵，固定生成器/测试集，另比 Oracle 证据；每方法追一手来源。读综述不算算法复现。"
+    ]
   },
   {
     "id": "24",
     "lesson": "49-ppo-objective",
-    "concept": "PPO reuses collected on-policy rollouts for several optimization epochs with a surrogate involving the new-to-old action probability ratio. The clipped variant removes incentives for certain overly large changes; it is not a hard KL guarantee. Full training also needs rollout, advantage estimation, value fitting and optimizer.|PPO 用收集的旧策略 rollout 多轮优化，替代目标含新旧动作概率比。裁剪去掉某些过大改变的激励，非 KL 硬保证；完整训练还需 rollout、优势估计、价值拟合和优化器。",
-    "question": "For ε=.2, ratio r=1.5, calculate objective min(rA,clip(r)A) for A=2 and A=−2.|ε=.2、r=1.5，A=2/-2 各算 min(rA,clip(r)A)。",
-    "answer": "Positive: min(3,2.4)=2.4. Negative: min(−3,−2.4)=−3. Negative multiplication reverses the comparison; clipping does not symmetrically flatten both tails. Minimization code negates the objective.|正 min(3,2.4)=2.4，负 min(-3,-2.4)=-3。负乘反转比较；裁剪非两尾对称平台。最小化实现取负。",
-    "experiment": "Use the executable PPO objective lab and finite differences away from kinks; compare clipped and unclipped on identical frozen rollouts. Track KL and clip fraction as well as reward, with multiple seeds for actual training. Scalar objective checks do not reproduce MuJoCo results.|运行 PPO 目标课及非折点有限差分，固定 rollout 比裁剪/非裁剪。实际训练多种子并报 KL、裁剪比及回报；标量目标非 MuJoCo 复现。"
+    "concept": [
+      "PPO reuses collected on-policy rollouts for several optimization epochs with a surrogate involving the new-to-old action probability ratio. The clipped variant removes incentives for certain overly large changes; it is not a hard KL guarantee. Full training also needs rollout, advantage estimation, value fitting and optimizer.",
+      "PPO 用收集的旧策略 rollout 多轮优化，替代目标含新旧动作概率比。裁剪去掉某些过大改变的激励，非 KL 硬保证；完整训练还需 rollout、优势估计、价值拟合和优化器。"
+    ],
+    "question": [
+      "For ε=.2, ratio r=1.5, calculate objective min(rA,clip(r)A) for A=2 and A=−2.",
+      "ε=.2、r=1.5，A=2/-2 各算 min(rA,clip(r)A)。"
+    ],
+    "answer": [
+      "Positive: min(3,2.4)=2.4. Negative: min(−3,−2.4)=−3. Negative multiplication reverses the comparison; clipping does not symmetrically flatten both tails. Minimization code negates the objective.",
+      "正 min(3,2.4)=2.4，负 min(-3,-2.4)=-3。负乘反转比较；裁剪非两尾对称平台。最小化实现取负。"
+    ],
+    "experiment": [
+      "Use the executable PPO objective lab and finite differences away from kinks; compare clipped and unclipped on identical frozen rollouts. Track KL and clip fraction as well as reward, with multiple seeds for actual training. Scalar objective checks do not reproduce MuJoCo results.",
+      "运行 PPO 目标课及非折点有限差分，固定 rollout 比裁剪/非裁剪。实际训练多种子并报 KL、裁剪比及回报；标量目标非 MuJoCo 复现。"
+    ]
   },
   {
     "id": "25",
     "lesson": "49-ppo-objective",
-    "concept": "TRPO formulates policy improvement with a trust-region constraint on policy divergence. Practical approximations use a local surrogate, curvature and line search; an empirical mean-KL constraint is not the same as a uniform maximum constraint in a theoretical bound.|TRPO 用策略散度信赖域约束改进策略。实际近似用局部替代目标、曲率及线搜索；经验平均 KL 约束不等于理论界的统一最大约束。",
+    "concept": [
+      "TRPO formulates policy improvement with a trust-region constraint on policy divergence. Practical approximations use a local surrogate, curvature and line search; an empirical mean-KL constraint is not the same as a uniform maximum constraint in a theoretical bound.",
+      "TRPO 用策略散度信赖域约束改进策略。实际近似用局部替代目标、曲率及线搜索；经验平均 KL 约束不等于理论界的统一最大约束。"
+    ],
     "question": [
       "Old Bernoulli p=.5, new p=.9. Compute KL(old||new). Why is ratio clipping not equivalent?",
       "旧 Bernoulli p=.5、新 p=.9，算 KL(old||new)。为何比率裁剪不等价？"
     ],
-    "answer": ".5ln(.5/.9)+.5ln(.5/.1)=.5108 nats. KL covers both actions; a clipped per-sample objective only changes incentives for sampled actions. It cannot enforce this global divergence by itself.|约 .5108 nat。KL 覆盖两动作；单样本裁剪只改采样动作激励，不能独立保证整体散度。",
-    "experiment": "For Bernoulli policies enumerate exact surrogate and KL, compare constrained grid search, gradient updates and clipped surrogate. Measure return and constraint violations; full TRPO requires Fisher-vector products, conjugate gradient and line search under original task settings.|Bernoulli 枚举精确目标和 KL，比受限网格、梯度、裁剪；报回报和违反约束。完整 TRPO 需原任务的 Fisher 向量积、共轭梯度、线搜索。"
+    "answer": [
+      ".5ln(.5/.9)+.5ln(.5/.1)=.5108 nats. KL covers both actions; a clipped per-sample objective only changes incentives for sampled actions. It cannot enforce this global divergence by itself.",
+      "约 .5108 nat。KL 覆盖两动作；单样本裁剪只改采样动作激励，不能独立保证整体散度。"
+    ],
+    "experiment": [
+      "For Bernoulli policies enumerate exact surrogate and KL, compare constrained grid search, gradient updates and clipped surrogate. Measure return and constraint violations; full TRPO requires Fisher-vector products, conjugate gradient and line search under original task settings.",
+      "Bernoulli 枚举精确目标和 KL，比受限网格、梯度、裁剪；报回报和违反约束。完整 TRPO 需原任务的 Fisher 向量积、共轭梯度、线搜索。"
+    ]
   }
 ]

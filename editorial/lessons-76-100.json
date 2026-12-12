@@ -1,177 +1,477 @@
 [
   {
     "id": "76-best-of-n",
-    "concept": "Best-of-N generates several candidates and selects by a verifier. Oracle pass@N measures existence of a correct candidate; a noisy verifier may choose an incorrect one. Increasing N can amplify selection bias, because extreme noise receives high scores. Fix candidates when comparing verifiers.|Best-of-N 生成多个候选按验证器选。Oracle pass@N 衡正确候选存在；噪声验证器可选错。N 增可放大选择偏差，极端噪声高分；比较验证器固定候选。",
-    "question": "Independent candidate success .3, N=4. Oracle success? If verifier always chooses first?|独立候选正确.3,N4，Oracle 成功？验证器总首选？",
-    "answer": "Oracle 1−.7⁴=.7599; first selection=.3. The gap .4599 is not automatically recoverable by a learned verifier. Correlated completions invalidate independent formula.|Oracle=.7599；首选=.3，差.4599非学习验证器自动可回收。相关回答破独立公式。",
-    "extension": "Simulate labels and verifier score=quality+noise; sweep N/noise and compare first/random/best/majority/oracle under equal generation. Report selected accuracy, oracle regret, tokens and scoring overhead; freeze verifier on dev. Audit high-score false positives.|模拟标签与分=质量+噪声，扫 N/噪声，等生成比首/随机/最佳/多数/Oracle。报选择准确、Regret、token 和评分开销；Dev 冻验证器，审计高分错。"
+    "concept": [
+      "Best-of-N generates several candidates and selects by a verifier. Oracle pass@N measures existence of a correct candidate; a noisy verifier may choose an incorrect one. Increasing N can amplify selection bias, because extreme noise receives high scores. Fix candidates when comparing verifiers.",
+      "Best-of-N 生成多个候选按验证器选。Oracle pass@N 衡正确候选存在；噪声验证器可选错。N 增可放大选择偏差，极端噪声高分；比较验证器固定候选。"
+    ],
+    "question": [
+      "Independent candidate success .3, N=4. Oracle success? If verifier always chooses first?",
+      "独立候选正确.3,N4，Oracle 成功？验证器总首选？"
+    ],
+    "answer": [
+      "Oracle 1−.7⁴=.7599; first selection=.3. The gap .4599 is not automatically recoverable by a learned verifier. Correlated completions invalidate independent formula.",
+      "Oracle=.7599；首选=.3，差.4599非学习验证器自动可回收。相关回答破独立公式。"
+    ],
+    "extension": [
+      "Simulate labels and verifier score=quality+noise; sweep N/noise and compare first/random/best/majority/oracle under equal generation. Report selected accuracy, oracle regret, tokens and scoring overhead; freeze verifier on dev. Audit high-score false positives.",
+      "模拟标签与分=质量+噪声，扫 N/噪声，等生成比首/随机/最佳/多数/Oracle。报选择准确、Regret、token 和评分开销；Dev 冻验证器，审计高分错。"
+    ]
   },
   {
     "id": "77-a-star",
-    "concept": "A* searches a graph using priority f=g+h: known path cost plus estimated remaining cost. With nonnegative edges, admissible heuristic never overestimates; inconsistent heuristic may require reopening improved states. Consistency supports simpler closed-set handling. Stale heap entries must be ignored.|A* 按 f=g+h 搜图：已知路成本+估剩。非负边，可采纳 h 不高估；不一致 h 可能需改进重开。一致支持简闭集；忽略陈旧堆项。",
-    "question": "S→A=4,S→B=1,B→A=1,A→G=1. Optimal path? If h(B)=100 and h(A)=0?|S→A4、S→B1、B→A1、A→G1，最优？h(B)=100、h(A)=0？",
-    "answer": "S-B-A-G cost3. An overestimate can pop G via A cost5 first, losing optimality. With h=0, A* becomes Dijkstra. Goal-on-pop optimality relies on appropriate assumptions and reopening when needed.|S-B-A-G 成本3；高估可先弹经 A 的 G 成本5，失最优。h0 为 Dijkstra。弹 Goal 最优依假设及需时重开。",
-    "extension": "Use weighted grids with exact Dijkstra oracle; compare zero, admissible Manhattan and overestimate. Report expansions, heap peak and optimality gap; test unreachable, stale entries and improved path reopening. Reject negative edges for this implementation.|带权格 Dijkstra oracle，比零、可采 Manhattan、高估。报扩展堆峰最优差；测不可达陈旧项改进重开。此实现拒负边。"
+    "concept": [
+      "A* searches a graph using priority f=g+h: known path cost plus estimated remaining cost. With nonnegative edges, admissible heuristic never overestimates; inconsistent heuristic may require reopening improved states. Consistency supports simpler closed-set handling. Stale heap entries must be ignored.",
+      "A* 按 f=g+h 搜图：已知路成本+估剩。非负边，可采纳 h 不高估；不一致 h 可能需改进重开。一致支持简闭集；忽略陈旧堆项。"
+    ],
+    "question": [
+      "S→A=4,S→B=1,B→A=1,A→G=1. Optimal path? If h(B)=100 and h(A)=0?",
+      "S→A4、S→B1、B→A1、A→G1，最优？h(B)=100、h(A)=0？"
+    ],
+    "answer": [
+      "S-B-A-G cost3. An overestimate can pop G via A cost5 first, losing optimality. With h=0, A* becomes Dijkstra. Goal-on-pop optimality relies on appropriate assumptions and reopening when needed.",
+      "S-B-A-G 成本3；高估可先弹经 A 的 G 成本5，失最优。h0 为 Dijkstra。弹 Goal 最优依假设及需时重开。"
+    ],
+    "extension": [
+      "Use weighted grids with exact Dijkstra oracle; compare zero, admissible Manhattan and overestimate. Report expansions, heap peak and optimality gap; test unreachable, stale entries and improved path reopening. Reject negative edges for this implementation.",
+      "带权格 Dijkstra oracle，比零、可采 Manhattan、高估。报扩展堆峰最优差；测不可达陈旧项改进重开。此实现拒负边。"
+    ]
   },
   {
     "id": "78-mcts",
-    "concept": "Monte Carlo tree search estimates action values through repeated selection, expansion, rollout and backup. UCT adds an exploration bonus to empirical reward. Each backup updates the selected path; unvisited children need explicit handling. Stochastic or adversarial environments require appropriate transition and value perspective.|MCTS 反复选择扩展 Rollout 回传估动作值，UCT 经验奖加探索。回传选路径；未访子显式。随机/对抗环境需正确转移和视角。",
-    "question": "Parent N=100, A mean .8,n90, B mean .6,n10. UCT bonus sqrt(2ln100/n), which selected?|父 N100、A均.8,n90、B均.6,n10，UCT bonus sqrt(2ln100/n)，选谁？",
-    "answer": "A≈1.12, B≈1.56, so B. Lower empirical mean can be worth exploring. A deterministic terminal tree needs only one perspective; zero-sum adversarial backup must handle whose turn/value is represented.|A≈1.12、B≈1.56，选 B。低经验均仍值得探索。确定终态树单视角；零和对抗回传要处理轮次/值视角。",
-    "extension": "Create deceptive finite trees with exact optimal terminal branch. Compare random rollout, greedy and UCT at equal simulated calls over seeds. Sweep exploration constant, report reward, oracle gap and visits. Add stochastic terminal rewards and distinguish planning simulation from actual model reasoning.|造欺骗有限树精确最优支，等模拟调用多种子比随机/贪心/UCT，扫探索常数，报奖、差、访问。加随机终奖，规划模拟非真实模型推理。"
+    "concept": [
+      "Monte Carlo tree search estimates action values through repeated selection, expansion, rollout and backup. UCT adds an exploration bonus to empirical reward. Each backup updates the selected path; unvisited children need explicit handling. Stochastic or adversarial environments require appropriate transition and value perspective.",
+      "MCTS 反复选择扩展 Rollout 回传估动作值，UCT 经验奖加探索。回传选路径；未访子显式。随机/对抗环境需正确转移和视角。"
+    ],
+    "question": [
+      "Parent N=100, A mean .8,n90, B mean .6,n10. UCT bonus sqrt(2ln100/n), which selected?",
+      "父 N100、A均.8,n90、B均.6,n10，UCT bonus sqrt(2ln100/n)，选谁？"
+    ],
+    "answer": [
+      "A≈1.12, B≈1.56, so B. Lower empirical mean can be worth exploring. A deterministic terminal tree needs only one perspective; zero-sum adversarial backup must handle whose turn/value is represented.",
+      "A≈1.12、B≈1.56，选 B。低经验均仍值得探索。确定终态树单视角；零和对抗回传要处理轮次/值视角。"
+    ],
+    "extension": [
+      "Create deceptive finite trees with exact optimal terminal branch. Compare random rollout, greedy and UCT at equal simulated calls over seeds. Sweep exploration constant, report reward, oracle gap and visits. Add stochastic terminal rewards and distinguish planning simulation from actual model reasoning.",
+      "造欺骗有限树精确最优支，等模拟调用多种子比随机/贪心/UCT，扫探索常数，报奖、差、访问。加随机终奖，规划模拟非真实模型推理。"
+    ]
   },
   {
     "id": "79-critical-path",
-    "concept": "A DAG task's earliest finish is duration plus maximum predecessor finish. The longest such dependency path is a lower bound on makespan with unlimited resources; finite workers add the work/W lower bound. Scheduling choices and affinities can prevent attaining either bound. Slack is relative to an assumed deadline.|DAG 任务最早完=时长+最大父完，最长依赖路径为无限资源 Makespan 下界；有限 Worker 加 work/W 下界。排序亲和可不可达；Slack 相对假定终点。",
-    "question": "A=4,B=3,C=2 independent; D=5 after A,B. Critical path and total work? Two-worker bound?|A4/B3/C2独立，D5依 A/B。CP、总工作、两 Worker 下界？",
-    "answer": "CP=max(4,3)+5=9, work14, two-worker bound max(9,7)=9. This particular graph can attain9 by starting A/B, then C while D runs. A different order may delay D.|CP9、work14，两 Worker 界9。此图先 A/B、后 C 与 D 并可达9；差顺序延 D。",
-    "extension": "Compute topological earliest finish and reverse latest start/slack; compare FIFO, longest-duration and critical-path-priority finite scheduling. Report makespan/lower-bound ratio, idle time and dependency violations; inject task failure and mark descendants blocked. Test cycles and zero durations.|拓扑最早完、逆最晚起/Slack；比 FIFO/最长/CP 优先有限调度。报实际/下界、空闲、依赖违规；注入失败后代阻塞，测环和0时长。"
+    "concept": [
+      "A DAG task's earliest finish is duration plus maximum predecessor finish. The longest such dependency path is a lower bound on makespan with unlimited resources; finite workers add the work/W lower bound. Scheduling choices and affinities can prevent attaining either bound. Slack is relative to an assumed deadline.",
+      "DAG 任务最早完=时长+最大父完，最长依赖路径为无限资源 Makespan 下界；有限 Worker 加 work/W 下界。排序亲和可不可达；Slack 相对假定终点。"
+    ],
+    "question": [
+      "A=4,B=3,C=2 independent; D=5 after A,B. Critical path and total work? Two-worker bound?",
+      "A4/B3/C2独立，D5依 A/B。CP、总工作、两 Worker 下界？"
+    ],
+    "answer": [
+      "CP=max(4,3)+5=9, work14, two-worker bound max(9,7)=9. This particular graph can attain9 by starting A/B, then C while D runs. A different order may delay D.",
+      "CP9、work14，两 Worker 界9。此图先 A/B、后 C 与 D 并可达9；差顺序延 D。"
+    ],
+    "extension": [
+      "Compute topological earliest finish and reverse latest start/slack; compare FIFO, longest-duration and critical-path-priority finite scheduling. Report makespan/lower-bound ratio, idle time and dependency violations; inject task failure and mark descendants blocked. Test cycles and zero durations.",
+      "拓扑最早完、逆最晚起/Slack；比 FIFO/最长/CP 优先有限调度。报实际/下界、空闲、依赖违规；注入失败后代阻塞，测环和0时长。"
+    ]
   },
   {
     "id": "80-weighted-lru",
-    "concept": "A cache bounded by entry count can exceed memory when entries vary in size. Weighted LRU tracks total byte cost and evicts least recently used items until the new one fits. An oversized object should be rejected without evicting useful entries; actual memory includes metadata and pinned references.|数量缓存变尺寸可超内存。Weighted LRU 记总字节，淘汰最久未用至可装。超大对象应无损拒；真实内存含元数据/Pin 引用。",
-    "question": "Capacity10, a,b,c each3 bytes, insert x size9. What evicted? What if x size11?|容量10、a/b/c各3，插 x9 淘汰啥？x11呢？",
-    "answer": "All three must be evicted for x9. x11 cannot fit even alone; reject without mutation. Admission policy may avoid x9 if expected value low. A hit and each eviction amortized O(1) with hash+ordered list.|x9需全淘；x11单独也超，无变更拒。价值低 x9 可准入拒。Hash+有序链命中及每淘均摊 O(1)。",
-    "extension": "Replay mixed-size Zipf, scans and repeated large objects; compare count LRU, byte LRU and size-aware admission at equal byte caps. Measure object/byte hit rates, saved work and churn. Test replacement size, oversize, zero size and pinned entries; distinguish payload and actual memory.|混尺寸 Zipf/扫描/重复大对象，等字节比数量/字节/尺寸准入。报对象/字节命中、节工淘汰；测替换尺寸超大零 Pin，区分 payload/实际内存。"
+    "concept": [
+      "A cache bounded by entry count can exceed memory when entries vary in size. Weighted LRU tracks total byte cost and evicts least recently used items until the new one fits. An oversized object should be rejected without evicting useful entries; actual memory includes metadata and pinned references.",
+      "数量缓存变尺寸可超内存。Weighted LRU 记总字节，淘汰最久未用至可装。超大对象应无损拒；真实内存含元数据/Pin 引用。"
+    ],
+    "question": [
+      "Capacity10, a,b,c each3 bytes, insert x size9. What evicted? What if x size11?",
+      "容量10、a/b/c各3，插 x9 淘汰啥？x11呢？"
+    ],
+    "answer": [
+      "All three must be evicted for x9. x11 cannot fit even alone; reject without mutation. Admission policy may avoid x9 if expected value low. A hit and each eviction amortized O(1) with hash+ordered list.",
+      "x9需全淘；x11单独也超，无变更拒。价值低 x9 可准入拒。Hash+有序链命中及每淘均摊 O(1)。"
+    ],
+    "extension": [
+      "Replay mixed-size Zipf, scans and repeated large objects; compare count LRU, byte LRU and size-aware admission at equal byte caps. Measure object/byte hit rates, saved work and churn. Test replacement size, oversize, zero size and pinned entries; distinguish payload and actual memory.",
+      "混尺寸 Zipf/扫描/重复大对象，等字节比数量/字节/尺寸准入。报对象/字节命中、节工淘汰；测替换尺寸超大零 Pin，区分 payload/实际内存。"
+    ]
   },
   {
     "id": "81-memory-ttl",
-    "concept": "TTL bounds record freshness relative to a time source. It is not a deletion or consent policy. For in-process relative time use monotonic clock; across restarts use a defined persistent timestamp or authoritative service time. Filter expired records before ranking; lazy cleanup may retain bytes physically.|TTL 相对时源限新鲜，非删除或同意政策。进程内相对用单调钟，跨重启用定义持久时间戳/权威时。排序前过滤过期；惰清仍物理留字节。",
-    "question": "Write t=10, TTL5. Valid at14.999? At15? Does expired necessarily mean erased?|t10写 TTL5，14.999有效？15？过期等于清除？",
-    "answer": "Valid before15, expired at15 with half-open validity [10,15). Logical exclusion does not prove physical erasure, including caches, backups and derived summaries. Wall-clock rollback can extend naive TTL; use appropriate clock and explicit policy.|15前有效、15过期，半开[10,15)。逻辑排除非物理清除含缓存备份摘要。墙钟回退可延朴素 TTL，适当时钟明策。",
-    "extension": "Virtual clock test exact boundary, overwrite, late ingestion and rollback. Compare no TTL, fixed and type-specific TTL on changing facts; report stale-use, unnecessary forgetting and refresh cost. Invalidate caches at expiry; document logical versus physical retention and deletion.|虚拟时钟测边界覆盖迟到回退。变化事实比无/固定/分类 TTL，报陈旧、误忘、刷新成本；过期失效缓存，记逻辑物理保留删除。"
+    "concept": [
+      "TTL bounds record freshness relative to a time source. It is not a deletion or consent policy. For in-process relative time use monotonic clock; across restarts use a defined persistent timestamp or authoritative service time. Filter expired records before ranking; lazy cleanup may retain bytes physically.",
+      "TTL 相对时源限新鲜，非删除或同意政策。进程内相对用单调钟，跨重启用定义持久时间戳/权威时。排序前过滤过期；惰清仍物理留字节。"
+    ],
+    "question": [
+      "Write t=10, TTL5. Valid at14.999? At15? Does expired necessarily mean erased?",
+      "t10写 TTL5，14.999有效？15？过期等于清除？"
+    ],
+    "answer": [
+      "Valid before15, expired at15 with half-open validity [10,15). Logical exclusion does not prove physical erasure, including caches, backups and derived summaries. Wall-clock rollback can extend naive TTL; use appropriate clock and explicit policy.",
+      "15前有效、15过期，半开[10,15)。逻辑排除非物理清除含缓存备份摘要。墙钟回退可延朴素 TTL，适当时钟明策。"
+    ],
+    "extension": [
+      "Virtual clock test exact boundary, overwrite, late ingestion and rollback. Compare no TTL, fixed and type-specific TTL on changing facts; report stale-use, unnecessary forgetting and refresh cost. Invalidate caches at expiry; document logical versus physical retention and deletion.",
+      "虚拟时钟测边界覆盖迟到回退。变化事实比无/固定/分类 TTL，报陈旧、误忘、刷新成本；过期失效缓存，记逻辑物理保留删除。"
+    ]
   },
   {
     "id": "82-memory-ranking",
-    "concept": "Memory ranking may combine relevance, importance and freshness. Exponential decay with half-life T gives freshness 2^(−age/T). Normalize signals before weighted sum; changed score scales alter effective weights. Corrections, revocation and eligibility should be hard filters, not merely soft rank penalties.|记忆排序可合相关重要新鲜；半衰 T 得 2^(−age/T)。加权前归一，尺度变等效权变。更正撤销资格应硬过滤非软罚。",
-    "question": "Old relevance .9, age10; new .7,age0, T10, equal importance. When does new outrank old?|旧相关.9年龄10、新.7年龄0，T10、同重要，新何时胜？",
-    "answer": "Old−new=.2w_r−.5w_t, so new wins if w_t>.4w_r. A revoked fact must never win regardless of weights. Historical queries may intentionally seek old eligible revisions.|旧−新=.2w_r−.5w_t，新胜 w_t>.4w_r。撤销事实任何权不胜；历史问可查合格旧版。",
-    "extension": "Label current, historical and stable preference queries; tune half-life/weights only on dev and ablate each signal. Report top-k relevant recall, stale retrieval and downstream use separately, including future timestamps, scale shifts and hard scope constraints.|标当前/历史/稳定偏好，Dev 调半衰权重、消融各信号；分报相关召回、陈旧检索、下游使用含未来时间、尺度变、硬范围。"
+    "concept": [
+      "Memory ranking may combine relevance, importance and freshness. Exponential decay with half-life T gives freshness 2^(−age/T). Normalize signals before weighted sum; changed score scales alter effective weights. Corrections, revocation and eligibility should be hard filters, not merely soft rank penalties.",
+      "记忆排序可合相关重要新鲜；半衰 T 得 2^(−age/T)。加权前归一，尺度变等效权变。更正撤销资格应硬过滤非软罚。"
+    ],
+    "question": [
+      "Old relevance .9, age10; new .7,age0, T10, equal importance. When does new outrank old?",
+      "旧相关.9年龄10、新.7年龄0，T10、同重要，新何时胜？"
+    ],
+    "answer": [
+      "Old−new=.2w_r−.5w_t, so new wins if w_t>.4w_r. A revoked fact must never win regardless of weights. Historical queries may intentionally seek old eligible revisions.",
+      "旧−新=.2w_r−.5w_t，新胜 w_t>.4w_r。撤销事实任何权不胜；历史问可查合格旧版。"
+    ],
+    "extension": [
+      "Label current, historical and stable preference queries; tune half-life/weights only on dev and ablate each signal. Report top-k relevant recall, stale retrieval and downstream use separately, including future timestamps, scale shifts and hard scope constraints.",
+      "标当前/历史/稳定偏好，Dev 调半衰权重、消融各信号；分报相关召回、陈旧检索、下游使用含未来时间、尺度变、硬范围。"
+    ]
   },
   {
     "id": "83-mmr",
-    "concept": "Maximal marginal relevance balances relevance to query with novelty relative to selected results. At each step maximize λ rel−(1−λ) max similarity to selected. Greedy selection is not a global optimum guarantee. First selection needs a defined policy and comparable similarity scales.|MMR 平衡查询相关与相对已选新颖，逐步最大 λrel−(1−λ) max相似。贪心非全局最优，首选明策且尺度可比。",
-    "question": "A=.95,B=.9,C=.7 relevance. sim(A,B)=.98, sim(A,C)=.1. After A, λ=.5, choose?|A/B/C相关 .95/.9/.7，sim(A,B)=.98、sim(A,C)=.1，A 后 λ.5选？",
-    "answer": "B=.45−.49=−.04; C=.35−.05=.30, choose C. Diversity may omit highly relevant duplicate but also select irrelevant outliers if λ too low. Use hard relevance/permission eligibility first.|B=−.04、C=.30，选 C。多样可去高相关重复，也可 λ 低选无关离群；先硬相关资格/权限。",
-    "extension": "Implement cached maximum similarity for each remaining item, compare to naive recomputation. Sweep λ on redundant evidence tasks and report fact coverage, relevance, duplicate tokens and latency at same budget. Include ties, negative similarities and first-selection policy.|维护余候选最大相似缓存比朴素重算；冗余证据扫 λ，同预算报事实覆盖/相关/重复 token/延迟；含平局负相似首选政策。"
+    "concept": [
+      "Maximal marginal relevance balances relevance to query with novelty relative to selected results. At each step maximize λ rel−(1−λ) max similarity to selected. Greedy selection is not a global optimum guarantee. First selection needs a defined policy and comparable similarity scales.",
+      "MMR 平衡查询相关与相对已选新颖，逐步最大 λrel−(1−λ) max相似。贪心非全局最优，首选明策且尺度可比。"
+    ],
+    "question": [
+      "A=.95,B=.9,C=.7 relevance. sim(A,B)=.98, sim(A,C)=.1. After A, λ=.5, choose?",
+      "A/B/C相关 .95/.9/.7，sim(A,B)=.98、sim(A,C)=.1，A 后 λ.5选？"
+    ],
+    "answer": [
+      "B=.45−.49=−.04; C=.35−.05=.30, choose C. Diversity may omit highly relevant duplicate but also select irrelevant outliers if λ too low. Use hard relevance/permission eligibility first.",
+      "B=−.04、C=.30，选 C。多样可去高相关重复，也可 λ 低选无关离群；先硬相关资格/权限。"
+    ],
+    "extension": [
+      "Implement cached maximum similarity for each remaining item, compare to naive recomputation. Sweep λ on redundant evidence tasks and report fact coverage, relevance, duplicate tokens and latency at same budget. Include ties, negative similarities and first-selection policy.",
+      "维护余候选最大相似缓存比朴素重算；冗余证据扫 λ，同预算报事实覆盖/相关/重复 token/延迟；含平局负相似首选政策。"
+    ]
   },
   {
     "id": "84-evidence-cover",
-    "concept": "Evidence coverage selects documents to support required atomic facts under budget. A candidate may cover several facts, and overlap reduces marginal gain. Greedy gain per cost is not generally optimal for variable costs. A missing mandatory fact needs more retrieval or abstention.|证据覆盖预算内选文档支持必要原子事实。一文多事实，重叠降边际。单位成本增益贪心变成本非必最优；缺必要事实再检索或拒。",
-    "question": "Budget4. X costs3 covers5 facts, Y/Z each cost2 cover3 disjoint facts. Greedy ratio picks which? Optimal?|预算4，X成本3覆盖5，Y/Z各2覆盖3互斥。比率贪心？最优？",
-    "answer": "X ratio5/3>1.5, leaves1 so covers5. Y+Z covers6 within4, better. Coverage must be validated by source spans; document title alone is not evidence. Required facts can be hard constraints.|X比5/3>1.5，剩1覆盖5；Y+Z成本4覆盖6更优。覆盖验源 Span 非标题；必要事实可硬约束。",
-    "extension": "Enumerate subsets on small labeled fact sets, compare largest gain, gain/cost and exact oracle. Add overlapping and multi-hop evidence, mandatory dependencies and unauthorized docs; report coverage/cost gap, unsupported claims and abstention. Use actual serialized token cost if available.|小标事实集枚举子集，比最大增益、单位增益、Oracle。加重叠多跳、必要依赖越权文；报覆盖/成本差、无支持、拒答。可用时真序列化 token。"
+    "concept": [
+      "Evidence coverage selects documents to support required atomic facts under budget. A candidate may cover several facts, and overlap reduces marginal gain. Greedy gain per cost is not generally optimal for variable costs. A missing mandatory fact needs more retrieval or abstention.",
+      "证据覆盖预算内选文档支持必要原子事实。一文多事实，重叠降边际。单位成本增益贪心变成本非必最优；缺必要事实再检索或拒。"
+    ],
+    "question": [
+      "Budget4. X costs3 covers5 facts, Y/Z each cost2 cover3 disjoint facts. Greedy ratio picks which? Optimal?",
+      "预算4，X成本3覆盖5，Y/Z各2覆盖3互斥。比率贪心？最优？"
+    ],
+    "answer": [
+      "X ratio5/3>1.5, leaves1 so covers5. Y+Z covers6 within4, better. Coverage must be validated by source spans; document title alone is not evidence. Required facts can be hard constraints.",
+      "X比5/3>1.5，剩1覆盖5；Y+Z成本4覆盖6更优。覆盖验源 Span 非标题；必要事实可硬约束。"
+    ],
+    "extension": [
+      "Enumerate subsets on small labeled fact sets, compare largest gain, gain/cost and exact oracle. Add overlapping and multi-hop evidence, mandatory dependencies and unauthorized docs; report coverage/cost gap, unsupported claims and abstention. Use actual serialized token cost if available.",
+      "小标事实集枚举子集，比最大增益、单位增益、Oracle。加重叠多跳、必要依赖越权文；报覆盖/成本差、无支持、拒答。可用时真序列化 token。"
+    ]
   },
   {
     "id": "85-ece",
-    "concept": "Expected calibration error bins predicted confidence and computes weighted absolute difference between mean confidence and accuracy. Binning choice changes estimate; coarse bins can cancel opposing errors. Finite-sample absolute deviations can be positive even under calibration. Brier and NLL provide complementary proper scores.|ECE 分置信箱，按权绝对均置信与准确差。分箱改变估计，粗箱相反误差抵消；有限样绝对差校准也可正。Brier/NLL 补 Proper Score。",
-    "question": "p=[.4,.4,.6,.6], y=[1,1,0,0]. ECE with one bin vs two bins splitting .5?|p=[.4,.4,.6,.6]、y=[1,1,0,0]，一箱与按.5两箱 ECE？",
-    "answer": "One bin mean confidence=.5, accuracy=.5 →0. Two bins each absolute gap=.6, ECE=.6. A single coarse bin hides systematic under/overconfidence. ECE depends on sample size and binning.|一箱均.5、准.5→0；两箱差各.6、ECE=.6。粗箱掩系统高低估，ECE 依样本和分箱。",
-    "extension": "Simulate calibrated Bernoulli labels and biased confidence, compare equal-width/equal-mass 5/10/20 bins with reliability curves, bootstrap intervals, Brier and NLL. Fit calibration on dev only and stratify by task. Handle empty bins and confidence endpoints.|模拟校准 Bernoulli 和偏置信，比等宽等频5/10/20箱、可靠性图/Bootstrap/Brier/NLL。Dev 再校准，任务分层；空箱端点处理。"
+    "concept": [
+      "Expected calibration error bins predicted confidence and computes weighted absolute difference between mean confidence and accuracy. Binning choice changes estimate; coarse bins can cancel opposing errors. Finite-sample absolute deviations can be positive even under calibration. Brier and NLL provide complementary proper scores.",
+      "ECE 分置信箱，按权绝对均置信与准确差。分箱改变估计，粗箱相反误差抵消；有限样绝对差校准也可正。Brier/NLL 补 Proper Score。"
+    ],
+    "question": [
+      "p=[.4,.4,.6,.6], y=[1,1,0,0]. ECE with one bin vs two bins splitting .5?",
+      "p=[.4,.4,.6,.6]、y=[1,1,0,0]，一箱与按.5两箱 ECE？"
+    ],
+    "answer": [
+      "One bin mean confidence=.5, accuracy=.5 →0. Two bins each absolute gap=.6, ECE=.6. A single coarse bin hides systematic under/overconfidence. ECE depends on sample size and binning.",
+      "一箱均.5、准.5→0；两箱差各.6、ECE=.6。粗箱掩系统高低估，ECE 依样本和分箱。"
+    ],
+    "extension": [
+      "Simulate calibrated Bernoulli labels and biased confidence, compare equal-width/equal-mass 5/10/20 bins with reliability curves, bootstrap intervals, Brier and NLL. Fit calibration on dev only and stratify by task. Handle empty bins and confidence endpoints.",
+      "模拟校准 Bernoulli 和偏置信，比等宽等频5/10/20箱、可靠性图/Bootstrap/Brier/NLL。Dev 再校准，任务分层；空箱端点处理。"
+    ]
   },
   {
     "id": "86-mcnemar",
-    "concept": "For paired binary outcomes, only discordant pairs distinguish marginal success rates. Under null equal marginal success and independent pairs, conditional number of new-only successes among discordances is Binomial(n,.5). McNemar exact test uses both tails; statistical significance and practical importance differ.|配对二元仅不一致区分边际成功。边际相同零假设、独立对时新独成功在不一致中 Binomial(n,.5)。McNemar 精确双尾；显著与实际重要不同。",
-    "question": "N100, old-only2, new-only8. Delta and exact two-sided p-value?|N100、旧独2、新独8，差与精确双侧 p？",
-    "answer": "Delta=(8−2)/100=.06. Discordances10, p=2*(1+10+45)/1024≈.1094. No discordance gives p=1, not equivalence. Clustered pairs need group-aware inference.|差 .06，不一致10，p=2*(1+10+45)/1024≈.1094。零不一致 p1 非等价；聚类需组感知。",
-    "extension": "Enumerate exact binomial tails for small tables and compare implementation; simulate matched pairs with same marginal delta but different discordance, report effect and interval. Add clustered users and contrast naive vs cluster-aware uncertainty. Predefine minimum useful effect.|小表穷举二项尾验实现；同边际差不同不一致模拟报效应区间。加用户簇比朴素/簇不确定，预定最小有用效应。"
+    "concept": [
+      "For paired binary outcomes, only discordant pairs distinguish marginal success rates. Under null equal marginal success and independent pairs, conditional number of new-only successes among discordances is Binomial(n,.5). McNemar exact test uses both tails; statistical significance and practical importance differ.",
+      "配对二元仅不一致区分边际成功。边际相同零假设、独立对时新独成功在不一致中 Binomial(n,.5)。McNemar 精确双尾；显著与实际重要不同。"
+    ],
+    "question": [
+      "N100, old-only2, new-only8. Delta and exact two-sided p-value?",
+      "N100、旧独2、新独8，差与精确双侧 p？"
+    ],
+    "answer": [
+      "Delta=(8−2)/100=.06. Discordances10, p=2*(1+10+45)/1024≈.1094. No discordance gives p=1, not equivalence. Clustered pairs need group-aware inference.",
+      "差 .06，不一致10，p=2*(1+10+45)/1024≈.1094。零不一致 p1 非等价；聚类需组感知。"
+    ],
+    "extension": [
+      "Enumerate exact binomial tails for small tables and compare implementation; simulate matched pairs with same marginal delta but different discordance, report effect and interval. Add clustered users and contrast naive vs cluster-aware uncertainty. Predefine minimum useful effect.",
+      "小表穷举二项尾验实现；同边际差不同不一致模拟报效应区间。加用户簇比朴素/簇不确定，预定最小有用效应。"
+    ]
   },
   {
     "id": "87-error-budget",
-    "concept": "An SLO specifies acceptable service quality; error budget=(1−SLO)×eligible requests for a request-based objective. Burn rate is observed error fraction divided by allowed fraction. Time windows trade detection speed and statistical noise; quality, latency and availability may have separate SLIs.|SLO 指可接受质量；请求型错误预算=(1−SLO)×合格请求。Burn=观测错误比例/允许比例。时间窗取舍检测速度与噪声；质量/延迟/可用有各 SLI。",
-    "question": "SLO .999, 10,000 requests, 100 failures. Budget and burn rate?|SLO .999、10000请求100败，预算及 Burn？",
-    "answer": "Allowed10, actual100, remaining−90; burn .01/.001=10×. This is request-based, not necessarily ten times calendar time until exhaustion under changing traffic. Low-count windows are noisy.|允许10、实100、剩−90，Burn10倍。请求型非变流量下耗尽时间必十倍；低计数窗噪。",
-    "extension": "Replay short spikes, sustained degradation and no traffic. Compare single and multi-window alerts, report detection delay/false alerts and consumed budget. Define eligible denominator incl rejected/canceled requests and separate correctness SLI. Freeze rollout/rollback thresholds.|重放短尖峰持续退化零流量，比单多窗，报检测延迟误报消耗。定义分母含拒/取消口径、独立正确 SLI，冻结灰度回滚阈。"
+    "concept": [
+      "An SLO specifies acceptable service quality; error budget=(1−SLO)×eligible requests for a request-based objective. Burn rate is observed error fraction divided by allowed fraction. Time windows trade detection speed and statistical noise; quality, latency and availability may have separate SLIs.",
+      "SLO 指可接受质量；请求型错误预算=(1−SLO)×合格请求。Burn=观测错误比例/允许比例。时间窗取舍检测速度与噪声；质量/延迟/可用有各 SLI。"
+    ],
+    "question": [
+      "SLO .999, 10,000 requests, 100 failures. Budget and burn rate?",
+      "SLO .999、10000请求100败，预算及 Burn？"
+    ],
+    "answer": [
+      "Allowed10, actual100, remaining−90; burn .01/.001=10×. This is request-based, not necessarily ten times calendar time until exhaustion under changing traffic. Low-count windows are noisy.",
+      "允许10、实100、剩−90，Burn10倍。请求型非变流量下耗尽时间必十倍；低计数窗噪。"
+    ],
+    "extension": [
+      "Replay short spikes, sustained degradation and no traffic. Compare single and multi-window alerts, report detection delay/false alerts and consumed budget. Define eligible denominator incl rejected/canceled requests and separate correctness SLI. Freeze rollout/rollback thresholds.",
+      "重放短尖峰持续退化零流量，比单多窗，报检测延迟误报消耗。定义分母含拒/取消口径、独立正确 SLI，冻结灰度回滚阈。"
+    ]
   },
   {
     "id": "88-fair-queue",
-    "concept": "Deficit round robin allocates work credit per tenant and serves FIFO jobs while cost fits deficit. Remaining credit carries for backlogged tenants, resets when empty. Fairness in work units differs from request counts, especially for variable-length jobs. Accuracy of estimated job cost affects actual fairness.|DRR 每租户配工作信用，FIFO 成本适合才服务，积压余信用保留，空队重置。工作单位公平异于请求数，变长明显；估成本准确影响实际公平。",
-    "question": "A jobs cost10,B cost1,Q=2 each round. How long before A first serves? What does request-RR do?|A任务成本10、B1、每轮 Q2，A 首服务需几轮？请求 RR 怎样？",
-    "answer": "A accumulates5 rounds; B can serve up to2 per round if backlogged. Request RR alternates one each, so A receives ten times the work per turn. Long-term DRR approximates equal work under assumptions, not equal wait.|A积5轮；B积压每轮至2。请求 RR 各一，A 每轮工作十倍。DRR 假设下近长期等工作非等等待。",
-    "extension": "Simulate persistent tenants, mixed sizes and arrivals; compare FIFO/request RR/DRR/weighted DRR under actual work. Report shares, Jain index, tail wait and starvation; add cost-estimation error and deadlines. Idle tenants cannot accumulate unlimited credit.|持续租户混尺寸到达，按实际工作比 FIFO/请求 RR/DRR/加权。报份额 Jain 尾等待饥饿；加估误差 deadline；闲租户不无限积信用。"
+    "concept": [
+      "Deficit round robin allocates work credit per tenant and serves FIFO jobs while cost fits deficit. Remaining credit carries for backlogged tenants, resets when empty. Fairness in work units differs from request counts, especially for variable-length jobs. Accuracy of estimated job cost affects actual fairness.",
+      "DRR 每租户配工作信用，FIFO 成本适合才服务，积压余信用保留，空队重置。工作单位公平异于请求数，变长明显；估成本准确影响实际公平。"
+    ],
+    "question": [
+      "A jobs cost10,B cost1,Q=2 each round. How long before A first serves? What does request-RR do?",
+      "A任务成本10、B1、每轮 Q2，A 首服务需几轮？请求 RR 怎样？"
+    ],
+    "answer": [
+      "A accumulates5 rounds; B can serve up to2 per round if backlogged. Request RR alternates one each, so A receives ten times the work per turn. Long-term DRR approximates equal work under assumptions, not equal wait.",
+      "A积5轮；B积压每轮至2。请求 RR 各一，A 每轮工作十倍。DRR 假设下近长期等工作非等等待。"
+    ],
+    "extension": [
+      "Simulate persistent tenants, mixed sizes and arrivals; compare FIFO/request RR/DRR/weighted DRR under actual work. Report shares, Jain index, tail wait and starvation; add cost-estimation error and deadlines. Idle tenants cannot accumulate unlimited credit.",
+      "持续租户混尺寸到达，按实际工作比 FIFO/请求 RR/DRR/加权。报份额 Jain 尾等待饥饿；加估误差 deadline；闲租户不无限积信用。"
+    ]
   },
   {
     "id": "89-import-graph",
-    "concept": "Static import graphs map source modules to potential dependencies. Parse import syntax, resolve package identity and relative level; from-import may refer to a submodule or attribute. Dynamic imports and runtime monkey-patching cannot be fully resolved statically. Keep unresolved edges explicit.|静态 Import Graph 映源模块潜依赖。解析导入语法、包身份及相对层；from 可子模块/属性。动态导入运行替换静态不可全解，显式未解析。",
-    "question": "In pkg.sub.mod, what does from ..util import x mean? Can importlib.import_module(variable) be resolved from syntax alone?|pkg.sub.mod 中 from ..util import x 指？动态 variable 可仅语法解析？",
-    "answer": "Normally pkg.util.x under conventional package layout; x could be an attribute. Dynamic variable cannot in general be resolved statically; mark unknown. Don't infer from current working directory.|常规布局 pkg.util.x，x 可属性；动态变量一般不能静态定，标未知；不按工作目录推。",
-    "extension": "Create fixture package with relative imports, __init__, TYPE_CHECKING, cycles and dynamic imports. Compare syntactic and resolved graphs to annotations; only run trusted fixture code for runtime comparison. Record unresolved and false edges, incremental cost, and package ambiguity.|样例包相对、init、TYPE_CHECKING、环动态；比语法/解析图与标注；仅可信样例运行对照。报未解析假边、增量成本包歧义。"
+    "concept": [
+      "Static import graphs map source modules to potential dependencies. Parse import syntax, resolve package identity and relative level; from-import may refer to a submodule or attribute. Dynamic imports and runtime monkey-patching cannot be fully resolved statically. Keep unresolved edges explicit.",
+      "静态 Import Graph 映源模块潜依赖。解析导入语法、包身份及相对层；from 可子模块/属性。动态导入运行替换静态不可全解，显式未解析。"
+    ],
+    "question": [
+      "In pkg.sub.mod, what does from ..util import x mean? Can importlib.import_module(variable) be resolved from syntax alone?",
+      "pkg.sub.mod 中 from ..util import x 指？动态 variable 可仅语法解析？"
+    ],
+    "answer": [
+      "Normally pkg.util.x under conventional package layout; x could be an attribute. Dynamic variable cannot in general be resolved statically; mark unknown. Don't infer from current working directory.",
+      "常规布局 pkg.util.x，x 可属性；动态变量一般不能静态定，标未知；不按工作目录推。"
+    ],
+    "extension": [
+      "Create fixture package with relative imports, __init__, TYPE_CHECKING, cycles and dynamic imports. Compare syntactic and resolved graphs to annotations; only run trusted fixture code for runtime comparison. Record unresolved and false edges, incremental cost, and package ambiguity.",
+      "样例包相对、init、TYPE_CHECKING、环动态；比语法/解析图与标注；仅可信样例运行对照。报未解析假边、增量成本包歧义。"
+    ]
   },
   {
     "id": "90-change-impact",
-    "concept": "If A depends on B, a change to B can affect A. Reverse adjacency lets BFS/DFS collect transitive dependents. Strongly connected components group cycles. Static impact is conservative only under modeled dependency completeness; use as test-selection signal, not proof of behavioral safety.|A 依 B，改 B 可影响 A。反邻接 BFS/DFS 收传递依赖者；SCC 成环组。静态影响仅模型边完整时保守；测试选择信号非行为安全证明。",
-    "question": "A→B,B→C,C→B,D independent. Change C. Impact set?|A→B、B→C、C→B、D独立，改 C，影响集？",
-    "answer": "{A,B,C}; B/C form SCC. D unaffected under modeled graph. A comment-only change still selects affected nodes, illustrating conservative overapproximation. Missing dynamic edge can cause false negatives.|{A,B,C}，B/C SCC，D按模型不影响。仅注释改仍选保守过近似；缺动态边可漏。",
-    "extension": "Implement reverse reachability and SCC condensation, test cycles, multiple changes and missing modules. Compare direct vs transitive vs coverage-assisted tests on seeded regressions, report missed failures and extra tests. Retain full release regression and document unknown dependencies.|实现反可达/SCC，测环、多改、缺模块。种子回归比直接/传递/覆盖辅助，报漏错额外测试；发布保全回归，记未知依赖。"
+    "concept": [
+      "If A depends on B, a change to B can affect A. Reverse adjacency lets BFS/DFS collect transitive dependents. Strongly connected components group cycles. Static impact is conservative only under modeled dependency completeness; use as test-selection signal, not proof of behavioral safety.",
+      "A 依 B，改 B 可影响 A。反邻接 BFS/DFS 收传递依赖者；SCC 成环组。静态影响仅模型边完整时保守；测试选择信号非行为安全证明。"
+    ],
+    "question": [
+      "A→B,B→C,C→B,D independent. Change C. Impact set?",
+      "A→B、B→C、C→B、D独立，改 C，影响集？"
+    ],
+    "answer": [
+      "{A,B,C}; B/C form SCC. D unaffected under modeled graph. A comment-only change still selects affected nodes, illustrating conservative overapproximation. Missing dynamic edge can cause false negatives.",
+      "{A,B,C}，B/C SCC，D按模型不影响。仅注释改仍选保守过近似；缺动态边可漏。"
+    ],
+    "extension": [
+      "Implement reverse reachability and SCC condensation, test cycles, multiple changes and missing modules. Compare direct vs transitive vs coverage-assisted tests on seeded regressions, report missed failures and extra tests. Retain full release regression and document unknown dependencies.",
+      "实现反可达/SCC，测环、多改、缺模块。种子回归比直接/传递/覆盖辅助，报漏错额外测试；发布保全回归，记未知依赖。"
+    ]
   },
   {
     "id": "91-line-hunks",
-    "concept": "A patch hunk references an original range and expected old lines. Validate against one immutable base, reject overlaps and ambiguous relocation, then apply descending start or reconstruct in one pass to avoid shifting later coordinates. A syntactically valid patch still needs semantic tests.|Hunk 引原范围/预期旧行。对不可变基验，拒重叠歧义重定位，再降序或单遍重构防后坐标移。合法补丁仍需语义测试。",
-    "question": "Original [a,b,c,d]; replace b with [B1,B2], d with [D]. Why descending application?|原[a,b,c,d]，b→[B1,B2]，d→D，为何降序？",
-    "answer": "Ascending without offset adjustment shifts d to later index; second operation changes c. Descending d first then b yields [a,B1,B2,c,D]. Validate both old spans before applying anything; overlapping hunks reject.|不修偏移升序使 d 后移，第二改到 c；降序先 d 后 b 得[a,B1,B2,c,D]。全旧 Span 写前验，重叠拒。",
-    "extension": "Generate nonoverlapping random hunks and compare descending algorithm to single-pass reference, including deletion/adjacency/empty insertions. Test stale and ambiguous context. Compare blind patch lost-update rate vs guarded, publish only after tests and base revision check.|生成非重叠随机 Hunk 比降序/单遍，含删/相邻/空插；测陈旧歧义。比盲/保护丢更新，测试及基版本校验后发布。"
+    "concept": [
+      "A patch hunk references an original range and expected old lines. Validate against one immutable base, reject overlaps and ambiguous relocation, then apply descending start or reconstruct in one pass to avoid shifting later coordinates. A syntactically valid patch still needs semantic tests.",
+      "Hunk 引原范围/预期旧行。对不可变基验，拒重叠歧义重定位，再降序或单遍重构防后坐标移。合法补丁仍需语义测试。"
+    ],
+    "question": [
+      "Original [a,b,c,d]; replace b with [B1,B2], d with [D]. Why descending application?",
+      "原[a,b,c,d]，b→[B1,B2]，d→D，为何降序？"
+    ],
+    "answer": [
+      "Ascending without offset adjustment shifts d to later index; second operation changes c. Descending d first then b yields [a,B1,B2,c,D]. Validate both old spans before applying anything; overlapping hunks reject.",
+      "不修偏移升序使 d 后移，第二改到 c；降序先 d 后 b 得[a,B1,B2,c,D]。全旧 Span 写前验，重叠拒。"
+    ],
+    "extension": [
+      "Generate nonoverlapping random hunks and compare descending algorithm to single-pass reference, including deletion/adjacency/empty insertions. Test stale and ambiguous context. Compare blind patch lost-update rate vs guarded, publish only after tests and base revision check.",
+      "生成非重叠随机 Hunk 比降序/单遍，含删/相邻/空插；测陈旧歧义。比盲/保护丢更新，测试及基版本校验后发布。"
+    ]
   },
   {
     "id": "92-path-boundary",
-    "concept": "A file path is a sequence of components, not just a string prefix. Resolve symlinks and compare ancestor relationship under a trusted root. Lexical containment alone is insufficient. Even canonical validation can race if symlinks change between check and use; real sandboxing needs OS permission/mount controls.|路径为组件非字符串前缀。解析符号链接比可信根祖先；词法包含不足。规范校验仍有检查使用竞态；真实沙箱需 OS 权限/挂载。",
-    "question": "Root /repo, candidate ../repo2/a or /repo/link pointing outside. Which allowed by robust stable-filesystem check?|根 /repo，候选 ../repo2/a 或 /repo/link 指外部，稳定 FS 稳健检查允？",
-    "answer": "Neither. /repo2 is not a descendant, symlink resolves outside. Check read and write separately; race-resistant descriptor-relative operations or isolation are needed beyond a simple resolved path check.|都不允，/repo2非后代，链接解析外部。读写独查；简单解析后还需抗竞态描述符或隔离。",
-    "extension": "Use temporary directories for siblings, relative paths, symlinks and missing files; compare prefix vs canonical ancestry. Simulate check/use race in controlled fixture only. Define trusted roots and read/write policy, note platform limitations and OS sandbox requirement.|临时目录测兄弟相对链接缺文件，比前缀与规范祖先。仅受控样例模拟检查使用竞态；定义可信根读写政策平台限及 OS 沙箱。"
+    "concept": [
+      "A file path is a sequence of components, not just a string prefix. Resolve symlinks and compare ancestor relationship under a trusted root. Lexical containment alone is insufficient. Even canonical validation can race if symlinks change between check and use; real sandboxing needs OS permission/mount controls.",
+      "路径为组件非字符串前缀。解析符号链接比可信根祖先；词法包含不足。规范校验仍有检查使用竞态；真实沙箱需 OS 权限/挂载。"
+    ],
+    "question": [
+      "Root /repo, candidate ../repo2/a or /repo/link pointing outside. Which allowed by robust stable-filesystem check?",
+      "根 /repo，候选 ../repo2/a 或 /repo/link 指外部，稳定 FS 稳健检查允？"
+    ],
+    "answer": [
+      "Neither. /repo2 is not a descendant, symlink resolves outside. Check read and write separately; race-resistant descriptor-relative operations or isolation are needed beyond a simple resolved path check.",
+      "都不允，/repo2非后代，链接解析外部。读写独查；简单解析后还需抗竞态描述符或隔离。"
+    ],
+    "extension": [
+      "Use temporary directories for siblings, relative paths, symlinks and missing files; compare prefix vs canonical ancestry. Simulate check/use race in controlled fixture only. Define trusted roots and read/write policy, note platform limitations and OS sandbox requirement.",
+      "临时目录测兄弟相对链接缺文件，比前缀与规范祖先。仅受控样例模拟检查使用竞态；定义可信根读写政策平台限及 OS 沙箱。"
+    ]
   },
   {
     "id": "93-test-selection",
-    "concept": "Regression selection balances time budget and risk. Historical coverage records executed code, not assertion quality. Greedy changed-code coverage per time may pick cheap shallow tests over important expensive tests. Mandatory safety/release suites override discretionary optimization.|回归选择平衡时间风险。历史覆盖是执行非断言质量；单位时间覆盖贪心可偏浅快测漏重要慢测。必选安全/发布套件优先。",
-    "question": "Budget3s: smoke1s covers A,B,C but no assertions; focused3s covers A and catches bug. Which is better for bug detection?|预算3s，Smoke1s覆A/B/C无断言，Focused3s覆A抓 Bug，抓错谁好？",
-    "answer": "Focused. Coverage greedy would favor smoke but mutation testing exposes its weakness. Select risk-critical tests first and use coverage as a heuristic for remaining budget, not proof of correctness.|Focused；覆盖贪心偏 Smoke，Mutation 揭弱。风险关键先，覆盖启发分余预算非正确证明。",
-    "extension": "Seed mutations in a trusted toy repo; compare full, coverage-greedy and risk-weighted test sets at fixed time. Report mutation kill, false green, runtime and uncovered changed units. Simulate stale coverage; keep mandatory and full release checks.|可信玩具库注入 Mutation，固定时比全/覆盖贪/风险加权。报变异杀死、假绿、耗时未覆；模拟陈旧覆盖，保必选/全发布。"
+    "concept": [
+      "Regression selection balances time budget and risk. Historical coverage records executed code, not assertion quality. Greedy changed-code coverage per time may pick cheap shallow tests over important expensive tests. Mandatory safety/release suites override discretionary optimization.",
+      "回归选择平衡时间风险。历史覆盖是执行非断言质量；单位时间覆盖贪心可偏浅快测漏重要慢测。必选安全/发布套件优先。"
+    ],
+    "question": [
+      "Budget3s: smoke1s covers A,B,C but no assertions; focused3s covers A and catches bug. Which is better for bug detection?",
+      "预算3s，Smoke1s覆A/B/C无断言，Focused3s覆A抓 Bug，抓错谁好？"
+    ],
+    "answer": [
+      "Focused. Coverage greedy would favor smoke but mutation testing exposes its weakness. Select risk-critical tests first and use coverage as a heuristic for remaining budget, not proof of correctness.",
+      "Focused；覆盖贪心偏 Smoke，Mutation 揭弱。风险关键先，覆盖启发分余预算非正确证明。"
+    ],
+    "extension": [
+      "Seed mutations in a trusted toy repo; compare full, coverage-greedy and risk-weighted test sets at fixed time. Report mutation kill, false green, runtime and uncovered changed units. Simulate stale coverage; keep mandatory and full release checks.",
+      "可信玩具库注入 Mutation，固定时比全/覆盖贪/风险加权。报变异杀死、假绿、耗时未覆；模拟陈旧覆盖，保必选/全发布。"
+    ]
   },
   {
     "id": "94-context-dependencies",
-    "concept": "Some context items require other items to be useful: a function snippet needs definitions, a claim needs supporting source. Feasible selected sets are closed under prerequisite edges. Shared prerequisites cost once, making marginal cost dependent on existing selection. Authorization applies to every node in closure.|某上下文依他项才有用：函数需定义、Claim 需源。可行集对前置边闭合，共享前置只计一次，边际成本依已选；闭包每点授权。",
-    "question": "A and B each cost4,value8, both need C cost3,value0. Cost of A alone and A+B? Budget8 vs11?|A/B各4值8，均需 C成本3值0，单 A 与 A+B 成本？预算8/11？",
-    "answer": "A closure cost7; both cost11, not14. Budget8 fits one,11 fits both. If C unauthorized both invalid. Greedy independent value/cost ignores shared dependencies; exact small oracle enumerates feasible closed subsets.|单闭包7、双11非14；8一项、11双。C越权两无效。独立比率贪心忽共享；小 oracle 穷闭子集。",
-    "extension": "Implement transitive closure with visited set and missing-prerequisite rejection; compare greedy marginal closure gain/cost to exhaustive small oracle. Include cycles, mandatory items, shared dependencies and unauthorized nodes. Report utility gap and missing-definition/evidence errors.|visited 传递闭包/拒缺前置，比边际闭包增益比与小穷举。含环必选共享越权；报效用差及缺定义证据。"
+    "concept": [
+      "Some context items require other items to be useful: a function snippet needs definitions, a claim needs supporting source. Feasible selected sets are closed under prerequisite edges. Shared prerequisites cost once, making marginal cost dependent on existing selection. Authorization applies to every node in closure.",
+      "某上下文依他项才有用：函数需定义、Claim 需源。可行集对前置边闭合，共享前置只计一次，边际成本依已选；闭包每点授权。"
+    ],
+    "question": [
+      "A and B each cost4,value8, both need C cost3,value0. Cost of A alone and A+B? Budget8 vs11?",
+      "A/B各4值8，均需 C成本3值0，单 A 与 A+B 成本？预算8/11？"
+    ],
+    "answer": [
+      "A closure cost7; both cost11, not14. Budget8 fits one,11 fits both. If C unauthorized both invalid. Greedy independent value/cost ignores shared dependencies; exact small oracle enumerates feasible closed subsets.",
+      "单闭包7、双11非14；8一项、11双。C越权两无效。独立比率贪心忽共享；小 oracle 穷闭子集。"
+    ],
+    "extension": [
+      "Implement transitive closure with visited set and missing-prerequisite rejection; compare greedy marginal closure gain/cost to exhaustive small oracle. Include cycles, mandatory items, shared dependencies and unauthorized nodes. Report utility gap and missing-definition/evidence errors.",
+      "visited 传递闭包/拒缺前置，比边际闭包增益比与小穷举。含环必选共享越权；报效用差及缺定义证据。"
+    ]
   },
   {
     "id": "95-egress-policy",
-    "concept": "An egress allowlist constrains external destinations. Origin is scheme, normalized host and port; parse URLs and compare exact origin rather than text prefix. URL syntax checks cannot enforce actual connection destination, redirects or DNS rebinding. A trusted proxy/network control must enforce policy at connection time.|出口白名单约束外目的，Origin 为 Scheme/规范 host/port，解析精确比非文本前缀。URL 语法无法约束实际连接/重定向/DNS 变化，可信代理网络在连接时执行。",
-    "question": "Allowed origin https://api.example.com. Is https://api.example.com.evil.test allowed? What about redirect to another origin?|允许 https://api.example.com，https://api.example.com.evil.test 可？重定向另 Origin？",
-    "answer": "Neither automatically. Exact host differs, redirect requires independent authorization. Reject credentials and ambiguous syntax by declared contract; connection enforcement must account for resolved destination. Test only synthetic/local fixtures.|均不自动允许。精确主机不同，重定向另授权；按契约拒凭证歧义，连接执行考虑解析目的。仅合成/本地样例。",
-    "extension": "Use pure URL parser fixtures for scheme/host/port, malformed input and redirects. Mock resolver and connection policy; compare syntax-only vs connection-enforced decisions on synthetic addresses. Do not make actual internal probes; document network proxy and redirect revalidation.|纯解析样例 scheme/host/port 畸形重定向，模拟解析器/连接策略，比语法与连接执行；不真实内部探测，记代理及重定向复验。"
+    "concept": [
+      "An egress allowlist constrains external destinations. Origin is scheme, normalized host and port; parse URLs and compare exact origin rather than text prefix. URL syntax checks cannot enforce actual connection destination, redirects or DNS rebinding. A trusted proxy/network control must enforce policy at connection time.",
+      "出口白名单约束外目的，Origin 为 Scheme/规范 host/port，解析精确比非文本前缀。URL 语法无法约束实际连接/重定向/DNS 变化，可信代理网络在连接时执行。"
+    ],
+    "question": [
+      "Allowed origin https://api.example.com. Is https://api.example.com.evil.test allowed? What about redirect to another origin?",
+      "允许 https://api.example.com，https://api.example.com.evil.test 可？重定向另 Origin？"
+    ],
+    "answer": [
+      "Neither automatically. Exact host differs, redirect requires independent authorization. Reject credentials and ambiguous syntax by declared contract; connection enforcement must account for resolved destination. Test only synthetic/local fixtures.",
+      "均不自动允许。精确主机不同，重定向另授权；按契约拒凭证歧义，连接执行考虑解析目的。仅合成/本地样例。"
+    ],
+    "extension": [
+      "Use pure URL parser fixtures for scheme/host/port, malformed input and redirects. Mock resolver and connection policy; compare syntax-only vs connection-enforced decisions on synthetic addresses. Do not make actual internal probes; document network proxy and redirect revalidation.",
+      "纯解析样例 scheme/host/port 畸形重定向，模拟解析器/连接策略，比语法与连接执行；不真实内部探测，记代理及重定向复验。"
+    ]
   },
   {
     "id": "96-saga",
-    "concept": "A saga coordinates multiple local transactions with compensating business actions if a later step fails. Compensation is not necessarily exact undo and may itself fail. A step with lost acknowledgment must be reconciled before deciding compensation. Persist saga events and stable operation IDs.|Saga 协调多本地事务，后步失败用补偿业务动作。补偿未必精确撤销且可失败；确认丢先对账再决定。持久 Saga 事件和稳定 ID。",
-    "question": "Reserve seat, reserve funds, issue ticket times out. Should immediately release funds and seat?|预留座、资金、出票超时，应立即释放资金座位？",
-    "answer": "No until issuance outcome is known. If ticket actually issued, releasing reservations could create inconsistent state. Query authoritative receipt by operation ID, then complete or compensate in reverse dependency order. Expose unknown/compensation failure for reconciliation.|出票未知前不应。实际出票成功释放可不一致；按 ID 查权威回执，再完成或逆依赖补偿。未知/补偿失败暴露对账。",
-    "extension": "Build fake booking services and persistent event log; inject crashes before/after effect and compensation, include irreversible steps and approval. Compare naive reverse compensation with reconciliation-aware saga, assert business invariant and report duplicate compensation, unresolved effects and recovery time.|假预订服务+持久事件，效果/补偿前后崩溃含不可逆审批。比朴素逆补与对账 Saga，验业务不变量，报重复补偿未知恢复时。"
+    "concept": [
+      "A saga coordinates multiple local transactions with compensating business actions if a later step fails. Compensation is not necessarily exact undo and may itself fail. A step with lost acknowledgment must be reconciled before deciding compensation. Persist saga events and stable operation IDs.",
+      "Saga 协调多本地事务，后步失败用补偿业务动作。补偿未必精确撤销且可失败；确认丢先对账再决定。持久 Saga 事件和稳定 ID。"
+    ],
+    "question": [
+      "Reserve seat, reserve funds, issue ticket times out. Should immediately release funds and seat?",
+      "预留座、资金、出票超时，应立即释放资金座位？"
+    ],
+    "answer": [
+      "No until issuance outcome is known. If ticket actually issued, releasing reservations could create inconsistent state. Query authoritative receipt by operation ID, then complete or compensate in reverse dependency order. Expose unknown/compensation failure for reconciliation.",
+      "出票未知前不应。实际出票成功释放可不一致；按 ID 查权威回执，再完成或逆依赖补偿。未知/补偿失败暴露对账。"
+    ],
+    "extension": [
+      "Build fake booking services and persistent event log; inject crashes before/after effect and compensation, include irreversible steps and approval. Compare naive reverse compensation with reconciliation-aware saga, assert business invariant and report duplicate compensation, unresolved effects and recovery time.",
+      "假预订服务+持久事件，效果/补偿前后崩溃含不可逆审批。比朴素逆补与对账 Saga，验业务不变量，报重复补偿未知恢复时。"
+    ]
   },
   {
     "id": "97-deadline-propagation",
-    "concept": "An end-to-end deadline limits total elapsed time, not each attempt separately. Child call timeout is min(local cap, remaining budget minus cleanup reserve). A local monotonic timestamp is not comparable across processes; propagate remaining time or protocol deadline with transport accounting. Cancellation does not prove remote effects stopped.|端到端 deadline 限总耗时非每次独立。子 timeout=min(本地限,剩余减清理预留)。单调时间戳跨进程不可比，传剩余/协议期限计传输。取消非远端效果停止证明。",
-    "question": "Root2s, retrieval takes1.4s, cleanup reserve .1s, child local cap1s. Timeout?|根2s，检索1.4s、清理预留.1s、子本地限1s，timeout？",
-    "answer": "Remaining 2−1.4−.1=.5s, use .5s. Retry must share that remaining budget; reset1s violates root. If no remaining time stop before executing. Mutation canceled after send needs reconciliation.|剩 .5s，用.5。重试共享，重置1s 违根；无余先停。写已发后取消需对账。",
-    "extension": "Fake clock nested sequential/parallel calls compare local timeouts and shared deadline. Record late-start work, total elapsed and premature timeouts. Inject late responses, cancellation and cleanup; classify ambiguous effects. Allocate subbudgets by expected duration and reserve terminal work.|假时钟串并嵌套比本地与共享，报迟启动总耗时过早超时；注入迟返取消清理，分类未知效果。按期望分子预算并预留终态工作。"
+    "concept": [
+      "An end-to-end deadline limits total elapsed time, not each attempt separately. Child call timeout is min(local cap, remaining budget minus cleanup reserve). A local monotonic timestamp is not comparable across processes; propagate remaining time or protocol deadline with transport accounting. Cancellation does not prove remote effects stopped.",
+      "端到端 deadline 限总耗时非每次独立。子 timeout=min(本地限,剩余减清理预留)。单调时间戳跨进程不可比，传剩余/协议期限计传输。取消非远端效果停止证明。"
+    ],
+    "question": [
+      "Root2s, retrieval takes1.4s, cleanup reserve .1s, child local cap1s. Timeout?",
+      "根2s，检索1.4s、清理预留.1s、子本地限1s，timeout？"
+    ],
+    "answer": [
+      "Remaining 2−1.4−.1=.5s, use .5s. Retry must share that remaining budget; reset1s violates root. If no remaining time stop before executing. Mutation canceled after send needs reconciliation.",
+      "剩 .5s，用.5。重试共享，重置1s 违根；无余先停。写已发后取消需对账。"
+    ],
+    "extension": [
+      "Fake clock nested sequential/parallel calls compare local timeouts and shared deadline. Record late-start work, total elapsed and premature timeouts. Inject late responses, cancellation and cleanup; classify ambiguous effects. Allocate subbudgets by expected duration and reserve terminal work.",
+      "假时钟串并嵌套比本地与共享，报迟启动总耗时过早超时；注入迟返取消清理，分类未知效果。按期望分子预算并预留终态工作。"
+    ]
   },
   {
     "id": "98-stream-latency",
-    "concept": "TTFT measures request start to first emitted token. Inter-token latency (ITL) uses gaps between adjacent tokens; averaging per token versus per request weights workloads differently. Throughput measures tokens/time; goodput counts successful requests meeting explicit SLOs/time. Queue, prefill, decode and transport contribute differently.|TTFT 请求起至首发 token；ITL 相邻 token 间隔，按 token/请求均值权不同。吞吐 token/时间，Goodput 满 SLO 成功请求/时间。排队/prefill/decode/传输各贡献。",
-    "question": "Start0, emitted token times [.5,.7,1.0] seconds. TTFT and mean ITL?|起0，token 时刻[.5,.7,1.0]秒，TTFT/平均 ITL？",
-    "answer": "TTFT=.5s; gaps .2,.3, mean .25s. End-to-end 3 tokens in1s is 3 tokens/s but not reciprocal mean ITL because TTFT is included. A request with one token has no ITL observations.|TTFT .5s，间隔.2/.3均.25s；端到端3/s非 ITL 倒数因含 TTFT。单 token 无 ITL 观测。",
-    "extension": "Generate timestamped traces with length mixture, bursts and timeouts; report p50/p95 TTFT, token/request ITL, throughput, goodput and excluded/empty responses. Compare scheduling at identical traces; real engine pins versions/hardware/concurrency and uses synchronized measurement.|造混长度尖峰超时轨迹，报 TTFT p50/p95、token/请求 ITL、吞吐 Goodput 及排除空响应。同轨迹比调度；真引擎固定版本硬件并发同步测。"
+    "concept": [
+      "TTFT measures request start to first emitted token. Inter-token latency (ITL) uses gaps between adjacent tokens; averaging per token versus per request weights workloads differently. Throughput measures tokens/time; goodput counts successful requests meeting explicit SLOs/time. Queue, prefill, decode and transport contribute differently.",
+      "TTFT 请求起至首发 token；ITL 相邻 token 间隔，按 token/请求均值权不同。吞吐 token/时间，Goodput 满 SLO 成功请求/时间。排队/prefill/decode/传输各贡献。"
+    ],
+    "question": [
+      "Start0, emitted token times [.5,.7,1.0] seconds. TTFT and mean ITL?",
+      "起0，token 时刻[.5,.7,1.0]秒，TTFT/平均 ITL？"
+    ],
+    "answer": [
+      "TTFT=.5s; gaps .2,.3, mean .25s. End-to-end 3 tokens in1s is 3 tokens/s but not reciprocal mean ITL because TTFT is included. A request with one token has no ITL observations.",
+      "TTFT .5s，间隔.2/.3均.25s；端到端3/s非 ITL 倒数因含 TTFT。单 token 无 ITL 观测。"
+    ],
+    "extension": [
+      "Generate timestamped traces with length mixture, bursts and timeouts; report p50/p95 TTFT, token/request ITL, throughput, goodput and excluded/empty responses. Compare scheduling at identical traces; real engine pins versions/hardware/concurrency and uses synchronized measurement.",
+      "造混长度尖峰超时轨迹，报 TTFT p50/p95、token/请求 ITL、吞吐 Goodput 及排除空响应。同轨迹比调度；真引擎固定版本硬件并发同步测。"
+    ]
   },
   {
     "id": "99-temporal-alignment",
-    "concept": "Multimodal streams need shared time origin and scale. Intervals use explicit boundary semantics; overlap IoU measures temporal coincidence, not semantic correctness. Audio/video clocks may have offset, drift and jitter. Preserve source ranges and alignment uncertainty.|多模态流需共享时间原点尺度，区间明边界；IoU 衡时交非语义正确。音视频时钟偏移漂移抖动；保源区间和对齐不确定。",
-    "question": "A=[2,5), B=[1,3), C=[5,7). Overlap and IoU for A/B and A/C?|A=[2,5)、B=[1,3)、C=[5,7)，A/B 和 A/C 交及 IoU？",
-    "answer": "A/B overlap1, union4, IoU .25; A/C touch only, overlap0, IoU0. Clock offset can make apparent overlap without real coincidence. Align clocks before matching and define tolerance.|A/B交1并4 IoU.25；A/C仅接触，交0 IoU0。时钟偏移可假重叠，先校时再匹配定义容忍。",
-    "extension": "Simulate true audio/video events with offsets/drift/jitter; compare nearest-frame, interval overlap and tolerance expansion. Report event precision/recall, time error and wrong-source citations. Test exact boundaries and duplicate modalities, separate temporal and semantic labels.|模拟真音视频事件偏漂抖，比最近帧/区间交/扩窗，报事件精召、时间误差错源引用；测边界重复模态，时序与语义标签分开。"
+    "concept": [
+      "Multimodal streams need shared time origin and scale. Intervals use explicit boundary semantics; overlap IoU measures temporal coincidence, not semantic correctness. Audio/video clocks may have offset, drift and jitter. Preserve source ranges and alignment uncertainty.",
+      "多模态流需共享时间原点尺度，区间明边界；IoU 衡时交非语义正确。音视频时钟偏移漂移抖动；保源区间和对齐不确定。"
+    ],
+    "question": [
+      "A=[2,5), B=[1,3), C=[5,7). Overlap and IoU for A/B and A/C?",
+      "A=[2,5)、B=[1,3)、C=[5,7)，A/B 和 A/C 交及 IoU？"
+    ],
+    "answer": [
+      "A/B overlap1, union4, IoU .25; A/C touch only, overlap0, IoU0. Clock offset can make apparent overlap without real coincidence. Align clocks before matching and define tolerance.",
+      "A/B交1并4 IoU.25；A/C仅接触，交0 IoU0。时钟偏移可假重叠，先校时再匹配定义容忍。"
+    ],
+    "extension": [
+      "Simulate true audio/video events with offsets/drift/jitter; compare nearest-frame, interval overlap and tolerance expansion. Report event precision/recall, time error and wrong-source citations. Test exact boundaries and duplicate modalities, separate temporal and semantic labels.",
+      "模拟真音视频事件偏漂抖，比最近帧/区间交/扩窗，报事件精召、时间误差错源引用；测边界重复模态，时序与语义标签分开。"
+    ]
   },
   {
     "id": "100-vad-turns",
-    "concept": "Voice activity detection estimates speech presence from audio. Hysteresis starts after N active frames and ends after M quiet frames to suppress brief noise and pauses. It is not semantic turn completion. Endpoint delay, pre-roll, echo and barge-in require explicit streaming state.|VAD 估声学语音存在；滞回 N 活跃启、M 静音终，抑短噪和停顿。非语义轮结束；端点延迟、Pre-roll、回声、打断需显式流态。",
-    "question": "20ms frame, start3, end10. Confirmation delays? Can 120ms pause end turn?|20ms帧、start3、end10，确认延迟？120ms 停能结束？",
-    "answer": "Onset about40ms relative to first active-frame timestamp (three frames span60ms of audio); endpoint requires200ms quiet. 120ms gives6 frames, not enough. Long pause can still be a semantic continuation; ASR/dialogue policy can refine.|相对首活跃时间戳启动约40ms（三帧音频60ms），端点200ms静音。120ms仅6帧不够；长停仍可语义续，ASR/对话策略补。",
-    "extension": "Simulate ground-truth speech flags, false positives/negatives, pauses and playback overlap; sweep thresholds and report false starts, split/merge, missed turns and endpoint delay. Build barge-in state with cancellation and retained audio; true acoustic VAD/ASR requires separate recorded evaluation.|模拟真语音标志/误报漏检/停顿/播报重叠，扫阈报假启拆合漏轮端点延迟。打断状态取消并保音频；真声学 VAD/ASR 独立录音评估。"
+    "concept": [
+      "Voice activity detection estimates speech presence from audio. Hysteresis starts after N active frames and ends after M quiet frames to suppress brief noise and pauses. It is not semantic turn completion. Endpoint delay, pre-roll, echo and barge-in require explicit streaming state.",
+      "VAD 估声学语音存在；滞回 N 活跃启、M 静音终，抑短噪和停顿。非语义轮结束；端点延迟、Pre-roll、回声、打断需显式流态。"
+    ],
+    "question": [
+      "20ms frame, start3, end10. Confirmation delays? Can 120ms pause end turn?",
+      "20ms帧、start3、end10，确认延迟？120ms 停能结束？"
+    ],
+    "answer": [
+      "Onset about40ms relative to first active-frame timestamp (three frames span60ms of audio); endpoint requires200ms quiet. 120ms gives6 frames, not enough. Long pause can still be a semantic continuation; ASR/dialogue policy can refine.",
+      "相对首活跃时间戳启动约40ms（三帧音频60ms），端点200ms静音。120ms仅6帧不够；长停仍可语义续，ASR/对话策略补。"
+    ],
+    "extension": [
+      "Simulate ground-truth speech flags, false positives/negatives, pauses and playback overlap; sweep thresholds and report false starts, split/merge, missed turns and endpoint delay. Build barge-in state with cancellation and retained audio; true acoustic VAD/ASR requires separate recorded evaluation.",
+      "模拟真语音标志/误报漏检/停顿/播报重叠，扫阈报假启拆合漏轮端点延迟。打断状态取消并保音频；真声学 VAD/ASR 独立录音评估。"
+    ]
   }
 ]

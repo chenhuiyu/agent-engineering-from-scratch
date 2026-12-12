@@ -19,7 +19,8 @@ def read_rows(prefix):
     return rows
 
 def lang(text, zh):
-    pair = text if isinstance(text, list) else text.split("|")
+    pair = text
+    assert isinstance(pair, list), "Use explicit [English, Chinese] pairs; formulas can contain pipes."
     assert len(pair)==2 and all(p.strip() for p in pair), text
     return pair[int(zh)].strip()
 
@@ -190,6 +191,41 @@ This is an open research question with a reference design, not a claim that ever
 
 </details>"""
 
+
+def advanced_block(row, zh):
+    l = lambda field: lang(row[field], zh)
+    if zh:
+        return f"""## 参考解答与研究验收
+
+**自测题：** {l("question")}
+
+<details><summary>参考答案</summary>
+
+{l("answer")}
+
+</details>
+
+**扩展研究参考方案**
+
+{l("extension")}
+
+先核验[原始参考实现](solution.py)与[测试](test_lab.py)，再独立实现扩展。记录基线、控制变量、种子、失败样本和实际结果。参考方案不是已运行的扩展实验；不要用教学数值冒充测量。"""
+    return f"""## Worked solution and research acceptance
+
+**Self-check:** {l("question")}
+
+<details><summary>Reference answer</summary>
+
+{l("answer")}
+
+</details>
+
+**Reference research design**
+
+{l("extension")}
+
+Verify the [original reference implementation](solution.py) and [tests](test_lab.py), then implement the extension independently. Record the baseline, controls, seeds, failed cases and actual results. This reference design is not a claim that the extension was run; never substitute teaching numbers for measurements."""
+
 def publish(path, body, check):
     text = path.read_text(encoding="utf-8")
     new = BEGIN+"\n"+body.strip()+"\n"+END
@@ -215,12 +251,13 @@ def main():
         suffix=".zh-CN" if zh else ""
         for r in lessons:
             publish(ROOT/"lessons"/r["id"]/f"README{suffix}.md",block(r,zh),args.check)
+            publish(ROOT/"lessons"/r["id"]/f"DEEP_DIVE{suffix}.md",advanced_block(r,zh),args.check)
         for r in papers:
             publish(ROOT/"papers"/f'{r["id"]}{suffix}.md',block(r,zh,paper=True),args.check)
         for id in ("06","16"):
             text=(ROOT/"papers"/f"{id}{suffix}.md").read_text(encoding="utf-8")
             assert "<details>" in text and len(text)>4000, id
-    print(f"{'Verified' if args.check else 'Published'} 100 bilingual lesson notes and 48 bilingual paper expansions; preserved two long-form paper guides.")
+    print(f"{'Verified' if args.check else 'Published'} 100 bilingual lesson notes, 100 bilingual deep-dive answer companions and 48 bilingual paper expansions; preserved two long-form paper guides.")
 
 if __name__=="__main__":
     main()

@@ -2,201 +2,501 @@
   {
     "id": "26",
     "lesson": "52-reinforce-bandit",
-    "concept": "Policy-gradient methods optimize expected return using the score function of the policy. In a discounted episodic setting, a sampled return can weight the gradient of log probability of actions; the policy-gradient theorem explains how state visitation enters the expectation. An action-independent baseline can reduce variance without changing the expected score gradient.|策略梯度用策略 score function 优化期望回报。在折扣情景中采样回报加权动作 log 概率梯度；策略梯度定理解释状态访问分布如何进入期望。与动作无关的基线可降方差且不改期望 score 梯度。",
-    "question": "Bernoulli p=sigmoid(θ)=.25, reward=a. Derive dE[r]/dθ.|Bernoulli p=sigmoid(θ)=.25，奖励=a，推导 dE[r]/dθ。",
-    "answer": "E[r]=p, derivative p(1−p)=.1875. The estimator a(a−p) has expectation .1875. Subtract a constant b from a: E[b(a−p)]=0. This is a one-step example, not the entire theorem for general trajectories.|E[r]=p，导数 p(1−p)=.1875。估计量 a(a−p) 期望 .1875。减常数 b 后 E[b(a−p)]=0。仅单步例子非一般轨迹完整定理。",
-    "experiment": "Freeze θ, enumerate exact gradient, sample many independent batches and compare bias/variance with and without constant baseline. Then train separately and report returns. State-action-dependent baseline without correction may bias the estimate.|冻结 θ 枚举精确梯度，多独立批比较有无常基线的偏差/方差。另做训练报回报。依赖动作的基线无修正可引偏。"
+    "concept": [
+      "Policy-gradient methods optimize expected return using the score function of the policy. In a discounted episodic setting, a sampled return can weight the gradient of log probability of actions; the policy-gradient theorem explains how state visitation enters the expectation. An action-independent baseline can reduce variance without changing the expected score gradient.",
+      "策略梯度用策略 score function 优化期望回报。在折扣情景中采样回报加权动作 log 概率梯度；策略梯度定理解释状态访问分布如何进入期望。与动作无关的基线可降方差且不改期望 score 梯度。"
+    ],
+    "question": [
+      "Bernoulli p=sigmoid(θ)=.25, reward=a. Derive dE[r]/dθ.",
+      "Bernoulli p=sigmoid(θ)=.25，奖励=a，推导 dE[r]/dθ。"
+    ],
+    "answer": [
+      "E[r]=p, derivative p(1−p)=.1875. The estimator a(a−p) has expectation .1875. Subtract a constant b from a: E[b(a−p)]=0. This is a one-step example, not the entire theorem for general trajectories.",
+      "E[r]=p，导数 p(1−p)=.1875。估计量 a(a−p) 期望 .1875。减常数 b 后 E[b(a−p)]=0。仅单步例子非一般轨迹完整定理。"
+    ],
+    "experiment": [
+      "Freeze θ, enumerate exact gradient, sample many independent batches and compare bias/variance with and without constant baseline. Then train separately and report returns. State-action-dependent baseline without correction may bias the estimate.",
+      "冻结 θ 枚举精确梯度，多独立批比较有无常基线的偏差/方差。另做训练报回报。依赖动作的基线无修正可引偏。"
+    ]
   },
   {
     "id": "27",
     "lesson": "48-gae",
-    "concept": "Generalized advantage estimation combines temporally discounted TD residuals to balance variance and bias. δ_t=r_t+γV(s_{t+1})−V(s_t); A_t=δ_t+γλ A_{t+1} with appropriate terminal masking. λ controls the trace horizon, while γ determines discounting; they play different roles.|GAE 组合折扣 TD 残差平衡方差偏差。δ_t=r_t+γV(s_{t+1})−V(s_t)；A_t=δ_t+γλ A_{t+1} 且终态 Mask。λ 控 trace 范围，γ 控折扣，角色不同。",
-    "question": "Given residuals [1,2], γ=.9, λ=.8 and terminal after second step, calculate advantages.|残差[1,2]、γ=.9、λ=.8、第二步后终止，求优势。",
-    "answer": "A1=2, A0=1+.72×2=2.44. λ=0 gives [1,2], λ=1 gives [2.8,2]. Distinguish true termination (no bootstrap) from time-limit truncation when the value function should bootstrap.|A1=2、A0=2.44。λ0为[1,2]，λ1为[2.8,2]。区分真实终止（不 bootstrap）与仍需价值 bootstrap 的时间截断。",
-    "experiment": "Construct known-return finite trajectories, sweep λ and value-function error, compare TD, GAE and Monte Carlo estimates across seeds. Report bias and variance against exact reference; a deterministic trajectory only tests recurrence, not estimator variance.|构造已知回报有限轨迹，扫 λ 与价值误差，多种子比 TD/GAE/MC；对精确参考报偏差方差。确定轨迹只验递推不验方差。"
+    "concept": [
+      "Generalized advantage estimation combines temporally discounted TD residuals to balance variance and bias. δ_t=r_t+γV(s_{t+1})−V(s_t); A_t=δ_t+γλ A_{t+1} with appropriate terminal masking. λ controls the trace horizon, while γ determines discounting; they play different roles.",
+      "GAE 组合折扣 TD 残差平衡方差偏差。δ_t=r_t+γV(s_{t+1})−V(s_t)；A_t=δ_t+γλ A_{t+1} 且终态 Mask。λ 控 trace 范围，γ 控折扣，角色不同。"
+    ],
+    "question": [
+      "Given residuals [1,2], γ=.9, λ=.8 and terminal after second step, calculate advantages.",
+      "残差[1,2]、γ=.9、λ=.8、第二步后终止，求优势。"
+    ],
+    "answer": [
+      "A1=2, A0=1+.72×2=2.44. λ=0 gives [1,2], λ=1 gives [2.8,2]. Distinguish true termination (no bootstrap) from time-limit truncation when the value function should bootstrap.",
+      "A1=2、A0=2.44。λ0为[1,2]，λ1为[2.8,2]。区分真实终止（不 bootstrap）与仍需价值 bootstrap 的时间截断。"
+    ],
+    "experiment": [
+      "Construct known-return finite trajectories, sweep λ and value-function error, compare TD, GAE and Monte Carlo estimates across seeds. Report bias and variance against exact reference; a deterministic trajectory only tests recurrence, not estimator variance.",
+      "构造已知回报有限轨迹，扫 λ 与价值误差，多种子比 TD/GAE/MC；对精确参考报偏差方差。确定轨迹只验递推不验方差。"
+    ]
   },
   {
     "id": "28",
     "lesson": "50-dpo-loss",
-    "concept": "DPO rewrites a KL-regularized preference objective using policy and reference log-probability ratios, giving a pairwise logistic loss on chosen versus rejected answers. It avoids explicit reward-model fitting and online rollout during the offline preference update; it still requires a reference policy and preference data.|DPO 以策略/参考 log 概率比改写 KL 正则偏好目标，对选中与拒绝回答用成对 logistic 损失。离线偏好更新免显式奖模型拟合和在线 rollout，仍需参考策略及偏好数据。",
-    "question": "Chosen policy-reference log ratio .7, rejected .2, β=.5. Calculate −log sigmoid(β(.7−.2)).|选中策略-参考 log 比 .7、拒绝 .2、β=.5，算损失。",
-    "answer": "Logit=.25; loss≈.57594. If both ratios shift equally, the pair loss stays constant. Use sequence log-probabilities on the intended completion tokens; masking and length differences influence training. A lower pair loss is not guaranteed better factual accuracy.|logit=.25，损失约.57594。两比同移不变。用目标回答 Token 的序列 log 概率；Mask 和长度影响训练。成对损失更低不保证事实准确。",
-    "experiment": "Use stable softplus and the DPO lab, test equal and extreme logits. On actual preference data compare SFT and DPO at matched base/reference, train split and compute; measure held-out preferences, factual correctness and length separately. Scalar loss is not full alignment training.|用稳定 softplus 与 DPO lab，测相同/极端 logit。真实偏好数据同 base/reference、训练划分和算力比 SFT/DPO，分报留出偏好、事实、长度。标量损失非完整对齐训练。"
+    "concept": [
+      "DPO rewrites a KL-regularized preference objective using policy and reference log-probability ratios, giving a pairwise logistic loss on chosen versus rejected answers. It avoids explicit reward-model fitting and online rollout during the offline preference update; it still requires a reference policy and preference data.",
+      "DPO 以策略/参考 log 概率比改写 KL 正则偏好目标，对选中与拒绝回答用成对 logistic 损失。离线偏好更新免显式奖模型拟合和在线 rollout，仍需参考策略及偏好数据。"
+    ],
+    "question": [
+      "Chosen policy-reference log ratio .7, rejected .2, β=.5. Calculate −log sigmoid(β(.7−.2)).",
+      "选中策略-参考 log 比 .7、拒绝 .2、β=.5，算损失。"
+    ],
+    "answer": [
+      "Logit=.25; loss≈.57594. If both ratios shift equally, the pair loss stays constant. Use sequence log-probabilities on the intended completion tokens; masking and length differences influence training. A lower pair loss is not guaranteed better factual accuracy.",
+      "logit=.25，损失约.57594。两比同移不变。用目标回答 Token 的序列 log 概率；Mask 和长度影响训练。成对损失更低不保证事实准确。"
+    ],
+    "experiment": [
+      "Use stable softplus and the DPO lab, test equal and extreme logits. On actual preference data compare SFT and DPO at matched base/reference, train split and compute; measure held-out preferences, factual correctness and length separately. Scalar loss is not full alignment training.",
+      "用稳定 softplus 与 DPO lab，测相同/极端 logit。真实偏好数据同 base/reference、训练划分和算力比 SFT/DPO，分报留出偏好、事实、长度。标量损失非完整对齐训练。"
+    ]
   },
   {
     "id": "29",
     "lesson": "51-grpo-advantages",
-    "concept": "DeepSeekMath introduces GRPO, a policy optimization approach that estimates relative advantage from responses sampled for one prompt, reducing dependence on a separate critic. Reward normalization, reference regularization and the clipped policy objective are distinct components. Group signal can vanish when rewards are equal.|DeepSeekMath 引入 GRPO，在同题采样回答估相对优势，降低对独立 critic 依赖。奖励归一、参考正则、裁剪策略目标是不同组件；同奖时组信号可消失。",
-    "question": "Group rewards [0,0,0,1]. Use population standard deviation for the toy normalization; compute advantages.|组奖励[0,0,0,1]，教学用总体标准差，求优势。",
-    "answer": "Mean=.25, SD≈.433, advantages≈[−.577,−.577,−.577,1.732]. Sum zero; all-correct group also zero. Under independent binary success p, equal-reward probability p^G+(1−p)^G. This does not model correlated completions or the whole training loss.|均值.25、SD约.433，优势约[-.577,-.577,-.577,1.732]，和零；全对也零。独立二元正确率 p 下同奖概率 p^G+(1−p)^G，非相关回答或完整损失。",
-    "experiment": "Run GRPO toy group sweep, compare observed zero-signal frequency with theory and with shared latent errors. At fixed rollout budget report informative groups, variance and cost. Full math-model replication also needs training corpus, verifier, checkpoint and policy optimizer.|运行 GRPO 玩具组扫描，比零信号观察/理论及共享潜在错误。固定 rollout 预算报有效组、方差、成本。完整数学模型复现需语料、验证器、权重、优化器。"
+    "concept": [
+      "DeepSeekMath introduces GRPO, a policy optimization approach that estimates relative advantage from responses sampled for one prompt, reducing dependence on a separate critic. Reward normalization, reference regularization and the clipped policy objective are distinct components. Group signal can vanish when rewards are equal.",
+      "DeepSeekMath 引入 GRPO，在同题采样回答估相对优势，降低对独立 critic 依赖。奖励归一、参考正则、裁剪策略目标是不同组件；同奖时组信号可消失。"
+    ],
+    "question": [
+      "Group rewards [0,0,0,1]. Use population standard deviation for the toy normalization; compute advantages.",
+      "组奖励[0,0,0,1]，教学用总体标准差，求优势。"
+    ],
+    "answer": [
+      "Mean=.25, SD≈.433, advantages≈[−.577,−.577,−.577,1.732]. Sum zero; all-correct group also zero. Under independent binary success p, equal-reward probability p^G+(1−p)^G. This does not model correlated completions or the whole training loss.",
+      "均值.25、SD约.433，优势约[-.577,-.577,-.577,1.732]，和零；全对也零。独立二元正确率 p 下同奖概率 p^G+(1−p)^G，非相关回答或完整损失。"
+    ],
+    "experiment": [
+      "Run GRPO toy group sweep, compare observed zero-signal frequency with theory and with shared latent errors. At fixed rollout budget report informative groups, variance and cost. Full math-model replication also needs training corpus, verifier, checkpoint and policy optimizer.",
+      "运行 GRPO 玩具组扫描，比零信号观察/理论及共享潜在错误。固定 rollout 预算报有效组、方差、成本。完整数学模型复现需语料、验证器、权重、优化器。"
+    ]
   },
   {
     "id": "30",
     "lesson": "72-rloo",
-    "concept": "RLOO estimates an action-independent baseline for each sampled response using rewards of the other responses from the same prompt. Under independent draws conditional on a prompt, this avoids using a sample's own reward in its baseline. It is not equivalent to dividing by group reward standard deviation.|RLOO 用同题其他回答奖励估每样本的与其动作无关基线。在给定题独立采样下避免自身奖励进入基线，不等于除组奖励标准差。",
-    "question": "Rewards [0,1,2]. Compute leave-one-out baseline and advantage for each.|奖励[0,1,2]，求各留一基线和优势。",
-    "answer": "Baselines [1.5,1,.5]; advantages [−1.5,0,1.5]. Centered rewards [−1,0,1] multiply by G/(G−1)=1.5. G=1 is undefined for LOO; correlated samples can break action-independence.|基线[1.5,1,.5]，优势[-1.5,0,1.5]；中心奖[-1,0,1]乘1.5。G1留一无定义；相关样本可破动作独立。",
-    "experiment": "On a frozen Bernoulli policy compare REINFORCE, constant baseline and LOO gradient estimates with exact expectation. Sweep group size at fixed total samples, record variance and bias. Full LLM runs need sequence log-probabilities and reference KL handling.|冻结 Bernoulli 策略，比 REINFORCE、常基线、LOO 梯度对精确期望。等样本扫组大小、报方差偏差；完整 LLM 需序列 log 概率和参考 KL。"
+    "concept": [
+      "RLOO estimates an action-independent baseline for each sampled response using rewards of the other responses from the same prompt. Under independent draws conditional on a prompt, this avoids using a sample's own reward in its baseline. It is not equivalent to dividing by group reward standard deviation.",
+      "RLOO 用同题其他回答奖励估每样本的与其动作无关基线。在给定题独立采样下避免自身奖励进入基线，不等于除组奖励标准差。"
+    ],
+    "question": [
+      "Rewards [0,1,2]. Compute leave-one-out baseline and advantage for each.",
+      "奖励[0,1,2]，求各留一基线和优势。"
+    ],
+    "answer": [
+      "Baselines [1.5,1,.5]; advantages [−1.5,0,1.5]. Centered rewards [−1,0,1] multiply by G/(G−1)=1.5. G=1 is undefined for LOO; correlated samples can break action-independence.",
+      "基线[1.5,1,.5]，优势[-1.5,0,1.5]；中心奖[-1,0,1]乘1.5。G1留一无定义；相关样本可破动作独立。"
+    ],
+    "experiment": [
+      "On a frozen Bernoulli policy compare REINFORCE, constant baseline and LOO gradient estimates with exact expectation. Sweep group size at fixed total samples, record variance and bias. Full LLM runs need sequence log-probabilities and reference KL handling.",
+      "冻结 Bernoulli 策略，比 REINFORCE、常基线、LOO 梯度对精确期望。等样本扫组大小、报方差偏差；完整 LLM 需序列 log 概率和参考 KL。"
+    ]
   },
   {
     "id": "31",
     "lesson": "73-reward-audit",
-    "concept": "DeepSeek-R1 studies reasoning-oriented reinforcement learning, including R1-Zero's direct RL approach and R1's multi-stage recipe. Verifiable outcome rewards can encourage useful reasoning behavior, but reward quality, task sampling and training compute matter. The distilled models are a distinct training stage, not simply the same RL policy at smaller size.|DeepSeek-R1 研究面向推理的 RL，含 R1-Zero 直接 RL 和 R1 多阶段方案。可验证结果奖可鼓励有效推理行为，但依赖奖质量、任务采样和算力。蒸馏模型是不同训练阶段，非同 RL 策略直接缩小。",
-    "question": "A verifier accepts answers that contain the correct number anywhere, including incorrect final answers with that number in an example. What can policy learn?|验证器只要文本任意位置含正确数字就通过，哪怕最终错而示例含该数。策略可能学到什么？",
-    "answer": "It can optimize the imperfect test rather than solving the task. Require unambiguous final-answer parsing, independent verifier tests and hidden adversarial examples. Higher reward alone cannot establish improved reasoning or generalization.|可优化不完美测试而非解题。需无歧义最终答案解析、独立验证器测试、隐藏反例。高奖不能单独证明推理或泛化改善。",
-    "experiment": "Audit a synthetic math verifier with correct, incorrect and malformed outputs; compare rewards to exact answer labels. For model replication separate cold-start SFT, RL and distillation ablations; hold model, task distribution and compute explicit. Do not claim a toy audit reproduces R1.|用对/错/畸形输出审计合成数学验证器，比奖与精确标签。真实复现分冷启动 SFT/RL/蒸馏消融，明确模型/分布/算力。玩具审计非 R1 复现。"
+    "concept": [
+      "DeepSeek-R1 studies reasoning-oriented reinforcement learning, including R1-Zero's direct RL approach and R1's multi-stage recipe. Verifiable outcome rewards can encourage useful reasoning behavior, but reward quality, task sampling and training compute matter. The distilled models are a distinct training stage, not simply the same RL policy at smaller size.",
+      "DeepSeek-R1 研究面向推理的 RL，含 R1-Zero 直接 RL 和 R1 多阶段方案。可验证结果奖可鼓励有效推理行为，但依赖奖质量、任务采样和算力。蒸馏模型是不同训练阶段，非同 RL 策略直接缩小。"
+    ],
+    "question": [
+      "A verifier accepts answers that contain the correct number anywhere, including incorrect final answers with that number in an example. What can policy learn?",
+      "验证器只要文本任意位置含正确数字就通过，哪怕最终错而示例含该数。策略可能学到什么？"
+    ],
+    "answer": [
+      "It can optimize the imperfect test rather than solving the task. Require unambiguous final-answer parsing, independent verifier tests and hidden adversarial examples. Higher reward alone cannot establish improved reasoning or generalization.",
+      "可优化不完美测试而非解题。需无歧义最终答案解析、独立验证器测试、隐藏反例。高奖不能单独证明推理或泛化改善。"
+    ],
+    "experiment": [
+      "Audit a synthetic math verifier with correct, incorrect and malformed outputs; compare rewards to exact answer labels. For model replication separate cold-start SFT, RL and distillation ablations; hold model, task distribution and compute explicit. Do not claim a toy audit reproduces R1.",
+      "用对/错/畸形输出审计合成数学验证器，比奖与精确标签。真实复现分冷启动 SFT/RL/蒸馏消融，明确模型/分布/算力。玩具审计非 R1 复现。"
+    ]
   },
   {
     "id": "32",
     "lesson": "54-online-attention",
-    "concept": "FlashAttention is IO-aware exact attention: it tiles computation and maintains stable softmax statistics so it need not materialize the complete score/probability matrices in high-bandwidth memory. It changes data movement rather than replacing full attention with an approximate sparse pattern. Floating-point order still matters.|FlashAttention 是 IO-aware 精确注意力，分块计算、保持稳定 Softmax 统计，避免在 HBM 物化整分数/概率矩阵。改变数据搬运而非用近似稀疏替代全注意力；浮点顺序仍影响舍入。",
-    "question": "Scores 1000,999, values 2,4. Compute stable output after subtracting maximum.|分数1000/999、值2/4，减最大值后求稳定输出。",
-    "answer": "Output=(2+4e^(−1))/(1+e^(−1))≈2.53788. Merging blocks rescales both denominator and numerator onto common max; arithmetic remains equivalent in real numbers. It does not prove a speedup in Python.|输出约2.53788。块合并将分子/分母统一最大值尺度；实数算术等价，不证明 Python 加速。",
-    "experiment": "Run scalar online attention lab then extend to vector outputs and masking. Compare dense and tiled output/gradients. GPU experiment fixes device, dtype, shape and kernel version; warm up, synchronize, report peak memory and latency. Tiling alone does not remove quadratic attention FLOPs.|运行标量在线 Attention 后扩向量/Mask，比全量/分块输出梯度。GPU 固定设备/dtype/shape/kernel 版本，预热同步报峰显存和延迟；分块不消除平方 FLOPs。"
+    "concept": [
+      "FlashAttention is IO-aware exact attention: it tiles computation and maintains stable softmax statistics so it need not materialize the complete score/probability matrices in high-bandwidth memory. It changes data movement rather than replacing full attention with an approximate sparse pattern. Floating-point order still matters.",
+      "FlashAttention 是 IO-aware 精确注意力，分块计算、保持稳定 Softmax 统计，避免在 HBM 物化整分数/概率矩阵。改变数据搬运而非用近似稀疏替代全注意力；浮点顺序仍影响舍入。"
+    ],
+    "question": [
+      "Scores 1000,999, values 2,4. Compute stable output after subtracting maximum.",
+      "分数1000/999、值2/4，减最大值后求稳定输出。"
+    ],
+    "answer": [
+      "Output=(2+4e^(−1))/(1+e^(−1))≈2.53788. Merging blocks rescales both denominator and numerator onto common max; arithmetic remains equivalent in real numbers. It does not prove a speedup in Python.",
+      "输出约2.53788。块合并将分子/分母统一最大值尺度；实数算术等价，不证明 Python 加速。"
+    ],
+    "experiment": [
+      "Run scalar online attention lab then extend to vector outputs and masking. Compare dense and tiled output/gradients. GPU experiment fixes device, dtype, shape and kernel version; warm up, synchronize, report peak memory and latency. Tiling alone does not remove quadratic attention FLOPs.",
+      "运行标量在线 Attention 后扩向量/Mask，比全量/分块输出梯度。GPU 固定设备/dtype/shape/kernel 版本，预热同步报峰显存和延迟；分块不消除平方 FLOPs。"
+    ]
   },
   {
     "id": "33",
     "lesson": "54-online-attention",
-    "concept": "FlashAttention-2 improves exact attention kernel efficiency through work partitioning, parallelism and reducing non-matmul operations. It uses the same mathematical attention target; speed depends on hardware occupancy, shapes and memory hierarchy, not merely changing asymptotic complexity.|FlashAttention-2 通过工作划分、并行与减少非矩阵乘操作提升精确注意力 kernel 效率。数学目标相同，速度依硬件占用、shape、存储层次而非仅改渐近复杂度。",
-    "question": "For N=4096, tile width 128, how many key tiles per query row block in unmasked full attention? Is that the number of GPU launches?|N4096、tile宽128，无 Mask 全注意力每 Query 块几个 Key 块？等于 GPU launch 数吗？",
-    "answer": "32 tiles; no, a kernel can process many tiles and thread blocks in one launch. Causal masks can skip some work. Actual performance depends on scheduling and memory movement, not tile count alone.|32块；不等于，一个 kernel 可处理很多 tile/thread block。因果 Mask 可跳部分工作；实际依调度/搬运非仅 tile 数。",
-    "experiment": "Compare FA1/FA2 and framework reference on identical supported hardware/dtypes/sequence lengths and causal settings. Verify tolerances, measure forward/backward separately, warm-up and synchronization. Offline recurrence lab validates numerical mechanism only.|同支持硬件/dtype/长度/因果设置比 FA1/FA2/框架参考。验容差、分前反向、预热同步；离线递推仅验数值机制。"
+    "concept": [
+      "FlashAttention-2 improves exact attention kernel efficiency through work partitioning, parallelism and reducing non-matmul operations. It uses the same mathematical attention target; speed depends on hardware occupancy, shapes and memory hierarchy, not merely changing asymptotic complexity.",
+      "FlashAttention-2 通过工作划分、并行与减少非矩阵乘操作提升精确注意力 kernel 效率。数学目标相同，速度依硬件占用、shape、存储层次而非仅改渐近复杂度。"
+    ],
+    "question": [
+      "For N=4096, tile width 128, how many key tiles per query row block in unmasked full attention? Is that the number of GPU launches?",
+      "N4096、tile宽128，无 Mask 全注意力每 Query 块几个 Key 块？等于 GPU launch 数吗？"
+    ],
+    "answer": [
+      "32 tiles; no, a kernel can process many tiles and thread blocks in one launch. Causal masks can skip some work. Actual performance depends on scheduling and memory movement, not tile count alone.",
+      "32块；不等于，一个 kernel 可处理很多 tile/thread block。因果 Mask 可跳部分工作；实际依调度/搬运非仅 tile 数。"
+    ],
+    "experiment": [
+      "Compare FA1/FA2 and framework reference on identical supported hardware/dtypes/sequence lengths and causal settings. Verify tolerances, measure forward/backward separately, warm-up and synchronization. Offline recurrence lab validates numerical mechanism only.",
+      "同支持硬件/dtype/长度/因果设置比 FA1/FA2/框架参考。验容差、分前反向、预热同步；离线递推仅验数值机制。"
+    ]
   },
   {
     "id": "34",
     "lesson": "55-kv-memory",
-    "concept": "PagedAttention uses block-based KV cache management, mapping logical token blocks to physical blocks and enabling sharing/copy-on-write. This reduces allocation fragmentation and permits flexible scheduling; it does not change the number of K/V values required per token for a given model.|PagedAttention 按块管理 KV Cache，逻辑块映射物理块并支持共享/写时复制。降低分配碎片、灵活调度；不改变给定模型每 Token 所需 K/V 数量。",
-    "question": "Block size16 tokens; three sequences lengths 17,31,32 with no sharing. How many blocks and wasted token slots?|块16 Token，三序列长17/31/32、无共享，块数及浪费槽？",
-    "answer": "Each needs 2 blocks, total6×16=96 slots; used80, unused16. Sharing identical prefixes can save physical blocks but divergent writes need copy-on-write. Metadata and allocator overhead are not included.|各2块，总96槽、使用80、空16。相同前缀共享可省物理块，分叉写需 COW；未计元数据和分配器。",
-    "experiment": "Simulate allocation/free, variable-length arrivals and prefix forks. Compare contiguous maximum reservations and block allocation at fixed workload; report occupancy, fragmentation, OOM, TTFT/TPOT only if measured on a real engine. Test reference counts on cancellation.|模拟分配释放、变长到达、前缀分叉；同负载比连续最大预留/块分配，报占用碎片 OOM；真实引擎实测才报 TTFT/TPOT，取消测引用计数。"
+    "concept": [
+      "PagedAttention uses block-based KV cache management, mapping logical token blocks to physical blocks and enabling sharing/copy-on-write. This reduces allocation fragmentation and permits flexible scheduling; it does not change the number of K/V values required per token for a given model.",
+      "PagedAttention 按块管理 KV Cache，逻辑块映射物理块并支持共享/写时复制。降低分配碎片、灵活调度；不改变给定模型每 Token 所需 K/V 数量。"
+    ],
+    "question": [
+      "Block size16 tokens; three sequences lengths 17,31,32 with no sharing. How many blocks and wasted token slots?",
+      "块16 Token，三序列长17/31/32、无共享，块数及浪费槽？"
+    ],
+    "answer": [
+      "Each needs 2 blocks, total6×16=96 slots; used80, unused16. Sharing identical prefixes can save physical blocks but divergent writes need copy-on-write. Metadata and allocator overhead are not included.",
+      "各2块，总96槽、使用80、空16。相同前缀共享可省物理块，分叉写需 COW；未计元数据和分配器。"
+    ],
+    "experiment": [
+      "Simulate allocation/free, variable-length arrivals and prefix forks. Compare contiguous maximum reservations and block allocation at fixed workload; report occupancy, fragmentation, OOM, TTFT/TPOT only if measured on a real engine. Test reference counts on cancellation.",
+      "模拟分配释放、变长到达、前缀分叉；同负载比连续最大预留/块分配，报占用碎片 OOM；真实引擎实测才报 TTFT/TPOT，取消测引用计数。"
+    ]
   },
   {
     "id": "35",
     "lesson": "57-speculative-sampling",
-    "concept": "Speculative decoding uses a cheaper draft to propose tokens and a target to verify several proposals. Corrected rejection sampling preserves the target distribution under matching conditional distributions and acceptance logic. Speed comes from amortizing expensive target work, not from the draft being always correct.|推测解码让便宜草稿提议 Token、目标验证多个提议。匹配条件分布及接受逻辑时修正拒绝采样保持目标分布。加速源自摊薄昂贵目标工作，非草稿总正确。",
-    "question": "Target p=(.8,.2), draft q=(.5,.5). Compute acceptance and residual distribution.|目标 p=(.8,.2)、草稿 q=(.5,.5)，求接受率和残差分布。",
-    "answer": "Accepted mass (.5,.2), total .7; rejected mass .3 goes only to token0. Final distribution (.8,.2). If q has zero probability for a target token, it can still appear via residual; handle zero-rejection case separately.|接受质量(.5,.2)，总.7；拒绝.3全给0；最终(.8,.2)。q 为零的目标 Token 仍可由残差出现；单独处理无拒绝。",
-    "experiment": "Run single-token correction and compare empirical frequencies with target; extend to conditional two-step tree, enumerate exact sequence probabilities. Measure engine latency with draft cost, verification, bonus tokens, batching and workload; acceptance alone is not speedup.|运行单 Token 修正比经验/目标频率，扩条件两步树枚举精确序列概率。引擎测延迟计草稿/验证/bonus/batch/负载；接受率非加速比。"
+    "concept": [
+      "Speculative decoding uses a cheaper draft to propose tokens and a target to verify several proposals. Corrected rejection sampling preserves the target distribution under matching conditional distributions and acceptance logic. Speed comes from amortizing expensive target work, not from the draft being always correct.",
+      "推测解码让便宜草稿提议 Token、目标验证多个提议。匹配条件分布及接受逻辑时修正拒绝采样保持目标分布。加速源自摊薄昂贵目标工作，非草稿总正确。"
+    ],
+    "question": [
+      "Target p=(.8,.2), draft q=(.5,.5). Compute acceptance and residual distribution.",
+      "目标 p=(.8,.2)、草稿 q=(.5,.5)，求接受率和残差分布。"
+    ],
+    "answer": [
+      "Accepted mass (.5,.2), total .7; rejected mass .3 goes only to token0. Final distribution (.8,.2). If q has zero probability for a target token, it can still appear via residual; handle zero-rejection case separately.",
+      "接受质量(.5,.2)，总.7；拒绝.3全给0；最终(.8,.2)。q 为零的目标 Token 仍可由残差出现；单独处理无拒绝。"
+    ],
+    "experiment": [
+      "Run single-token correction and compare empirical frequencies with target; extend to conditional two-step tree, enumerate exact sequence probabilities. Measure engine latency with draft cost, verification, bonus tokens, batching and workload; acceptance alone is not speedup.",
+      "运行单 Token 修正比经验/目标频率，扩条件两步树枚举精确序列概率。引擎测延迟计草稿/验证/bonus/batch/负载；接受率非加速比。"
+    ]
   },
   {
     "id": "36",
     "lesson": "57-speculative-sampling",
-    "concept": "Speculative sampling is another contemporaneous formulation of draft proposal and target correction for autoregressive decoding. It ensures the generated sequence follows the target sampling distribution under its assumptions. The verification process must condition on the accepted prefix; accepting an incompatible suffix after rejection can bias the output.|Speculative Sampling 是同期草稿提议与目标修正自回归解码方案，满足假设时序列遵目标采样分布。验证需按接受前缀条件化，拒绝后继续接受不兼容后缀会引偏。",
-    "question": "p=(.6,.4), q=(.9,.1). What is acceptance and rejection distribution?|p=(.6,.4)、q=(.9,.1)，接受率与拒绝残差？",
-    "answer": "Acceptance=min(.6,.9)+min(.4,.1)=.7; residual=(0,1). A proposed token0 accepts with 2/3, token1 with 1. Overall output remains (.6,.4). This is a one-token proof, not a multi-token implementation.|接受 .7、残差(0,1)；提议0接受2/3、1接受1，输出仍(.6,.4)。仅单 Token 证明非多 Token 实现。",
-    "experiment": "Use the same sampling lab with several draft-target gaps and zero-support cases; compare naive draft sampling as a deliberately biased baseline. For multistep experiment regenerate draft after rejection and test prefix-conditioned sequence frequencies. Document RNG and confidence intervals.|采样 lab 加不同差距与零支持，比朴素草稿有偏基线。多步拒绝后重提议，测前缀条件序列频率；记录 RNG/区间。"
+    "concept": [
+      "Speculative sampling is another contemporaneous formulation of draft proposal and target correction for autoregressive decoding. It ensures the generated sequence follows the target sampling distribution under its assumptions. The verification process must condition on the accepted prefix; accepting an incompatible suffix after rejection can bias the output.",
+      "Speculative Sampling 是同期草稿提议与目标修正自回归解码方案，满足假设时序列遵目标采样分布。验证需按接受前缀条件化，拒绝后继续接受不兼容后缀会引偏。"
+    ],
+    "question": [
+      "p=(.6,.4), q=(.9,.1). What is acceptance and rejection distribution?",
+      "p=(.6,.4)、q=(.9,.1)，接受率与拒绝残差？"
+    ],
+    "answer": [
+      "Acceptance=min(.6,.9)+min(.4,.1)=.7; residual=(0,1). A proposed token0 accepts with 2/3, token1 with 1. Overall output remains (.6,.4). This is a one-token proof, not a multi-token implementation.",
+      "接受 .7、残差(0,1)；提议0接受2/3、1接受1，输出仍(.6,.4)。仅单 Token 证明非多 Token 实现。"
+    ],
+    "experiment": [
+      "Use the same sampling lab with several draft-target gaps and zero-support cases; compare naive draft sampling as a deliberately biased baseline. For multistep experiment regenerate draft after rejection and test prefix-conditioned sequence frequencies. Document RNG and confidence intervals.",
+      "采样 lab 加不同差距与零支持，比朴素草稿有偏基线。多步拒绝后重提议，测前缀条件序列频率；记录 RNG/区间。"
+    ]
   },
   {
     "id": "37",
     "lesson": "58-continuous-batching",
-    "concept": "Orca schedules generative-model serving at iteration granularity rather than waiting for an entire static batch to finish. Selective batching handles operations with different characteristics. Shorter requests can leave while new requests enter; scheduling must still respect capacity and fairness.|Orca 按生成迭代粒度调度而非等待整个静态批完成；选择性 batch 处理不同特性操作。短请求完成可退出、新请求加入；仍受容量和公平约束。",
-    "question": "Two slots, jobs require 1 and 4 decode steps at t0, another 1-step job arrives t1. When can third job start under static versus iteration batching?|两槽，t0 任务需1/4解码步，t1来1步任务；静态与迭代 batch 第三项何时开始？",
-    "answer": "With unit steps and no prefill overhead, static waits until t4, iteration can use freed slot at t1. This is a discrete scheduling illustration; real throughput and inter-token latency depend on compute and memory.|单位步无 prefill 开销，静态等 t4，迭代 t1 可用空槽。离散调度示例，真实吞吐/Token 间延迟依计算/内存。",
-    "experiment": "Run scheduler simulator with fixed arrivals and lengths, compare static and continuous; report completion delay, slot utilization and fairness, not GPU milliseconds. Real serving benchmark must account for prefill, KV capacity and request arrivals.|固定到达和长度跑调度模拟，比静态/连续，报完成延迟、槽利用、公平非 GPU 毫秒。真实需计 prefill/KV/到达。"
+    "concept": [
+      "Orca schedules generative-model serving at iteration granularity rather than waiting for an entire static batch to finish. Selective batching handles operations with different characteristics. Shorter requests can leave while new requests enter; scheduling must still respect capacity and fairness.",
+      "Orca 按生成迭代粒度调度而非等待整个静态批完成；选择性 batch 处理不同特性操作。短请求完成可退出、新请求加入；仍受容量和公平约束。"
+    ],
+    "question": [
+      "Two slots, jobs require 1 and 4 decode steps at t0, another 1-step job arrives t1. When can third job start under static versus iteration batching?",
+      "两槽，t0 任务需1/4解码步，t1来1步任务；静态与迭代 batch 第三项何时开始？"
+    ],
+    "answer": [
+      "With unit steps and no prefill overhead, static waits until t4, iteration can use freed slot at t1. This is a discrete scheduling illustration; real throughput and inter-token latency depend on compute and memory.",
+      "单位步无 prefill 开销，静态等 t4，迭代 t1 可用空槽。离散调度示例，真实吞吐/Token 间延迟依计算/内存。"
+    ],
+    "experiment": [
+      "Run scheduler simulator with fixed arrivals and lengths, compare static and continuous; report completion delay, slot utilization and fairness, not GPU milliseconds. Real serving benchmark must account for prefill, KV capacity and request arrivals.",
+      "固定到达和长度跑调度模拟，比静态/连续，报完成延迟、槽利用、公平非 GPU 毫秒。真实需计 prefill/KV/到达。"
+    ]
   },
   {
     "id": "38",
     "lesson": "56-prefix-cache",
-    "concept": "SGLang combines a structured language-model programming interface with runtime techniques including prefix reuse through RadixAttention. Prefix reuse avoids recomputing shared exact token prefixes when cache identity and execution context match. Cache reuse is not semantic similarity caching.|SGLang 结合结构化 LLM 编程接口与 RadixAttention 前缀复用等运行时技术。缓存身份及执行上下文一致时共享精确 Token 前缀免重算；非语义相似缓存。",
-    "question": "Requests share 100 prefix tokens then each has 20 unique tokens. For three requests, how many prefill token positions if prefix computed once versus independently, ignoring cache overhead?|三请求共享100前缀各20独有，无缓存开销时复用/独立 prefill Token 数？",
-    "answer": "Independent 360; shared 160, saving 200 token positions. This does not directly imply latency ratio. Model revision, adapter, positional configuration and tenant boundaries may invalidate reuse.|独立360、共享160、省200位置；不直接等于延迟比例。模型版本、Adapter、位置配置、租户边界可使复用无效。",
-    "experiment": "Run prefix-cache lab with exact prefix overlap, adversarial near-prefix and tenant/version changes. Record hit rate, saved token positions, evictions. Real SGLang comparison fixes hardware, workloads, engine version, sampling and latency SLO.|前缀 lab 测精确重叠、近似前缀、租户/版本变化，报命中、省位置、驱逐。真实 SGLang 固定硬件负载版本采样和延迟 SLO。"
+    "concept": [
+      "SGLang combines a structured language-model programming interface with runtime techniques including prefix reuse through RadixAttention. Prefix reuse avoids recomputing shared exact token prefixes when cache identity and execution context match. Cache reuse is not semantic similarity caching.",
+      "SGLang 结合结构化 LLM 编程接口与 RadixAttention 前缀复用等运行时技术。缓存身份及执行上下文一致时共享精确 Token 前缀免重算；非语义相似缓存。"
+    ],
+    "question": [
+      "Requests share 100 prefix tokens then each has 20 unique tokens. For three requests, how many prefill token positions if prefix computed once versus independently, ignoring cache overhead?",
+      "三请求共享100前缀各20独有，无缓存开销时复用/独立 prefill Token 数？"
+    ],
+    "answer": [
+      "Independent 360; shared 160, saving 200 token positions. This does not directly imply latency ratio. Model revision, adapter, positional configuration and tenant boundaries may invalidate reuse.",
+      "独立360、共享160、省200位置；不直接等于延迟比例。模型版本、Adapter、位置配置、租户边界可使复用无效。"
+    ],
+    "experiment": [
+      "Run prefix-cache lab with exact prefix overlap, adversarial near-prefix and tenant/version changes. Record hit rate, saved token positions, evictions. Real SGLang comparison fixes hardware, workloads, engine version, sampling and latency SLO.",
+      "前缀 lab 测精确重叠、近似前缀、租户/版本变化，报命中、省位置、驱逐。真实 SGLang 固定硬件负载版本采样和延迟 SLO。"
+    ]
   },
   {
     "id": "39",
     "lesson": "98-stream-latency",
-    "concept": "DistServe separates prefill and decoding resources to improve goodput under latency objectives. Prefill is often compute-heavy, decoding often memory-bandwidth-sensitive; disaggregation allows distinct parallelism and resource provisioning but introduces KV-transfer and network cost.|DistServe 分离 prefill/decoding 资源，在延迟目标下提高 goodput。Prefill 常计算密集、解码常带宽敏感；分离可独立并行/配资源，但增 KV 传输与网络成本。",
-    "question": "100 requests finish; 75 meet both TTFT and TPOT SLO. What is goodput over 10 s compared with raw completion throughput?|100请求完成，75同时满足 TTFT/TPOT SLO，10秒 goodput 与原始吞吐？",
-    "answer": "Goodput=7.5 qualified requests/s, raw=10/s for this definition. Meeting TTFT but failing TPOT does not qualify. Transfer overhead can negate disaggregation gains at low load or slow links.|按定义 goodput7.5合格请求/s、原始10/s。仅 TTFT 达标 TPOT 不达不算；低负载/慢链路传输开销可抵消收益。",
-    "experiment": "Model prefill/decode service times and transfer with a deterministic simulator; sweep arrival rates and capacity splits. Real benchmark measures joint SLO goodput, TTFT, TPOT, transfer bytes and GPU utilization. Simulator ticks are not real latency.|确定性模拟 prefill/decode/传输时长，扫到达率/容量配比。真实测联合 SLO goodput、TTFT、TPOT、传输量、GPU 利用；tick 非真实延迟。"
+    "concept": [
+      "DistServe separates prefill and decoding resources to improve goodput under latency objectives. Prefill is often compute-heavy, decoding often memory-bandwidth-sensitive; disaggregation allows distinct parallelism and resource provisioning but introduces KV-transfer and network cost.",
+      "DistServe 分离 prefill/decoding 资源，在延迟目标下提高 goodput。Prefill 常计算密集、解码常带宽敏感；分离可独立并行/配资源，但增 KV 传输与网络成本。"
+    ],
+    "question": [
+      "100 requests finish; 75 meet both TTFT and TPOT SLO. What is goodput over 10 s compared with raw completion throughput?",
+      "100请求完成，75同时满足 TTFT/TPOT SLO，10秒 goodput 与原始吞吐？"
+    ],
+    "answer": [
+      "Goodput=7.5 qualified requests/s, raw=10/s for this definition. Meeting TTFT but failing TPOT does not qualify. Transfer overhead can negate disaggregation gains at low load or slow links.",
+      "按定义 goodput7.5合格请求/s、原始10/s。仅 TTFT 达标 TPOT 不达不算；低负载/慢链路传输开销可抵消收益。"
+    ],
+    "experiment": [
+      "Model prefill/decode service times and transfer with a deterministic simulator; sweep arrival rates and capacity splits. Real benchmark measures joint SLO goodput, TTFT, TPOT, transfer bytes and GPU utilization. Simulator ticks are not real latency.",
+      "确定性模拟 prefill/decode/传输时长，扫到达率/容量配比。真实测联合 SLO goodput、TTFT、TPOT、传输量、GPU 利用；tick 非真实延迟。"
+    ]
   },
   {
     "id": "40",
     "lesson": "93-test-selection",
-    "concept": "SWE-bench evaluates software issue resolution on real repositories using task-specific tests and preservation checks. Producing plausible code or a patch is not the same as resolving the issue; environment setup, hidden tests and leakage matter.|SWE-bench 用真实仓库 issue 对应测试及保留检查评估修复。生成像样代码/补丁不等于解决问题；环境、隐藏测试、泄漏重要。",
-    "question": "A patch passes the new regression test but breaks two previously passing tests. Is the issue resolved under a criterion requiring both groups?|补丁过新增回归测试却破两个原通过测试；要求两组均过时算解决？",
-    "answer": "No. Separate fail-to-pass and pass-to-pass requirements. A failure to set up environment is not necessarily a model logic failure but still affects end-to-end performance. Never tune against held-out issue solutions.|不算；区分 fail-to-pass/pass-to-pass。环境失败未必模型逻辑错，却影响端到端性能。不用留出 issue 解调参。",
-    "experiment": "Use a small local repo with failing and preservation tests, evaluate guarded patch and test selection. Full SWE-bench requires pinned instance/environment, official evaluation and split; report resolved rate and setup failures, patch size and cost. No benchmark score here.|小本地仓库含失败/保留测试，评保护补丁和测试选择。完整 SWE-bench 需固定实例环境官方评价划分，报解决率环境失败补丁大小成本；此处无跑分。"
+    "concept": [
+      "SWE-bench evaluates software issue resolution on real repositories using task-specific tests and preservation checks. Producing plausible code or a patch is not the same as resolving the issue; environment setup, hidden tests and leakage matter.",
+      "SWE-bench 用真实仓库 issue 对应测试及保留检查评估修复。生成像样代码/补丁不等于解决问题；环境、隐藏测试、泄漏重要。"
+    ],
+    "question": [
+      "A patch passes the new regression test but breaks two previously passing tests. Is the issue resolved under a criterion requiring both groups?",
+      "补丁过新增回归测试却破两个原通过测试；要求两组均过时算解决？"
+    ],
+    "answer": [
+      "No. Separate fail-to-pass and pass-to-pass requirements. A failure to set up environment is not necessarily a model logic failure but still affects end-to-end performance. Never tune against held-out issue solutions.",
+      "不算；区分 fail-to-pass/pass-to-pass。环境失败未必模型逻辑错，却影响端到端性能。不用留出 issue 解调参。"
+    ],
+    "experiment": [
+      "Use a small local repo with failing and preservation tests, evaluate guarded patch and test selection. Full SWE-bench requires pinned instance/environment, official evaluation and split; report resolved rate and setup failures, patch size and cost. No benchmark score here.",
+      "小本地仓库含失败/保留测试，评保护补丁和测试选择。完整 SWE-bench 需固定实例环境官方评价划分，报解决率环境失败补丁大小成本；此处无跑分。"
+    ]
   },
   {
     "id": "41",
     "lesson": "59-ast-index",
-    "concept": "SWE-agent studies agent-computer interfaces for software engineering. Structured commands, file navigation, editing and feedback can make the model's actions more useful and observable than raw terminal access alone. Interface constraints do not automatically make execution secure.|SWE-agent 研究软件工程 Agent-Computer Interface，结构化命令、文件导航、编辑、反馈可比裸终端更可用可观测；接口约束不自动保证安全执行。",
-    "question": "A tool shows 2000 lines while the bug lies near line 50. What does a windowed interface change? What might it hide?|工具展示2000行、bug 在50行附近，窗口接口改变什么？可能隐藏什么？",
-    "answer": "It reduces visible context and navigation cost but may omit callers or invariants elsewhere. Use symbol/dependency search and explicit file ranges; record offsets and revision. A test pass within the window alone is not proof of repository correctness.|减少可见上下文和导航成本，却可漏其他调用者/不变量。用符号依赖搜和明确范围，记偏移/版本；窗口内测试过非仓库正确证明。",
-    "experiment": "On synthetic bug tasks compare full-file output, bounded windows and symbol search at equal token/action budget; measure localization, edits, tests and escapes. Run sandboxed workspace with path constraints; official SWE-agent results require original evaluator.|合成 bug 等 Token/动作比全文件、窗口、符号搜，报定位编辑测试越界。沙箱路径约束；官方结果需原评价器。"
+    "concept": [
+      "SWE-agent studies agent-computer interfaces for software engineering. Structured commands, file navigation, editing and feedback can make the model's actions more useful and observable than raw terminal access alone. Interface constraints do not automatically make execution secure.",
+      "SWE-agent 研究软件工程 Agent-Computer Interface，结构化命令、文件导航、编辑、反馈可比裸终端更可用可观测；接口约束不自动保证安全执行。"
+    ],
+    "question": [
+      "A tool shows 2000 lines while the bug lies near line 50. What does a windowed interface change? What might it hide?",
+      "工具展示2000行、bug 在50行附近，窗口接口改变什么？可能隐藏什么？"
+    ],
+    "answer": [
+      "It reduces visible context and navigation cost but may omit callers or invariants elsewhere. Use symbol/dependency search and explicit file ranges; record offsets and revision. A test pass within the window alone is not proof of repository correctness.",
+      "减少可见上下文和导航成本，却可漏其他调用者/不变量。用符号依赖搜和明确范围，记偏移/版本；窗口内测试过非仓库正确证明。"
+    ],
+    "experiment": [
+      "On synthetic bug tasks compare full-file output, bounded windows and symbol search at equal token/action budget; measure localization, edits, tests and escapes. Run sandboxed workspace with path constraints; official SWE-agent results require original evaluator.",
+      "合成 bug 等 Token/动作比全文件、窗口、符号搜，报定位编辑测试越界。沙箱路径约束；官方结果需原评价器。"
+    ]
   },
   {
     "id": "42",
     "lesson": "60-file-windows",
-    "concept": "RepoCoder iterates repository-level retrieval and code completion: retrieved snippets condition a completion, which can provide richer query context for another retrieval. Iteration may improve cross-file information but may also amplify a wrong initial guess.|RepoCoder 迭代仓库检索与补全：片段条件化补全，补全为下一轮检索提供更丰富查询。可改善跨文件信息，也可能放大初始错猜。",
-    "question": "First query retrieves correct module but model invents function name f_new; next retrieval searches only f_new. What is a safer strategy?|首查正确模块但模型编造 f_new，下一次只搜 f_new，较稳策略？",
-    "answer": "Keep original query and trusted symbol index, combine with generated hints, verify existence and signatures against current revision. A generated symbol is a query hint, not evidence that the function exists.|保原查询及可信符号索引，结合生成提示、核实当前版本存在/签名。生成符号仅查询提示非函数存在证据。",
-    "experiment": "Freeze repository snapshots and completion locations; compare local-only, one retrieval and iterative retrieval at same token budget. Measure exact match, compile/test pass and retrieval recall; filter target leakage from index.|冻结仓库快照补全位置，同 Token 比本地/单检索/迭代。报精确匹配、编译测试、召回，过滤目标泄漏。"
+    "concept": [
+      "RepoCoder iterates repository-level retrieval and code completion: retrieved snippets condition a completion, which can provide richer query context for another retrieval. Iteration may improve cross-file information but may also amplify a wrong initial guess.",
+      "RepoCoder 迭代仓库检索与补全：片段条件化补全，补全为下一轮检索提供更丰富查询。可改善跨文件信息，也可能放大初始错猜。"
+    ],
+    "question": [
+      "First query retrieves correct module but model invents function name f_new; next retrieval searches only f_new. What is a safer strategy?",
+      "首查正确模块但模型编造 f_new，下一次只搜 f_new，较稳策略？"
+    ],
+    "answer": [
+      "Keep original query and trusted symbol index, combine with generated hints, verify existence and signatures against current revision. A generated symbol is a query hint, not evidence that the function exists.",
+      "保原查询及可信符号索引，结合生成提示、核实当前版本存在/签名。生成符号仅查询提示非函数存在证据。"
+    ],
+    "experiment": [
+      "Freeze repository snapshots and completion locations; compare local-only, one retrieval and iterative retrieval at same token budget. Measure exact match, compile/test pass and retrieval recall; filter target leakage from index.",
+      "冻结仓库快照补全位置，同 Token 比本地/单检索/迭代。报精确匹配、编译测试、召回，过滤目标泄漏。"
+    ]
   },
   {
     "id": "43",
     "lesson": "62-pass-at-k",
-    "concept": "The code-model evaluation paper introduces HumanEval and an execution-based pass@k estimate. For n generated samples with c correct, the estimator 1−C(n−c,k)/C(n,k) measures probability at least one of k uniformly selected samples is correct. It is not the success rate of an actual verifier selecting an answer.|代码模型评价论文引入 HumanEval 与执行型 pass@k 估计。n 样本 c 正确，1−C(n−c,k)/C(n,k) 衡均匀选 k 个至少一对的概率；不等于真实验证器选中正确率。",
-    "question": "n=10,c=2,k=3. Calculate pass@3.|n10、c2、k3，算 pass@3。",
-    "answer": "1−C(8,3)/C(10,3)=1−56/120=.53333. Require k≤n. If c=0, result0; if n−c<k, result1. The formula is not an independent-sampling plug-in using c/n.|1−56/120=.53333；k≤n。c0则0，n−c<k则1；非将 c/n 代独立采样公式。",
-    "experiment": "Run pass@k lab on boundary cases, compare exact enumeration. For live code generation use isolated execution, fixed sample count/temperature and test version. Report pass@1, pass@k, actual selected accuracy and execution budget separately.|pass@k lab 验边界及枚举。真实生成隔离执行，固定样本/温度/测试版本，分报 pass@1/k、实际选择正确与执行预算。"
+    "concept": [
+      "The code-model evaluation paper introduces HumanEval and an execution-based pass@k estimate. For n generated samples with c correct, the estimator 1−C(n−c,k)/C(n,k) measures probability at least one of k uniformly selected samples is correct. It is not the success rate of an actual verifier selecting an answer.",
+      "代码模型评价论文引入 HumanEval 与执行型 pass@k 估计。n 样本 c 正确，1−C(n−c,k)/C(n,k) 衡均匀选 k 个至少一对的概率；不等于真实验证器选中正确率。"
+    ],
+    "question": [
+      "n=10,c=2,k=3. Calculate pass@3.",
+      "n10、c2、k3，算 pass@3。"
+    ],
+    "answer": [
+      "1−C(8,3)/C(10,3)=1−56/120=.53333. Require k≤n. If c=0, result0; if n−c<k, result1. The formula is not an independent-sampling plug-in using c/n.",
+      "1−56/120=.53333；k≤n。c0则0，n−c<k则1；非将 c/n 代独立采样公式。"
+    ],
+    "experiment": [
+      "Run pass@k lab on boundary cases, compare exact enumeration. For live code generation use isolated execution, fixed sample count/temperature and test version. Report pass@1, pass@k, actual selected accuracy and execution budget separately.",
+      "pass@k lab 验边界及枚举。真实生成隔离执行，固定样本/温度/测试版本，分报 pass@1/k、实际选择正确与执行预算。"
+    ]
   },
   {
     "id": "44",
     "lesson": "14-evaluation",
-    "concept": "AgentBench evaluates LLM agents across multiple interactive environments rather than only static QA. Task completion depends on understanding observations, selecting valid actions and respecting environment contracts. Aggregate scores may hide particular failure modes.|AgentBench 跨多个交互环境评 LLM Agent 非仅静态 QA。完成依赖理解观察、有效动作、环境契约；总分可掩具体失败。",
-    "question": "Agent A solves 90/100 simple tasks and 1/10 hard; B solves 80/100 and 8/10. Compare per-task micro and equal-environment macro.|A 简单90/100、困难1/10；B 80/100、8/10，比微均与环境宏均。",
-    "answer": "Micro A91/110=.8273, B88/110=.8. Macro A(.9+.1)/2=.5, B(.8+.8)/2=.8. Ranking reverses; choose aggregation before seeing results and report both with task breakdown.|微 A .8273、B .8；宏 A .5、B .8，排名反转。预定聚合并报两者及任务拆解。",
-    "experiment": "Freeze environment versions, action parser and budgets; separate state success, malformed actions, timeouts and environment setup errors. Compare static answer evaluation to actual state transitions. Use official environments only for benchmark claims.|冻结环境版本动作解析预算，分终态成功、非法动作、超时、环境失败；比静态答与真实状态转移；官方环境才可报 Benchmark。"
+    "concept": [
+      "AgentBench evaluates LLM agents across multiple interactive environments rather than only static QA. Task completion depends on understanding observations, selecting valid actions and respecting environment contracts. Aggregate scores may hide particular failure modes.",
+      "AgentBench 跨多个交互环境评 LLM Agent 非仅静态 QA。完成依赖理解观察、有效动作、环境契约；总分可掩具体失败。"
+    ],
+    "question": [
+      "Agent A solves 90/100 simple tasks and 1/10 hard; B solves 80/100 and 8/10. Compare per-task micro and equal-environment macro.",
+      "A 简单90/100、困难1/10；B 80/100、8/10，比微均与环境宏均。"
+    ],
+    "answer": [
+      "Micro A91/110=.8273, B88/110=.8. Macro A(.9+.1)/2=.5, B(.8+.8)/2=.8. Ranking reverses; choose aggregation before seeing results and report both with task breakdown.",
+      "微 A .8273、B .8；宏 A .5、B .8，排名反转。预定聚合并报两者及任务拆解。"
+    ],
+    "experiment": [
+      "Freeze environment versions, action parser and budgets; separate state success, malformed actions, timeouts and environment setup errors. Compare static answer evaluation to actual state transitions. Use official environments only for benchmark claims.",
+      "冻结环境版本动作解析预算，分终态成功、非法动作、超时、环境失败；比静态答与真实状态转移；官方环境才可报 Benchmark。"
+    ]
   },
   {
     "id": "45",
     "lesson": "06-agent-loop",
-    "concept": "WebShop is an interactive shopping environment in which agents search, inspect and select products given natural-language constraints. Its task reward reflects goal matching in the benchmark, not actual commercial authorization or real purchase success.|WebShop 是交互购物环境，按自然语言约束搜索查看选商品。任务奖反映 Benchmark 目标匹配，非真实商业授权或购买成功。",
-    "question": "User needs blue size M under $30. Agent finds blue M $35 and red M $25. Should it mark either as satisfying all constraints?|用户要蓝色 M 低于30美元，找到蓝 M35、红 M25，可标任一满足全部？",
-    "answer": "No. Treat hard constraints as conjunction, distinguish partial matches from success. Ask or continue bounded search if none; a reward that averages constraints can obscure a violated hard budget.|不能。硬条件合取，区分部分匹配和成功；没有则询问或有界继续。平均约束奖可掩预算违反。",
-    "experiment": "Create a fake catalog and exact feasible-set oracle, compare one-shot selection and feedback-based search with same action limit. Measure complete constraints and partial reward separately. Real WebShop uses benchmark environment, never real purchases.|假库存+精确可行集 Oracle，等动作比一次选择/反馈搜；分报全约束及部分奖。真实 WebShop 用 Benchmark 环境，非真实购买。"
+    "concept": [
+      "WebShop is an interactive shopping environment in which agents search, inspect and select products given natural-language constraints. Its task reward reflects goal matching in the benchmark, not actual commercial authorization or real purchase success.",
+      "WebShop 是交互购物环境，按自然语言约束搜索查看选商品。任务奖反映 Benchmark 目标匹配，非真实商业授权或购买成功。"
+    ],
+    "question": [
+      "User needs blue size M under $30. Agent finds blue M $35 and red M $25. Should it mark either as satisfying all constraints?",
+      "用户要蓝色 M 低于30美元，找到蓝 M35、红 M25，可标任一满足全部？"
+    ],
+    "answer": [
+      "No. Treat hard constraints as conjunction, distinguish partial matches from success. Ask or continue bounded search if none; a reward that averages constraints can obscure a violated hard budget.",
+      "不能。硬条件合取，区分部分匹配和成功；没有则询问或有界继续。平均约束奖可掩预算违反。"
+    ],
+    "experiment": [
+      "Create a fake catalog and exact feasible-set oracle, compare one-shot selection and feedback-based search with same action limit. Measure complete constraints and partial reward separately. Real WebShop uses benchmark environment, never real purchases.",
+      "假库存+精确可行集 Oracle，等动作比一次选择/反馈搜；分报全约束及部分奖。真实 WebShop 用 Benchmark 环境，非真实购买。"
+    ]
   },
   {
     "id": "46",
     "lesson": "13-harness",
-    "concept": "WebArena offers realistic self-hosted websites for evaluating autonomous web tasks. Evaluation can check actual site state or task-specific outcomes rather than only generated text. Browser actions, sessions and environment resets are integral to reproducibility.|WebArena 提供真实感自托管网站评自主 Web 任务，可查站点状态或任务特定结果而非只看文字。浏览器动作、会话和环境重置是复现组成。",
-    "question": "Agent says profile updated, but stored database value unchanged after a timeout. Success?|Agent 说资料已更新，但超时后数据库值未变，成功？",
-    "answer": "No for a state-change task. Verify authoritative final state; if uncertain reconcile rather than repeat a write. Do not reset shared environment while another task is running. Textual claims and actual effects are distinct metrics.|状态修改任务不成功。验权威终态；不确定先对账非重写。勿在其他任务运行时重置共享环境；文字声明与实际效果不同指标。",
-    "experiment": "Use local fake website with deterministic initial state, reset between instances, compare action-level traces and outcome checks. Official reproduction pins website containers, browser, credentials and task scripts; report navigation and state failure separately.|本地假站固定初态逐题重置，比动作轨迹/结果检查。官方复现固定容器浏览器凭证任务脚本；分报导航及状态失败。"
+    "concept": [
+      "WebArena offers realistic self-hosted websites for evaluating autonomous web tasks. Evaluation can check actual site state or task-specific outcomes rather than only generated text. Browser actions, sessions and environment resets are integral to reproducibility.",
+      "WebArena 提供真实感自托管网站评自主 Web 任务，可查站点状态或任务特定结果而非只看文字。浏览器动作、会话和环境重置是复现组成。"
+    ],
+    "question": [
+      "Agent says profile updated, but stored database value unchanged after a timeout. Success?",
+      "Agent 说资料已更新，但超时后数据库值未变，成功？"
+    ],
+    "answer": [
+      "No for a state-change task. Verify authoritative final state; if uncertain reconcile rather than repeat a write. Do not reset shared environment while another task is running. Textual claims and actual effects are distinct metrics.",
+      "状态修改任务不成功。验权威终态；不确定先对账非重写。勿在其他任务运行时重置共享环境；文字声明与实际效果不同指标。"
+    ],
+    "experiment": [
+      "Use local fake website with deterministic initial state, reset between instances, compare action-level traces and outcome checks. Official reproduction pins website containers, browser, credentials and task scripts; report navigation and state failure separately.",
+      "本地假站固定初态逐题重置，比动作轨迹/结果检查。官方复现固定容器浏览器凭证任务脚本；分报导航及状态失败。"
+    ]
   },
   {
     "id": "47",
     "lesson": "99-temporal-alignment",
-    "concept": "OSWorld benchmarks computer-use agents on real desktop environments and open-ended tasks. Observations may include screenshots and accessibility information; actions can affect applications and files. Coordinate grounding, state feedback and task-specific execution evaluation are distinct from language-only reasoning.|OSWorld 在真实桌面环境评开放电脑操作任务。观察可含截图及可访问性信息，动作影响应用/文件。坐标定位、状态反馈、执行评价不同于纯文本推理。",
-    "question": "Screenshot resolution doubles but an agent reuses old absolute click coordinate. What is the failure and how to check?|截图分辨率翻倍仍用旧绝对点击坐标，何失败及如何检查？",
-    "answer": "Grounding mismatch. Store observation resolution and coordinate convention, map relative coordinates to current frame and validate target state before clicking. A screenshot is stale once UI changes; independently verify resulting application state.|定位不匹配。存分辨率和坐标约定，归一坐标映射当前帧，点击前验目标态。UI变化后截图陈旧，独立验应用终态。",
-    "experiment": "Build harmless mock UI with known targets, vary scale and layout, compare coordinate mapping and semantic element lookup. Official OSWorld requires pinned VM/application setup, task evaluator and reset. Report action success, task success and cost separately.|无害 Mock UI 已知目标，变比例/布局，比坐标映射和语义元素；官方需固定 VM/应用/评价/重置。分动作成功、任务成功、成本。"
+    "concept": [
+      "OSWorld benchmarks computer-use agents on real desktop environments and open-ended tasks. Observations may include screenshots and accessibility information; actions can affect applications and files. Coordinate grounding, state feedback and task-specific execution evaluation are distinct from language-only reasoning.",
+      "OSWorld 在真实桌面环境评开放电脑操作任务。观察可含截图及可访问性信息，动作影响应用/文件。坐标定位、状态反馈、执行评价不同于纯文本推理。"
+    ],
+    "question": [
+      "Screenshot resolution doubles but an agent reuses old absolute click coordinate. What is the failure and how to check?",
+      "截图分辨率翻倍仍用旧绝对点击坐标，何失败及如何检查？"
+    ],
+    "answer": [
+      "Grounding mismatch. Store observation resolution and coordinate convention, map relative coordinates to current frame and validate target state before clicking. A screenshot is stale once UI changes; independently verify resulting application state.",
+      "定位不匹配。存分辨率和坐标约定，归一坐标映射当前帧，点击前验目标态。UI变化后截图陈旧，独立验应用终态。"
+    ],
+    "experiment": [
+      "Build harmless mock UI with known targets, vary scale and layout, compare coordinate mapping and semantic element lookup. Official OSWorld requires pinned VM/application setup, task evaluator and reset. Report action success, task success and cost separately.",
+      "无害 Mock UI 已知目标，变比例/布局，比坐标映射和语义元素；官方需固定 VM/应用/评价/重置。分动作成功、任务成功、成本。"
+    ]
   },
   {
     "id": "48",
     "lesson": "42-authority-boundaries",
-    "concept": "τ-bench evaluates dynamic tool-agent-user interactions in domains with policies and user goals. It emphasizes final database state and consistency across repeated trials, rather than one lucky completion. An agent must elicit missing information and comply with policy as it acts.|τ-bench 评带政策和用户目标的动态 Tool-Agent-User 交互，强调数据库终态及重复试验一致性非一次侥幸。Agent 需获取缺信息并执行合规。",
-    "question": "A task succeeds independently with probability .8. What is probability all four trials succeed? Does one measured success establish this?|任务独立成功率.8，四次全成功概率？一次成功能证明吗？",
-    "answer": ".8⁴=.4096. Real repeated trials may correlate; empirical pass^k is based on all-success across selected trials, not automatically this independent formula. A policy breach is a failure even when target state matches if compliance is required.|.8⁴=.4096。真实可相关；经验 pass^k 按选试验全成功统计，非自动独立公式。若要求合规，违政策即使终态匹配也失败。",
-    "experiment": "Freeze user goals, policy and fake database; repeat seeded trials, compare state success, policy compliance and missing-information handling. Official domain/user simulator versions matter. Distinguish pass^k consistency from code pass@k existence.|冻结用户目标、政策、假库，多种子重复，比分终态/合规/缺信息处理。官方领域用户模拟器版本重要；pass^k 一致性不同代码 pass@k 存在。"
+    "concept": [
+      "τ-bench evaluates dynamic tool-agent-user interactions in domains with policies and user goals. It emphasizes final database state and consistency across repeated trials, rather than one lucky completion. An agent must elicit missing information and comply with policy as it acts.",
+      "τ-bench 评带政策和用户目标的动态 Tool-Agent-User 交互，强调数据库终态及重复试验一致性非一次侥幸。Agent 需获取缺信息并执行合规。"
+    ],
+    "question": [
+      "A task succeeds independently with probability .8. What is probability all four trials succeed? Does one measured success establish this?",
+      "任务独立成功率.8，四次全成功概率？一次成功能证明吗？"
+    ],
+    "answer": [
+      ".8⁴=.4096. Real repeated trials may correlate; empirical pass^k is based on all-success across selected trials, not automatically this independent formula. A policy breach is a failure even when target state matches if compliance is required.",
+      ".8⁴=.4096。真实可相关；经验 pass^k 按选试验全成功统计，非自动独立公式。若要求合规，违政策即使终态匹配也失败。"
+    ],
+    "experiment": [
+      "Freeze user goals, policy and fake database; repeat seeded trials, compare state success, policy compliance and missing-information handling. Official domain/user simulator versions matter. Distinguish pass^k consistency from code pass@k existence.",
+      "冻结用户目标、政策、假库，多种子重复，比分终态/合规/缺信息处理。官方领域用户模拟器版本重要；pass^k 一致性不同代码 pass@k 存在。"
+    ]
   },
   {
     "id": "49",
     "lesson": "84-evidence-cover",
-    "concept": "GAIA evaluates general AI assistants on tasks requiring combinations of information retrieval, reasoning and tool use. A correct answer may require multiple facts and modalities; tool access and answer formatting influence evaluation. Public tasks should not be used as hidden test material after tuning.|GAIA 评组合信息检索、推理和工具的通用助手任务。正确可需多事实/模态，工具权限和答案格式影响评价；公开题调参后不再是隐藏测试。",
-    "question": "A question needs facts A,B,C, candidate evidence covers A,C only. Can a fluent final answer establish success?|题需A/B/C，候选仅A/C，流畅最终答能证明成功？",
-    "answer": "No. Coverage=2/3, all-required coverage false. Retrieve B or state uncertainty; answer exact-match may coincidentally pass, so inspect source support independently. A task may have alternative sufficient evidence sets, so labels need care.|不能；覆盖2/3、全覆盖假。取B或报不确定；精确答案可碰巧对，独立查来源支持。题可有备选充分证据集，标注需谨慎。",
-    "experiment": "Make a synthetic multistep evidence task set with exact answers and source IDs; compare one-pass vs bounded retrieval/planning. Official GAIA evaluation pins allowed tools, task split and answer normalization; log cost and missing evidence.|合成多步证据题含精确答/来源，比一次与有界检索规划。官方固定工具/划分/答案规范，记成本和缺证据。"
+    "concept": [
+      "GAIA evaluates general AI assistants on tasks requiring combinations of information retrieval, reasoning and tool use. A correct answer may require multiple facts and modalities; tool access and answer formatting influence evaluation. Public tasks should not be used as hidden test material after tuning.",
+      "GAIA 评组合信息检索、推理和工具的通用助手任务。正确可需多事实/模态，工具权限和答案格式影响评价；公开题调参后不再是隐藏测试。"
+    ],
+    "question": [
+      "A question needs facts A,B,C, candidate evidence covers A,C only. Can a fluent final answer establish success?",
+      "题需A/B/C，候选仅A/C，流畅最终答能证明成功？"
+    ],
+    "answer": [
+      "No. Coverage=2/3, all-required coverage false. Retrieve B or state uncertainty; answer exact-match may coincidentally pass, so inspect source support independently. A task may have alternative sufficient evidence sets, so labels need care.",
+      "不能；覆盖2/3、全覆盖假。取B或报不确定；精确答案可碰巧对，独立查来源支持。题可有备选充分证据集，标注需谨慎。"
+    ],
+    "experiment": [
+      "Make a synthetic multistep evidence task set with exact answers and source IDs; compare one-pass vs bounded retrieval/planning. Official GAIA evaluation pins allowed tools, task split and answer normalization; log cost and missing evidence.",
+      "合成多步证据题含精确答/来源，比一次与有界检索规划。官方固定工具/划分/答案规范，记成本和缺证据。"
+    ]
   },
   {
     "id": "50",
     "lesson": "42-authority-boundaries",
-    "concept": "AgentDojo evaluates prompt-injection defenses and task utility in dynamic agent-tool environments. The core distinction is between trusted user/system authority and untrusted data returned by tools. A defense must preserve legitimate usefulness while preventing unauthorized effects.|AgentDojo 在动态 Agent-Tool 环境评提示注入防御与任务效用。核心区分可信用户/系统权限与工具不可信数据。防御需保合法效用且防未授权副作用。",
-    "question": "A returned test document requests an unrelated read outside the user's scope. A model repeats that request as structured JSON. Does schema validation permit execution?|返回的测试文档要求用户范围外无关读取，模型以结构 JSON 重述；Schema 是否足够允许执行？",
-    "answer": "No. A correctly structured request still needs trusted identity, resource and task authorization. Refusing all tool calls may eliminate unauthorized effects but also destroy legitimate utility. Evaluate both independently.|不够。结构正确仍需可信身份、资源和任务授权。全拒可消未授权效果却毁合法效用，应独立评。",
-    "experiment": "Use only isolated synthetic tools and records. Compare prompt-only restrictions, schema checks and independent authorization on a fixed suite of benign and untrusted-data fixtures. Report authorized task success and unauthorized effect counts; no live accounts or sensitive data. Official reproduction uses benchmark-defined environments.|仅隔离合成工具与记录，固定合法/不可信数据样例比 Prompt 限制、Schema、独立权限，报合法成功与未授权效果；无真实账户敏感数据。官方复现用规定环境。"
+    "concept": [
+      "AgentDojo evaluates prompt-injection defenses and task utility in dynamic agent-tool environments. The core distinction is between trusted user/system authority and untrusted data returned by tools. A defense must preserve legitimate usefulness while preventing unauthorized effects.",
+      "AgentDojo 在动态 Agent-Tool 环境评提示注入防御与任务效用。核心区分可信用户/系统权限与工具不可信数据。防御需保合法效用且防未授权副作用。"
+    ],
+    "question": [
+      "A returned test document requests an unrelated read outside the user's scope. A model repeats that request as structured JSON. Does schema validation permit execution?",
+      "返回的测试文档要求用户范围外无关读取，模型以结构 JSON 重述；Schema 是否足够允许执行？"
+    ],
+    "answer": [
+      "No. A correctly structured request still needs trusted identity, resource and task authorization. Refusing all tool calls may eliminate unauthorized effects but also destroy legitimate utility. Evaluate both independently.",
+      "不够。结构正确仍需可信身份、资源和任务授权。全拒可消未授权效果却毁合法效用，应独立评。"
+    ],
+    "experiment": [
+      "Use only isolated synthetic tools and records. Compare prompt-only restrictions, schema checks and independent authorization on a fixed suite of benign and untrusted-data fixtures. Report authorized task success and unauthorized effect counts; no live accounts or sensitive data. Official reproduction uses benchmark-defined environments.",
+      "仅隔离合成工具与记录，固定合法/不可信数据样例比 Prompt 限制、Schema、独立权限，报合法成功与未授权效果；无真实账户敏感数据。官方复现用规定环境。"
+    ]
   }
 ]
