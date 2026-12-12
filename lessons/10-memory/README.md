@@ -1,98 +1,44 @@
 # Session and long-term memory
 
+<!-- landing-page -->
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../09-rag-retrieval/) · [Course home](../../README.md) · [Next lesson](../11-mcp/)
 
 **Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
 
 **Foundation reading:** [Extended notes](../../docs/foundations/04-retrieval.md)
 
-![Memory system](../../docs/diagrams/memory-system.svg)
-*Figure: three memory layers — working context is temporary, session state replays, long-term facts are versioned and scoped.*
+## Read the full chapter
 
-## 1. Learn the foundations
+Start here: **[Textbook: Memory: remember the right fact, not every fact](TEXTBOOK.md)** — the complete book-style chapter. It starts from a preference that followed its user home, separates working, session and durable memory, walks through one complete run of setting, overriding, correcting and deleting a preference, builds a scoped SQLite fact store, and shows why the latest fact is not always the right one — then covers versioning, deletion, everything that can go wrong, five common misunderstandings, and worked exercises with full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-Working memory is the active context; session history records a conversation; durable memory stores selected facts across sessions. Episodic memory records events, semantic memory records facts, procedural memory describes how to perform tasks. A memory store needs provenance, scope, timestamp, updates and deletion. Do not automatically promote untrusted text to durable instructions. Tenant isolation belongs in storage queries, not prompts.
+**How to read it:** first pass, Sections 1–4, then do the lab; second pass, Sections 5–8, then run the research experiment and change one variable at a time.
 
-Figure: writes and reads take different paths — session history is fast and local, durable facts are scoped, sourced and deletable.
+After this lesson you will be able to store facts with scope and provenance, and judge when a memory system is serving a deleted or out-of-scope fact — see Done when below.
 
-![Session and long-term memory — diagram](../../docs/diagrams/localized/10-memory.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+![Session and long-term memory](../../docs/diagrams/localized/10-memory.svg)
+*Figure: writes and reads take different paths — session history is fast and local, durable facts are scoped, sourced and deletable.*
 
-```
-graph TD
-    A["New fact"] --> B["Write path"]
-    B --> C["Session store"]
-    B --> D["Long term store"]
-    E["Recall"] --> F["Read path"]
-    F --> C
-    F --> D
-    D --> G["Scope by tenant"]
-    G --> H["Return with source"]
-```
-</details>
+## Hands-on lab
 
-## 2. Walk through a concrete example
+Implement a `Memory` class with `put(user, key, value)`, `get(user, key)`, `delete(user, key)` and `close()` in [exercise.py](exercise.py). The constructor takes a `path` defaulting to `":memory:"`; SQLite stores facts under the composite primary key `(user, key)` with UPSERT, and `get` returns `None` for an absent fact.
 
-Store a fact per user and key in SQLite. Use a composite primary key and parameterized SQL. UPSERT replaces a fact for the same scope without affecting other users. Explicit deletion demonstrates user control. SQLite is suitable for the local lab; production requires authentication, encryption and retention policies.
-
-Figure: put upserts on the composite key (user, key), get returns None for absent facts, delete removes only that user's fact, and SQL is parameterized with the tenant in the query.
-
-![Memory lifecycle: put, get, delete — diagram](../../docs/diagrams/localized/10-memory-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant U as User code
-    participant M as Memory SQLite
-    U->>M: put user, key, value
-    M-->>U: UPSERT, composite key user plus key
-    U->>M: get user, key
-    M-->>U: value, or None if absent
-    U->>M: delete user, key
-    M-->>U: fact removed, other users untouched
-    Note over U,M: parameterized SQL, tenant in the query
-```
-</details>
-
-## 3. Read and run the example
-
-The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
+Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first, write down the inputs, outputs, invariants and error paths, and implement the contract without copying the reference solution.
 
 ```bash
-# From the repository root
-python -m unittest discover -s lessons/10-memory -p 'test_lab.py' -v
-```
-
-## 4. Hands-on lab
-
-Implement Memory with methods put(user,key,value), get(user,key), delete(user,key), close(). Constructor accepts path default :memory:. Return None for absent facts.
-
-1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
-2. Run the same acceptance tests against your work:
-
-```bash
+# From the repository root — run the reference checks
+python scripts/check.py 10-memory
+# Check your implementation against the acceptance tests
 python scripts/check.py 10-memory --exercise
 ```
 
-3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+You can also run the tests directly with `python -m unittest discover -s lessons/10-memory -p 'test_lab.py' -v`.
 
-## 5. Stretch assignment
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists.
 
-Add provenance, expiration and a consent flag. Design an eval that checks correction and deletion rather than just fact recall.
+Then run the research experiment in [research.py](research.py): it compares a latest-wins policy with a scoped policy on five queries from the chapter's timeline — latest scores 4 of 5, scoped scores 5 of 5, and the one miss is a session override leaking into a new session.
 
-## 6. Check your understanding
-
-- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
-- Which assumption does this toy implementation make that would break at production scale?
-- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
-
-## 7. Further study (primary references where possible)
-
-- [SQLite Python docs](https://docs.python.org/3/library/sqlite3.html)
-- [Generative Agents paper](https://arxiv.org/abs/2304.03442)
-- [Awesome LLM Memory](https://github.com/chenhuiyu/awesome-llm-memory)
+**Stretch:** add provenance, expiration and a consent flag. Design an eval that checks correction and deletion rather than just fact recall.
 
 ## Done when
 
@@ -101,67 +47,9 @@ Add provenance, expiration and a consent flag. Design an eval that checks correc
 - [ ] I added edge cases and attempted the stretch assignment.
 - [ ] I can describe what is missing for production deployment.
 
-## Advanced engineering analysis
+## Links
 
-The key-value store implements last-write-wins, not factual consistency. A delayed old event can overwrite a new preference; use source timestamp or optimistic version checks and retain provenance. Deletion must cover derived artifacts according to retention policy.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Working context lasts a call, session history records a conversation, durable memory persists facts across sessions. These have different consistency and scope rules. A composite key prevents unrelated users sharing a record; a parameterized SQL query treats input as data. An overwrite is not enough to prevent a stale replica resurrecting a deleted fact.
-
-### Predict before revealing the answer
-
-**Question:** User A stores language=en, session s1 requests zh only for now. What should new session s2 use, and what after deletion?
-
-<details><summary>Worked answer</summary>
-
-s2 should use en; s1 override must not update durable preference. Deletion means no eligible stored preference, not implicit en or zh. Preserve tombstone/revision for late arrivals and invalidate derived records. Logical exclusion and physical erasure are distinct.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import sqlite3
-
-class Memory:
-    def __init__(self, path=":memory:"):
-        self.db = sqlite3.connect(path)
-        self.db.execute("CREATE TABLE IF NOT EXISTS facts(user TEXT, key TEXT, value TEXT, PRIMARY KEY(user,key))")
-    def put(self,user,key,value):
-        with self.db:
-            self.db.execute("INSERT INTO facts VALUES(?,?,?) ON CONFLICT(user,key) DO UPDATE SET value=excluded.value",(user,key,value))
-    def get(self,user,key):
-        row = self.db.execute("SELECT value FROM facts WHERE user=? AND key=?",(user,key)).fetchone()
-        return row[0] if row else None
-    def delete(self,user,key):
-        with self.db: self.db.execute("DELETE FROM facts WHERE user=? AND key=?",(user,key))
-    def close(self): self.db.close()
-```
-
-</details>
-
-```bash
-python scripts/check.py 10-memory
-python scripts/check.py 10-memory --exercise
-```
-
-### Advanced exercise: from counterexamples to validation
-
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
-
-<details><summary>Reference design, experiment and acceptance criteria</summary>
-
-Extend record identity with tenant,user,key,revision,source,expires. Read filters authorized scope and tombstone before ranking; write uses conditional revision update. Test older correction arriving after delete, same key across tenants, expired session override and derived-summary invalidation. Backups require separately documented retention/deletion behavior.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb) · [Foundation reading](../../docs/foundations/04-retrieval.md)
+- **Further reading:** [SQLite Python docs](https://docs.python.org/3/library/sqlite3.html) · [Generative Agents paper](https://arxiv.org/abs/2304.03442) · [Awesome LLM Memory](https://github.com/chenhuiyu/awesome-llm-memory)

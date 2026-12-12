@@ -1,137 +1,55 @@
 # Paired evaluation and bootstrap intervals
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+<!-- landing-page -->
 
-**L5 · 60–120 min**
+[中文讲义](README.zh-CN.md) · [Previous lesson](../32-budget/) · [Course home](../../README.md) · [Next lesson](../34-trace-evals/)
 
-## 1. Theory, mathematics and trade-offs
+**Level:** L5 · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 06 (the agent loop) and 13 (harness engineering)
 
-Compare candidates on identical task IDs to remove between-task variation. For paired binary outcomes, estimate Δ=mean(candidate-baseline). Bootstrap task pairs with replacement; percentile intervals approximate uncertainty under independent representative tasks. Correlated tasks require cluster resampling. Small samples and repeated tuning invalidate naive certainty.
+## Read the full chapter
 
-Figure: both variants run on the same tasks, so the comparison is paired — differences are counted per task, not averaged away.
+Start here: **[Textbook: How to tell whether an agent actually improved](TEXTBOOK.md)** — the complete book-style chapter. It starts from a prompt change that moved accuracy from 80 to 82, defines paired evaluation, delta, discordant pairs, the bootstrap, confidence intervals and clusters, works one example all the way through by hand, and builds a bootstrap from scratch — then shows how to read the interval, why pairing works, what breaks a paired comparison, the exact test for paired binary data, and how to freeze before measuring, ending with five common misunderstandings and worked exercises with full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![Paired evaluation and bootstrap intervals — diagram](../../docs/diagrams/mermaid/33-paired-evals.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+**How to read it:** first pass, Sections 1–4, then do the lab; second pass, Sections 5–9, then run the research experiment and change one variable at a time.
 
-```
-graph LR
-    A["Same task set"] --> B["Run variant A"]
-    A --> C["Run variant B"]
-    B --> D["Pair results"]
-    C --> D
-    D --> E["Count wins and losses"]
-    E --> F["Paired comparison"]
-```
-</details>
+After this lesson you will be able to compare two versions on identical tasks, put an honest interval around the difference, and say when the evidence is not enough to ship — see Done when below.
 
-## 2. Worked engineering example
+![Paired evaluation and bootstrap intervals](../../docs/diagrams/mermaid/33-paired-evals.svg)
+*Figure: both variants run on the same tasks, so the comparison is paired — differences are counted per task, not averaged away.*
 
-Baseline [0,1,0], candidate [1,1,0] gives Δ=1/3; this does not establish a statistically reliable lift.
+## Hands-on lab
 
-Figure: resampling task pairs with replacement builds the distribution of Delta; the 2.5 and 97.5 percentiles form the interval.
+Implement `bootstrap(base, candidate, draws=1000, seed=0)` in [exercise.py](exercise.py). Return the mean difference and the 2.5/97.5 percentile interval using a deterministic RNG and nearest-rank quantiles. Raise `ValueError` for empty or mismatched inputs, non-binary values, or `draws` below 1.
 
-![Bootstrap flow: resample pairs, read the interval](../../docs/diagrams/mermaid/33-paired-evals-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first, write down the inputs, outputs, invariants and error paths, and implement the contract without copying the reference solution.
 
-```
-graph TD
-    A["Paired results per task"] --> B["Resample task pairs with replacement"]
-    B --> C["Compute Delta per resample"]
-    C --> D["Repeat 1000 draws, seed 0"]
-    D --> E["2.5 and 97.5 percentiles"]
-    E --> F["Interval for Delta"]
-    F --> G["Small sample: wide interval, no certainty"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement bootstrap(base,candidate,draws=1000,seed=0): return mean difference and 2.5/97.5 percentile interval using deterministic RNG and nearest-rank quantiles.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it.
 
 ```bash
-python scripts/check.py 33-paired-evals --exercise
-```
-
-## 4. Advanced assignment
-
-Compare with exact McNemar test for paired binary data; stratify by task family and pre-register launch gates.
-
-Figure: unpaired comparisons, correlated tasks and repeated tuning all invalidate naive certainty.
-
-![What breaks a paired comparison](../../docs/diagrams/mermaid/33-paired-evals-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Unpaired comparison"] --> B["Between-task variation swamps Delta"]
-    C["Correlated tasks"] --> D["Need cluster resampling"]
-    E["Repeated tuning on same set"] --> F["Naive certainty is invalid"]
-    B --> G["Compare on identical task IDs"]
-    D --> G
-    F --> G
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://developers.openai.com/api/docs/guides/agent-evals
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Compare versions on identical tasks. Define per-task difference d=new−old; the mean is the marginal improvement. Pairing preserves shared difficulty. Resample whole pairs with replacement to estimate uncertainty; if tasks share a user or source, resample independent clusters. A confidence interval is not proof of equivalence.
-
-### Predict before revealing the answer
-
-**Question:** 100 tasks: both correct77, only old3, only new5, both fail15. Compute delta and explain significance.
-
-<details><summary>Worked answer</summary>
-
-Old=.80,new=.82, delta=.02; three regressions and five wins. McNemar exact two-sided for 8 discordances and minority3 is 2*(1+8+28+56)/256≈.727. This small paired effect is uncertain; do not call it significant or equivalent.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import math,random
-def bootstrap(base,candidate,draws=1000,seed=0):
-    if not base or len(base)!=len(candidate) or draws<1 or any(v not in (0,1) for v in [*base,*candidate]): raise ValueError('samples')
-    d=[b-a for a,b in zip(base,candidate)]; n=len(d); rng=random.Random(seed)
-    samples=sorted(sum(rng.choice(d) for _ in range(n))/n for _ in range(draws))
-    q=lambda p:samples[max(0,math.ceil(p*draws)-1)]
-    return sum(d)/n,(q(.025),q(.975))
-```
-
-</details>
-
-```bash
+# From the repository root — run the reference checks
 python scripts/check.py 33-paired-evals
+# Check your implementation against the acceptance tests
 python scripts/check.py 33-paired-evals --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+You can also run the tests directly with `python -m unittest discover -s lessons/33-paired-evals -p 'test_lab.py' -v`.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Then run the research experiment in [research.py](research.py): on 100 tasks with 5 wins and 3 losses (delta 0.02), the paired interval is [-0.03, 0.08] — exactly half the width of the independent interval [-0.09, 0.13] — and both contain zero.
 
-Use per-pair d for bootstrap, compare independent resampling only as a deliberately mismatched baseline. Freeze minimum practical effect, use clustered resampling if needed; compare CI and exact binary test, report wins/losses and safety regressions, not just p-value. Keep test holdout untouched during tuning.
+**Stretch:** compare with the exact McNemar test for paired binary data; stratify by task family and pre-register launch gates.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Done when
 
-</details>
-<!-- editorial-v1:end -->
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
+
+## Links
+
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb)
+- **Further reading:** [OpenAI agent evals guide](https://developers.openai.com/api/docs/guides/agent-evals)
