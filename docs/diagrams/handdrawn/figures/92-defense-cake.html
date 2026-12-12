@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>92-defense-cake — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 92-defense-cake (§10): the string check cracks, the canonical check
+// fences, and the sandbox domes the whole cake. Rule plus enforcement.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('92-defense-cake:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  const ACC = D.FAILURE; // restrained rust-red accent
+
+  if (zh) {
+    b.push(D.T(70, 80, '三层，一道边界', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '规则划出边界，执行让边界站得住。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Three layers, one boundary', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, 'The rule names it. The enforcement holds it.', 26));
+  }
+  // glass dome (sandbox) over the cake: semicircle from (190,470) to (710,470)
+  let domePts = [];
+  for (let i = 0; i <= 24; i++) {
+    const a = Math.PI + (Math.PI * i) / 24;
+    domePts.push([450 + 260 * Math.cos(a), 470 + 210 * Math.sin(a)]);
+  }
+  const domeD = 'M' + domePts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
+  b.push(D.path(domeD, { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 190, 470, 710, 470, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(450, 400, 'sandbox', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 438, zh ? '沙箱' : 'glass dome', 22, { fill: D.MUTED, anchor: 'middle' }));
+  // middle layer: canonical check as a solid fence
+  b.push(D.path(D.wrect(R, 260, 470, 380, 110, 10, 2.5), { stroke: D.INK, sw: 8 }));
+  for (let x = 282; x <= 618; x += 28) {
+    b.push(D.path(D.wline(R, x, 500, x, 530, 1.0), { stroke: D.INK, sw: 6 }));
+    b.push(`<path d="M ${x - 7} 500 L ${x} 488 L ${x + 7} 500 Z" fill="${D.INK}"/>`);
+  }
+  b.push(D.T(450, 562, zh ? '规范检查' : 'canonical check', 28, { weight: 700, anchor: 'middle' }));
+  // bottom layer: string check with a crack through it
+  b.push(D.path(D.wrect(R, 220, 580, 460, 100, 10, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 330 580 L 310 610 L 335 640 L 312 672 L 330 680', { stroke: ACC, sw: 8 }));
+  b.push(D.T(490, 640, zh ? '字符串检查' : 'string check', 30, { weight: 700, anchor: 'middle' }));
+  // small figure on top of the dome holding a flag (custom, no tie)
+  b.push(D.path(D.wcircle(R, 450, 160, 20, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(`<circle cx="442" cy="156" r="3.5" fill="${D.INK}"/>`);
+  b.push(`<circle cx="458" cy="156" r="3.5" fill="${D.INK}"/>`);
+  b.push(`<path d="M 442 168 Q 450 174 458 168" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+  b.push(D.path(D.wline(R, 450, 180, 450, 232, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 450, 205, 415, 230, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 205, 545, 215, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 232, 430, 262, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 232, 470, 262, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 545, 140, 545, 240, 1.5), { stroke: ACC, sw: 6 }));
+  b.push(`<path d="M 545 140 L 605 156 L 545 172 Z" fill="${ACC}"/>`);
+  b.push(D.T(615, 162, zh ? '规则加上执行' : 'rule + enforcement', 24, { weight: 700, fill: ACC }));
+  if (zh) {
+    b.push(D.T(70, 790, '能被绕过的检查', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 835, '只是建议，不是边界。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 790, 'A check that can be bypassed', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 835, 'is a suggestion, not a boundary.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三层，一道边界' : 'Three layers, one boundary';
+  const desc = zh
+    ? '字符串检查会裂，规范检查是围栏，沙箱罩住整个蛋糕：规则划出边界，执行让边界站得住。'
+    : 'The string check cracks, the canonical check fences, and the sandbox domes the whole cake: the rule names the boundary, enforcement makes it hold.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -163,7 +163,8 @@ The dots case fails the string check in the opposite direction. The candidate `.
 
 The symlink case fails the string check for a third reason: the redirect is not in the text at all. The candidate `link/outside` contains no dots, no sibling name, nothing suspicious. The string check allows it. But the filesystem says `/repo/link` points to `/tmp`, so the real location is `/tmp/outside`. No amount of text analysis can discover that, because the information lives on disk, not in the string. Only resolution reads the disk.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained rust-red accent and big bold labels. Draw two houses side by side: one labeled /repo and one labeled /repo2, with a fence between them and a big red X over an arrow that tries to cross from /repo2 into /repo by sharing the first letters of the name. Below, draw a path with a trapdoor labeled symlink that drops the reader out of the /repo house into /tmp.]
+![Two houses /repo and /repo2, and a symlink trapdoor into /tmp](../../docs/diagrams/textbook/92-prefix-trap.svg)
+**Figure 92.1.** The string check lets /repo2/a through because its first five characters are /repo, and a symlink silently drops the reader from /repo into /tmp.
 
 > **Key idea.** A string check answers a question about spelling. Containment is a question about the filesystem. The two questions have different answers whenever a name shares a prefix, a component says "go up", or a symlink says "go elsewhere". Resolve first, and the three failure modes collapse into one comparison.
 
@@ -207,7 +208,8 @@ Now count the work the check does. Resolving a path visits each component once, 
 
 These are measured times on one machine, not a benchmark: they include the filesystem lookups that resolution performs, and they will differ on other machines and other filesystems. But the shape is the point: the cost grows with depth, roughly linearly, and even a 50-component path resolves in under a millisecond. A containment check is cheap compared to opening the file it authorizes, let alone compared to calling a model. There is no performance reason to skip it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained rust-red accent and big bold labels. Draw a staircase of three steps labeled with depth numbers 1, 3, 10, and a small figure climbing out with a rope of dots: two dots escape the shallow house, four dots escape the deeper house, eleven dots escape the deepest house. A big label reads: depth is a speed bump, not a wall.]
+![Staircase of depth 1, 3 and 10 with dots escaping each house](../../docs/diagrams/textbook/92-depth-stairs.svg)
+**Figure 92.2.** Deeper paths cost more to resolve (depth 1, 3, 10), but depth only slows the escape; it never blocks it.
 
 The counting also bounds the attacker's options in a useful way. A candidate that stays inside the root can have any number of `..` components, as long as it never climbs above the root: `src/../src/a.py` is fine, and `a/b/../../c` is fine. The check does not count dots. It resolves them and compares the result. That is why the check is one comparison instead of a dot-counting rule: counting dots is a heuristic about the text, and resolution is the fact about the location.
 
@@ -237,7 +239,8 @@ The **canonical check** in this chapter resolves the root and the candidate, the
 
 These three compose in layers, not in competition: the canonical check is the rule, and the sandbox is the enforcement. The rule says which locations are allowed. The enforcement makes sure the rule cannot be bypassed between the check and the open. The rule for choosing is simple, and it is worth memorizing:
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained rust-red accent and big bold labels. Draw three stacked layers like a cake: the bottom layer labeled string check with a crack through it, the middle layer labeled canonical check as a solid fence, the top layer labeled sandbox as a glass dome over the whole cake. A small figure stands on top holding a flag that reads: rule plus enforcement.]
+![Three cake layers: cracked string check, canonical check fence, sandbox dome](../../docs/diagrams/textbook/92-defense-cake.svg)
+**Figure 92.3.** The string check cracks, the canonical check fences, and the sandbox domes the whole cake: the rule names the boundary, enforcement makes it hold.
 
 > **Key idea.** Start with the canonical check, and open the path it returns at once. Add descriptor-relative opens or an isolated mount when the threat model includes an attacker who can change the filesystem between the check and the open. Never substitute a string check for the canonical check to save time.
 

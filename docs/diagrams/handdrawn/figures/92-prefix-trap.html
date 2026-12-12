@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>92-prefix-trap — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 92-prefix-trap (§6): the string check lets /repo2/a through because
+// its first five characters are /repo, and a symlink drops the reader
+// from /repo into /tmp.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('92-prefix-trap:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  const ACC = D.FAILURE; // restrained rust-red accent
+
+  function house(x, label) {
+    // body x..x+290, y 330..520; roof peak above
+    b.push(D.path(D.wrect(R, x, 330, 290, 190, 10, 2.5), { stroke: D.INK, sw: 8 }));
+    const roof = `M ${x - 20} 330 L ${x + 145} 220 L ${x + 310} 330 Z`;
+    b.push(D.path(roof, { stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + 145, 445, label, 36, { weight: 700, anchor: 'middle' }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 80, '开头相同，房子不同', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '“/repo2/a”.startswith(“/repo”) 是真，也是错。', 26));
+  } else {
+    b.push(D.T(70, 80, 'Same first letters, different house', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 128, '"/repo2/a".startswith("/repo") is True — and wrong.', 26));
+  }
+  house(90, '/repo');
+  house(520, '/repo2');
+  // fence between the houses
+  for (let i = 0; i < 3; i++) {
+    const px = 435 + i * 15;
+    b.push(D.path(D.wline(R, px, 360, px, 520, 1.5), { stroke: D.INK, sw: 7 }));
+    b.push(`<path d="M ${px - 8} 360 L ${px} 344 L ${px + 8} 360 Z" fill="${D.INK}"/>`);
+  }
+  b.push(D.path(D.wline(R, 420, 400, 480, 400, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 420, 470, 480, 470, 1.5), { stroke: D.INK, sw: 6 }));
+  // arrow trying to cross from /repo2 into /repo, crossed out
+  b.push(D.arrow(R, 520, 425, 385, 425, { color: D.INK, sw: 7, head: 22, amp: 1.5 }));
+  b.push(D.crossMark(R, 452, 425, 110, ACC, 10));
+  if (zh) {
+    b.push(D.T(450, 292, '名字开头', 22, { weight: 700, fill: ACC, anchor: 'middle' }));
+    b.push(D.T(450, 322, '相同', 22, { weight: 700, fill: ACC, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 292, 'same first', 22, { weight: 700, fill: ACC, anchor: 'middle' }));
+    b.push(D.T(450, 322, 'letters', 22, { weight: 700, fill: ACC, anchor: 'middle' }));
+  }
+  // path down from /repo with a symlink trapdoor into /tmp
+  b.push(D.path(D.wline(R, 235, 520, 235, 600, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 150, 600, 170, 60, 10, 2.0), { stroke: ACC, sw: 8 }));
+  b.push(D.T(235, 640, 'symlink', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  b.push(D.arrow(R, 235, 660, 235, 736, { color: ACC, sw: 8, head: 24, amp: 1.5 }));
+  b.push(D.path(D.wrect(R, 150, 740, 170, 80, 10, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(235, 795, '/tmp', 34, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '先解析。字符串检查看不见符号链接。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Resolve first. A string check cannot see a symlink.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '开头相同，房子不同' : 'Same first letters, different house';
+  const desc = zh
+    ? '字符串检查放过了 /repo2/a，因为它的前五个字符就是 /repo；而符号链接会悄悄把读者从 /repo 送进 /tmp。'
+    : 'The string check lets /repo2/a through because its first five characters are /repo, and a symlink silently drops the reader from /repo into /tmp.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

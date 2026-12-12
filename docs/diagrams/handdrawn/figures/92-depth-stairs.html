@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>92-depth-stairs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 92-depth-stairs (§8): paths of depth 1, 3 and 10 cost more to
+// resolve the deeper they go — but depth is a speed bump, not a wall.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('92-depth-stairs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  const ACC = D.FAILURE; // restrained rust-red accent
+
+  function tinyHouse(cx, baseY) {
+    b.push(D.path(D.wrect(R, cx - 30, baseY - 50, 60, 50, 6, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(`<path d="M ${cx - 38} ${baseY - 50} L ${cx} ${baseY - 82} L ${cx + 38} ${baseY - 50} Z" fill="none" stroke="${D.INK}" stroke-width="7" stroke-linejoin="round"/>`);
+  }
+  function dots(pts) {
+    for (const [x, y] of pts) b.push(`<circle cx="${x}" cy="${y}" r="9" fill="${D.INK}"/>`);
+  }
+
+  if (zh) {
+    b.push(D.T(70, 75, '深度是减速带，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 125, '不是墙。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 75, 'Depth is a speed bump,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 125, 'not a wall.', 44, { weight: 700, fatten: true }));
+  }
+  // staircase: three steps, depth 1 / 3 / 10
+  b.push(D.path(D.wrect(R, 80, 620, 240, 100, 10, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 320, 500, 240, 220, 10, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 560, 380, 240, 340, 10, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(200, 682, zh ? '深度 1' : 'depth 1', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(440, 580, zh ? '深度 3' : 'depth 3', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(680, 460, zh ? '深度 10' : 'depth 10', 30, { weight: 700, anchor: 'middle' }));
+  // houses on each step + escaping dots
+  tinyHouse(200, 620);
+  dots([[150, 500], [118, 460]]);
+  b.push(D.T(96, 440, '2', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  tinyHouse(440, 500);
+  dots([[382, 398], [350, 358], [318, 320], [286, 284]]);
+  b.push(D.T(252, 262, '4', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  tinyHouse(680, 380);
+  // rope of 11 dots from the deepest house up to the climber's hand
+  const rope = [];
+  for (let t = 0; t <= 10; t++) {
+    const x = 680 + (95 * t) / 10;
+    const y = 298 - (53 * t) / 10 - 10 * Math.sin((Math.PI * t) / 10);
+    rope.push([Math.round(x), Math.round(y)]);
+  }
+  for (const [x, y] of rope) b.push(`<circle cx="${x}" cy="${y}" r="6" fill="${D.INK}"/>`);
+  b.push(D.T(728, 238, '11', 28, { weight: 700, fill: ACC, anchor: 'middle' }));
+  // small climber (custom, no tie) holding the end of the rope
+  b.push(D.path(D.wcircle(R, 820, 185, 20, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(`<circle cx="812" cy="180" r="4" fill="${D.INK}"/>`);
+  b.push(`<circle cx="828" cy="180" r="4" fill="${D.INK}"/>`);
+  b.push(`<path d="M 812 196 Q 820 202 828 196" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+  b.push(D.path(D.wline(R, 820, 205, 820, 255, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 820, 220, 775, 245, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 820, 220, 860, 195, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 820, 255, 795, 290, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 820, 255, 845, 290, 1.5), { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(70, 800, '越深越花时间，', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 845, '但爬出来的人一个都不少。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Deeper costs more time,', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 845, 'but the climb always gets out.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '深度是减速带，不是墙' : 'Depth is a speed bump, not a wall';
+  const desc = zh
+    ? '深度 1、3、10 的路径解析起来越来越贵，但深度只是让逃出变慢，从来拦不住。'
+    : 'Deeper paths cost more to resolve (depth 1, 3, 10), but depth only slows the escape — it never blocks it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

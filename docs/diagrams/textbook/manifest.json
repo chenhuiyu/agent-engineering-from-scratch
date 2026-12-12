@@ -464,5 +464,10 @@
     "91-descending-hunks",
     "91-shift-bug",
     "91-offset"
+  ],
+  "92-path-boundary": [
+    "92-prefix-trap",
+    "92-depth-stairs",
+    "92-defense-cake"
   ]
 }
