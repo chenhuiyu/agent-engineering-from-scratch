@@ -18,7 +18,9 @@ Direct preference optimization asks whether the middle step is necessary at all.
 
 The mechanism that computes the loss is one short function, and it fits in six lines. But those six lines hide three mistakes that confuse almost everyone the first time they meet them: forgetting the reference correction and training on the raw policy gap, computing the softplus naively and overflowing on large margins, and believing that a loss near zero means the model is aligned. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two answer cards side by side for the same question: the left card has a big check mark and a short tidy answer, the right card has a big cross and a long rambling answer; a balance scale underneath tips toward the checked card, and a small anchor labeled reference holds the scale down.]
+![Two answer cards, chosen short and tidy with a check and rejected long and rambling with a cross, over a tipped scale held by a reference anchor](../../docs/diagrams/textbook/50-dpo-preference.svg)
+
+**Figure 50.1.** Two answers to the same question: the chosen one is short and tidy, the rejected one long and rambling; the scale tips toward the chosen card while the reference anchor holds it down.
 
 ## 2. Five words that do all the work
 
@@ -211,7 +213,9 @@ The two columns agree to six decimal places at every probe, because the finite d
 
 > **Key idea.** The reference is not a trick to make the numbers work. It is the reward model, solved for and substituted back. DPO trains the policy directly because the optimal policy and the reward are the same object seen from two sides — and the margin is the place where the uncomputable normalizer cancels out.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a chain of three dominoes: the first is a pair of answers with a check and a cross, the second is a big Z with a line through it labeled cancels, the third is a single downhill slope labeled loss, with a steep part on the left where the margin is negative and a flat part on the right where the margin is positive.]
+![Three dominoes: a pair of answers, a crossed-out Z, and a downhill loss slope](../../docs/diagrams/textbook/50-dpo-dominoes.svg)
+
+**Figure 50.2.** A pair of answers, a Z that cancels, and a downhill loss: steep where the margin is negative, flat where it is positive.
 
 ## 7. From code to numbers
 
@@ -257,7 +261,9 @@ Now the temperature, because $\beta$ is doing two jobs and they are easy to conf
 
 What the mathematics does not guarantee is equally important. The derivation assumed the Bradley–Terry model, which assumes preferences are transitive and noiseless enough to be modelled by a single reward difference. Real human preferences violate both: the same annotator can prefer A to B, B to C, and C to A, and two annotators can disagree about the same pair. The derivation also assumed the optimal policy form, which assumes the KL-regularized objective is the right objective — a modelling choice, not a theorem. And nothing in the derivation says the learned policy is good: it says the policy is the best fit to the preference data under these assumptions, which is a statement about the data, not about the world. Section 5 already said a loss near zero does not mean the model is aligned. The mathematics says the same thing, one level deeper: the loss is exact for the model it assumes, and the model is an assumption.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a thermometer labeled beta with two arrows: one arrow points to a tight anchor chain holding a policy balloon close to a reference post, the other points to a steep slide labeled loss; a small note underneath reads one knob, two jobs.]
+![A thermometer labelled beta with arrows to an anchored policy balloon and to a steep loss slide](../../docs/diagrams/textbook/50-dpo-beta.svg)
+
+**Figure 50.3.** Beta is one knob with two jobs: it tightens the anchor chain holding the policy to the reference post, and it steepens the loss slope.
 
 ## 9. The cost of the reference and the length trap
 

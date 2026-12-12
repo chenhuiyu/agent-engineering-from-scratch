@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>50-dpo-dominoes — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 50.2: three dominoes. A pair of answers, a Z that cancels, and a
+// downhill loss slope: steep where the margin is negative, flat where it
+// is positive.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('50-dpo-dominoes:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 78, '一对答案，一次抵消，一条斜坡。', 30));
+    b.push(D.T(70, 140, '三个多米诺，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '一个损失。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A pair, a cancellation, a slope.', 30));
+    b.push(D.T(70, 140, 'Three dominoes,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'one loss.', 44, { weight: 700, fatten: true }));
+  }
+  // Three dominoes, y 320-640.
+  const doms = [[90, 270], [360, 540], [630, 810]];
+  for (const [x] of doms) {
+    b.push(D.path(D.wrect(R, x, 320, 180, 320, 16, 2.5), { stroke: D.INK, sw: 8 }));
+  }
+  // Domino 1: a pair of answers, check and cross.
+  b.push(D.T(180, 372, '1', 30, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.checkMark(R, 180, 440, 52));
+  b.push(D.crossMark(R, 180, 550, 52));
+  // Domino 2: big Z with a line through it.
+  b.push(D.T(450, 372, '2', 30, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(450, 500, 'Z', 130, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 390, 540, 510, 420, 2.0), { stroke: D.FAILURE, sw: 10 }));
+  b.push(D.T(450, 600, zh ? '抵消' : 'cancels', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Domino 3: downhill slope, steep then flat.
+  b.push(D.T(720, 372, '3', 30, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+  const slope = [[655, 400], [700, 500], [760, 525], [795, 530]];
+  b.push(D.curveLine(slope, { color: D.TOOL, sw: 9 }));
+  b.push(D.T(720, 600, zh ? '损失' : 'loss', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Arrows between dominoes.
+  b.push(D.miniArrow(R, 278, 480, D.TOOL, 0.9));
+  b.push(D.miniArrow(R, 548, 480, D.TOOL, 0.9));
+  // Labels under each domino.
+  b.push(D.T(180, 700, zh ? '一对答案' : 'a pair', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 700, zh ? '参考项抵消' : 'reference cancels', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(720, 700, zh ? '陡：margin < 0' : 'steep: margin < 0', 26, { anchor: 'middle' }));
+  b.push(D.T(720, 740, zh ? '平：margin > 0' : 'flat: margin > 0', 26, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 920, '参考项抵消了，只剩 margin。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'The reference cancels. Only the margin is left.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三个多米诺：一对答案、抵消、损失' : 'Three dominoes: a pair, a cancellation, a loss';
+  const desc = zh
+    ? '一串三个多米诺骨牌：第一块是一对答案，一个对勾一个叉；第二块是一个大大的 Z，上面划一道线、标着抵消；第三块是一条向下的斜坡，标着损失，margin 为负的地方很陡，为正的地方很平。'
+    : 'A chain of three dominoes: the first is a pair of answers with a check and a cross, the second is a big Z with a line through it labelled cancels, the third is a single downhill slope labelled loss, steep where the margin is negative and flat where it is positive.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

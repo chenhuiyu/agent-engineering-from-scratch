@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>50-dpo-preference — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 50.1: one preference. Two answer cards for the same question:
+// chosen (short, tidy) vs rejected (long, rambling). The scale tips toward
+// the chosen card; an anchor labelled reference holds the scale down.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('50-dpo-preference:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1050;
+  if (zh) {
+    b.push(D.T(70, 78, '同一个问题，两个答案。', 30));
+    b.push(D.T(70, 140, '选更好的那个。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same question. Two answers.', 30));
+    b.push(D.T(70, 140, 'Prefer the better one.', 44, { weight: 700, fatten: true }));
+  }
+  // Cards.
+  b.push(D.T(245, 280, zh ? '被选中' : 'CHOSEN', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(655, 280, zh ? '被拒绝' : 'REJECTED', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 70, 300, 350, 260, 14, 2.5), { fill: '#E1F4E6', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 480, 300, 350, 260, 14, 2.5), { fill: '#FCE9EB', stroke: D.INK, sw: 8 }));
+  b.push(D.checkMark(R, 150, 380, 64));
+  b.push(D.crossMark(R, 560, 380, 64));
+  b.push(D.path(D.wline(R, 230, 360, 380, 360, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 230, 395, 360, 395, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(245, 480, zh ? '简短整齐' : 'short and tidy', 27, { anchor: 'middle' }));
+  for (const y of [350, 380, 410, 440]) {
+    b.push(D.path(D.wline(R, 640, y, 800, y, 1.5), { stroke: D.INK, sw: 6 }));
+  }
+  b.push(D.T(655, 480, zh ? '又长又啰嗦' : 'long and rambling', 27, { anchor: 'middle' }));
+  // Balance scale, tipped toward the chosen (left) card.
+  b.push(D.path(D.wline(R, 450, 620, 450, 740, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push('<path d="M 420 740 L 480 740 L 450 705 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>');
+  b.push(D.path(D.wline(R, 250, 690, 650, 620, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pans hanging from the beam ends.
+  b.push(D.path(D.wline(R, 250, 690, 250, 730, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 650, 620, 650, 660, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(`<path d="M 200 730 Q 250 765 300 730" fill="none" stroke="#111111" stroke-width="7"/>`);
+  b.push(`<path d="M 600 660 Q 650 695 700 660" fill="none" stroke="#111111" stroke-width="7"/>`);
+  // Anchor chain from the scale pivot down to the anchor.
+  b.push('<path d="M 450 745 L 450 800" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/>');
+  // Anchor.
+  b.push(D.path(D.wcircle(R, 450, 820, 13, 1.5), { stroke: D.TOOL, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 833, 450, 890, 1.5), { stroke: D.TOOL, sw: 8 }));
+  b.push(D.path(D.wline(R, 420, 855, 480, 855, 1.5), { stroke: D.TOOL, sw: 7 }));
+  b.push(`<path d="M 415 855 Q 415 895 450 895" fill="none" stroke="#245FBB" stroke-width="8" stroke-linecap="round"/>`);
+  b.push(`<path d="M 485 855 Q 485 895 450 895" fill="none" stroke="#245FBB" stroke-width="8" stroke-linecap="round"/>`);
+  b.push(D.T(520, 872, zh ? '参考' : 'reference', 28, { weight: 700, fill: D.TOOL }));
+  if (zh) {
+    b.push(D.T(70, 990, '天平只需要一个偏好。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'The scale only needs a preference.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个偏好：被选中的答案与被拒绝的答案' : 'One preference: chosen vs rejected answer';
+  const desc = zh
+    ? '同一个问题的两张答案卡：左卡大对勾、答案简短整齐，右卡大叉、答案又长又啰嗦；下面的天平向打勾的卡倾斜，一根标着参考的锚链把天平拽住。'
+    : 'Two answer cards for the same question: the left card has a big check and a short tidy answer, the right card has a big cross and a long rambling answer; the scale below tips toward the checked card and an anchor labelled reference holds it down.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

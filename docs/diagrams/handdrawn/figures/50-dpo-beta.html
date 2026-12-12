@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>50-dpo-beta — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 50.3: beta, one knob with two jobs. A thermometer labelled beta:
+// one arrow points to a tight anchor chain holding the policy balloon
+// close to the reference post, the other to a steep slide labelled loss.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('50-dpo-beta:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1050;
+  if (zh) {
+    b.push(D.T(70, 78, '一个旋钮，叫 beta。', 30));
+    b.push(D.T(70, 140, '拴得紧，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '损失陡。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One knob, called beta.', 30));
+    b.push(D.T(70, 140, 'Tight leash,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'steep loss.', 44, { weight: 700, fatten: true }));
+  }
+  // Thermometer: tube x 180-240, y 300-740; bulb at (210, 780) r 50.
+  b.push(D.T(210, 270, 'beta', 44, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 180, 300, 60, 440, 20, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 210, 780, 52, 3.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 192, 520, 36, 220, 10, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 5 }));
+  for (const y of [360, 420, 480]) {
+    b.push(D.path(D.wline(R, 180, y, 205, y, 1.0), { stroke: D.INK, sw: 6 }));
+  }
+  // Arrow 1: thermometer -> anchor chain + balloon + reference post.
+  b.push(D.arrow(R, 260, 450, 470, 400, { color: D.TOOL, sw: 8, head: 28 }));
+  b.push(D.T(360, 400, zh ? '拴得紧' : 'tight anchor', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Reference post.
+  b.push(D.path(D.wline(R, 700, 300, 700, 560, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 660, 560, 740, 560, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(700, 600, zh ? '参考柱子' : 'reference post', 26, { weight: 700, anchor: 'middle' }));
+  // Policy balloon.
+  b.push(D.path(D.wcircle(R, 570, 400, 58, 3.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(570, 410, zh ? '策略' : 'policy', 26, { weight: 700, anchor: 'middle' }));
+  // Anchor chain: dashed line from balloon to post.
+  b.push('<path d="M 625 430 L 695 500" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/>');
+  // Arrow 2: thermometer -> steep slide labelled loss.
+  b.push(D.arrow(R, 260, 640, 470, 660, { color: D.TOOL, sw: 8, head: 28 }));
+  b.push(D.T(360, 700, zh ? '陡坡' : 'steep slide', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  const slide = [[500, 660], [580, 740], [700, 800], [800, 830]];
+  b.push(D.curveLine(slide, { color: D.FAILURE, sw: 9 }));
+  b.push(D.arrow(R, 700, 760, 760, 800, { color: D.FAILURE, sw: 7, head: 24 }));
+  b.push(D.T(700, 880, zh ? '损失' : 'loss', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(450, 990, '一个旋钮，两份工作。', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 990, 'one knob, two jobs.', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  }
+  const title = zh ? 'beta：一个旋钮，两份工作' : 'Beta: one knob, two jobs';
+  const desc = zh
+    ? '一支标着 beta 的温度计，两支箭头：一支指向一条紧紧的锚链，锚链把策略气球拴在参考柱子附近；另一支指向一条标着损失的陡坡。'
+    : 'A thermometer labelled beta with two arrows: one points to a tight anchor chain holding a policy balloon close to a reference post, the other points to a steep slide labelled loss.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

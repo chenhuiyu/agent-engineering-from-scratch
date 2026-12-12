@@ -213,5 +213,10 @@
     "47-shrinking-coins",
     "47-gamma-horizons",
     "47-backward-scan"
+  ],
+  "50-dpo-loss": [
+    "50-dpo-preference",
+    "50-dpo-dominoes",
+    "50-dpo-beta"
   ]
 }
