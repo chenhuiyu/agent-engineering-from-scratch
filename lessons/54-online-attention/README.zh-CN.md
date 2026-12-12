@@ -1,114 +1,49 @@
 # 在线 Softmax 与分块 Attention
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../18-sampling/README.zh-CN.md)
+<!-- landing-page -->
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+[English](README.md) · [上一课](../53-beam-search/README.zh-CN.md) · [课程主页](../../README.zh-CN.md) · [下一课](../55-kv-memory/README.zh-CN.md)
 
-## 1. 原理与数学
+**难度：** L5（进阶） · **建议时间：** 90–180 分钟 · **前置：** 第 1–5 课、[第 18 课（采样）](../18-sampling/README.zh-CN.md)与基础线性代数 · **环境：** Python 3.11+ 标准库
 
-对单 query 分数 s_i 与向量 v_i，维护最大值 m、归一化量 z 和分子 u。新最大值 m' 到来时以 exp(m−m') 重缩放历史状态再加 exp(s−m')。u/z 在浮点误差范围等价精确 Softmax Attention，无需物化概率向量。本实验是 CPU 递推而非 CUDA FlashAttention Kernel。
+**基础阅读：** [扩展笔记](../../docs/foundations/03-llm.md)
+
+## 读完整教材
+
+先读这里：**[完整教材（中文）](TEXTBOOK.zh-CN.md)**——书式长篇：从一个会爆炸的加权平均讲起，说明减去最大值为什么什么都不改变，完整手算一个例子，再讲在线递推（修复，而不是重算）和真实 GPU 注意力核赖以建立的分块合并。最后是块大小实验、所有可能出错的地方、GPU 为什么在乎内存墙、五个误解，以及带完整解答的 Q1–Q5 习题。([English textbook](TEXTBOOK.md))
+
+学完这一课，你能讲清朴素 softmax 为什么溢出、自己实现一个不物化分数矩阵的流式注意力，并判断 CPU 递推在什么时候不再能替代真实 GPU 核——标准见下面的“验收”。
 
 ![Online softmax and tiled attention](../../docs/diagrams/mermaid/54-online-attention-1.svg)
+*图：在线更新流程——新分数与值到来 → 更新运行最大值 → 重缩放历史和 → 返回分子 / z。*
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 动手实验
 
-```
-graph LR
-    A["New score and value"] -->
-    B["Update running max"] -->
-    C["Rescale old sums"] -->
-    D["Return numerator / z"]
-```
-</details>
-
-## 2. 手算案例
-
-分数 [1000,1000] 对应值 [2,4] 得 3 且不溢出；新增 1001 必须重缩放历史项。
-
-## 3. 动手实验
-
-实现流式 Attention，拒绝空输入、非有限值、维度不一致。
-
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
+在 [exercise.py](exercise.py) 里实现 `attention(pairs)`：逐个消费（分数，向量），返回加权平均，全程不物化概率向量。空输入、非有限值、维度不一致时抛 `ValueError`。先读 [test_lab.py](test_lab.py)，独立实现契约，再对照 [solution.py](solution.py)。本实验是 CPU 递推而非 CUDA FlashAttention Kernel。
 
 ```bash
-python scripts/check.py 54-online-attention --exercise
+# 在仓库根目录运行——先跑参考检查
 python scripts/check.py 54-online-attention
-```
-
-## 4. 消融与进阶研究
-
-实现两个独立累积块的合并，验证浮点误差下结合律，解释 GPU IO 与 FLOPs 区别。
-
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
-
-## 5. 验收
-
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
-
-## 6. 一手阅读
-
-- https://arxiv.org/abs/2205.14135
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Attention 是归一加权和；大 logits 直接指数溢出，减共同最大值保比率。在线维护(m,z,u)，新最大到来缩旧和再加新贡献。块合并实数结合但浮点不逐位相同。
-
-### 先预测，再看答案
-
-**问题：** 分数[1000,999]、标量值[2,4]，算稳定输出，朴素 exp 为何失败？
-
-<details><summary>完整参考解析</summary>
-
-权比例[1,e^-1]，归一[.7311,.2689]，输出≈2.53788；exp1000 超常浮点范围。向量值 u 为向量，各分量同缩放。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def attention(pairs):
-    import math
-    m=float("-inf");z=0.;u=None
-    for s,v in pairs:
-        v=list(v)
-        if not math.isfinite(s) or not v or not all(math.isfinite(x) for x in v):
-            raise ValueError("invalid score or value")
-        if u is None:u=[0.]*len(v)
-        if len(v)!=len(u):raise ValueError("dimension mismatch")
-        nxt=max(m,s)
-        a=math.exp(m-nxt);b=math.exp(s-nxt)
-        z=a*z+b
-        u=[a*x+b*y for x,y in zip(u,v)]
-        m=nxt
-    if u is None:raise ValueError("empty input")
-    return [x/z for x in u]
-```
-
-</details>
-
-```bash
-python scripts/check.py 54-online-attention
+# 再用验收测试检查你自己的实现
 python scripts/check.py 54-online-attention --exercise
 ```
 
-### 进阶作业：从反例到验证
+完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。实验全程只用标准库——不需要 GPU。明确教学组件与真实生产系统或完整论文复现的差别。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**进阶作业：** 实现两个独立累积块的合并操作，验证浮点误差下的结合律，并解释 GPU IO 与 FLOPs 的区别。
 
-<details><summary>参考设计、实验方案及验收</summary>
+再跑 [research.py](research.py) 里的实验：固定种子、输入及预算，先定义基线和成功指标再比较，记录失败样本与所有版本。
 
-固定随机 shape 极分比稳定 Dense、流式、分块；测空/全 Mask 策略及维度。按 dtype 验串逆树容差。GPU IO/延迟需真实 Kernel 同步 Profile，非 CPU 循环推断。
+## 验收
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+- [ ] 能讲清减最大值为什么保住权重、重缩放为什么能修复旧状态。
+- [ ] `attention(pairs)` 通过所给测试。
+- [ ] 补充一个自己想的边界反例，并提交手算推导及可复现实验报告。
+- [ ] 能解释时间/空间复杂度、假设与生产缺口。
 
-</details>
-<!-- editorial-v1:end -->
+## 链接
+
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py) · [研究代码](research.py)
+- **更多：** [进阶研读](DEEP_DIVE.zh-CN.md) · [研究笔记本](research.ipynb) · [基础阅读](../../docs/foundations/03-llm.md)
+- **延伸学习：** [FlashAttention 论文](https://arxiv.org/abs/2205.14135)

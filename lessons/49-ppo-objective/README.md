@@ -1,104 +1,49 @@
 # PPO clipped surrogate
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../48-gae/README.md)
+<!-- landing-page -->
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+[中文讲义](README.zh-CN.md) · [Previous lesson](../48-gae/) · [Course home](../../README.md) · [Next lesson](../50-dpo-loss/)
 
-## 1. Theory and mathematics
+**Level:** Core · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 47–48, especially advantage estimation (Lesson 48)
 
-The importance ratio r=exp(logπ_new−logπ_old) changes the weight of a sampled action. PPO maximizes min(rA,clip(r,1−ε,1+ε)A). For positive A it caps incentive to increase probability; for negative A the lower bound caps incentive to decrease it. Clipping is not a guarantee of bounded KL or monotonic improvement.
+## Read the full chapter
 
-![PPO clipped surrogate](../../docs/diagrams/mermaid/49-ppo-objective-1.svg)
+Start here: **[Textbook: PPO — why clipping depends on whether an action was good](TEXTBOOK.md)** — the complete book-style chapter. It starts from a training update that breaks a working chatbot, defines the five ideas the chapter rests on (policy, old policy, advantage, importance ratio, clip range), builds the clipped objective one case at a time, explains why the min flips with the sign of the advantage, works through the geometry and the mathematics, compares PPO with TRPO and the vanilla policy gradient, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+After this lesson you will be able to compute the clipped objective by hand and in code, and say exactly which sign combination trips people up — see Done when below. One warning up front: clipping is not a guarantee of bounded KL or monotonic improvement.
 
-```
-graph LR
-    A["Old and new log-probability"] -->
-    B["Importance ratio"] -->
-    C["Clip with signed advantage"] -->
-    D["Surrogate"]
-```
-</details>
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the research experiment — the mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does.
 
-## 2. Worked example
+![Three-step pipeline from old action probability to clipped surrogate](../../docs/diagrams/textbook/49-concept.svg)
+*Figure: old and new action probabilities become a ratio, the ratio meets the signed advantage, and the clipped surrogate comes out — the sign of the advantage decides which end of the clip matters.*
 
-At ratio 1.5, A=2 and ε=.2, surrogate=2.4; at ratio .5, A=-2, surrogate=-1.6.
+## Hands-on lab
 
-## 3. Hands-on lab
-
-Implement objective(ratio,advantage,epsilon) returning the scalar objective to maximize; validate inputs.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+Implement `objective(ratio, advantage, epsilon)` in [exercise.py](exercise.py), returning the scalar objective to maximize, with input validation. Read [test_lab.py](test_lab.py) first, implement the contract without copying the reference solution, then compare with [solution.py](solution.py). Python 3.11+ standard library only.
 
 ```bash
-python scripts/check.py 49-ppo-objective --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 49-ppo-objective
-```
-
-## 4. Ablation and advanced study
-
-Plot objective vs ratio for A=±1; explain why value loss, entropy and KL monitoring are separate parts of training.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/1707.06347
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-PPO's clipped surrogate compares new and old probabilities on sampled actions via r=exp(logp_new−logp_old). Advantage sign determines which direction of change is desirable. The minimum of unclipped and clipped products removes incentive beyond one boundary; it is not a hard KL or parameter constraint.
-
-### Predict before revealing the answer
-
-**Question:** ε=.2, r=1.5. Compute objective for A=2 and A=−2. Then for r=.5,A=−2.
-
-<details><summary>Worked answer</summary>
-
-Positive min(3,2.4)=2.4; negative min(−3,−2.4)=−3; r=.5 negative min(−1,−1.6)=−1.6. Multiply by negative A reverses inequality. An optimizer minimizing loss must negate the maximized surrogate.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def objective(ratio,advantage,epsilon):
-    import math
-    if not all(math.isfinite(x) for x in (ratio,advantage,epsilon)) or ratio<0 or not 0<=epsilon<1:
-        raise ValueError("invalid surrogate inputs")
-    clipped=max(1-epsilon,min(1+epsilon,ratio))
-    return min(ratio*advantage,clipped*advantage)
-```
-
-</details>
-
-```bash
-python scripts/check.py 49-ppo-objective
+# Check your implementation against the acceptance tests
 python scripts/check.py 49-ppo-objective --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+Then run the research experiment in [research.py](research.py): it plots the objective against the ratio for positive and negative advantage and measures the slopes, not just the values — the slopes show where the clip has switched the incentive off. Freeze seeds, inputs and budgets; define baseline and success metrics before comparison, and record failures and all versions.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+The objective is something to maximize; most optimizer code minimizes a loss instead, so the loss is the negative of the objective — forget the sign and you train the policy to do the exact opposite of what you intended.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+**Stretch:** plot the objective vs. ratio for A = ±1 and explain why value loss, entropy and KL monitoring are separate parts of training.
 
-Plot signed objectives and finite-difference slopes away from kinks for ε=.1/.2/.4. Freeze old log-probabilities and mask invalid tokens. In a toy policy update record KL, return and clip fraction across epochs; value loss, entropy and rollout are separate. Component correctness is not full PPO training reproduction.
+## Done when
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+- [ ] I can explain why the clip binds at the top for a good action and at the bottom for a bad one.
+- [ ] My exercise passes the provided tests.
+- [ ] I added one original counterexample and a hand derivation with a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment.
 
-</details>
-<!-- editorial-v1:end -->
+## Links
+
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb)
+- **Further reading:** [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)

@@ -1,106 +1,52 @@
 # GRPO group-relative advantages
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../49-ppo-objective/README.md)
+<!-- landing-page -->
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+[中文讲义](README.zh-CN.md) · [Previous lesson](../50-dpo-loss/) · [Course home](../../README.md) · [Next lesson](../52-reinforce-bandit/)
 
-## 1. Theory and mathematics
+**Level:** L5 · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 48–49, especially advantage estimation (Lesson 48) and the PPO objective (Lesson 49)
 
-For a group of completions of one prompt, a teaching variant uses A_i=(r_i−mean(r))/(population_std(r)+ε). Equal-reward groups contribute zero normalized advantage. Group size and reward variance affect gradient scale and bias; this computes advantages only, not the clipped policy objective, token masking or reference KL of full GRPO.
+## Read the full chapter
 
-![GRPO group-relative advantages](../../docs/diagrams/mermaid/51-grpo-advantages-1.svg)
+Start here: **[Textbook: GRPO group-relative advantages](TEXTBOOK.md)** — the complete book-style chapter. It opens with four attempts at one math problem, shows how the group of answers becomes its own baseline so no separate critic is needed, works through the normalization step by step, runs a research experiment on how often a group teaches the policy nothing at all, and covers the failure modes, the reason for dividing by the spread, the cost of bigger groups, GRPO against PPO and RLOO, five common misunderstandings, and exercises Q1–Q5 with full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+After this lesson you will be able to explain group-relative advantages, implement them, and judge when a group teaches the policy nothing — see Done when below.
 
-```
-graph LR
-    A["Sample same prompt"] -->
-    B["Group rewards"] -->
-    C["Mean and variance"] -->
-    D["Relative advantages"]
-```
-</details>
+## What you will learn
 
-## 2. Worked example
+- The group as its own baseline: mean reward as expectation, spread as scale, no separate critic.
+- The zero-signal group: when every answer is equally good, the policy learns nothing.
+- The price of normalization: dividing by the spread, group-size cost, and GRPO against PPO and RLOO.
 
-For [0,2] the normalized values approach [-1,1]. For [3,3] both are zero.
+![Sample several responses to the same prompt, compute the group's mean and standard deviation, and normalize each reward into a relative advantage](../../docs/diagrams/textbook/51-concept.svg)
+*Figure: the group, not a separate value model, supplies the baseline — each answer is compared against its own peers.*
 
-## 3. Hands-on lab
+## Hands-on lab
 
-Implement advantages(rewards,eps=1e-8) for a nonempty group of finite rewards.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+Implement `advantages(rewards, eps=1e-8)` in [exercise.py](exercise.py) for a nonempty group of finite rewards. Read [test_lab.py](test_lab.py) first, write down the inputs, outputs, invariants and error paths, and implement the contract without copying the reference solution. This lab computes advantages only — not the clipped policy objective, token masking or reference KL of full GRPO.
 
 ```bash
-python scripts/check.py 51-grpo-advantages --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 51-grpo-advantages
-```
-
-## 4. Ablation and advanced study
-
-Compare population and sample standard deviation, group size 2/8/32 and all-zero groups; separate prompt-level weighting from token-level weighting.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/2402.03300
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Group-relative learning samples several responses for the same prompt and compares their rewards. Normalizing by group mean and standard deviation centers advantages, but a group with identical rewards has no relative signal. Group size affects sample cost and informative-group probability. The objective, reference KL, clipping and token weighting are separate components.
-
-### Predict before revealing the answer
-
-**Question:** Rewards [0,0,0,1]. Compute mean, population standard deviation and relative advantages (ignore tiny epsilon).
-
-<details><summary>Worked answer</summary>
-
-μ=.25, σ=sqrt(.1875)=.433; advantages [−.577,−.577,−.577,1.732]. Sum is zero. All-correct and all-wrong groups both have zero relative advantage. For independent success p, zero-signal probability p^G+(1−p)^G.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def advantages(rewards,eps=1e-8):
-    import math,statistics
-    r=list(rewards)
-    if not r or not all(math.isfinite(x) for x in r) or not math.isfinite(eps) or eps<=0:
-        raise ValueError("invalid rewards")
-    mean=statistics.mean(r)
-    std=statistics.pstdev(r)
-    return [(x-mean)/(std+eps) for x in r]
-```
-
-</details>
-
-```bash
-python scripts/check.py 51-grpo-advantages
+# Check your implementation against the acceptance tests
 python scripts/check.py 51-grpo-advantages --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists. Then run the research experiment in [research.py](research.py): it sweeps group size and success probability and measures how often a group carries zero signal.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** compare population and sample standard deviation, group sizes 2/8/32 and all-zero groups; separate prompt-level weighting from token-level weighting. Freeze seeds, inputs and budgets, and define the baseline and success metrics before comparing.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Sweep G and p with fixed total rollouts, report informative groups, gradient variance and cost separately. Population variance divides G, sample variance G−1; changing choice changes scale. Add correlated completions and show independence formula failure. Compare RLOO and group normalization with frozen policy; do not label scalar normalization full GRPO.
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can hand-derive the worked example and write a reproducible experiment report.
+- [ ] I can describe what is missing for production deployment.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb)
+- **Further reading:** [GRPO paper](https://arxiv.org/abs/2402.03300)

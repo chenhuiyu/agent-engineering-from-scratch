@@ -1,114 +1,49 @@
 # Online softmax and tiled attention
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../18-sampling/README.md)
+<!-- landing-page -->
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+[中文讲义](README.zh-CN.md) · [Previous lesson](../53-beam-search/) · [Course home](../../README.md) · [Next lesson](../55-kv-memory/)
 
-## 1. Theory and mathematics
+**Level:** L5 (Advanced) · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 01–05, [18 (sampling)](../18-sampling/) and basic linear algebra · **Stack:** Python 3.11+ standard library
 
-For a scalar query's scores s_i and vector values v_i, maintain max m, normalizer z and numerator u. When new max m' arrives, rescale old state by exp(m−m') before adding exp(s−m'). The result u/z matches exact softmax attention up to floating-point error without materializing a probability vector. This is a CPU teaching recurrence, not a CUDA FlashAttention kernel.
+**Foundation reading:** [Extended notes](../../docs/foundations/03-llm.md)
+
+## Read the full chapter
+
+Start here: **[Textbook: Online attention](TEXTBOOK.md)** — the complete book-style chapter. It starts from a weighted average that explodes, shows why subtracting the maximum changes nothing, works one complete example by hand, then builds the online recurrence — repair, don't restart — and the block merge that real GPU attention kernels are built on. It closes with the block-size experiment, everything that can go wrong, why GPUs care about the memory wall, five misunderstandings, and exercises Q1–Q5 with full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
+
+After this lesson you will be able to explain why naive softmax overflows, implement a streaming attention routine that never materializes the score matrix, and judge when the CPU recurrence stops standing in for a real GPU kernel — see Done when below.
 
 ![Online softmax and tiled attention](../../docs/diagrams/mermaid/54-online-attention-1.svg)
+*Figure: the online update — a new score and value arrive, the running max updates, old sums are rescaled, and the result is numerator / z.*
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## Hands-on lab
 
-```
-graph LR
-    A["New score and value"] -->
-    B["Update running max"] -->
-    C["Rescale old sums"] -->
-    D["Return numerator / z"]
-```
-</details>
-
-## 2. Worked example
-
-Scores [1000,1000] with values [2,4] yield 3 without overflow; adding score 1001 must rescale prior terms.
-
-## 3. Hands-on lab
-
-Implement attention(pairs) streaming (score, vector) items; reject empty input, nonfinite values and dimension mismatch.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+Implement `attention(pairs)` in [exercise.py](exercise.py): it consumes (score, vector) items one at a time and returns the weighted average, without ever materializing a probability vector. Reject empty input, nonfinite values, and dimension mismatch with `ValueError`. Read [test_lab.py](test_lab.py) first, implement the contract independently, then review [solution.py](solution.py). This is a CPU teaching recurrence, not a CUDA FlashAttention kernel.
 
 ```bash
-python scripts/check.py 54-online-attention --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 54-online-attention
-```
-
-## 4. Ablation and advanced study
-
-Implement a merge operation for two independently accumulated blocks; verify associativity up to floating point and explain GPU IO vs FLOPs.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/2205.14135
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Attention is a normalized weighted sum. Direct exponentials overflow on large logits. Subtracting a common maximum preserves ratios. Online attention keeps state (m,z,u), rescales old sums when a new maximum arrives, then adds new contributions. A block merge is associative in exact arithmetic, not bitwise identical in floating point.
-
-### Predict before revealing the answer
-
-**Question:** Scores [1000,999], scalar values [2,4]. Compute stable output and explain why naive exp fails.
-
-<details><summary>Worked answer</summary>
-
-Weights proportional [1,e^-1], normalized [.7311,.2689]; output≈2.53788. Direct exp(1000) exceeds ordinary floating range. For vector values, u is a vector and uses the same rescale factor componentwise.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def attention(pairs):
-    import math
-    m=float("-inf");z=0.;u=None
-    for s,v in pairs:
-        v=list(v)
-        if not math.isfinite(s) or not v or not all(math.isfinite(x) for x in v):
-            raise ValueError("invalid score or value")
-        if u is None:u=[0.]*len(v)
-        if len(v)!=len(u):raise ValueError("dimension mismatch")
-        nxt=max(m,s)
-        a=math.exp(m-nxt);b=math.exp(s-nxt)
-        z=a*z+b
-        u=[a*x+b*y for x,y in zip(u,v)]
-        m=nxt
-    if u is None:raise ValueError("empty input")
-    return [x/z for x in u]
-```
-
-</details>
-
-```bash
-python scripts/check.py 54-online-attention
+# Check your implementation against the acceptance tests
 python scripts/check.py 54-online-attention --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists. The lab runs entirely in the standard library — no GPU needed. Keep this teaching component distinct from production and from a full-paper replication.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** add a `merge` operation for two independently accumulated blocks; verify associativity up to floating point and explain GPU IO vs FLOPs.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Then run the experiment in [research.py](research.py): freeze seeds, inputs and budgets, define a baseline and success metrics before comparing, and record failures and all versions.
 
-Compare dense stable reference, streaming recurrence and tiled merges over fixed random shapes and extreme scores; test empty/all-masked input policy and dimensions. Check sequential/reverse/tree reduction tolerance by dtype. GPU IO/latency requires real kernel and synchronized profiling, not a CPU loop inference.
+## Done when
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+- [ ] I can explain why subtracting the maximum preserves the weights and why the rescale repairs old state.
+- [ ] My `attention(pairs)` passes the provided tests.
+- [ ] I added one original counterexample, plus a hand derivation and a reproducible experiment report.
+- [ ] I can explain the time/space complexity, assumptions, and production gaps.
 
-</details>
-<!-- editorial-v1:end -->
+## Links
+
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb) · [Foundation reading](../../docs/foundations/03-llm.md)
+- **Further reading:** [FlashAttention paper](https://arxiv.org/abs/2205.14135)
