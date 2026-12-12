@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>52-slot-machine — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 52-slot-machine: lever 1 pays, lever 0 does not; theta creeps up after each win.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('52-slot-machine:' + locale);
+  const b = [];
+  const W = 900, H = 900;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+
+  b.push(D.T(70, 82, zh ? '拉杆 1 给钱，拉杆 0 不给。' : 'Lever 1 pays. Lever 0 does not.', 34, { weight: 700, fatten: true }));
+
+  // Machine body.
+  b.push(D.path(D.wrect(R, 300, 230, 300, 300, 24, 2.0), { stroke: D.INK, sw: 9 }));
+  // Window with the winning symbol.
+  b.push(D.path(D.wrect(R, 340, 270, 220, 110, 12, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(450, 355, '1', 64, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(450, 440, zh ? '中奖窗口' : 'pay line', 27, { anchor: 'middle', fill: D.MUTED }));
+  // Feet / base.
+  b.push(D.path(D.wline(R, 330, 530, 570, 530, 1.5), { stroke: D.INK, sw: 7 }));
+
+  // Left lever (0).
+  b.push(D.path(D.wline(R, 300, 320, 235, 232, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 232, 228, 20, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(232, 192, '0', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(150, 240, zh ? '拉杆 0' : 'lever 0', 27, { anchor: 'end', fill: D.MUTED }));
+  // Right lever (1).
+  b.push(D.path(D.wline(R, 600, 320, 665, 232, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 668, 228, 20, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(668, 192, '1', 40, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(750, 240, zh ? '拉杆 1' : 'lever 1', 27, { anchor: 'start', fill: AMBER }));
+
+  // Coin tray and the dropping coin.
+  b.push(D.path(D.wrect(R, 360, 530, 180, 46, 10, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 450, 586, 450, 612, { color: AMBER, sw: 7, head: 22 }));
+  b.push(D.path(D.wcircle(R, 450, 648, 30, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(450, 659, '1', 30, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(500, 660, zh ? '掉出一枚硬币 (r = 1)' : 'a coin drops (r = 1)', 27, { fill: AMBER }));
+
+  // Theta creeping up: little staircase + arrow.
+  b.push(D.path(D.wrect(R, 120, 800, 46, 26, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 172, 772, 46, 54, 8, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 224, 744, 46, 82, 8, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 7 }));
+  b.push(D.arrow(R, 276, 744, 316, 706, { color: AMBER, sw: 7, head: 24 }));
+  b.push(D.T(330, 720, 'θ', 44, { weight: 700, fill: AMBER }));
+  b.push(D.T(372, 726, zh ? '每赢一次，θ 就往上爬一点' : 'creeps up after every win', 30, { weight: 700 }));
+  b.push(D.T(372, 768, zh ? '第 1 步：θ = 0 → 0.05' : 'step 1: θ = 0 → 0.05', 27, { fill: D.MUTED }));
+
+  const title = zh ? '拉杆 1 给钱，拉杆 0 不给' : 'Lever 1 pays, lever 0 does not';
+  const desc = zh
+    ? '一台迷你老虎机：只有拉杆 1 会掉硬币，每赢一次 θ 就往上爬一点，第 1 步从 0 到 0.05。'
+    : 'A tiny slot machine: only lever 1 drops a coin, and theta creeps up a little after every win — from 0 to 0.05 on step 1.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

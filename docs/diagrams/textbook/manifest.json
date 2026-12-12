@@ -244,5 +244,10 @@
     "87-burn-duration",
     "87-hourglasses",
     "87-noisy-phones"
+  ],
+  "52-reinforce-bandit": [
+    "52-slot-machine",
+    "52-two-dice",
+    "52-balance-scale"
   ]
 }

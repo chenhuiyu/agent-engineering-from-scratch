@@ -42,7 +42,8 @@ One more distinction, because it prevents a common confusion later: the estimato
 
 Let us trace the training by hand for the first few steps. Fix the learning rate at $0.1$, the baseline at $b = 0$, and the seed at $1$. Here the learning rate $0.1$ is the step size of each update, $b = 0$ means no baseline is subtracted, and the seed $1$ fixes the random draws. The random draws from `random.Random(1)` begin $0.134364$, $0.847434$, $0.763775$, $0.255069$, $0.495435$. Each draw is compared with the current $p$: if the draw is below $p$, the action is $1$; otherwise it is $0$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a tiny slot machine with two levers labeled 0 and 1, a coin dropping out only when lever 1 is pulled, and an arrow labeled theta creeping upward after each win. The picture should read like a cartoon, not a flowchart.]
+![Slot machine](../../docs/diagrams/textbook/52-slot-machine.svg)
+**Figure 52.1.** Lever 1 pays and lever 0 does not; every win creeps θ upward a little — step 1 moves θ from 0 to 0.05.
 
 **Step 1.** The logit starts at $\theta = 0$, so $p = \sigma(0) = 0.5$. Here $\theta = 0$ is the starting logit and $p = 0.5$ means the policy is a fair coin. The first draw is $0.134364$, which is below $0.5$, so the action is $a = 1$ and the reward is $r = 1$. The update is $\theta \mathrel{+}= 0.1 \times (1 - 0) \times (1 - 0.5) = 0.1 \times 1 \times 0.5 = 0.05$. Here $0.1$ is the learning rate, $(1 - 0)$ is the reward minus the baseline, and $(1 - 0.5)$ is the score $a - p$. The new logit is $\theta = 0.05$, and the new probability is $p = \sigma(0.05) = 0.512497$. The win pushed the policy toward action $1$, by a little.
 
@@ -165,7 +166,8 @@ With $b = 0$, the estimator is $0.5$ half the time and $0$ half the time. Its me
 
 With $b = 0.5$, the estimator is $0.25$ every single time. Both actions produce the same number: for $a = 1$, $(1 - 0.5)(1 - 0.5) = 0.25$; for $a = 0$, $(0 - 0.5)(0 - 0.5) = 0.25$. The variance is exactly zero. Every sample is the exact gradient. This is not an approximation and not a lucky seed — it is arithmetic, and Section 7 proves it holds for every $p$ at the baseline $b = 1 - p$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw two dice: one die shows 0.5 on one face and 0 on the other with a wobbly arrow, the other die shows 0.25 on every face with a straight steady arrow, and a small scale underneath showing both dice balance at exactly 0.25. The picture should read like a cartoon, not a chart.]
+![Two dice on a scale](../../docs/diagrams/textbook/52-two-dice.svg)
+**Figure 52.2.** Baseline b = 0 wobbles between 0.5 and 0; baseline b = 0.5 is 0.25 every time — and both average exactly 0.25.
 
 That zero variance is a special case, and it would be dishonest to present it as the general story. It happens because the reward here is deterministic: $r = a$ has no noise of its own, so a well-chosen constant can cancel the sampling noise exactly. With a noisy reward — a click that sometimes fails, a conversion that sometimes never arrives — no constant baseline can remove all the variance. The baseline removes the variance that comes from the action sampling. It cannot remove the variance that comes from the reward itself.
 
@@ -221,7 +223,8 @@ Here $\mathbb{E}_{a \sim \pi}$ means the expectation over actions sampled from t
 
 For the Bernoulli policy, the score function is $a - p$. Derive it: $\pi(1) = p = \sigma(\theta)$ and $\pi(0) = 1 - p$. The log-probabilities are $\log \pi(1) = \log p$ and $\log \pi(0) = \log(1 - p)$. Differentiating with respect to $\theta$ and using $\frac{dp}{d\theta} = p(1 - p)$ gives $\frac{d}{d\theta} \log \pi(1) = \frac{1}{p} \cdot p(1 - p) = 1 - p$ and $\frac{d}{d\theta} \log \pi(0) = \frac{1}{1 - p} \cdot (-p(1 - p)) = -p$. Here $p$ is the probability of action $1$ and $\theta$ is the logit. Both cases are $a - p$: when $a = 1$ the score is $1 - p$, and when $a = 0$ it is $-p$. The code computes exactly this as `(a - p)`.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a balance scale: on the left pan a single sampled action with a big arrow, on the right pan the exact gradient p(1-p) as a smooth hill that peaks at p = 0.5 and flattens at the edges, with the caption that the scale balances on average but wobbles on every single sample. The picture should read like a cartoon, not a chart.]
+![Balance scale](../../docs/diagrams/textbook/52-balance-scale.svg)
+**Figure 52.3.** One sampled action against the exact gradient p(1 − p): the scale balances on average but wobbles on every single sample.
 
 Now the baseline, in general. The score function has mean zero under the policy:
 

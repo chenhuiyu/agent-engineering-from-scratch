@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>52-two-dice — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 52-two-dice: b = 0 wobbles between 0.5 and 0; b = 0.5 is 0.25 every time; both average 0.25.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('52-two-dice:' + locale);
+  const b = [];
+  const W = 900, H = 840;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+
+  b.push(D.T(70, 82, zh ? '两颗骰子，平均值一样。' : 'Two dice, same average.', 34, { weight: 700, fatten: true }));
+
+  // Left die: b = 0, faces 0.5 and 0, wobbly arrow.
+  b.push(D.T(275, 150, 'b = 0', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 110, 220, 150, 150, 18, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(185, 318, '0.5', 52, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 290, 220, 150, 150, 18, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(365, 318, '0', 52, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 150, 192, 400, 192, { color: D.INK, sw: 7, head: 24, amp: 8 }));
+  b.push(D.T(275, 432, zh ? '一半 0.5，一半 0' : '0.5 half the time, 0 half the time', 27, { anchor: 'middle' }));
+
+  // Right die: b = 0.5, every face 0.25, straight steady arrow.
+  b.push(D.T(675, 150, 'b = 0.5', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 510, 220, 150, 150, 18, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(585, 318, '0.25', 44, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.path(D.wrect(R, 690, 220, 150, 150, 18, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(765, 318, '0.25', 44, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.arrow(R, 550, 192, 800, 192, { color: AMBER, sw: 7, head: 24, amp: 0.6 }));
+  b.push(D.T(675, 432, zh ? '每次都是 0.25' : '0.25 every single time', 27, { anchor: 'middle', fill: AMBER }));
+
+  // Scale underneath: both dice balance at exactly 0.25.
+  b.push(D.path(D.wline(R, 450, 500, 450, 700, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 380, 700, 520, 700, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 200, 540, 700, 540, 2.0), { stroke: D.INK, sw: 8 }));
+  // Left pan.
+  b.push(D.path(D.wline(R, 250, 540, 250, 600, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 200 600 Q 250 648 300 600', { stroke: D.INK, sw: 7 }));
+  b.push(D.T(250, 590, '0.5 / 0', 24, { anchor: 'middle' }));
+  // Right pan.
+  b.push(D.path(D.wline(R, 650, 540, 650, 600, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 600 600 Q 650 648 700 600', { stroke: D.INK, sw: 7 }));
+  b.push(D.T(650, 590, '0.25', 24, { anchor: 'middle', fill: AMBER }));
+  // Fulcrum triangle.
+  b.push(D.path('M 428 540 L 450 500 L 472 540 Z', { fill: AMBER_FILL, stroke: D.INK, sw: 7 }));
+
+  b.push(D.T(450, 776, zh ? '两边都恰好平衡在 0.25' : 'both balance at exactly 0.25', 32, { weight: 700, anchor: 'middle', fill: AMBER }));
+
+  const title = zh ? '两颗骰子，平均值一样' : 'Two dice, same average';
+  const desc = zh
+    ? '基线 b = 0 的骰子在 0.5 和 0 之间摇晃，基线 b = 0.5 的骰子每次都是 0.25；天平两边都恰好平衡在 0.25。'
+    : 'With baseline b = 0 the die wobbles between 0.5 and 0; with b = 0.5 it shows 0.25 every time. The scale balances at exactly 0.25 on both sides.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
