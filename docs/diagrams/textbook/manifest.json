@@ -121,5 +121,10 @@
     "24-qrels-table",
     "24-dcg-stairs",
     "24-four-punishments"
+  ],
+  "25-memory-versioning": [
+    "25-tombstone",
+    "25-stale-envelope",
+    "25-four-doors"
   ]
 }

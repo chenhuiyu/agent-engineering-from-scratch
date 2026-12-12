@@ -34,7 +34,9 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — tombstone.** A tombstone is a durable marker that says "this fact was deleted at version $v$". It is a record, not an absence. Deleting by physically removing the row leaves nothing behind to stop a delayed older write from resurrecting the fact. A tombstone stays, so that a stale write arriving after the deletion can be recognized as stale and rejected.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a tombstone standing in the store where a fact was deleted, with a delayed old write labelled v2 arriving late and bouncing off it, while a fresh write labelled v4 passes through. The picture should read like a post office sorting line, not a flowchart.]
+![A v1 tombstone in the store: the late v2 write bounces off, the fresh v4 write passes](../../docs/diagrams/textbook/25-tombstone.svg)
+
+**Figure 25.1.** A v1 tombstone stands in the store on a sorting line: the late v2 write bounces off it, while the fresh v4 write passes.
 
 Notice what is missing from these definitions. There is no mention of a database, a lock, a transaction, or a distributed system. That is deliberate. Versioning is a data idea, not an infrastructure idea. You can understand all of it with a Python dictionary standing in for the store, no server, no account, no network. That is exactly what this chapter does.
 
@@ -187,7 +189,8 @@ $$\text{apply}(e) \iff r(e) > v$$
 
 Here $r(e)$ is the event's revision and $v$ is the current stored version. An event from a stream is applied exactly when its revision is strictly greater than the current version. Notice the difference from the acceptance rule: the store's `update` demands equality, because the writer computed its change against a specific version; the stream reducer demands strict greater-than, because events arrive with revisions already assigned and may be duplicates or delayed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a small timeline with three numbered boxes v1, v2, v3 in a row; a late envelope labelled v2 arrives after v3 and bounces off a wall marked "stale: 2 < 3", while a fresh envelope labelled v4 passes through the wall. A tombstone at v3 sits between them. The picture should read like a post office sorting line, not a flowchart.]
+![Late v2 envelope bounces, v4 passes](../../docs/diagrams/textbook/25-stale-envelope.svg)
+**Figure 25.2.** Versions v1, v2, v3 on the timeline: the late v2 envelope bounces off the wall marked stale: 2 < 3, while the fresh v4 passes — the tombstone at v3 is a version too.
 
 A state machine with three states captures the lifecycle: `ABSENT` ($v = 0$, never written), `PRESENT` ($v \geq 1$, holding a value), and `DELETED` (a tombstone at version $v \geq 1$). The transitions are:
 
@@ -251,7 +254,9 @@ The version check is one of four ways to resolve a conflict, and choosing betwee
 
 **Reject** is CAS without retry: the store refuses the stale write and the caller gives up, surfacing the conflict to the user. Its strength is honesty: nothing is silently overwritten and nothing is retried into a storm. Its weakness is that the user must resolve it. Use it when a human is available to decide and the decision is genuinely ambiguous — two different corrections to the same fact, where merging would invent a value nobody stated.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four doors labelled compare-and-set, last-writer-wins, merge, and reject: the first asks for the expected version and opens only on a match, the second lets the late writer overwrite silently, the third splits into two fields, and the fourth hands the conflict back to a person.]
+![Four doors: compare-and-set, last-writer-wins, merge, reject](../../docs/diagrams/textbook/25-four-doors.svg)
+
+**Figure 25.3.** Four doors for one conflict: compare-and-set opens only on a version match, last-writer-wins lets the late writer overwrite silently, merge splits one field into two, and reject hands the conflict back to a person.
 
 | Strategy | Silent loss? | Retries? | Needs field knowledge? | Best when |
 |---|---|---|---|---|

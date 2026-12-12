@@ -6,7 +6,6 @@
   "21-chunking",
   "22-bm25",
   "23-hybrid",
-  "25-memory-versioning",
   "26-compaction",
   "27-checkpoint",
   "28-outbox",

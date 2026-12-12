@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-stale-envelope — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 25-stale-envelope: v1, v2, v3 on a timeline; a late v2 envelope
+// bounces off a wall marked "stale: 2 < 3" while a fresh v4 passes through;
+// a tombstone stands at v3.
+// Accent: FAILURE red on the wall label, the bounce and the tombstone.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-stale-envelope:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(60, 78, '过期的写信被弹开，新鲜的能通过。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '只有比当前版本新的写操作才会被应用。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Stale writes bounce; fresh ones pass.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'Only a write newer than the stored version applies.', 30));
+  }
+  function envelope(x, y, w, h, label) {
+    const p = [];
+    p.push(D.path(D.wrect(R, x, y, w, h, 8, 1.5), { fill: D.PAPER, stroke: D.INK, sw: 7 }));
+    p.push(D.path(D.wline(R, x + 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    p.push(D.path(D.wline(R, x + w - 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    p.push(D.T(x + w / 2, y + h - 12, label, 28, { weight: 700, anchor: 'middle' }));
+    return p.join('');
+  }
+  // Tombstone standing at v3, above the timeline.
+  b.push(D.path('M 510 290 L 510 230 Q 510 205 545 205 Q 580 205 580 230 L 580 290 Z', { fill: '#DDE4EC', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(545, 262, 'RIP', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Timeline boxes v1, v2, v3.
+  for (const [x, v] of [[60, 'v1'], [260, 'v2'], [460, 'v3']]) {
+    b.push(D.path(D.wrect(R, x, 310, 160, 120, 14, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+    b.push(D.T(x + 80, 388, v, 40, { weight: 700, anchor: 'middle' }));
+  }
+  // Timeline arrow below the boxes.
+  b.push(D.arrow(R, 60, 480, 840, 480, { color: D.INK, sw: 6 }));
+  // The wall, with its verdict above it.
+  b.push(D.T(690, 235, zh ? '过期：2 < 3' : 'stale: 2 < 3', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  b.push(D.path(D.wline(R, 680, 260, 680, 620, 2.0), { stroke: D.FAILURE, sw: 10 }));
+  b.push(D.path(D.wline(R, 700, 260, 700, 620, 2.0), { stroke: D.FAILURE, sw: 10 }));
+  // Late envelope v2 bouncing off the wall.
+  b.push(envelope(540, 520, 110, 70, 'v2'));
+  b.push(D.path('M 540 555 L 470 555', { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path('M 470 555 L 492 543 L 492 567 Z', { fill: D.FAILURE }));
+  b.push(D.path('M 540 540 L 510 525', { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.path('M 540 570 L 510 585', { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.T(595, 640, zh ? '被弹回！' : 'bounced!', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Fresh envelope v4, already through the wall.
+  b.push(envelope(740, 520, 110, 70, 'v4'));
+  b.push(D.arrow(R, 705, 555, 735, 555, { color: D.SUCCESS, sw: 7 }));
+  b.push(D.T(795, 640, zh ? '通过' : 'passes', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(60, 740, '只有 r(e) > v 才应用——墓碑也是一个版本。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 740, 'Apply only when r(e) > v.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '迟到的 v2 信封撞墙，v4 通过' : 'Late v2 envelope bounces, v4 passes';
+  const desc = zh
+    ? '时间线上排着 v1、v2、v3 三个方框；一封标着 v2 的迟到信封在 v3 之后到达，撞上一堵标着过期：2 < 3 的墙被弹开，而一封标着 v4 的新鲜信封穿墙而过；v3 处立着一块墓碑。'
+    : 'Three numbered boxes v1, v2, v3 in a row on a timeline; a late envelope labelled v2 arrives after v3 and bounces off a wall marked stale: 2 < 3, while a fresh envelope labelled v4 passes through the wall; a tombstone stands at v3.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

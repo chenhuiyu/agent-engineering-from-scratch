@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-tombstone — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 25.1: the tombstone outlives a late write. A v1 tombstone stands
+// in the store on a post-office sorting line; a delayed v2 write arrives
+// after the delete and bounces off it, while a fresh v4 write passes.
+// Bright red accent. Marker: scoreboard, not a flowchart.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-tombstone:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 72, '死掉的版本就死了。', 30));
+    b.push(D.T(70, 134, '墓碑比迟到的写活得久。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'The dead version stays dead.', 30));
+    b.push(D.T(70, 134, 'A tombstone outlives a late write.', 44, { weight: 700, fatten: true }));
+  }
+  // Store box.
+  b.push(D.path(D.wrect(R, 70, 300, 760, 320, 16, 3.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(100, 340, zh ? '存储' : 'store', 30, { weight: 700 }));
+  // Tombstone: arched stone in the middle of the sorting line.
+  b.push(`<path d="M 380 560 L 380 450 A 70 70 0 0 1 520 450 L 520 560 Z" fill="#DDE4EC" stroke="${D.INK}" stroke-width="7" stroke-linejoin="round"/>`);
+  b.push(D.T(450, 470, 'v1', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 505, zh ? '墓碑' : 'tombstone', 22, { anchor: 'middle' }));
+  // Sorting line.
+  b.push(D.path(D.wline(R, 100, 560, 800, 560, 2.0), { stroke: D.INK, sw: 6 }));
+  // Late v2 write, left of the tombstone: bounces off (red X + bounce arc).
+  b.push(D.path(D.wrect(R, 140, 480, 110, 70, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(195, 512, 'v2', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(195, 538, zh ? '迟到' : 'late', 20, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.arrow(R, 260, 515, 368, 515, D.INK, 6));
+  // Bounce arc: from the tombstone back up and left, ending in a red X.
+  b.push(`<path d="M 380 470 Q 320 400 260 410" fill="none" stroke="${D.FAILURE}" stroke-width="6" stroke-linecap="round"/>`);
+  b.push(D.crossMark(R, 300, 395, 30, D.FAILURE, 8));
+  // Fresh v4 write, right of the tombstone: passes (ink check).
+  b.push(D.path(D.wrect(R, 650, 480, 110, 70, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(705, 512, 'v4', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(705, 538, zh ? '新鲜' : 'fresh', 20, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.arrow(R, 532, 515, 638, 515, D.INK, 6));
+  b.push(D.checkMark(R, 700, 430, 30, D.INK, 7));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 760, '迟到的写，死在墓碑前。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 830, 'v2 在删除之后才到；v4 比墓碑新，所以能过。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 760, 'Late writes die at the tombstone.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 820, 'v2 arrived after the delete.', 26, { fill: D.MUTED }));
+    b.push(D.T(70, 856, 'v4 is newer than the tombstone, so it passes.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '墓碑：迟到的 v2 被弹回，新鲜的 v4 通过' : 'Tombstone: late v2 bounces off, fresh v4 passes';
+  const desc = zh
+    ? '存储里立着一块 v1 墓碑，横穿一条分拣线；迟到的 v2 写从左边撞上来，被红叉弹回；新鲜的 v4 写从右边顺利通过，带一个对勾。'
+    : 'A v1 tombstone stands in the store on a sorting line; a late v2 write arrives from the left and bounces off it with a red cross, while a fresh v4 write passes on the right with a check mark.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

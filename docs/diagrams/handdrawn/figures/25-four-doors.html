@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>25-four-doors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 25.3: four doors for one conflict. Compare-and-set opens only on
+// a version match; last-writer-wins lets the late writer overwrite
+// silently; merge splits one field into two; reject hands the conflict
+// back to a person. Marker: scoreboard, not a flowchart.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('25-four-doors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 72, '同一个冲突，四扇门。', 30));
+    b.push(D.T(70, 134, '写之前，先选好门。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Same conflict, four doors.', 30));
+    b.push(D.T(70, 134, 'Pick your door before you write.', 44, { weight: 700, fatten: true }));
+  }
+  const doors = [
+    { x: 70, name: zh ? ['比较并交换'] : ['compare-', 'and-set'], cap1: zh ? '只有版本对上' : 'opens only on', cap2: zh ? '门才开' : 'a version match' },
+    { x: 275, name: zh ? ['后写者胜'] : ['last-writer-', 'wins'], cap1: zh ? '后来的写' : 'late writer', cap2: zh ? '悄悄覆盖' : 'overwrites silently' },
+    { x: 480, name: [zh ? '合并' : 'merge'], cap1: zh ? '拆成' : 'splits into', cap2: zh ? '两个字段' : 'two fields' },
+    { x: 685, name: [zh ? '拒绝' : 'reject'], cap1: zh ? '冲突交还给' : 'conflict handed', cap2: zh ? '人来处理' : 'back to a person' },
+  ];
+  for (const d of doors) {
+    const cx = d.x + 95;
+    // Arched door.
+    b.push(`<path d="M ${d.x} 660 L ${d.x} 380 A 95 95 0 0 1 ${d.x + 190} 380 L ${d.x + 190} 660 Z" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7" stroke-linejoin="round"/>`);
+    // Name lines: two-line names sit at 330/358, one-line at 344.
+    if (d.name.length === 2) {
+      b.push(D.T(cx, 330, d.name[0], 22, { weight: 700, anchor: 'middle' }));
+      b.push(D.T(cx, 358, d.name[1], 22, { weight: 700, anchor: 'middle' }));
+    } else {
+      b.push(D.T(cx, 344, d.name[0], 22, { weight: 700, anchor: 'middle' }));
+    }
+    b.push(D.T(cx, 700, d.cap1, 22, { anchor: 'middle' }));
+    b.push(D.T(cx, 732, d.cap2, 22, { anchor: 'middle' }));
+    // Doorknob.
+    b.push(`<circle cx="${d.x + 160}" cy="520" r="7" fill="${D.INK}"/>`);
+  }
+  // Door 1: compare-and-set — check mark, version matches.
+  {
+    const cx = 70 + 95;
+    b.push(D.checkMark(R, cx, 470, 44, D.STATE, 8));
+    b.push(D.T(cx, 540, 'v3 = v3', 24, { weight: 700, anchor: 'middle' }));
+  }
+  // Door 2: last-writer-wins — v3 overwritten by v4, silently.
+  {
+    const cx = 275 + 95;
+    b.push(D.T(cx - 38, 480, 'v3', 28, { weight: 700, anchor: 'middle', fill: D.FAINT }));
+    b.push(D.arrow(R, cx - 12, 472, cx + 12, 472, D.INK, 5));
+    b.push(D.T(cx + 38, 480, 'v4', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(cx, 540, zh ? '悄悄的' : 'silent', 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Door 3: merge — one field splits into two.
+  {
+    const cx = 480 + 95;
+    b.push(D.path(D.wrect(R, cx - 45, 420, 90, 46, 8, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(D.T(cx, 450, zh ? '一个字段' : 'one field', 20, { anchor: 'middle' }));
+    b.push(D.arrow(R, cx - 20, 470, cx - 25, 505, D.STATE, 5));
+    b.push(D.arrow(R, cx + 20, 470, cx + 25, 505, D.STATE, 5));
+    b.push(D.path(D.wrect(R, cx - 48, 510, 42, 42, 8, 1.5), { fill: '#DDF5F1', stroke: D.INK, sw: 6 }));
+    b.push(D.T(cx - 27, 538, 'a', 22, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, cx + 6, 510, 42, 42, 8, 1.5), { fill: '#DDF5F1', stroke: D.INK, sw: 6 }));
+    b.push(D.T(cx + 27, 538, 'b', 22, { weight: 700, anchor: 'middle' }));
+  }
+  // Door 4: reject — conflict handed back to a person.
+  {
+    const cx = 685 + 95;
+    // Small person pictogram: head + shoulders.
+    b.push(`<circle cx="${cx}" cy="450" r="20" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6"/>`);
+    b.push(`<path d="M ${cx - 34} 520 L ${cx - 22} 486 Q ${cx} 472 ${cx + 22} 486 L ${cx + 34} 520 Z" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6" stroke-linejoin="round"/>`);
+    b.push(D.T(cx, 566, zh ? '你来定' : 'you decide', 22, { weight: 700, anchor: 'middle' }));
+  }
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 840, '没有免费的门，选你付得起的代价。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 910, 'CAS 会重试，LWW 悄悄丢，合并要懂字段，拒绝要有人。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 840, 'No door is free. Pick the cost you can pay.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 900, 'CAS retries, LWW loses silently,', 26, { fill: D.MUTED }));
+    b.push(D.T(70, 936, 'merge needs field knowledge, reject needs a person.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '四扇门：比较并交换、后写者胜、合并、拒绝' : 'Four doors: compare-and-set, last-writer-wins, merge, reject';
+  const desc = zh
+    ? '四扇并排的拱门：比较并交换只有版本对上才开；后写者胜让后来的 v4 悄悄覆盖 v3；合并把一个字段拆成两个；拒绝把冲突交还给人来处理。'
+    : 'Four arched doors side by side: compare-and-set opens only on a version match; last-writer-wins lets a late v4 overwrite v3 silently; merge splits one field into two; reject hands the conflict back to a person.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
