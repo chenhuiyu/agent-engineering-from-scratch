@@ -1,138 +1,61 @@
+<!-- landing-page -->
 # Hybrid search and reciprocal rank fusion
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Lexical and dense scores are not directly comparable. Reciprocal Rank Fusion combines ranked lists with score(d)=sum_i 1/(c+rank_i(d)), ranks start at 1. This is robust to score scaling but ignores score magnitude and may amplify duplicates unless deduplicated. Rerankers can improve precision at additional cost.
+**Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 21–22, especially chunking and BM25
 
-Figure: sparse and dense retrieval run in parallel, reciprocal rank fusion merges them, and a reranker orders the final list.
+## What you will learn
 
-![Hybrid search and reciprocal rank fusion — diagram](../../docs/diagrams/mermaid/23-hybrid.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a ranking, fusion, a reciprocal rank, the fusion constant, and a candidate are, and how they fit together.
+- How to merge two or more rankings with reciprocal rank fusion.
+- Why a document ranked second by both retrievers can beat one ranked first by just one.
+- What the fusion constant does, and how deep into the rankings agreement still counts.
+- Why a document missing from a ranking contributes exactly zero, and why duplicates count once.
+- When fusion helps, when score fusion fits better, and when a reranker is worth its cost.
+- How to test a fusion function without any model: the ranking contract is checkable from the code alone.
 
-```
-graph LR
-    A["Query"] --> B["BM25 search"]
-    A --> C["Dense search"]
-    B --> D["RRF fusion"]
-    C --> D
-    D --> E["Rerank top k"]
-    E --> F["Final ranked list"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can hand-compute a fused ranking for two small lists.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A document ranked second by both retrievers may beat one ranked first by just one.
+## Run the lab
 
-Figure: doc X ranked 2nd by both retrievers scores 1/(60+2) + 1/(60+2) = 0.0323, beating doc Y ranked 1st by one at 1/(60+1) = 0.0164; ranks start at 1 and c = 60.
+Work from the repository root so the check script finds the lesson.
 
-![RRF worked example: second place twice beats first place once — diagram](../../docs/diagrams/mermaid/23-hybrid-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Doc X: rank 2 by BM25, rank 2 by dense"] --> B["1/(60+2) + 1/(60+2) = 0.0323"]
-    C["Doc Y: rank 1 by BM25 only"] --> D["1/(60+1) = 0.0164"]
-    B --> E["X beats Y"]
-    D --> E
-    F["Rule"] --> G["Ranks start at 1, c = 60"]
-    G --> H["Deduplicate each list first"]
-    H --> I["Deterministic tie-break"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement fuse(rankings,k,c=60), deduplicate each list preserving first rank, return ranked IDs with deterministic ties.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `fuse(rankings, k, c=60)` in [exercise.py](exercise.py): it takes a list of rankings, deduplicates each list keeping the first occurrence, adds $1/(c + rank)$ per ranking with ranks starting at 1, returns the top $k$ document ids by fused score, breaks ties by id, returns `[]` for no rankings, and rejects a negative $k$ or a non-positive $c$ with `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 23-hybrid --exercise
-```
-
-## 4. Advanced assignment
-
-Compare RRF and learned reranking on recall@20, nDCG@10 and latency; calibrate on dev data only.
-
-Figure: RRF is robust to score scaling but ignores magnitude; score fusion needs normalization first; a reranker buys precision at extra latency and cost.
-
-![RRF vs score fusion vs reranker — diagram](../../docs/diagrams/mermaid/23-hybrid-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["RRF"] --> B["Robust to score scaling"]
-    A --> C["Ignores score magnitude"]
-    D["Score fusion"] --> E["Needs normalization first"]
-    F["Reranker"] --> G["Better precision"]
-    F --> H["Extra latency and cost"]
-    I["Rule"] --> J["Lexical and dense scores are not comparable"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Hybrid retrieval combines complementary signals, often lexical precision and dense semantic recall. Raw scores may have different scales; rank-based fusion avoids assuming comparable units. Reciprocal rank fusion adds 1/(c+rank) for each list in which a document appears. Candidate truncation still matters.
-
-### Predict before revealing the answer
-
-**Question:** Lexical ranks A,B,C; dense ranks C,A,D. With c=60, compare A and C.
-
-<details><summary>Worked answer</summary>
-
-A=1/61+1/62≈.03252; C=1/63+1/61≈.03227, so A wins. Missing list contributes zero; do not assign it arbitrary raw score. Deterministic ties use stable IDs.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-from collections import defaultdict
-def fuse(rankings,k,c=60):
-    if k<0 or c<=0: raise ValueError('policy')
-    scores=defaultdict(float)
-    for ids in rankings:
-        for rank,i in enumerate(dict.fromkeys(ids),1): scores[i]+=1/(c+rank)
-    return sorted(scores,key=lambda i:(-scores[i],i))[:k]
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 23-hybrid
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 23-hybrid --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: compare RRF and learned reranking on recall@20, nDCG@10 and latency; calibrate on dev data only.
+The reference design is in the textbook, §12, Q4.
 
-Evaluate lexical-only,dense-only,RRF on identical holdout, at fixed candidate budget and top-k. Tune fusion constant on validation. Track unique relevant additions, duplicate candidates, query class (ID vs synonym), latency and downstream coverage. Reranking cannot recover documents excluded from both lists.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

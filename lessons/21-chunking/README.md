@@ -1,137 +1,61 @@
+<!-- landing-page -->
 # Chunking, indexing and provenance
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Chunk size trades retrieval specificity against surrounding context. Overlap improves boundary recall at index and token cost. Keep source ID, offsets and document version. Use the target tokenizer in production; this lab uses whitespace words as an explicit approximation.
+**Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 09, especially RAG retrieval
 
-Figure: a document is split into overlapping chunks so no sentence is lost at a boundary, and each chunk keeps its source.
+## What you will learn
 
-![Chunking, indexing and provenance — diagram](../../docs/diagrams/mermaid/21-chunking.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a chunk, a window, a stride, an overlap, and provenance are, and how they fit together.
+- How to cut a document into overlapping windows with exact half-open offsets.
+- How many chunks a document produces, and what overlap costs in indexed words.
+- Why a fact that straddles a boundary cannot be retrieved, and what overlap can and cannot rescue.
+- How to choose a window size and overlap by measurement, not by preference.
+- Why words are a teaching approximation for tokens, and what changes with the target tokenizer.
+- How to test a chunker without any model: the counting contract is checkable from the code alone.
 
-```
-graph LR
-    A["Document"] --> B["Split into chunks"]
-    B --> C["Overlap edges"]
-    C --> D["Attach source ref"]
-    D --> E["Embed chunk"]
-    E --> F["Store in index"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can count chunks and indexed occurrences by hand for a given size and overlap.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-With size=3, overlap=1, words a b c d e become [a b c] and [c d e]. Never create an infinite final window.
+## Run the lab
 
-Figure: words a b c d e become [a b c] and [c d e], sliding by size minus overlap; each chunk keeps doc_id, start, end and text with exclusive-end word offsets.
+Work from the repository root so the check script finds the lesson.
 
-![Chunking worked example: size 3, overlap 1 — diagram](../../docs/diagrams/mermaid/21-chunking-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Words: a b c d e"] --> B["size 3, overlap 1"]
-    B --> C["Window 1: a b c"]
-    C --> D["Slide by size minus overlap = 2"]
-    D --> E["Window 2: c d e"]
-    E --> F["Stop: no infinite final window"]
-    G["Each chunk"] --> H["doc_id, start, end, text"]
-    H --> I["Word offsets, exclusive end"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement chunk(doc_id,text,size,overlap) returning list of (doc_id,start,end,text) in word offsets, exclusive end.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `chunk(doc_id, text, size, overlap)` in [exercise.py](exercise.py): it returns a list of `(doc_id, start, end, text)` tuples in word offsets with exclusive ends, slides by `size - overlap`, stops when a window reaches the end of the document, returns `[]` for an empty document, and rejects `overlap >= size` with `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 21-chunking --exercise
-```
-
-## 4. Advanced assignment
-
-Implement structure-aware Markdown chunking and compare recall at fixed token budgets; benchmark Chinese tokenization.
-
-Figure: chunks too small lose surrounding context, chunks too large dilute specificity, overlap buys boundary recall at index and token cost, and every chunk keeps source id, offsets and doc version.
-
-![Chunk size trade-offs — diagram](../../docs/diagrams/mermaid/21-chunking-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Chunk too small"] --> B["Loses surrounding context"]
-    C["Chunk too large"] --> D["Dilutes specificity"]
-    E["Overlap"] --> F["Better boundary recall"]
-    E --> G["Costs index size and tokens"]
-    H["Provenance"] --> I["Source id, offsets, doc version"]
-    J["Production"] --> K["Use target tokenizer, not words"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://developers.google.com/machine-learning/crash-course/embeddings
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Chunking selects the unit of evidence before retrieval. Fixed windows are simple; overlap preserves boundary context but duplicates tokens and index cost. Structure-aware chunking can keep headings and facts together but must still respect limits. Store source offsets and version, not just text.
-
-### Predict before revealing the answer
-
-**Question:** Length 10 tokens, window4, overlap2. Starting at0 and advancing2 until the end, list nonempty windows if the last full window ends at10.
-
-<details><summary>Worked answer</summary>
-
-Half-open [0,4),[2,6),[4,8),[6,10). Overlap creates 16 indexed token occurrences for 10 unique tokens. If a policy spans [3,5), overlap gives a window containing both. Too large overlap wastes budget.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def chunk(doc_id,text,size,overlap):
-    if not 0<=overlap<size: raise ValueError('window')
-    words=text.split(); out=[]
-    for i in range(0,len(words),size-overlap):
-        j=min(i+size,len(words)); out.append((doc_id,i,j,' '.join(words[i:j])))
-        if j==len(words): break
-    return out
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 21-chunking
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 21-chunking --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: implement structure-aware Markdown chunking and compare recall at fixed token budgets; benchmark Chinese tokenization.
+The reference design is in the textbook, §12, Q4.
 
-Create labeled facts straddling boundaries and variable-length sections. Sweep size/overlap; measure gold-span containment, retrieval recall, duplicate tokens and index size. Add source offsets and deterministic final-window termination; reject overlap≥window. Keep generation quality separate.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
