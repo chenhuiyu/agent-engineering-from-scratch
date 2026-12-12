@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" role="img" aria-labelledby="title desc"><title id="title">A cursor is a continuation contract, not a page number</title><desc id="desc">Three steps: fetch a page, read the cursor, continue or stop. The cursor is a sealed bookmark issued by the server.</desc><rect width="900" height="850" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="72" font-size="30" font-weight="400" fill="#111111">You asked for page 2. The list moved.</text><text x="70" y="140" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">A cursor is a contract,</text><text x="70" y="192" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">not a page number.</text><path d="M27.4 289.3 L45.8 287.9 L46.9 282.3 L63.8 297.5 L46.8 311.4 L45.9 304.6 L25.6 304.6 Z" fill="#087C78"/><path d="M 100.0 258.9 L 172.0 260.5 Q 182.0 259.0 182.0 269.0 L 180.8 345.6 Q 182.0 355.6 172.0 355.6 L 100.0 357.3 Q 90.0 355.6 90.0 345.6 L 90.2 269.0 Q 90.0 259.0 100.0 259.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 283.0 L116.0 282.8 L126.0 283.5 L136.0 284.5 L146.0 282.2 L156.0 283.8 L166.0 283.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 307.0 L116.0 308.2 L126.0 308.0 L136.0 306.7 L146.0 306.9 L156.0 306.0 L166.0 307.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 331.0 L116.0 330.4 L126.0 332.4 L136.0 332.2 L146.0 330.4 L156.0 330.1 L166.0 331.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. Fetch page</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">ask for two records</text><path d="M26.1 416.1 L45.5 416.7 L47.6 409.7 L66.1 425.0 L46.9 441.5 L46.7 434.2 L25.9 434.9 Z" fill="#245FBB"/><path d="M 98.3 384.0 L 171.1 384.0 L 171.3 482.0 L 134.3 462.0 L 99.6 482.0 Z" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="426" font-size="33" font-weight="700" fill="#245FBB">2. Read cursor</text><text x="225" y="470" font-size="27" font-weight="400" fill="#111111">a sealed bookmark from the server</text><path d="M26.3 546.0 L47.4 543.1 L45.9 537.9 L64.5 552.7 L47.2 568.7 L46.2 562.5 L25.4 562.3 Z" fill="#177245"/><path d="M 92.8 561.0 L 128.3 594.6 L 184.0 522.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M193.8 561.0 L188.5 591.3 L165.5 612.0 L136.0 623.0 L106.3 612.4 L83.6 591.2 L74.7 561.0 L85.9 532.1 L105.4 508.0 L136.0 501.9 L165.4 510.2 L186.2 532.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="554" font-size="33" font-weight="700" fill="#177245">3. Continue or stop</text><text x="225" y="598" font-size="27" font-weight="400" fill="#111111">hand the bookmark back, or stop</text><path d="M 66.0 690.8 L 834.0 688.5 Q 850.0 690.0 850.0 706.0 L 851.8 804.0 Q 850.0 820.0 834.0 820.0 L 66.0 818.6 Q 50.0 820.0 50.0 804.0 L 49.8 706.0 Q 50.0 690.0 66.0 690.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="745" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Page numbers move.</text><text x="80" y="795" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The server decides where 'next' is.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc">
+<title id="title">A cursor is a continuation contract, not a page number</title>
+<desc id="desc">Three steps: fetch a page, read the cursor, continue or stop. The cursor is a sealed bookmark issued by the server.</desc>
+<rect width="1200" height="950" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="70" font-size="30" font-weight="400" fill="#111111">You asked for page 2. The list moved.</text>
+<text x="70" y="128" font-size="46" font-weight="700" fill="#111111">A cursor is a contract,</text>
+<text x="70" y="182" font-size="46" font-weight="700" fill="#111111">not a page number.</text>
+<rect x="60" y="270" width="140" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<line x1="85" y1="305" x2="175" y2="305" stroke="#111111" stroke-width="4"/>
+<line x1="85" y1="330" x2="175" y2="330" stroke="#111111" stroke-width="4"/>
+<line x1="85" y1="355" x2="150" y2="355" stroke="#111111" stroke-width="4"/>
+<text x="230" y="322" font-size="33" font-weight="700" fill="#087C78">1. Fetch page</text>
+<text x="230" y="366" font-size="27" font-weight="400" fill="#111111">ask for two records</text>
+<path d="M 85 440 L 175 440 L 175 550 L 130 524 L 85 550 Z" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<text x="230" y="492" font-size="33" font-weight="700" fill="#245FBB">2. Read cursor</text>
+<text x="230" y="536" font-size="27" font-weight="400" fill="#111111">a sealed bookmark from the server</text>
+<circle cx="130" cy="665" r="45" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<path d="M 110.2 665 L 125.6 682.6 L 154.2 645.2" fill="none" stroke="#177245" stroke-width="9.9"/>
+<text x="230" y="662" font-size="33" font-weight="700" fill="#177245">3. Continue or stop</text>
+<text x="230" y="706" font-size="27" font-weight="400" fill="#111111">hand the bookmark back, or stop</text>
+<path d="M 1038 534.4 L 1036.2 548.8" fill="none" stroke="#2E2E2E" stroke-width="7.199999999999999"/>
+<path d="M 1062 534.4 L 1063.8 548.8" fill="none" stroke="#2E2E2E" stroke-width="7.199999999999999"/>
+<ellipse cx="1036.2" cy="550" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<ellipse cx="1063.8" cy="550" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<path d="M 1023.6 508 Q 1012.8 522.4 1017.6 536.8" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<path d="M 1076.4 508 Q 1092 480.4 1084.8 464.8" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<ellipse cx="1050" cy="511.6" rx="28.8" ry="31.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.0"/>
+<circle cx="1050" cy="455.2" r="25.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.0"/>
+<circle cx="1041" cy="452.2" r="3.3" fill="#2E2E2E"/>
+<circle cx="1059" cy="452.2" r="3.3" fill="#2E2E2E"/>
+<circle cx="1033.8" cy="461.8" r="4.2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1066.2" cy="461.8" r="4.2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1041 462.4 Q 1050 470.8 1059 462.4" fill="none" stroke="#2E2E2E" stroke-width="2.6999999999999997"/>
+<text x="70" y="860" font-size="34" font-weight="700" fill="#111111">Page numbers move.</text>
+<text x="70" y="908" font-size="34" font-weight="700" fill="#111111">The server decides where 'next' is.</text>
+</g>
+</svg>

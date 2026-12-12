@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" role="img" aria-labelledby="title desc"><title id="title">游标是续读契约，不是页码</title><desc id="desc">三步：取一页，读游标，继续或停下。游标是服务端发出的密封书签。</desc><rect width="900" height="850" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="72" font-size="30" font-weight="400" fill="#111111">你点了第 2 页，列表却动了。</text><text x="70" y="140" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">游标是续读契约，</text><text x="70" y="192" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">不是页码。</text><path d="M25.7 288.0 L46.9 289.1 L46.3 282.0 L66.5 296.7 L46.7 311.0 L45.6 305.3 L27.4 305.7 Z" fill="#087C78"/><path d="M 100.0 258.8 L 172.0 259.8 Q 182.0 259.0 182.0 269.0 L 183.6 345.6 Q 182.0 355.6 172.0 355.6 L 100.0 357.2 Q 90.0 355.6 90.0 345.6 L 90.2 269.0 Q 90.0 259.0 100.0 259.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 283.0 L116.0 283.1 L126.0 284.5 L136.0 284.4 L146.0 284.4 L156.0 281.6 L166.0 283.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 307.0 L116.0 308.1 L126.0 305.5 L136.0 306.5 L146.0 308.2 L156.0 306.4 L166.0 307.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 331.0 L116.0 329.9 L126.0 329.8 L136.0 332.2 L146.0 329.9 L156.0 331.8 L166.0 331.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. 取一页</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">一次取两条记录</text><path d="M25.6 416.1 L45.8 417.6 L45.6 409.6 L65.1 426.3 L46.1 439.4 L46.8 433.6 L24.7 435.0 Z" fill="#245FBB"/><path d="M 99.5 384.0 L 172.7 384.0 L 171.7 482.0 L 137.0 462.0 L 99.5 482.0 Z" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="426" font-size="33" font-weight="700" fill="#245FBB">2. 读游标</text><text x="225" y="470" font-size="27" font-weight="400" fill="#111111">服务端给的密封书签</text><path d="M25.4 543.5 L46.9 543.6 L47.4 536.2 L65.8 554.0 L47.2 568.9 L45.2 562.2 L24.6 561.6 Z" fill="#177245"/><path d="M 92.8 561.0 L 128.3 594.6 L 184.0 522.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M194.0 561.0 L187.6 590.8 L165.5 612.1 L136.0 619.1 L105.4 614.0 L83.9 591.1 L75.3 561.0 L85.8 532.0 L106.5 509.8 L136.0 504.0 L164.8 511.1 L186.3 531.9 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="554" font-size="33" font-weight="700" fill="#177245">3. 继续或停下</text><text x="225" y="598" font-size="27" font-weight="400" fill="#111111">把书签交回去，或停下</text><path d="M 66.0 688.0 L 834.0 690.1 Q 850.0 690.0 850.0 706.0 L 851.9 804.0 Q 850.0 820.0 834.0 820.0 L 66.0 819.4 Q 50.0 820.0 50.0 804.0 L 48.7 706.0 Q 50.0 690.0 66.0 690.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="745" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">页码会移位。</text><text x="80" y="795" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">下一页在哪，服务端说了算。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc">
+<title id="title">游标是续读契约，不是页码</title>
+<desc id="desc">三步：取一页，读游标，继续或停下。游标是服务端发出的密封书签。</desc>
+<rect width="1200" height="950" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="70" font-size="30" font-weight="400" fill="#111111">你点了第 2 页，列表却动了。</text>
+<text x="70" y="128" font-size="46" font-weight="700" fill="#111111">游标是续读契约，</text>
+<text x="70" y="182" font-size="46" font-weight="700" fill="#111111">不是页码。</text>
+<rect x="60" y="270" width="140" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<line x1="85" y1="305" x2="175" y2="305" stroke="#111111" stroke-width="4"/>
+<line x1="85" y1="330" x2="175" y2="330" stroke="#111111" stroke-width="4"/>
+<line x1="85" y1="355" x2="150" y2="355" stroke="#111111" stroke-width="4"/>
+<text x="230" y="322" font-size="33" font-weight="700" fill="#087C78">1. 取一页</text>
+<text x="230" y="366" font-size="27" font-weight="400" fill="#111111">一次取两条记录</text>
+<path d="M 85 440 L 175 440 L 175 550 L 130 524 L 85 550 Z" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<text x="230" y="492" font-size="33" font-weight="700" fill="#245FBB">2. 读游标</text>
+<text x="230" y="536" font-size="27" font-weight="400" fill="#111111">服务端给的密封书签</text>
+<circle cx="130" cy="665" r="45" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<path d="M 110.2 665 L 125.6 682.6 L 154.2 645.2" fill="none" stroke="#177245" stroke-width="9.9"/>
+<text x="230" y="662" font-size="33" font-weight="700" fill="#177245">3. 继续或停下</text>
+<text x="230" y="706" font-size="27" font-weight="400" fill="#111111">把书签交回去，或停下</text>
+<path d="M 1038 534.4 L 1036.2 548.8" fill="none" stroke="#2E2E2E" stroke-width="7.199999999999999"/>
+<path d="M 1062 534.4 L 1063.8 548.8" fill="none" stroke="#2E2E2E" stroke-width="7.199999999999999"/>
+<ellipse cx="1036.2" cy="550" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<ellipse cx="1063.8" cy="550" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<path d="M 1023.6 508 Q 1012.8 522.4 1017.6 536.8" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<path d="M 1076.4 508 Q 1092 480.4 1084.8 464.8" fill="none" stroke="#2E2E2E" stroke-width="6.6"/>
+<ellipse cx="1050" cy="511.6" rx="28.8" ry="31.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.0"/>
+<circle cx="1050" cy="455.2" r="25.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="3.0"/>
+<circle cx="1041" cy="452.2" r="3.3" fill="#2E2E2E"/>
+<circle cx="1059" cy="452.2" r="3.3" fill="#2E2E2E"/>
+<circle cx="1033.8" cy="461.8" r="4.2" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1066.2" cy="461.8" r="4.2" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1041 462.4 Q 1050 470.8 1059 462.4" fill="none" stroke="#2E2E2E" stroke-width="2.6999999999999997"/>
+<text x="70" y="860" font-size="34" font-weight="700" fill="#111111">页码会移位。</text>
+<text x="70" y="908" font-size="34" font-weight="700" fill="#111111">下一页在哪，服务端说了算。</text>
+</g>
+</svg>
