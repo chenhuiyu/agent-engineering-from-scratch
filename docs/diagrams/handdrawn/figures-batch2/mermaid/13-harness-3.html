@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-harness-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 13-harness-3 — generated from docs/diagrams/mermaid/13-harness-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "apply db, op_id, delta", "label_zh": "apply db, op_id, delta"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "op_id seen before?", "label_zh": "op_id seen before?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Apply in one SQLite transaction", "label_zh": "Apply in one SQLite transaction"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Store op_id<br/>and delta,<br/>update balance", "label_zh": "Store op_id<br/>and delta,<br/>update balance"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Return current points", "label_zh": "Return current points"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Same delta?", "label_zh": "Same delta?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Return stored<br/>points, no<br/>double apply", "label_zh": "Return stored<br/>points, no<br/>double apply"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "ValueError:<br/>conflicting<br/>delta", "label_zh": "ValueError:<br/>conflicting<br/>delta"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}], "subgraphs": [], "id": "13-harness-3", "title": {"en": "apply: idempotent points update \u2014 diagram"}, "desc": {"en": "Flowchart: apply db, op_id, delta to ValueError: conflicting delta (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-harness-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

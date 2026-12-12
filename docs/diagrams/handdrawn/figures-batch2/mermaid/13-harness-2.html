@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-harness-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 13-harness-2 — generated from docs/diagrams/mermaid/13-harness-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "C", "label": "Client"}, {"id": "R", "label": "Remote system"}, {"id": "L", "label": "Local checkpoint"}], "messages": [{"a": "C", "b": "R", "label": "execute op id 7, delta 10", "reply": false, "self": false}, {"a": "R", "b": "C", "label": "success, but response lost", "reply": true, "self": false}, {"a": "C", "b": "R", "label": "retry same op id 7", "reply": false, "self": false}, {"a": "R", "b": "C", "label": "stored result, no double apply", "reply": true, "self": false}, {"a": "C", "b": "L", "label": "persist, then acknowledge", "reply": false, "self": false}], "notes": [{"place": "over", "over": ["C"], "text": "crash before persist"}], "rows": [{"t": "msg", "m": {"a": "C", "b": "R", "label": "execute op id 7, delta 10", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "C", "label": "success, but response lost", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["C"], "text": "crash before persist"}}, {"t": "msg", "m": {"a": "C", "b": "R", "label": "retry same op id 7", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "C", "label": "stored result, no double apply", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "C", "b": "L", "label": "persist, then acknowledge", "reply": false, "self": false}}], "id": "13-harness-2", "title": {"en": "Crash recovery with the same operation id — diagram"}, "desc": {"en": "Sequence diagram: Client, Remote system, Local checkpoint exchange 5 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-harness-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
