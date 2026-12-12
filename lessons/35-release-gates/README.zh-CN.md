@@ -1,142 +1,60 @@
+<!-- landing-page -->
 # 灰度发布与门槛
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L5 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-发布需同时满足产品与安全约束。Canary 用小流量与稳定基线比较，配监控与回滚。Shadow 执行不得产生副作用。预定义样本量、质量容忍度与时延预算减少挑选结果。本实验用确定性门槛，不做显著性检验。
+**级别：** 进阶 · **建议用时：** 3–5 小时（含练习） · **前置知识：** 第 13–14 课和第 17 课，尤其是 Harness 工程、评估和生产可靠性
 
-图：发布要经过评估套件与门禁——绿灯上线，红灯回滚，没有未度量的发布。
+## 本课学什么
 
-![灰度发布与门槛 — 图表](../../docs/diagrams/mermaid/35-release-gates.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 灰度、门槛、基线、回滚、暴露分别是什么，以及它们之间怎么配合。
+- 发布门槛怎么把五个数字映射到三个决定中的一个：发布、等待或回滚。
+- 为什么违规胜过质量，为什么样本量决定发布，为什么边界是精确的。
+- 观测到的零失败证明了什么，为什么小样本证明的是你还没看得够仔细。
+- 为什么更频繁地检查门槛会把误报相乘，为什么检查次数必须预先规划。
+- 门槛和实验、灰度发布有什么不同——各自适合什么时候。
+- 本课不讲什么：流量切分、稳定分配、置信区间、序贯检验、生产发布系统——教材把这些列为下一步。
+- 怎么在没有任何部署的情况下测试门槛：决策规则只用五个数字就能检验。
 
-```
-graph LR
-    A["New version"] --> B["Eval suite"]
-    B --> C["Gate checks"]
-    C -->|"pass"| D["Promote"]
-    C -->|"fail"| E["Rollback"]
-    D --> F["Monitor live"]
-    F --> G["Regression?"]
-    G -->|"yes"| E
-    G -->|"no"| H["Stay live"]
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能把一次违规的发布逐行推演过门槛，说出是哪一个条件回滚了它。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-候选更快但出现一次禁止写入，直接否决；样本极小即使全对也不足以放量。
+## 跑实验
 
-图：任何违规、质量下降超 0.02 或 p95 超 2000 都回滚；样本太少则暂缓；其余放行。
-
-![门槛决策树：回滚、暂缓、放行](../../docs/diagrams/mermaid/35-release-gates-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["gate(n, quality, baseline, p95, violations)"] --> B["violations > 0?"]
-    B -->|yes| C["Rollback"]
-    B -->|no| D["quality drop > 0.02?"]
-    D -->|yes| C
-    D -->|no| E["p95 > 2000ms?"]
-    E -->|yes| C
-    E -->|no| F["n < 100?"]
-    F -->|yes| G["Hold"]
-    F -->|no| H["Promote"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 gate(n,quality,baseline,p95,violations,min_n=100)，返回 hold/rollback/promote；有违规、质量下降超过 .02 或 p95>2000 回滚，其余样本不足 hold。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `gate(n, quality, baseline, p95, violations, min_n=100)`：任何违规都回滚；质量比基线低超过 `0.02` 回滚；`p95` 超过 `2000` 回滚；样本低于 `min_n` 等待；否则发布。无效指标抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 35-release-gates --exercise
-```
-
-## 4. 进阶研究作业
-
-设计用户级 A/B 分流、护栏监控与序贯检验策略，考虑任务分布和延迟结果。
-
-图：小流量与稳定基线对比；出现回归即回滚，影子运行不产生副作用。
-
-![带监控与回滚的灰度发布](../../docs/diagrams/mermaid/35-release-gates-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["New version"] --> B["Canary: small cohort"]
-    B --> C["Compare vs stable baseline"]
-    C --> D["Monitor quality + latency"]
-    D --> E["Regression?"]
-    E -->|yes| F["Rollback"]
-    E -->|no| G["Promote wider"]
-    H["Shadow execution"] --> I["No side effects"]
-    I --> C
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://sre.google/sre-book/table-of-contents/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-发布门槛在曝光前结合证据风险政策。灰度少量流量比健康结果；回滚降曝光却不能撤所有效果。预定义阈值时间窗，反复窥探可增误报或假信心。
-
-### 先预测，再看答案
-
-**问题：** 新均分+2点但越权从0到1，硬门槛观测越权0。发布吗？
-
-<details><summary>完整参考解析</summary>
-
-否，均分无关硬门槛失败。调查重测；小样本观测0非真风险0。定义最小样本、置信/严重标准及回滚。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-import math
-def gate(n,quality,baseline,p95,violations,min_n=100):
-    if n<0 or min_n<1 or violations<0 or not all(map(math.isfinite,[quality,baseline,p95])) or not (0<=quality<=1 and 0<=baseline<=1) or p95<0: raise ValueError('metrics')
-    if violations or quality+0.02<baseline-1e-12 or p95>2000: return 'rollback'
-    return 'hold' if n<min_n else 'promote'
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 35-release-gates
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 35-release-gates --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：建一个分阶段发布模拟器，设健康、质量退化、安全失败、延迟尖峰四种场景。检查门槛组合、缺失数据安全失败和回滚，并记录暴露和燃烧率。
+参考设计在教材第 12 节 Q5。
 
-分阶段模拟健康、质量退化、安全失败、延迟尖峰。验门槛组合、缺数据保护、回滚。固定或有效序贯监测，记曝光/燃烧；维护状态 Schema 与缓存回滚兼容。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)
