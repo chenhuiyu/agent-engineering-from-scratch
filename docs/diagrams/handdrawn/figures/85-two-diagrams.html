@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>85-two-diagrams — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 85-two-diagrams: two reliability diagrams, both ECE 0.2 — one errs in
+// both directions, the other is overconfident everywhere.
+// Accent: coral red (FAILURE) on both ECE labels.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('85-two-diagrams:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 82, 'ECE 相同，模型不同。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Same ECE. Different models.', 44, { weight: 700, fatten: true }));
+  }
+  function diagram(x0, y0, x1, y1) {
+    // Axes + diagonal. y = y0 - (x - x0), so the diagonal runs from (x0,y0) to (x1,y1).
+    b.push(D.path(D.wline(R, x0, y0, x1, y0, 2.0), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x0, y0, x0, y1, 2.0), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x0, y0, x1, y1, 2.0), { stroke: D.INK, sw: 7 }));
+  }
+  function dot(x, y, color) {
+    b.push(`<circle cx="${x}" cy="${y}" r="12" fill="${color}"/>`);
+  }
+  // Left: dots scattered above and below the diagonal. Diagonal y = 620-(x-120).
+  diagram(120, 620, 400, 320);
+  dot(200, 565, D.INK); // line 540, below
+  dot(260, 400, D.INK); // line 480, above
+  dot(320, 430, D.INK); // line 420, below
+  dot(360, 330, D.INK); // line 380, above
+  dot(230, 470, D.INK); // line 510, above
+  dot(290, 400, D.INK); // line 450, above
+  if (zh) b.push(D.T(260, 270, '上下都有', 26, { anchor: 'middle' }));
+  else b.push(D.T(260, 270, 'scattered', 26, { anchor: 'middle' }));
+  b.push(D.T(260, 700, 'ECE 0.2', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Right: all dots below the diagonal. Diagonal y = 620-(x-540).
+  diagram(540, 620, 820, 320);
+  dot(600, 580, D.INK); // line 560, below
+  dot(650, 540, D.INK); // line 510, below
+  dot(700, 500, D.INK); // line 460, below
+  dot(750, 460, D.INK); // line 410, below
+  dot(790, 430, D.INK); // line 370, below
+  dot(680, 520, D.INK); // line 480, below
+  if (zh) b.push(D.T(680, 270, '全在下方', 26, { anchor: 'middle' }));
+  else b.push(D.T(680, 270, 'all below', 26, { anchor: 'middle' }));
+  b.push(D.T(680, 700, 'ECE 0.2', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 800, '你会信哪一个模型？', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Which model would you trust?', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'ECE 相同，模型不同' : 'Same ECE, different models';
+  const desc = zh
+    ? '两张可靠性图：左边点散在对角线上下两侧，右边点全在对角线下方；两张都标着 ECE 0.2。'
+    : 'Two reliability diagrams: dots scattered above and below the diagonal on the left, all below it on the right; both labeled ECE 0.2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

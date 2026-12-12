@@ -326,5 +326,10 @@
     "82-two-cards",
     "82-crossing-curves",
     "82-decay-halving"
+  ],
+  "85-ece": [
+    "85-calibration-gap",
+    "85-bin-split",
+    "85-two-diagrams"
   ]
 }

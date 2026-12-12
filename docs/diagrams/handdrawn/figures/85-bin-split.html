@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>85-bin-split — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 85-bin-split: +0.6 and -0.6 cancel to zero in one bin; split the bin
+// and each half keeps its own 0.6 error, total 0.6.
+// Accent: coral red (FAILURE) on the split-bin errors.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('85-bin-split:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(70, 82, '劈开箱子，误差留下来。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Split the bin, keep the error.', 44, { weight: 700, fatten: true }));
+  }
+  // Left: one wide bin, +0.6 up and -0.6 down cancel to zero.
+  if (zh) b.push(D.T(250, 270, '一个箱子', 28, { anchor: 'middle' }));
+  else b.push(D.T(250, 270, 'one bin', 28, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 90, 300, 320, 220, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.arrow(R, 200, 470, 200, 350, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.T(200, 330, '+0.6', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 320, 350, 320, 470, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.T(320, 505, '-0.6', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(250, 580, '= 0', 36, { weight: 700, anchor: 'middle' }));
+  // Split arrow between the bins.
+  b.push(D.arrow(R, 430, 410, 520, 410, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(475, 385, zh ? '劈开' : 'split', 26, { anchor: 'middle' }));
+  // Right: the same bin split in two, each half keeping its own red 0.6.
+  if (zh) b.push(D.T(690, 270, '两个箱子', 28, { anchor: 'middle' }));
+  else b.push(D.T(690, 270, 'two bins', 28, { anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 540, 300, 150, 220, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 690, 300, 150, 220, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.arrow(R, 615, 470, 615, 350, { color: D.FAILURE, sw: 7, head: 22 }));
+  b.push(D.T(615, 330, '+0.6', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 765, 350, 765, 470, { color: D.FAILURE, sw: 7, head: 22 }));
+  b.push(D.T(765, 505, '-0.6', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(690, 580, '总和 0.6', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(70, 720, '方向相反的误差会抵消——直到你看得更细。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(690, 580, 'total 0.6', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    b.push(D.T(70, 720, 'Opposite errors cancel — until you look closer.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '劈开箱子，误差留下来' : 'Split the bin, keep the error';
+  const desc = zh
+    ? '一个宽箱子：+0.6 和 -0.6 抵消成零；劈成两半后，每半各保留自己的 0.6 误差，总和 0.6。'
+    : 'One wide bin: +0.6 and -0.6 cancel to zero; split in two, each half keeps its own 0.6 error, total 0.6.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

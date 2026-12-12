@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>85-calibration-gap — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 85-calibration-gap: the diagonal is perfect calibration; two dots sit
+// far below it, and a big gap arrow measures the error.
+// Accent: coral red (FAILURE) on the overconfident dots and the gap arrow.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('85-calibration-gap:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 950;
+  if (zh) {
+    b.push(D.T(70, 82, '置信度说 0.9，现实说 0.6。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Confidence says 0.9. Reality says 0.6.', 44, { weight: 700, fatten: true }));
+  }
+  // Axes: origin (160, 780), x to (820, 780), y to (160, 160).
+  b.push(D.axes(R, 160, 780, 820, 160, {
+    xticks: [{ x: 160, label: '0' }, { x: 820, label: '1' }],
+    yticks: [{ y: 780, label: '0' }, { y: 160, label: '1' }],
+  }));
+  b.push(D.T(820, 832, zh ? '置信度' : 'confidence', 28, { anchor: 'end' }));
+  b.push(D.T(200, 120, zh ? '准确率' : 'accuracy', 28));
+  // Diagonal: perfect calibration, from (160,780) to (820,160).
+  b.push(D.path(D.wline(R, 160, 780, 820, 160, 2.0), { stroke: D.INK, sw: 8 }));
+  if (zh) {
+    b.push(D.T(430, 300, '完美校准', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(430, 300, 'perfect calibration', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // One dot on the line, two far below it in red.
+  b.push(`<circle cx="480" cy="460" r="14" fill="${D.INK}"/>`);
+  b.push(D.T(400, 430, zh ? '落在对角线上' : 'on the line', 26, { anchor: 'middle' }));
+  b.push(`<circle cx="380" cy="660" r="14" fill="${D.FAILURE}"/>`);
+  b.push(`<circle cx="640" cy="560" r="14" fill="${D.FAILURE}"/>`);
+  b.push(D.T(640, 612, zh ? '过度自信' : 'overconfident', 26, { fill: D.FAILURE, anchor: 'middle' }));
+  // Big gap arrow from the red dot up to the diagonal.
+  b.push(D.arrow(R, 640, 540, 640, 315, { color: D.FAILURE, sw: 8, head: 26 }));
+  b.push(D.T(668, 430, zh ? '差距' : 'gap', 30, { weight: 700, fill: D.FAILURE }));
+  if (zh) {
+    b.push(D.T(70, 900, '差距就是误差，对角线就是承诺。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'The gap is the error. The line is the promise.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '置信度说 0.9，现实说 0.6' : 'Confidence says 0.9, reality says 0.6';
+  const desc = zh
+    ? '对角线是完美校准：一个点落在对角线上，两个点远远落在下方，用红色标出，大箭头标出点和对角线之间的差距。'
+    : 'The diagonal is perfect calibration: one dot sits on it, two sit far below it in red, with a big gap arrow between a dot and the diagonal.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

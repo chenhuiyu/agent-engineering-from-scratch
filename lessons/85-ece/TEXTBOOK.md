@@ -50,7 +50,8 @@ Let us compute ECE by hand for one small set of predictions. Take five predictio
 
 The mean confidence is $(0.9 + 0.8 + 0.7 + 0.6 + 0.5) / 5 = 3.5 / 5 = 0.7$. The accuracy is $3 / 5 = 0.6$. The overall gap is $|0.7 - 0.6| = 0.1$. If ECE were computed over a single bin, it would be $0.1$. But ECE is computed per bin, and the binning changes the answer. Work through three binnings of the same five predictions.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw a diagonal line from bottom-left to top-right labeled perfect calibration; plot three dots, one sitting on the line and two far below it in red, with a big gap arrow between a dot and the diagonal.]
+![A diagonal line of perfect calibration with one dot on it and two red dots far below it, with a big gap arrow](../../docs/diagrams/textbook/85-calibration-gap.svg)
+**Figure 85.1.** Perfect calibration is the diagonal: stated confidence equals observed accuracy. Two of the three points sit far below it — the model is overconfident there, and the gap is the error.
 
 **One bin.** All five predictions fall in a single bin covering $[0, 1]$. The bin has $n = 5$ predictions, mean confidence $0.7$, accuracy $0.6$, and gap $|0.7 - 0.6| = 0.1$. The weight is $5 / 5 = 1$, so the ECE is $1 \times 0.1 = 0.1$. One bin, one gap, one number.
 
@@ -166,7 +167,8 @@ $$\left| \frac{n_1}{n} (\bar{p}_1 - \bar{a}_1) + \frac{n_2}{n} (\bar{p}_2 - \bar
 
 Multiply both sides by $\frac{n}{N}$ and the inequality becomes a statement about ECE contributions: the original bin's contribution is at most the sum of the two sub-bins' contributions. Splitting a bin can never decrease the ECE, and it strictly increases it whenever the two sub-bins err in opposite directions — one overconfident, one underconfident — because then the absolute value on the left cancels what the sum on the right keeps separate. That is exactly the four-prediction counterexample: one bin with gap $0$ splits into two bins with gaps $0.6$ and $0.6$, and the ECE goes from $0$ to $0.6$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw one wide bin with a plus 0.6 arrow and a minus 0.6 arrow canceling to zero, then the same bin split in two, each half keeping its own red 0.6 arrow, with the total labeled 0.6.]
+![One wide bin where +0.6 and -0.6 cancel to zero, then the same bin split in two, each half keeping its own red 0.6 error, total 0.6](../../docs/diagrams/textbook/85-bin-split.svg)
+**Figure 85.2.** One bin with +0.6 and −0.6 errors cancels to zero; split it in two and each half keeps its own 0.6 error, for a total of 0.6. Splitting a bin can never decrease ECE.
 
 The same argument applied repeatedly says ECE is monotone in refinement: any finer binning gives an ECE at least as large as any coarser binning it refines. The one-bin ECE is the smallest possible value — the gap between the overall means — and the per-prediction ECE, with one prediction per bin, is the largest — the mean of $|p - y|$ over individual predictions. Every binning in between sits on a ladder between those two extremes, and the ladder is the measurement. There is no "true" ECE waiting at the top of the ladder. There is only the value at the binning you chose, and the honest report states the choice.
 
@@ -196,7 +198,8 @@ The definition has an immediate consequence for the expected gap. For a perfectl
 
 The same definition exposes what ECE cannot see. Two models can have identical ECE and different calibration in every bin, because ECE averages the absolute gaps and forgets the signs. A model that is overconfident by $0.2$ in half its bins and underconfident by $0.2$ in the other half has the same ECE as a model that is overconfident by $0.2$ everywhere — but the first model needs a different fix in each bin, while the second needs one global adjustment. The reliability diagram distinguishes them. The number does not.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one coral-red accent and big bold labels. Draw two reliability diagrams side by side: the left one has dots scattered above and below the diagonal, the right one has all dots below it; both carry the same big label ECE 0.2 in red, with a caption asking which model you would trust.]
+![Two reliability diagrams side by side, both labeled ECE 0.2: dots scattered above and below the diagonal on the left, all below it on the right](../../docs/diagrams/textbook/85-two-diagrams.svg)
+**Figure 85.3.** Two models, both ECE 0.2: one errs in both directions, the other is overconfident everywhere. The single number cannot tell them apart — which model would you trust?
 
 The honest summary of the mathematics is one paragraph: perfect calibration is a conditional statement about frequencies, $\mathbb{P}(y = 1 \mid \hat{p} = p) = p$; ECE estimates the violation of that statement bin by bin, weighted by bin size; the estimate is biased upward on finite samples because the absolute value rectifies noise; and the single number forgets the direction of the error, so the diagram is part of the measurement, not decoration. Everything else — the bin count, the edge rule, the companion scores — is bookkeeping around this core, and Section 9 lists the costs.
 
