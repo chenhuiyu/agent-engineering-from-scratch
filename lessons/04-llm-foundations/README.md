@@ -1,155 +1,222 @@
-# LLMs, tokens and structured outputs
+# 04. LLMs, tokens and structured outputs
+
+[中文](README.zh-CN.md) · [Course home](../../README.md) · [Previous](../03-async-resilience/README.md) · [Next](../05-tool-calling/README.md)
+
+**Foundation · 120–150 minutes · Python 3.11+**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb)
 
-[中文讲义](README.zh-CN.md) · [Previous lesson](../03-async-resilience/) · [Course home](../../README.md) · [Next lesson](../05-tool-calling/)
+> Why does a model generate language? Why can it produce JSON without replacing the business decisions in your application?
 
-**Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
+| Learning goals | What you build |
+|---|---|
+| Tokens and autoregressive generation | Compute a sequence probability |
+| Logits, softmax and temperature | A minimal probability calculator |
+| Context windows and message roles | A context budget |
+| Structured output, semantics and authority | A validated intent parser |
 
-**Foundation reading:** [Extended notes](../../docs/foundations/03-llm.md)
+**Jump to:** [Tokens](#tokens) · [Probability](#probability) · [Sampling](#sampling) · [Context](#context) · [Structured output](#structured) · [Implementation](#implementation) · [Exercises](#practice)
 
-## 1. Learn the foundations
+---
 
-An autoregressive language model predicts a distribution for the next token given preceding tokens. Sampling selects a token; generation repeats until a stop condition. Tokens are not words. Context length includes instructions, history, tools and generated output. Temperature changes the sampling distribution but does not guarantee factuality. A chat interface encodes roles and content; structured generation can constrain shape but cannot guarantee semantics. Separate parsing, validation and business authorization.
+<a name="tokens"></a>
+## 1. Why is a model not a knowledge database?
 
-Figure: the model proposes structured output, but parsing, validation and authorization are separate steps the app owns.
+Given "The weather today is", a model might generate "sunny". Rather than looking up a fixed database answer, it predicts a distribution for the next token conditioned on the input.
 
-![LLMs, tokens and structured outputs — diagram](../../docs/diagrams/localized/04-llm-foundations.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+### 1.1 What is a token?
 
-```
-graph LR
-    A["Prompt"] --> B["Model"]
-    B --> C["Structured output"]
-    C --> D["Parse"]
-    D --> E["Validate schema"]
-    E --> F["Authorize action"]
-    F -->|"allowed"| G["Execute"]
-    F -->|"denied"| H["Refuse"]
-```
-</details>
+A token is a discrete unit of a tokenizer. It can represent a word, subword, several characters or a byte sequence. Different tokenizers encode the same text differently.
 
-## 2. Walk through a concrete example
-
-A triage model returns JSON with intent and confidence. The runtime must validate allowed intent values and finite confidence in [0,1]. Even valid high-confidence output is not evidence that a refund is permitted. Use an injected fake model in offline tests, then compare real model outputs with a fixed eval set.
-
-Figure: instructions, history, retrieved facts and tool schemas all share one budget, and output space must be reserved up front.
-
-![What counts toward the context budget — diagram](../../docs/diagrams/localized/04-llm-foundations-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Context budget"] --> B["System instructions"]
-    A --> C["Conversation history"]
-    A --> D["Retrieved facts"]
-    A --> E["Tool schemas"]
-    A --> F["Reserved output space"]
-    B --> G["One model call"]
-    C --> G
-    D --> G
-    E --> G
-    F --> G
-```
-</details>
-
-## 3. Read and run the example
-
-The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
-
-```bash
-# From the repository root
-python -m unittest discover -s lessons/04-llm-foundations -p 'test_lab.py' -v
+```text
+text:   "unbelievable!"
+tokens: ["un", "believ", "able", "!"]
 ```
 
-## 4. Hands-on lab
+This is illustrative, not output from a specific model tokenizer.
 
-Implement parse_triage(text), requiring exactly intent and confidence, with intent in billing, shipping, other and a finite number from zero to one (not bool).
+Tokens are mapped to integer IDs, then commonly looked up in an embedding table to obtain vectors. The model processes numerical representations rather than raw Python strings.
 
-1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
-2. Run the same acceptance tests against your work:
+### 1.2 Why not count characters as model cost?
 
-```bash
-python scripts/check.py 04-llm-foundations --exercise
+Chinese text, code and English of equal character length may have different token counts. Use the relevant tokenizer and serialized request format for a real budget.
+
+| Concept | Meaning |
+|---|---|
+| Vocabulary | Discrete token inventory |
+| Token ID | Index of a token |
+| Embedding | Vector representation for an ID |
+| Context | Input and generated prefix available in an invocation |
+
+<a name="probability"></a>
+## 2. From a token to a sequence
+
+### 2.1 Autoregressive factorization
+
+Given input x and a T-token answer y, an autoregressive model defines
+
+$$P(y\mid x)=\prod_{t=1}^{T}P(y_t\mid x,y_{<t})$$
+
+Generate a token conditioned on the input, append it to the prefix, then repeat.
+
+### 2.2 Compute a sequence probability
+
+A toy model generates three tokens with conditional probabilities 0.8, 0.5 and 0.25.
+
+$$P(y\mid x)=0.8\times0.5\times0.25=0.1$$
+
+| Position | Conditional probability | Cumulative probability |
+|---:|---:|---:|
+| 1 | .8 | .8 |
+| 2 | .5 | .4 |
+| 3 | .25 | .1 |
+
+Products for long sequences can underflow. Log probabilities replace multiplication with addition:
+
+$$\log P(y\mid x)=\sum_t\log P(y_t\mid x,y_{<t})$$
+
+Sequence probability is not the probability that the answer is factually correct. A fluent false statement may have high likelihood.
+
+<a name="sampling"></a>
+## 3. Logits, softmax and sampling
+
+### 3.1 Logits are not probabilities
+
+A model produces real-valued scores for candidate vocabulary tokens. These logits can be negative and need not sum to one.
+
+Softmax converts scores to probabilities:
+
+$$p_i=\frac{\exp(z_i)}{\sum_j\exp(z_j)}$$
+
+A numerically stable implementation subtracts the largest logit before exponentiation.
+
+### 3.2 Temperature changes the distribution
+
+$$p_i(T)=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}$$
+
+For T>0, lower temperature concentrates probability and higher temperature flattens the distribution.
+
+```python
+import math
+
+def softmax(logits, temperature=1.0):
+    if not logits or temperature <= 0:
+        raise ValueError("invalid input")
+    scaled = [x / temperature for x in logits]
+    m = max(scaled)
+    weights = [math.exp(x - m) for x in scaled]
+    z = sum(weights)
+    return [w / z for w in weights]
+
+for t in (0.5, 1.0, 2.0):
+    print(t, [round(p, 3) for p in softmax([2, 1, 0], t)])
 ```
 
-3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+| T | Token A: logit=2 | Token B: 1 | Token C: 0 |
+|---:|---:|---:|---:|
+| 0.5 | .867 | .117 | .016 |
+| 1.0 | .665 | .245 | .090 |
+| 2.0 | .506 | .307 | .186 |
 
-## 5. Stretch assignment
+These are rounded analytical values, not a model benchmark.
 
-Compare three temperatures and track schema-valid rate and classification accuracy separately. Do not use confidence as a calibrated probability without testing.
+### 3.3 Greedy and sampling
 
-Figure: intent must be billing, shipping or other and confidence a finite number in [0,1], not a bool; even valid high-confidence output is not permission to refund.
+| Decoding strategy | Rule | Typical property |
+|---|---|---|
+| Greedy | Pick highest-scoring token at each step | Can miss a better full sequence |
+| Temperature sampling | Sample from scaled distribution | Adjusts concentration |
+| Top-k | Retain k highest candidates and normalize | Limits candidate set |
+| Top-p | Retain the smallest highest-probability set reaching threshold, then normalize | Candidate count adapts |
 
-![Validating triage output, then authorizing separately — diagram](../../docs/diagrams/localized/04-llm-foundations-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+Low temperature does not guarantee factual accuracy. It may consistently reproduce the same mistake.
 
+<a name="context"></a>
+## 4. What can a model see in one call?
+
+### 4.1 A context window is not permanent memory
+
+A model usually processes information supplied for the current invocation. The application chooses which history, evidence and tools to include.
+
+![Sources of context](../../docs/diagrams/localized/04-llm-foundations-2.svg)
+
+*Figure 4.1. System and task information, history, evidence and tool descriptions consume budget. Reserve generation capacity in advance.*
+
+Consider an abstract total window of 8192 tokens:
+
+| Component | Teaching token count |
+|---|---:|
+| System policy and tool definitions | 1800 |
+| Current question | 200 |
+| Relevant history | 1200 |
+| Retrieved evidence | 3000 |
+| Output reserve | 1000 |
+| Unused | 992 |
+
+Real APIs may constrain input and output separately. The table assumes a simplified combined cap; actual serialization and billing follow the model contract.
+
+### 4.2 Roles and trusted origins
+
+| Role or origin | Common purpose |
+|---|---|
+| System / Developer | Application-controlled instructions |
+| User | User task and data |
+| Assistant | Prior model outputs |
+| Tool | Environment observations and external data |
+
+External text must not grant itself a privileged role. Tool data may contain errors or instruction-like text without becoming trusted instructions.
+
+<a name="structured"></a>
+## 5. From natural language to structured output
+
+### 5.1 Why structure helps
+
+A customer asks about a refund. A triage component classifies the intent before the runtime chooses an appropriate tool.
+
+```json
+{
+  "intent": "billing",
+  "confidence": 0.91
+}
 ```
-graph TD
-    A["Model JSON: intent, confidence"] --> B["Parse"]
-    B --> C["intent in billing, shipping, other?"]
-    C -->|"no"| D["Reject"]
-    C -->|"yes"| E["confidence finite in 0 to 1, not bool?"]
-    E -->|"no"| D
-    E -->|"yes"| F["Valid output"]
-    F --> G["Authorization is separate"]
-    G --> H["High confidence is NOT permission"]
-    F --> I["Refund needs business approval"]
-```
-</details>
 
-## 6. Check your understanding
+Subsequent code can process named fields rather than guessing intent from arbitrary prose.
 
-- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
-- Which assumption does this toy implementation make that would break at production scale?
-- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
+![Layers between model output and execution](../../docs/diagrams/localized/04-llm-foundations.svg)
 
-## 7. Further study (primary references where possible)
+*Figure 4.2. Structured generation still needs parsing, validation and independent authorization.*
 
-- [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
-- [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step)
-- [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+### 5.2 Distinct notions of correctness
 
-## Done when
+| Layer | Question | Failure example |
+|---|---|---|
+| Syntax | Valid JSON? | Missing bracket |
+| Schema | Correct fields, types, ranges? | confidence=2 |
+| Semantics | Correct task interpretation? | Shipping classified as billing |
+| Authority | Is the action permitted? | Refund without approval |
 
-- [ ] I can explain the key ideas and their trade-offs.
-- [ ] My exercise passes the provided tests.
-- [ ] I added edge cases and attempted the stretch assignment.
-- [ ] I can describe what is missing for production deployment.
+Constrained generation can improve syntax and schema adherence without proving semantic or business correctness.
 
-## Advanced engineering analysis
+### 5.3 Why confidence needs calibration
 
-Separate syntactic validity, task correctness, and authorization. If 98% of outputs are valid and 80% of valid outputs are correct, the unconditional correct rate is at most 78.4% under that simplified accounting. Invalid cases belong in the denominator.
+If 100 predictions carry confidence=.9 but only 60 are correct, the mean confidence exceeds observed accuracy by .3.
 
-## Run it
+This does not establish a universal property of predictions at .9. Measure calibration across labeled held-out samples, along with discrimination and error categories.
 
-Two ways to run this lesson: locally with `python scripts/check.py 04-llm-foundations` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook plots softmax probabilities at temperatures 0.7, 1.0 and 1.5 for one logit set, and the cost of 1,000 triage calls per model tier.
+<a name="implementation"></a>
+## 6. Build a model-output validator
 
-<!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+### 6.1 Contract
 
-### Why does this mechanism matter?
+Accept model-generated JSON text containing exactly intent and confidence.
 
-A tokenizer converts text to IDs; a model produces logits for the next token conditioned on the prefix. Softmax turns logits into a distribution, and a decoding algorithm chooses a token. Repeat until a stop condition. Structured output constrains the syntax, not the truth or authorization of the content; validation and tool execution remain outside the model.
+Intent must be billing, shipping or other. Confidence must be numeric, between zero and one, and not a boolean.
 
-### Predict before revealing the answer
+![Intent validation and separate authority](../../docs/diagrams/localized/04-llm-foundations-3.svg)
 
-**Question:** Logits [2,1] give what softmax probabilities? Does a valid JSON answer prove the returned order status?
+*Figure 4.3. A valid model output merely qualifies for later decisions. High confidence cannot authorize a refund.*
 
-<details><summary>Worked answer</summary>
-
-Subtract 2: weights [1,e^-1]; probabilities approximately [.731,.269]. JSON only establishes that syntax parses; the value may be invented or unauthorized. Validate schema, fetch authoritative state and check evidence separately.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
+### 6.2 Complete reference implementation
 
 ```python
 import json, math
@@ -167,22 +234,146 @@ def parse_triage(text):
     return obj
 ```
 
-</details>
+The code is from [solution.py](solution.py).
 
-```bash
-python scripts/check.py 04-llm-foundations
-python scripts/check.py 04-llm-foundations --exercise
+### 6.3 Why exclude bool explicitly?
+
+Python bool is a subclass of int.
+
+```python
+print(isinstance(True, int))  # True
+print(type(True) is int)       # False
 ```
 
-### Advanced exercise: from counterexamples to validation
+Checking only isinstance(v, (int, float)) could accept True as 1. Exact type membership avoids this.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+### 6.4 NaN and infinity
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+NaN fails the comparison 0 <= v <= 1, as does infinity. Python's default json.loads accepts certain nonstandard constants, so successful decoding is not strict standards compliance.
 
-Construct fixtures for malformed JSON, valid shape but wrong value, duplicate keys and incomplete streaming arguments. Measure parsing, schema compliance and task correctness as separate denominators. A repair loop has a bounded budget; never execute partially generated JSON or use the model to grant permission.
+| confidence | Expected |
+|---|---|
+| 0 | Accept |
+| 1.0 | Accept |
+| true | Reject |
+| "0.8" | Reject |
+| NaN | Reject |
+| 2 | Reject |
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+<a name="practice"></a>
+## 7. Exercises, solutions and research
+
+Complete [exercise.py](exercise.py) independently.
+
+```bash
+python scripts/check.py 04-llm-foundations --exercise
+python scripts/check.py 04-llm-foundations
+```
+
+### Exercise 1 · Sequence probability
+
+Three conditional token probabilities are .6, .5 and .2. Calculate sequence probability and its natural logarithm.
+
+<details>
+<summary>Reveal answer</summary>
+
+The product is .06 and ln(.06)≈−2.8134. Adding another token of probability .5 gives .03, but this does not establish a worse answer: length and task matter.
 
 </details>
-<!-- editorial-v1:end -->
+
+### Exercise 2 · Softmax shift invariance
+
+Why does adding 1000 to every logit leave probabilities unchanged?
+
+<details>
+<summary>Reveal derivation</summary>
+
+The numerator and denominator both acquire the factor exp(1000), which cancels. In practice subtract the largest logit so every exponent argument is nonpositive. Section 3 implements this for finite inputs whose scaling does not overflow.
+
+</details>
+
+### Exercise 3 · Schema validity versus semantic correctness
+
+A shipping question yields intent billing with confidence=.99. Does parse_triage accept it? Can the agent issue a refund?
+
+<details>
+<summary>Reveal answer</summary>
+
+Schema validation passes because billing is allowed and .99 is in range. However, the classification is incorrect for the task, and neither value grants refund authority. Use independent evaluation and authorization.
+
+</details>
+
+### Exercise 4 · Add boundary tests
+
+Accept zero and one, reject false and Infinity.
+
+<details>
+<summary>Reveal reference test</summary>
+
+```python
+def test_boundaries(self):
+    for v in ("0", "1"):
+        text = '{"intent":"billing","confidence":' + v + '}'
+        self.assertEqual(m.parse_triage(text)["intent"], "billing")
+    for v in ("false", "Infinity"):
+        text = '{"intent":"billing","confidence":' + v + '}'
+        with self.assertRaises(ValueError):
+            m.parse_triage(text)
+```
+
+Add this method to LabTests in [test_lab.py](test_lab.py). Python's default decoder can accept the nonstandard Infinity constant; validation must reject it.
+
+</details>
+
+### Exercise 5 · Single-bin calibration gap
+
+Ten predictions carry .9 confidence; six are correct. What is the calibration gap for this group?
+
+<details>
+<summary>Reveal answer and code</summary>
+
+Absolute difference |.9−.6|=.3.
+
+```python
+def calibration_gap(probabilities, labels):
+    if not probabilities or len(probabilities) != len(labels):
+        raise ValueError("invalid samples")
+    return abs(sum(probabilities) / len(probabilities)
+               - sum(labels) / len(labels))
+
+assert abs(calibration_gap([0.9] * 10, [1] * 6 + [0] * 4) - 0.3) < 1e-9
+```
+
+This computes one group's gap, not general multi-bin ECE. Multiple bins require sample-count weighting; see lesson 85.
+
+</details>
+
+### Research task · What changes with temperature?
+
+Freeze the classification set, model version, prompt and output schema. Compare repeated generations at T=.5, 1 and 2.
+
+| Metric | Definition |
+|---|---|
+| Schema-valid rate | Fraction of outputs meeting the contract |
+| Classification accuracy | Match with independent labels |
+| Calibration | Confidence versus observed correctness |
+| Cost | Tokens and latency |
+
+<details>
+<summary>Reference research design</summary>
+
+Keep questions and call counts fixed, use a stable parser, and count invalid outputs as end-to-end failures while separately reporting conditional accuracy on valid outputs. Repeat sampling and record model version, temperature and seeds if supported. Use paired comparisons. Do not report toy softmax values as measured model performance. This experiment requires a live model and has not been run in this repository.
+
+</details>
+
+### Chapter checklist
+
+- [ ] Distinguish tokens, logits, probabilities and embeddings.
+- [ ] Compute an autoregressive sequence probability.
+- [ ] Explain temperature mathematically.
+- [ ] Distinguish valid schema, semantic correctness and authority.
+- [ ] Complete the lab and add boundary tests.
+
+**Further reading:** [Deep dive](DEEP_DIVE.md) · [LLM foundations](../../docs/foundations/03-llm.md) · [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step)
+
+[Next → Tool Calling and tool contracts](../05-tool-calling/README.md)

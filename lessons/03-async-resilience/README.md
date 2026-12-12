@@ -1,149 +1,153 @@
-# Async I/O and bounded concurrency
+# 03. Async I/O, bounded concurrency and recovery
+
+[中文](README.zh-CN.md) · [Course home](../../README.md) · [Previous](../02-http-pagination/README.md) · [Next](../04-llm-foundations/README.md)
+
+**Foundation · 90–120 minutes · Python 3.11+**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb)
 
-[中文讲义](README.zh-CN.md) · [Previous lesson](../02-http-pagination/) · [Course home](../../README.md) · [Next lesson](../04-llm-foundations/)
+> A retrieval agent must call ten independent APIs, each waiting about 200 ms. How can we overlap waiting without overwhelming the service?
 
-**Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
+| Learning goals | What you build |
+|---|---|
+| Coroutines, event loop, await | A first asynchronous program |
+| Concurrency limits, queues, backpressure | A bounded concurrent client |
+| Timeouts, cancellation, ambiguous effects | Failure tests |
+| Complexity versus latency | A controlled experiment |
 
-**Foundation reading:** [Extended notes](../../docs/foundations/02-http.md)
+**Jump to:** [Intuition](#intuition) · [Async basics](#async) · [Capacity](#capacity) · [Implementation](#implementation) · [Failures](#failure) · [Exercises](#practice) · [Advanced](#advanced)
 
-## 1. Learn the foundations
+---
 
-Concurrency overlaps waiting, while parallelism executes work simultaneously. Python asyncio schedules coroutines cooperatively; blocking calls can stall the event loop. A semaphore bounds simultaneous operations; wait_for sets a deadline on an awaitable. A timeout is not proof that a remote write failed. Use idempotency keys and reconcile ambiguous outcomes before retrying writes. Backpressure limits queued work rather than letting demand grow without bound.
+<a name="intuition"></a>
+## 1. Why does a program spend time waiting?
 
-Figure: concurrent requests pass through a semaphore with a timeout — a slow request is cancelled, never left hanging.
+Imagine querying an order, a shipping record and a return policy in sequence. Each request travels over a network.
 
-![Async I/O and bounded concurrency — diagram](../../docs/diagrams/localized/03-async-resilience.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+Even when CPU work is small, the thread may wait hundreds of milliseconds for another service. This is I/O waiting rather than substantial computation.
 
-```
-graph LR
-    A["Requests"] --> B["Semaphore"]
-    B --> C["Run up to N"]
-    C --> D["Timeout?"]
-    D -->|"no"| E["Collect result"]
-    D -->|"yes"| F["Cancel task"]
-    F --> G["Reconcile before retry"]
-    E --> H["Ordered results"]
-```
-</details>
+### 1.1 Serial and concurrent timelines
 
-## 2. Walk through a concrete example
+Six independent requests each wait 200 ms. Ignore overhead for now.
 
-A retrieval agent must fetch independent records. Launch coroutines but guard each request with a semaphore. Await all results in input order. Use a fake asynchronous fetch to test maximum concurrency and a slow fetch to demonstrate cancellation. This small lab bounds active I/O, not total task allocation; for huge streams use a bounded queue and fixed workers.
+| Schedule | 0–200ms | 200–400ms | 400–600ms | Ideal total |
+|---|---|---|---|---|
+| Serial | A | B | C | 1200ms (then D,E,F) |
+| Concurrency 2 | A,B | C,D | E,F | 600ms |
+| Concurrency 6 | A–F | Done | Done | 200ms |
 
-Figure: each call acquires the semaphore, at most 3 run at once, results return in input order, and a slow call is cancelled by wait_for.
+Overlapping I/O waits can reduce completion time. Unbounded concurrency can instead overload remote services and local resources.
 
-![fetch_all with a semaphore and timeout — diagram](../../docs/diagrams/localized/03-async-resilience-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+**Concurrency** means multiple tasks make progress during overlapping periods. **Parallelism** means computation occurs simultaneously. A single-thread event loop can overlap I/O without automatically providing CPU parallelism.
 
-```
-sequenceDiagram
-    participant C as Caller
-    participant S as Semaphore limit 3
-    participant F as fetch
-    C->>S: acquire per call
-    S->>F: run up to 3 at once
-    F-->>C: results in input order
-    Note over C,F: wait_for timeout 1s cancels a slow call
-    C->>C: reconcile before retrying a write
-```
-</details>
+<a name="async"></a>
+## 2. From ordinary functions to coroutines
 
-## 3. Read and run the example
+### 2.1 Ordinary functions
 
-The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
+```python
+def double(x):
+    return x * 2
 
-```bash
-# From the repository root
-python -m unittest discover -s lessons/03-async-resilience -p 'test_lab.py' -v
+print(double(3))  # 6
 ```
 
-## 4. Hands-on lab
+A normal function executes its body and returns a value.
 
-Implement fetch_all(items, fetch, limit=3, timeout=1). Keep input order, bound active calls, enforce per-call timeout; reject a nonpositive limit or timeout.
+### 2.2 Async functions
 
-1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
-2. Run the same acceptance tests against your work:
+```python
+async def double(x):
+    return x * 2
 
-```bash
-python scripts/check.py 03-async-resilience --exercise
+coro = double(3)
+# coro is a coroutine object, not the integer 6
+coro.close()
 ```
 
-3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+Calling an async def function creates a coroutine object. Await it or schedule it in an event loop to execute it.
 
-## 5. Stretch assignment
+```python
+import asyncio
 
-Implement bounded retries with exponential backoff and jitter for an injected transient error; use a global deadline.
+async def fetch(x):
+    await asyncio.sleep(0.1)
+    return x * 2
 
-Figure: spawning all n tasks grows memory with n and blows remote quotas; a semaphore bounds active I/O and turns the rest into a queue.
+async def main():
+    result = await asyncio.gather(fetch(1), fetch(2), fetch(3))
+    print(result)
 
-![Unbounded vs bounded concurrency — diagram](../../docs/diagrams/localized/03-async-resilience-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
+asyncio.run(main())
 ```
-graph LR
-    A["Unbounded: spawn all n tasks"] --> B["Memory grows with n"]
-    A --> C["Remote quota blown"]
-    D["Bounded: semaphore limit 3"] --> E["At most 3 active calls"]
-    D --> F["Rest wait in queue"]
-    D --> G["Backpressure, not pile-up"]
-    H["Rule"] --> I["Bound active I/O, not just tasks"]
-```
-</details>
 
-## 6. Check your understanding
+asyncio.run manages an event loop; gather advances several awaitables and collects results in input order.
 
-- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
-- Which assumption does this toy implementation make that would break at production scale?
-- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
+### 2.3 What does await accomplish?
 
-## 7. Further study (primary references where possible)
+An await may suspend the current coroutine, allowing other tasks to run. When the awaited operation completes, the event loop can resume it.
 
-- [asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
-- [Synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
+Not every await yields: an already-completed awaitable may return immediately.
 
-## Done when
+| Operation | Event-loop behavior |
+|---|---|
+| await asyncio.sleep(1) | Other tasks can progress |
+| time.sleep(1) | Blocks the current thread and possibly the loop |
+| Long CPU-bound Python loop | Occupies the thread until it yields or finishes |
 
-- [ ] I can explain the key ideas and their trade-offs.
-- [ ] My exercise passes the provided tests.
-- [ ] I added edge cases and attempted the stretch assignment.
-- [ ] I can describe what is missing for production deployment.
+For blocking I/O, consider asyncio.to_thread. CPU workloads may need processes, native kernels or other parallel execution according to the workload.
 
-## Advanced engineering analysis
+<a name="capacity"></a>
+## 3. More concurrency is not always better
 
-If n independent calls each take t, ideal bounded-concurrency makespan is ceil(n/c)*t, not a guarantee under tail latency or quotas. Task allocation here is O(n); for a streaming workload, use a queue with capacity B and c workers.
+### 3.1 Semaphores limit simultaneous operations
 
-## Run it
+A semaphore owns a finite number of permits. At limit=3, at most three operations hold permits; a fourth waits.
 
-Two ways to run this lesson: locally with `python scripts/check.py 03-async-resilience` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares sequential vs concurrent latency and plots in-flight requests over time.
+![Requests, semaphore, timeout and termination](../../docs/diagrams/localized/03-async-resilience.svg)
 
-<!-- editorial-v1:start -->
-## Supplementary textbook: concepts, worked examples and solutions
+*Figure 3.1. A semaphore bounds active requests. Local cancellation cannot undo a remote effect.*
 
-### Why does this mechanism matter?
+### 3.2 Develop mathematical intuition
 
-Concurrency overlaps waiting; parallelism performs CPU work simultaneously. An async task yields at await, so a slow network call need not block another. Unbounded gather creates too many queued requests and memory objects; a semaphore bounds active work, not necessarily the number of created tasks. Cancellation must propagate to children and cleanup resources, and a remote mutation can outlive cancellation.
+For n independent requests of identical duration t and a concurrency cap c, ignoring contention and scheduling overhead:
 
-### Predict before revealing the answer
+$$T_{ideal}=\left\lceil\frac{n}{c}\right\rceil t$$
 
-**Question:** Four independent requests each take 100 ms; at most two active calls are allowed. What is the ideal minimum completion time, and why might measured time be larger?
+With n=10, t=0.2 seconds and c=3, four ideal batches take 0.8 seconds.
 
-<details><summary>Worked answer</summary>
+| c | Ideal batches | Ideal time |
+|---:|---:|---:|
+| 1 | 10 | 2.0s |
+| 2 | 5 | 1.0s |
+| 3 | 4 | 0.8s |
+| 5 | 2 | 0.4s |
+| 10 | 1 | 0.2s |
 
-Two waves give 200 ms, assuming identical duration and no overhead. Scheduling, queueing, connection limits and tail latency can increase it. A semaphore alone still allows many waiting tasks; use a bounded queue and fixed workers to limit backlog.
+Real requests have different durations and need not finish in discrete batches. This is an analytical illustration, not a measured service result.
 
-</details>
+### 3.3 Why do we also need backpressure?
 
-### Complete reference implementation for the original coding exercise
+Creating a million Task objects and making them wait on a semaphore still consumes memory for those objects.
 
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
+![Active I/O versus bounded admission](../../docs/diagrams/localized/03-async-resilience-3.svg)
 
-<details><summary>Reveal reference implementation (from solution.py)</summary>
+*Figure 3.2. A semaphore limits active operations. A bounded queue and fixed workers additionally control waiting work.*
+
+When consumers cannot keep up, producers must slow down or reject excess load. This is backpressure.
+
+<a name="implementation"></a>
+## 4. Implement bounded fetch_all
+
+### 4.1 Specify the contract
+
+**Input:** items, async fetch, concurrency limit and per-operation timeout.
+
+**Output:** results in input order.
+
+**Failure:** reject invalid limits; if an operation fails or times out, clean up outstanding tasks and propagate the failure.
+
+### 4.2 Complete reference implementation
 
 ```python
 import asyncio
@@ -164,22 +168,209 @@ async def fetch_all(items, fetch, limit=3, timeout=1):
         await asyncio.gather(*tasks, return_exceptions=True)
 ```
 
-</details>
+This is the actual [solution.py](solution.py).
+
+### 4.3 Three critical pieces
+
+**Semaphore.** async with sem acquires a permit on entry and releases it on exit, including exceptional exit.
+
+**wait_for.** The per-operation timeout starts after the permit is obtained. It excludes semaphore queueing time and is not a global deadline.
+
+**gather.** Returns results in input order rather than completion order. When one task raises, gather normally propagates the exception but does not guarantee cancellation of all other tasks.
+
+### 4.4 Why finally matters
+
+The finally block runs during ordinary and exceptional exits. It cancels unfinished tasks, then awaits their cancellation or cleanup.
+
+![One fetch_all execution and cleanup](../../docs/diagrams/localized/03-async-resilience-2.svg)
+
+*Figure 3.3. Admission, execution, collection and exceptional cleanup are separate stages.*
+
+Cancellation is cooperative. If a coroutine delays cleanup, wait_for may take longer than its configured timeout while awaiting cancellation.
+
+> [!IMPORTANT]
+> Cancelling a Python Task controls local execution, not a remote transaction. A TimeoutError is not proof that a write did not happen.
+
+<a name="failure"></a>
+## 5. Recovery: when to retry, when to stop
+
+### 5.1 Classify failures
+
+| Error | Typical response |
+|---|---|
+| Invalid arguments | Fail and correct input |
+| 401/403 | Resolve authentication or authorization |
+| Transient network failure | Retry safe operations within budget |
+| 429 | Honor retry hints and limits |
+| Write timeout | Check operation status, reconcile or escalate |
+
+### 5.2 Timeout versus deadline
+
+A one-second operation timeout after ten seconds in the semaphore queue can still yield an eleven-second wait.
+
+Use an absolute deadline:
+
+$$remaining = deadline - now$$
+
+Recompute the remaining budget before each stage. Admission, backoff and I/O consume the same budget.
+
+### 5.3 Retries amplify load
+
+If attempts independently fail with fixed probability p and there are at most R additional retries, expected attempts are
+
+$$E[N]=1+p+p^2+\cdots+p^R$$
+
+At p=0.5 and R=2, E[N]=1.75. During overload, failures are often correlated and retries may change p, invalidating the simple model.
+
+<a name="practice"></a>
+## 6. Practice with worked answers
+
+Implement [exercise.py](exercise.py), then run:
 
 ```bash
-python scripts/check.py 03-async-resilience
 python scripts/check.py 03-async-resilience --exercise
+python scripts/check.py 03-async-resilience
 ```
 
-### Advanced exercise: from counterexamples to validation
+### Exercise 1 · Ideal latency
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+Twelve equal I/O requests each take 150ms. At concurrency five, what is the ideal total?
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+<details>
+<summary>Reveal answer</summary>
 
-Compare sequential, unbounded and bounded variants using identical synthetic delays and a fake concurrency counter. Assert peak active ≤ limit, all accepted jobs either finish or are canceled, and no worker survives teardown. Measure queue wait, service time, timeout and rejected work. Do not infer CPU speedup from an async sleep experiment.
-
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+ceil(12/5)=3 batches, giving 450ms. The final batch contains two requests. Scheduling, connection pools, contention and uneven duration affect real performance.
 
 </details>
-<!-- editorial-v1:end -->
+
+### Exercise 2 · Why not completion order?
+
+A takes 300ms and B takes 50ms. What ordering does gather(A,B) return?
+
+<details>
+<summary>Reveal answer</summary>
+
+[A result, B result]. asyncio.as_completed can enable earlier processing, but input identifiers must then be tracked separately.
+
+</details>
+
+### Exercise 3 · Measure maximum active concurrency
+
+Create a fake fetch demonstrating that limit=2 never permits more than two active calls.
+
+<details>
+<summary>Reveal runnable reference</summary>
+
+```python
+import asyncio
+from solution import fetch_all
+
+async def check():
+    active = peak = 0
+
+    async def fetch(x):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        try:
+            await asyncio.sleep(0.01)
+            return x * 2
+        finally:
+            active -= 1
+
+    assert await fetch_all(range(8), fetch, limit=2) == list(range(0, 16, 2))
+    assert peak == 2
+    assert active == 0
+
+asyncio.run(check())
+```
+
+Run from the lesson directory. finally decrements the active count on cancellation as well. The repository has a similar test; this snippet additionally checks the final active count.
+
+</details>
+
+### Exercise 4 · Recognize ambiguous effects
+
+A refund commits remotely, but its response is lost. The client times out. Is it safe to retry immediately?
+
+<details>
+<summary>Reveal answer</summary>
+
+A timeout alone cannot establish retry safety. Reuse a stable idempotency key bound to the logical operation, or query authoritative status. If neither is supported, report UNKNOWN_EFFECT and reconcile. Semaphores and local cancellation cannot guarantee exactly-once external effects.
+
+</details>
+
+<a name="advanced"></a>
+## 7. Advanced: fixed workers and a bounded queue
+
+### 7.1 Replace a million tasks with fixed workers
+
+A producer emits jobs into a bounded queue. When it fills, await queue.put waits for space. Workers take another job only when they finish the current one.
+
+### 7.2 Research exercise and reference implementation
+
+Implement bounded_map, preserving input order while limiting waiting work.
+
+<details>
+<summary>Reveal complete reference code</summary>
+
+```python
+import asyncio
+
+async def bounded_map(items, fetch, limit=3, queue_size=6):
+    if limit < 1 or queue_size < 1:
+        raise ValueError("invalid limits")
+    queue = asyncio.Queue(maxsize=queue_size)
+    result = []
+
+    async def producer():
+        for i, item in enumerate(items):
+            result.append(None)
+            await queue.put((i, item))
+        for _ in range(limit):
+            await queue.put(None)
+
+    async def worker():
+        while True:
+            job = await queue.get()
+            try:
+                if job is None:
+                    return
+                i, item = job
+                result[i] = await fetch(item)
+            finally:
+                queue.task_done()
+
+    async with asyncio.TaskGroup() as group:
+        group.create_task(producer())
+        for _ in range(limit):
+            group.create_task(worker())
+    return result
+```
+
+TaskGroup cancels sibling tasks when a child fails and propagates errors. This version has fixed workers and one producer, but retains all outputs, so memory is not entirely independent of input size. It omits per-call timeouts and a shared deadline. This teaching extension is not yet in the automated tests.
+
+</details>
+
+### 7.3 Design a fair experiment
+
+| Control | Comparison |
+|---|---|
+| Fixed durations, inputs and seed | Serial, unbounded, semaphore, fixed workers |
+| Fixed service quota | Active calls and queue depth |
+| Injected slow and failed calls | p50/p95, timeouts, cleanup |
+| Large input stream | Task count, peak queue and memory |
+
+If asyncio.sleep models network latency, report simulation results rather than measured production service performance.
+
+### Chapter checklist
+
+- [ ] Distinguish concurrency, parallelism and blocking I/O.
+- [ ] Explain semaphore versus bounded queue.
+- [ ] Explain gather ordering and failure behavior.
+- [ ] Distinguish a per-call timeout from a shared deadline.
+- [ ] Run the lab and add a cancellation or timeout test.
+
+**Further reading:** [Deep dive](DEEP_DIVE.md) · [asyncio tasks](https://docs.python.org/3/library/asyncio-task.html) · [Synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html) · [HTTP foundations](../../docs/foundations/02-http.md)
+
+[Next → LLMs, tokens and structured outputs](../04-llm-foundations/README.md)

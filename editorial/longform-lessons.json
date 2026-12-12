@@ -1,4 +1,6 @@
 [
   "01-python-data",
-  "02-http-pagination"
+  "02-http-pagination",
+  "03-async-resilience",
+  "04-llm-foundations"
 ]
