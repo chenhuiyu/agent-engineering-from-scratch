@@ -71,10 +71,10 @@ Shrink the sample and watch the percentile go unstable. On the integers $1$ thro
 
 | Spans | $n$ | Rank $\lceil 0.95 n \rceil$ | `p95_ms` |
 |---|---|---|---|
-| $1$–$20$ ms, one error | 20 | 19 | 19 |
-| $1$–$100$ ms | 100 | 95 | 95 |
-| $1$–$10$ ms | 10 | 10 | 10 — the maximum |
-| $1$–$5$ ms | 5 | 5 | 5 — the maximum |
+| $1$– $20$ ms, one error | 20 | 19 | 19 |
+| $1$– $100$ ms | 100 | 95 | 95 |
+| $1$– $10$ ms | 10 | 10 | 10 — the maximum |
+| $1$– $5$ ms | 5 | 5 | 5 — the maximum |
 | One span, $42$ ms | 1 | 1 | 42 — the only value |
 | Two spans, $10$ and $20$ ms, one error | 2 | 2 | 20 |
 
@@ -82,7 +82,7 @@ Three things in this table deserve attention.
 
 First, **the percentile is a rank, not an average**. Nothing is added, nothing is divided. The computation is: sort the durations, count to the rank, read the value. That simplicity is the point: a percentile cannot be dragged upward by one enormous outlier the way a mean can, and it cannot be gamed by dropping the slowest spans without changing the count.
 
-Second, **the error count is separate from the latency**. The $1$–$20$ fixture has one error and a p95 of $19$; the two-span fixture has one error and a p95 of $20$. Errors and latency are different measurements, reported side by side, never merged into one number. A system with fast errors and a system with slow successes need different fixes, and a merged number hides which one you have.
+Second, **the error count is separate from the latency**. The $1$– $20$ fixture has one error and a p95 of $19$; the two-span fixture has one error and a p95 of $20$. Errors and latency are different measurements, reported side by side, never merged into one number. A system with fast errors and a system with slow successes need different fixes, and a merged number hides which one you have.
 
 Third, notice what does not happen. The summary never reads the span contents, never logs a prompt, and never stores a tool argument. It reads three fields — duration, outcome, count — and returns three numbers. That restraint is a privacy design, and Section 5 explains what happens when it is abandoned.
 
@@ -267,7 +267,7 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 **Question.** Implement `summarize(spans)` and add tests for the empty set, an invalid duration, and a small sample.
 
-**Work it through.** The reference implementation is in [solution.py](solution.py): sort the durations, validate them before returning anything, and return `p95_ms = None` on the empty set. The tests in [test_lab.py](test_lab.py) check the three acceptance cases: the $1$–$20$ fixture with count $20$, errors $1$, and p95 $19$; `None` on the empty set; and `ValueError` for a duration of $-1$. Add a test of your own for the small-sample case:
+**Work it through.** The reference implementation is in [solution.py](solution.py): sort the durations, validate them before returning anything, and return `p95_ms = None` on the empty set. The tests in [test_lab.py](test_lab.py) check the three acceptance cases: the $1$– $20$ fixture with count $20$, errors $1$, and p95 $19$; `None` on the empty set; and `ValueError` for a duration of $-1$. Add a test of your own for the small-sample case:
 
 ```python
 def test_small_sample_p95_is_max(self):

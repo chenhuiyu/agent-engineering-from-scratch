@@ -215,7 +215,7 @@ A state machine describes categories of state and the transitions allowed betwee
 | Invalid key, cost, or actual | REJECT | Record nothing; raise, do not admit |
 | Timeout, cost unknown | UNCERTAIN | Record the timeout; reconcile before settling |
 
-Here $\sum P$ is the sum of all pending reservations, $m$ is the worst-case cost of the new reservation, and $a$ is the actual cost of the settlement. Read the invariant column as a list of promises. Each one is a property you can write a test for. "Record nothing" is a test: refuse a reservation, then check the pending total is unchanged. "Release $m - a$" is a test: settle below the reservation, then check the available balance grew by exactly the difference. "$k$ enters $D$" is a test: settle a key, then check that reserving under it again raises. The state machine turns good intentions into checkable facts.
+Here $\sum P$ is the sum of all pending reservations, $m$ is the worst-case cost of the new reservation, and $a$ is the actual cost of the settlement. Read the invariant column as a list of promises. Each one is a property you can write a test for. "Record nothing" is a test: refuse a reservation, then check the pending total is unchanged. "Release $m - a$" is a test: settle below the reservation, then check the available balance grew by exactly the difference. " $k$ enters $D$" is a test: settle a key, then check that reserving under it again raises. The state machine turns good intentions into checkable facts.
 
 ![A shopkeeper's ledger with spent, reserved and free columns](../../docs/diagrams/textbook/32-ledger.svg)
 

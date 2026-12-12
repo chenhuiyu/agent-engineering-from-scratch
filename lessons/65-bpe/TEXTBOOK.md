@@ -63,7 +63,7 @@ Third, **the merged symbol is a new symbol, not a new word**. After the merge, t
 
 ### The overlap case, worked by hand
 
-Now the case that trips people up. Take the corpus `{("a", "a", "a"): 1}`: one word, three `a` symbols, count $1$. The pair `("a", "a")` occurs at positions $0$–$1$ and at positions $1$–$2$, so $\text{occ}_w(\text{"a"}, \text{"a"}) = 2$ and the pair count is $c(\text{"a"}, \text{"a"}) = 2 \times 1 = 2$.
+Now the case that trips people up. Take the corpus `{("a", "a", "a"): 1}`: one word, three `a` symbols, count $1$. The pair `("a", "a")` occurs at positions $0$– $1$ and at positions $1$– $2$, so $\text{occ}_w(\text{"a"}, \text{"a"}) = 2$ and the pair count is $c(\text{"a"}, \text{"a"}) = 2 \times 1 = 2$.
 
 But the merge produces `("aa", "a")`, not `("aaa",)`. Here is why. The scan moves left to right: at position $0$ it sees the pair `("a", "a")`, merges it into `"aa"`, and advances by two positions, landing on position $2$. The symbol at position $2$ is the last `a`, and there is nothing after it to pair with, so it stays as `"a"`. The two occurrences of the pair overlap — they share the middle `a` — and one `a` cannot be merged twice in the same pass. The pair count said $2$; the number of merges performed is $1$.
 

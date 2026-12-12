@@ -342,7 +342,7 @@ except ValueError:
 assert b.opened is not None
 ```
 
-Trace the failed probe: the breaker opens at time $0$ after two failures, the probe at time $10$ fails, and the opening time is recorded as $10$ — a full new cooldown, not a leftover. Trace the threshold-$1$ case: one failure is enough, so the breaker opens immediately, and the next call would be refused. Each assertion names the contract it checks, and the clock makes each one reproducible.
+Trace the failed probe: the breaker opens at time $0$ after two failures, the probe at time $10$ fails, and the opening time is recorded as $10$ — a full new cooldown, not a leftover. Trace the threshold- $1$ case: one failure is enough, so the breaker opens immediately, and the next call would be refused. Each assertion names the contract it checks, and the clock makes each one reproducible.
 
 **What this teaches.** A virtual clock turns timing into data: every behavior is a number you can assert, not a duration you have to wait for. Negative tests are as important as positive ones, and the probe-failure test is the one most implementations get wrong, because it is the transition that reopens the breaker instead of closing it.
 

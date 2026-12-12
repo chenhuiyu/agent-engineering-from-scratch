@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1920px; height:1080px; overflow:hidden; font-family:"Noto Sans CJK SC","Arial",sans-serif;
+  background:linear-gradient(135deg,#1e1b4b 0%,#312e81 45%,#4c1d95 100%); color:#f1f5f9; }
+.deco { position:absolute; border-radius:50%; opacity:.16; }
+.d1 { width:560px; height:560px; background:#a78bfa; top:-180px; right:-120px; }
+.d2 { width:420px; height:420px; background:#a3e635; bottom:-200px; left:-140px; }
+.d3 { width:260px; height:260px; border:2px solid #a78bfa; background:transparent; top:120px; left:62%; opacity:.25; }
+.wrap { position:relative; z-index:2; height:100%; padding:72px 96px 56px; display:flex; flex-direction:column; }
+.kicker { color:#a3e635; font-size:26px; font-weight:700; letter-spacing:4px; margin-bottom:22px; }
+h1 { font-size:76px; line-height:1.15; font-weight:800; margin-bottom:26px; }
+h1 .hl { color:#a3e635; }
+.lede { font-size:34px; line-height:1.5; color:#e0e7ff; max-width:1500px; }
+.body { flex:1; display:flex; flex-direction:column; justify-content:center; gap:28px; }
+.foot { display:flex; justify-content:space-between; color:#a5b4fc; font-size:22px; margin-top:24px; }
+.foot b { color:#a3e635; }
+.card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:30px 34px; }
+.card h3 { font-size:34px; margin-bottom:12px; }
+.card h3 .tag { color:#a3e635; font-size:26px; }
+.card p, .card li { font-size:29px; line-height:1.55; color:#e0e7ff; }
+.card ul { list-style:none; } .card li { margin:10px 0; } .card li::before { content:"▸ "; color:#a3e635; }
+.cols { display:flex; gap:28px; } .cols .card { flex:1; }
+.pill { display:inline-block; background:#a3e635; color:#1e1b4b; font-weight:800; border-radius:999px; padding:8px 22px; font-size:28px; margin-bottom:14px; }
+.pill.v { background:#a78bfa; color:#1e1b4b; }
+.big { font-size:44px; line-height:1.4; }
+.imgcard { background:#fff; border-radius:20px; padding:18px; display:flex; align-items:center; justify-content:center; }
+.imgcard img { max-width:100%; max-height:100%; object-fit:contain; }
+.split { display:flex; gap:40px; align-items:center; flex:1; }
+.split .txt { flex:1.15; } .split .imgcard { flex:1; height:780px; }
+.bar-row { display:flex; align-items:center; gap:24px; margin:18px 0; }
+.bar-label { width:340px; font-size:32px; text-align:right; }
+.bar-track { flex:1; background:rgba(255,255,255,.12); border-radius:12px; height:56px; overflow:hidden; }
+.bar-fill { height:100%; background:linear-gradient(90deg,#a78bfa,#a3e635); border-radius:12px; }
+.bar-val { width:170px; font-size:36px; font-weight:800; color:#a3e635; }
+.chat { display:flex; flex-direction:column; gap:22px; }
+.bubble { max-width:1250px; border-radius:20px; padding:24px 30px; font-size:31px; line-height:1.5; }
+.bubble.user { background:#312e81; border:1px solid #818cf8; align-self:flex-start; }
+.bubble.tool { background:rgba(163,230,53,.14); border:1px solid #a3e635; align-self:flex-end; color:#ecfccb; }
+.bubble.model { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); align-self:flex-end; }
+.bubble .who { font-size:23px; color:#a3e635; font-weight:700; display:block; margin-bottom:8px; letter-spacing:2px; }
+.bubble.tool .who { color:#bef264; }
+.steps { display:flex; flex-direction:column; gap:18px; }
+.step { display:flex; gap:22px; align-items:flex-start; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px 28px; }
+.step .n { background:#a3e635; color:#1e1b4b; font-weight:800; font-size:28px; border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step p { font-size:30px; line-height:1.45; color:#e0e7ff; }
+.step p b { color:#fff; }
+code, .mono { font-family:"DejaVu Sans Mono",monospace; background:rgba(0,0,0,.35); padding:4px 12px; border-radius:8px; font-size:.92em; }
+.loop { display:flex; align-items:center; justify-content:center; gap:18px; margin:30px 0; flex-wrap:wrap; }
+.node { background:#312e81; border:2px solid #a78bfa; border-radius:18px; padding:26px 34px; font-size:36px; font-weight:800; text-align:center; }
+.node.g { border-color:#a3e635; background:rgba(163,230,53,.15); }
+.arrow { font-size:44px; color:#a3e635; }
+table { border-collapse:collapse; width:100%; font-size:28px; }
+th { color:#a3e635; text-align:left; padding:14px 18px; border-bottom:2px solid rgba(163,230,53,.4); font-size:26px; letter-spacing:2px; }
+td { padding:16px 18px; border-bottom:1px solid rgba(255,255,255,.14); color:#e0e7ff; line-height:1.4; }
+td b { color:#fff; }
+</style></head>
+<body><div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div>
+<div class="wrap"><div class="kicker">停止二 · 预算</div><h1>预算 = <span class='hl'>Agent 的安全带</span></h1><div class="body"><div class="card"><h3>四种预算，一起设</h3></div>
+<div class="steps">
+<div class="step"><div class="n">步</div><p><b>步数：</b>最多跑 5 步 —— 实验里的 <span class="mono">max_steps=5</span></p></div>
+<div class="step"><div class="n">币</div><p><b>Token：</b>最多花 20,000 token</p></div>
+<div class="step"><div class="n">时</div><p><b>时间：</b>最多跑 30 秒</p></div>
+<div class="step"><div class="n">钱</div><p><b>费用：</b>最多花 1 元 —— 任何一个超了，立刻停</p></div>
+</div><p class="lede">没有预算的循环，就是一辆没有刹车的车。</p></div>
+<div class="foot"><span>Agent Engineering from Scratch · 第 06 课 Agent Loop</span><span><b>13</b> / 24</span></div></div></body></html>

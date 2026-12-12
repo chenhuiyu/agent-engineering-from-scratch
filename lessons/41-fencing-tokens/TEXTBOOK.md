@@ -206,7 +206,7 @@ A state machine describes categories of state and the transitions allowed betwee
 | `write` with $token \geq h$ | $(h, v) \to (token, value)$ | $h$ never decreases |
 | `write` with $token < h$ | state unchanged, return `False` | $h$ and $v$ unchanged |
 
-Read the invariant column as a list of promises. Each one is a property you can write a test for. "Tokens strictly increase" is a test: acquire five leases in sequence and check that the tokens are 1, 2, 3, 4, 5. "$h$ never decreases" is a test: write with tokens 2, then 1, then 3, and check that the highest is 3 and the value is the one written with token 3. The state machine turns good intentions into checkable facts.
+Read the invariant column as a list of promises. Each one is a property you can write a test for. "Tokens strictly increase" is a test: acquire five leases in sequence and check that the tokens are 1, 2, 3, 4, 5. " $h$ never decreases" is a test: write with tokens 2, then 1, then 3, and check that the highest is 3 and the value is the one written with token 3. The state machine turns good intentions into checkable facts.
 
 The sink's invariant deserves its own name, because it is the safety property of this chapter:
 

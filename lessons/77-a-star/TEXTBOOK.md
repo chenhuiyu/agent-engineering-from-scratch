@@ -30,7 +30,7 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 > **Definition — priority.** The priority, written $f(n)$, is the sum $f(n) = g(n) + h(n)$. Here $f$ stands for the estimated total cost of the best route that passes through $n$, $g(n)$ is the cost already paid to reach $n$, and $h(n)$ is the guessed cost still to pay. The search always expands the node with the smallest $f$, because that node is the most promising complete route known so far.
 
-> **Definition — open list.** The open list is a priority queue of nodes waiting to be expanded, ordered by $f$. Here "open" means discovered but not yet expanded, and the queue always hands out the smallest-$f$ node next. This chapter implements it with a heap, and the heap may hold stale entries — old, worse records for a node that has since been reached more cheaply — which the search must recognize and skip.
+> **Definition — open list.** The open list is a priority queue of nodes waiting to be expanded, ordered by $f$. Here "open" means discovered but not yet expanded, and the queue always hands out the smallest- $f$ node next. This chapter implements it with a heap, and the heap may hold stale entries — old, worse records for a node that has since been reached more cheaply — which the search must recognize and skip.
 
 Notice what is missing from these definitions. There is no mention of grids, maps, or robots. That is deliberate. A* is a search idea, not a geography idea. The nodes could be street corners, tool-call states, or positions in a puzzle. The definitions work for all of them, and the lab uses an abstract four-node graph so that nothing distracts from the numbers.
 
@@ -108,7 +108,7 @@ The two guard clauses come first, before any search happens. The first rejects n
 
 `heap = [(heuristic.get(start, 0), next(seq), 0, (start,))]` seeds the heap with the start node. Each entry holds four things: the priority $f$, the tie-breaker counter, the path cost $g$, and the whole path as a tuple. Note that $f$ comes first, because the heap orders by the first element, and that the path is stored in full: this implementation trades memory for simplicity, and Section 9 counts that cost.
 
-The main loop pops the smallest-$f$ entry: `_, _, g, path = heapq.heappop(heap)`, and `u = path[-1]` takes the last node of the path. Then comes the stale check: `if g != best[u]: continue`. If this entry's $g$ is not the best known cost for $u$, a cheaper route to $u$ has been found since this entry was pushed, and the entry is discarded without expanding it. This is the line that makes reopening safe: old entries are ignored, not expanded.
+The main loop pops the smallest- $f$ entry: `_, _, g, path = heapq.heappop(heap)`, and `u = path[-1]` takes the last node of the path. Then comes the stale check: `if g != best[u]: continue`. If this entry's $g$ is not the best known cost for $u$, a cheaper route to $u$ has been found since this entry was pushed, and the entry is discarded without expanding it. This is the line that makes reopening safe: old entries are ignored, not expanded.
 
 Then the goal test: `if u == goal: return g, path`. This is the pop rule from Section 3, and its position matters. It comes after the stale check, so a stale goal entry can never cause a wrong return, and it comes before expansion, so the search stops the moment the cheapest goal entry surfaces. The returned $g$ is the optimal cost, by the proof in Section 8.
 

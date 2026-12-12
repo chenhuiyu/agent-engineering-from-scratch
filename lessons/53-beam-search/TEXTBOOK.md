@@ -201,7 +201,7 @@ The honest summary of the mathematics is one paragraph: sequence probabilities m
 
 There is a second piece of arithmetic in this chapter, quieter than the first but just as load-bearing. It concerns what a wider beam actually costs, and what it buys.
 
-The cost is measured in candidates, not in answers. Section 7 counted them on a branching-$3$, depth-$4$ tree: width $1$ generated $12$ candidates, width $2$ generated $21$, width $3$ generated $30$, width $5$ generated $42$. Exhaustive search would examine $81$ complete paths. Each candidate is a tuple allocation, a sort key computation, and a slice of the sorted list. The work grows linearly with the width, which is the bargain: doubling the width roughly doubles the work, while doubling the depth roughly doubles the work too — and exhaustive search squares when the depth doubles.
+The cost is measured in candidates, not in answers. Section 7 counted them on a branching- $3$, depth- $4$ tree: width $1$ generated $12$ candidates, width $2$ generated $21$, width $3$ generated $30$, width $5$ generated $42$. Exhaustive search would examine $81$ complete paths. Each candidate is a tuple allocation, a sort key computation, and a slice of the sorted list. The work grows linearly with the width, which is the bargain: doubling the width roughly doubles the work, while doubling the depth roughly doubles the work too — and exhaustive search squares when the depth doubles.
 
 But the cost that matters in production is not the candidate count. It is the model calls. In real decoding, each expansion requires running the model to score the next tokens, and the beam's $B$ hypotheses each need their own forward pass — or one batched pass of size $B$. The token cost of a beam search is roughly $B$ times the token cost of greedy decoding, and the latency is roughly the same as greedy if the batch fits on the hardware, or $B$ times worse if it does not. Counting nodes tells you about the search. Counting model calls tells you about the bill. The deep dive asks you to evaluate token cost separately from node count, and that separation is the point: a search that looks cheap in nodes can be expensive in tokens, and the two numbers answer different questions.
 
@@ -237,7 +237,7 @@ If you take only one section of this chapter into an interview or a design revie
 
 > **Misunderstanding 4 — "The prefix score predicts the completion."** No. The prefix score measures the past; the completion depends on the future. The whole failure mode of Section 6 is a prefix that looks good and completes badly, and one that looks bad and completes well. If the prefix score predicted the completion, greedy would never lose.
 
-> **Misunderstanding 5 — "Length normalization is just a detail."** No. It changes rankings: a length-$2$ sequence at $-1.2$ beats a length-$3$ sequence at $-1.5$ on raw sums, but loses on per-token averages, $-0.6$ against $-0.5$. In real decoding, where sequences end at different lengths, the normalization is a modeling decision that decides which answer wins.
+> **Misunderstanding 5 — "Length normalization is just a detail."** No. It changes rankings: a length- $2$ sequence at $-1.2$ beats a length- $3$ sequence at $-1.5$ on raw sums, but loses on per-token averages, $-0.6$ against $-0.5$. In real decoding, where sequences end at different lengths, the normalization is a modeling decision that decides which answer wins.
 
 ## 12. Worked exercises with full solutions
 
@@ -265,7 +265,7 @@ The core lesson's exercises are reproduced here with the reasoning spelled out. 
 
 ### Q3 · Coding: implement and test the search
 
-**Question.** Implement `search(tree, start, width, depth)` and add tests for the width-$1$-versus-width-$2$ counterexample, the dead end, and one invalid input.
+**Question.** Implement `search(tree, start, width, depth)` and add tests for the width- $1$-versus-width- $2$ counterexample, the dead end, and one invalid input.
 
 **Work it through.** The reference implementation is in [solution.py](solution.py): validate the budget, start with a one-element beam, expand and prune once per depth, return `None` on a dead end and `beam[0]` otherwise. The tests in [test_lab.py](test_lab.py) check that `search(tree, "S", 1, 2)` returns $(4, (\text{"S"}, \text{"A"}, \text{"X"}))$ and `search(tree, "S", 2, 2)` returns $(13, (\text{"S"}, \text{"B"}, \text{"Y"}))$ — the counterexample — that `search({}, "S", 1, 1)` is `None`, and that `search({}, "S", 1, 0)` returns `(0, ("S",))`. Add a test of your own for the guard clause: `search(tree, "S", 0, 1)` must raise `ValueError`, because a width of $0$ keeps nothing.
 

@@ -210,7 +210,7 @@ A state machine describes categories of state and the transitions allowed betwee
 | Insufficient balance | IDLE → ROLLED BACK | $B$ and $O$ unchanged |
 | Failure after the update | IN-TRANSACTION → ROLLED BACK | $B$ and $O$ restored |
 
-Read the invariant column as a list of promises. Each one is a property you can write a test for. "$B$ and $O$ unchanged" is a test: call the debit, then check that the balance and the row count are exactly what they were. "$B$ and $O$ restored" is a test: install the failing trigger, call the debit, then check that the balance is back to 8. The state machine turns good intentions into checkable facts.
+Read the invariant column as a list of promises. Each one is a property you can write a test for. " $B$ and $O$ unchanged" is a test: call the debit, then check that the balance and the row count are exactly what they were. " $B$ and $O$ restored" is a test: install the failing trigger, call the debit, then check that the balance is back to 8. The state machine turns good intentions into checkable facts.
 
 The invariant in the first row deserves its own name, because it is the accounting equation of this chapter:
 

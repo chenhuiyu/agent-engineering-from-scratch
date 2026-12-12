@@ -28,7 +28,7 @@ Before any formula, any code, or any alert, there are five words. Learn them pro
 
 > **Definition — error budget.** The error budget is the number of failures the SLO allows in a window: allowed failures $= (1 - S) \times N$, where $S$ is the SLO and $N$ is the number of requests in the window. It is a count, not a rate, and it is spent by failures and refilled when the window rolls forward.
 
-> **Definition — burn rate.** The burn rate is the observed error rate divided by the allowed error rate: burn $= (\text{failures}/N)/(1 - S)$, where failures$/N$ is the observed error fraction and $1 - S$ is the allowed error fraction. A burn rate of 1 spends the budget exactly as fast as it is granted; above 1 spends it faster; below 1 spends it slower.
+> **Definition — burn rate.** The burn rate is the observed error rate divided by the allowed error rate: burn $= (\text{failures}/N)/(1 - S)$, where $failures/N$ is the observed error fraction and $1 - S$ is the allowed error fraction. A burn rate of 1 spends the budget exactly as fast as it is granted; above 1 spends it faster; below 1 spends it slower.
 
 > **Definition — window.** A window is the period the SLO covers: 30 days, 7 days, 1 hour. The window decides what the budget means, because the same error rate consumes a different fraction of a 1-hour budget than of a 30-day budget. A burn rate without a window is a speed without a distance.
 

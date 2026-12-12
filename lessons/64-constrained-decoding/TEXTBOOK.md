@@ -60,7 +60,7 @@ Let us compute allowed sets by hand for one small language. Take $L = \{[1, 2], 
 
 Three things in this table deserve attention.
 
-First, **the allowed set is a set, not a list**. Duplicates collapse: in the prefix-$[]$ row, all three sequences contribute the token $1$, but $1$ appears once. The code in Section 4 returns a Python `set` for exactly this reason.
+First, **the allowed set is a set, not a list**. Duplicates collapse: in the prefix- $[]$ row, all three sequences contribute the token $1$, but $1$ appears once. The code in Section 4 returns a Python `set` for exactly this reason.
 
 Second, **$\text{EOS}$ appears only when the prefix is itself complete**. The token $-1$ is in $A([1])$ because $[1]$ is in $L$, and in $A([1, 2])$ because $[1, 2]$ is in $L$. It is not in $A([])$, because $[]$ is not in $L$. A runtime that allowed $\text{EOS}$ everywhere would let the model stop in the middle of an unfinished output.
 

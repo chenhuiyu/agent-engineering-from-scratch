@@ -266,7 +266,7 @@ The common failure is the reverse: tuning $\lambda$ up and down while the value 
 
 If you take only one section of this chapter into an interview or a design review, take this one. Each of these sentences sounds plausible, and each is wrong in a way that costs real training runs.
 
-> **Misunderstanding 1 — "$\lambda = 1$ is always best, because it is unbiased."** No. $\lambda = 1$ has the lowest bias and the highest variance. On a long, noisy trajectory, the variance dominates: the advantage sums a hundred noisy rewards, and the update chases noise. The right $\lambda$ depends on the noise and on the value function, and on most tasks it is below $1$.
+> **Misunderstanding 1 — " $\lambda = 1$ is always best, because it is unbiased."** No. $\lambda = 1$ has the lowest bias and the highest variance. On a long, noisy trajectory, the variance dominates: the advantage sums a hundred noisy rewards, and the update chases noise. The right $\lambda$ depends on the noise and on the value function, and on most tasks it is below $1$.
 
 > **Misunderstanding 2 — "The advantage is the return."** No. The advantage is the return *minus the value*: $A_t = G_t - V_t$ at $\lambda = 1$, and a weighted sum of surprises in general. The return says how good the future was. The advantage says how much better it was than expected. Training on returns instead of advantages pushes up the probability of every action in a good trajectory, including the bad ones. The baseline is the whole point.
 

@@ -180,7 +180,7 @@ A state machine describes categories of state and the transitions allowed betwee
 | Any event from the wrong state | — → REJECTED | State untouched, error raised |
 | Any event with a wrong `seq` | — → REJECTED | State untouched, error raised |
 
-Read the invariant column as a list of promises. Each one is a property you can write a test for. "$n$ grows by exactly 1" is a test: replay a history with two tool results and check that the results list has length 2. "State untouched, error raised" is a test: replay a bad history and check that the exception is raised and no partial state is returned. The state machine turns good intentions into checkable facts.
+Read the invariant column as a list of promises. Each one is a property you can write a test for. " $n$ grows by exactly 1" is a test: replay a history with two tool results and check that the results list has length 2. "State untouched, error raised" is a test: replay a bad history and check that the exception is raised and no partial state is returned. The state machine turns good intentions into checkable facts.
 
 The fold itself can be written as a recurrence, and the recurrence is the whole mechanism in one line:
 
