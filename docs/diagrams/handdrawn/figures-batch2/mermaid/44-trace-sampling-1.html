@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>44-trace-sampling-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 44-trace-sampling-1 — generated from docs/diagrams/mermaid/44-trace-sampling-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Head sampling: decide before trace ends", "label_zh": "Head sampling: decide before trace ends"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Tail sampling: keep errors and slow traces", "label_zh": "Tail sampling: keep errors and slow traces"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Oversampling failures biases raw rate", "label_zh": "Oversampling failures biases raw rate"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Horvitz-Thompson: sum(y_i / p_i)", "label_zh": "Horvitz-Thompson: sum(y_i / p_i)"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Divide by known N", "label_zh": "Divide by known N"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Unbiased rate under the design", "label_zh": "Unbiased rate under the design"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Rare p_i", "label_zh": "Rare p_i"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Variance inflates", "label_zh": "Variance inflates"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Keep unsampled counters for SLOs", "label_zh": "Keep unsampled counters for SLOs"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "44-trace-sampling-1", "title": {"en": "Head vs tail sampling and the Horvitz-Thompson fix"}, "desc": {"en": "Flowchart: Head sampling: decide before trace ends to Keep unsampled counters for SLOs (9 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('44-trace-sampling-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
