@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-observability — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 15-observability — generated from docs/diagrams/mermaid/15-observability.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request", "label_zh": "Request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Span model call", "label_zh": "Span model call"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Span tool call", "label_zh": "Span tool call"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Trace", "label_zh": "Trace"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Collect durations", "label_zh": "Collect durations"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "p50 typical", "label_zh": "p50 typical"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "p95 tail", "label_zh": "p95 tail"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "15-observability", "title": {"en": "Tracing, metrics and debugging — diagram"}, "desc": {"en": "Flowchart: Request to p95 tail (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-observability');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

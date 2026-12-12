@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-observability-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 15-observability-2 — generated from docs/diagrams/mermaid/15-observability-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "One request", "label_zh": "One request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Trace id", "label_zh": "Trace id"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Span: tool name", "label_zh": "Span: tool name"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Span: parent span id", "label_zh": "Span: parent span id"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Span: duration", "label_zh": "Span: duration"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Span: status", "label_zh": "Span: status"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Span: token usage", "label_zh": "Span: token usage"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Spans join into a trace", "label_zh": "Spans join into a trace"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Clocks", "label_zh": "Clocks"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Wall clock:<br/>when", "label_zh": "Wall clock:<br/>when"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Monotonic<br/>clock:<br/>elapsed time", "label_zh": "Monotonic<br/>clock:<br/>elapsed time"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "Never log by default", "label_zh": "Never log by default"}, {"id": "M", "shape": "rect", "sub": null, "label_en": "Sensitive prompts<br/>and tool args", "label_zh": "Sensitive prompts<br/>and tool args"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "L", "b": "M", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "15-observability-2", "title": {"en": "Trace anatomy: spans, ids, clocks \u2014 diagram"}, "desc": {"en": "Flowchart: One request to Sensitive prompts and tool args (13 steps, 10 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-observability-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

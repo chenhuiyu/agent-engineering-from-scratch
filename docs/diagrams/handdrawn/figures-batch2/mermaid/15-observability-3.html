@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-observability-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 15-observability-3 — generated from docs/diagrams/mermaid/15-observability-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "summarize spans", "label_zh": "summarize spans"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "count, errors", "label_zh": "count, errors"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "p95 nearest rank: ceil 0.95 n", "label_zh": "p95 nearest rank: ceil 0.95 n"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "p50 typical, p95 tail", "label_zh": "p50 typical, p95 tail"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Slow agent? Check:", "label_zh": "Slow agent? Check:"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Many sequential tool calls", "label_zh": "Many sequential tool calls"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Slow provider", "label_zh": "Slow provider"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Retries", "label_zh": "Retries"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Oversized context", "label_zh": "Oversized context"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Small samples", "label_zh": "Small samples"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Percentile estimates unstable", "label_zh": "Percentile estimates unstable"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "15-observability-3", "title": {"en": "Reading latency: p50, p95, and slow-agent causes — diagram"}, "desc": {"en": "Flowchart: summarize spans to Percentile estimates unstable (11 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-observability-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
