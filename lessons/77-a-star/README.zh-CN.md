@@ -1,112 +1,65 @@
+<!-- landing-page -->
 # A* 图搜索与可采纳启发式
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../53-beam-search/README.zh-CN.md)
+[English](README.md) · [上一课](../76-best-of-n/) · [课程首页](../../README.zh-CN.md) · [下一课](../78-mcts/)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**级别：** 核心 · **建议用时：** 60–120 分钟 · **前置知识：** 第 1–2 课，尤其是 Python 数据结构
 
-## 1. 原理与数学或工程契约
+## 读完整章节
 
-A* 按 f=g+h 排序，g 为路径成本，h 估计剩余成本。非负边及满足 h(goal)=0 的可采纳启发式下，允许重开改进状态的图搜索返回最优路径。高估 h 可能牺牲最优性，堆中的陈旧条目需跳过。
+从这里开始：**[教材：A\* 图搜索与可采纳启发式](TEXTBOOK.zh-CN.md)**——本课完整的书式章节。([English textbook](TEXTBOOK.md))
 
-![A* graph search and admissible heuristics](../../docs/diagrams/mermaid/77-a-star-1.svg)
+本章从一张小图出发搭建搜索，讲清它背后的思想，手算和用代码各走一遍算法，最后是练习与完整解答。做实验之前先读它，做实验时一直开着它。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 怎么学这一课
 
-```
-graph LR
-    A["Open heap"] -->
-    B["Best g score"] -->
-    C["Expand/reopen"] -->
-    D["Goal path"]
-```
-</details>
+先读章节，再做实验，最后看深入阅读。按这个顺序来：
 
-## 2. 手算或故障案例
+1. 先把整章从头到尾读一遍，不碰代码。
+2. 根据习题和测试做实验。
+3. 对照参考实现，并读深入阅读。
+4. 卡住了，就回头重读对应的章节，再重新跑检查。
 
-S→A 成本 4，S→B 为 1，B→A 为 1，A→G 为 1，最优 S,B,A,G 成本 3。
+本章本身写成 13 节：一个故事、大白话、定义、代码逐行讲解、worked example、反例、常见误解、五道带完整解答的练习，和小结。做实验时可以随时跳回任何一节。
 
-## 3. 动手实验
+## 学完之后你会
 
-astar 返回 (成本,路径) 或 None；图包含非负带权边，启发式映射默认零。
+- 讲清 A\* 搜索先扩展哪个节点，以及启发式是干什么用的。
+- 讲清什么样的启发式值得信任，以及它不可信时会发生什么。
+- 讲清参考实现是怎么组织的，以及哪一行在保护哪条保证。
+- 会测试这个搜索，包括它的失败出口。
+- 讲清这个方法在相关搜索方法里的位置，以及它做不到什么。
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+## 动手实验
 
-```bash
-python scripts/check.py 77-a-star --exercise
-python scripts/check.py 77-a-star
-```
+在 [exercise.py](exercise.py) 里实现 `astar(graph, start, goal, heuristic)`。它返回一个 `(cost, path)` 对，到不了目标时返回 `None`。
 
-## 4. 消融与研究作业
+按这个顺序做实验：
 
-比较零启发式（Dijkstra）、可采纳与高估启发式，统计扩展节点数及最优差距。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://en.wikipedia.org/wiki/A*_search_algorithm
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-A* 按 f=g+h 搜图：已知路成本+估剩。非负边，可采纳 h 不高估；不一致 h 可能需改进重开。一致支持简闭集；忽略陈旧堆项。
-
-### 先预测，再看答案
-
-**问题：** S→A4、S→B1、B→A1、A→G1，最优？h(B)=100、h(A)=0？
-
-<details><summary>完整参考解析</summary>
-
-S-B-A-G 成本3；高估可先弹经 A 的 G 成本5，失最优。h0 为 Dijkstra。弹 Goal 最优依假设及需时重开。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def astar(graph,start,goal,heuristic):
-    import heapq,itertools,math
-    if any(w<0 or not math.isfinite(w) for edges in graph.values() for _,w in edges):raise ValueError("invalid edge")
-    if heuristic.get(goal,0)!=0 or any(not math.isfinite(h) for h in heuristic.values()):raise ValueError("invalid heuristic")
-    seq=itertools.count();best={start:0};heap=[(heuristic.get(start,0),next(seq),0,(start,))]
-    while heap:
-        _,_,g,path=heapq.heappop(heap);u=path[-1]
-        if g!=best[u]:continue
-        if u==goal:return g,path
-        for v,w in graph.get(u,()):
-            n=g+w
-            if n<best.get(v,math.inf):
-                best[v]=n;heapq.heappush(heap,(n+heuristic.get(v,0),next(seq),n,path+(v,)))
-    return None
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)。
+2. 写下输入、输出、不变量和错误路径。
+3. 不抄参考实现，自己实现这份契约。
+4. 运行下面的检查，直到通过。
+5. 对照 [solution.py](solution.py)，解释每个分支为什么存在。
 
 ```bash
+# 在仓库根目录下运行——参考检查
 python scripts/check.py 77-a-star
+# 用验收测试检查你的实现
 python scripts/check.py 77-a-star --exercise
 ```
 
-### 进阶作业：从反例到验证
+**延伸：** 在同一张图上比较零启发式的搜索，并且至少给测试加一个你自己想的边界情况。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 学完标准
 
-<details><summary>参考设计、实验方案及验收</summary>
+- [ ] 我能讲清关键思想和它们的取舍。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我加了边界情况，也尝试了延伸任务。
+- [ ] 我能说出生产部署还缺什么。
 
-带权格 Dijkstra oracle，比零、可采 Manhattan、高估。报扩展堆峰最优差；测不可达陈旧项改进重开。此实现拒负边。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- **教材：** [中文](TEXTBOOK.zh-CN.md) · [English](TEXTBOOK.md)
+- **实验：** [习题](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [深入阅读](DEEP_DIVE.zh-CN.md)

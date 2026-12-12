@@ -1,112 +1,65 @@
+<!-- landing-page -->
 # A* graph search and admissible heuristics
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../53-beam-search/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../76-best-of-n/) · [Course home](../../README.md) · [Next lesson](../78-mcts/)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 01–02, especially Python data structures
 
-## 1. Theory and mathematical or engineering contract
+## Read the full chapter
 
-A* prioritizes f=g+h, where g is path cost and h estimates remaining cost. With nonnegative edges and admissible heuristic satisfying h(goal)=0, graph search that reopens improved states returns an optimal path. Overestimating h may sacrifice optimality. The heap holds stale entries that must be ignored.
+Start here: **[Textbook: A* search and admissible heuristics](TEXTBOOK.md)** — the complete book-style chapter for this lesson. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![A* graph search and admissible heuristics](../../docs/diagrams/mermaid/77-a-star-1.svg)
+The chapter builds the search from one small graph, explains the ideas behind it, works through the algorithm by hand and in code, and ends with exercises and full solutions. Read it before you start the lab, and keep it open while you work.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## How to work through this lesson
 
-```
-graph LR
-    A["Open heap"] -->
-    B["Best g score"] -->
-    C["Expand/reopen"] -->
-    D["Goal path"]
-```
-</details>
+Read the chapter first, then do the lab, then check the deep dive. Work in this order:
 
-## 2. Worked example
+1. Read the full chapter once, end to end, without touching code.
+2. Do the lab from the exercise and the tests.
+3. Compare your solution with the reference and read the deep dive.
+4. If you get stuck, re-read the matching chapter section and re-run the checks.
 
-S→A costs 4, S→B costs 1, B→A costs 1, A→G costs 1: optimal path S,B,A,G costs 3.
+The chapter itself is written in 13 sections: a story, plain-language ideas, definitions, a code walkthrough, a worked example, counterexamples, common misunderstandings, five exercises with full solutions, and a summary. You can jump back to any section while you work.
 
-## 3. Hands-on lab
+## What you will learn
 
-astar(graph,start,goal,heuristic) returns (cost,path) or None, graph contains nonnegative weighted edges; heuristic is a mapping defaulting to zero.
+- How A* search chooses which node to expand next, and what the heuristic is for.
+- What makes a heuristic trustworthy, and what happens when it is not.
+- How the reference implementation is organized, and which line protects each guarantee.
+- How to test the search, including its failure exits.
+- Where the method fits among related search methods, and what it does not do.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Hands-on lab
 
-```bash
-python scripts/check.py 77-a-star --exercise
-python scripts/check.py 77-a-star
-```
+Implement `astar(graph, start, goal, heuristic)` in [exercise.py](exercise.py). It returns a `(cost, path)` pair, or `None` when the goal cannot be reached.
 
-## 4. Ablation and research assignment
+Work through the lab in this order:
 
-Compare zero heuristic (Dijkstra), admissible heuristic and an overestimate; count node expansions and optimality gap.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://en.wikipedia.org/wiki/A*_search_algorithm
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A* searches a graph using priority f=g+h: known path cost plus estimated remaining cost. With nonnegative edges, admissible heuristic never overestimates; inconsistent heuristic may require reopening improved states. Consistency supports simpler closed-set handling. Stale heap entries must be ignored.
-
-### Predict before revealing the answer
-
-**Question:** S→A=4,S→B=1,B→A=1,A→G=1. Optimal path? If h(B)=100 and h(A)=0?
-
-<details><summary>Worked answer</summary>
-
-S-B-A-G cost3. An overestimate can pop G via A cost5 first, losing optimality. With h=0, A* becomes Dijkstra. Goal-on-pop optimality relies on appropriate assumptions and reopening when needed.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def astar(graph,start,goal,heuristic):
-    import heapq,itertools,math
-    if any(w<0 or not math.isfinite(w) for edges in graph.values() for _,w in edges):raise ValueError("invalid edge")
-    if heuristic.get(goal,0)!=0 or any(not math.isfinite(h) for h in heuristic.values()):raise ValueError("invalid heuristic")
-    seq=itertools.count();best={start:0};heap=[(heuristic.get(start,0),next(seq),0,(start,))]
-    while heap:
-        _,_,g,path=heapq.heappop(heap);u=path[-1]
-        if g!=best[u]:continue
-        if u==goal:return g,path
-        for v,w in graph.get(u,()):
-            n=g+w
-            if n<best.get(v,math.inf):
-                best[v]=n;heapq.heappush(heap,(n+heuristic.get(v,0),next(seq),n,path+(v,)))
-    return None
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first.
+2. Write down the inputs, outputs, invariants and error paths.
+3. Implement the contract without copying the reference solution.
+4. Run the checks below until they pass.
+5. Compare with [solution.py](solution.py) and explain why each branch exists.
 
 ```bash
+# From the repository root — run the reference checks
 python scripts/check.py 77-a-star
+# Check your implementation against the acceptance tests
 python scripts/check.py 77-a-star --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+**Stretch:** compare the search with a zero heuristic on the same graph, and add at least one original boundary case to the tests.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## Done when
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Use weighted grids with exact Dijkstra oracle; compare zero, admissible Manhattan and overestimate. Report expansions, heap peak and optimality gap; test unreachable, stale entries and improved path reopening. Reject negative edges for this implementation.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)

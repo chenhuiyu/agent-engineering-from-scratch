@@ -1,123 +1,65 @@
+<!-- landing-page -->
 # Monte Carlo tree search with UCT
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../74-ucb/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../77-a-star/) · [Course home](../../README.md) · [Next lesson](../79-critical-path/)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 01–02, especially Python data structures; Lesson 74 (the UCB bandit) helps
 
-## 1. Theory and mathematical or engineering contract
+## Read the full chapter
 
-MCTS alternates selection, expansion, simulation and backpropagation. UCT selects an explored child using mean return plus c·sqrt(log(parent visits)/child visits). The finite deterministic single-player tree below backs up leaf rewards; adversarial games need perspective-aware rewards. A fixed simulation budget gives reproducible comparisons.
+Start here: **[Textbook: Monte Carlo tree search](TEXTBOOK.md)** — the complete book-style chapter for this lesson. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-![Monte Carlo tree search with UCT](../../docs/diagrams/mermaid/78-mcts-1.svg)
+The chapter builds the search from one small tree, explains the ideas behind it, works through the algorithm by hand and in code, and ends with exercises and full solutions. Read it before you start the lab, and keep it open while you work.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## How to work through this lesson
 
-```
-graph LR
-    A["Select UCT child"] -->
-    B["Expand new child"] -->
-    C["Roll out to leaf"] -->
-    D["Backpropagate return"]
-```
-</details>
+Read the chapter first, then do the lab, then check the deep dive. Work in this order:
 
-## 2. Worked example
+1. Read the full chapter once, end to end, without touching code.
+2. Do the lab from the exercise and the tests.
+3. Compare your solution with the reference and read the deep dive.
+4. If you get stuck, re-read the matching chapter section and re-run the checks.
 
-A root has terminal children A=.2 and B=.9. After repeated UCT simulations B should receive more visits.
+The chapter itself is written in 13 sections: a story, plain-language ideas, definitions, a code walkthrough, a worked example, counterexamples, common misunderstandings, five exercises with full solutions, and a summary. You can jump back to any section while you work.
 
-## 3. Hands-on lab
+## What you will learn
 
-mcts(tree,rewards,root,steps,seed) returns root child with most visits; finite acyclic tree, leaf rewards in [0,1].
+- How Monte Carlo tree search chooses which branch to sample next.
+- What the exploration bonus is for, and how it changes as evidence accumulates.
+- How the reference implementation is organized, and which line protects each guarantee.
+- How to test the search, including its failure exits.
+- Where the method fits among related selection methods, and what it does not do.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Hands-on lab
 
-```bash
-python scripts/check.py 78-mcts --exercise
-python scripts/check.py 78-mcts
-```
+Implement `mcts(tree, rewards, root, steps, seed)` in [exercise.py](exercise.py). It returns the root child the search trusts most.
 
-## 4. Ablation and research assignment
+Work through the lab in this order:
 
-Compare greedy leaf heuristic, random rollouts and UCT at fixed simulations; test deceptive delayed rewards and branching factors.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2310.04406
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Monte Carlo tree search estimates action values through repeated selection, expansion, rollout and backup. UCT adds an exploration bonus to empirical reward. Each backup updates the selected path; unvisited children need explicit handling. Stochastic or adversarial environments require appropriate transition and value perspective.
-
-### Predict before revealing the answer
-
-**Question:** Parent N=100, A mean .8,n90, B mean .6,n10. UCT bonus sqrt(2ln100/n), which selected?
-
-<details><summary>Worked answer</summary>
-
-A≈1.12, B≈1.56, so B. Lower empirical mean can be worth exploring. A deterministic terminal tree needs only one perspective; zero-sum adversarial backup must handle whose turn/value is represented.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def mcts(tree,rewards,root,steps,seed):
-    import math,random
-    from collections import defaultdict
-    if type(steps) is not int or steps<1 or not tree.get(root):raise ValueError("invalid budget/root")
-    rng=random.Random(seed);n=defaultdict(int);total=defaultdict(float)
-    for _ in range(steps):
-        path=[root];u=root
-        while tree.get(u):
-            children=tree[u];unseen=[v for v in children if n[tuple(path+[v])]==0]
-            if unseen:
-                u=rng.choice(unseen);path.append(u)
-                leaf=u;seen=set(path)
-                while tree.get(leaf):
-                    leaf=rng.choice(tree[leaf])
-                    if leaf in seen:raise ValueError("cycle")
-                    seen.add(leaf)
-                reward=rewards[leaf];break
-            u=max(children,key=lambda v:total[tuple(path+[v])]/n[tuple(path+[v])]+math.sqrt(2*math.log(n[tuple(path)])/n[tuple(path+[v])]))
-            if u in path:raise ValueError("cycle")
-            path.append(u)
-        else:reward=rewards[u]
-        if not 0<=reward<=1:raise ValueError("invalid reward")
-        for i in range(1,len(path)+1):
-            key=tuple(path[:i]);n[key]+=1;total[key]+=reward
-    return max(tree[root],key=lambda v:(n[(root,v)],total[(root,v)]))
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first.
+2. Write down the inputs, outputs, invariants and error paths.
+3. Implement the contract without copying the reference solution.
+4. Run the checks below until they pass.
+5. Compare with [solution.py](solution.py) and explain why each branch exists.
 
 ```bash
+# From the repository root — run the reference checks
 python scripts/check.py 78-mcts
+# Check your implementation against the acceptance tests
 python scripts/check.py 78-mcts --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+**Stretch:** sweep the step budget and the seed on the same tree and record how the answer changes, and add at least one original boundary case to the tests.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## Done when
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Create deceptive finite trees with exact optimal terminal branch. Compare random rollout, greedy and UCT at equal simulated calls over seeds. Sweep exploration constant, report reward, oracle gap and visits. Add stochastic terminal rewards and distinguish planning simulation from actual model reasoning.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
