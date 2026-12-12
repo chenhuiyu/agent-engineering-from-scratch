@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>21-chunking-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 21-chunking-3 — generated from docs/diagrams/mermaid/21-chunking-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Chunk too small", "label_zh": "Chunk too small"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Loses<br/>surrounding<br/>context", "label_zh": "Loses<br/>surrounding<br/>context"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Chunk too large", "label_zh": "Chunk too large"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Dilutes specificity", "label_zh": "Dilutes specificity"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Overlap", "label_zh": "Overlap"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Better boundary recall", "label_zh": "Better boundary recall"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Costs index size and tokens", "label_zh": "Costs index size and tokens"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Provenance", "label_zh": "Provenance"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Source id, offsets, doc version", "label_zh": "Source id, offsets, doc version"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Production", "label_zh": "Production"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Use target tokenizer, not words", "label_zh": "Use target tokenizer, not words"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "J", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "21-chunking-3", "title": {"en": "Chunk size trade-offs \u2014 diagram"}, "desc": {"en": "Flowchart: Chunk too small to Use target tokenizer, not words (11 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('21-chunking-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

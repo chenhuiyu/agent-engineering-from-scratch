@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>21-chunking-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 21-chunking-2 — generated from docs/diagrams/mermaid/21-chunking-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Words: a b c d e", "label_zh": "Words: a b c d e"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "size 3, overlap 1", "label_zh": "size 3, overlap 1"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Window 1: a b c", "label_zh": "Window 1: a b c"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Slide by size minus overlap = 2", "label_zh": "Slide by size minus overlap = 2"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Window 2: c d e", "label_zh": "Window 2: c d e"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Stop: no infinite final window", "label_zh": "Stop: no infinite final window"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Each chunk", "label_zh": "Each chunk"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "doc_id, start, end, text", "label_zh": "doc_id, start, end, text"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Word offsets, exclusive end", "label_zh": "Word offsets, exclusive end"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "21-chunking-2", "title": {"en": "Chunking worked example: size 3, overlap 1 — diagram"}, "desc": {"en": "Flowchart: Words: a b c d e to Word offsets, exclusive end (9 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('21-chunking-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
