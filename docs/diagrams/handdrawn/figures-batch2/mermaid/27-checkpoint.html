@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>27-checkpoint — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 27-checkpoint — generated from docs/diagrams/mermaid/27-checkpoint.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Run step", "label_zh": "Run step"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Persist checkpoint", "label_zh": "Persist checkpoint"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Advance", "label_zh": "Advance"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Crash?", "label_zh": "Crash?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Load checkpoint", "label_zh": "Load checkpoint"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Verify state", "label_zh": "Verify state"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Resume next step", "label_zh": "Resume next step"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "A", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "27-checkpoint", "title": {"en": "Durable execution: checkpoints that survive crashes."}, "desc": {"en": "Flowchart: Run step to Resume next step (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('27-checkpoint');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

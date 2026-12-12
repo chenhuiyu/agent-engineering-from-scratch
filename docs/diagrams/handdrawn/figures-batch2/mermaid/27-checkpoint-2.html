@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>27-checkpoint-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 27-checkpoint-2 — generated from docs/diagrams/mermaid/27-checkpoint-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "R", "label": "Runner"}, {"id": "S", "label": "State store"}], "messages": [{"a": "R", "b": "R", "label": "step 1 ok", "reply": false, "self": true}, {"a": "R", "b": "S", "label": "checkpoint after step 1", "reply": false, "self": false}, {"a": "R", "b": "R", "label": "step 2 fails", "reply": false, "self": true}, {"a": "R", "b": "S", "label": "load checkpoint", "reply": false, "self": false}, {"a": "S", "b": "R", "label": "step 1 result", "reply": true, "self": false}, {"a": "R", "b": "R", "label": "skip step 1, rerun step 2", "reply": false, "self": true}, {"a": "R", "b": "S", "label": "checkpoint after step 2", "reply": false, "self": false}, {"a": "R", "b": "R", "label": "step 3 ok", "reply": false, "self": true}], "notes": [{"place": "over", "over": ["R"], "text": "crash"}], "rows": [{"t": "msg", "m": {"a": "R", "b": "R", "label": "step 1 ok", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "R", "b": "S", "label": "checkpoint after step 1", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "R", "label": "step 2 fails", "reply": false, "self": true}}, {"t": "note", "n": {"place": "over", "over": ["R"], "text": "crash"}}, {"t": "msg", "m": {"a": "R", "b": "S", "label": "load checkpoint", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "R", "label": "step 1 result", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "R", "label": "skip step 1, rerun step 2", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "R", "b": "S", "label": "checkpoint after step 2", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "R", "label": "step 3 ok", "reply": false, "self": true}}], "id": "27-checkpoint-2", "title": {"en": "Three-stage pipeline: crash on step 2, resume"}, "desc": {"en": "Sequence diagram: Runner, State store exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('27-checkpoint-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
