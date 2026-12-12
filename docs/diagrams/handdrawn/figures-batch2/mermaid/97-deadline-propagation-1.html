@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>97-deadline-propagation-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 97-deadline-propagation-1 — generated from docs/diagrams/mermaid/97-deadline-propagation-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Root deadline", "label_zh": "Root deadline"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Read monotonic now", "label_zh": "Read monotonic now"}, {"id": "C", "role": "g", "shape": "rect", "sub": null, "label_en": "Cap local timeout", "label_zh": "Cap local timeout"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Stop exhausted calls", "label_zh": "Stop exhausted calls"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "97-deadline-propagation-1", "title": {"en": "End-to-end deadline propagation"}, "desc": {"en": "Flowchart: Root deadline to Stop exhausted calls (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('97-deadline-propagation-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
