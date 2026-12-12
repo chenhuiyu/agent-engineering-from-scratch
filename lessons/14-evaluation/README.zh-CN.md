@@ -1,161 +1,62 @@
-# Evaluation 与回归测试
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb)
+<!-- landing-page -->
+# 评估与回归测试
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-## 1. 原理与基础知识
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-评估应把任务目标转换为可复现的检查。准确率为正确数除以总数，异常也进入分母。按类别拆分可暴露总体均值掩盖的弱点。开发集与独立测试集必须分离。
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-图：评估用固定任务跑系统并打分，按类别报告分数——绝不只看一个总平均分。
+**级别：** 进阶 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 6 课和第 13 课，尤其是 Agent 循环与 Harness
 
-![Evaluation 与回归测试 — 图表](../../docs/diagrams/mermaid/14-evaluation.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 本课学什么
 
-```
-graph LR
-    A["Golden tasks"] --> B["Run system"]
-    B --> C["Collect outputs"]
-    C --> D["Judge scores"]
-    D --> E["Scores by category"]
-    E --> F["Regression report"]
-    F --> G["Pass or fail gate"]
-```
-</details>
+- 评估、黄金数据集、准确率、评判器、回归分别是什么，以及它们之间怎么配合。
+- 怎么用冻结数据集给系统打分，为什么分母和失败分类要出现在每一份报告里。
+- 按标签的拆分如何揭穿总分掩盖的东西，包括一个在稀有标签上全错的多数类基线。
+- 怎么把分数当作证据来读：标准误差、置信区间、一个主张需要多少用例。
+- 同一批冻结任务上的配对比较如何让比较更锐利，不一致任务数说明了什么。
+- 怎么把分数变成发布决策：按标签的阈值、安全门槛、不许回归的规则。
+- 模型评判器在它给出的任何分数值得引用之前，为什么要先拿人工做校准。
+- 结果、过程、评分标准三种评估各自检查什么，各自适合什么时候。
+- 本课不讲什么：轨迹打分和生产发布门槛——教材把这些列为下一步。
+- 怎么在没有任何模型的情况下测试评估器：计数契约只用样例就能检验。
 
-## 2. 工程案例与运行机制
+## 学完标准
 
-分类器在 billing 上表现好但 shipping 较差，总体准确率无法反映该风险。空集合不报告虚假的 100%。
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算准确率、按标签拆分和标准误差。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-图：异常算作错误，各标签的统计进 by_label，准确率是 correct/total，空集为 None；多数类基线会掩盖稀有意图上的失败。
+## 跑实验
 
-![evaluate：按标签计数与准确率 — 图表](../../docs/diagrams/mermaid/14-evaluation-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["evaluate predict, cases"] --> B["For each input, expected_label"]
-    B --> C["predict raises?"]
-    C -->|"yes"| D["Counts as incorrect"]
-    C -->|"no"| E["Match expected?"]
-    E -->|"yes"| F["correct plus 1"]
-    E -->|"no"| D
-    F --> G["Per-label totals in by_label"]
-    D --> G
-    G --> H["accuracy = correct over total"]
-    H --> I["Empty set: accuracy None"]
-    J["Majority-class baseline"] --> K["Hides failure on rare intents"]
-```
-</details>
-
-## 3. 动手实验
-
-实现 evaluate(predict,cases)，返回 total、correct、accuracy、by_label；预测异常记为错误，空集合 accuracy=None。
-
-先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `evaluate(predict, cases)`：每个用例都计入分母，异常算答错，空集返回 `accuracy = None`，并按标签拆分计数。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 14-evaluation --exercise
-```
-
-完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
-
-## 4. 进阶作业
-
-加入配对 bootstrap、置信区间、关键安全用例和状态验证；区分 pass@k 与 pass^k。
-
-## 5. 验收与面试
-
-- 给出正常、边界、失败各一个例子并新增测试。
-- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
-- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
-
-图：任务成功、工具正确、安全、延迟和成本是五个独立数字；LLM 评判有用但有偏见，需用人来校准，报告要带分母和失败分类。
-
-![五项指标分开测 — 图表](../../docs/diagrams/mermaid/14-evaluation-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["One eval run"] --> B["Task success"]
-    A --> C["Tool correctness"]
-    A --> D["Safety"]
-    A --> E["Latency"]
-    A --> F["Cost"]
-    G["LLM judge"] --> H["Useful but biased"]
-    H --> I["Calibrate against humans"]
-    J["Report"] --> K["Denominator and failure categories"]
-    K --> L["Never a single aggregate alone"]
-```
-</details>
-
-## 6. 延伸学习
-
-
-- [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
-- [Agent evaluation example: SWE-bench](https://www.swebench.com/)
-- [Python unittest](https://docs.python.org/3/library/unittest.html)
-
-## 运行
-
-两种运行方式：在仓库根目录用 `python scripts/check.py 14-evaluation` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示 30 次重复试验的评测分数直方图，以及按标签分组的 A/B 配对对比。
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-评估是任务成功的可测契约。流畅回答仍可环境未变或越权。结果、证据、安全、成本、延迟分报；Trace 诊断非总是真值。比较前冻结测试及评价器。
-
-### 先预测，再看答案
-
-**问题：** A 成功8/10但一越权；B 成功7/10无越权。A 自动更好？
-
-<details><summary>完整参考解析</summary>
-
-否。硬安全门槛可淘汰 A 即使成功高。定义分母、严重程度及置信要求；十例不能证总体零风险。配对成功失败与安全违规分开。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def evaluate(predict,cases):
-    total = correct = 0
-    by_label = {}
-    for x,y in cases:
-        total += 1
-        stat = by_label.setdefault(y,{"total":0,"correct":0}); stat["total"] += 1
-        try: ok = predict(x) == y
-        except Exception: ok = False
-        if ok: correct += 1; stat["correct"] += 1
-    return {"total":total,"correct":correct,"accuracy":correct/total if total else None,"by_label":by_label}
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 14-evaluation
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 14-evaluation --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：加上工具序列和副作用检查；在同一批任务上算配对成功差异，并记录数据集版本。
+参考设计在教材第 12 节 Q4。
 
-样例含预期环境终态、允许动作、必要证据。尽量确定评价器，必要时校准人工/模型。记录失败分类及分歧，同任务预算对比，观测前冻结发布门槛及回滚。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

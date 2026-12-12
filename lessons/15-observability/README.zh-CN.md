@@ -1,158 +1,62 @@
-# Tracing、Metrics 与 Debugging
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb)
+<!-- landing-page -->
+# 追踪、指标与调试
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-## 1. 原理与基础知识
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-Trace 表示一次请求的因果执行链，span 表示模型或工具调用。p95 是尾部延迟指标；nearest-rank 定义为排序后第 ceil(0.95n) 个值。错误率、Token、成本和延迟应按阶段归因。
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-图：Span 组成 Trace，延迟从分布中读取——p50 看典型情况，p95 看尾部。
+**级别：** 进阶 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 6 课和第 14 课，尤其是 Agent 循环与评估
 
-![Tracing、Metrics 与 Debugging — 图表](../../docs/diagrams/mermaid/15-observability.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 本课学什么
 
-```
-graph TD
-    A["Request"] --> B["Span model call"]
-    A --> C["Span tool call"]
-    B --> D["Trace"]
-    C --> D
-    D --> E["Collect durations"]
-    E --> F["p50 typical"]
-    E --> G["p95 tail"]
-```
-</details>
+- 日志、指标、轨迹、Span、百分位数分别是什么，以及它们之间怎么配合。
+- 怎么对一组 Span 做摘要——计数、错误数、最近名次 p95——以及每个数字能说什么、不能说什么。
+- 怎么读延迟分布：典型情况看 p50，尾部看 p95；很小样本上的 p95 只是最大值。
+- Span 时长之和为什么是工作量而不是延迟，关键路径如何决定顾客的感受。
+- 百分位数为什么不可加：永远不要跨主机平均 p95，也不要跨 Span 相加 p95。
+- 轨迹采样如何让它碰到的每一个比率都有偏，以及要记录什么才能修正它。
+- 敏感提示词和工具参数为什么默认永远不记录，脱敏在实践里是什么意思。
+- 墙钟时间和单调时钟各自回答什么问题，为什么经过的时间要用后者来度量。
+- 本课不讲什么：分布式追踪后端、Span 收集、生产采样——教材把这些列为下一步。
+- 怎么在没有任何追踪系统的情况下测试摘要函数：计数契约只用样例就能检验。
 
-## 2. 工程案例与运行机制
+## 学完标准
 
-将 20 个时延排序，p95 取第 19 个。空集返回 None；负值、NaN 或无穷时延无效。
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算最近名次百分位数。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-图：一个 trace id 把多个 span 连起来，每个 span 带父 span id、工具名、时长、状态和 token 用量；挂钟报时间，单调钟量耗时，敏感参数默认不记日志。
+## 跑实验
 
-![Trace 结构：span、ID 与时钟 — 图表](../../docs/diagrams/mermaid/15-observability-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["One request"] --> B["Trace id"]
-    B --> C["Span: tool name"]
-    C --> D["Span: parent span id"]
-    C --> E["Span: duration"]
-    C --> F["Span: status"]
-    C --> G["Span: token usage"]
-    D --> H["Spans join into a trace"]
-    I["Clocks"] --> J["Wall clock: when"]
-    I --> K["Monotonic clock: elapsed time"]
-    L["Never log by default"] --> M["Sensitive prompts and tool args"]
-```
-</details>
-
-## 3. 动手实验
-
-实现 summarize(spans)，每个 span 有 duration_ms 与 ok，返回 count、errors、p95_ms；拒绝非法时延。
-
-先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `summarize(spans)`：返回计数、错误数和以毫秒计的 p95，用最近名次 `ceil(0.95 * n)`；空集的 p95 返回 `None`；无效时长抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 15-observability --exercise
-```
-
-完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
-
-## 4. 进阶作业
-
-构建 parent-child trace，计算关键路径而不是把并行 span 延迟相加；设计脱敏和采样策略。
-
-## 5. 验收与面试
-
-- 给出正常、边界、失败各一个例子并新增测试。
-- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
-- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
-
-图：p95 用最近秩 ceil(0.95*n)；p50 是典型值，p95 是尾部；智能体变慢可能是串行工具调用、供应商慢、重试或上下文过大。
-
-![读延迟：p50、p95 与变慢的原因 — 图表](../../docs/diagrams/mermaid/15-observability-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["summarize spans"] --> B["count, errors"]
-    B --> C["p95 nearest rank: ceil 0.95 n"]
-    C --> D["p50 typical, p95 tail"]
-    D --> E["Slow agent? Check:"]
-    E --> F["Many sequential tool calls"]
-    E --> G["Slow provider"]
-    E --> H["Retries"]
-    E --> I["Oversized context"]
-    J["Small samples"] --> K["Percentile estimates unstable"]
-```
-</details>
-
-## 6. 延伸学习
-
-
-- [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
-- [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
-
-## 运行
-
-两种运行方式：在仓库根目录用 `python scripts/check.py 15-observability` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示标注了 p50/p95 的延迟分布直方图，以及一次请求的追踪 span 瀑布图。
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Log 是事件，Metric 聚合测量，Trace 连接有因果关系 Span。模型工具调用带 trace/父 span/时长/终态。默认不记录敏感原 Prompt 或密钥。Trace 采样可偏错误率除非知道纳入概率。
-
-### 先预测，再看答案
-
-**问题：** 端到端1秒，两并行 Span 各.8秒。为何和1.6秒？
-
-<details><summary>完整参考解析</summary>
-
-墙钟重叠；和是工作量非关键路径延迟。同域单调时钟量始终，跨进程需同步或因果解释。分排队与执行。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-import math
-
-def summarize(spans):
-    spans = list(spans)
-    durations = sorted(s["duration_ms"] for s in spans)
-    if any(not math.isfinite(d) or d < 0 for d in durations): raise ValueError("invalid duration")
-    n = len(durations)
-    return {"count":n,"errors":sum(not s["ok"] for s in spans),"p95_ms":durations[math.ceil(.95*n)-1] if n else None}
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 15-observability
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 15-observability --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：给 Agent 循环加上结构化轨迹，区分端到端延迟和并行 Span 之和，并对标识符脱敏。
+参考设计在教材第 12 节 Q4。
 
-模型检索工具发嵌套 Span、稳定 ID/错误类。测父关联、异常终态、隐私脱敏和取消。分任务工具尾延迟；按已知概率采失败，不直接比采样比例。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

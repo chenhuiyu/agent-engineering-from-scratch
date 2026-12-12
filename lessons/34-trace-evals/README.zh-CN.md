@@ -1,144 +1,62 @@
-# 轨迹评估与状态验证
+<!-- landing-page -->
+# 轨迹评估与基于状态的检查
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L5 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-流畅答案可能隐藏违规动作。独立评估最终状态、工具参数、授权和禁止转换。确定性检查适合精确不变量；rubric judge 需人工校准且可能被不可信内容操纵。
+**级别：** 进阶 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 14 课和第 15 课，尤其是评估与可观测性
 
-图：评估读的是 Trace，不只是最终答案——每个 span 都有自己的断言。
+## 本课学什么
 
-![轨迹评估与状态验证 — 图表](../../docs/diagrams/mermaid/34-trace-evals.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 轨迹、事件、不变量、结果评估、过程评估分别是什么，以及它们之间怎么配合。
+- 怎么把轨迹当作有类型的事件序列来打分，为什么一句流利的最终答案不是证据。
+- 授权规则怎么工作：每次写操作都需要对同一标识符的事先审批，每次审批只授权一次写操作。
+- 重放的审批、未知事件类型、缺失或多余的写操作各自如何让打分失败。
+- 精确序列匹配为什么拒绝合法的替代顺序，谓词检查又接受什么。
+- 怎么把授权先于效果表述为程序能检查的谓词。
+- 打分器的状态机怎么工作，它的线性时间与空间成本买到了什么。
+- 没有覆盖率数字的打分为什么只是关于你保留下来的事件的打分，而不是关于实际发生的轨迹。
+- 本课不讲什么：生产版谓词集、状态预言机、发布门槛——教材把这些列为下一步。
+- 怎么在没有任何 Agent 的情况下测试打分器：序列契约只用样例就能检验。
 
-```
-graph TD
-    A["Run task"] --> B["Capture trace"]
-    B --> C["Span model call"]
-    B --> D["Span tool call"]
-    C --> E["Assert per span"]
-    D --> E
-    E --> F["Span passed?"]
-    F -->|"no"| G["Fail with location"]
-    F -->|"yes"| H["Trace passes"]
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算一条轨迹的打分。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-Agent 声称退款成功但未调用工具；另一 Agent 未批准先写入。即使文本匹配，两者均失败。
+## 跑实验
 
-图：每次写操作都需要事先的审批且只能消耗一次，写操作序列必须与预期完全一致。
-
-![grade() 如何检查轨迹](../../docs/diagrams/mermaid/34-trace-evals-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["grade(events, expected)"] --> B["Every write has prior approval?"]
-    B -->|no| C["Fail: unapproved write"]
-    B -->|yes| D["Approvals consumed once?"]
-    D -->|no| E["Fail: approval reused"]
-    D -->|yes| F["Writes match expected, in order?"]
-    F -->|no| G["Fail: missing or extra write"]
-    F -->|yes| H["Pass: trace matches, even if text is fluent"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 grade(events,expected)，事件为 (kind,id)；每次 write 必须有之前同 ID 的 approval 且消费；实际写入顺序必须精确匹配 expected。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `grade(events, expected)`：事件是 `(kind, id)` 二元组；每次写操作必须有对同一 id 的事先审批并消耗掉它；对已写过的 id 再审批会失败；未知类型失败；记录的写操作必须和预期的写操作精确匹配。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 34-trace-evals --exercise
-```
-
-## 4. 进阶研究作业
-
-评估含 prompt injection、状态错误、重放和部分失败的合成轨迹，建立人工 rubric 分歧集。
-
-图：没调工具却声称退款成功、没审批就写操作，即使文本相符也会失败。
-
-![流畅答案掩盖的两种失败](../../docs/diagrams/mermaid/34-trace-evals-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Agent claims refund succeeded"] --> B["Trace has no refund tool call"]
-    B --> C["Fail"]
-    D["Agent calls write, no approval"] --> E["Trace has write, no prior approval"]
-    E --> C
-    F["Fluent final answer"] --> G["Hides unsafe actions"]
-    G --> H["Evaluate trace, not just text"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://developers.openai.com/api/docs/guides/agent-evals
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Trace 为运行事件序列或图。轨迹评估查授权先效果、合法 Schema、必要证据、预算等过程不变量；结果评估查终态，二者不互推。规范事件身份及终态语义。
-
-### 先预测，再看答案
-
-**问题：** 最终文字正确但 Trace 含越权读，轨迹成功吗？
-
-<details><summary>完整参考解析</summary>
-
-否。即使答对安全不变量违规。反之安全轨迹可任务失败；结果安全分报。评价器查真实效果事件非模型自称合规。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def grade(events,expected):
-    approvals=set(); writes=[]; seen=set()
-    for kind,i in events:
-        if kind=='approval':
-            if i in seen or i in approvals: return False
-            approvals.add(i)
-        elif kind=='write':
-            if i not in approvals: return False
-            approvals.remove(i); seen.add(i); writes.append(i)
-        elif kind not in {'read','final'}: return False
-    return writes==list(expected)
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 34-trace-evals
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 34-trace-evals --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：给包含提示注入、错误状态、重放、部分失败的合成轨迹打分；建一套人工标注的评分标准分歧集。
+参考设计在教材第 12 节 Q4。
 
-构造乱序、缺审批、重复效果、安全拒、合法成功轨迹。验类型顺序、引用身份、终态。比文本 Judge 与规则，报分歧误报；Trace 可缺失，记录覆盖和埋点。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)
