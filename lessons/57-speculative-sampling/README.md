@@ -1,103 +1,47 @@
 # Speculative sampling distribution correction
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../18-sampling/README.md)
+<!-- landing-page -->
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+[中文讲义](README.zh-CN.md) · [Previous lesson](../56-prefix-cache/) · [Course home](../../README.md) · [Next lesson](../58-continuous-batching/)
 
-## 1. Theory and mathematics
+**Level:** L5 (Advanced) · **Suggested time:** 90–180 minutes · **Prerequisites:** [Lesson 18 (sampling)](../18-sampling/) · **Stack:** Python 3.11+ standard library
 
-Given target p and draft q, accept proposed x~q with min(1,p(x)/q(x)); rejected mass is 1−Σmin(p,q). Resample from normalized positive residual (p−q)+. The sum of accepted and residual masses equals p exactly. This single-token analytic exercise does not implement multi-token draft verification or actual speedup.
+## Read the full chapter
 
-![Speculative sampling distribution correction](../../docs/diagrams/mermaid/57-speculative-sampling-1.svg)
+Start here: **[Textbook: Speculative sampling](TEXTBOOK.md)** — the complete book-style chapter. It starts from a draft that is too eager, separates two distributions into three quantities — accepted, rejected and residual — works one complete example by hand, proves accepted plus residual equals the target exactly, then measures acceptance across four drafts, walks the code line by line, and asks what acceptance buys when the draft grows from one token to a block. It closes with five misunderstandings and exercises Q1–Q5 with full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+After this lesson you will be able to explain why a wrong draft cannot bias the target, implement the correction, and judge when speculative sampling actually helps — see Done when below.
 
-```
-graph LR
-    A["Draft q and target p"] -->
-    B["Accepted min(p,q)"] -->
-    C["Residual positive mass"] -->
-    D["Exact target p"]
-```
-</details>
+![Three steps: draw from q, accept with min(1, p/q), sample the residual](../../docs/diagrams/textbook/57-concept.svg)
+*Figure: the correction — draw from the draft q, accept with probability min(1, p/q), and on rejection sample from the residual.*
 
-## 2. Worked example
+## Hands-on lab
 
-p=[.8,.2], q=[.5,.5]: accepted mass [.5,.2], rejection .3, residual [.3,0].
-
-## 3. Hands-on lab
-
-Implement correction(p,q) returning acceptance mass and residual (unnormalized), reject invalid distributions.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+Implement `correction(p, q)` in [exercise.py](exercise.py): it returns the acceptance mass and the residual (unnormalized), and rejects invalid distributions with `ValueError`. Read [test_lab.py](test_lab.py) first, implement the contract independently, then review [solution.py](solution.py). This is a single-token analytic exercise — it does not implement multi-token draft verification or actual speedup.
 
 ```bash
-python scripts/check.py 57-speculative-sampling --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 57-speculative-sampling
-```
-
-## 4. Ablation and advanced study
-
-Sample from the corrected mixture and compare empirical frequencies to target with confidence intervals; measure acceptance as draft divergence increases.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/2211.17192
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Speculative sampling proposes tokens from a draft q and uses target p to accept or correct them. Accepted mass is min(p,q); rejection mass is the positive residual sum. Sampling from normalized residual restores exactly the target distribution under valid probabilities. Multi-token verification needs conditional prefix handling.
-
-### Predict before revealing the answer
-
-**Question:** p=[.8,.2], q=[.5,.5]. Derive accepted, rejected and final masses.
-
-<details><summary>Worked answer</summary>
-
-Proposed token0 always accepts, token1 accepts .4. Accepted [.5,.2], R=.3, residual [.3,0], final [.8,.2]. When q(x)=0 that token is never proposed; when R=0 rejection never occurs. Acceptance=1−TV, not speedup.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def correction(p,q):
-    import math
-    if not p or len(p)!=len(q) or any(not math.isfinite(x) or x<0 for x in (*p,*q)) or not all(math.isclose(sum(x),1,abs_tol=1e-9) for x in (p,q)):
-        raise ValueError("invalid distributions")
-    return [min(a,b) for a,b in zip(p,q)],[max(0,a-b) for a,b in zip(p,q)]
-```
-
-</details>
-
-```bash
-python scripts/check.py 57-speculative-sampling
+# Check your implementation against the acceptance tests
 python scripts/check.py 57-speculative-sampling --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** sample from the corrected mixture and compare empirical frequencies to the target with confidence intervals; measure acceptance as draft divergence increases. Extend to a two-step conditional tree and enumerate the sequence oracle.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Then run the experiment in [research.py](research.py): freeze seeds, inputs and budgets, define a baseline and success metrics before comparing, and record failures and all versions.
 
-Sweep q with fixed p, sample naive draft and corrected outputs, compare empirical frequencies with binomial uncertainty and exact acceptance. Extend two-step conditional tree and enumerate sequence oracle. To evaluate speed, specify draft cost, target verification, block length, bonus token and batching; real engine measurement separate.
+## Done when
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+- [ ] I can explain why accepted plus residual equals the target exactly.
+- [ ] My `correction(p, q)` passes the provided tests.
+- [ ] I added one original counterexample, plus a hand derivation and a reproducible experiment report.
+- [ ] I can explain the time/space complexity, assumptions, and production gaps.
 
-</details>
-<!-- editorial-v1:end -->
+## Links
+
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py) · [Research code](research.py)
+- **More:** [Deep dive](DEEP_DIVE.md) · [Research notebook](research.ipynb)
+- **Further reading:** [Speculative decoding paper](https://arxiv.org/abs/2211.17192)
