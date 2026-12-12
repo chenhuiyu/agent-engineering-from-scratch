@@ -35,6 +35,7 @@ Notice what is missing from these definitions. There is no mention of a particul
 One more distinction, because it prevents a common confusion later: **relevance is not utility.** An item can be highly relevant to the task and still add nothing, because another item already covers the same fact. Two paraphrases of the same policy section are both relevant and jointly useless. Section 7 makes this precise, and it is the reason a packing rule based on relevance alone will fail in exactly the cases that matter.
 
 ![Teaching utility](../../docs/diagrams/textbook/08-concept.svg)
+
 **Figure 8.1.** Subtract mandatory input and output reserve before ranking optional evidence.
 
 ## 3. One complete packing, step by step
@@ -42,6 +43,7 @@ One more distinction, because it prevents a common confusion later: **relevance 
 Let us pack one context window by hand. The total window is 16 abstract units. Four units are required: the system instructions and the current task. Two units are reserved for output: the model's answer has to go somewhere. That leaves an input budget for optional evidence of $B = 16 - 4 - 2 = 10$, where $B$ is the budget available for optional items, 16 is the total window, 4 is the mandatory input, and 2 is the output reserve. The subtraction happens first, before any optional item is considered. That ordering is the whole discipline of this chapter in miniature: mandatory first, reserve second, ranking last.
 
 ![A 16-unit context window split into 4 units of instructions, 10 of evidence, and 2 reserved for output; instructions first, output reserve second, evidence last](../../docs/diagrams/textbook/08-budget.svg)
+
 **Figure 8.2.** A 16-unit window: 4 units of mandatory instructions, 10 for evidence, 2 reserved for the answer. Instructions go in first, the output reserve second, and evidence last — whatever fits in the 10 that remain.
 
 Three optional items compete for those 10 units. Item A costs 6 and has utility 12. Item B costs 5 and has utility 9. Item C costs 5 and has utility 9. Costs and utilities are teaching numbers, invented to make the arithmetic visible — not measurements of how much a real model would improve.
@@ -130,6 +132,7 @@ $$D[i, b] = \max(D[i-1, b], v_i + D[i-1, b - c_i])$$
 where $D[i-1, b]$ is the best utility without item $i$, $v_i$ is the utility of item $i$, $c_i$ is the cost of item $i$, and $D[i-1, b - c_i]$ is the best utility with the remaining capacity after taking item $i$. The first term skips item $i$; the second takes it, when it fits. The base case is $D[0, b] = 0$ for every capacity $b$, because with no items the best utility is zero. Every entry depends only on the previous row, which is why the one-dimensional implementation in [research.py](research.py) works — and why the direction of its inner loop matters.
 
 ![Teaching utility](../../docs/diagrams/textbook/08-worked.svg)
+
 **Figure 8.3.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
 
 Here is the full table for the Section 3 example, with items A $(6, 12)$, B $(5, 9)$, and C $(5, 9)$, where each pair is (cost, utility). Read it row by row: each row adds one item to the choice set, and each column is a capacity.
@@ -163,6 +166,7 @@ Each random instance has 12 items with costs drawn uniformly from 1 to 10 and ut
 Read those numbers carefully. A mean gap of 1.09 utility points on instances where typical total utility is in the thirties or forties is small — greedy is usually close. But 30 out of 100 instances are nonoptimal, which is not rare at all: nearly one time in three, the fast rule leaves utility on the table. The two numbers together are the honest summary: **greedy is usually nearly right and frequently not exactly right.** Whether that matters depends on what the utility points buy. If the missing item is a redundant paraphrase, nothing is lost. If it is the order date that determines return eligibility, the answer is wrong.
 
 ![Teaching utility](../../docs/diagrams/textbook/08-quantitative.svg)
+
 **Figure 8.4.** Artificial utility under an identical budget, not model answer accuracy.
 
 Three cautions before you generalize from this table. First, the utilities are invented numbers, not measured answer accuracy. A gap of 1.09 in teaching utility says nothing about how much a real model's answers would improve. The experiment measures the packing rule, not the model. Second, the instances are small — 12 items, budget 20 — because the exact solver needs to run on every one. Real context windows have hundreds of candidate items, where the exact solver is impractical and the greedy gap is unknown. Third, the random items are independent, with utilities drawn separately from costs. Real evidence has dependencies and diminishing returns, which change the problem entirely — and that is Section 7.
@@ -177,7 +181,9 @@ The knapsack model is precise, and its precision is also its limit. It assumes t
 
 **Evidence goes stale and crosses boundaries.** A policy section from last year may be expired. A document may belong to another tenant, or contain instructions the model must not follow. The knapsack has no notion of version, authorization, or provenance — it only sees costs and utilities. Filter expired or unauthorized versions *before* packing, not after: an item that must not be shown cannot be allowed to win a utility competition. And never silently truncate a mandatory instruction to make room for optional evidence. If the mandatory items do not fit, the packer fails explicitly. That rule from Section 4 is the load-bearing wall of the whole design.
 
-[FIGURE NEEDED: a doodle of a suitcase — a shirt labeled B drags a rope tied to another shirt labeled A: picking B drags A in too, and both take up space in the same budget, so the dependency closure is visible at a glance.]
+![A suitcase with two shirts inside: shirt B drags a rope tied to shirt A, and a budget bar below shows A costing 2 units and B costing 3 out of 10](../../docs/diagrams/textbook/08-dependency-suitcase.svg)
+
+**Figure 8.5.** Picking B drags A in on a rope: selecting an item forces its prerequisites in too, and the prerequisites consume budget — A costs 2, B costs 3, out of 10.
 
 > **Key idea.** The knapsack tells you how to pack independent items with additive values. Real context is a set of facts with dependencies, versions, and permissions. Use the knapsack to measure your heuristic against a small-instance oracle, and use fact coverage, dependency closure, and authorization filtering to decide what actually goes into the packet. The optimization is the instrument, not the decision.
 
@@ -191,7 +197,9 @@ Three production facts change the packing arithmetic, and none of them appears i
 
 **The window is not the only cost.** Exact packing costs $O(nB)$ time, where $n$ is the number of candidate items and $B$ is the budget, and that cost is paid on every call. At high request rates, a greedy heuristic that runs in $O(n \log n)$ time — the sort dominates — may be fast enough, and its gap against the small-instance oracle is the price of speed. Measure the gap, measure the latency, and let the task owner decide the trade-off. What must never be traded is the mandatory rule: missing mandatory constraints require explicit failure or a different configuration, and missing evidence calls for another retrieval or an abstention, not a silent truncation.
 
-[FIGURE NEEDED: a doodle of a suitcase burst open — the labels, zippers, and compartments (the "packaging" itself) take up space, and a ruler next to it shows the packaging takes more room than the clothes, so the serialization overhead is visible at a glance.]
+![A suitcase burst open: a small folded shirt takes one corner while labels, zippers, and compartments fill the rest; a ruler below shows the packaging bar twice as long as the clothes bar](../../docs/diagrams/textbook/08-packaging-overhead.svg)
+
+**Figure 8.6.** The suitcase burst open: the clothes take one small corner, while labels, zippers, and compartments — the packaging itself — take twice the room. Budget the serialized size, not the raw text.
 
 ## 9. Five misunderstandings
 

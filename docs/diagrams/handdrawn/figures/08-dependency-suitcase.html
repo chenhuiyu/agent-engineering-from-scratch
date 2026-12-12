@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-dependency-suitcase — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-dependency-suitcase: picking shirt B drags shirt A in on a rope.
+// Dependencies are a closure problem: prerequisites consume budget too.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-dependency-suitcase:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '打包是个闭包问题。', 30));
+    b.push(D.T(70, 150, '选了 B，A 也得跟着来。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Packing is a closure problem.', 30));
+    b.push(D.T(70, 150, 'Pick B, and A comes too.', 44, { weight: 700, fatten: true }));
+  }
+  const shirt = (cx, cy, label) => {
+    // Simple T-shirt outline around centre (cx, cy).
+    const d = `M ${cx - 55} ${cy - 40} L ${cx - 100} ${cy - 18} L ${cx - 78} ${cy + 22} L ${cx - 45} ${cy + 10} L ${cx - 45} ${cy + 65} L ${cx + 45} ${cy + 65} L ${cx + 45} ${cy + 10} L ${cx + 78} ${cy + 22} L ${cx + 100} ${cy - 18} L ${cx + 55} ${cy - 40} L ${cx + 18} ${cy - 26} L ${cx} ${cy - 16} L ${cx - 18} ${cy - 26} Z`;
+    b.push(D.path(d, { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, cy + 48, label, 44, { weight: 700, anchor: 'middle' }));
+  };
+  // Suitcase with handle.
+  b.push(D.path(D.wrect(R, 385, 235, 140, 45, 10, 2.0), { fill: 'none', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 120, 280, 670, 420, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  shirt(305, 430, 'B');
+  shirt(605, 430, 'A');
+  // Rope from B to A, sagging between them.
+  b.push(D.curveLine([[405, 460], [435, 500], [475, 500], [505, 460]], { color: D.BUDGET, sw: 7 }));
+  b.push(D.T(455, 545, zh ? '绳子' : 'rope', 24, { anchor: 'middle', fill: D.BUDGET }));
+  // Budget bar: A costs 2, B costs 3, out of 10. One unit = 67 px.
+  b.push(D.T(120, 770, zh ? '预算 10 格' : 'budget: 10 units', 27, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 120, 790, 134, 70, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(187, 838, 'A · 2', 28, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.path(D.wrect(R, 254, 790, 201, 70, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(354, 838, 'B · 3', 28, { weight: 700, anchor: 'middle', fill: D.TOOL }));
+  b.push(D.path(D.wrect(R, 455, 790, 335, 70, 10, 2.0), { fill: 'none', stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(622, 838, zh ? '剩下 5 格' : '5 left', 26, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 950, '依赖也要占预算。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'Dependencies consume budget too.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '选了 B，A 也得跟着来' : 'Pick B, and A comes too';
+  const desc = zh
+    ? '行李箱里 B 衣服用绳子连着 A 衣服：选 B 就必须把 A 也装进来。A 占 2 格、B 占 3 格，10 格预算一下少了 5 格。'
+    : 'Inside the suitcase, shirt B drags shirt A in on a rope: picking B forces A in too. A costs 2 units and B costs 3, so 5 of the 10 budget units are gone.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

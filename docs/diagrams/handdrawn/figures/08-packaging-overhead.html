@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>08-packaging-overhead — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 08-packaging-overhead: a suitcase burst open. The labels, zippers and
+// compartments — the packaging itself — take more room than the clothes.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('08-packaging-overhead:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1050;
+  if (zh) {
+    b.push(D.T(70, 78, '数的是序列化之后，不是原文。', 30));
+    b.push(D.T(70, 150, '包装比衣服还占地方。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Count the serialization, not the raw text.', 30));
+    b.push(D.T(70, 150, 'The wrapper beats the clothes.', 44, { weight: 700, fatten: true }));
+  }
+  // Suitcase burst open: two halves, clothes in the left, packaging in the right.
+  b.push(D.path(D.wrect(R, 70, 280, 300, 340, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 400, 280, 430, 340, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  // A small folded shirt in the left half.
+  b.push(D.path(D.wrect(R, 130, 380, 180, 130, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wline(R, 130, 445, 310, 445, 1.5), { stroke: D.STATE, sw: 5 }));
+  b.push(D.T(220, 565, zh ? '衣服' : 'clothes', 28, { weight: 700, anchor: 'middle' }));
+  // Packaging in the right half: labels, zipper, compartments.
+  b.push(D.path(D.wrect(R, 440, 310, 150, 60, 8, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  b.push(D.T(515, 348, zh ? '标签' : 'labels', 24, { anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.path(D.wrect(R, 610, 310, 180, 60, 8, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  b.push(D.T(700, 348, zh ? '拉链' : 'zippers', 24, { anchor: 'middle', fill: D.BUDGET }));
+  for (let i = 0; i < 4; i++) {
+    const x = 440 + i * 100;
+    b.push(D.path(D.wrect(R, x, 400, 85, 110, 8, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  }
+  b.push(D.T(615, 565, zh ? '包装' : 'packaging', 28, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Ruler comparison: two horizontal bars with tick marks.
+  b.push(D.T(70, 700, zh ? '一把尺子量一量：' : 'Measure it with a ruler:', 28, { fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 70, 730, 220, 60, 10, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(310, 770, zh ? '衣服' : 'clothes', 28, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 70, 820, 440, 60, 10, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(530, 860, zh ? '包装' : 'packaging', 28, { weight: 700, fill: D.BUDGET }));
+  // Tick marks above the packaging bar.
+  for (let i = 0; i <= 4; i++) {
+    const x = 70 + i * 110;
+    b.push(D.path(D.wline(R, x, 800, x, 820, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1000, '预算要算包装，不只算文字。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1000, 'Budget the wrapper, not just the words.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '包装比衣服还占地方' : 'The wrapper beats the clothes';
+  const desc = zh
+    ? '撑开的行李箱里衣服只占一小格，标签、拉链、隔层这些包装占了大半；尺子一量，包装比衣服长一倍。预算要按序列化后的大小算。'
+    : 'In the burst-open suitcase the clothes take one small corner while labels, zippers and compartments take most of the room; the ruler shows the packaging twice as long as the clothes. Budget the serialized size.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

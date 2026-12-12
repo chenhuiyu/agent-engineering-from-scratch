@@ -24,7 +24,9 @@
     "08-concept",
     "08-budget",
     "08-worked",
-    "08-quantitative"
+    "08-quantitative",
+    "08-dependency-suitcase",
+    "08-packaging-overhead"
   ],
   "09-rag-retrieval": [
     "09-evidence",
