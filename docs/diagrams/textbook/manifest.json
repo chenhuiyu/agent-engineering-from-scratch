@@ -14,7 +14,9 @@
   "02-http-pagination": [
     "02-concept",
     "02-worked",
-    "02-quantitative"
+    "02-retry-same-cursor",
+    "02-quantitative",
+    "02-snapshot-photo"
   ],
   "08-context-engineering": [
     "08-concept",

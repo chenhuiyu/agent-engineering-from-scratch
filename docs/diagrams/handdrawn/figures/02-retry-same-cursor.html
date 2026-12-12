@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-retry-same-cursor — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 02-retry-same-cursor: on 429, wait, then replay the SAME cursor.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-retry-same-cursor:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '429 是暂停，不是跳过。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '重试同一张书签。', 30));
+  } else {
+    b.push(D.T(70, 78, '429 is a pause, not a skip.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Retry the same bookmark.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 450, 200, 450, 820, 2.0), { stroke: D.INK, sw: 5 }));
+
+  // LEFT panel: the right way.
+  b.push(D.T(245, 240, zh ? '正确做法' : 'THE RIGHT WAY', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Tired server: stick figure with raised stop hand.
+  b.push(D.stick(R, 150, 330, 34, { expr: 'worried', tie: D.TOOL }));
+  // raised arm + open palm (stop hand)
+  b.push(D.path(D.wline(R, 150, 420, 205, 350, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="212" cy="338" r="16" fill="none" stroke="${D.FAILURE}" stroke-width="8"/>`);
+  b.push(D.T(150, 520, '429', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Big clock for Retry-After
+  b.push(D.clock(R, 330, 360, 64, D.BUDGET, 9));
+  b.push(D.T(330, 470, 'Retry-After', 28, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Same bookmark handed back: bookmark shape + loop arrow
+  b.push(D.path(D.wrect(R, 150, 600, 130, 130, 12, 2.0), { fill: D.PANEL, stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(215, 648, 'cursor', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(215, 690, 'A', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.arrow(R, 300, 665, 380, 665, { color: D.TOOL, sw: 7, head: 22 }));
+  if (zh) {
+    b.push(D.T(245, 790, '同一张书签递回去重试', 28, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(245, 790, 'same bookmark, retried', 26, { weight: 700, anchor: 'middle' }));
+  }
+
+  // RIGHT panel: the wrong way, crossed out.
+  b.push(D.T(675, 240, zh ? '错误做法' : 'THE WRONG WAY', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Marching figure toward the next bookmark
+  b.push(D.stick(R, 600, 360, 34, { expr: 'worried', tie: D.FAILURE }));
+  // motion lines behind
+  for (const dy of [-20, 0, 20]) {
+    b.push(D.path(D.wline(R, 500, 420 + dy, 540, 420 + dy, 1.5), { stroke: D.FAILURE, sw: 6 }));
+  }
+  b.push(D.path(D.wrect(R, 700, 330, 110, 120, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(755, 378, 'cursor', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(755, 418, 'B', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.arrow(R, 640, 390, 690, 390, { color: D.FAILURE, sw: 7, head: 20 }));
+  if (zh) {
+    b.push(D.T(675, 520, '失败后还往下一张走', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(675, 560, '记录就被跳过了', 28, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(675, 520, 'marches on to the next', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(675, 560, 'bookmark after a failure', 28, { anchor: 'middle' }));
+  }
+  // big cross over the whole right panel
+  b.push(D.crossMark(R, 675, 660, 200, D.FAILURE, 14));
+
+  if (zh) {
+    b.push(D.T(70, 920, '失败的那页，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, '就是你还没见过的那页。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'A failed page is a page', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, 'you have not seen.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '429 后重试同一游标' : 'On 429, retry the same cursor';
+  const desc = zh ? '累坏的服务端举起停止的手（429），大钟按 Retry-After 等待，同一张书签递回去重试；失败后往下一张书签走的做法被打叉。'
+    : 'A tired server holds up a stop hand for the 429, a big clock waits out Retry-After, and the same bookmark is handed back for the retry; marching on to the next bookmark after a failure is crossed out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

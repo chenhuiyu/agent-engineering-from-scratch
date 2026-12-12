@@ -37,6 +37,7 @@ Notice what is missing from these definitions. There is no mention of a particul
 One more distinction, because it prevents a common confusion later: **a page number is not a cursor.** Page 2 is a position in a list that may have shifted. A cursor is a bookmark the server issued for the exact place you stopped. Confusing the two is the single most common pagination mistake, and Section 7 shows the arithmetic of why it fails.
 
 ![Duplicate records](../../docs/diagrams/textbook/02-concept.svg)
+
 **Figure 2.1.** A cursor is an opaque continuation contract, not a page number.
 
 ## 3. One complete run, step by step
@@ -44,6 +45,7 @@ One more distinction, because it prevents a common confusion later: **a page num
 Let us watch a single collection go through three different strategies. The list starts as `[10, 20, 30, 40]`. The page size is 2. After the first page is fetched, a new record, 5, is inserted at the front. The list is now `[5, 10, 20, 30, 40]`. Here is what each strategy collects.
 
 ![Duplicate records](../../docs/diagrams/textbook/02-worked.svg)
+
 **Figure 2.2.** Insert 5 after fetching [10,20]; offset shifts, keyset cannot see behind its boundary.
 
 Walk through the offset strategy slowly, because every later section refers back to this trace.
@@ -167,7 +169,9 @@ A collector that only works when the server behaves is a demo. The interesting p
 
 The common thread: **a retry replays the same cursor.** Advancing the cursor after a failed fetch is how records get skipped. A failed page is a page you have not seen, and the walk must not pretend otherwise.
 
-[FIGURE NEEDED: draw a tired server holding up a stop hand for the 429, a big clock for the Retry-After wait, and the same bookmark being handed back for the retry — next to it, a crossed-out picture of someone marching on to the next bookmark after a failure.]
+![On 429, retry the same cursor](../../docs/diagrams/textbook/02-retry-same-cursor.svg)
+
+**Figure 2.3.** On a 429 the server holds up a stop hand; wait out Retry-After, then retry with the same cursor. Marching on to the next bookmark after a failure skips records.
 
 **Concurrent writes.** This is the failure Section 3 demonstrated, and it is the only one that produces no error at all. Insertions before the current offset cause duplicates; deletions before the current offset cause gaps. The collector cannot detect either from the responses alone. That is why Section 6 measures them explicitly, and why Section 7 derives the arithmetic: if you cannot see the failure, you must at least be able to predict it.
 
@@ -194,7 +198,8 @@ The **missing vs. final** column asks a harder question: whether the strategy co
 The **requests** column measures cost. Offset needs 4 requests because the duplicate consumed a page slot. Keyset and snapshot need 3. On this tiny fixture the difference is one request. On a million-record list with steady insertions, the offset walk can need substantially more requests than the page count suggests, because every duplicate displaces a fresh record by one page.
 
 ![Duplicate records](../../docs/diagrams/textbook/02-quantitative.svg)
-**Figure 2.3.** Exact duplicate counts from the deterministic list fixture; no database timings.
+
+**Figure 2.4.** Exact duplicate counts from the deterministic list fixture; no database timings.
 
 Two cautions before you generalize from this table. First, the fixture inserts exactly one record, once, at the front. Real systems insert and delete continuously, at arbitrary positions, while the walk runs. The numbers here establish the mechanism — offset duplicates, keyset misses behind its boundary — not the magnitude you will see in production. Second, the snapshot in [research.py](research.py) is a frozen Python list, not a database snapshot. A real snapshot costs the server work: holding a consistent view while writes continue. Section 8 prices that cost.
 
@@ -212,7 +217,9 @@ The keyset strategy has different arithmetic. A keyset query asks for records wi
 
 Tied keys break the simple version. If two records share the same timestamp, "after timestamp $T$" is ambiguous: the second record with timestamp $T$ may or may not be returned, depending on the server. The standard fix is a compound key — order by $(timestamp, id)$, where $timestamp$ is the event time and $id$ is a unique record identifier that breaks ties deterministically. A compound key also explains the cost: seeking to a keyset position is a lookup in an ordered index, which costs $O(\log N)$, where $N$ is the total number of records in the ordered set and $O(\log N)$ means the cost grows with the logarithm of $N$ rather than with $N$ itself. Offset pagination, by contrast, must skip $o$ records to reach position $o$, which costs $O(o)$ — linear in the position, not logarithmic. On a million-record list, jumping to page 50,000 by offset is slow in a way that jumping by keyset is not. That is the one genuine advantage of offsets: they can jump to an arbitrary page, and keysets cannot.
 
-[FIGURE NEEDED: draw a camera taking a photo of a list while hands keep adding items to and crossing out items on the live list beside it — the photo stays frozen, the live list keeps changing.]
+![Snapshot versus live list](../../docs/diagrams/textbook/02-snapshot-photo.svg)
+
+**Figure 2.5.** A snapshot freezes the list at one moment — 10, 20, 30 — while hands keep adding 5 and crossing out 20 and 30 on the live list beside it.
 
 ## 8. Cost, order, and what a snapshot charges
 

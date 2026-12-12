@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02-snapshot-photo — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 02-snapshot-photo: a snapshot freezes the list; the live list keeps changing.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('02-snapshot-photo:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '快照冻住清单。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '实时清单还在动。', 30));
+  } else {
+    b.push(D.T(70, 78, 'A snapshot freezes the list.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'The live list keeps moving.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 450, 200, 450, 820, 2.0), { stroke: D.INK, sw: 5 }));
+
+  // LEFT: camera taking a photo of a list; the photo below stays frozen.
+  b.push(D.T(245, 240, zh ? '相机' : 'CAMERA', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // camera body
+  b.push(D.path(D.wrect(R, 120, 300, 250, 150, 18, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wcircle(R, 245, 375, 52, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 245, 375, 22, 2.0), { stroke: D.TOOL, sw: 7 }));
+  b.push(D.path(D.wrect(R, 310, 268, 44, 32, 8, 1.5), { stroke: D.INK, sw: 7 })); // flash bump
+  // the frozen photo
+  b.push(D.arrow(R, 245, 470, 245, 520, { color: D.TOOL, sw: 7, head: 20 }));
+  b.push(D.path(D.wrect(R, 120, 540, 250, 190, 12, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  const frozen = zh ? ['10', '20', '30'] : ['10', '20', '30'];
+  for (let i = 0; i < 3; i++) {
+    b.push(D.T(150, 600 + i * 48, frozen[i], 30, { weight: 700 }));
+    b.push(D.path(D.wline(R, 200, 588 + i * 48, 340, 588 + i * 48, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(245, 790, zh ? '照片定格不动' : 'the photo stays frozen', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  // RIGHT: the live list, hands adding and crossing out items.
+  b.push(D.T(675, 240, zh ? '实时清单' : 'LIVE LIST', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 530, 290, 290, 380, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  const live = ['10', '5', '20', '30'];
+  for (let i = 0; i < 4; i++) {
+    const y = 340 + i * 80;
+    b.push(D.T(560, y + 26, live[i], 30, { weight: 700 }));
+    b.push(D.path(D.wline(R, 610, y + 14, 790, y + 14, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  // item 5 is newly added (plus sign), items 20 and 30 are crossed out
+  b.push(D.T(800, 366 + 80, '+', 40, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.path(D.wline(R, 610, 340 + 160, 790, 340 + 160 + 28, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 610, 340 + 240, 790, 340 + 240 + 28, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  // a hand reaching in from the top right, adding an item
+  b.push(D.path(D.wline(R, 700, 290, 700, 330, 1.5), { stroke: D.FAILURE, sw: 8 }));
+  b.push(`<circle cx="700" cy="336" r="14" fill="none" stroke="${D.FAILURE}" stroke-width="7"/>`);
+  b.push(D.T(675, 740, zh ? '还在加、还在划' : 'still adding, still crossing', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(675, 780, zh ? '5 插进来了，20 和 30 被划掉了' : '5 slipped in, 20 and 30 crossed out', 26, { anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 920, '照片是那一刻的清单，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, '不是现在的清单。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'The photo is the list', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, 'at that moment — not now.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '快照与实时清单' : 'Snapshot versus live list';
+  const desc = zh ? '相机给清单拍了照片，照片里的 10、20、30 定格不动；旁边的实时清单上，几只手还在加 5、划掉 20 和 30。'
+    : 'A camera photographs a list; the photo keeps 10, 20, 30 frozen, while hands keep adding 5 and crossing out 20 and 30 on the live list beside it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
