@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>95-bouncer-door — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 95-bouncer-door: the egress gate as a nightclub door.
+// One approved host on the door; eight URL name tags queue outside.
+// One passes the velvet rope (green check); seven are turned away,
+// each with a small red X. Restrained green accent (success role)
+// marks the one admission.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('95-bouncer-door:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(70, 84, '门禁就是夜总会门口。', 30));
+    b.push(D.T(70, 148, '一扇门，八个提议。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The egress gate, drawn as a nightclub door.', 30));
+    b.push(D.T(70, 148, 'One door, eight proposals.', 44, { weight: 700, fatten: true }));
+  }
+  // Queue of seven rejected name tags, 2 columns x 4 rows (last slot empty).
+  const tags = [
+    'http://…', 'user:pass@…',
+    '…evil.test', ':8080',
+    ':abc', '…com.',
+    'back\\slash',
+  ];
+  const tagAt = (x, y, text) => {
+    b.push(D.path(D.wrect(R, x, y, 200, 62, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + 14, y + 41, text, 21, { weight: 700 }));
+    b.push(D.crossMark(R, x + 178, y + 31, 26, D.FAILURE, 7));
+  };
+  const positions = [[60, 250], [280, 250], [60, 335], [280, 335], [60, 420], [280, 420], [60, 505]];
+  tags.forEach((t, i) => tagAt(positions[i][0], positions[i][1], t));
+  // Velvet rope: two stanchion posts with a sagging rope between them.
+  b.push(D.path(D.wline(R, 520, 440, 520, 580, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 660, 440, 660, 580, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="520" cy="436" r="10" fill="${D.INK}"/>`);
+  b.push(`<circle cx="660" cy="436" r="10" fill="${D.INK}"/>`);
+  b.push(D.path(`M 520 448 Q 590 510 660 448`, { stroke: D.FAILURE, sw: 7 }));
+  // Bouncer standing behind the rope.
+  b.push(D.stick(R, 590, 340, 28, { expr: 'calm', tie: D.SUCCESS }));
+  // Door on the right, labelled with the approved host.
+  b.push(D.path(D.wrect(R, 690, 230, 190, 350, 14, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  b.push(D.T(785, 288, 'api.example.com', 20, { weight: 700, anchor: 'middle' }));
+  b.push(`<circle cx="852" cy="420" r="9" fill="${D.INK}"/>`);
+  // The one admitted tag, just past the rope, with a green check.
+  b.push(D.path(D.wrect(R, 700, 470, 170, 56, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(785, 507, 'api.example.com', 18, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.checkMark(R, 785, 400, 52, D.SUCCESS, 9));
+  // Ground line.
+  b.push(D.path(D.wline(R, 60, 600, 880, 600, 2.0), { stroke: D.INK, sw: 6 }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 730, '七个拒绝，各有各的理由——门禁必须全答对。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 730, 'Seven noes, each for its own reason.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '夜总会门口的门禁' : 'The gate as a nightclub door';
+  const desc = zh
+    ? '门上是已批准的 host；八张 URL 名牌排队，一张通过绳索、七张被拦下，每张各有一个小红叉。'
+    : 'The door carries the approved host; eight URL name tags queue outside, one passes the rope and seven are turned away, each with a small red X.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

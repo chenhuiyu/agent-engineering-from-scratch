@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>95-counting-hosts — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 95-counting-hosts: counting origins, not spellings.
+// Left: one house (the approved host) with a big violet 1 over it.
+// Right: a shelf of name tags, each a different spelling of the same host
+// with a different path or port, all stamped 1. Below, a pile of rejected
+// tags stamped 0. Restrained violet accent (model role) marks the 1s.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('95-counting-hosts:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 84, '数 origin，不数写法。', 30));
+    b.push(D.T(70, 148, '同一个 origin，多少种写法都算 1。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'Count origins, not spellings.', 30));
+    b.push(D.T(70, 148, 'One origin, many spellings — still 1.', 40, { weight: 700, fatten: true }));
+  }
+  // Left: the approved house with a big 1 over it.
+  b.push(D.T(180, 255, '1', 72, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  b.push(D.path(D.wrect(R, 90, 330, 180, 130, 10, 2.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 9 }));
+  b.push(`<path d="M ${90 - 12} ${330 + 4} L ${180} ${330 - 62} L ${270 + 12} ${330 + 4} Z" fill="none" stroke="${D.MODEL}" stroke-width="9" stroke-linejoin="round"/>`);
+  b.push(D.path(D.wrect(R, 162, 402, 36, 58, 6, 1.5), { fill: '#FFFFFF', stroke: D.MODEL, sw: 6 }));
+  b.push(D.T(180, 510, 'api.example.com', 24, { weight: 700, anchor: 'middle' }));
+  // Right: shelf of name tags, each stamped 1.
+  b.push(D.T(600, 250, zh ? '同一种 origin' : 'same origin', 28, { weight: 700, anchor: 'middle' }));
+  const stamp = (cx, cy, n, color) => {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="24" fill="${color}"/>`);
+    b.push(D.T(cx, cy + 9, String(n), 28, { weight: 700, anchor: 'middle', fill: '#FFFFFF' }));
+  };
+  const tag = (x, line1, line2) => {
+    b.push(D.path(D.wrect(R, x, 290, 140, 190, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + 70, 350, line1, 15, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(x + 70, 378, line2, 15, { weight: 700, anchor: 'middle' }));
+    stamp(x + 70, 440, 1, D.MODEL);
+  };
+  tag(320, 'api.example.com', ':443');
+  tag(465, 'API.EXAMPLE', '.COM');
+  tag(610, 'api.example.com', '/v1/users');
+  tag(755, 'api.example.com', ':0443');
+  // Shelf line under the tags.
+  b.push(D.path(D.wline(R, 320, 500, 895, 500, 2.0), { stroke: D.INK, sw: 7 }));
+  // Bottom: pile of rejected tags stamped 0.
+  b.push(D.T(70, 580, zh ? '改了 origin 的' : 'changed the origin', 28, { weight: 700 }));
+  const reject = (x, y, text) => {
+    b.push(D.path(D.wrect(R, x, y, 210, 84, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+    b.push(D.T(x + 16, y + 52, text, 20, { weight: 700, fill: D.FAILURE }));
+    stamp(x + 178, y + 42, 0, D.FAILURE);
+  };
+  reject(330, 600, 'evil.test');
+  reject(560, 630, '…evil.test');
+  reject(330, 700, '…com:8080');
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 900, '写法再多也只算 1；改了 origin 就算 0。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Many spellings, still 1; change the origin, 0.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '数数练习：1 还是 0' : 'Counting exercise: 1 or 0';
+  const desc = zh
+    ? '一栋房子上一个大大的 1；旁边一排长长的名牌架，每张都是同一个 host 的不同写法、带着不同的 path 或端口，全盖着 1；另一边一堆被拒绝的名牌盖着 0。'
+    : 'One house with a big 1 over it; a long shelf of name tags, each a different spelling of the same host with a different path or port, all stamped 1; and a separate pile of rejected tags stamped 0.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

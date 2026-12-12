@@ -42,7 +42,7 @@ One more distinction, because it prevents a common confusion later: **parsing is
 
 Let us watch a single tool proposal go through the gate. The approved list has one host: $H = \{\text{api.example.com}\}$, where $H$ is the allowlist and $\text{api.example.com}$ is its only member. The agent proposes a URL, the gate parses it, and the gate answers yes or no. Here is the whole run, with eight proposals — one that passes and seven that must fail, each for a different reason.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained green accent and big bold labels. Draw a small bouncer at a velvet rope in front of a door labelled with the approved host; a queue of URL name tags waits outside, one tag passes through the rope and seven tags are turned away, each with a small red X for a different reason. The picture should read like a nightclub door, not a flowchart.]
+![The gate as a nightclub door](../../docs/diagrams/textbook/95-bouncer-door.svg)
 
 **Figure 95.1.** One approved host, eight proposals, one admission. Each rejection has its own reason, and the gate must get all seven right.
 
@@ -172,7 +172,7 @@ The substring rule is worse in the same way and in one more way: it admits the p
 
 > **Key idea.** An exact rule admits a finite set you chose. A prefix or substring rule admits an infinite set you did not choose. The difference between finite and infinite is the difference between a policy and a hope. No threshold fixes this, because the problem is not the size of the tolerance — it is that any tolerance at all lets the attacker pick the suffix.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw a short fence around one small house labelled with the approved host, then the same fence drawn as a dotted line stretching off the page with an endless row of copycat houses behind it, each with one extra word glued onto the name. The picture should read like a property line that keeps moving, not a flowchart.]
+![The fence: exact vs prefix](../../docs/diagrams/textbook/95-fence-line.svg)
 
 **Figure 95.2.** The exact rule fences one host. The prefix rule fences an endless street of look-alikes, because every suffix is admitted for free.
 
@@ -218,7 +218,8 @@ The path shows the same pattern from the other side. The gate does not check the
 
 One more count, because it shows the gate's blind spot in numbers. The lab table in Section 3 has $8$ rows, of which $2$ are allowed and $6$ are denied. The test file checks $7$ of those rows in two tests, and the full battery run for this chapter covered $29$ proposals, of which $9$ were allowed and $20$ were denied. The allowed ones were the plain URL, the explicit port 443, the explicit port 443 with a path, the query string, the fragment, the uppercase host, the `:0443` spelling, the encoded-dot path, and the bare host with no path. Every one of them is the same origin wearing a different spelling or a different path. The denied ones were the wrong scheme, the longer host, the credentials, the wrong port, the unparsable port, the trailing dot, the backslash, the non-ASCII letter, the control characters, and the percent-encoded delimiters. Read the two lists and notice the pattern: **the gate admits spellings of the approved origin and denies everything that changes the origin or hides it**. That is the whole mechanism, stated as a count.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained violet accent and big bold labels. Draw one small house labelled with the approved host, with a big number 1 over it; next to it draw a long shelf of name tags, each tag a different spelling of the same host with a different path or port, all stamped with the same number 1; and a separate pile of rejected tags stamped 0. The picture should read like a counting exercise, not a flowchart.]
+![Counting exercise: 1 or 0](../../docs/diagrams/textbook/95-counting-hosts.svg)
+**Figure 95.3.** One approved origin, however it is spelled, counts as 1; anything that changes the origin counts as 0.
 
 ## 9. The cost of checking every call
 

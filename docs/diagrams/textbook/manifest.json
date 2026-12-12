@@ -479,5 +479,10 @@
     "94-context-shared-base",
     "94-context-subsets",
     "94-context-nested"
+  ],
+  "95-egress-policy": [
+    "95-bouncer-door",
+    "95-fence-line",
+    "95-counting-hosts"
   ]
 }
