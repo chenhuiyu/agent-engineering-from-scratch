@@ -69,7 +69,9 @@ Second, **raising the threshold does not always lower the risk**. From $\tau = 0
 
 Third, **at $\tau = 0.95$ the risk is undefined, not zero**. Nothing was accepted, so there is no error rate to report. The code returns `None`, and that `None` is a deliberate design decision, not a missing value. A system that reports "zero risk" because it answered nothing has confused refusing to play with playing well. Section 5 returns to why that distinction matters in production.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a horizontal number line from 0 to 1 with four dots at 0.2, 0.6, 0.8 and 0.9, a sliding gate labeled "threshold τ" that moves along the line, and two buckets below: "answered" on the right with a small red X on the wrong one, "refused" on the left. The picture should show the gate sliding right and the answered bucket getting smaller, not a chart.]
+![Threshold gate sliding along the confidence line from 0 to 1](../../docs/diagrams/textbook/45-threshold-gate.svg)
+
+**Figure 45.1.** The threshold gate slides along the confidence line: at τ ≈ 0.7 the cases at 0.2 and 0.6 are refused, while 0.8 (wrong) and 0.9 are answered. Sliding the gate right shrinks the answered bucket without removing the mistake.
 
 ## 4. Building the measurement
 
@@ -179,7 +181,9 @@ The Brier score is 0.0375 — check it by hand: $0.01 + 0.01 + 0.04 + 0.09 = 0.1
 
 This is why the risk–coverage curve is the right picture to draw, and why Section 7 insists on plotting it. A curve that falls steeply means the ranking is informative. A curve that is flat — or rises — means the confidences are not separating right from wrong, and no threshold will save the system. The curve is the diagnosis; the threshold is only the treatment for a system that is already diagnosably healthy.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two staircases side by side: the left one goes steeply down and is labeled "good ranking: risk falls as coverage falls", the right one stays flat then jumps up and is labeled "bad ranking: risk rises when the threshold rises". A small stick figure climbs the left staircase and slips on the right one. The picture should read like a comparison, not a chart.]
+![Two staircases: good ranking falls steeply, bad ranking stays flat then jumps](../../docs/diagrams/textbook/45-risk-staircase.svg)
+
+**Figure 45.2.** With good ranking, risk falls steeply as coverage falls; with bad ranking, risk stays flat and then jumps, because the threshold drops right answers and keeps the wrong one.
 
 ## 7. From numbers to a decision rule
 
@@ -217,7 +221,9 @@ The minimum value itself is instructive. Substitute $p = q$ into the expanded fo
 
 Work a concrete comparison. Let the true probability be $q = 0.7$. An honest report of $p = 0.7$ scores, in expectation, $0.7(1 - 0.7) = 0.21$. An overconfident report of $p = 0.9$ scores $0.7(0.9 - 1)^2 + 0.3(0.9 - 0)^2 = 0.7 \times 0.01 + 0.3 \times 0.81 = 0.007 + 0.243 = 0.25$. The exaggeration costs 0.04 in expectation — the price of claiming 0.9 when the truth is 0.7. Check both numbers against the expansion $p^2 - 2qp + q$: for $p = 0.9$, $0.81 - 1.26 + 0.7 = 0.25$; for $p = 0.7$, $0.49 - 0.98 + 0.7 = 0.21$. The two routes agree, as they must.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a U-shaped curve (a parabola) with its lowest point marked "honest: p = q" and the vertical axis labeled "expected Brier score", with two dots on the curve: one at the bottom labeled "p = 0.7, score 0.21" and one higher up the right side labeled "p = 0.9, score 0.25". A small stick figure stands at the bottom of the U looking relieved. The picture should show that exaggeration costs points, not a chart.]
+![U-shaped expected Brier score, lowest at honest p = q = 0.7](../../docs/diagrams/textbook/45-brier-u.svg)
+
+**Figure 45.3.** The expected Brier score is a U in the reported probability p, lowest at honest p = q = 0.7 (score 0.21); exaggerating to p = 0.9 costs 0.25, a penalty of 0.04.
 
 There is also a classical decomposition that separates the Brier score into three interpretable parts. Group the predictions into bins by their reported probability — all the cases reported at about 0.8 in one bin, all at about 0.6 in another — and let each bin $k$ hold $n_k$ cases with mean reported probability $\bar{p}_k$ and observed correct fraction $\bar{o}_k$. Then the Brier score decomposes, up to binning, into reliability minus resolution plus uncertainty:
 
@@ -243,7 +249,9 @@ The same formula explains when abstention is genuinely worth it. If a wrong answ
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-case quantity, aggregated over a population, becomes a structural decision. The response is also the same in both cases: do not just try harder. Change the structure — report honest probabilities, measure the ranking, price the refusals, and staff the escalation path. That is what selective prediction engineering is.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a balance scale: on the left pan a stack of coins labeled "cost of one wrong answer", on the right pan a smaller stack labeled "cost of one escalation", with the threshold gate from Section 3 sitting at the pivot point and a stick figure adjusting it. The picture should show a trade-off being weighed, not a chart.]
+![Balance scale weighing the cost of a wrong answer against the cost of an escalation](../../docs/diagrams/textbook/45-cost-scale.svg)
+
+**Figure 45.4.** The threshold is a price: the cost of one wrong answer (Ce) on the left pan against the cost of one escalation (Ca) on the right, with the threshold gate at the pivot.
 
 ## 10. Calibration, discrimination, abstention
 

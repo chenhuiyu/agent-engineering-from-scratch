@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-cost-scale — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 45.4: the threshold as a price. Balance scale: left pan a big
+// stack of coins (cost of one wrong answer, Ce), right pan a smaller
+// stack (cost of one escalation, Ca). The threshold gate sits at the
+// pivot; a stick figure adjusts it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-cost-scale:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1160;
+  if (zh) {
+    b.push(D.T(70, 78, '称一称：错答 vs 升级。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Weigh the error vs the escalation.', 44, { weight: 700, fatten: true }));
+  }
+  // Scale post and beam. Beam tilts down-left (error side heavier).
+  b.push(D.path(D.wline(R, 450, 330, 450, 640, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 200, 360, 700, 430, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pivot: threshold gate (small vertical bars) at (450, 395).
+  b.push(D.path(D.wline(R, 430, 350, 430, 430, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 450, 350, 450, 430, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 470, 350, 470, 430, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(450, 315, zh ? '阈值 τ' : 'threshold τ', 30, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Pans: hanging triangles from beam ends.
+  const pan = (cx, yTop, yPan) => {
+    b.push(D.path(D.wline(R, cx - 90, yPan, cx, yTop, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 90, yPan, cx, yTop, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, cx - 95, yPan, cx + 95, yPan, 2.0), { stroke: D.INK, sw: 8 }));
+  };
+  pan(210, 362, 500);
+  pan(690, 432, 570);
+  // Coins: stacked ellipses. Left stack taller (3 coins), right smaller (2).
+  const coin = (cx, cy, rx) => {
+    b.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="16" fill="#FFF0D6" stroke="${D.INK}" stroke-width="7"/>`);
+    b.push(D.T(cx, cy + 8, '$', 24, { weight: 700, anchor: 'middle' }));
+  };
+  coin(210, 478, 62); coin(210, 448, 62); coin(210, 418, 62);
+  coin(690, 548, 50); coin(690, 520, 50);
+  // Labels under the pans.
+  if (zh) {
+    b.push(D.T(210, 580, '一次错误答案', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(210, 622, '的成本 Ce', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(690, 650, '一次升级', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(690, 692, '的成本 Ca', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(210, 580, 'cost of one', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(210, 622, 'wrong answer, Ce', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(690, 650, 'cost of one', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(690, 692, 'escalation, Ca', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Base + stick figure adjusting the gate.
+  b.push(D.path(D.wline(R, 380, 640, 520, 640, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.stick(R, 450, 790, 32, { expr: 'happy' }));
+  b.push(D.T(450, 700, zh ? '调门的人' : 'tuning the gate', 26, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 1000, '错答贵得多，值得多拒绝；升级也贵，就该少拒绝。', 28, { fill: D.MUTED }));
+    b.push(D.T(70, 1080, '阈值是个价格，不是个质量旋钮。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1000, 'Errors dear, refuse more; escalations dear, refuse less.', 28, { fill: D.MUTED }));
+    b.push(D.T(70, 1080, 'The threshold is a price, not a quality knob.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '阈值是一杆秤：错答成本 vs 升级成本' : 'The threshold is a scale: error cost vs escalation cost';
+  const desc = zh
+    ? '左盘是答错一次的成本 Ce（高），右盘是升级一次的成本 Ca（低），阈值门坐在支点上。'
+    : 'Left pan: cost of one wrong answer Ce (taller stack); right pan: cost of one escalation Ca; the threshold gate sits at the pivot.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

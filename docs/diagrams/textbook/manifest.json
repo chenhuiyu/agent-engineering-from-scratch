@@ -200,5 +200,11 @@
     "44-funnel",
     "44-balance",
     "44-slot-machine"
+  ],
+  "45-calibration-abstention": [
+    "45-threshold-gate",
+    "45-risk-staircase",
+    "45-brier-u",
+    "45-cost-scale"
   ]
 }

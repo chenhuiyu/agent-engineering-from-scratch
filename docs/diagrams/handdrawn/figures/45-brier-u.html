@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-brier-u — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 45.3: the expected Brier score is a U in p, lowest at p = q.
+// q = 0.7. Honest p = 0.7 scores 0.21 (bottom); overconfident p = 0.9
+// scores 0.25 (up the right arm). Parabola: x = 200 + (p - 0.5) * 1100,
+// y = 780 - 0.004 * (x - 420)^2. Data points exact; only axes wobble.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-brier-u:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1140;
+  if (zh) {
+    b.push(D.T(70, 78, '诚实坐在谷底。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '期望 Brier 分数随报告概率 p 变化，真实概率 q = 0.7。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'Honesty sits at the bottom.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Expected Brier score vs reported p, true q = 0.7.', 28, { fill: D.MUTED }));
+  }
+  // Axes: origin (150, 820); x-axis to (800, 820); y-axis to (150, 300).
+  b.push(D.axes(R, 150, 820, 800, 300, {
+    xticks: [{ x: 200, label: '0.5' }, { x: 420, label: '0.7' }, { x: 640, label: '0.9' }, { x: 750, label: '1.0' }],
+    yticks: [{ y: 780, label: '0.21' }],
+  }));
+  b.push(D.T(810, 830, 'p', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(150, 265, zh ? '期望 Brier 分数 ↑' : 'expected Brier score ↑', 26, { weight: 700, anchor: 'middle' }));
+  // Parabola points.
+  const pts = [];
+  for (let x = 200; x <= 750; x += 10) pts.push([x, 780 - 0.004 * (x - 420) * (x - 420)]);
+  b.push(D.curveLine(pts, { color: D.INK, sw: 8 }));
+  // Bottom dot: p = 0.7, score 0.21 at (420, 780).
+  b.push(`<circle cx="420" cy="780" r="13" fill="${D.SUCCESS}"/>`);
+  b.push(D.T(420, 745, zh ? '诚实：p = q' : 'honest: p = q', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(420, 700, 'p = 0.7, ' + (zh ? '分数 0.21' : 'score 0.21'), 28, { weight: 700, anchor: 'middle' }));
+  // Right dot: p = 0.9, score 0.25 at (640, 586).
+  b.push(`<circle cx="640" cy="586" r="13" fill="${D.FAILURE}"/>`);
+  b.push(D.T(540, 545, 'p = 0.9, ' + (zh ? '分数 0.25' : 'score 0.25'), 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(540, 500, zh ? '夸大 +0.04' : 'exaggeration +0.04', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Stick figure standing under the bottom of the U, relieved.
+  b.push(D.stick(R, 420, 900, 30, { expr: 'happy' }));
+  if (zh) {
+    b.push(D.T(70, 1030, '夸大要多付 0.04，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1085, '诚实最便宜。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1030, 'Exaggeration costs 0.04.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1085, 'Honesty is cheapest.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'Brier 分数：诚实是谷底' : 'Brier score: honesty is the bottom of the U';
+  const desc = zh
+    ? 'q = 0.7 时，诚实报告 p = 0.7 期望得 0.21，是最低点；夸大到 p = 0.9 期望得 0.25。'
+    : 'With q = 0.7, honest p = 0.7 scores 0.21 in expectation, the minimum; exaggerating to p = 0.9 scores 0.25.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

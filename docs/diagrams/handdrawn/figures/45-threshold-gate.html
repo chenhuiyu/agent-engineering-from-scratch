@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-threshold-gate — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 45.1: the threshold gate slides along the confidence line.
+// Four cases at 0.2, 0.6, 0.8, 0.9. Gate at tau ~ 0.7: refused holds
+// 0.2 and 0.6; answered holds 0.8 (wrong, red X) and 0.9 (right, check).
+// A faded gate at 0.5 with an arrow shows the slide to the right.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-threshold-gate:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '阈值 τ：一条可以滑动的门。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '四个样本的置信度：0.2、0.6、0.8、0.9。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'The threshold is a sliding gate.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Four cases, confidences 0.2, 0.6, 0.8, 0.9.', 28, { fill: D.MUTED }));
+  }
+  // Number line from 0 to 1: x = 110 + p * 680, y = 330.
+  const X = (p) => 110 + p * 680;
+  const LY = 330;
+  b.push(D.path(D.wline(R, 100, LY, 800, LY, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.arrow(R, 790, LY, 830, LY, { color: D.INK, sw: 7, head: 24 }));
+  for (const p of [0, 1]) {
+    b.push(D.path(D.wline(R, X(p), LY - 12, X(p), LY + 12, 1.0), { stroke: D.INK, sw: 6 }));
+    b.push(D.T(X(p), LY + 48, String(p), 26, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.path(D.wline(R, X(0.5), LY - 12, X(0.5), LY + 12, 1.0), { stroke: D.INK, sw: 6 }));
+  // Dots at 0.2, 0.6, 0.8, 0.9.
+  for (const p of [0.2, 0.6, 0.8, 0.9]) {
+    b.push(`<circle cx="${X(p)}" cy="${LY}" r="13" fill="${D.INK}"/>`);
+    b.push(D.T(X(p), LY - 32, String(p), 26, { weight: 700, anchor: 'middle' }));
+  }
+  // Faded old gate at 0.5 and slide arrow to the gate at 0.7.
+  b.push(D.path(D.wline(R, X(0.5), LY - 78, X(0.5), LY + 78, 2.0), { stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(X(0.5), LY - 96, 'τ', 26, { weight: 700, fill: D.FAINT, anchor: 'middle' }));
+  b.push(D.arrow(R, X(0.52), LY - 62, X(0.68), LY - 62, { color: D.FAILURE, sw: 7, head: 22 }));
+  // Gate at 0.7: tall red wobbly bar + flag label.
+  const gx = X(0.7);
+  b.push(D.path(D.wline(R, gx, LY - 78, gx, LY + 78, 2.0), { stroke: D.FAILURE, sw: 10 }));
+  b.push(D.path(D.wrect(R, gx - 30, LY - 148, 210, 56, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(gx + 75, LY - 110, zh ? '阈值 τ' : 'threshold τ', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Buckets below. Refused: x 120-390; answered: x 510-780.
+  const bucket = (x0, x1, y0, y1) => {
+    const d = `M ${x0} ${y0} L ${x1} ${y0} L ${x1 - 18} ${y1} L ${x0 + 18} ${y1} Z`;
+    return D.path(d, { stroke: D.INK, sw: 8 });
+  };
+  b.push(bucket(120, 390, 560, 760));
+  b.push(bucket(510, 780, 560, 760));
+  b.push(D.T(255, 540, zh ? '已拒绝' : 'refused', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(645, 540, zh ? '已回答' : 'answered', 34, { weight: 700, anchor: 'middle' }));
+  // Refused bucket contents: 0.2, 0.6.
+  b.push(D.T(205, 660, '0.2', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(305, 660, '0.6', 30, { weight: 700, anchor: 'middle' }));
+  // Answered bucket contents: 0.8 with red X, 0.9 with check.
+  b.push(D.T(585, 660, '0.8', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 640, 648, 34, D.FAILURE, 9));
+  b.push(D.T(695, 660, '0.9', 30, { weight: 700, anchor: 'middle' }));
+  // NOTE (verify wave 1): the check circle was centred at 738 and cut
+  // through the "9" (text ends ~726, circle started ~715). Moved right
+  // and shrunk so it clears the text and stays inside the bucket wall.
+  b.push(D.checkMark(R, 752, 648, 26, D.SUCCESS, 9));
+  // Arrows from the line down into the buckets.
+  b.push(D.arrow(R, X(0.2), LY + 92, 205, 500, { color: D.INK, sw: 6, head: 20 }));
+  b.push(D.arrow(R, X(0.9), LY + 92, 700, 500, { color: D.INK, sw: 6, head: 20 }));
+  if (zh) {
+    b.push(D.T(70, 880, '门向右滑，已回答的桶越来越小。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, '答得少了，错未必少了。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Slide the gate right: the answered bucket shrinks.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, 'Fewer answers, not fewer mistakes.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '阈值是一道滑动的门' : 'The threshold is a sliding gate';
+  const desc = zh
+    ? '置信度 0.2、0.6、0.8、0.9；τ 约为 0.7 时，0.2 和 0.6 被拒绝，0.8（答错）和 0.9 被回答。'
+    : 'Confidences 0.2, 0.6, 0.8, 0.9; at tau about 0.7, 0.2 and 0.6 are refused while 0.8 (wrong) and 0.9 are answered.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

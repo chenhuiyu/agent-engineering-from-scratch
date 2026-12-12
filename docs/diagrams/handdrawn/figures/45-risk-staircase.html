@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-risk-staircase — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 45.2: good ranking vs bad ranking as two staircases.
+// Left: steep fall (risk falls as coverage falls). Right: flat, then a
+// jump up (risk rises when the threshold rises). Stick figures: one
+// climbs the left steps, one slips on the right jump.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-risk-staircase:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1180;
+  if (zh) {
+    b.push(D.T(70, 78, '同一个旋钮，相反的坡。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Same dial, opposite slopes.', 44, { weight: 700, fatten: true }));
+  }
+  // Panels.
+  b.push(D.path(D.wrect(R, 50, 150, 390, 640, 18, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 470, 150, 390, 640, 18, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(245, 210, '排序好', 34, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(245, 258, '覆盖率下降，风险下降', 27, { anchor: 'middle' }));
+    b.push(D.T(675, 210, '排序差', 34, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(675, 258, '阈值提高，风险上升', 27, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(245, 210, 'good ranking', 34, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(245, 258, 'risk falls as coverage falls', 27, { anchor: 'middle' }));
+    b.push(D.T(675, 210, 'bad ranking', 34, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(675, 258, 'risk rises as threshold rises', 27, { anchor: 'middle' }));
+  }
+  // Left staircase: steep descent, steps from (90, 330) to (400, 700).
+  const leftSteps = [[90, 330], [170, 330], [170, 420], [240, 420], [240, 510], [310, 510], [310, 600], [380, 600], [380, 690], [400, 690]];
+  b.push(D.curveLine(leftSteps, { color: D.INK, sw: 9 }));
+  // Right staircase: flat, then a jump up: from (510, 690) to (820, 330).
+  const rightSteps = [[510, 690], [610, 690], [610, 660], [700, 660], [700, 480], [790, 480], [790, 360], [820, 360]];
+  b.push(D.curveLine(rightSteps, { color: D.INK, sw: 9 }));
+  // Axes hints.
+  b.push(D.T(90, 740, zh ? '覆盖率 →' : 'coverage →', 24, { fill: D.MUTED }));
+  b.push(D.T(510, 740, zh ? '阈值 →' : 'threshold →', 24, { fill: D.MUTED }));
+  b.push(D.T(75, 300, zh ? '风险' : 'risk', 24, { fill: D.MUTED }));
+  b.push(D.T(800, 330, zh ? '风险' : 'risk', 24, { fill: D.MUTED, anchor: 'end' }));
+  // Stick figure climbing the left staircase (on the second step).
+  b.push(D.stick(R, 205, 330, 30, { expr: 'happy' }));
+  // Stick figure slipping on the right jump (standing on the flat step
+  // just before the vertical rise, clear of the step line).
+  b.push(D.stick(R, 652, 560, 30, { expr: 'surprised' }));
+  b.push(D.T(652, 470, '!', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 880, '左：每抬高阈值，错的先被筛掉。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 925, '右：对的先被筛掉，错的留下了。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1060, '曲线是诊断，阈值只是治疗。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Left: each higher threshold drops the wrong ones first.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 925, 'Right: the right ones drop first; the wrong one stays.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1040, 'The curve is the diagnosis;', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1095, 'the threshold is only the treatment.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '排序好坏：两段相反的楼梯' : 'Good vs bad ranking: two opposite staircases';
+  const desc = zh
+    ? '排序好时风险随覆盖率下降而陡降；排序差时风险先平后跳升，因为阈值筛掉了答对的、留下了答错的。'
+    : 'With good ranking, risk falls steeply as coverage falls; with bad ranking, risk stays flat then jumps, because the threshold drops right answers and keeps the wrong one.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
