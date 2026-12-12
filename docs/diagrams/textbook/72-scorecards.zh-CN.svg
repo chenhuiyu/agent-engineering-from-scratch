@@ -1,1 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">分数来自另外三个人</title><desc id="desc">四个学生举着记分牌 0、1、2、2；老师盖住被打分学生的牌，分数只来自另外三张牌。</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="40" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">你的分数来自另外三个人。</text><text x="70" y="132" font-size="29" font-weight="400" fill="#111111">老师打分时，盖住了你自己的牌。</text><path d="M150.1 400.0 L145.8 420.7 L130.0 434.6 L110.0 444.4 L90.2 434.4 L75.7 419.8 L65.9 400.0 L75.7 380.2 L90.1 365.6 L110.0 357.8 L132.2 361.6 L144.8 379.9 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="98" cy="396" r="5" fill="#111111"/><circle cx="122" cy="396" r="5" fill="#111111"/><path d="M 98 418 Q 110 430 122 418" fill="none" stroke="#111111" stroke-width="6"/><path d="M110.0 442.0 L109.8 461.7 L109.3 481.3 L108.7 501.0 L110.9 520.7 L110.7 540.3 L110.0 560.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M110.0 470.0 L133.4 465.3 L156.9 461.3 L180.3 456.4 L203.2 449.2 L226.4 444.0 L250.0 440.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="254" cy="439" r="9" fill="#111111"/><path d="M110.0 470.0 L104.0 475.9 L97.6 481.2 L90.6 485.8 L82.4 488.7 L75.7 493.7 L70.0 500.0" fill="none" stroke="#111111" stroke-width="8"/><text x="110" y="610" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">老师</text><path d="M 295.0 228.8 L 365.0 230.9 Q 375.0 230.0 375.0 240.0 L 375.8 290.0 Q 375.0 300.0 365.0 300.0 L 295.0 300.1 Q 285.0 300.0 285.0 290.0 L 284.8 240.0 Q 285.0 230.0 295.0 230.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="330" y="282" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">0</text><path d="M365.9 380.0 L360.6 397.7 L349.0 412.8 L330.0 414.9 L312.9 409.6 L299.1 397.8 L292.0 380.0 L298.3 361.7 L311.0 347.1 L330.0 343.3 L348.7 347.6 L362.3 361.3 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="317" cy="376" r="5" fill="#111111"/><circle cx="343" cy="376" r="5" fill="#111111"/><path d="M 317 394 Q 330 404 343 394" fill="none" stroke="#111111" stroke-width="6"/><path d="M330.0 416.0 L330.7 433.3 L329.7 450.7 L330.8 468.0 L329.6 485.3 L328.2 502.7 L330.0 520.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M330.0 440.0 L324.2 430.1 L317.9 420.4 L313.7 409.6 L306.3 400.6 L301.2 390.3 L296.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M330.0 440.0 L335.3 429.8 L342.9 420.9 L345.8 409.3 L351.9 399.6 L358.7 390.2 L364.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 445.0 229.2 L 515.0 228.2 Q 525.0 230.0 525.0 240.0 L 525.7 290.0 Q 525.0 300.0 515.0 300.0 L 445.0 300.4 Q 435.0 300.0 435.0 290.0 L 436.2 240.0 Q 435.0 230.0 445.0 230.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="480" y="282" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">1</text><path d="M517.1 380.0 L511.8 398.3 L496.8 409.0 L480.0 418.0 L463.0 409.4 L450.8 396.8 L445.9 380.0 L449.2 362.2 L461.7 348.2 L480.0 343.2 L499.2 346.7 L510.7 362.2 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="467" cy="376" r="5" fill="#111111"/><circle cx="493" cy="376" r="5" fill="#111111"/><path d="M 467 394 Q 480 404 493 394" fill="none" stroke="#111111" stroke-width="6"/><path d="M480.0 416.0 L479.5 433.3 L478.5 450.7 L480.8 468.0 L478.7 485.3 L480.2 502.7 L480.0 520.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M480.0 440.0 L475.4 429.4 L469.4 419.6 L463.0 410.0 L456.2 400.6 L452.6 389.5 L446.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M480.0 440.0 L484.3 429.3 L490.3 419.4 L496.5 409.7 L501.9 399.6 L507.4 389.5 L514.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 595.0 231.0 L 665.0 228.0 Q 675.0 230.0 675.0 240.0 L 674.8 290.0 Q 675.0 300.0 665.0 300.0 L 595.0 300.1 Q 585.0 300.0 585.0 290.0 L 586.7 240.0 Q 585.0 230.0 595.0 230.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="630" y="282" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">2</text><path d="M664.6 380.0 L661.6 398.3 L647.5 410.4 L630.0 418.3 L613.1 409.4 L598.5 398.2 L591.8 380.0 L597.5 361.3 L612.2 349.2 L630.0 343.2 L647.0 350.5 L662.9 361.0 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="617" cy="376" r="5" fill="#111111"/><circle cx="643" cy="376" r="5" fill="#111111"/><path d="M 617 394 Q 630 404 643 394" fill="none" stroke="#111111" stroke-width="6"/><path d="M630.0 416.0 L631.2 433.3 L631.9 450.7 L630.9 468.0 L631.3 485.3 L629.8 502.7 L630.0 520.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M630.0 440.0 L624.5 429.9 L619.2 419.7 L613.3 409.8 L607.6 399.9 L603.2 389.1 L596.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M630.0 440.0 L634.4 429.3 L641.3 420.0 L648.6 410.9 L652.0 399.6 L657.9 389.8 L664.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 745.0 230.1 L 815.0 228.9 Q 825.0 230.0 825.0 240.0 L 823.3 290.0 Q 825.0 300.0 815.0 300.0 L 745.0 299.1 Q 735.0 300.0 735.0 290.0 L 734.2 240.0 Q 735.0 230.0 745.0 230.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="780" y="282" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">2</text><path d="M814.5 380.0 L812.7 398.9 L798.7 412.4 L780.0 416.6 L763.1 409.3 L748.8 398.0 L745.9 380.0 L750.6 363.1 L761.1 347.3 L780.0 343.7 L797.4 349.9 L809.0 363.2 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="767" cy="376" r="5" fill="#111111"/><circle cx="793" cy="376" r="5" fill="#111111"/><path d="M 767 394 Q 780 404 793 394" fill="none" stroke="#111111" stroke-width="6"/><path d="M780.0 416.0 L780.0 433.3 L778.6 450.7 L779.7 468.0 L778.4 485.3 L780.3 502.7 L780.0 520.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M780.0 440.0 L773.9 430.2 L767.5 420.6 L762.2 410.4 L758.2 399.5 L751.9 389.8 L746.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M780.0 440.0 L784.1 429.1 L789.9 419.2 L798.5 410.8 L803.5 400.5 L807.0 389.3 L814.0 380.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 432 240 Q 480 205 528 240 Q 545 282 520 306 Q 480 322 440 306 Q 425 282 432 240 Z" fill="#FCE9EB" stroke="#B4233A" stroke-width="7"/><path d="M452.0 250.0 L451.0 247.1 L449.7 244.2 L451.3 240.7 L448.7 238.1 L447.6 235.2 L448.0 232.0" fill="none" stroke="#B4233A" stroke-width="5"/><path d="M472.0 244.0 L473.0 240.9 L469.9 238.2 L469.9 235.1 L471.4 231.9 L471.6 228.9 L470.0 226.0" fill="none" stroke="#B4233A" stroke-width="5"/><path d="M492.0 244.0 L493.5 241.1 L493.8 238.1 L491.7 234.9 L493.8 232.1 L492.4 228.9 L494.0 226.0" fill="none" stroke="#B4233A" stroke-width="5"/><path d="M512.0 250.0 L512.5 247.0 L513.1 243.9 L513.6 240.9 L515.8 238.3 L514.5 234.8 L516.0 232.0" fill="none" stroke="#B4233A" stroke-width="5"/><text x="480" y="350" font-size="24" font-weight="700" fill="#B4233A" text-anchor="middle">自己的牌被盖住了</text><path d="M330.0 560.0 L348.7 571.1 L366.9 583.0 L384.5 595.8 L402.8 607.5 L422.4 617.2 L440.0 630.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 440.0 630.0 L 416.5 626.0 L 426.4 610.4 Z" fill="#111111"/><path d="M630.0 560.0 L611.6 571.6 L592.3 581.8 L575.5 595.7 L556.2 606.0 L539.3 619.8 L520.0 630.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 520.0 630.0 L 533.6 610.4 L 543.5 626.0 Z" fill="#111111"/><path d="M780.0 560.0 L743.2 572.1 L706.6 584.7 L670.2 598.1 L633.8 611.3 L597.1 623.8 L560.0 635.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 560.0 635.0 L 577.8 619.2 L 583.8 636.6 Z" fill="#111111"/><text x="555" y="720" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">基线 = 另外三人的平均分</text><text x="70" y="830" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">去掉一个，基线才诚实。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">分数来自另外三个人</title>
+<desc id="desc">四个学生举着记分牌 0、1、2、2；老师盖住被打分学生的牌，分数只来自另外三张牌。</desc>
+<rect width="1200" height="1200" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="379.7" y="305.1" width="121.3" height="95.1" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="580" y="304.3" width="120.9" height="96.3" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="780" y="304" width="120" height="96.1" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="978.9" y="305.2" width="121.1" height="94.8" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="566.7" y="273.3" width="160" height="156" fill="#FCE9EB" rx="18" stroke="#B4233A" stroke-width="7"/>
+<path d="M 602.7 333.3 L 597.3 309.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<path d="M 629.3 325.3 L 626.7 301.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<path d="M 656 325.3 L 658.7 301.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<path d="M 682.7 333.3 L 688 309.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<path d="M 440 746.7 L 586.7 840" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 586.7 840 L 555.3 834.7 L 568.5 813.9 Z" fill="#111111"/>
+<path d="M 840 746.7 L 693.3 840" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 693.3 840 L 711.5 813.9 L 724.7 834.7 Z" fill="#111111"/>
+<path d="M 1040 746.7 L 746.7 846.7" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 746.7 846.7 L 770.4 825.6 L 778.4 848.8 Z" fill="#111111"/>
+<text x="70" y="109.3" font-size="42" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">你的分数来自另外三个人。</text>
+<text x="70" y="176" font-size="29" fill="#111111" font-weight="400">老师打分时，盖住了你自己的牌。</text>
+<text x="146.7" y="813.3" font-size="26" fill="#111111" font-weight="400" text-anchor="middle">老师</text>
+<text x="440" y="376" font-size="42" fill="#111111" font-weight="700" text-anchor="middle">0</text>
+<text x="640" y="376" font-size="42" fill="#111111" font-weight="700" text-anchor="middle">1</text>
+<text x="840" y="376" font-size="42" fill="#111111" font-weight="700" text-anchor="middle">2</text>
+<text x="1040" y="376" font-size="42" fill="#111111" font-weight="700" text-anchor="middle">2</text>
+<text x="740" y="960" font-size="28" fill="#111111" font-weight="700" text-anchor="middle">基线 = 另外三人的平均分</text>
+<text x="70" y="1106.7" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">去掉一个，基线才诚实。</text>
+<path d="M 124 717.3 L 121.3 744" fill="none" stroke="#2E2E2E" stroke-width="16"/>
+<path d="M 169.3 717.3 L 172 744" fill="none" stroke="#2E2E2E" stroke-width="16"/>
+<ellipse cx="121.3" cy="744" rx="17.3" ry="8" fill="#2E2E2E"/>
+<ellipse cx="172" cy="744" rx="17.3" ry="8" fill="#2E2E2E"/>
+<path d="M 92 645.3 Q 62.7 605.3 73.3 570.7" fill="none" stroke="#2E2E2E" stroke-width="14.7"/>
+<path d="M 201.3 645.3 L 250.7 616" fill="none" stroke="#2E2E2E" stroke-width="14.7"/>
+<ellipse cx="146.7" cy="656" rx="64" ry="69.3" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="6.7"/>
+<circle cx="146.7" cy="529.3" r="56" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="6.7"/>
+<circle cx="126.7" cy="522.7" r="7.3" fill="#2E2E2E"/>
+<circle cx="166.7" cy="522.7" r="7.3" fill="#2E2E2E"/>
+<ellipse cx="110.7" cy="550.7" rx="9.3" ry="9.3" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="182.7" cy="550.7" rx="9.3" ry="9.3" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 126.7 553.3 Q 146.7 572 166.7 553.3" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<path d="M 419.5 666.8 L 417.1 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<path d="M 460.5 666.8 L 462.9 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<ellipse cx="417.1" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<ellipse cx="462.9" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<path d="M 390.5 601.7 Q 360.4 545 370 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<path d="M 489.5 601.7 Q 519.6 545 510 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<ellipse cx="440" cy="611.3" rx="57.9" ry="62.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="440" cy="496.7" r="50.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="421.9" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<circle cx="458.1" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<ellipse cx="407.4" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="472.6" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 421.9 518.4 Q 440 535.3 458.1 518.4" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<path d="M 619.5 666.8 L 617.1 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<path d="M 660.5 666.8 L 662.9 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<ellipse cx="617.1" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<ellipse cx="662.9" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<path d="M 590.5 601.7 Q 560.4 545 570 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<path d="M 689.5 601.7 Q 719.6 545 710 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<ellipse cx="640" cy="611.3" rx="57.9" ry="62.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="640" cy="496.7" r="50.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="621.9" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<circle cx="658.1" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<ellipse cx="607.4" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="672.6" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 621.9 518.4 Q 640 535.3 658.1 518.4" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<path d="M 819.5 666.8 L 817.1 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<path d="M 860.5 666.8 L 862.9 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<ellipse cx="817.1" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<ellipse cx="862.9" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<path d="M 790.5 601.7 Q 760.4 545 770 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<path d="M 889.5 601.7 Q 919.6 545 910 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<ellipse cx="840" cy="611.3" rx="57.9" ry="62.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="840" cy="496.7" r="50.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="821.9" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<circle cx="858.1" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<ellipse cx="807.4" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="872.6" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 821.9 518.4 Q 840 535.3 858.1 518.4" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<path d="M 1019.5 666.8 L 1017.1 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<path d="M 1060.5 666.8 L 1062.9 690.9" fill="none" stroke="#2E2E2E" stroke-width="14.5"/>
+<ellipse cx="1017.1" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<ellipse cx="1062.9" cy="690.9" rx="15.7" ry="7.2" fill="#2E2E2E"/>
+<path d="M 990.5 601.7 Q 960.4 545 970 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<path d="M 1089.5 601.7 Q 1119.6 545 1110 505.1" fill="none" stroke="#2E2E2E" stroke-width="13.3"/>
+<ellipse cx="1040" cy="611.3" rx="57.9" ry="62.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="1040" cy="496.7" r="50.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="6"/>
+<circle cx="1021.9" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<circle cx="1058.1" cy="490.7" r="6.6" fill="#2E2E2E"/>
+<ellipse cx="1007.4" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1072.6" cy="516" rx="8.4" ry="8.4" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1021.9 518.4 Q 1040 535.3 1058.1 518.4" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<text x="640" y="446.7" font-size="24" fill="#B4233A" font-weight="700" text-anchor="middle">自己的牌被盖住了</text>
+</g>
+</svg>

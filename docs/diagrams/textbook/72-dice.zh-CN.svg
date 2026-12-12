@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">四个骰子，四次掷骰</title><desc id="desc">四个骰子各在自己的盒子里独立滚动，三个盒子的箭头指向第四个盒子的基线；链在一起共享一次掷骰的四个骰子被打上红叉。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">四个骰子，四次掷骰。</text><text x="70" y="132" font-size="29" font-weight="400" fill="#111111">每个基线都由另外三个盒子算出。</text><path d="M 74.0 218.1 L 216.0 219.2 Q 230.0 220.0 230.0 234.0 L 228.1 386.0 Q 230.0 400.0 216.0 400.0 L 74.0 398.6 Q 60.0 400.0 60.0 386.0 L 59.3 234.0 Q 60.0 220.0 74.0 220.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 119.0 259.9 L 171.0 259.5 Q 185.0 260.0 185.0 274.0 L 184.0 326.0 Q 185.0 340.0 171.0 340.0 L 119.0 341.3 Q 105.0 340.0 105.0 326.0 L 103.6 274.0 Q 105.0 260.0 119.0 260.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="145" cy="300" r="8" fill="#111111"/><text x="145" y="388" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">第 1 次</text><path d="M 284.0 219.6 L 426.0 221.2 Q 440.0 220.0 440.0 234.0 L 441.7 386.0 Q 440.0 400.0 426.0 400.0 L 284.0 398.6 Q 270.0 400.0 270.0 386.0 L 268.2 234.0 Q 270.0 220.0 284.0 220.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 329.0 260.4 L 381.0 261.2 Q 395.0 260.0 395.0 274.0 L 393.1 326.0 Q 395.0 340.0 381.0 340.0 L 329.0 338.3 Q 315.0 340.0 315.0 326.0 L 313.5 274.0 Q 315.0 260.0 329.0 260.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="339" cy="284" r="8" fill="#111111"/><circle cx="371" cy="316" r="8" fill="#111111"/><text x="355" y="388" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">第 2 次</text><path d="M 494.0 218.8 L 636.0 218.9 Q 650.0 220.0 650.0 234.0 L 650.5 386.0 Q 650.0 400.0 636.0 400.0 L 494.0 399.5 Q 480.0 400.0 480.0 386.0 L 481.0 234.0 Q 480.0 220.0 494.0 220.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 539.0 261.2 L 591.0 260.4 Q 605.0 260.0 605.0 274.0 L 605.2 326.0 Q 605.0 340.0 591.0 340.0 L 539.0 341.0 Q 525.0 340.0 525.0 326.0 L 523.0 274.0 Q 525.0 260.0 539.0 260.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="547" cy="282" r="8" fill="#111111"/><circle cx="565" cy="300" r="8" fill="#111111"/><circle cx="583" cy="318" r="8" fill="#111111"/><text x="565" y="388" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">第 3 次</text><path d="M 704.0 220.2 L 846.0 221.7 Q 860.0 220.0 860.0 234.0 L 859.6 386.0 Q 860.0 400.0 846.0 400.0 L 704.0 401.0 Q 690.0 400.0 690.0 386.0 L 691.9 234.0 Q 690.0 220.0 704.0 220.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M 749.0 261.4 L 801.0 258.5 Q 815.0 260.0 815.0 274.0 L 816.3 326.0 Q 815.0 340.0 801.0 340.0 L 749.0 342.0 Q 735.0 340.0 735.0 326.0 L 736.1 274.0 Q 735.0 260.0 749.0 260.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="759" cy="284" r="8" fill="#111111"/><circle cx="791" cy="284" r="8" fill="#111111"/><circle cx="775" cy="300" r="8" fill="#111111"/><circle cx="759" cy="316" r="8" fill="#111111"/><circle cx="791" cy="316" r="8" fill="#111111"/><text x="775" y="388" font-size="26" font-weight="400" fill="#111111" text-anchor="middle">第 4 次</text><path d="M 700.0 468.5 L 850.0 471.2 Q 860.0 470.0 860.0 480.0 L 860.0 510.0 Q 860.0 520.0 850.0 520.0 L 700.0 521.7 Q 690.0 520.0 690.0 510.0 L 688.7 480.0 Q 690.0 470.0 700.0 470.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="7"/><text x="775" y="505" font-size="26" font-weight="700" fill="#087C78" text-anchor="middle">基线</text><path d="M145.0 410.0 L235.6 423.6 L326.5 434.8 L417.3 446.3 L508.4 456.0 L599.1 468.6 L690.0 480.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 690.0 480.0 L 667.0 486.4 L 669.4 468.0 Z" fill="#111111"/><path d="M355.0 410.0 L414.9 421.8 L474.9 433.1 L535.2 442.8 L594.7 456.9 L655.1 466.1 L715.0 478.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 715.0 478.0 L 691.7 483.0 L 695.1 464.8 Z" fill="#111111"/><path d="M565.0 410.0 L594.6 422.2 L625.1 431.6 L654.6 444.2 L685.3 453.3 L714.7 465.8 L745.0 476.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 745.0 476.0 L 721.2 477.1 L 727.5 459.8 Z" fill="#111111"/><text x="70" y="620" font-size="30" font-weight="700" fill="#111111">共享一次掷骰：</text><path d="M 134.0 680.8 L 186.0 678.4 Q 200.0 680.0 200.0 694.0 L 201.0 746.0 Q 200.0 760.0 186.0 760.0 L 134.0 759.1 Q 120.0 760.0 120.0 746.0 L 118.2 694.0 Q 120.0 680.0 134.0 680.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="160" cy="720" r="8" fill="#111111"/><circle cx="240" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><circle cx="260" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><path d="M 314.0 680.6 L 366.0 681.0 Q 380.0 680.0 380.0 694.0 L 381.8 746.0 Q 380.0 760.0 366.0 760.0 L 314.0 759.7 Q 300.0 760.0 300.0 746.0 L 300.3 694.0 Q 300.0 680.0 314.0 680.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="324" cy="704" r="8" fill="#111111"/><circle cx="356" cy="736" r="8" fill="#111111"/><circle cx="420" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><circle cx="440" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><path d="M 494.0 680.7 L 546.0 678.3 Q 560.0 680.0 560.0 694.0 L 560.0 746.0 Q 560.0 760.0 546.0 760.0 L 494.0 758.8 Q 480.0 760.0 480.0 746.0 L 480.2 694.0 Q 480.0 680.0 494.0 680.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="502" cy="702" r="8" fill="#111111"/><circle cx="520" cy="720" r="8" fill="#111111"/><circle cx="538" cy="738" r="8" fill="#111111"/><circle cx="600" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><circle cx="620" cy="720" r="14" fill="none" stroke="#111111" stroke-width="6"/><path d="M 674.0 679.4 L 726.0 678.7 Q 740.0 680.0 740.0 694.0 L 738.2 746.0 Q 740.0 760.0 726.0 760.0 L 674.0 760.2 Q 660.0 760.0 660.0 746.0 L 661.1 694.0 Q 660.0 680.0 674.0 680.0 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="684" cy="704" r="8" fill="#111111"/><circle cx="716" cy="704" r="8" fill="#111111"/><circle cx="700" cy="720" r="8" fill="#111111"/><circle cx="684" cy="736" r="8" fill="#111111"/><circle cx="716" cy="736" r="8" fill="#111111"/><path d="M274.0 524.0 L332.3 583.0 L391.1 641.5 L450.6 699.4 L509.2 758.2 L567.4 817.2 L626.0 876.0" fill="none" stroke="#B4233A" stroke-width="14"/><path d="M626.0 524.0 L568.2 583.5 L508.5 641.2 L450.6 700.6 L392.0 759.3 L333.6 818.3 L274.0 876.0" fill="none" stroke="#B4233A" stroke-width="14"/><text x="450" y="920" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">一次掷骰，四个骰子——有偏</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1280" role="img" aria-labelledby="title desc">
+<title id="title">四个骰子，四次掷骰</title>
+<desc id="desc">四个骰子各在自己的盒子里独立滚动，三个盒子的箭头指向第四个盒子的基线；链在一起共享一次掷骰的四个骰子被打上红叉。</desc>
+<rect width="1200" height="1280" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="79.1" y="290.8" width="227.6" height="242.5" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="138.1" y="346" width="108.5" height="109.1" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="193.3" cy="400" rx="10.7" ry="10.7" fill="#111111"/>
+<rect x="357.6" y="292.8" width="231.3" height="240.5" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="418" y="346.7" width="108.7" height="106.7" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="452" cy="378.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="494.7" cy="421.3" rx="10.7" ry="10.7" fill="#111111"/>
+<rect x="640" y="291.7" width="227.3" height="241.6" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="697.3" y="346.7" width="109.6" height="108" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="729.3" cy="376" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="753.3" cy="400" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="777.3" cy="424" rx="10.7" ry="10.7" fill="#111111"/>
+<rect x="920" y="293.3" width="226.7" height="241.3" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<rect x="980" y="344.7" width="108.4" height="111.3" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="1012" cy="378.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="1054.7" cy="378.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="1033.3" cy="400" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="1012" cy="421.3" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="1054.7" cy="421.3" rx="10.7" ry="10.7" fill="#111111"/>
+<rect x="918.3" y="624.7" width="228.4" height="70.9" fill="#DDF5F1" rx="18" stroke="#087C78" stroke-width="7"/>
+<path d="M 193.3 546.7 L 920 640" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 920 640 L 889.3 648.5 L 892.5 624 Z" fill="#111111"/>
+<path d="M 473.3 546.7 L 953.3 637.3" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 953.3 637.3 L 922.3 644 L 926.8 619.7 Z" fill="#111111"/>
+<path d="M 753.3 546.7 L 993.3 634.7" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 993.3 634.7 L 961.6 636.1 L 970 613.1 Z" fill="#111111"/>
+<rect x="157.6" y="904.5" width="110.4" height="108.8" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="213.3" cy="960" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="320" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<ellipse cx="346.7" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<rect x="400" y="906.7" width="109.1" height="106.7" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="432" cy="938.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="474.7" cy="981.3" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="560" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<ellipse cx="586.7" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<rect x="640" y="904.4" width="106.7" height="108.9" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="669.3" cy="936" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="693.3" cy="960" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="717.3" cy="984" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="800" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<ellipse cx="826.7" cy="960" rx="18.7" ry="18.7" fill="none" stroke="#111111" stroke-width="6"/>
+<rect x="880" y="904.9" width="106.7" height="108.7" fill="none" rx="18" stroke="#111111" stroke-width="8"/>
+<ellipse cx="912" cy="938.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="954.7" cy="938.7" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="933.3" cy="960" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="912" cy="981.3" rx="10.7" ry="10.7" fill="#111111"/>
+<ellipse cx="954.7" cy="981.3" rx="10.7" ry="10.7" fill="#111111"/>
+<path d="M 365.3 698.7 L 834.7 1168" fill="none" stroke="#B4233A" stroke-width="14"/>
+<path d="M 834.7 698.7 L 365.3 1168" fill="none" stroke="#B4233A" stroke-width="14"/>
+<text x="70" y="109.3" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">四个骰子，四次掷骰。</text>
+<text x="70" y="176" font-size="29" fill="#111111" font-weight="400">每个基线都由另外三个盒子算出。</text>
+<text x="193.3" y="517.3" font-size="26" fill="#111111" font-weight="400" text-anchor="middle">第 1 次</text>
+<text x="473.3" y="517.3" font-size="26" fill="#111111" font-weight="400" text-anchor="middle">第 2 次</text>
+<text x="753.3" y="517.3" font-size="26" fill="#111111" font-weight="400" text-anchor="middle">第 3 次</text>
+<text x="1033.3" y="517.3" font-size="26" fill="#111111" font-weight="400" text-anchor="middle">第 4 次</text>
+<text x="1033.3" y="673.3" font-size="26" fill="#087C78" font-weight="700" text-anchor="middle">基线</text>
+<text x="70" y="826.7" font-size="30" fill="#111111" font-weight="700">共享一次掷骰：</text>
+<text x="600" y="1226.7" font-size="30" fill="#B4233A" font-weight="700" text-anchor="middle">一次掷骰，四个骰子——有偏</text>
+</g>
+</svg>
