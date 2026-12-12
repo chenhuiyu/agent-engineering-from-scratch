@@ -413,5 +413,10 @@
     "65-overlap-merge",
     "65-packing",
     "65-rescan"
+  ],
+  "67-information-theory": [
+    "67-info-bars",
+    "67-info-log-tangent",
+    "67-info-entropy-hill"
   ]
 }

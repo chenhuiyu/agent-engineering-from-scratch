@@ -40,7 +40,8 @@ One more distinction, because it prevents a common confusion later: **entropy is
 
 Let us compute everything by hand for one pair of distributions. Take $p = [0.5, 0.5]$ and $q = [0.9, 0.1]$. Here $p$ is the true distribution — a fair coin — and $q$ is the model's distribution, which is confident that the first outcome will happen. Work each quantity slowly, because every later section refers back to these numbers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw two bar charts side by side: the first has two equal bars at 0.5 and 0.5, the second has one tall bar at 0.9 and one short bar at 0.1; a green arrow points from the tall bar to the small true probability it missed.]
+![Two bar charts: p splits 0.5 and 0.5, q splits 0.9 and 0.1](../../docs/diagrams/textbook/67-info-bars.svg)
+**Figure 67.1.** p is the fair truth, 0.5 and 0.5; q is confident, 0.9 and 0.1. The arrow marks the gap: where the truth says 0.5, q says 0.9.
 
 **Entropy of $p$.** $H(p) = -(0.5 \log 0.5 + 0.5 \log 0.5) = -\log 0.5 = \log 2 \approx 0.6931$ nats. In bits, that is exactly $1$ bit: a fair coin carries one bit of uncertainty. This is the same $\log 2$ from Lesson 66, and it is no coincidence. The loss of a uniform model over two items is the entropy of the uniform distribution over two items.
 
@@ -143,7 +144,8 @@ So far we have used the fact that KL divergence is at least $0$. Now let us prov
 
 The proof rests on one inequality about the logarithm: for every positive $x$, $\log x \leq x - 1$, where $\log$ is the natural logarithm and $x$ is any positive number. Equality holds only at $x = 1$. The logarithm sits below its tangent line at $x = 1$, touching it only there. You can verify it numerically: at $x = 0.5$, $\log 0.5 \approx -0.6931$ and $0.5 - 1 = -0.5$, and $-0.6931 \leq -0.5$. At $x = 2$, $\log 2 \approx 0.6931$ and $2 - 1 = 1$, and $0.6931 \leq 1$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw the curve of log x rising and flattening, with a straight green tangent line touching it at x equals 1; shade the gap between the curve and the line and label it the slack that makes KL non-negative.]
+![The log x curve below its tangent x minus 1, with the gap shaded](../../docs/diagrams/textbook/67-info-log-tangent.svg)
+**Figure 67.2.** log x sits below its tangent x − 1, touching only at x = 1. The shaded slack between them is exactly the gap that makes KL divergence non-negative.
 
 Now write the KL divergence with a minus sign in front, so the inequality can be applied:
 
@@ -184,7 +186,8 @@ The entropy curve for two outcomes has a shape worth memorizing. At $p = [1, 0]$
 
 The KL divergence has its own geometry, and it is asymmetric in a way the table in Section 3 already showed. Fix $p = [0.5, 0.5]$ and move $q$ toward certainty: $q = [0.9, 0.1]$ gives $D_{\text{KL}}(p \| q) \approx 0.5108$, and $q = [0.99, 0.01]$ gives $D_{\text{KL}}(p \| q) \approx 1.6145$. The price grows fast as $q$ becomes confident about the wrong thing, because the term $0.5 \log \frac{0.5}{0.01}$ grows like $-\log q_i$ as $q_i$ approaches $0$. In the reverse direction, $D_{\text{KL}}(q \| p)$ grows much more slowly: $q = [0.99, 0.01]$ against $p = [0.5, 0.5]$ gives only about $0.6371$ nats. The forward KL punishes a model that assigns tiny probability to a real event; the reverse KL punishes it far less. That asymmetry is the reason the training direction matters, and Section 10 works through what each direction optimizes.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw a hill-shaped entropy curve peaking at 0.5, with a thermometer on the side: cold at the bottom near zero entropy, hot at the top near the peak; mark the four temperatures from the table as dots climbing the hill.]
+![Entropy hill peaking at 0.5 with a thermometer and four temperature dots](../../docs/diagrams/textbook/67-info-entropy-hill.svg)
+**Figure 67.3.** Entropy peaks at p = 0.5 (log 2 ≈ 0.693 nats) and falls to 0 at certainty. The four temperatures climb the hill: T = 0.5 near the cold bottom, T = 10 near the hot peak.
 
 Three quantities from this section are worth carrying into every training run. The entropy of the model's distribution says how uncertain it is. The KL divergence from the data distribution says how wrong it is. And the temperature says how much of the uncertainty is a choice rather than a property of the data. A model with low entropy can be right or wrong; a model with high KL is wrong whatever its entropy. Measure both, and do not let one stand in for the other.
 

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>67-info-bars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 67-info-bars: the confident model q misses the true 0.5.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('67-info-bars:' + locale);
+  const b = [];
+  const W = 900, H = 710;
+  const zh = locale === 'zh-CN';
+  const base = 560; // baseline y
+  function bar(x0, w, top, fill, stroke) {
+    return D.path(D.wrect(R, x0, top, w, base - top, 10, 2.0), { fill, stroke, sw: 7 });
+  }
+  // Panel titles.
+  if (zh) {
+    b.push(D.T(240, 80, 'p —— 真实分布', 30, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(660, 80, 'q —— 模型分布', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(240, 80, 'p — the truth', 30, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(D.T(660, 80, 'q — the model', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  // Left panel: two equal bars at 0.5 (height 250).
+  b.push(bar(140, 90, 310, '#FFFFFF', D.INK));
+  b.push(bar(280, 90, 310, '#FFFFFF', D.INK));
+  b.push(D.T(185, 290, '0.5', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(325, 290, '0.5', 28, { weight: 700, anchor: 'middle' }));
+  // Right panel: tall bar 0.9 (height 450), short bar 0.1 (height 50).
+  b.push(bar(560, 90, 110, '#E1F4E6', D.SUCCESS));
+  b.push(bar(700, 90, 510, '#FFFFFF', D.INK));
+  b.push(D.T(605, 155, '0.9', 28, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.T(745, 495, '0.1', 28, { weight: 700, anchor: 'middle' }));
+  // Baselines.
+  b.push(D.path(D.wline(R, 100, base, 410, base, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 520, base, 830, base, 2.0), { stroke: D.INK, sw: 6 }));
+  // Dashed true-0.5 level across the right panel.
+  b.push(`<path d="M 520 310 L 830 310" fill="none" stroke="${D.SUCCESS}" stroke-width="5" stroke-dasharray="12 10"/>`);
+  b.push(D.T(830, 285, zh ? '真实 0.5' : 'true 0.5', 26, { weight: 700, fill: D.SUCCESS, anchor: 'end' }));
+  // Green arrow from the tall bar down to the true 0.5 it missed.
+  b.push(D.arrow(R, 640, 150, 700, 285, { color: D.SUCCESS, sw: 8, head: 28 }));
+  if (zh) {
+    b.push(D.T(450, 680, '真实概率为 0.5 的地方，q 却押了 0.9。', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 680, 'Where the truth is 0.5, q bets 0.9.', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '自信的模型错过了真实的 0.5' : 'The confident model misses the true 0.5';
+  const desc = zh
+    ? '两个柱状图：p 的两根柱子一样高，都是 0.5；q 一根高柱 0.9、一根矮柱 0.1；绿色箭头从高柱指向它错过的真实概率 0.5。'
+    : 'Two bar charts: p has two equal bars at 0.5; q has a tall bar at 0.9 and a short bar at 0.1; a green arrow points from the tall bar to the true 0.5 it missed.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

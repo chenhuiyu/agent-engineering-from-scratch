@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>67-info-entropy-hill — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 67-info-entropy-hill: entropy peaks at p = 0.5; four temperatures climb the hill.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('67-info-entropy-hill:' + locale);
+  const b = [];
+  const W = 900, H = 830;
+  const zh = locale === 'zh-CN';
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  // Mapping: p in [0,1] -> px 90..710; H in [0, 0.693] -> py 660..200.
+  const X = (p) => 90 + p * 620;
+  const Y = (h) => 660 - (h / 0.6931) * 460;
+  const ent = (p) => -p * Math.log(p) - (1 - p) * Math.log(1 - p);
+  b.push(D.axes(R, 90, 660, 720, 190, {
+    xticks: [{ x: X(0), label: '0' }, { x: X(0.5), label: '0.5' }, { x: X(1), label: '1' }],
+    yticks: [{ y: Y(0), label: '0' }, { y: Y(0.6931), label: '0.693' }],
+  }));
+  b.push(D.T(732, 668, 'p', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(75, 180, 'H', 26, { weight: 700, anchor: 'middle' }));
+  // Entropy curve (exact).
+  const pts = [];
+  for (let i = 1; i <= 99; i++) {
+    const p = i / 100;
+    pts.push([X(p), Y(ent(p))]);
+  }
+  b.push(D.curveLine(pts, { color: D.INK, sw: 7 }));
+  b.push(D.T(400, 350, zh ? '峰顶：log 2 ≈ 0.693' : 'peak: log 2 ≈ 0.693', 26, { weight: 700, anchor: 'middle' }));
+  // Four temperatures from the table, as dots climbing the hill.
+  const temps = [
+    { t: '0.5', p: 0.982, h: 0.0901, lx: 707, ly: 606, anchor: 'start' },
+    { t: '1', p: 0.881, h: 0.3653, lx: 644, ly: 423, anchor: 'start' },
+    { t: '2', p: 0.731, h: 0.5822, lx: 551, ly: 279, anchor: 'start' },
+    { t: '10', p: 0.55, h: 0.6882, lx: 416, ly: 188, anchor: 'end' },
+  ];
+  for (const d of temps) {
+    b.push(`<circle cx="${fmt(X(d.p))}" cy="${fmt(Y(d.h))}" r="11" fill="${D.SUCCESS}"/>`);
+    b.push(D.T(d.lx, d.ly, 'T = ' + d.t, 26, { weight: 700, fill: D.SUCCESS, anchor: d.anchor }));
+  }
+  // Thermometer on the side: cold at the bottom, hot at the top.
+  b.push(D.path(D.wrect(R, 806, 230, 36, 380, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 812, 280, 24, 324, 10, 1.5), { fill: D.SUCCESS, stroke: null }));
+  b.push(D.path(D.wcircle(R, 824, 630, 32, 2.0), { fill: D.SUCCESS, stroke: D.INK, sw: 7 }));
+  b.push(D.T(824, 205, zh ? '热' : 'hot', 26, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  b.push(D.T(824, 700, zh ? '冷' : 'cold', 26, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(450, 800, '温度就是熵的旋钮。', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 800, 'Temperature is an entropy knob.', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '熵山丘与温度计' : 'The entropy hill and the thermometer';
+  const desc = zh
+    ? '山丘形的熵曲线在 p = 0.5 处达到峰顶；旁边一支温度计，底部冷、熵接近零，顶部热、熵接近峰顶；表里的四个温度标成爬山的点。'
+    : 'A hill-shaped entropy curve peaking at p = 0.5, with a thermometer beside it: cold at the bottom near zero entropy, hot at the top near the peak; the four temperatures from the table are dots climbing the hill.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

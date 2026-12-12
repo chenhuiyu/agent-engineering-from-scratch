@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>67-info-log-tangent — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 67-info-log-tangent: log x sits below its tangent x - 1; the slack is why KL >= 0.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('67-info-log-tangent:' + locale);
+  const b = [];
+  const W = 900, H = 870;
+  const zh = locale === 'zh-CN';
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  // Mapping: x in [0.2, 3] -> px 120..840; value v -> py 540 - 190*v.
+  const X = (x) => 120 + ((x - 0.2) / 2.8) * 720;
+  const Y = (v) => 540 - 190 * v;
+  // Axes: x-axis at v=0, y-axis at x=0.2.
+  b.push(D.axes(R, 120, 540, 860, 140, {
+    xticks: [{ x: X(1), label: '1' }, { x: X(2), label: '2' }, { x: X(3), label: '3' }],
+    yticks: [{ y: Y(0), label: '0' }, { y: Y(1), label: '1' }],
+  }));
+  b.push(D.T(880, 548, 'x', 26, { weight: 700, anchor: 'middle' }));
+  // Curve points (exact) and tangent points.
+  const curve = [];
+  for (let i = 0; i <= 40; i++) {
+    const x = 0.2 + (2.8 * i) / 40;
+    curve.push([X(x), Y(Math.log(x))]);
+  }
+  const tangent = [[X(0.2), Y(-0.8)], [X(3), Y(2)]];
+  // Shade the gap between curve and tangent.
+  const shade = 'M' + curve.map(([x, y]) => `${fmt(x)} ${fmt(y)}`).join(' L') +
+    ' L' + fmt(tangent[1][0]) + ' ' + fmt(tangent[1][1]) +
+    ' L' + fmt(tangent[0][0]) + ' ' + fmt(tangent[0][1]) + ' Z';
+  b.push(D.path(shade, { fill: '#E1F4E6', stroke: null }));
+  // Tangent line (green), then curve (black) on top.
+  b.push(D.curveLine(tangent, { color: D.SUCCESS, sw: 7 }));
+  b.push(D.curveLine(curve, { color: D.INK, sw: 7 }));
+  // Touch point at x = 1.
+  b.push(`<circle cx="${fmt(X(1))}" cy="${fmt(Y(0))}" r="10" fill="${D.SUCCESS}"/>`);
+  b.push(D.T(X(1), 606, 'x = 1', 26, { weight: 700, anchor: 'middle', fill: D.SUCCESS }));
+  // Labels.
+  b.push(D.T(700, 320, 'log x', 30, { weight: 700, fatten: true }));
+  b.push(D.T(660, 205, 'x - 1', 30, { weight: 700, fill: D.SUCCESS, fatten: true }));
+  b.push(D.arrow(R, 430, 745, 160, 730, { color: D.SUCCESS, sw: 7, head: 24 }));
+  if (zh) {
+    b.push(D.T(450, 790, '正是这点空隙让 KL 不为负', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 790, 'the slack that makes KL >= 0', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? 'log x 在切线之下，空隙让 KL 不为负' : 'log x below its tangent; the slack keeps KL non-negative';
+  const desc = zh
+    ? 'log x 曲线上升变平，绿色直线 x - 1 在 x = 1 处与它相切；两者之间的阴影空隙正是让 KL 不为负的余量。'
+    : 'The log x curve rises and flattens; the green tangent x - 1 touches it at x = 1; the shaded gap between them is the slack that makes KL non-negative.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
