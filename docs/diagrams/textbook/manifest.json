@@ -418,5 +418,10 @@
     "67-info-bars",
     "67-info-log-tangent",
     "67-info-entropy-hill"
+  ],
+  "70-value-iteration": [
+    "70-self-loop",
+    "70-contraction",
+    "70-discount-tail"
   ]
 }

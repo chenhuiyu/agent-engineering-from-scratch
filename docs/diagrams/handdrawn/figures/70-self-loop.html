@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>70-self-loop — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 70-self-loop: one round state, an arrow looping back to itself with
+// a coin marked 1 on the loop, and value cards climbing 0, 1, 1.5, 1.75 -> 2.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('70-self-loop:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 820;
+  if (zh) {
+    b.push(D.T(70, 130, '一个状态，无限循环。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'One state, looping forever.', 44, { weight: 700, fatten: true }));
+  }
+  // The state: one big circle.
+  b.push(D.path(D.wcircle(R, 450, 330, 140, 3.0), { stroke: D.INK, sw: 10 }));
+  b.push(D.T(450, 348, zh ? '状态' : 'state', 40, { weight: 700, anchor: 'middle' }));
+  // The loop: a curved arrow from the top of the circle, out to the right,
+  // and back into the circle's right side.
+  b.push(D.path('M 455 192 C 570 110, 705 150, 700 260 C 698 315, 650 335, 602 332', { stroke: D.INK, sw: 8 }));
+  b.push(`<path d="M 598 333 L 632 316 L 628 348 Z" fill="${D.INK}"/>`);
+  // The coin marked 1, sitting on the loop.
+  b.push(D.path(D.wcircle(R, 665, 185, 38, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(665, 200, '1', 44, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Value cards climbing toward 2.
+  const vals = ['0', '1', '1.5', '1.75'];
+  for (let i = 0; i < 4; i++) {
+    const x = 130 + i * 160;
+    const y = 620 - i * 28;
+    b.push(D.path(D.wrect(R, x, y, 120, 64, 12, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + 60, y + 45, vals[i], 33, { weight: 700, anchor: 'middle' }));
+  }
+  // Dashed arrow from the last card toward 2.
+  b.push(`<path d="${D.wline(R, 740, 560, 800, 532, 1.5)}" fill="none" stroke="${D.BUDGET}" stroke-width="6" stroke-dasharray="10 8"/>`);
+  b.push(D.T(852, 560, '2', 60, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(70, 760, '每扫一遍，就离 2 更近一点。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Each sweep climbs closer to 2.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个状态自己绕回自己，价值爬向 2' : 'One state looping on itself, values climbing toward 2';
+  const desc = zh
+    ? '一个圆形状态，一支箭头绕回自身，环上是一枚标着 1 的硬币，下方价值卡片从 0、1、1.5、1.75 爬向 2。'
+    : 'One round state with an arrow looping back to itself, a coin marked 1 on the loop, and value cards climbing 0, 1, 1.5, 1.75 toward 2.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

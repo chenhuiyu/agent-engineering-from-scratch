@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>70-discount-tail — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 70-discount-tail: a long bar of one hundred coins shrinking step by
+// step into a short bar, and the big fraction 1 / (1 - γ).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('70-discount-tail:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 130, '一百枚硬币，被 γ 吃掉尾巴。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'A hundred coins, eaten by γ.', 44, { weight: 700, fatten: true }));
+  }
+  // A row of coins standing for one hundred.
+  b.push(D.T(450, 190, zh ? '100 枚硬币' : '100 coins', 30, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 18; i++) {
+    const cx = 130 + i * 38;
+    b.push(`<circle cx="${cx}" cy="250" r="22" fill="#FFFFFF" stroke="${D.INK}" stroke-width="6"/>`);
+    b.push(D.T(cx, 259, '1', 22, { weight: 700, anchor: 'middle' }));
+  }
+  // The discount factor eats the tail: bars shrinking step by step.
+  b.push(D.T(850, 315, zh ? 'γ 吃掉尾巴' : 'γ eats the tail', 24, { anchor: 'end' }));
+  const bars = [
+    [130, 340, 560],
+    [130, 430, 370],
+    [130, 520, 230],
+  ];
+  for (const [x, y, w] of bars) {
+    b.push(D.path(D.wrect(R, x, y, w, 54, 12, 2.0), { stroke: D.INK, sw: 8 }));
+    for (let cx = x + 34; cx < x + w - 10; cx += 34) {
+      b.push(D.path(D.wline(R, cx, y + 10, cx, y + 44, 1.0), { stroke: D.INK, sw: 4 }));
+    }
+  }
+  // The big fraction: 1 / (1 - γ).
+  b.push(D.T(450, 668, '1', 60, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  b.push(D.path(D.wline(R, 360, 692, 540, 692, 2.0), { stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(450, 758, '(1 - γ)', 54, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(70, 836, '尾巴无限长，总和却有限。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 836, 'Infinite tail, finite sum.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一百枚硬币缩成一小截，值 1 除以 1 减 γ' : 'One hundred coins shrinking to 1 / (1 - γ)';
+  const desc = zh
+    ? '一条由一百枚硬币排成的长条一步一步缩成一小截，折扣因子吃掉了尾巴，总和是 1 除以 1 减 γ。'
+    : 'A long bar of one hundred coins shrinks step by step into a short bar, the discount factor eating the tail, worth 1 / (1 - γ).';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>70-contraction — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 70-contraction: two wobbly value hills, one above the other, with a
+// big arrow labelled with the discount factor squeezing the gap narrower,
+// and a flag at the fixed point where the hills meet.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('70-contraction:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 820;
+  if (zh) {
+    b.push(D.T(70, 130, '差距乘上 γ，越缩越小。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'The gap shrinks by γ.', 44, { weight: 700, fatten: true }));
+  }
+  // Upper hill: V now.
+  b.push(D.curveLine([[120, 400], [250, 330], [380, 270], [500, 300], [620, 360], [780, 430]], { color: D.INK, sw: 8 }));
+  b.push(D.T(300, 240, zh ? '现在的 V' : 'V now', 30, { weight: 700, anchor: 'middle' }));
+  // Lower hill: V next.
+  b.push(D.curveLine([[120, 580], [260, 640], [400, 670], [520, 630], [640, 540], [780, 430]], { color: D.INK, sw: 8 }));
+  b.push(D.T(380, 716, zh ? '下一轮的 V' : 'V next', 30, { weight: 700, anchor: 'middle' }));
+  // Big arrow in the gap, labelled with the discount factor.
+  b.push(D.arrow(R, 300, 480, 560, 480, { color: D.STATE, sw: 9, head: 30 }));
+  b.push(D.T(430, 448, '× γ', 36, { weight: 700, fill: D.STATE, anchor: 'middle', fatten: true }));
+  b.push(D.T(430, 528, zh ? '每扫一遍' : 'each sweep', 27, { fill: D.MUTED, anchor: 'middle' }));
+  // Flag at the fixed point where the hills meet.
+  b.push(D.path(D.wline(R, 780, 430, 780, 340, 1.5), { stroke: D.STATE, sw: 7 }));
+  b.push(`<path d="M 780 340 L 780 382 L 822 361 Z" fill="${D.STATE}"/>`);
+  b.push(D.T(768, 318, zh ? '不动点' : 'fixed point', 27, { weight: 700, fill: D.STATE, anchor: 'end' }));
+  if (zh) {
+    b.push(D.T(70, 800, '每扫一遍压一压，在不动点相会。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Squeeze every sweep, meet at the fixed point.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两座价值山丘被折扣因子越压越窄' : 'Two value hills squeezed narrower by the discount factor';
+  const desc = zh
+    ? '上下两座起伏的价值山丘，一支标着折扣因子的大箭头把中间的差距越压越窄，山丘相会处插着一面不动点小旗。'
+    : 'Two wobbly value hills, one above the other, with a big arrow labelled with the discount factor squeezing the gap narrower, and a flag at the fixed point where they meet.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

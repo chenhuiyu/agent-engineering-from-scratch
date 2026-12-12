@@ -40,7 +40,9 @@ One more distinction, because it prevents a common confusion later: the **value*
 
 Let us compute value iteration by hand for the smallest interesting MDP: one state that loops back to itself, earning a reward of $1$ every step. Call the state $s$. There is one action, and it always stays in $s$ with reward $1$. Start all values at zero and sweep.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a single round state as a big circle with an arrow looping back to itself, a coin marked 1 on the loop, and a stack of value cards underneath reading 0, 1, 1.5, 1.75 climbing toward 2.]
+![One state looping on itself with reward 1, values climbing toward 2](../../docs/diagrams/textbook/70-self-loop.svg)
+
+**Figure 70.1.** One state looping on itself with reward 1: the values climb 0, 1, 1.5, 1.75 toward 2.
 
 **Case 1 — discount $\gamma = 0.5$.** The Bellman equation is $V = 1 + 0.5 V$, where $V$ is the value of $s$, $1$ is the reward each step, and $0.5$ is the discount factor. Solving gives $V = 2$: the true value is $2$. The iterates from zero are $V_0 = 0$, $V_1 = 1$, $V_2 = 1.5$, $V_3 = 1.75$. Each sweep closes half the remaining gap, because the error after $k$ sweeps is $2 \times 0.5^k$. After 10 sweeps the code returns $1.998046875$, which is $2 - 2 \times 0.5^{10}$, an error of $0.001953125$. After 40 sweeps it returns $1.999999999998181$, an error of about $2 \times 10^{-12}$.
 
@@ -133,7 +135,9 @@ So far we have watched value iteration converge on examples. Now let us prove it
 
 Define the Bellman operator $T$ by $T(V)(s) = \max_a \sum_{s'} P(s'|s, a)[r + \gamma V(s')]$. Here $T$ is the operator that maps one value function to the next, $V$ is a value function, $s$ is a state, $a$ is an action, $s'$ is a next state, $P(s'|s, a)$ is the transition probability, $r$ is the reward, and $\gamma$ is the discount factor. One sweep of value iteration is one application of $T$: $V_{k+1} = T(V_k)$, where $V_k$ is the value function after $k$ sweeps.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw two value landscapes as wobbly hills, one above the other, with a big arrow labelled with the discount factor squeezing the gap between them narrower, and a small flag at the fixed point where the hills meet.]
+![Two value hills squeezed narrower by the discount factor toward the fixed point](../../docs/diagrams/textbook/70-contraction.svg)
+
+**Figure 70.2.** Each sweep multiplies the gap between value landscapes by the discount factor γ, squeezing them toward the fixed point.
 
 **The contraction.** Take two value functions $V$ and $W$. For any state $s$, the difference $T(V)(s) - T(W)(s)$ is a difference of two maxima, and a difference of maxima is at most the maximum of the differences: $|\max_a f(a) - \max_a g(a)| \leq \max_a |f(a) - g(a)|$. Here $f$ and $g$ are the action values under $V$ and $W$. Each action value is an expectation over next states, so its difference is at most $\gamma$ times the largest difference between $V$ and $W$ anywhere. The result is the contraction inequality $\|T(V) - T(W)\|_\infty \leq \gamma \|V - W\|_\infty$, where $\|\cdot\|_\infty$ is the largest absolute difference over all states. One sweep shrinks the distance between any two value functions by a factor of $\gamma$.
 
@@ -165,7 +169,9 @@ The iterates have a closed form too. After $k$ sweeps from zero, the value is th
 
 Now generalize one step. For any finite MDP with rewards bounded by $R_{\max}$ in absolute value, the largest possible value is $R_{\max} / (1 - \gamma)$, where $R_{\max}$ is the largest absolute reward and $\gamma$ is the discount factor. That bound is the reason the error bound in Section 6 is finite: starting from zero, the initial error is at most $R_{\max} / (1 - \gamma)$, and every sweep multiplies it by $\gamma$. With $R_{\max} = 1$ and $\gamma = 0.99$, the values can reach $100$ while the per-sweep shrinkage is only $1$ percent — which is why Section 9 counts 917 sweeps. The same $1 / (1 - \gamma)$ factor appears in the value scale, in the error bound, and in the residual bound. It is the most important number in the chapter after $\gamma$ itself.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one deep red accent and big bold labels. Draw a long bar of one hundred coins shrinking step by step into a short bar, labelled with the discount factor eating the tail, and a big division sign showing one divided by one minus the discount factor.]
+![One hundred coins shrinking to a short bar worth 1/(1 − γ)](../../docs/diagrams/textbook/70-discount-tail.svg)
+
+**Figure 70.3.** A hundred coins of future reward shrink under discounting to a short bar worth 1/(1 − γ).
 
 ## 9. The cost of sweeping
 
