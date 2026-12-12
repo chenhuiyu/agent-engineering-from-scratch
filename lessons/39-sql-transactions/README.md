@@ -1,160 +1,62 @@
+<!-- landing-page -->
 # SQL transactions and atomic state changes
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../01-python-data/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../38-backpressure/) · [Course home](../../README.md) · [Next lesson](../40-deterministic-replay/)
 
-**L0 · 90–150 minutes · standard-library Python**
+**Level:** L0 · **Suggested time:** 90–150 minutes · **Prerequisites:** Lesson 01, especially Python data types and function calls
 
-## 1. Why this matters and how it works
+## Read the full chapter
 
-A transaction groups changes into a single commit or rollback. In an agent, recording a decision and debiting a budget must not leave a partially updated state. Atomicity is distinct from isolation: concurrent readers/writers require a database-specific concurrency strategy. SQLite serializes writers; it is not a distributed transaction manager. A conditional UPDATE protects a nonnegative balance, while a unique operation ID prevents repeated debits. The operation ID must be bound to the original amount to reject conflicting retries.
+Start here: **[Textbook: SQL transactions — one commit or no change at all](TEXTBOOK.md)** — the complete book-style chapter. It starts from a budget wallet that can half-charge a user, defines the five ideas the chapter rests on (transaction, atomicity, isolation, idempotency key, conditional update), builds one guarded debit line by line, measures the lost update it prevents, proves the accounting invariant it preserves, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-Figure: BEGIN IMMEDIATE, a balance read, a conditional UPDATE and a single commit or rollback — no partial state.
+After this lesson you will be able to write a debit that cannot half-happen, explain why a read-then-write is a race, and say exactly what a transaction does and does not guarantee — see Done when below.
+
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the advanced assignment in the deep dive — the mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does.
 
 ![debit() in one transaction: commit or rollback](../../docs/diagrams/mermaid/39-sql-transactions-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+*Figure: BEGIN IMMEDIATE, a balance read, a conditional UPDATE and a single commit or rollback — no partial state.*
 
-```
-graph TD
-    A["debit(db, op, amount)"] --> B["BEGIN IMMEDIATE"]
-    B --> C["Read balance"]
-    C --> D["Balance >= amount?"]
-    D -->|no| E["ROLLBACK, return False"]
-    D -->|yes| F["Conditional UPDATE, record op id"]
-    F --> G["COMMIT, return True"]
-    E --> H["No partial state"]
-    G --> H
-```
-</details>
+## Chapter map
 
-## 2. Worked example
+1. A question that needs a transaction
+2. Five words that do all the work
+3. One complete run, step by step
+4. Building the debit
+5. Everything that can go wrong
+6. The hard question: why can't you just read, then write?
+7. From code to a state machine
+8. The mathematics of the invariant
+9. The cost of doing it safely
+10. Three ways to move money
+11. Five misunderstandings
+12. Worked exercises with full solutions
+13. Summary and next step
 
-With balance 10, debit 7 with ID a succeeds; replaying a with 7 returns the previous success, a with 8 is a conflict, and b with 4 fails without recording b. BEGIN IMMEDIATE acquires the write reservation before reading.
+## Hands-on lab
 
-Figure: replaying op a with 7 returns the previous success, a with 8 conflicts, and b with 4 fails without recording b.
-
-![Worked example: replay, conflict, insufficient balance](../../docs/diagrams/mermaid/39-sql-transactions-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Balance 10"] --> B["debit(a, 7): success, balance 3"]
-    B --> C["Replay debit(a, 7): previous success"]
-    C --> D["debit(a, 8): conflict, reject"]
-    D --> E["debit(b, 4): insufficient, False"]
-    E --> F["b is NOT recorded"]
-    F --> G["One transaction: all or nothing"]
-```
-</details>
-
-## 3. Implementation lab
-
-Implement debit(db, op, amount) using one transaction on an idle SQLite connection. Return True for success/replay, False for insufficient balance. Reject nonpositive amounts and conflicting reuse of an ID. Roll back on failure.
-
-Read the [tests](test_lab.py) and implement [exercise.py](exercise.py) before inspecting [solution.py](solution.py).
+Implement `debit(db, op, amount)` in [exercise.py](exercise.py), using one transaction on an idle SQLite connection. Return `True` for success or a replay of the same operation, `False` for insufficient balance. Reject nonpositive amounts and conflicting reuse of an operation ID, and roll back on failure. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first, write down the inputs, outputs, invariants and error paths, and implement the contract without copying the reference solution. Python standard library only.
 
 ```bash
-python scripts/check.py 39-sql-transactions --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 39-sql-transactions
-```
-
-## 4. Failure-driven advanced assignment
-
-Run two independent connections against a temporary database; inject a failure after the UPDATE and prove no partial debit. Compare optimistic concurrency and BEGIN IMMEDIATE, including lock timeouts. External tool actions still require an outbox or reconciliation protocol.
-
-Figure: a crash before COMMIT leaves no partial debit; atomicity is not the same as isolation.
-
-![Crash after UPDATE: rollback proves atomicity](../../docs/diagrams/mermaid/39-sql-transactions-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant C as Connection
-    participant DB as SQLite
-    C->>DB: BEGIN IMMEDIATE
-    C->>DB: UPDATE balance, record op
-    Note over C: crash before COMMIT
-    C->>DB: reconnect, ROLLBACK
-    DB-->>C: no partial debit
-    Note over DB: atomicity holds, isolation needs strategy
-```
-</details>
-
-## 5. Mastery check
-
-Submit the passing tests, at least one original counterexample, an experiment or failure trace, and a short design review explaining assumptions, trade-offs and limitations. Distinguish what the code proves from production guarantees it does not provide.
-
-## 6. Primary reading
-
-- https://docs.python.org/3/library/sqlite3.html
-
-Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Transactions group statements into an atomic unit with isolation and durability properties determined by the database. A read-then-write outside a guarded transaction can lose concurrent updates. A conditional update uses current database state to decide whether to change it; check affected row count. Local transactions do not cover remote effects.
-
-### Predict before revealing the answer
-
-**Question:** Balance10, two concurrent withdrawals7. If each reads10 and writes3, what goes wrong? What condition should update use?
-
-<details><summary>Worked answer</summary>
-
-Both appear successful while only one debit is represented. Use UPDATE ... SET balance=balance−7 WHERE balance>=7 within a transaction and require rowcount1; second sees insufficient balance. Handle busy/serialization conflicts with bounded retries.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def debit(db, op, amount):
-    if type(amount) is not int or amount <= 0 or not op:
-        raise ValueError("invalid debit")
-    db.execute("BEGIN IMMEDIATE")
-    try:
-        old = db.execute("SELECT amount FROM operations WHERE id=?", (op,)).fetchone()
-        if old is not None:
-            if old[0] != amount:
-                raise ValueError("conflicting operation")
-            db.commit()
-            return True
-        cur = db.execute("UPDATE account SET balance=balance-? WHERE id=1 AND balance>=?", (amount, amount))
-        if cur.rowcount != 1:
-            db.rollback()
-            return False
-        db.execute("INSERT INTO operations VALUES (?,?)", (op, amount))
-        db.commit()
-        return True
-    except BaseException:
-        db.rollback()
-        raise
-```
-
-</details>
-
-```bash
-python scripts/check.py 39-sql-transactions
+# Check your implementation against the acceptance tests
 python scripts/check.py 39-sql-transactions --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** run two independent connections against a temporary database, inject a failure after the UPDATE, and prove no partial debit. Compare optimistic concurrency with `BEGIN IMMEDIATE`, including lock timeouts.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Use two connections to a temporary DB and interleave reads/updates, compare naive and conditional/transactional writes. Inject rollback and process interruption, assert balance invariant and operation IDs. State exact isolation semantics and busy handling; keep external service actions outside DB transaction and reconcile.
+- [ ] I can explain what a transaction guarantees and what it does not.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+- **Further reading:** [Python sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html)

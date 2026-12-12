@@ -1,170 +1,62 @@
+<!-- landing-page -->
 # Worker leases and fencing tokens
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../40-deterministic-replay/README.md)
+[中文讲义](README.zh-CN.md) · [Previous lesson](../40-deterministic-replay/) · [Course home](../../README.md) · [Next lesson](../42-authority-boundaries/)
 
-**L4 · 90–150 minutes · standard-library Python**
+**Level:** L4 · **Suggested time:** 90–150 minutes · **Prerequisites:** Lesson 40, especially deterministic replay and event ordering
 
-## 1. Why this matters and how it works
+## Read the full chapter
 
-A worker can pause longer than its lease, then resume after another worker has acquired the task. A lock alone cannot prevent this stale worker from writing to a downstream resource. Each new lease receives a monotonically increasing fencing token; the protected resource rejects writes from a token older than one it has already accepted. The resource must enforce the token atomically with the write. The simulation uses caller-supplied monotonic time, a single coordinator and a sink. It does not implement consensus, and fencing is not a substitute for idempotency.
+Start here: **[Textbook: Fencing tokens — a lease is permission, a token is proof](TEXTBOOK.md)** — the complete book-style chapter. It starts from a worker that sleeps through its own lease expiry and overwrites a newer result, defines the five ideas the chapter rests on (lease, fencing token, monotonic clock, sink, stale write), builds one lease coordinator and one sink line by line, measures the window fencing cannot see, proves the safety property it does provide, and ends with exercises and full solutions. ([中文完整教材](TEXTBOOK.zh-CN.md))
 
-Figure: each lease gets a higher token; the sink accepts only tokens at or above the highest it has seen.
+After this lesson you will be able to stop a stale worker at the resource, explain why the check must live in the sink, and say exactly what fencing does and does not guarantee — see Done when below.
+
+First pass: Sections 1–4, then the lab; second pass: Sections 5–9, then the advanced assignment in the deep dive — the mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does.
 
 ![Lease, token, sink: how fencing stops stale writes](../../docs/diagrams/mermaid/41-fencing-tokens-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+*Figure: each lease gets a higher token; the sink accepts only tokens at or above the highest it has seen.*
 
-```
-graph TD
-    A["Coordinator: Lease.acquire(now, ttl)"] --> B["Monotonic token: 1, 2, 3..."]
-    B --> C["Worker holds lease + token"]
-    C --> D["Sink.write(token, value)"]
-    D --> E["token >= highest accepted?"]
-    E -->|yes| F["Accept, update highest"]
-    E -->|no| G["Reject stale write"]
-    H["Lock alone"] --> I["Cannot stop a paused worker"]
-    I --> G
-```
-</details>
+## Chapter map
 
-## 2. Worked example
+1. A question that needs a fence
+2. Five words that do all the work
+3. One complete run, step by step
+4. Building the lease and the sink
+5. Everything that can go wrong
+6. The hard question: what can fencing not see?
+7. From code to a state machine
+8. The mathematics of the token order
+9. The cost of fencing
+10. Three ways to stop a stale worker
+11. Five misunderstandings
+12. Worked exercises with full solutions
+13. Summary and next step
 
-A acquires token 1 at t=0, expires at t=5. B gets token 2 at t=5 and writes. A resumes and attempts a write with token 1; the sink rejects it. Before B's token reaches the sink, the sink cannot infer expiry by fencing alone.
+## Hands-on lab
 
-Figure: A holds token 1 and pauses past expiry; B writes with token 2, and A's late write with token 1 is rejected.
-
-![Worked example: worker A pauses, worker B takes over](../../docs/diagrams/mermaid/41-fencing-tokens-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant A as Worker A
-    participant B as Worker B
-    participant L as Lease coordinator
-    participant S as Sink
-    A->>L: acquire(t=0, ttl=5)
-    L-->>A: token 1
-    Note over A: A pauses past t=5
-    B->>L: acquire(t=5, ttl=5)
-    L-->>B: token 2
-    B->>S: write(token 2, value)
-    S-->>B: accepted, highest=2
-    A->>S: write(token 1, value)
-    S-->>A: rejected, token 1 is stale
-```
-</details>
-
-## 3. Implementation lab
-
-Implement Lease.acquire(now, ttl) returning increasing integer tokens or None if a lease is active, and Sink.write(token,value) accepting only positive tokens >= highest previously accepted token. Both are single-threaded simulations.
-
-Read the [tests](test_lab.py) and implement [exercise.py](exercise.py) before inspecting [solution.py](solution.py).
+Implement `Lease.acquire(now, ttl)` and `Sink.write(token, value)` in [exercise.py](exercise.py). `acquire` returns increasing integer tokens, or `None` while a lease is active; `write` accepts only positive tokens at or above the highest previously accepted token. Both are single-threaded simulations. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py) first, write down the inputs, outputs, invariants and error paths, and implement the contract without copying the reference solution. Python standard library only.
 
 ```bash
-python scripts/check.py 41-fencing-tokens --exercise
+# From the repository root — run the reference checks
 python scripts/check.py 41-fencing-tokens
-```
-
-## 4. Failure-driven advanced assignment
-
-Create a fault schedule with clock jumps and worker pauses. Replace the coordinator with a transactional counter and make sink updates atomic. Discuss external APIs that cannot check fencing tokens and how to reconcile them.
-
-Figure: until B's token reaches the sink, the sink cannot infer that A expired — fencing is not idempotency.
-
-![What fencing alone cannot tell the sink](../../docs/diagrams/mermaid/41-fencing-tokens-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["B holds token 2"] --> B["B has not written yet"]
-    B --> C["Sink has seen only token 1"]
-    C --> D["Sink cannot infer A expired"]
-    D --> E["Fencing alone cannot order unseen tokens"]
-    E --> F["Needs atomic token check with write"]
-    G["Fencing is not idempotency"] --> F
-```
-</details>
-
-## 5. Mastery check
-
-Submit the passing tests, at least one original counterexample, an experiment or failure trace, and a short design review explaining assumptions, trade-offs and limitations. Distinguish what the code proves from production guarantees it does not provide.
-
-## 6. Primary reading
-
-- https://redis.io/docs/latest/reference/patterns/distributed-locks/
-
-Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A lease grants temporary access, but a paused worker can resume after expiry and still issue stale writes. A fencing token is a monotonically increasing ownership generation; the resource must reject writes from older tokens. Lock service alone cannot protect an unaware downstream resource.
-
-### Predict before revealing the answer
-
-**Question:** Worker A token7 pauses, B acquires8 and writes. A resumes and writes with7. What is required?
-
-<details><summary>Worked answer</summary>
-
-Resource remembers max accepted generation8 and rejects7. A lease expiry check in A alone is insufficient because its clock or scheduling may be stale. The check and effect must be atomic at resource boundary.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-class Lease:
-    def __init__(self):
-        self.token, self.until, self.last = 0, float("-inf"), float("-inf")
-
-    def acquire(self, now, ttl):
-        import math
-        if not math.isfinite(now) or not math.isfinite(ttl) or ttl <= 0 or now < self.last:
-            raise ValueError("invalid monotonic time or ttl")
-        if not math.isfinite(now + ttl):
-            raise ValueError("invalid expiry")
-        self.last = now
-        if now < self.until:
-            return None
-        self.token += 1
-        self.until = now + ttl
-        return self.token
-
-class Sink:
-    def __init__(self):
-        self.highest, self.value = 0, None
-
-    def write(self, token, value):
-        if type(token) is not int or token <= 0 or token < self.highest:
-            return False
-        self.highest, self.value = token, value
-        return True
-```
-
-</details>
-
-```bash
-python scripts/check.py 41-fencing-tokens
+# Check your implementation against the acceptance tests
 python scripts/check.py 41-fencing-tokens --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+After finishing, compare with [solution.py](solution.py) and explain why each branch exists.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+**Stretch:** create a fault schedule with clock jumps and worker pauses. Replace the coordinator with a transactional counter and make sink updates atomic.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+## Done when
 
-Fake lock service issues increasing generations; interleave expiry, renewal, delayed writes and crash. Compare lease-only vs resource fencing, assert no stale write after newer generation. Include duplicate same-token operations with independent idempotency keys; document unsupported downstream resources.
+- [ ] I can explain what fencing guarantees and what it does not.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
+## Links
 
-</details>
-<!-- editorial-v1:end -->
+- **Textbook:** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **Lab:** [Exercise](exercise.py) · [Solution](solution.py) · [Tests](test_lab.py)
+- **More:** [Deep dive](DEEP_DIVE.md)
+- **Further reading:** [Redis distributed locks](https://redis.io/docs/latest/reference/patterns/distributed-locks/)

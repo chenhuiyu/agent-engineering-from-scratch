@@ -1,152 +1,62 @@
+<!-- landing-page -->
 # 确定性重放与事件溯源执行
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../27-checkpoint/README.zh-CN.md)
+[English](README.md) · [上一课](../39-sql-transactions/) · [课程首页](../../README.zh-CN.md) · [下一课](../41-fencing-tokens/)
 
-**L4 · 90–150 分钟 · Python 标准库**
+**级别：** L4 · **建议时间：** 90–150 分钟 · **前置：** 第 27 课，尤其是检查点与恢复
 
-## 1. 原理与工程价值
+## 阅读完整章节
 
-可重放工作流通过按顺序折叠事件历史重建状态：s(t+1)=reduce(s(t),e(t))。模型调用、当前时间、随机选择、外部 API 返回都是非确定性输入，应记录结果而不是在重放时重新执行。严格序号与状态转换契约可以发现遗漏、重复事件和非法转换。本实验仅实现 Reducer，并不提供持久化事件库。记录意图不代表外部副作用已完成；不确定的执行状态需要稳定幂等键及对账机制。
+从这里开始：**[教材：确定性重放——同样的事件，同样的状态，零次新工具调用](TEXTBOOK.zh-CN.md)**——完整的书式章节。从一个做到任务一半就崩溃的 Agent 讲起，定义本章立足的五个概念（事件、折叠、确定性、序号、快照），逐行写出一个纯重放函数，说明为什么记录胜过重跑，证明它所依赖的前缀性质，最后是练习与完整解答。（[English textbook](TEXTBOOK.md)）
 
-图：s(t+1) = reduce(s(t), e(t))；非确定性调用只记录、不重放。
+学完本课，你能从记录的事件重建一个已完成的任务，能解释为什么重放绝不能调用工具，并准确说清确定性保证什么、不保证什么——见下面的“完成标准”。
+
+第一遍：读第 1–4 节，然后做实验；第二遍：读第 5–9 节，再做深入阅读里的进阶作业——第 7、8 节的数学是第 4 节代码长成这样的原因。
 
 ![重放把有序事件历史折叠成状态](../../docs/diagrams/mermaid/40-deterministic-replay-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+*图：有序事件历史折叠成确定性状态；非确定性调用只记录、不重跑。*
 
-```
-graph TD
-    A["Event history, ordered"] --> B["replay(events)"]
-    B --> C["s(t+1) = reduce(s(t), e(t))"]
-    C --> D["Deterministic state"]
-    E["Model call, time, random, API"] --> F["Recorded, not re-executed"]
-    F --> B
-    D --> G["Same events, same state, zero new tool calls"]
-```
-</details>
+## 章节地图
 
-## 2. 具体案例
+1. 一个需要重放的问题
+2. 五个词就够用了
+3. 一次完整的运行，一步一步看
+4. 写出重放函数
+5. 所有可能出错的地方
+6. 难题：为什么要记录，而不是重跑？
+7. 从代码到状态机
+8. 折叠的数学
+9. 记住一切的代价
+10. 三种重建状态的办法
+11. 五个误解
+12. 带完整解答的练习
+13. 小结与下一步
 
-事件 started、tool_result('order found')、finished 重建已完成状态和历史结果，不产生任何新工具调用。未开始就完成是非法状态转换。
+## 动手实验
 
-图：started、tool_result 与 finished 仅凭记录的结果重建出完成状态。
-
-![工程案例：三个事件，零次新工具调用](../../docs/diagrams/mermaid/40-deterministic-replay-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["started, seq 1"] --> B["tool_result order found, seq 2"]
-    B --> C["finished, seq 3"]
-    C --> D["State: completed, recorded result"]
-    D --> E["Zero new tool calls"]
-    F["finished before started"] --> G["Invalid transition, reject"]
-```
-</details>
-
-## 3. 动手实验
-
-实现 replay(events)。事件字典包含从 1 开始的连续 seq、kind 和可选 value。只能启动一次；只在 running 状态接受工具结果；只能结束一次。拒绝非法转换及序号缺口；空历史返回 new 状态。
-
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再查看[参考实现](solution.py)。
+在 [exercise.py](exercise.py) 里实现 `replay(events)`。事件是字典，带从 1 开始连续的 `seq`、`kind` 和可选的 `value`。只能开始一次，只在运行中接受 `tool_result`，只能完成一次，拒绝每一次无效转移和序号缺口。空历史返回新状态。先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现契约，不要照抄参考实现。仅用 Python 标准库。
 
 ```bash
-python scripts/check.py 40-deterministic-replay --exercise
+# 从仓库根目录运行——参考检查
 python scripts/check.py 40-deterministic-replay
-```
-
-## 4. 故障驱动进阶作业
-
-为事件 Schema 增加版本，在工作流升级后重放旧测试数据。设计支持原子序号、快照、压缩及恢复的追加式存储，解释为何 LLM 调用不能进入确定性 Reducer。
-
-图：序号缺口、重复开始、运行外收到 tool_result 或第二次完成都会被拒绝。
-
-![重放校验：缺口、重复与非法转移](../../docs/diagrams/mermaid/40-deterministic-replay-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["replay(events)"] --> B["seq 1-based and contiguous?"]
-    B -->|no| C["Reject: sequence gap"]
-    B -->|yes| D["Start once?"]
-    D -->|no| E["Reject: duplicate start"]
-    D -->|yes| F["tool_result only while running?"]
-    F -->|no| G["Reject"]
-    F -->|yes| H["Finish once?"]
-    H -->|no| I["Reject"]
-    H -->|yes| J["Empty history: new state"]
-```
-</details>
-
-## 5. 验收标准
-
-提交通过的测试、至少一个原创反例、实验或故障轨迹，以及一份简短设计评审，说明假设、取舍和局限。区分代码已验证的性质与尚未具备的生产保证。
-
-## 6. 一手参考资料
-
-- https://docs.temporal.io/encyclopedia/retry-policies
-
-阅读官方资料并对比生产契约与教学实现，记录版本或访问日期。
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Replay 从已记录事件重构态而非重跑非确定操作。纯 Reducer 旧态+事件→新态。需确定重构的模型输出、时间、随机、回执需记录。重放不再次执行副作用。
-
-### 先预测，再看答案
-
-**问题：** 记录 add3、add5、subtract2，从0终态？重放再调随机模型呢？
-
-<details><summary>完整参考解析</summary>
-
-6。新模型可选不同动作破确定重放；用记录观察/结果，验序号版本。新执行不同于重放。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def replay(events):
-    status, results = "new", []
-    for seq, e in enumerate(events, 1):
-        if e["seq"] != seq:
-            raise ValueError("invalid sequence")
-        kind = e["kind"]
-        if kind == "started" and status == "new":
-            status = "running"
-        elif kind == "tool_result" and status == "running":
-            results.append(e["value"])
-        elif kind == "finished" and status == "running":
-            status = "finished"
-        else:
-            raise ValueError("invalid transition")
-    return {"status": status, "results": results}
-```
-
-</details>
-
-```bash
-python scripts/check.py 40-deterministic-replay
+# 用验收测试检查你的实现
 python scripts/check.py 40-deterministic-replay --exercise
 ```
 
-### 进阶作业：从反例到验证
+完成后对照 [solution.py](solution.py)，解释每个分支为什么存在。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+**进阶：** 给事件模式做版本管理，在工作流升级后重放旧的 fixture。设计只追加存储，带原子序号分配、快照、压缩和恢复。
 
-<details><summary>参考设计、实验方案及验收</summary>
+## 完成标准
 
-合成日志含序号/Schema 版本/效果。比 fresh Replay 哈希与 Live，测重复、缺、乱序未知版本。显式迁移事件；外部结果记录一次，Reducer 不执行效果。
+- [ ] 我能说清确定性重放保证什么、不保证什么。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情况，并尝试了进阶作业。
+- [ ] 我能说清离生产部署还缺什么。
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
+## 链接
 
-</details>
-<!-- editorial-v1:end -->
+- **教材：** [English](TEXTBOOK.md) · [中文](TEXTBOOK.zh-CN.md)
+- **实验：** [练习](exercise.py) · [参考实现](solution.py) · [测试](test_lab.py)
+- **更多：** [深入阅读](DEEP_DIVE.zh-CN.md)
+- **延伸阅读：** [Temporal 重试策略](https://docs.temporal.io/encyclopedia/retry-policies)
