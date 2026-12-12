@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>72-target — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 72-target: three arrows on three targets — bias is where the arrow
+// points, variance is how much it wobbles.
+// Accent: coral red (FAILURE) on the bullseye and the biased cluster.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('72-target:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 82, '三支箭，一个靶子。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '偏差是箭落在哪里，方差是晃动幅度。', 28));
+  } else {
+    b.push(D.T(70, 82, 'Three arrows, one target.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Bias is where it points. Variance is how it wobbles.', 28));
+  }
+  function target(cx, cy) {
+    b.push(D.path(D.wcircle(R, cx, cy, 120, 3), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wcircle(R, cx, cy, 80, 3), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wcircle(R, cx, cy, 40, 2.5), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  }
+  // Target 1: no baseline — on target, wild wobble.
+  target(160, 420);
+  b.push(D.path(D.wcircle(R, 160, 420, 150, 4), { stroke: D.FAINT, sw: 5 }));
+  b.push(`<circle cx="82" cy="492" r="9" fill="${D.INK}"/><circle cx="252" cy="330" r="9" fill="${D.INK}"/>`);
+  b.push(D.arrow(R, 40, 250, 145, 395, { color: D.INK, sw: 8, head: 26 }));
+  if (zh) {
+    b.push(D.T(175, 620, '不用基线', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(175, 662, '落在靶心，晃得厉害', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(175, 620, 'no baseline', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(175, 662, 'on target, wild wobble', 26, { anchor: 'middle' }));
+  }
+  // Target 2: inclusive mean — tight cluster, low and off-center.
+  target(450, 420);
+  b.push(D.path(D.wcircle(R, 452, 528, 34, 2.5), { stroke: D.FAILURE, sw: 5 }));
+  b.push(`<circle cx="440" cy="516" r="10" fill="${D.FAILURE}"/><circle cx="468" cy="532" r="10" fill="${D.FAILURE}"/><circle cx="438" cy="542" r="10" fill="${D.FAILURE}"/>`);
+  if (zh) {
+    b.push(D.T(450, 620, '包含均值', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 662, '落得紧，却偏低', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 620, 'inclusive mean', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 662, 'tight, but low', 26, { anchor: 'middle' }));
+  }
+  // Target 3: RLOO — on target, medium wobble.
+  target(740, 420);
+  b.push(D.path(D.wcircle(R, 740, 420, 72, 3), { stroke: D.FAINT, sw: 5 }));
+  b.push(D.arrow(R, 860, 250, 755, 395, { color: D.SUCCESS, sw: 8, head: 26 }));
+  if (zh) {
+    b.push(D.T(700, 620, 'RLOO', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(700, 662, '落在靶心，晃动中等', 26, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(700, 620, 'RLOO', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    b.push(D.T(700, 662, 'on target, medium wobble', 26, { anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 770, '偏差是箭落在哪里，', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 820, '方差是晃动幅度。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 770, 'bias is where the arrow points,', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 820, 'variance is how much it wobbles.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三支箭，一个靶子' : 'Three arrows, one target';
+  const desc = zh
+    ? '不用基线落在靶心但晃得厉害；包含均值落得紧却偏低；RLOO 落在靶心、晃动中等。'
+    : 'No baseline lands on target but wobbles widely; the inclusive mean lands tight but low; RLOO lands on target with a medium wobble.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

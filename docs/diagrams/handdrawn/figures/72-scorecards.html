@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>72-scorecards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 72-scorecards: four students hold cards 0, 1, 2, 2; the teacher covers
+// the graded student's own card, so the grade comes from the other three.
+// Accent: coral red (FAILURE) on the covering hand.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('72-scorecards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 82, '你的分数来自另外三个人。', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '老师打分时，盖住了你自己的牌。', 29));
+  } else {
+    b.push(D.T(70, 82, 'Your grade comes from the other three.', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, "The teacher covers your own card.", 29));
+  }
+  // Teacher at the left, pointing at the students.
+  b.push(D.path(D.wcircle(R, 110, 400, 42, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(`<circle cx="98" cy="396" r="5" fill="${D.INK}"/><circle cx="122" cy="396" r="5" fill="${D.INK}"/>`);
+  b.push(D.path('M 98 418 Q 110 430 122 418', { fill: 'none', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 110, 442, 110, 560, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 110, 470, 250, 440, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="254" cy="439" r="9" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 110, 470, 70, 500, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(110, 610, zh ? '老师' : 'teacher', 26, { anchor: 'middle' }));
+  // Four students with scorecards 0, 1, 2, 2.
+  const xs = [330, 480, 630, 780];
+  const scores = ['0', '1', '2', '2'];
+  for (let i = 0; i < 4; i++) {
+    const x = xs[i];
+    b.push(D.path(D.wrect(R, x - 45, 230, 90, 70, 10, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(x, 282, scores[i], 40, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wcircle(R, x, 380, 36, 2.5), { stroke: D.INK, sw: 9 }));
+    b.push(`<circle cx="${x - 13}" cy="376" r="5" fill="${D.INK}"/><circle cx="${x + 13}" cy="376" r="5" fill="${D.INK}"/>`);
+    b.push(D.path('M ' + (x - 13) + ' 394 Q ' + x + ' 404 ' + (x + 13) + ' 394', { fill: 'none', stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x, 416, x, 520, 2.0), { stroke: D.INK, sw: 9 }));
+    b.push(D.path(D.wline(R, x, 440, x - 34, 380, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wline(R, x, 440, x + 34, 380, 2.0), { stroke: D.INK, sw: 8 }));
+  }
+  // The teacher's hand covers the second student's own card.
+  b.push(D.path('M 432 240 Q 480 205 528 240 Q 545 282 520 306 Q 480 322 440 306 Q 425 282 432 240 Z',
+    { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wline(R, 452, 250, 448, 232, 1.5), { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.path(D.wline(R, 472, 244, 470, 226, 1.5), { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.path(D.wline(R, 492, 244, 494, 226, 1.5), { stroke: D.FAILURE, sw: 5 }));
+  b.push(D.path(D.wline(R, 512, 250, 516, 232, 1.5), { stroke: D.FAILURE, sw: 5 }));
+  if (zh) {
+    b.push(D.T(480, 350, '自己的牌被盖住了', 24, { fill: D.FAILURE, weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(480, 350, 'own card hidden', 24, { fill: D.FAILURE, weight: 700, anchor: 'middle' }));
+  }
+  // Arrows from the other three students down to the baseline label.
+  b.push(D.arrow(R, 330, 560, 440, 630, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 630, 560, 520, 630, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 780, 560, 560, 635, { color: D.INK, sw: 7, head: 22 }));
+  if (zh) {
+    b.push(D.T(555, 720, '基线 = 另外三人的平均分', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(70, 830, '去掉一个，基线才诚实。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(555, 720, 'baseline = mean of the other three', 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(70, 830, 'Leave one out, and the baseline is honest.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '分数来自另外三个人' : 'Your grade comes from the other three';
+  const desc = zh
+    ? '四个学生举着记分牌 0、1、2、2；老师盖住被打分学生的牌，分数只来自另外三张牌。'
+    : 'Four students hold scorecards 0, 1, 2, 2; the teacher covers the graded student’s own card, so the grade comes from the other three.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

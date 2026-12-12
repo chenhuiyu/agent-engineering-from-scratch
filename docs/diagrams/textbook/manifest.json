@@ -289,5 +289,10 @@
     "71-one-step",
     "71-two-paths",
     "71-staircase"
+  ],
+  "72-rloo": [
+    "72-scorecards",
+    "72-target",
+    "72-dice"
   ]
 }
