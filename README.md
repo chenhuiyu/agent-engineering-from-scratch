@@ -4,7 +4,7 @@
 
 **Learn AI agents by building them, not just by importing them.**
 
-v0.5 · 64 bilingual hands-on labs · Python 3.11+ · offline-first
+v0.6 · 100 bilingual hands-on labs · Python 3.11+ · offline-first
 
 For learners with no agent experience; expert-level outcomes require substantial independent production practice. Labs are teaching components, not production services.
 
@@ -51,6 +51,10 @@ Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference imp
 ## Benchmarks and ablations
 
 [Public SciFact and component experiments](benchmarks/README.md) (results produced by a reproducible workflow).
+
+## Expert systems and mechanisms (36 labs)
+
+[LLM math, RL, search, memory, retrieval, evaluation, coding agents, multimodal and production reliability](docs/MASTERY.md). 100 labs total; follow the catalogs and prerequisite links.
 
 ## Catalog
 
