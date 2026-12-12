@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-tool-calling-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 05-tool-calling-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "05-tool-calling-3", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Requested tool", "label_zh": "01  模型请求工具", "shape": "rect", "role": "m", "sub": null}, {"id": "B", "label_en": "02  Registered?", "label_zh": "02  已注册？", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Unknown tool", "label_zh": "03  未知工具", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Read or mutation?", "label_zh": "04  读或写？", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  Scoped read", "label_zh": "05  授权范围内读取", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Mutation approval", "label_zh": "06  修改审批", "shape": "rect", "role": "b", "sub": null}, {"id": "G", "label_en": "07  Execute if permitted", "label_zh": "07  允许后执行", "shape": "rect", "role": "g", "sub": null}, {"id": "H", "label_en": "08  No authority, no effect", "label_zh": "08  无权限，无副作用", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "read", "label_zh": "读", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "F", "label_en": "write", "label_zh": "写", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "approved", "label_zh": "已审批", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "H", "label_en": "denied", "label_zh": "拒绝", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "05 tool calling (3)", "zh-CN": "05 tool calling (3)"}, "desc": {"en": "Redesigned diagram: Requested tool → Registered? → Unknown tool → Read or mutation? → Scoped read → Mutation approval → Execute if permitted → No authority, no effect.", "zh-CN": "重绘示意图：模型请求工具 → 已注册？ → 未知工具 → 读或写？ → 授权范围内读取 → 修改审批 → 允许后执行 → 无权限，无副作用。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-tool-calling-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

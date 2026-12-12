@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-tool-calling-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 05-tool-calling-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "05-tool-calling-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Model proposes lookup_stock", "label_zh": "01  模型提议 lookup_stock", "shape": "rect", "role": "m", "sub": null}, {"id": "B", "label_en": "02  Dispatcher checks registry", "label_zh": "02  分发器查询注册表", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  Registry returns handler", "label_zh": "03  注册表返回处理函数", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Validate args and authority", "label_zh": "04  校验参数与权限", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  Execute catalog lookup", "label_zh": "05  执行库存查询", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Return observation", "label_zh": "06  返回观察结果", "shape": "rect", "role": "s", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "A", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "05 tool calling (2)", "zh-CN": "05 tool calling (2)"}, "desc": {"en": "Redesigned diagram: Model proposes lookup_stock → Dispatcher checks registry → Registry returns handler → Validate args and authority → Execute catalog lookup → Return observation.", "zh-CN": "重绘示意图：模型提议 lookup_stock → 分发器查询注册表 → 注册表返回处理函数 → 校验参数与权限 → 执行库存查询 → 返回观察结果。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-tool-calling-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
