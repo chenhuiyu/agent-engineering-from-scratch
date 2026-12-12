@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-release-gates-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 35-release-gates-2 — generated from docs/diagrams/mermaid/35-release-gates-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "gate(n, quality, baseline, p95, violations)", "label_zh": "gate(n, quality, baseline, p95, violations)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "violations > 0?", "label_zh": "violations > 0?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "n < 100?", "label_zh": "n < 100?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "quality drop > 0.02?", "label_zh": "quality drop > 0.02?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "p95 > 2000ms?", "label_zh": "p95 > 2000ms?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Rollback", "label_zh": "Rollback"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Hold", "label_zh": "Hold"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Promote", "label_zh": "Promote"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "E", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}], "subgraphs": [], "id": "35-release-gates-2", "title": {"en": "Gate decision tree: rollback, hold, promote"}, "desc": {"en": "Flowchart: gate(n, quality, baseline, p95, violations) to Promote (8 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-release-gates-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

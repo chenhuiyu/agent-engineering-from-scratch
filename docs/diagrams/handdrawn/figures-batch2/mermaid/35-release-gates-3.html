@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-release-gates-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 35-release-gates-3 — generated from docs/diagrams/mermaid/35-release-gates-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "New version", "label_zh": "New version"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Canary: small cohort", "label_zh": "Canary: small cohort"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Compare vs stable baseline", "label_zh": "Compare vs stable baseline"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Monitor quality + latency", "label_zh": "Monitor quality + latency"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Regression?", "label_zh": "Regression?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Rollback", "label_zh": "Rollback"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Promote wider", "label_zh": "Promote wider"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Shadow execution", "label_zh": "Shadow execution"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "No side effects", "label_zh": "No side effects"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "35-release-gates-3", "title": {"en": "Canary rollout with monitoring and rollback"}, "desc": {"en": "Flowchart: New version to Promote wider (9 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-release-gates-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

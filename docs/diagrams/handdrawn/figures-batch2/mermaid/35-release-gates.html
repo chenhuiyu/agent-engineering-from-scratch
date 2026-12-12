@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-release-gates — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 35-release-gates — generated from docs/diagrams/mermaid/35-release-gates.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "New version", "label_zh": "New version"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Eval suite", "label_zh": "Eval suite"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Gate checks", "label_zh": "Gate checks"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Promote", "label_zh": "Promote"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Rollback", "label_zh": "Rollback"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Monitor live", "label_zh": "Monitor live"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Regression?", "label_zh": "Regression?"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Stay live", "label_zh": "Stay live"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "pass", "label_zh": "pass"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "fail", "label_zh": "fail"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}], "subgraphs": [], "id": "35-release-gates", "title": {"en": "Canary rollout and release guardrails — diagram"}, "desc": {"en": "Flowchart: New version to Stay live (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-release-gates');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
