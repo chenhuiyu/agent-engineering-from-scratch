@@ -10,5 +10,55 @@
     "06-detectors",
     "06-reliability",
     "06-copy-cost"
+  ],
+  "02-http-pagination": [
+    "02-concept",
+    "02-worked",
+    "02-quantitative"
+  ],
+  "08-context-engineering": [
+    "08-concept",
+    "08-worked",
+    "08-quantitative"
+  ],
+  "09-rag-retrieval": [
+    "09-concept",
+    "09-worked",
+    "09-quantitative"
+  ],
+  "10-memory": [
+    "10-concept",
+    "10-worked",
+    "10-quantitative"
+  ],
+  "13-harness": [
+    "13-concept",
+    "13-worked",
+    "13-quantitative"
+  ],
+  "33-paired-evals": [
+    "33-concept",
+    "33-worked",
+    "33-quantitative"
+  ],
+  "49-ppo-objective": [
+    "49-concept",
+    "49-worked",
+    "49-quantitative"
+  ],
+  "51-grpo-advantages": [
+    "51-concept",
+    "51-worked",
+    "51-quantitative"
+  ],
+  "54-online-attention": [
+    "54-concept",
+    "54-worked",
+    "54-quantitative"
+  ],
+  "57-speculative-sampling": [
+    "57-concept",
+    "57-worked",
+    "57-quantitative"
   ]
 }

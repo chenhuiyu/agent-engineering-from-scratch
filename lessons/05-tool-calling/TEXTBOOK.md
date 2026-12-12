@@ -85,6 +85,12 @@ Let schema predicate S(a) establish fields and types; authorization P(identity,g
 
 **Expert:** Submit a report with seed, revision, baseline, counterexamples, results and limits; specify production invariants and recovery. Synthetic experiments are not production measurements.
 
+### Worked answers and acceptance criteria
+
+A valid read of A1 passes, whereas B1 is unauthorized despite valid shape. Schema-only allows one forbidden read; scoped allows zero. Identity comes from trusted state; write approval binds tool, arguments and resource, and stable operation IDs prevent duplicate effects.
+
+See the five fully worked questions in the [main lesson](README.md) and executable baseline [research.py](research.py). Review open designs against invariants, failure tests, metrics and limitations.
+
 ## 7. Self-check
 
 Explain the mechanism independently and write a failing test that catches an incorrect implementation. Complete the [original exercise](exercise.py), review [reference](solution.py), then proceed to the deep dive.

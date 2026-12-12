@@ -1,6 +1,6 @@
 # Visual standard / 图表视觉规范
 
-Version 1.0 · Scope: all new diagrams and migrated figures. Existing legacy diagrams are not yet certified. The 05/06 textbook samples are the initial reference set.
+Version 1.0 · Scope: all new diagrams and migrated figures. Existing legacy diagrams are not yet certified. The 05/06 textbook samples are the detailed reference set. All twelve current textbook chapters now have localized figures; the expanded set requires render review.
 
 ## Semantic palette
 
@@ -28,6 +28,6 @@ Canvas white; text #18283D, secondary #536579, arrows #8292A6, grid #DDE4EC. Do 
 
 ## Enforcement and migration
 
-Run `node scripts/build_textbook_figures.mjs --check` and `python scripts/check_visuals.py`. These checks cover generated samples, bilingual figure coverage/captions, file existence, SVG metadata and outer bounding extent. They do not replace human render review or certify legacy assets. For existing diagrams, migrate the most visible 30 first (home, core runtime, interviews), then the rest. Do not claim migration complete until each chapter passes coverage and visual review. The manifest declares migrated chapters explicitly; expand it with each batch.
+Run `node scripts/build_textbook_figures.mjs --check`, `node scripts/build_expanded_figures.mjs --check` and `python scripts/check_visuals.py`. These checks cover generated samples, bilingual figure coverage/captions, file existence, SVG metadata and outer bounding extent. They do not replace human render review or certify legacy assets. For existing diagrams, migrate the most visible 30 first (home, core runtime, interviews), then the rest. Do not claim migration complete until each chapter passes coverage and visual review. The manifest declares migrated chapters explicitly; expand it with each batch.
 
 For Mermaid, use a shared theme (see mermaid-theme.json) rather than default theme. Preserve semantic role classes and translate the labels in separate source files. Mermaid layout output still requires inspection; do not simply recolor a broken layout.

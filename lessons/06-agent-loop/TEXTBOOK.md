@@ -100,6 +100,12 @@ Appending one event of size b per step and copying prior history before each dec
 
 **Expert:** Submit an experiment report containing seeds, configuration, baseline, results table, counterexample and limitations. Explain failure modes, production observability and fallback; synthetic results are not production measurements.
 
+### Worked answers and acceptance criteria
+
+On pending,pending,ready the progress detector succeeds after three calls, action-only stops incorrectly after two; three pending results before ready falsely stop at threshold three. Raising it trades fewer false stops for more wasted calls. Compare success, false stops and calls on frozen fixtures; enforce a shared deadline and terminal-state guards.
+
+See the five fully worked questions in the [main lesson](README.md) and executable baseline [research.py](research.py). Review open designs against invariants, failure tests, metrics and limitations.
+
 ## 7. Self-check and next step
 
 Can you explain inputs, state, outputs and termination? Can you explain the worked counterexample? Can you add a new assertion and show it fails on an incorrect implementation? Complete the [original exercise](exercise.py), review the [reference](solution.py) and return to the [deep dive](DEEP_DIVE.md).

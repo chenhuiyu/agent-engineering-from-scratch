@@ -1,0 +1,50 @@
+"""Normalize legacy Mermaid SVG appearance without changing topology or labels.
+
+This is a CSS migration, not a layout redesign or translation. Reapply after
+rendering .mmd sources. No third-party libraries or network access.
+"""
+from pathlib import Path
+import argparse
+import re
+import xml.etree.ElementTree as ET
+
+root=Path(__file__).resolve().parents[1]
+directory=root/"docs"/"diagrams"/"mermaid"
+NS="{http://www.w3.org/2000/svg}"
+MARK="agent-visual-v1"
+# No font-size increase: foreignObject boxes were measured at the original size.
+# Preserve geometry to avoid silently clipping text.
+CSS="""
+/* agent-visual-v1: deterministic style layer */
+#my-svg {font-family:Arial, 'Noto Sans CJK SC', sans-serif!important; color:#18283D!important; fill:#18283D!important; background-color:#FFFFFF!important}
+#my-svg .nodeLabel, #my-svg .edgeLabel, #my-svg .label, #my-svg .nodeLabel p {color:#18283D!important;fill:#18283D!important}
+#my-svg .node rect, #my-svg .node polygon, #my-svg .node circle, #my-svg .node ellipse, #my-svg .node .label-container {fill:#E5F0FE!important;stroke:#245FBB!important;stroke-width:1.5px!important;filter:none!important}
+#my-svg .cluster rect {fill:#F8FAFC!important;stroke:#8292A6!important;stroke-width:1.5px!important}
+#my-svg .flowchart-link, #my-svg .edgePath path {stroke:#8292A6!important;stroke-width:2px!important}
+#my-svg marker path, #my-svg .marker {fill:#8292A6!important;stroke:#8292A6!important}
+#my-svg .edgeLabel .labelBkg {background-color:#FFFFFF!important}
+#my-svg .edgeLabel rect {fill:#FFFFFF!important;opacity:1!important}
+"""
+def migrate(s):
+    if MARK in s:return s
+    if 'id="my-svg"' not in s or "</svg>" not in s:
+        raise ValueError("unsupported SVG root")
+    result=s.rsplit("</svg>",1)[0]+f'<style id="{MARK}">{CSS}</style></svg>'+s.rsplit("</svg>",1)[1]
+    ET.fromstring(result)
+    return result
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--check",action="store_true")
+    args=p.parse_args()
+    svgs=sorted(directory.glob("*.svg"))
+    assert {x.stem for x in svgs}=={x.stem for x in directory.glob("*.mmd")}, "source pairs differ"
+    for f in svgs:
+        s=f.read_text(encoding="utf-8")
+        normalized=migrate(s)
+        if args.check:
+            assert normalized==s,f
+        elif normalized!=s:
+            f.write_text(normalized,encoding="utf-8")
+    print(f"{'Verified' if args.check else 'Styled'} {len(svgs)} legacy source/SVG pairs; topology and labels unchanged")
+if __name__=="__main__":main()

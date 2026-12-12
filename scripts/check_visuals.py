@@ -21,6 +21,28 @@ def load(lesson):
 
 assert load("06-agent-loop") == data["loop"], "stale detector data"
 assert {k: v["unauthorized_reads"] for k, v in load("05-tool-calling").items()} == data["tool"], "stale tool data"
+# Verify deterministic chart data against the actual lab functions.
+specs = {s["id"]: s for s in json.loads((DIR/"expanded-spec.json").read_text(encoding="utf-8"))}
+def chart(lesson, values):
+    assert len(specs[lesson]["values"]) == len(values), lesson
+    assert all(abs(a-b)<1e-9 for a,b in zip(specs[lesson]["values"], values)), lesson
+r=load("02-http-pagination")
+chart("02-http-pagination",[r[k]["duplicates"] for k in ("offset","keyset","snapshot")])
+r=load("08-context-engineering")
+chart("08-context-engineering",[r["example_greedy"][0],r["example_exact"][0]])
+r=load("09-rag-retrieval")
+chart("09-rag-retrieval",[r[k]["evidence_coverage"] for k in ("rewrite=False,k=1","rewrite=True,k=1","rewrite=True,k=2")])
+r=load("10-memory")
+chart("10-memory",[r[k]["accuracy"] for k in ("latest","scoped")])
+r=load("13-harness")
+chart("13-harness",[r[k]["after_effect"]["effect_count"] for k in ("new_key","same_key")])
+r=load("33-paired-evals")
+chart("33-paired-evals",[.8,.8+r["delta"]])
+load("49-ppo-objective")
+load("51-grpo-advantages")
+load("54-online-attention")
+r=load("57-speculative-sampling")
+chart("57-speculative-sampling",[row["expected_accept"] for row in r["rows"]])
 palette = {"#F2EAFE","#7043B8","#E5F0FE","#245FBB","#DDF5F1","#087C78",
            "#E1F4E6","#177245","#FCE9EB","#B4233A","#FFF0D6","#9A5707",
            "#18283D","#536579","#8292A6","#DDE4EC","#FFFFFF","none"}
@@ -71,6 +93,7 @@ def inspect(p, zh):
     assert outer<=.20, (p,"estimated outer whitespace",round(outer,3))
     return (w,h)
 
+assert set(manifest)=={p.parent.name for p in (ROOT/'lessons').glob('*/TEXTBOOK.md')}, 'missing textbook chapter'
 for lesson, ids in manifest.items():
     assert len(ids)>=3 and len(ids)==len(set(ids)), lesson
     chapter=int(lesson.split("-")[0])
