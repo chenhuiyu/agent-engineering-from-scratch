@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc"><title id="title">External effect count</title><desc id="desc">A local checkpoint cannot prove the external effect occurred.</desc><rect width="900" height="980" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">You press pay. The screen freezes.</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">A checkpoint cannot prove</text><text x="70" y="190" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">the effect happened.</text><path d="M70.0 222.0 L200.8 222.9 L331.7 223.3 L462.5 223.1 L593.3 222.2 L724.2 221.8 L855.0 222.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M27.1 308.8 L47.6 309.3 L47.8 300.8 L65.9 315.8 L46.7 333.3 L46.6 326.5 L24.7 326.7 Z" fill="#087C78"/><path d="M 100.0 278.3 L 172.0 278.3 Q 182.0 279.0 182.0 289.0 L 180.4 365.6 Q 182.0 375.6 172.0 375.6 L 100.0 376.2 Q 90.0 375.6 90.0 365.6 L 90.7 289.0 Q 90.0 279.0 100.0 279.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 303.0 L116.0 304.1 L126.0 301.8 L136.0 303.0 L146.0 301.7 L156.0 302.4 L166.0 303.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 327.0 L116.0 327.2 L126.0 328.0 L136.0 326.6 L146.0 326.4 L156.0 325.8 L166.0 327.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 351.0 L116.0 350.0 L126.0 351.9 L136.0 350.2 L146.0 349.7 L156.0 350.3 L166.0 351.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="318" font-size="33" font-weight="700" fill="#087C78">1. Persist intent k</text><text x="225" y="362" font-size="27" font-weight="400" fill="#111111">write it down before the call</text><text x="860" y="340" font-size="27" font-weight="700" fill="#087C78" text-anchor="end">on disk</text><path d="M24.9 458.5 L46.0 459.1 L45.9 452.5 L64.6 467.4 L47.4 482.3 L47.6 474.9 L27.4 475.7 Z" fill="#245FBB"/><path d="M136.0 418.0 L186.6 449.2 L186.6 510.0 L136.0 541.2 L85.4 510.0 L85.4 449.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 449.2 L94.0 454.1 L101.6 460.4 L110.1 465.3 L118.7 470.2 L127.9 474.0 L136.0 479.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 449.2 L177.3 452.8 L169.7 459.4 L161.5 464.7 L151.9 467.9 L143.7 473.4 L136.0 479.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 479.6 L136.7 489.9 L134.3 500.1 L136.7 510.4 L134.1 520.7 L134.6 531.0 L136.0 541.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="468" font-size="33" font-weight="700" fill="#245FBB">2. Execute effect k</text><text x="225" y="512" font-size="27" font-weight="400" fill="#111111">the service applies it once</text><text x="860" y="490" font-size="27" font-weight="700" fill="#245FBB" text-anchor="end">once</text><path d="M25.8 607.0 L45.0 608.1 L45.9 601.1 L65.7 616.6 L46.9 632.6 L47.8 624.3 L24.7 624.8 Z" fill="#177245"/><path d="M 92.8 625.0 L 128.3 658.6 L 184.0 586.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M196.4 625.0 L188.7 655.4 L165.1 675.4 L136.0 683.9 L105.0 678.6 L83.6 655.3 L75.9 625.0 L84.9 595.5 L106.9 574.5 L136.0 564.7 L165.8 573.3 L186.0 596.1 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="618" font-size="33" font-weight="700" fill="#177245">3. Store receipt</text><text x="225" y="662" font-size="27" font-weight="400" fill="#111111">proof the effect happened</text><text x="860" y="640" font-size="27" font-weight="700" fill="#177245" text-anchor="end">proof</text><text x="70" y="850" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">A checkpoint says the run finished.</text><text x="70" y="905" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Only a receipt says the effect happened.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc"><title id="title">External effect count</title><desc id="desc">A local checkpoint cannot prove the external effect occurred.</desc><rect width="1200" height="1000" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="30" fill="#111111">You press pay. The screen freezes.</text>
+<text x="70" y="138" font-size="44" font-weight="700" fill="#111111">A checkpoint cannot prove</text>
+<text x="70" y="190" font-size="44" font-weight="700" fill="#111111">the effect happened.</text>
+<line x1="70" y1="222" x2="1130" y2="222" stroke="#111111" stroke-width="6"/>
+<rect x="95" y="275" width="110" height="130" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<line x1="115" y1="310" x2="185" y2="310" stroke="#111111" stroke-width="4"/>
+<line x1="115" y1="335" x2="185" y2="335" stroke="#111111" stroke-width="4"/>
+<line x1="115" y1="360" x2="185" y2="360" stroke="#111111" stroke-width="4"/>
+<text x="245" y="322" font-size="33" font-weight="700" fill="#087C78">1. Persist intent k</text>
+<text x="245" y="366" font-size="27" fill="#111111">write it down before the call</text>
+<text x="1130" y="345" font-size="27" font-weight="700" fill="#087C78" text-anchor="end">on disk</text>
+<path d="M 150 440 L 205.0 472.0 L 150 504.0 L 95.0 472.0 Z" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<path d="M 95.0 472.0 L 150 504.0 L 150 556.0 L 95.0 524.0 Z" fill="#93C5FD" stroke="#245FBB" stroke-width="5"/>
+<path d="M 205.0 472.0 L 150 504.0 L 150 556.0 L 205.0 524.0 Z" fill="#60A5FA" stroke="#245FBB" stroke-width="5"/>
+<text x="245" y="492" font-size="33" font-weight="700" fill="#245FBB">2. Execute effect k</text>
+<text x="245" y="536" font-size="27" fill="#111111">the service applies it once</text>
+<text x="1130" y="515" font-size="27" font-weight="700" fill="#245FBB" text-anchor="end">once</text>
+<rect x="95" y="610" width="110" height="130" rx="14" fill="#FFFFFF" stroke="#177245" stroke-width="5"/>
+<line x1="115" y1="635" x2="185" y2="635" stroke="#177245" stroke-width="4"/>
+<path d="M 120 690 L 140 710 L 185 655" fill="none" stroke="#177245" stroke-width="8"/>
+<text x="245" y="662" font-size="33" font-weight="700" fill="#177245">3. Store receipt</text>
+<text x="245" y="706" font-size="27" fill="#111111">proof the effect happened</text>
+<text x="1130" y="685" font-size="27" font-weight="700" fill="#177245" text-anchor="end">proof</text>
+<text x="70" y="880" font-size="32" font-weight="700" fill="#111111">A checkpoint says the run finished.</text>
+<text x="70" y="935" font-size="32" font-weight="700" fill="#111111">Only a receipt says the effect happened.</text>
+<path d="M 1080.7 917.9 L 1079.5 928.9" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1099.3 917.9 L 1100.5 928.9" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1064.7 888.8 Q 1052.6 875.0 1057.0 860.7" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1115.3 888.8 Q 1127.4 875.0 1123.0 860.7" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1079.55" cy="930.0" rx="7.15" ry="3.3000000000000003" fill="#2E2E2E"/>
+<ellipse cx="1100.45" cy="930.0" rx="7.15" ry="3.3000000000000003" fill="#2E2E2E"/>
+<ellipse cx="1090" cy="895.35" rx="26.400000000000002" ry="28.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1090" cy="843.1" r="23.1" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1081.75" cy="840.35" r="3.0250000000000004" fill="#2E2E2E"/>
+<circle cx="1098.25" cy="840.35" r="3.0250000000000004" fill="#2E2E2E"/>
+<ellipse cx="1075.15" cy="849.15" rx="3.8500000000000005" ry="3.8500000000000005" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1104.85" cy="849.15" rx="3.8500000000000005" ry="3.8500000000000005" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1081.8 850.2 Q 1090 858.0 1098.2 850.2" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+</g></svg>
