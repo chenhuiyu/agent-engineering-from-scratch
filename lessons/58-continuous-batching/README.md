@@ -1,115 +1,67 @@
+<!-- landing-page -->
 # Continuous batching scheduling
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../55-kv-memory/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematics
+## What you will learn
 
-Static batches wait until their longest request completes before admitting the next batch. Iteration-level scheduling admits new work after any slot becomes free. In a simplified decoder every active request produces one token per tick; all arrive at t=0 and prefill is free. Completion-time sum divided by request count gives mean latency; the makespan is not a measured hardware speedup.
+- How a finished slot wastes capacity under static batching, and what continuous batching does about it.
+- The two scheduling rules as code: fixed batches versus a min-heap of slot free times.
+- How to compute completion times by hand, and what the mean, the makespan, and utilization each measure.
+- When continuous batching helps, and the four cases where the gain vanishes.
+- What the tick model leaves out: arrivals, prefill cost, and KV memory.
 
-![Continuous batching scheduling](../../docs/diagrams/mermaid/58-continuous-batching-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Waiting requests"] -->
-    B["Admit to active slots"] -->
-    C["Decode one tick"] -->
-    D["Release finished slots"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 55, KV cache memory](../55-kv-memory/README.md), where the memory budget that limits admission is priced.
+- Leads to: [Lesson 59, AST symbol indexing](../59-ast-index/README.md), where scheduling turns into finding the work worth doing.
+- In the textbook arc, this is the third of three chapters on serving: memory accounting (55), sharing it (56), then scheduling around it (58).
 
-For lengths [1,5,1,1], capacity 2, static finish [1,5,6,6]; continuous [1,5,2,3].
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can schedule a small workload by hand under both rules, and say where they differ.
+- You can state the per-request guarantee, and the model it holds inside.
+- You can name three workloads where the gain vanishes, and the signature of each.
 
-Implement schedule(lengths,capacity,continuous) returning per-request completion ticks.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `schedule(lengths, capacity, continuous)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 58-continuous-batching --exercise
-python scripts/check.py 58-continuous-batching
 ```
 
-## 4. Ablation and advanced study
-
-Add staggered arrivals, prefill cost and token budgets; compare time-to-first-token and inter-token latency using the same trace.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://www.usenix.org/conference/osdi22/presentation/yu
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Static batches wait for the longest generation; continuous batching admits and retires requests at iteration boundaries. This improves utilization in some workloads but may affect first-token and inter-token latency. KV capacity, prefill cost, decode scheduling and fairness constrain admissions.
-
-### Predict before revealing the answer
-
-**Question:** Batch slots2; A needs1 decode step, B needs4, C arrives after first step needing1. When can C run under static vs continuous batching (ignore prefill)?
-
-<details><summary>Worked answer</summary>
-
-Static batch waits for B to finish at step4; C can start step5. Continuous retires A after step1 and admits C for step2 if capacity permits. These ticks are simulation, not milliseconds or GPU throughput.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def schedule(lengths,capacity,continuous):
-    if type(capacity) is not int or capacity<1 or any(type(n) is not int or n<1 for n in lengths):
-        raise ValueError("invalid workload")
-    if not continuous:
-        out=[];t=0
-        for i in range(0,len(lengths),capacity):
-            group=lengths[i:i+capacity]
-            out.extend(t+n for n in group)
-            t+=max(group)
-        return out
-    import heapq
-    slots=[0]*capacity
-    heapq.heapify(slots);out=[]
-    for n in lengths:
-        end=heapq.heappop(slots)+n
-        out.append(end);heapq.heappush(slots,end)
-    return out
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 58-continuous-batching
-python scripts/check.py 58-continuous-batching --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 59, AST symbol indexing](../59-ast-index/README.md).
 
-Replay identical arrival/length traces with fixed slot and KV budgets; compare static, continuous and prefill-aware scheduling. Report TTFT/ITL ticks, throughput, occupancy and starvation; record dropped requests. Optional real server pins engine/model/hardware and uses synchronized wall-clock measurements.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the continuous batching scheduler.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: prefill chunking, token budgets, and fairness.
