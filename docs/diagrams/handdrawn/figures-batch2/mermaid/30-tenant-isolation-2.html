@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>30-tenant-isolation-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 30-tenant-isolation-2 — generated from docs/diagrams/mermaid/30-tenant-isolation-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "retrieve(actor, documents, k)", "label_zh": "retrieve(actor, documents, k)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "For each document", "label_zh": "For each document"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "owner == actor?", "label_zh": "owner == actor?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "public == True?", "label_zh": "public == True?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Candidate", "label_zh": "Candidate"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Exclude", "label_zh": "Exclude"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Sort: score desc, then id", "label_zh": "Sort: score desc, then id"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Return top k", "label_zh": "Return top k"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "30-tenant-isolation-2", "title": {"en": "How retrieve() scopes, sorts and returns top-k"}, "desc": {"en": "Flowchart: retrieve(actor, documents, k) to Return top k (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('30-tenant-isolation-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

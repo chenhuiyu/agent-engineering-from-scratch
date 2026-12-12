@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>30-tenant-isolation — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 30-tenant-isolation — generated from docs/diagrams/mermaid/30-tenant-isolation.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request", "label_zh": "Request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Resolve tenant", "label_zh": "Resolve tenant"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Scope tools", "label_zh": "Scope tools"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Scope data query", "label_zh": "Scope data query"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Execute", "label_zh": "Execute"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Tenant scoped result", "label_zh": "Tenant scoped result"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "30-tenant-isolation", "title": {"en": "Tenant isolation and retrieval ACLs — diagram"}, "desc": {"en": "Flowchart: Request to Tenant scoped result (6 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('30-tenant-isolation');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
