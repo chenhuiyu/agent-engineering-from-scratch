@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>91-shift-bug — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 91-shift-bug: hunk 1 shifts c and d down; hunk 2 lands on c.
+// Accent: restrained crimson (failure red) on the wrong hunk and the lost c.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('91-shift-bug:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 620;
+
+  function row(x, y, w, h, ch, size) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + w / 2, y + h / 2 + size * 0.35, ch, size, { weight: 700, anchor: 'middle' }));
+  }
+  function bracketR(x, y, h) {
+    b.push(D.path(D.wline(R, x, y + 6, x + 16, y + 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+    b.push(D.path(D.wline(R, x, y + 6, x, y + h - 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+    b.push(D.path(D.wline(R, x, y + h - 6, x + 16, y + h - 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  }
+
+  // column A: start
+  b.push(D.T(115, 90, zh ? '开始' : 'start', 28, { weight: 700, anchor: 'middle' }));
+  ['a', 'b', 'c', 'd'].forEach((ch, i) => row(50, 130 + i * 78, 130, 56, ch, 32));
+  b.push(D.T(215, 168, '→', 36, { weight: 700, anchor: 'middle' }));
+
+  // column B: after hunk 1
+  b.push(D.T(325, 90, zh ? '应用 hunk 1 之后' : 'after hunk 1', 26, { weight: 700, anchor: 'middle' }));
+  ['a', 'B1', 'B2', 'c', 'd'].forEach((ch, i) => row(260, 130 + i * 66, 130, 48, ch, 28));
+  // hunk 1 brackets B1, B2 (rows y 196..310)
+  bracketR(400, 196, 114);
+  b.push(D.T(424, 258, 'hunk 1', 26, { fill: D.FAILURE, weight: 700 }));
+  // the shift: c and d moved down one step
+  b.push(D.arrow(R, 240, 300, 240, 348, { color: D.INK, sw: 6, head: 18 }));
+  b.push(D.T(240, 288, '+1', 22, { weight: 700, anchor: 'middle' }));
+  // hunk 2 lands on c (row y 328..376) — big red X
+  bracketR(400, 328, 48);
+  b.push(D.crossMark(R, 325, 352, 64, D.FAILURE, 11));
+  b.push(D.T(424, 363, 'hunk 2', 26, { fill: D.FAILURE, weight: 700 }));
+
+  b.push(D.T(535, 268, '→', 36, { weight: 700, anchor: 'middle' }));
+
+  // column C: wrong result
+  b.push(D.T(700, 90, zh ? '错误结果' : 'wrong result', 26, { fill: D.FAILURE, weight: 700, anchor: 'middle' }));
+  ['a', 'B1', 'B2', 'D', 'd'].forEach((ch, i) => row(610, 130 + i * 66, 180, 48, ch, 28));
+  // the lost c, crossed out (black letter, red strike — stays legible)
+  b.push(D.T(660, 520, 'c', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 642, 505, 678, 505, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(700, 520, zh ? '丢了' : 'lost', 26, { fill: D.FAILURE, weight: 700 }));
+
+  b.push(D.T(50, 600, zh ? '过期的坐标打中了错误的行。' : 'Stale coordinates hit the wrong line.', 30, { weight: 700, fatten: true }));
+  const title = zh ? '位移 bug：hunk 2 落在 c 而不是 d 上' : 'The shift bug: hunk 2 lands on c instead of d';
+  const desc = zh
+    ? 'hunk 1 把 c 和 d 往下推了一步；hunk 2 仍按旧坐标 3 落下，打中了 c 而不是 d。错误结果是 a、B1、B2、D、d，c 被删掉了。'
+    : 'Hunk 1 pushes c and d down one step; hunk 2 still uses the stale coordinate 3 and lands on c instead of d. The wrong result is a, B1, B2, D, d, and c is lost.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

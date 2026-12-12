@@ -50,7 +50,8 @@ Walk through it slowly, because every later section refers back to this example.
 
 First, validate both hunks against the original file. The first hunk starts at line 1 and expects `["b"]`: the file's line 1 is `"b"`, so it matches. The second hunk starts at line 3 and expects `["d"]`: the file's line 3 is `"d"`, so it matches. Both hunks are valid, and neither overlaps the other: the first covers the span $[1, 2)$, the second covers $[3, 4)$, and the two spans share no line. Validation passes, and nothing has changed yet — that is the point of validating first.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained red accent and big bold labels. Draw four lines a, b, c, d stacked vertically; draw a bracket around line b labeled hunk 1 and a bracket around line d labeled hunk 2; show a big downward arrow on the left for descending order and the result a, B1, B2, c, D on the right.]
+![Applying hunks in descending order: a, B1, B2, c, D](../../docs/diagrams/textbook/91-descending-hunks.svg)
+**Figure 91.1.** Hunk 1 brackets line b and hunk 2 brackets line d; applied in descending order, bottom-up, the result is a, B1, B2, c, D.
 
 Now apply the hunks in descending order of starting line: the hunk at line 3 first, then the hunk at line 1. Applying the line-3 hunk replaces `"d"` with `"D"`, and the file becomes `["a", "b", "c", "D"]`. Then applying the line-1 hunk replaces `"b"` with `["B1", "B2"]`, and the file becomes `["a", "B1", "B2", "c", "D"]`. The line-1 edit grows the file by one line, but it only moves lines above it — lines 0 and 1 — and the line-3 edit is already done, so its coordinates were never at risk.
 
@@ -179,7 +180,8 @@ for start, old, new in [(1, ["b"], ["B1", "B2"]), (3, ["d"], ["D"])]:
 
 Walk through it. The first hunk replaces line 1, and the file becomes `["a", "B1", "B2", "c", "d"]`. The file grew by one line, so everything below line 1 shifted down by one: `"c"` moved from line 2 to line 3, and `"d"` moved from line 3 to line 4. The second hunk still names line 3, but line 3 is now `"c"`, not `"d"`. The slice assignment replaces `"c"` with `"D"`, and the file becomes `["a", "B1", "B2", "D", "d"]`. Two things went wrong at once: `"c"` was deleted even though no hunk mentioned it, and `"d"` survived even though a hunk was supposed to replace it. This is the measured output of the naive loop on the machine that ran this chapter's checks, not a hypothetical.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained crimson accent and big bold labels. Draw the four lines a, b, c, d; show the first hunk pushing c and d down by one step, then a big red X over the second hunk landing on c instead of d, with the wrong result a, B1, B2, D, d on the right and the lost c crossed out.]
+![The shift bug: hunk 2 lands on c instead of d](../../docs/diagrams/textbook/91-shift-bug.svg)
+**Figure 91.2.** Hunk 1 pushes c and d down one step, so hunk 2's stale coordinate lands on c instead of d; the wrong result is a, B1, B2, D, d, and c is lost. This is the measured output of the naive loop, not a hypothetical.
 
 The arithmetic behind the failure is one line. After applying the hunks above index $i$, the line that used to be at $i$ is now at $i + \Delta$, where $\Delta$ is the total growth of the hunks above it. Here $\Delta$ is the shift, $i$ is the original index, and the growth of one hunk is $|new| - |old|$, the number of new lines minus the number of old lines. For the second hunk, the hunk above it grew the file by $2 - 1 = 1$, so $\Delta = 1$, and the line `"d"` moved from index 3 to index $3 + 1 = 4$. The naive loop used index 3 anyway.
 
@@ -217,7 +219,8 @@ Here $i$ is the original index, $i'$ is the index after the hunks above it are a
 
 Work it out for the Section 3 example. The line `"d"` sits at $i = 3$. The hunk above it is the line-1 hunk, with $\Delta = 1$, so after that hunk is applied, `"d"` sits at $i' = 3 + 1 = 4$. The second hunk names $s = 3$, and $3 \neq 4$, so the coordinate is stale by exactly $\Delta = 1$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained ochre accent and big bold labels. Draw a number line 0 to 5 with the line d at 3; show a +1 arrow pushing it to 4 after the hunk above grows, and a second picture where the bottom hunk is applied first and d never moves.]
+![The offset: d moves 3 to 4, or stays put](../../docs/diagrams/textbook/91-offset.svg)
+**Figure 91.3.** On a number line from 0 to 5, line d sits at 3; when the hunk above grows, a +1 shift pushes it to 4, but when the bottom hunk is applied first, d never moves.
 
 The span arithmetic is the other half of the story. Two hunks with spans $[s_1, e_1)$ and $[s_2, e_2)$, where $e_j = s_j + |old_j|$ is the end of hunk $j$'s span, overlap exactly when $s_1 < e_2$ and $s_2 < e_1$ — when each one starts before the other ends. Here $s_j$ is the start, $e_j$ is the end, and the comparison is strict because the spans are half-open: a hunk ending at 2 and a hunk starting at 2 satisfy $s_2 = e_1$, so they do not overlap. The reference implementation checks a weaker condition, because it validates in ascending order: it only needs $s_{j+1} \geq e_j$, the next hunk starting at or after the previous hunk's end.
 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>91-descending-hunks — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 91-descending-hunks: apply hunks bottom-up.
+// Accent: restrained failure red on the hunk labels.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('91-descending-hunks:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 580;
+
+  function bracketR(x, y, h) {
+    b.push(D.path(D.wline(R, x, y + 6, x + 16, y + 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+    b.push(D.path(D.wline(R, x, y + 6, x, y + h - 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+    b.push(D.path(D.wline(R, x, y + h - 6, x + 16, y + h - 6, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  }
+
+  // big downward arrow: descending order
+  b.push(D.arrow(R, 80, 120, 80, 470, { color: D.INK, sw: 9, head: 34 }));
+  b.push(D.T(100, 150, zh ? '降序' : 'descending', 24, { weight: 700 }));
+
+  // the four lines a, b, c, d
+  const rows = ['a', 'b', 'c', 'd'];
+  rows.forEach((ch, i) => {
+    const y = 110 + i * 90;
+    b.push(D.path(D.wrect(R, 250, y, 200, 64, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.T(350, y + 43, ch, 36, { weight: 700, anchor: 'middle' }));
+  });
+  // hunk 1 around b, hunk 2 around d
+  bracketR(470, 200, 64);
+  b.push(D.T(500, 243, 'hunk 1', 28, { fill: D.FAILURE, weight: 700 }));
+  bracketR(470, 380, 64);
+  b.push(D.T(500, 423, 'hunk 2', 28, { fill: D.FAILURE, weight: 700 }));
+
+  // arrow to the result
+  b.push(D.T(622, 262, '→', 40, { weight: 700, anchor: 'middle' }));
+
+  // result: a, B1, B2, c, D
+  b.push(D.T(745, 90, zh ? '结果' : 'result', 28, { weight: 700, anchor: 'middle' }));
+  const res = ['a', 'B1', 'B2', 'c', 'D'];
+  res.forEach((ch, i) => {
+    const y = 110 + i * 58;
+    b.push(D.path(D.wrect(R, 660, y, 170, 48, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.T(745, y + 34, ch, 30, { weight: 700, anchor: 'middle' }));
+  });
+
+  b.push(D.T(60, 540, zh ? '先应用下面的 hunk，再应用上面的。' : 'Bottom hunk first, then the one above.', 30, { weight: 700, fatten: true }));
+  const title = zh ? '降序应用 hunk：a、B1、B2、c、D' : 'Applying hunks in descending order: a, B1, B2, c, D';
+  const desc = zh
+    ? 'a、b、c、d 四行：hunk 1 框住 b，hunk 2 框住 d。按降序从下往上应用，结果是 a、B1、B2、c、D。'
+    : 'Four lines a, b, c, d: hunk 1 brackets b and hunk 2 brackets d. Applied in descending order, bottom-up, the result is a, B1, B2, c, D.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

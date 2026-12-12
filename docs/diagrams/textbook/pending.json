@@ -7,7 +7,6 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "91-line-hunks",
   "92-path-boundary",
   "93-test-selection",
   "94-context-dependencies",

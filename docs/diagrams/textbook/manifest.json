@@ -459,5 +459,10 @@
     "90-reverse-arrows",
     "90-layer-stack",
     "90-scc-condense"
+  ],
+  "91-line-hunks": [
+    "91-descending-hunks",
+    "91-shift-bug",
+    "91-offset"
   ]
 }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>91-offset — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 91-offset: d moves 3 -> 4 when the hunk above grows;
+// d never moves when the bottom hunk is applied first.
+// Accent: restrained ochre (budget) on the +1 shift.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('91-offset:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 680;
+  const x0 = 90, step = 140; // ticks 0..5 -> 90..790
+
+  function numline(y) {
+    b.push(D.path(D.wline(R, 70, y, 820, y, 2.5), { stroke: D.INK, sw: 7 }));
+    for (let i = 0; i <= 5; i++) {
+      const x = x0 + i * step;
+      b.push(D.path(D.wline(R, x, y - 10, x, y + 10, 1.0), { stroke: D.INK, sw: 5 }));
+      b.push(D.T(x, y + 42, String(i), 24, { fill: D.MUTED, anchor: 'middle' }));
+    }
+  }
+  function dbox(cx, y, fill, stroke) {
+    b.push(D.path(D.wrect(R, cx - 40, y - 25, 80, 50, 10, 2.0), { fill: fill || '#FFFFFF', stroke: stroke || D.INK, sw: 8 }));
+    b.push(D.T(cx, y + 11, 'd', 32, { weight: 700, anchor: 'middle' }));
+  }
+
+  // panel 1: hunk above grows, d is pushed 3 -> 4
+  b.push(D.T(60, 64, zh ? '上面的 hunk 变长' : 'hunk above grows', 32, { weight: 700, fatten: true }));
+  numline(200);
+  b.push(D.T(510, 140, 'd = 3', 24, { fill: D.MUTED, anchor: 'middle' }));
+  dbox(510, 200, '#FFFFFF', D.INK);
+  b.push(D.arrow(R, 560, 160, 640, 160, { color: D.BUDGET, sw: 8, head: 26 }));
+  b.push(D.T(600, 145, '+1', 30, { fill: D.BUDGET, weight: 700, fatten: true, anchor: 'middle' }));
+  dbox(650, 200, '#FFF0D6', D.BUDGET);
+  b.push(D.T(650, 270, 'd → 4', 26, { fill: D.BUDGET, weight: 700, anchor: 'middle' }));
+
+  // panel 2: bottom hunk first, d never moves
+  b.push(D.T(60, 360, zh ? '下面的 hunk 先应用' : 'bottom hunk first', 32, { weight: 700, fatten: true }));
+  numline(500);
+  dbox(510, 500, '#FFFFFF', D.INK);
+  b.push(D.checkMark(R, 620, 500, 52, D.SUCCESS, 10));
+  b.push(D.T(680, 462, zh ? 'd 不动' : 'd never moves', 28, { fill: D.SUCCESS, weight: 700 }));
+
+  b.push(D.T(60, 620, zh ? '先应用下面的，行号就不动。' : 'Apply below first, and the line stays put.', 30, { weight: 700, fatten: true }));
+  const title = zh ? '偏移量：d 从 3 移到 4，还是原地不动' : 'The offset: d moves 3 to 4, or stays put';
+  const desc = zh
+    ? '数轴 0 到 5，行 d 在 3。上面的 hunk 变长后，+1 箭头把它推到 4；先应用下面的 hunk，d 从来不动。'
+    : 'A number line from 0 to 5 with line d at 3. When the hunk above grows, a +1 arrow pushes d to 4; when the bottom hunk is applied first, d never moves.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
