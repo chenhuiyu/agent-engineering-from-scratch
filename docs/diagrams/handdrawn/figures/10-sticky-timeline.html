@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>10-sticky-timeline — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 10-sticky-timeline: four sticky notes on a timeline — a stone tablet
+// (permanent fact), a clock (session override), a pencil (correction), a trash
+// can (delete) — plus a ghost copy of the old note bouncing off the trash can.
+// Accent: FAILURE red on the "too late" label and the ghost's cross.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('10-sticky-timeline:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(60, 78, '来晚了，已经删了。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '四张便利贴：事实、覆盖、修改、删除。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Too late, already deleted.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'Four sticky notes: fact, override, correction, delete.', 30));
+  }
+  // Timeline arrow above the notes.
+  b.push(D.arrow(R, 60, 250, 840, 250, { color: D.INK, sw: 7 }));
+  const notes = zh
+    ? ['永久事实', '会话覆盖', '修改', '删除']
+    : ['permanent fact', 'session override', 'correction', 'delete'];
+  for (let i = 0; i < 4; i++) {
+    const x = 60 + i * 205;
+    b.push(D.path(D.wline(R, x + 90, 250, x + 90, 300, 1.5), { stroke: D.INK, sw: 5 }));
+    // Alternate label heights so neighbours never touch.
+    b.push(D.T(x + 90, i % 2 === 0 ? 565 : 605, notes[i], 26, { weight: 700, anchor: 'middle' }));
+  }
+  // 1. Stone tablet: permanent fact.
+  b.push(D.path(D.wrect(R, 60, 300, 180, 190, 14, 2.0), { fill: '#DDE4EC', stroke: D.INK, sw: 8 }));
+  for (const y of [350, 395, 440]) {
+    b.push(D.path(D.wline(R, 90, y, 210, y, 1.5), { stroke: D.INK, sw: 6 }));
+  }
+  // 2. Clock on a note: session override.
+  b.push(D.path(D.wrect(R, 265, 300, 180, 190, 14, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.clock(R, 355, 395, 52, D.BUDGET, 8));
+  // 3. Pencil on a note: correction.
+  b.push(D.path(D.wrect(R, 470, 300, 180, 190, 14, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wline(R, 510, 440, 610, 340, 1.5), { stroke: D.MODEL, sw: 9 }));
+  b.push(D.path('M 610 340 L 632 318 L 624 352 Z', { fill: D.MODEL }));
+  b.push(D.path(D.wline(R, 510, 440, 496, 454, 1.5), { stroke: D.MODEL, sw: 9 }));
+  // 4. Trash can: delete.
+  b.push(D.path(D.wrect(R, 675, 300, 180, 190, 14, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.path('M 725 350 L 735 450 L 795 450 L 805 350 Z', { fill: D.PAPER, stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 712, 350, 818, 350, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 755, 380, 758, 430, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 772, 380, 772, 430, 1.5), { stroke: D.INK, sw: 5 }));
+  // Ghost copy of the old note bouncing off the trash can.
+  b.push(D.path(D.wrect(R, 690, 640, 150, 110, 12, 2.0), { fill: D.PAPER, stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(765, 690, zh ? '旧值' : 'old value', 24, { fill: D.FAINT, anchor: 'middle' }));
+  b.push(D.T(765, 726, '…', 24, { fill: D.FAINT, anchor: 'middle' }));
+  b.push(D.path('M 690 640 Q 660 600 640 620', { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.path('M 700 750 Q 670 780 650 760', { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(450, 700, zh ? '来晚了，已经删了。' : 'too late, already deleted', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(60, 836, '删除赢了：旧值无处可落。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 836, 'The old value has nowhere to land.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四张便利贴与被弹开的旧值幽灵' : 'Four sticky notes and the ghost of the old value';
+  const desc = zh
+    ? '时间线上的四张便利贴：石碑表示永久事实、闹钟表示会话覆盖、铅笔表示修改、垃圾桶表示删除；一个旧纸条的幽灵撞在垃圾桶上被弹开。'
+    : 'A timeline of four sticky notes: a stone tablet for the permanent fact, a clock for the session override, a pencil for the correction, a trash can for the delete; plus a ghost copy of the old note bouncing off the trash can.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

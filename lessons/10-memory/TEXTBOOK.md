@@ -52,7 +52,8 @@ One more distinction, because it prevents a confusion that shows up in every lat
 
 Let us watch a single preference go through five events. A user sets a language, overrides it for one session, changes it permanently, and then deletes it. Here is the whole run:
 
-![Fixture accuracy](../../docs/diagrams/textbook/10-concept.svg)
+![Three-stage filter: record, filter eligibility, retrieve](../../docs/diagrams/textbook/10-concept.svg)
+
 **Figure 10.1.** Scope and deletion are eligibility rules, not ranking scores. A fact is retrieved only if it is in scope, unexpired, and not deleted.
 
 Walk through it slowly, because every later section refers back to this timeline.
@@ -171,10 +172,12 @@ $$\mathrm{accuracy} = \frac{\mathrm{correct}}{\mathrm{total}}$$
 
 where $\mathrm{correct}$ is the number of queries answered correctly, $\mathrm{total}$ is the number of queries asked, and $\mathrm{accuracy}$ is the fraction of queries answered correctly. The `latest` policy gets 4 of 5, so its accuracy is $\frac{4}{5} = 0.8$. The `scoped` policy gets 5 of 5, so its accuracy is $\frac{5}{5} = 1.0$.
 
-![Fixture accuracy](../../docs/diagrams/textbook/10-worked.svg)
-**Figure 10.2.** Session overrides must not change permanent preferences; deletion removes eligible earlier values. The worked timeline has five events; the policy is judged on five queries.
+![Worked timeline: permanent value, session override, correction, delete](../../docs/diagrams/textbook/10-worked.svg)
 
-![Fixture accuracy](../../docs/diagrams/textbook/10-quantitative.svg)
+**Figure 10.2.** Session overrides must not change permanent preferences; deletion removes eligible earlier values. The worked timeline has four events; the policy is judged on five queries.
+
+![Accuracy bars: latest-only 0.8, scoped 1.0](../../docs/diagrams/textbook/10-quantitative.svg)
+
 **Figure 10.3.** Five deterministic queries, not a live model memory benchmark. Latest-only scores 0.8; scoped scores 1.0. The single error is the session override leaking into a new session.
 
 Three things in this table deserve attention.
@@ -211,7 +214,9 @@ $$t_{\mathrm{now}} \le t_{\mathrm{expiry}}$$
 
 where $t_{\mathrm{now}}$ is the current time, $t_{\mathrm{expiry}}$ is the time the fact expires, and the inequality says the fact may be used only while the current time has not passed its expiry. A session override that expires when the session ends is exactly this: an eligibility window, enforced at read time, not a deletion that someone must remember to perform.
 
-[FIGURE NEEDED: a hand-drawn doodle — a timeline of four sticky notes: a stone tablet for the permanent fact, a clock for the session override, a pencil for the correction, a trash can for the delete; plus a ghost copy of the old note bouncing off the trash can, with a big bold label reading "too late, already deleted".]
+![Four sticky notes and the ghost of the old value](../../docs/diagrams/textbook/10-sticky-timeline.svg)
+
+**Figure 10.4.** Permanent fact, session override, correction, delete — and a late copy of the old value bounces off the trash can: the tombstone outranks it.
 
 Notice the pattern across this section. Each fix moves a decision from a convention to a check: scope moves from "the writer remembers" to "the key contains the tenant and user"; ordering moves from "writes arrive in order" to "the revision decides"; deletion moves from "the row is gone" to "the tombstone says it is gone". A memory system that depends on everyone remembering the rules will eventually be betrayed by someone who forgot them. A memory system that enforces the rules in its data structures will not.
 
