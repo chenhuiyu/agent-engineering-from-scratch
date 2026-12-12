@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc"><title id="title">A product vanishes, a sum stays</title><desc id="desc">Above: 0.6 x 0.5 x 0.4 = 0.12, a speck. Below: -0.51 + -0.69 + -0.92 = -2.12, a readable total.</desc><rect width="900" height="980" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="82" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">A product vanishes. A sum stays.</text><text x="70" y="132" font-size="29" font-weight="400" fill="#111111">Same dominoes, different arithmetic.</text><text x="70" y="210" font-size="26" font-weight="400" fill="#536579">probabilities multiply</text><text x="156" y="245" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.6</text><text x="326" y="245" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.5</text><text x="496" y="245" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.4</text><path d="M 110 260 L 202 252 L 202 402 L 110 410 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M114.0 331.0 L127.9 328.9 L142.0 328.6 L155.9 326.6 L170.1 327.6 L184.1 326.5 L198.0 324.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="156" cy="292" r="9" fill="#111111"/><circle cx="156" cy="368" r="9" fill="#111111"/><text x="245" y="350" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">×</text><path d="M 280 260 L 372 252 L 372 402 L 280 410 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M284.0 331.0 L297.9 328.7 L311.9 327.9 L326.0 327.1 L340.0 325.9 L353.9 323.8 L368.0 324.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="326" cy="292" r="9" fill="#111111"/><circle cx="326" cy="368" r="9" fill="#111111"/><text x="415" y="350" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">×</text><path d="M 450 260 L 542 252 L 542 402 L 450 410 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M454.0 331.0 L468.1 330.9 L482.0 328.1 L496.1 328.9 L510.0 326.2 L524.0 324.6 L538.0 324.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="496" cy="292" r="9" fill="#111111"/><circle cx="496" cy="368" r="9" fill="#111111"/><path d="M570.0 335.0 L590.0 334.2 L610.0 334.4 L630.0 334.7 L650.0 335.5 L670.0 333.3 L690.0 335.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 690.0 335.0 L 666.0 345.1 L 666.0 324.9 Z" fill="#111111"/><circle cx="750" cy="335" r="7" fill="#111111"/><text x="750" y="395" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">0.12</text><text x="750" y="435" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">a speck</text><text x="450" y="590" font-size="90" font-weight="700" fill="#111111" text-anchor="middle">+</text><text x="70" y="640" font-size="26" font-weight="400" fill="#536579">logs add</text><text x="156" y="680" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.51</text><text x="326" y="680" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.69</text><text x="496" y="680" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.92</text><path d="M 110 695 L 202 687 L 202 837 L 110 845 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M114.0 766.0 L127.9 764.1 L141.9 762.9 L155.9 761.8 L170.0 761.3 L184.0 760.6 L198.0 759.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="156" cy="727" r="9" fill="#111111"/><circle cx="156" cy="803" r="9" fill="#111111"/><text x="245" y="785" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">+</text><path d="M 280 695 L 372 687 L 372 837 L 280 845 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M284.0 766.0 L297.9 763.5 L312.0 763.9 L326.1 763.4 L340.1 762.7 L353.9 758.9 L368.0 759.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="326" cy="727" r="9" fill="#111111"/><circle cx="326" cy="803" r="9" fill="#111111"/><text x="415" y="785" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">+</text><path d="M 450 695 L 542 687 L 542 837 L 450 845 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M454.0 766.0 L468.0 764.6 L482.0 763.6 L495.9 761.7 L509.9 759.8 L524.0 760.3 L538.0 759.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="496" cy="727" r="9" fill="#111111"/><circle cx="496" cy="803" r="9" fill="#111111"/><path d="M570.0 770.0 L585.0 772.0 L600.0 769.1 L615.0 769.2 L630.0 770.9 L645.0 770.6 L660.0 770.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M 660.0 770.0 L 636.0 780.1 L 636.0 759.9 Z" fill="#177245"/><text x="760" y="782" font-size="40" font-weight="700" fill="#177245" text-anchor="middle">-2.12</text><text x="760" y="825" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">readable total</text><text x="70" y="930" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Logs turn a vanishing product into a sum.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc"><title id="title">A product vanishes, a sum stays</title><desc id="desc">Above: 0.6 x 0.5 x 0.4 = 0.12, a speck. Below: -0.51 + -0.69 + -0.92 = -2.12, a readable total.</desc><rect width="1200" height="1120" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="82" font-size="44" font-weight="700" fill="#111111">A product vanishes. A sum stays.</text>
+<text x="70" y="132" font-size="29" fill="#111111">Same dominoes, different arithmetic.</text>
+<text x="70" y="208" font-size="26" fill="#536579">probabilities multiply</text>
+<rect x="150" y="258" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="150" y1="333" x2="270" y2="333" stroke="#111111" stroke-width="5"/>
+<circle cx="210" cy="300" r="9" fill="#111111"/>
+<circle cx="210" cy="376" r="9" fill="#111111"/>
+<text x="210" y="246" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.6</text>
+<rect x="380" y="258" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="380" y1="333" x2="500" y2="333" stroke="#111111" stroke-width="5"/>
+<circle cx="440" cy="300" r="9" fill="#111111"/>
+<circle cx="440" cy="376" r="9" fill="#111111"/>
+<text x="440" y="246" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.5</text>
+<rect x="610" y="258" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="610" y1="333" x2="730" y2="333" stroke="#111111" stroke-width="5"/>
+<circle cx="670" cy="300" r="9" fill="#111111"/>
+<circle cx="670" cy="376" r="9" fill="#111111"/>
+<text x="670" y="246" font-size="36" font-weight="700" fill="#111111" text-anchor="middle">0.4</text>
+<text x="325" y="350" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">×</text>
+<text x="555" y="350" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">×</text>
+<line x1="770" y1="340" x2="880" y2="340" stroke="#111111" stroke-width="7"/>
+<path d="M 880 340 L 856 328 L 856 352 Z" fill="#111111"/>
+<circle cx="950" cy="340" r="7" fill="#111111"/>
+<text x="1000" y="405" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">0.12</text>
+<text x="1000" y="445" font-size="24" fill="#536579" text-anchor="middle">a speck</text>
+<text x="600" y="560" font-size="90" font-weight="700" fill="#111111" text-anchor="middle">+</text>
+<text x="70" y="648" font-size="26" fill="#536579">logs add</text>
+<rect x="150" y="698" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="150" y1="773" x2="270" y2="773" stroke="#111111" stroke-width="5"/>
+<circle cx="210" cy="740" r="9" fill="#111111"/>
+<circle cx="210" cy="816" r="9" fill="#111111"/>
+<text x="210" y="686" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.51</text>
+<rect x="380" y="698" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="380" y1="773" x2="500" y2="773" stroke="#111111" stroke-width="5"/>
+<circle cx="440" cy="740" r="9" fill="#111111"/>
+<circle cx="440" cy="816" r="9" fill="#111111"/>
+<text x="440" y="686" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.69</text>
+<rect x="610" y="698" width="120" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+<line x1="610" y1="773" x2="730" y2="773" stroke="#111111" stroke-width="5"/>
+<circle cx="670" cy="740" r="9" fill="#111111"/>
+<circle cx="670" cy="816" r="9" fill="#111111"/>
+<text x="670" y="686" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">-0.92</text>
+<text x="325" y="785" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">+</text>
+<text x="555" y="785" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">+</text>
+<line x1="770" y1="778" x2="880" y2="778" stroke="#177245" stroke-width="7"/>
+<path d="M 880 778 L 856 766 L 856 790 Z" fill="#177245"/>
+<text x="1000" y="790" font-size="40" font-weight="700" fill="#177245" text-anchor="middle">-2.12</text>
+<text x="1000" y="833" font-size="24" fill="#536579" text-anchor="middle">readable total</text>
+<text x="70" y="1075" font-size="32" font-weight="700" fill="#111111">Logs turn a vanishing product into a sum.</text>
+</g>
+</svg>
