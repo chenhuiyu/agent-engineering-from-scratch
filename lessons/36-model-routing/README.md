@@ -1,137 +1,63 @@
-# Model cascades and quality-cost frontiers
+<!-- landing-page -->
+# Model routing and Pareto frontiers
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L5 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A cascade routes easy tasks to a cheap model and escalates uncertain tasks to a stronger model. Expected cost C=c_small+P(escalate)c_large, while latency includes serial escalation. Confidence thresholds need calibration on representative data; a cheap model may be confidently wrong. Pareto-optimal options are not dominated simultaneously in quality, latency and cost.
+**Level:** L5 · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 06 and 32, especially the agent loop and budgets
 
-Figure: a router matches each task to a model — cheap and fast for easy tasks, large and careful for hard ones.
+## What you will learn
 
-![Model cascades and quality-cost frontiers — diagram](../../docs/diagrams/mermaid/36-model-routing.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a router, a cascade, an escalation rate, dominance, and a Pareto frontier are, and how they fit together.
+- How to compute the set of non-dominated options, and why identical options both survive.
+- How to price a cascade honestly: expected cost, and why the weighted average is wrong.
+- When a cascade stops saving money: the breakeven escalation rate.
+- Why a confidently-wrong cheap model is the most dangerous routing failure, and what defends against it.
+- How to choose a confidence threshold on validation data without tuning on the test set.
+- How the frontier computation scales with the number of options, and when that matters.
+- When a cascade beats a direct router, and when always-large is the right answer.
+- What production adds on top of the teaching frontier: calibration, safety overrides, and p95 latency.
+- What this lesson does not cover: building a learned router, or a production routing service — the textbook names those as the next steps.
+- How to test a frontier without any models: the dominance contract is checkable from the numbers alone.
 
-```
-graph TD
-    A["Task arrives"] --> B["Router scores task"]
-    B --> C["Easy task?"]
-    C -->|"yes"| D["Small model"]
-    C -->|"no"| E["Large model"]
-    D --> F["Answer"]
-    E --> F
-    F --> G["Log cost and quality"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can price a cascade and its breakeven rate by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A small model costs 1, large 5, escalation rate 20%; expected cost is 2, versus 5 for always-large. This is illustrative, not measured.
+## Run the lab
 
-Figure: with a small model at 1, a large model at 5 and a 20 percent escalation rate, expected cost is 2.
-
-![Cascade math: expected cost 2 vs always-large 5](../../docs/diagrams/mermaid/36-model-routing-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Small model cost 1"] --> C["Expected cost"]
-    B["Large model cost 5"] --> C
-    D["Escalation rate 20 percent"] --> C
-    C --> E["C = 1 + 0.2*5 = 2"]
-    E --> F["vs always-large: 5"]
-    F --> G["Save 60 percent when routing works"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement frontier(options): each option has id, quality (maximize), cost and latency (minimize). Return sorted non-dominated IDs.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `frontier(options)` in [exercise.py](exercise.py): it takes options with `id`, `quality` (maximize), `cost` and `latency` (minimize), and returns the sorted ids of the non-dominated options.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 36-model-routing --exercise
-```
-
-## 4. Advanced assignment
-
-Sweep thresholds on dev traces, choose under quality and safety constraints, then report held-out quality and actual cost.
-
-Figure: an option beaten on quality, cost and latency at once is dominated; the rest form the frontier.
-
-![Pareto frontier: dominated options drop out](../../docs/diagrams/mermaid/36-model-routing-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Options: quality, cost, latency"] --> B["Option X dominated?"]
-    B -->|yes: another option is better on all three| C["Drop X"]
-    B -->|no| D["Keep X on frontier"]
-    C --> E["frontier(options)"]
-    D --> E
-    E --> F["Return sorted non-dominated IDs"]
-    G["Cheap model confidently wrong"] --> H["Confidence thresholds need calibration"]
-    H --> F
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://developers.openai.com/cookbook/topic/agents
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A router chooses among models or a cascade based on task features and constraints. Routing saves expected cost only when cheap-model success and escalation behavior justify it. Confidence is not truth; routing thresholds need held-out calibration and guardrails for high-risk tasks.
-
-### Predict before revealing the answer
-
-**Question:** Cheap model costs1, expensive costs5, 30% escalate after cheap attempt. Expected cascade cost? Compare direct expensive.
-
-<details><summary>Worked answer</summary>
-
-1+.3*5=2.5 vs5, assuming every task starts cheap and escalation cost additive. This says nothing about quality; false non-escalation may reduce success. Latency distribution also includes both stages for escalated tasks.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def frontier(options):
-    def dominates(a,b):
-        return a['quality']>=b['quality'] and a['cost']<=b['cost'] and a['latency']<=b['latency'] and (a['quality']>b['quality'] or a['cost']<b['cost'] or a['latency']<b['latency'])
-    return sorted(a['id'] for a in options if not any(dominates(b,a) for b in options))
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 36-model-routing
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 36-model-routing --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: sweep thresholds on dev traces, choose under quality and safety constraints, then report held-out quality and actual cost.
+The reference design is in the textbook, §12, Q4.
 
-Freeze tasks, measure cheap/expensive outputs and calibrated risk features. Sweep threshold on validation, compare cost-quality Pareto and p95, preserve safety class overrides. Report incorrect accepted cheap answers, escalation rate and actual task outcomes on heldout. Avoid using test labels to route.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

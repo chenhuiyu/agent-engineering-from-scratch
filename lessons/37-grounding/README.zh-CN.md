@@ -1,137 +1,63 @@
-# 证据溯源与引用验证
+<!-- landing-page -->
+# 接地与引用验证
 
-[English](README.md) · [课程主页](../../README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.md)
 
-**L3 · 60–120 min**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材章节是本课的完整内容：故事、定义、实例演算、故障模式、数学和带完整解答的 Q1–Q5 练习。本页只是一个着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-引用应指向可访问来源并支持主张。仅检查存在性不能证明蕴含关系。存储证据 ID 与版本，分离授权和事实验证。本实验检查原文片段，对改写和多跳推理不充分。
+**级别：** L3 · **建议用时：** 60–120 分钟 · **前置知识：** 第 6 课和第 9 课，尤其是 Agent 循环和检索
 
-图：每个主张都需要证据——有支撑的主张附上引用，无支撑的主张宁可弃答也不编造来源。
+## 学完之后你会
 
-![证据溯源与引用验证 — 图表](../../docs/diagrams/mermaid/37-grounding.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 知道主张、证据、片段、支持和弃答是什么，以及它们如何组合。
+- 会对照主张引用的证据检查一条主张，四个守卫按有意的顺序排列。
+- 知道为什么引用是一个指针、不是一份证明，为什么数引用不等于接地。
+- 会区分得到支持、被反驳和证据不足的主张，并知道每种该怎么应对。
+- 知道为什么精确匹配会放过被截断的子字符串和否定的引用，又会拒绝真实的换说法。
+- 会诚实地度量一个检查器：精确率、召回率和接地覆盖率。
+- 知道检查器随主张数和文档长度如何增长，以及为什么片段胜过整份文档。
+- 知道精确匹配什么时候够用，什么时候蕴含判断器值得它的成本。
+- 知道生产环境在教学版检查器之上还加了什么：版本、蕴含和弃答跟踪。
+- 知道本课不讲什么：造蕴含判断器和生产级接地服务——教材把它们列为下一步。
+- 会在没有任何模型的情况下测试检查器：验证契约只用文本就能核查。
 
-```
-graph TD
-    A["Claim"] --> B["Find evidence"]
-    B --> C["Evidence supports?"]
-    C -->|"yes"| D["Answer with citation"]
-    C -->|"no"| E["Abstain"]
-    C -->|"unclear"| E
-    B --> F["No evidence found"]
-    F --> E
-```
-</details>
+## 完成标准
 
-## 2. 工程案例
+- [ ] 我能讲清楚关键思想和它们的取舍。
+- [ ] 我能从一个样本手算精确率和召回率。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情形，并尝试了拓展作业。
+- [ ] 我能说出生产部署还缺什么。
 
-答案引用 A，但引文仅在 B 中存在，应拒绝而非猜测替代来源。
+## 跑实验
 
-图：引用文档 A、引文却只存在于文档 B 的主张被拒绝，而不是靠猜测修补。
-
-![工程案例：只存在于文档 B 的引文](../../docs/diagrams/mermaid/37-grounding-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant A as Agent
-    participant V as verify(claims, evidence)
-    A->>V: claim cites doc A, quote Q
-    V->>V: Q in evidence[A]?
-    Note over V: Q exists only in doc B
-    V-->>A: false, reject
-    Note over A: do not guess a replacement
-    A->>V: claim cites doc B, quote Q
-    V-->>A: true
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 verify(claims,evidence)，claims 为 (id,quote)，evidence 为已授权 ID 到文本；所有非空引用精确存在才返回 True，空 claims 失败。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `verify(claims, evidence)`：主张是（证据 id，引用）对，证据把允许的 id 映射到文本；只有每条主张非空、且它的精确引用出现在被引用的文档里时才返回真，空的主张列表返回假。
+3. 用下面的 `--exercise` 命令，对你的实现跑验收测试。
+4. 给测试至少加两个反面或边界情形。
+5. 只有自己尝试过之后，再对照参考实现。
 
 ```bash
-python scripts/check.py 37-grounding --exercise
-```
-
-## 4. 进阶研究作业
-
-构建蕴含 rubric，评估幻觉引用、版本冲突与拒答；分离检索和生成错误。
-
-图：来源存在也不一定支撑主张；改写与多跳主张需要比精确引文检查更多的验证。
-
-![存在不等于蕴含](../../docs/diagrams/mermaid/37-grounding-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Evidence exists"] --> B["Does it entail the claim?"]
-    B -->|no| C["Unsupported: abstain"]
-    B -->|yes| D["Answer with citation"]
-    E["Exact quote match"] --> F["Useful but insufficient"]
-    F --> G["Paraphrases and multi-hop claims need more"]
-    G --> C
-    H["Empty claims"] --> I["Fail"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://arxiv.org/abs/2005.11401
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Grounding 问事实是否有引用支持非貌似可信。答案拆原子事实，保源 Span/版本/范围。引用可真实却无关、陈旧或矛盾。检索分非蕴含。
-
-### 先预测，再看答案
-
-**问题：** 来源说退货30天，答案30天且免费配送。整答有依据吗？
-
-<details><summary>完整参考解析</summary>
-
-仅首事实支持，第二需证据或删/不确定。单引用不能包无关事实。支持事实/检查事实与必要事实完整度分报。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def verify(claims,evidence):
-    return bool(claims) and all(i in evidence and isinstance(q,str) and bool(q.strip()) and q in evidence[i] for i,q in claims)
-```
-
-</details>
-
-```bash
+# 在仓库根目录下：对参考实现跑验收测试
 python scripts/check.py 37-grounding
+
+# 对 exercise.py 里你自己的实现跑同样的测试
 python scripts/check.py 37-grounding --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你的实现跑同样的测试，两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+如果测试失败，先读失败信息：它指出了哪个契约被打破了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：做一个蕴含评分标准，评估幻觉引用、版本冲突和弃答；把检索错误和生成错误分开。
+参考设计在教材 §12 Q4。
 
-构造直接支持、缺证据、否定、冲突版本、猜对无支持。每 Claim 映授权 Span。比有引用与逐事实校验，人工校准测拒答/精确/覆盖。冲突按权威版本非仅新鲜。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

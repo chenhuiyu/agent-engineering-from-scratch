@@ -1,112 +1,64 @@
-# 变成本工具的亏损轮询调度
+<!-- landing-page -->
+# 变成本工具的赤字轮询
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../38-backpressure/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.md)
 
-**L4 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、实例演算、故障模式、数学和带完整解答的 Q1–Q5 练习。本页只是一个着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-按请求轮询在任务成本不等时可能不公平。DRR 每轮为租户增加 quantum 信用，按 FIFO 执行信用足够的任务，队列清空后重置信用。成本表示估计工作单位非实际耗时。本有限负载模拟不实现到达或并发资源隔离。
+**级别：** L4 · **建议用时：** 90–180 分钟 · **前置知识：** 第 6 课和第 38 课，尤其是 Agent 循环和背压
 
-![Deficit round-robin for variable-cost tools](../../docs/diagrams/mermaid/88-fair-queue-1.svg)
+## 学完之后你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 知道租户、量子、信用额度、轮次和 FIFO 是什么，以及它们如何组合。
+- 会用赤字轮询把信用额度花在 FIFO 任务上，理解大任务为什么要攒几轮。
+- 会用跳数跳过队首任务跑不了的轮次，理解百万成本的任务为什么一次跳跃就完成。
+- 知道大任务第一次跑要等多久，以及这份等待换来了什么。
+- 会用 Jain 指数度量公平，知道它量的是什么、量不了什么。
+- 知道任务成本不同时，按请求轮询为什么不公平。
+- 知道空闲租户为什么不能存信用额度，以及活跃集合怎么强制这一点。
+- 知道调度器的时间和内存随任务数和租户数如何增长。
+- 知道 FIFO、按请求轮询、DRR 和加权 DRR 各自适合什么时候，以及截止时间什么时候胜过公平。
+- 知道生产环境在教学版调度器之上还加了什么：到达、截止时间、权重和信用额度上限。
+- 知道本课不讲什么：并发执行和生产级调度器——教材把它们列为下一步。
+- 会在没有任何 worker 的情况下测试调度器：顺序契约只用队列就能核查。
 
-```
-graph LR
-    A["Per-tenant FIFO"] -->
-    B["Add quantum"] -->
-    C["Spend deficit"] -->
-    D["Next tenant"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清楚关键思想和它们的取舍。
+- [ ] 我能手算一个调度及其信用额度。
+- [ ] 我的练习通过了提供的测试。
+- [ ] 我加了边界情形，并尝试了拓展作业。
+- [ ] 我能说出生产部署还缺什么。
 
-A 任务成本 3、B 三个成本 1 的任务，quantum=1：A 累积信用期间 B 执行小任务。
+## 跑实验
 
-## 3. 动手实验
-
-schedule 输入租户→正整数任务成本，返回 (租户,成本) 执行顺序；租户按确定顺序。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 88-fair-queue --exercise
-python scripts/check.py 88-fair-queue
-```
-
-## 4. 消融与研究作业
-
-模拟偏斜租户负载，比较 FIFO、轮询和 DRR 的工作份额、尾延迟及饥饿。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://dl.acm.org/doi/10.1145/217382.217453
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-DRR 每租户配工作信用，FIFO 成本适合才服务，积压余信用保留，空队重置。工作单位公平异于请求数，变长明显；估成本准确影响实际公平。
-
-### 先预测，再看答案
-
-**问题：** A任务成本10、B1、每轮 Q2，A 首服务需几轮？请求 RR 怎样？
-
-<details><summary>完整参考解析</summary>
-
-A积5轮；B积压每轮至2。请求 RR 各一，A 每轮工作十倍。DRR 假设下近长期等工作非等等待。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def schedule(queues,quantum):
-    from collections import deque
-    if type(quantum) is not int or quantum<1 or any(type(c) is not int or c<1 for q in queues.values() for c in q):raise ValueError("invalid jobs")
-    q={k:deque(v) for k,v in queues.items()};credit=dict.fromkeys(q,0);out=[]
-    active=sorted(k for k,v in q.items() if v)
-    while active:
-        # Jump idle rounds when no head can fit after one quantum.
-        jump=max(1,min((q[k][0]-credit[k]+quantum-1)//quantum for k in active))
-        for k in active:
-            credit[k]+=jump*quantum
-            while q[k] and q[k][0]<=credit[k]:
-                c=q[k].popleft();credit[k]-=c;out.append((k,c))
-        active=[k for k in active if q[k]]
-    return out
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `schedule(queues, quantum)`：把租户名映射到正整数任务成本列表，返回（租户，成本）的执行顺序，按排好序的租户顺序确定。
+3. 用下面的 `--exercise` 命令，对你的实现跑验收测试。
+4. 给测试至少加两个反面或边界情形。
+5. 只有自己尝试过之后，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考实现跑验收测试
 python scripts/check.py 88-fair-queue
+
+# 对 exercise.py 里你自己的实现跑同样的测试
 python scripts/check.py 88-fair-queue --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你的实现跑同样的测试，两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+如果测试失败，先读失败信息：它指出了哪个契约被打破了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+拓展作业：模拟偏斜的租户工作量，比较 FIFO、轮询和 DRR 的工作份额、尾部延迟和饿死。
+参考设计在教材 §12 Q4。
 
-持续租户混尺寸到达，按实际工作比 FIFO/请求 RR/DRR/加权。报份额 Jain 尾等待饥饿；加估误差 deadline；闲租户不无限积信用。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
