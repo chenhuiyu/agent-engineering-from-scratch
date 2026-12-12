@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>97-two-budgets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 97-two-budgets: five fresh 5 s timeouts stack to 25 s past the user's patience; one shared 10 s deadline fits.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('97-two-budgets:' + locale);
+  const b = [];
+  const W = 900, H = 940;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+
+  b.push(D.T(70, 82, zh ? '会加起来的预算，对会截断的预算。' : 'A budget that adds up, a budget that caps.', 34, { weight: 700, fatten: true }));
+
+  // Patience line: the same short line in both panels.
+  b.push(D.path(D.wline(R, 130, 700, 360, 700, 2.5), { stroke: AMBER, sw: 8 }));
+  b.push(D.T(245, 740, zh ? '用户的耐心：10 秒' : "user's patience: 10 s", 24, { anchor: 'middle', fill: AMBER }));
+  b.push(D.path(D.wline(R, 540, 700, 770, 700, 2.5), { stroke: AMBER, sw: 8 }));
+  b.push(D.T(655, 740, zh ? '用户的耐心：10 秒' : "user's patience: 10 s", 24, { anchor: 'middle', fill: AMBER }));
+
+  // Left: five stacked blocks, each one per-call timeout of 5 s, towering over the line.
+  b.push(D.T(245, 150, zh ? '每次调用超时 5 秒' : 'per-call timeout: 5 s', 26, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 5; i++) {
+    const y = 600 - i * 88;
+    b.push(D.path(D.wrect(R, 165, y, 160, 80, 10, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(245, y + 50, '5 s', 30, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(245, 800, zh ? '5 × 5 秒 = 25 秒' : '5 × 5 s = 25 s', 30, { weight: 700, anchor: 'middle', fill: '#B4233A' }));
+  b.push(D.T(245, 842, zh ? '超出耐心 15 秒' : '15 s past patience', 26, { anchor: 'middle', fill: '#B4233A' }));
+
+  // Right: one short block, the shared deadline, fitting under the line.
+  b.push(D.T(655, 150, zh ? '共享截止时间' : 'shared deadline', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 575, 620, 160, 80, 10, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(655, 670, '10 s', 30, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(655, 800, zh ? '一共 10 秒' : '10 s total', 30, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(655, 842, zh ? '刚好落在耐心下面' : 'fits neatly under patience', 26, { anchor: 'middle', fill: AMBER }));
+  b.push(D.checkMark(R, 790, 660, 48, '#177245'));
+
+  const title = zh ? '会加起来的预算，对会截断的预算' : 'A budget that adds up, a budget that caps';
+  const desc = zh
+    ? '并排两根条形：第一根是五个标着每次调用超时 5 秒的小方块叠起来的高塔，共 25 秒，高过标作用户耐心 10 秒的短线；第二根是一根标着共享截止时间 10 秒的短方块，整齐地落在同一条线下面。'
+    : 'Two bars side by side: the first is a stack of five small blocks each labelled with the per-call timeout of 5 s, 25 s in total, towering over a short line marked as the user’s patience of 10 s; the second is a single short block labelled with the shared deadline of 10 s, fitting neatly under the same line.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

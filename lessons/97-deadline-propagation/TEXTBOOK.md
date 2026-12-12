@@ -40,7 +40,7 @@ One more distinction, because it prevents a common confusion later: a **deadline
 
 Let us watch a single task go through the deadline calculation. The deadline is $D = 10$, where $D$ is the absolute deadline in seconds on the shared clock. The task makes calls at different times, and each call has its own local limit. Here is the whole run, with six calls — three that may proceed and three that must not start, each for a different reason.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained teal accent and big bold labels. Draw a horizontal timeline with a big flag at the end labelled as the deadline; three blocks sit on the line, each shorter than the space left before the flag, and a fourth block that would run past the flag is stopped at the line with a hand held up. The picture should read like a race against a finish line, not a flowchart.]
+![Race against the deadline](../../docs/diagrams/textbook/97-timeline-flag.svg)
 
 **Figure 97.1.** One deadline, six calls. Each call gets the smaller of its local limit and the time left.
 
@@ -158,7 +158,7 @@ Here $W_{\text{shared}}$ is the worst total wait with a shared deadline and $D$ 
 
 > **Key idea.** Per-call timeouts bound the parts and leave the total unbounded. A shared deadline bounds the total and lets the parts divide it. The difference between a sum and a cap is the difference between a hope and a guarantee. No per-call tuning fixes this, because the problem is not the size of the timeout — it is that each fresh timeout is a new budget, and the budgets add.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw two bars side by side: the first bar is a stack of five small blocks labelled with the per-call timeout, towering over a short line marked as the user's patience; the second bar is a single short block labelled with the shared deadline, fitting neatly under the same line. The picture should read like a budget that adds up versus a budget that caps, not a flowchart.]
+![Two budgets](../../docs/diagrams/textbook/97-two-budgets.svg)
 
 **Figure 97.2.** Five fresh timeouts stack past the user's patience. One shared deadline fits under it.
 
@@ -212,7 +212,8 @@ $$R = \max(0, \min(1, 2 - 1.4)) - 0.1 = 0.6 - 0.1 = 0.5$$
 
 Here $R$ is the child's timeout in seconds, $1$ is the local cap, $2$ is the deadline, $1.4$ is the time already spent, $0.6$ is the remaining time, and $0.1$ is the reserve. The child gets half a second, and the parent keeps a tenth of a second to finish cleanly. The numbers are decimal arithmetic; the floating-point computation returns $0.5000000000000001$, and Section 5 already said the dust does not matter for a timeout. What matters is the structure: the minimum caps the call, and the reserve is subtracted after it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained violet accent and big bold labels. Draw a number line from 0 to 10 with a flag at 10; a staircase of five small steps climbs the line, each step labelled with its call and its remaining time, and the staircase stops exactly at the flag no matter how many steps there are. The picture should read like a proof by picture, not a flowchart.]
+![Number line staircase](../../docs/diagrams/textbook/97-number-line.svg)
+**Figure 97.3.** Five steps climb the number line from 0 to 10 and stop exactly at the flag: each step is only as tall as the time its call has left.
 
 ## 9. The cost of bounding every call
 

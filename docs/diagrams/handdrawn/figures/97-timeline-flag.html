@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>97-timeline-flag — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 97-timeline-flag: three blocks fit before the deadline flag; a fourth that would run past is stopped by a hand.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('97-timeline-flag:' + locale);
+  const b = [];
+  const W = 900, H = 830;
+  const zh = locale === 'zh-CN';
+  const TEAL = '#087C78', TEAL_FILL = '#DDF5F1';
+
+  function hand(cx, cy, s) {
+    const parts = [];
+    parts.push(D.path(D.wrect(R, cx - s * 0.5, cy - s * 0.15, s, s * 0.65, 14, 2), { stroke: D.INK, sw: 8 }));
+    for (let i = 0; i < 4; i++) {
+      const fx = cx - s * 0.38 + i * s * 0.25;
+      parts.push(D.path(D.wcircle(R, fx, cy - s * 0.22, s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    parts.push(D.path(D.wline(R, cx + s * 0.5, cy + s * 0.12, cx + s * 0.72, cy - s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    return parts.join('');
+  }
+
+  b.push(D.T(70, 82, zh ? '与终点线赛跑：三块能进，一块被拦下。' : 'A race against the finish line.', 34, { weight: 700, fatten: true }));
+
+  // Timeline.
+  b.push(D.path(D.wline(R, 70, 420, 810, 420, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(70, 460, '0', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Deadline flag at the end.
+  b.push(D.path(D.wline(R, 810, 300, 810, 420, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 810 300 L 882 322 L 810 346 Z', { fill: TEAL_FILL, stroke: TEAL, sw: 7 }));
+  b.push(D.T(846, 392, 'D = 10', 28, { weight: 700, anchor: 'middle', fill: TEAL }));
+  b.push(D.T(895, 288, zh ? '截止时间' : 'deadline', 26, { weight: 700, anchor: 'end', fill: TEAL }));
+
+  // Three blocks that fit, each shorter than the space left before the flag.
+  const blocks = [
+    { x: 110, w: 110, label: zh ? '1 · 2 秒' : '1 · 2 s' },
+    { x: 270, w: 100, label: zh ? '2 · 3 秒' : '2 · 3 s' },
+    { x: 420, w: 90, label: zh ? '3 · 0.5 秒' : '3 · 0.5 s' },
+  ];
+  for (const bk of blocks) {
+    b.push(D.path(D.wrect(R, bk.x, 350, bk.w, 70, 12, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+    b.push(D.T(bk.x + bk.w / 2, 500, bk.label, 22, { anchor: 'middle', fill: TEAL }));
+    b.push(D.checkMark(R, bk.x + bk.w / 2, 540, 40, TEAL));
+  }
+
+  // Fourth block that would run past the flag, stopped by a raised hand.
+  b.push(D.path(D.wrect(R, 560, 350, 150, 70, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(635, 500, zh ? '4 · 太长了' : '4 · too long', 22, { anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 710, 385, 745, 385, 1.5), { stroke: '#B4233A', sw: 7 }));
+  b.push(D.crossMark(R, 635, 385, 34, '#B4233A'));
+  b.push(hand(735, 290, 80));
+  b.push(D.T(735, 238, zh ? '停！' : 'stop!', 28, { weight: 700, anchor: 'middle', fill: '#B4233A' }));
+
+  b.push(D.T(450, 640, zh ? '每个方块都比旗前剩下的空间短。' : 'Each block is shorter than the space left before the flag.', 28, { anchor: 'middle' }));
+  b.push(D.T(450, 690, zh ? '跑过旗的那个，根本不出发。' : 'The one that would run past the flag never starts.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '与终点线赛跑' : 'A race against the finish line';
+  const desc = zh
+    ? '一条水平时间线，末尾一面大旗标作截止时间 D = 10；三个方块坐在时间线上，每个都比旗前剩下的空间短；第四个会跑过旗的方块在时间线处被一只举起的手拦下。'
+    : 'A horizontal timeline with a big flag at the end labelled as the deadline D = 10; three blocks sit on the line, each shorter than the space left before the flag, and a fourth block that would run past the flag is stopped at the line with a hand held up.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

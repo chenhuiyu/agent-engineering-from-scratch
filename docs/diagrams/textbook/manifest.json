@@ -489,5 +489,10 @@
     "96-forward-back",
     "96-block-tower",
     "96-staircase-cost"
+  ],
+  "97-deadline-propagation": [
+    "97-timeline-flag",
+    "97-two-budgets",
+    "97-number-line"
   ]
 }

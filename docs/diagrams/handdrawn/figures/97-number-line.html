@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>97-number-line — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 97-number-line: a staircase of five steps climbs the 0..10 number line and stops exactly at the flag.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('97-number-line:' + locale);
+  const b = [];
+  const W = 900, H = 920;
+  const zh = locale === 'zh-CN';
+  const PURPLE = '#7043B8', PURPLE_FILL = '#F2EAFE';
+
+  b.push(D.T(70, 82, zh ? '不管多少级台阶，都在旗处恰好停下。' : 'However many steps, it stops at the flag.', 34, { weight: 700, fatten: true }));
+
+  // Number line from 0 to 10, flag at 10.
+  const x0 = 90, x1 = 810, y = 620;
+  b.push(D.path(D.wline(R, x0, y, x1, y, 2.5), { stroke: D.INK, sw: 8 }));
+  for (let v = 0; v <= 10; v += 2) {
+    const x = x0 + (x1 - x0) * (v / 10);
+    b.push(D.path(D.wline(R, x, y, x, y + 12, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.T(x, y + 44, String(v), 24, { anchor: 'middle', fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, x1, y - 130, x1, y, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(`M ${x1} ${y - 130} L ${x1 + 66} ${y - 112} L ${x1} ${y - 92} Z`, { fill: PURPLE_FILL, stroke: PURPLE, sw: 7 }));
+  b.push(D.T(x1 + 33, y - 168, 'D = 10', 28, { weight: 700, anchor: 'middle', fill: PURPLE }));
+
+  // Staircase of five steps climbing the line, ending exactly at the flag.
+  const steps = [
+    { x: 130, w: 120, h: 60, label: zh ? '调用 1 · R = 2 秒' : 'call 1 · R = 2 s' },
+    { x: 250, w: 120, h: 110, label: zh ? '调用 2 · R = 3 秒' : 'call 2 · R = 3 s' },
+    { x: 370, w: 120, h: 160, label: zh ? '调用 3 · R = 0.5 秒' : 'call 3 · R = 0.5 s' },
+    { x: 490, w: 120, h: 210, label: zh ? '调用 4 · R = 0.6 秒' : 'call 4 · R = 0.6 s' },
+    { x: 610, w: 180, h: 260, label: zh ? '调用 5 · R = 0 秒' : 'call 5 · R = 0 s' },
+  ];
+  for (const st of steps) {
+    b.push(D.path(D.wrect(R, st.x, y - st.h, st.w, st.h, 10, 2.0), { fill: PURPLE_FILL, stroke: PURPLE, sw: 7 }));
+  }
+  // Step labels above each step.
+  b.push(D.T(190, 520, zh ? '调用 1' : 'call 1', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(190, 486, 'R = 2 s', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(310, 470, zh ? '调用 2' : 'call 2', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(310, 436, 'R = 3 s', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(430, 420, zh ? '调用 3' : 'call 3', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(430, 386, 'R = 0.5 s', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(550, 370, zh ? '调用 4' : 'call 4', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(550, 336, 'R = 0.6 s', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(700, 320, zh ? '调用 5' : 'call 5', 24, { anchor: 'middle', fill: PURPLE }));
+  b.push(D.T(700, 286, 'R = 0 s', 24, { anchor: 'middle', fill: PURPLE }));
+  // The last step stops: no time left.
+  b.push(D.T(700, 240, zh ? '没时间了，停下' : 'no time left — stops', 24, { weight: 700, anchor: 'middle', fill: '#B4233A' }));
+
+  b.push(D.T(450, 760, zh ? '每级台阶的高度是它那次调用剩下的时间。' : 'Each step is as tall as the time its call has left.', 28, { anchor: 'middle' }));
+  b.push(D.T(450, 810, zh ? '台阶再多，也到不了旗后面。' : 'No matter how many steps, none goes past the flag.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '不管多少级台阶，都在旗处恰好停下' : 'However many steps, it stops at the flag';
+  const desc = zh
+    ? '一条从 0 到 10 的数轴，10 处一面旗；一段五级小台阶沿着数轴往上走，每级标着它的调用和剩余时间（R = 2、3、0.5、0.6、0 秒），台阶不管有多少级都在旗处恰好停下。'
+    : 'A number line from 0 to 10 with a flag at 10; a staircase of five small steps climbs the line, each step labelled with its call and its remaining time (R = 2, 3, 0.5, 0.6, 0 seconds), and the staircase stops exactly at the flag no matter how many steps there are.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

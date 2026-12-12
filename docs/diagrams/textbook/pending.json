@@ -7,6 +7,5 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "97-deadline-propagation",
   "99-temporal-alignment"
 ]
