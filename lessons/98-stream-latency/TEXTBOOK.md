@@ -40,7 +40,8 @@ One more distinction, because it prevents the most common confusion in this chap
 
 Let us measure one run by hand. The request starts at $t_0 = 0$ seconds, and three tokens arrive at $0.5$, $0.7$, and $1.0$ seconds. Here $t_0 = 0$ is the request start, and $0.5$, $0.7$, $1.0$ are the token timestamps. Take it slowly, because every later section refers back to these numbers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a horizontal timeline with a start flag at 0, three word-bubbles landing at 0.5, 0.7 and 1.0 seconds, a long orange bracket from 0 to 0.5 labeled TTFT, and two small brackets between the bubbles labeled gaps 0.2 and 0.3.]
+![A horizontal timeline with a start flag at 0, three word bubbles at 0.5, 0.7 and 1.0 seconds, a TTFT bracket from 0 to 0.5, and gap brackets 0.2 and 0.3](../../docs/diagrams/textbook/98-timeline.svg)
+**Figure 98.1.** Three tokens at 0.5, 0.7 and 1.0 s: TTFT is 0.5 s, the gaps are 0.2 and 0.3 s, the elapsed time is 1.0 s.
 
 The first token arrives at $0.5$, so the time to first token is $F = 0.5 - 0 = 0.5$ seconds. The user stared at a blank screen for half a second. The gaps are $g_1 = 0.7 - 0.5 = 0.2$ seconds and $g_2 = 1.0 - 0.7 = 0.3$ seconds. The mean gap is $\bar{g} = (0.2 + 0.3) / 2 = 0.25$ seconds. The elapsed time is $T = 1.0 - 0 = 1.0$ second. The throughput is $R = 3 / 1.0 = 3$ tokens per second.
 
@@ -146,7 +147,8 @@ latency(0, [0.1, 0.11, 0.12, 5.0])
 
 The TTFT is $0.1$ seconds — an excellent first impression. The mean gap is about $1.63$ seconds. The throughput is $0.8$ tokens per second. Now look at the actual gaps: $0.01$, $0.01$, and $4.88$ seconds. The mean gap of $1.63$ seconds describes none of them. The median gap is $0.01$ seconds, which describes the typical gap but hides the stall completely. The user experience was three instant words, then a $4.88$-second freeze. Neither the mean nor the median says that. Only the list of gaps says that.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw three word-bubbles bunched together at the left of a timeline, then a long empty stretch, then one lonely bubble at the far right; a big orange starburst over the empty stretch labeled THE STALL, and a small caption that the mean gap of 1.63 seconds describes none of the three real gaps.]
+![Three word bubbles bunched at the left of a timeline, a long empty stretch with an orange THE STALL starburst, and one lonely bubble at the far right](../../docs/diagrams/textbook/98-the-stall.svg)
+**Figure 98.2.** Three tokens arrive almost at once, then a 4.88 s freeze. The mean gap of 1.63 s describes none of the three real gaps (0.01, 0.01, 4.88 s).
 
 The same trap appears across runs, not just inside one run. Take ten requests with TTFTs, in seconds, of $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, $0.9$, $1.2$, $1.5$, and $2.0$. The mean is $0.86$ seconds. The median, by the nearest-rank method, is the 5th value in sorted order, $0.6$ seconds. The 95th percentile, by the same method, is the 10th value, $2.0$ seconds. The maximum is $2.0$ seconds. Now ask which number describes the user experience. The mean says $0.86$ seconds, which no user actually waited: half the users waited $0.6$ seconds or less, and one user waited $2.0$ seconds. The p50 of $0.6$ seconds describes the typical user. The p95 of $2.0$ seconds describes the unlucky user. An SLO written on the mean is an SLO that the unlucky user never sees enforced.
 
@@ -172,7 +174,8 @@ Read the identity as a story about levers. For a long response, $n$ is large, so
 
 The identity also shows what halving the TTFT buys. Take the worked case and cut $F$ from $0.5$ to $0.25$: $T = 0.25 + 0.5 = 0.75$ seconds, and $R = 3 / 0.75 = 4$ tokens per second. The throughput rose from $3$ to $4$, not to $6$, because the gaps did not change. Anyone promising that a faster first token doubles throughput has forgotten the second term. And anyone promising that smoother gaps fix a slow first token has forgotten the first term. Both terms are always there, and the identity keeps them honest.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw a bar split into two segments: a short orange segment labeled TTFT and a longer black segment labeled gaps, with the whole bar labeled elapsed time T, and a small equation underneath reading T equals F plus (n minus 1) times mean gap.]
+![A bar split into a short orange TTFT segment and a longer black gaps segment, the whole bar labeled elapsed time T, with T = F + (n - 1) x mean gap underneath](../../docs/diagrams/textbook/98-elapsed-bar.svg)
+**Figure 98.3.** Elapsed time splits into TTFT plus the gaps: T = F + (n − 1) × mean gap. For the worked case, 1.0 = 0.5 + 2 × 0.25.
 
 ## 8. The mathematics of weighting
 

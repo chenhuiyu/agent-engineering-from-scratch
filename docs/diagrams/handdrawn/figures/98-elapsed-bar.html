@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>98-elapsed-bar — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 98-elapsed-bar: elapsed time T is a short orange TTFT segment plus a
+// longer black gaps segment; T = F + (n - 1) x mean gap.
+// Accent: warm orange (BUDGET) on the TTFT segment.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('98-elapsed-bar:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 780;
+  if (zh) {
+    b.push(D.T(70, 82, '总耗时是两段。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Elapsed time is two parts.', 44, { weight: 700, fatten: true }));
+  }
+  // Whole-bar bracket, labeled elapsed time T.
+  b.push(D.path(D.wline(R, 80, 310, 80, 336, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 80, 310, 820, 310, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 820, 310, 820, 336, 1.5), { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(450, 290, '总耗时 T', 32, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 290, 'elapsed time T', 32, { weight: 700, anchor: 'middle' }));
+  }
+  // The bar: short orange TTFT + longer black gaps.
+  b.push(D.path(D.wrect(R, 80, 380, 240, 80, 12, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(200, 430, 'TTFT', 32, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 320, 380, 500, 80, 12, 2.0), { fill: '#111111', stroke: D.INK, sw: 8 }));
+  b.push(D.T(570, 430, zh ? '间隔' : 'gaps', 32, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  // The identity underneath.
+  if (zh) {
+    b.push(D.T(450, 580, 'T = F + (n − 1) × 平均间隔', 40, { weight: 700, fatten: true, anchor: 'middle' }));
+    b.push(D.T(70, 700, 'TTFT 管短回答，间隔管长回答。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(450, 580, 'T = F + (n − 1) × mean gap', 40, { weight: 700, fatten: true, anchor: 'middle' }));
+    b.push(D.T(70, 700, 'TTFT rules short answers. Gaps rule long ones.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '总耗时是两段' : 'Elapsed time is two parts';
+  const desc = zh
+    ? '一条长条切成两段：短的橙色段是 TTFT，长的黑色段是间隔；整条是总耗时 T；下面是公式 T = F + (n - 1) × 平均间隔。'
+    : 'A bar split in two: a short orange TTFT segment and a longer black gaps segment; the whole bar is elapsed time T, with T = F + (n - 1) x mean gap underneath.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

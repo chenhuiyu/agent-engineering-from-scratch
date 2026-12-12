@@ -336,5 +336,10 @@
     "89-import-names",
     "89-relative-dots",
     "89-resolution-machine"
+  ],
+  "98-stream-latency": [
+    "98-timeline",
+    "98-the-stall",
+    "98-elapsed-bar"
   ]
 }

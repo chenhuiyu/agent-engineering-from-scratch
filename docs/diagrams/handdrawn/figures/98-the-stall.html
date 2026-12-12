@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>98-the-stall — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 98-the-stall: three bubbles bunched at the left, a long empty stretch,
+// one lonely bubble at the far right. THE STALL starburst over the gap.
+// Accent: warm orange (BUDGET) on the starburst.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('98-the-stall:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 760;
+  if (zh) {
+    b.push(D.T(70, 82, '三个词瞬间到了，然后冻结了。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Three instant words, then a freeze.', 40, { weight: 700, fatten: true }));
+  }
+  // Starburst over the empty stretch.
+  const cx = 550, cy = 290;
+  const pts = [];
+  const spikes = 12;
+  for (let i = 0; i < spikes * 2; i++) {
+    const a = (Math.PI * i) / spikes - Math.PI / 2;
+    const r = i % 2 === 0 ? 115 : 62;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+  b.push(D.path(d, { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(cx, 288, 'THE', 32, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(cx, 326, 'STALL', 32, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Bubbles: three bunched at the left, one lonely at the far right.
+  function bubble(x, word) {
+    b.push(D.path(D.wrect(R, x - 38, 380, 76, 58, 14, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(`M ${x - 10} 438 L ${x + 10} 438 L ${x} 468 Z`, { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(D.T(x, 418, word, 24, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    bubble(130, '你好');
+    bubble(215, '在吗');
+    bubble(300, '朋友');
+    bubble(800, '……');
+  } else {
+    bubble(130, 'hi');
+    bubble(215, 'there');
+    bubble(300, 'friend');
+    bubble(800, '…');
+  }
+  // Timeline
+  b.push(D.path(D.wline(R, 80, 480, 850, 480, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(130, 522, '0.1', 26, { anchor: 'middle' }));
+  b.push(D.T(215, 522, '0.11', 26, { anchor: 'middle' }));
+  b.push(D.T(300, 522, '0.12', 26, { anchor: 'middle' }));
+  b.push(D.T(800, 522, '5.0 s', 26, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 620, '平均间隔 1.63 秒和三个真实间隔', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 665, '哪一个都对不上：0.01、0.01、4.88 秒。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 620, 'mean gap 1.63 s describes none of', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 665, 'the three real gaps: 0.01, 0.01, 4.88 s.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三个词瞬间到了，然后冻结了' : 'Three instant words, then a freeze';
+  const desc = zh
+    ? '时间线左边挤着三个对话框，然后一大段空白，右边孤零零一个对话框；空白处一个橙色星形标着 THE STALL。'
+    : 'Three word bubbles bunched at the left of a timeline, a long empty stretch, one lonely bubble at the far right; an orange starburst over the stretch reads THE STALL.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

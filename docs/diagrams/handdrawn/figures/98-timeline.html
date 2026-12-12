@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>98-timeline — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 98-timeline: three tokens at 0.5, 0.7 and 1.0 s; TTFT bracket 0-0.5,
+// gap brackets 0.2 and 0.3.
+// Accent: warm orange (BUDGET) on the TTFT bracket and flag.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('98-timeline:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  // x(t) = 80 + 750*t ; 0.5 -> 455, 0.7 -> 605, 1.0 -> 830
+  if (zh) {
+    b.push(D.T(70, 82, '三个词元，一秒钟。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 82, 'Three tokens, one second.', 44, { weight: 700, fatten: true }));
+  }
+  function bubble(cx, word) {
+    b.push(D.path(D.wrect(R, cx - 50, 330, 100, 70, 16, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(`M ${cx - 14} 400 L ${cx + 14} 400 L ${cx} 452 Z`, { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    b.push(D.T(cx, 377, word, 28, { weight: 700, anchor: 'middle' }));
+  }
+  // Timeline
+  b.push(D.path(D.wline(R, 80, 480, 850, 480, 2.0), { stroke: D.INK, sw: 7 }));
+  // Start flag at 0
+  b.push(D.path(D.wline(R, 80, 400, 80, 480, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 80, 398, 62, 42, 8, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  // Word bubbles landing at 0.5, 0.7, 1.0
+  if (zh) {
+    bubble(455, '你好');
+    bubble(605, '在吗');
+    bubble(800, '朋友');
+  } else {
+    bubble(455, 'Hello');
+    bubble(605, 'there');
+    bubble(800, 'friend');
+  }
+  // Tick labels
+  b.push(D.T(80, 522, '0', 28, { anchor: 'middle' }));
+  b.push(D.T(455, 522, '0.5', 28, { anchor: 'middle' }));
+  b.push(D.T(605, 522, '0.7', 28, { anchor: 'middle' }));
+  b.push(D.T(830, 522, '1.0 s', 28, { anchor: 'middle' }));
+  // TTFT bracket from 0 to 0.5, below the timeline
+  b.push(D.path(D.wline(R, 80, 570, 80, 592, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 80, 570, 455, 570, 2.0), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 455, 570, 455, 592, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(267, 640, 'TTFT', 34, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Gap brackets between the bubbles
+  b.push(D.path(D.wline(R, 455, 700, 455, 720, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 455, 700, 605, 700, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 605, 700, 605, 720, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(530, 762, zh ? '间隔 0.2' : 'gap 0.2', 28, { anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 605, 700, 605, 720, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 605, 700, 830, 700, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 830, 700, 830, 720, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(717, 762, zh ? '间隔 0.3' : 'gap 0.3', 28, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 850, 'TTFT 0.5 秒，间隔 0.2 和 0.3 秒，总耗时 1.0 秒。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'TTFT 0.5 s, gaps 0.2 and 0.3 s, elapsed 1.0 s.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三个词元，一秒钟' : 'Three tokens, one second';
+  const desc = zh
+    ? '横向时间线：0 处一面旗，三个对话框分别落在 0.5、0.7、1.0 秒处；0 到 0.5 的括号标 TTFT，对话框之间的括号标间隔 0.2 和 0.3。'
+    : 'Horizontal timeline: a start flag at 0, three word bubbles at 0.5, 0.7 and 1.0 s; a bracket from 0 to 0.5 labeled TTFT and two small brackets labeled gaps 0.2 and 0.3.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
