@@ -43,7 +43,9 @@
   "13-harness": [
     "13-concept",
     "13-worked",
-    "13-quantitative"
+    "13-quantitative",
+    "13-crash-gap",
+    "13-outbox-twice"
   ],
   "33-paired-evals": [
     "33-concept",

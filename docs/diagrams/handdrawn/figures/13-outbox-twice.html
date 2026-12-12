@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-outbox-twice — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 13-outbox-twice: a letter goes into the outbox mailbox first, a
+// postman carries it to the house, and a second postman behind him holds an
+// identical letter stamped "already delivered".
+// Accent: SUCCESS green on the delivered stamp.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-outbox-twice:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 740;
+  if (zh) {
+    b.push(D.T(60, 78, '送两次，到一次。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '先写下意图，再由工人投递。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Send twice, arrive once.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'The intent is written first; the worker delivers it.', 30));
+  }
+  function letter(x, y, w, h) {
+    const p = [];
+    p.push(D.path(D.wrect(R, x, y, w, h, 8, 1.5), { fill: D.PAPER, stroke: D.INK, sw: 7 }));
+    p.push(D.path(D.wline(R, x + 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    p.push(D.path(D.wline(R, x + w - 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    return p.join('');
+  }
+  // --- Outbox mailbox (left) ---
+  b.push(D.path(D.wrect(R, 80, 360, 160, 150, 16, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.path(D.wline(R, 100, 410, 220, 410, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(160, 470, zh ? '发件箱' : 'outbox', 32, { weight: 700, anchor: 'middle' }));
+  b.push(letter(122, 280, 76, 54));
+  b.push(D.arrow(R, 160, 334, 160, 360, { color: D.INK, sw: 6 }));
+  // --- First postman carrying the letter ---
+  b.push(D.arrow(R, 250, 440, 330, 430, { color: D.INK, sw: 6 }));
+  b.push(D.stick(R, 400, 360, 34, { expr: 'calm' }));
+  b.push(letter(438, 392, 76, 54));
+  b.push(D.T(400, 520, zh ? '投递员' : 'postman', 26, { fill: D.MUTED, anchor: 'middle' }));
+  // --- Second postman behind, identical letter stamped already delivered ---
+  b.push(D.stick(R, 560, 400, 30, { expr: 'calm' }));
+  b.push(letter(580, 426, 76, 54));
+  b.push(D.path(D.wrect(R, 560, 436, 112, 46, 8, 1.5), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.T(616, 467, zh ? '已送达' : 'delivered', 20, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(580, 560, zh ? '已经送过一次了' : 'already delivered', 26, { fill: D.SUCCESS, anchor: 'middle' }));
+  // --- The house ---
+  b.push(D.path(D.wline(R, 700, 440, 700, 580, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 860, 440, 860, 580, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 700, 580, 860, 580, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 686 446 L 780 360 L 874 446 Z', { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wrect(R, 752, 500, 56, 80, 8, 1.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  b.push(D.arrow(R, 470, 320, 690, 320, { color: D.INK, sw: 6 }));
+  if (zh) {
+    b.push(D.T(60, 680, '发件箱保证至少送一次，不保证恰好一次。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 680, 'At-least-once, not exactly-once.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '送两次，到一次' : 'Send twice, arrive once';
+  const desc = zh
+    ? '一封信先投进标着发件箱的邮箱，再由一个邮递员送到一户人家，后面还跟着第二个邮递员，手里拿着一封一模一样的信，上面盖着已送达的章。'
+    : 'A letter goes into a mailbox labeled outbox first, then a postman carries it to a house, with a second postman behind him holding an identical letter stamped already delivered.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

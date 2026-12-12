@@ -45,6 +45,7 @@ One more distinction, because it prevents a confusion that shows up in every lat
 Let us watch a single operation go through the whole harness. A client wants to add 10 points to a balance, under operation key k. The harness persists its intent, executes the effect, stores the receipt, and acknowledges completion. Here is the whole run:
 
 ![External effect count](../../docs/diagrams/textbook/13-concept.svg)
+
 **Figure 13.1.** A local checkpoint cannot prove the external effect occurred. Intent is persisted before the call; the receipt is stored before the acknowledgment.
 
 Walk through it slowly, because every later section refers back to this sequence.
@@ -58,6 +59,7 @@ Walk through it slowly, because every later section refers back to this sequence
 Now consider the three places a crash can land, because the crash point decides everything:
 
 ![External effect count](../../docs/diagrams/textbook/13-worked.svg)
+
 **Figure 13.2.** The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication. A crash before the effect is safe; a crash after the acknowledgment is safe; a crash between them is the case that needs a key.
 
 **Before the effect.** The intent is persisted, the service was never called, nothing happened. On restart, the harness retries with the same key k. The service sees a new key, applies the effect once, stores the receipt. One effect, one receipt, correct outcome.
@@ -156,6 +158,7 @@ The results are real runs of the code, not predictions. Read them as a table bef
 Every cell also reports `done: true` — the restart always completes the operation. The difference is entirely in how many times the effect was applied.
 
 ![External effect count](../../docs/diagrams/textbook/13-quantitative.svg)
+
 **Figure 13.3.** Fake service counts after a crash between effect and acknowledgment; no real payments. A new key on retry applies the effect twice; the same key applies it once.
 
 Three things in this table deserve attention.
@@ -184,7 +187,9 @@ $$\mathrm{effects} = 1 + c$$
 
 where c is the number of crashes landing inside the ambiguous window, 1 is the single intended effect, and $\mathrm{effects}$ is the total number of times the effect was applied. This is a teaching model, not a measurement: it assumes each crash leads to exactly one retry with a new key, and it ignores concurrent retries and partial failures. But it makes the structure visible. The experiment's table is the case $c = 1$: one crash inside the window, $\mathrm{effects} = 1 + 1 = 2$. Two crashes inside the window, each followed by a new-key retry, give $\mathrm{effects} = 1 + 2 = 3$. The duplicate count grows with the number of crashes, not with the number of attempts: attempts before the effect and after the acknowledgment cost nothing. Under the same-key policy, the count stays at 1 whatever c is, because the service deduplicates every retry — which is why the policy, not the crash rate, decides the outcome.
 
-[FIGURE NEEDED: a hand-drawn doodle — a stick figure walking between two safe grounds, "money left" and "receipt saved", with a gap between them labeled "we do not know", and the figure falling into the gap; a big bold label reads "the crash landed in between".]
+![Crash landing between two safe grounds](../../docs/diagrams/textbook/13-crash-gap.svg)
+
+**Figure 13.4.** A crash before the effect is safe and a crash after the acknowledgment is safe; the crash that lands in between leaves the outcome unknown.
 
 There is a second piece of arithmetic in this chapter, quieter than the first, about what checkpoints cost. A checkpoint records the events of a run, and the record grows with the run. If each event takes s bytes on average and the run has E events, the checkpoint size is
 
@@ -202,7 +207,9 @@ The pattern has two parts. First, the business change and the intent to act are 
 
 The guarantee changes shape, and the new shape must be stated honestly. The outbox guarantees at-least-once delivery of the intent, not exactly-once delivery of the effect. The worker may deliver twice — it can crash after the email is sent but before the entry is marked delivered — so the consumer needs durable deduplication of its own, exactly as the service in Section 5 does. The outbox moves the duplicate problem from the producer to the consumer; it does not remove it. What it removes is the lost intent: an order that exists with no record that anyone was supposed to be told.
 
-[FIGURE NEEDED: a hand-drawn doodle — a letter going into a mailbox labeled "outbox" first, then a postman carrying it to a house, with a second postman behind him holding an identical letter stamped "already delivered"; a big bold label reads "send twice, arrive once".]
+![Outbox: send twice, arrive once](../../docs/diagrams/textbook/13-outbox-twice.svg)
+
+**Figure 13.5.** The intent is written to the outbox first, then a worker delivers it — a crash after delivery but before the mark means the letter is sent twice and arrives once.
 
 Reconciliation is the other half of the pattern, and it is what you do when the outbox cannot help — when the remote system has no idempotency key and no receipt to return. The rule is simple and strict: do not retry blindly. Query the authoritative source first. Ask the payment service for the status of the operation by its stable identifier. Ask the ledger whether the entry exists. If the service offers a lookup, the unknown becomes known, and the retry decision becomes safe. If it offers neither a lookup nor deduplication, the operation stays in the unknown state, surfaced to a human or a reconciliation job, and never retried on a guess. An unknown effect that is surfaced is a problem with an owner. An unknown effect that is retried blindly is a duplicate with no owner.
 

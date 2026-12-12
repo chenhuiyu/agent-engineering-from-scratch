@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>13-crash-gap — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 13-crash-gap: a stick figure falls into the gap between two safe
+// grounds — "money left" and "receipt saved" — labelled "we do not know".
+// Accent: FAILURE red on the gap label and the falling figure's tie.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('13-crash-gap:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 800;
+  if (zh) {
+    b.push(D.T(60, 78, '崩溃落在了中间。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '两块安全地面之间，是一条不知道的沟。', 30));
+  } else {
+    b.push(D.T(60, 78, 'The crash landed in between.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'Between two safe grounds lies a gap of not knowing.', 30));
+  }
+  // Left safe ground: money left.
+  b.push(D.path(D.wrect(R, 60, 330, 300, 100, 16, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(210, 392, zh ? '钱已扣' : 'money left', 32, { weight: 700, anchor: 'middle' }));
+  // Right safe ground: receipt saved.
+  b.push(D.path(D.wrect(R, 540, 330, 300, 100, 16, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(690, 392, zh ? '回执已存' : 'receipt saved', 32, { weight: 700, anchor: 'middle' }));
+  // The gap: pit walls and floor.
+  b.push(D.path(D.wline(R, 360, 430, 360, 650, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 540, 430, 540, 650, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 360, 650, 540, 650, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 290, zh ? '不知道' : 'we do not know', 32, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  // The falling figure, arms flailing, halfway down the gap.
+  b.push(D.stick(R, 450, 490, 32, { expr: 'surprised', tie: D.FAILURE }));
+  for (const x of [392, 508]) {
+    b.push(D.path(D.wline(R, x, 470, x, 510, 1.5), { stroke: D.INK, sw: 5 }));
+    b.push(D.path(D.wline(R, x, 530, x, 570, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  // Safe-side ticks: crashes before the effect and after the ack are safe.
+  b.push(D.checkMark(R, 210, 510, 56, D.SUCCESS, 9));
+  b.push(D.T(210, 602, zh ? '之前安全' : 'safe before', 26, { fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.checkMark(R, 690, 510, 56, D.SUCCESS, 9));
+  b.push(D.T(690, 602, zh ? '之后安全' : 'safe after', 26, { fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(60, 740, '效果和确认之间，结果是未知的。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 740, 'In between, the outcome is unknown.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '崩溃落在了两块安全地面之间' : 'The crash landed between two safe grounds';
+  const desc = zh
+    ? '小人走在两块安全地面之间，一块写钱已扣，一块写回执已存，中间是一条标着不知道的沟，小人正掉进沟里。'
+    : 'A stick figure walks between two safe grounds, money left and receipt saved, with a gap between them labeled we do not know, and the figure is falling into the gap.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
