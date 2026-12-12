@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Three pipes, three fates</title>
+<desc id="desc">Three pipes: the first is clogged and bulging with water backing up, the second has a valve snapping shut with a drop bouncing off, the third has a small hole in the side with drops leaking out onto the floor.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Block, reject, shed — as three pipes.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Three pipes, three fates.</text>
+<rect x="120" y="230" width="760" height="90" rx="20" fill="#DDE4EC" stroke="#111111" stroke-width="6"/>
+<ellipse cx="500" cy="275" rx="90" ry="75" fill="#DDE4EC" stroke="#111111" stroke-width="6"/>
+<path d="M 700 275 L 668 259 L 668 291 Z" fill="#245FBB"/>
+<line x1="760" y1="275" x2="700" y2="275" stroke="#245FBB" stroke-width="5"/>
+<path d="M 330 275 L 362 259 L 362 291 Z" fill="#245FBB"/>
+<line x1="270" y1="275" x2="330" y2="275" stroke="#245FBB" stroke-width="5"/>
+<text x="920" y="268" font-size="28" font-weight="700" fill="#177245">clogged</text>
+<text x="920" y="306" font-size="22" fill="#536579">water backs up</text>
+<rect x="120" y="460" width="760" height="90" rx="20" fill="#DDE4EC" stroke="#111111" stroke-width="6"/>
+<rect x="480" y="440" width="40" height="130" fill="#177245" stroke="#111111" stroke-width="5"/>
+<line x1="500" y1="440" x2="500" y2="410" stroke="#111111" stroke-width="5"/>
+<line x1="470" y1="410" x2="530" y2="410" stroke="#111111" stroke-width="5"/>
+<path d="M 620.0 456.0 Q 632.0 472.0 620.0 484.0 Q 608.0 472.0 620.0 456.0 Z" fill="#6FA8DC" stroke="#245FBB" stroke-width="3.0"/>
+<path d="M 640 440 L 668 452 M 644 468 L 672 476" fill="none" stroke="#245FBB" stroke-width="4"/>
+<text x="920" y="498" font-size="28" font-weight="700" fill="#177245">valve shut</text>
+<text x="920" y="536" font-size="22" fill="#536579">drop bounces off</text>
+<rect x="120" y="690" width="760" height="90" rx="20" fill="#DDE4EC" stroke="#111111" stroke-width="6"/>
+<ellipse cx="500" cy="780" rx="18" ry="10" fill="#111111"/>
+<path d="M 500.0 817.4 Q 510.8 831.8 500.0 842.6 Q 489.2 831.8 500.0 817.4 Z" fill="#6FA8DC" stroke="#245FBB" stroke-width="2.7"/>
+<path d="M 540.0 862.2 Q 548.4 873.4 540.0 881.8 Q 531.6 873.4 540.0 862.2 Z" fill="#6FA8DC" stroke="#245FBB" stroke-width="2.1"/>
+<ellipse cx="520" cy="912" rx="70" ry="12" fill="#6FA8DC"/>
+<text x="920" y="728" font-size="28" font-weight="700" fill="#177245">leak</text>
+<text x="920" y="766" font-size="22" fill="#536579">drops on the floor</text>
+<path d="M 1053.35 941.55 Q 1037.10 917.50 1042.30 896.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 941.55 Q 1122.90 917.50 1117.70 896.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 976.65 L 1067.65 989.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<path d="M 1091.05 976.65 L 1092.35 989.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<ellipse cx="1067.7" cy="990.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="990.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="946.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<circle cx="1080.0" cy="885.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<path d="M 1074.80 859.65 Q 1080.00 850.55 1085.20 859.65" fill="none" stroke="#2E2E2E" stroke-width="2.60"/>
+<circle cx="1070.2" cy="881.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="881.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="892.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="892.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 893.45 Q 1080.00 902.55 1089.75 893.45" fill="none" stroke="#2E2E2E" stroke-width="2.90"/>
+<text x="70" y="960" font-size="32" font-weight="700" fill="#111111">Clog, refuse, leak — three fates, three costs.</text>
+</g>
+</svg>

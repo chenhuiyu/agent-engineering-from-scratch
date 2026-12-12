@@ -538,6 +538,14 @@
     "23-agreement-trophy",
     "23-threshold"
   ],
+  "38-backpressure": [
+    "38-bounded-queue",
+    "38-three-workers",
+    "38-three-choices",
+    "38-three-pipes",
+    "38-kitchen",
+    "38-littles-law"
+  ],
   "31-rate-limit": [
     "31-bucket-flow",
     "31-worked-trace",

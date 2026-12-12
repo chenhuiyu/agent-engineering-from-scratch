@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">A kitchen with a bound</title>
+<desc id="desc">A small kitchen with a conveyor belt: plates pile up at the left end labelled waiting, max 2; three cooks each hold one plate labelled active, max 3; finished plates stack neatly on the right in numbered order.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">等待最多 2 个 · 活动中最多 3 个 · 按顺序。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">一间有上限的厨房。</text>
+<rect x="70" y="640" width="1060" height="70" rx="35" fill="#DDE4EC" stroke="#111111" stroke-width="6"/>
+<circle cx="200" cy="730" r="12" fill="#DDE4EC" stroke="#111111" stroke-width="4"/>
+<circle cx="600" cy="730" r="12" fill="#DDE4EC" stroke="#111111" stroke-width="4"/>
+<circle cx="1000" cy="730" r="12" fill="#DDE4EC" stroke="#111111" stroke-width="4"/>
+<ellipse cx="180" cy="625" rx="70" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<ellipse cx="180" cy="600" rx="70" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<rect x="90" y="510" width="200" height="44" rx="10" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<text x="190" y="540" font-size="20" font-weight="700" fill="#9A5707" text-anchor="middle">等待，最多 2 个</text>
+<path d="M 456.01 592.39 Q 441.39 570.75 446.07 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 503.99 592.39 Q 518.61 570.75 513.93 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 470.06 623.99 L 468.89 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<path d="M 489.94 623.99 L 491.11 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<ellipse cx="468.9" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="491.1" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="480.0" cy="597.1" rx="28.1" ry="30.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<circle cx="480.0" cy="541.5" r="24.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<path d="M 475.32 518.69 Q 480.00 510.50 484.68 518.69" fill="none" stroke="#2E2E2E" stroke-width="2.34"/>
+<circle cx="471.2" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="488.8" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="464.2" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="495.8" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 471.23 549.11 Q 480.00 557.29 488.77 549.11" fill="none" stroke="#2E2E2E" stroke-width="2.61"/>
+<ellipse cx="480.0" cy="528.9" rx="23.4" ry="11.7" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/><circle cx="480.0" cy="519.9" r="7.2" fill="#FFFFFF" stroke="#111111" stroke-width="2.7"/>
+<ellipse cx="480" cy="615" rx="34" ry="10" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<path d="M 616.01 592.39 Q 601.39 570.75 606.07 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 663.99 592.39 Q 678.61 570.75 673.93 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 630.06 623.99 L 628.89 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<path d="M 649.94 623.99 L 651.11 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<ellipse cx="628.9" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="651.1" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="640.0" cy="597.1" rx="28.1" ry="30.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<circle cx="640.0" cy="541.5" r="24.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<path d="M 635.32 518.69 Q 640.00 510.50 644.68 518.69" fill="none" stroke="#2E2E2E" stroke-width="2.34"/>
+<circle cx="631.2" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="648.8" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="624.2" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="655.8" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 631.23 549.11 Q 640.00 557.29 648.77 549.11" fill="none" stroke="#2E2E2E" stroke-width="2.61"/>
+<ellipse cx="640.0" cy="528.9" rx="23.4" ry="11.7" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/><circle cx="640.0" cy="519.9" r="7.2" fill="#FFFFFF" stroke="#111111" stroke-width="2.7"/>
+<ellipse cx="640" cy="615" rx="34" ry="10" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<path d="M 776.01 592.39 Q 761.39 570.75 766.07 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 823.99 592.39 Q 838.61 570.75 833.93 552.03" fill="none" stroke="#2E2E2E" stroke-width="6.44"/>
+<path d="M 790.06 623.99 L 788.89 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<path d="M 809.94 623.99 L 811.11 635.68" fill="none" stroke="#2E2E2E" stroke-width="7.02"/>
+<ellipse cx="788.9" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="811.1" cy="636.8" rx="7.7" ry="3.5" fill="#2E2E2E"/>
+<ellipse cx="800.0" cy="597.1" rx="28.1" ry="30.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<circle cx="800.0" cy="541.5" r="24.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4.50"/>
+<path d="M 795.32 518.69 Q 800.00 510.50 804.68 518.69" fill="none" stroke="#2E2E2E" stroke-width="2.34"/>
+<circle cx="791.2" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="808.8" cy="538.6" r="3.2" fill="#2E2E2E"/>
+<circle cx="784.2" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="815.8" cy="548.0" r="4.0" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 791.23 549.11 Q 800.00 557.29 808.77 549.11" fill="none" stroke="#2E2E2E" stroke-width="2.61"/>
+<ellipse cx="800.0" cy="528.9" rx="23.4" ry="11.7" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/><circle cx="800.0" cy="519.9" r="7.2" fill="#FFFFFF" stroke="#111111" stroke-width="2.7"/>
+<ellipse cx="800" cy="615" rx="34" ry="10" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<rect x="500" y="450" width="200" height="44" rx="10" fill="#E1F4E6" stroke="#177245" stroke-width="4"/>
+<text x="600" y="480" font-size="20" font-weight="700" fill="#177245" text-anchor="middle">活动中，最多 3 个</text>
+<ellipse cx="1000" cy="625" rx="60" ry="14" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<text x="1000" y="631" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<ellipse cx="1000" cy="600" rx="60" ry="14" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<text x="1000" y="606" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+<ellipse cx="1000" cy="575" rx="60" ry="14" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<text x="1000" y="581" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<rect x="920" y="510" width="200" height="44" rx="10" fill="#F7FBFF" stroke="#245FBB" stroke-width="4"/>
+<text x="1020" y="540" font-size="20" font-weight="700" fill="#245FBB" text-anchor="middle">做完，按编号叠好</text>
+<rect x="400" y="790" width="400" height="80" rx="16" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<text x="600" y="841" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">在途 ≤ W + C = 5</text>
+<text x="70" y="960" font-size="32" font-weight="700" fill="#111111">最多 3 个活动中、最多 2 个等待——在途 ≤ 5。</text>
+</g>
+</svg>

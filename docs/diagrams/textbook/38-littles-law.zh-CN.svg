@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Little's Law and the unbounded-queue failure</title>
+<desc id="desc">Little's Law L = lambda W: in-flight work grows with arrival rate. An unbounded queue turns overload into memory growth and latency explosion; bounded admission plus fixed workers gives explicit rejection and cancellation.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">L = λW：过载无处可藏。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">给队列设上限，否则它永远增长。</text>
+<rect x="70" y="180" width="490" height="90" rx="16" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="315" y="224" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">利特尔法则</text>
+<text x="315" y="258" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">L = λW</text>
+<rect x="640" y="180" width="490" height="90" rx="16" fill="#FCE9EB" stroke="#B4233A" stroke-width="6"/>
+<text x="885" y="236" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">无界队列</text>
+<line x1="315" y1="270" x2="315" y2="304" stroke="#111111" stroke-width="5"/><path d="M 315 320 L 305 302 L 325 302 Z" fill="#111111"/>
+<line x1="885" y1="270" x2="885" y2="304" stroke="#111111" stroke-width="5"/><path d="M 885 320 L 875 302 L 895 302 Z" fill="#111111"/>
+<rect x="70" y="320" width="490" height="90" rx="12" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<text x="315" y="375" font-size="22" font-weight="700" fill="#245FBB" text-anchor="middle">在途工作随到达率增长</text>
+<rect x="640" y="320" width="235" height="70" rx="12" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
+<text x="757" y="364" font-size="24" font-weight="700" fill="#B4233A" text-anchor="middle">内存增长</text>
+<rect x="895" y="320" width="235" height="70" rx="12" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
+<text x="1012" y="364" font-size="24" font-weight="700" fill="#B4233A" text-anchor="middle">延迟爆炸</text>
+<line x1="315" y1="410" x2="486.9" y2="530.8" stroke="#111111" stroke-width="5"/><path d="M 500 540 L 481.2 539.0 L 492.7 522.6 Z" fill="#111111"/>
+<line x1="757" y1="390" x2="611.6" y2="528.9" stroke="#111111" stroke-width="5"/><path d="M 600 540 L 604.7 521.7 L 618.5 536.2 Z" fill="#111111"/>
+<line x1="1012" y1="390" x2="714.4" y2="533.1" stroke="#111111" stroke-width="5"/><path d="M 700 540 L 710.1 524.1 L 718.8 542.1 Z" fill="#111111"/>
+<rect x="70" y="540" width="1060" height="90" rx="16" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="600" y="596" font-size="28" font-weight="700" fill="#087C78" text-anchor="middle">有界准入 + 固定 worker</text>
+<line x1="600" y1="630" x2="600" y2="664" stroke="#111111" stroke-width="5"/><path d="M 600 680 L 590 662 L 610 662 Z" fill="#111111"/>
+<rect x="70" y="680" width="1060" height="90" rx="16" fill="#E1F4E6" stroke="#177245" stroke-width="6"/>
+<text x="600" y="736" font-size="28" font-weight="700" fill="#177245" text-anchor="middle">显式拒绝与取消</text>
+<path d="M 1053.35 921.55 Q 1037.10 897.50 1042.30 876.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 921.55 Q 1122.90 897.50 1117.70 876.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 956.65 L 1067.65 969.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<path d="M 1091.05 956.65 L 1092.35 969.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<ellipse cx="1067.7" cy="970.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="970.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="926.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<circle cx="1080.0" cy="865.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<path d="M 1074.80 839.65 Q 1080.00 830.55 1085.20 839.65" fill="none" stroke="#2E2E2E" stroke-width="2.60"/>
+<circle cx="1070.2" cy="861.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="861.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="872.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="872.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 873.45 Q 1080.00 882.55 1089.75 873.45" fill="none" stroke="#2E2E2E" stroke-width="2.90"/>
+<text x="70" y="1020" font-size="32" font-weight="700" fill="#111111">有界队列让回应变得显式。</text>
+</g>
+</svg>

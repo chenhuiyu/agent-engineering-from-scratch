@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Bounded queues and backpressure</title>
+<desc id="desc">Work arrives, the queue depth is checked, and over the limit the system sheds load: reject or delay. Accepted work is processed by a worker, which loops back to the queue.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">工作来了，队列说了算。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">超过上限？丢弃负载。</text>
+<rect x="380" y="170" width="440" height="80" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="222" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">工作来了</text>
+<line x1="600" y1="250" x2="600" y2="284" stroke="#111111" stroke-width="5"/><path d="M 600 300 L 590 282 L 610 282 Z" fill="#111111"/>
+<rect x="380" y="300" width="440" height="80" rx="16" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="600" y="352" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">队列深度</text>
+<line x1="600" y1="380" x2="600" y2="394" stroke="#111111" stroke-width="5"/><path d="M 600 410 L 590 392 L 610 392 Z" fill="#111111"/>
+<path d="M 600 410 L 820 470 L 600 530 L 380 470 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<text x="600" y="481" font-size="28" font-weight="700" fill="#9A5707" text-anchor="middle">超过上限？</text>
+<line x1="380" y1="470" x2="301.3" y2="548.7" stroke="#111111" stroke-width="5"/><path d="M 290 560 L 294.2 541.6 L 308.4 555.8 Z" fill="#111111"/>
+<text x="300" y="512" font-size="22" font-weight="700" fill="#177245">否</text>
+<line x1="820" y1="470" x2="898.7" y2="548.7" stroke="#111111" stroke-width="5"/><path d="M 910 560 L 891.6 555.8 L 905.8 541.6 Z" fill="#111111"/>
+<text x="880" y="512" font-size="22" font-weight="700" fill="#B4233A">是</text>
+<rect x="70" y="560" width="440" height="90" rx="16" fill="#E1F4E6" stroke="#177245" stroke-width="6"/>
+<text x="290" y="616" font-size="28" font-weight="700" fill="#177245" text-anchor="middle">接受工作</text>
+<rect x="690" y="560" width="440" height="90" rx="16" fill="#FCE9EB" stroke="#B4233A" stroke-width="6"/>
+<text x="910" y="616" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">丢弃负载</text>
+<line x1="290" y1="650" x2="290" y2="684" stroke="#111111" stroke-width="5"/><path d="M 290 700 L 280 682 L 300 682 Z" fill="#111111"/>
+<line x1="910" y1="650" x2="910" y2="684" stroke="#111111" stroke-width="5"/><path d="M 910 700 L 900 682 L 920 682 Z" fill="#111111"/>
+<rect x="70" y="700" width="440" height="90" rx="16" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="290" y="756" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">worker 处理</text>
+<rect x="690" y="700" width="440" height="90" rx="16" fill="#FFF0D6" stroke="#9A5707" stroke-width="6"/>
+<text x="910" y="756" font-size="28" font-weight="700" fill="#9A5707" text-anchor="middle">拒绝或延迟</text>
+<path d="M 510 745 L 620 745 Q 700 745 700 820 L 700 900 L 1160 900 L 1160 250 L 860 250 L 860 282" fill="none" stroke="#536579" stroke-width="4" stroke-dasharray="7 7"/>
+<path d="M 860 300 L 848 280 L 872 280 Z" fill="#536579"/>
+<text x="930" y="888" font-size="20" fill="#536579" text-anchor="middle">回到队列</text>
+<path d="M 1053.35 131.55 Q 1037.10 107.50 1042.30 86.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 131.55 Q 1122.90 107.50 1117.70 86.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 166.65 L 1067.65 179.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<path d="M 1091.05 166.65 L 1092.35 179.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<ellipse cx="1067.7" cy="180.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="180.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="136.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<circle cx="1080.0" cy="75.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<path d="M 1074.80 49.65 Q 1080.00 40.55 1085.20 49.65" fill="none" stroke="#2E2E2E" stroke-width="2.60"/>
+<circle cx="1070.2" cy="71.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="71.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="82.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="82.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 83.45 Q 1080.00 92.55 1089.75 83.45" fill="none" stroke="#2E2E2E" stroke-width="2.90"/>
+<text x="70" y="1020" font-size="32" font-weight="700" fill="#111111">满队列会反推，而不是永远增长。</text>
+</g>
+</svg>

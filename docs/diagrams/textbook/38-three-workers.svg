@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Three workers, capacity 2: the bounds hold</title>
+<desc id="desc">process with 3 workers and a bounded queue of capacity 2: waiting jobs never exceed 2, active jobs never exceed 3, results return in input order, and on failure the error propagates and remaining work is canceled.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Three workers, capacity 2: the bounds hold.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">At most 5 in flight, always in order.</text>
+<rect x="230" y="170" width="740" height="70" rx="12" fill="#F7FBFF" stroke="#245FBB" stroke-width="5"/>
+<text x="600" y="216" font-size="24" font-weight="700" fill="#245FBB" text-anchor="middle">process(items, fn, workers=3, capacity=2)</text>
+<line x1="420" y1="240" x2="329.4" y2="283.1" stroke="#111111" stroke-width="5"/><path d="M 315 290 L 325.1 274.1 L 333.7 292.1 Z" fill="#111111"/>
+<line x1="780" y1="240" x2="870.6" y2="283.1" stroke="#111111" stroke-width="5"/><path d="M 885 290 L 866.3 292.1 L 874.9 274.1 Z" fill="#111111"/>
+<rect x="70" y="290" width="490" height="90" rx="16" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="315" y="346" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">Bounded queue, capacity 2</text>
+<rect x="640" y="290" width="490" height="90" rx="16" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="885" y="346" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">3 workers</text>
+<line x1="315" y1="380" x2="315" y2="414" stroke="#111111" stroke-width="5"/><path d="M 315 430 L 305 412 L 325 412 Z" fill="#111111"/>
+<line x1="885" y1="380" x2="885" y2="414" stroke="#111111" stroke-width="5"/><path d="M 885 430 L 875 412 L 895 412 Z" fill="#111111"/>
+<rect x="70" y="430" width="490" height="80" rx="12" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="315" y="481" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">Waiting ≤ 2</text>
+<rect x="640" y="430" width="490" height="80" rx="12" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="885" y="481" font-size="30" font-weight="700" fill="#177245" text-anchor="middle">Active ≤ 3</text>
+<line x1="315" y1="510" x2="484.6" y2="555.8" stroke="#111111" stroke-width="5"/><path d="M 500 560 L 481.9 565.5 L 487.2 546.2 Z" fill="#111111"/>
+<line x1="885" y1="510" x2="715.4" y2="555.8" stroke="#111111" stroke-width="5"/><path d="M 700 560 L 712.8 546.2 L 718.1 565.5 Z" fill="#111111"/>
+<rect x="70" y="560" width="1060" height="90" rx="16" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="600" y="616" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">Results in input order</text>
+<line x1="600" y1="650" x2="600" y2="684" stroke="#111111" stroke-width="5"/><path d="M 600 700 L 590 682 L 610 682 Z" fill="#111111"/>
+<rect x="70" y="700" width="1060" height="90" rx="16" fill="#FCE9EB" stroke="#B4233A" stroke-width="6"/>
+<text x="600" y="756" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">Failure: propagate the error, cancel remaining</text>
+<path d="M 1053.35 941.55 Q 1037.10 917.50 1042.30 896.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1106.65 941.55 Q 1122.90 917.50 1117.70 896.70" fill="none" stroke="#2E2E2E" stroke-width="7.15"/>
+<path d="M 1068.95 976.65 L 1067.65 989.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<path d="M 1091.05 976.65 L 1092.35 989.65" fill="none" stroke="#2E2E2E" stroke-width="7.80"/>
+<ellipse cx="1067.7" cy="990.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1092.3" cy="990.9" rx="8.5" ry="3.9" fill="#2E2E2E"/>
+<ellipse cx="1080.0" cy="946.8" rx="31.2" ry="33.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<circle cx="1080.0" cy="885.0" r="27.3" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5.00"/>
+<path d="M 1074.80 859.65 Q 1080.00 850.55 1085.20 859.65" fill="none" stroke="#2E2E2E" stroke-width="2.60"/>
+<circle cx="1070.2" cy="881.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1089.8" cy="881.8" r="3.6" fill="#2E2E2E"/>
+<circle cx="1062.5" cy="892.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1097.5" cy="892.2" r="4.5" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1070.25 893.45 Q 1080.00 902.55 1089.75 893.45" fill="none" stroke="#2E2E2E" stroke-width="2.90"/>
+<text x="70" y="1020" font-size="32" font-weight="700" fill="#111111">In flight ≤ W + C = 5, at every instant.</text>
+</g>
+</svg>
