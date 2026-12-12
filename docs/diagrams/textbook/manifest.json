@@ -428,5 +428,10 @@
     "74-two-machines",
     "74-regret-stairs",
     "74-funnel"
+  ],
+  "75-self-consistency": [
+    "75-ballot-count",
+    "75-majority-coins",
+    "75-shared-mistake"
   ]
 }

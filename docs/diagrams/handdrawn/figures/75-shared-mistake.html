@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>75-shared-mistake — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 75-shared-mistake: five paths from one wrong fork vs five paths
+// from different forks. Accent: budget ochre on the shared fork scene;
+// the wrong house carries the failure red X, the right house a green check.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('75-shared-mistake:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 830;
+
+  function house(cx, topY, w, h) {
+    b.push(D.path(D.wrect(R, cx - w / 2, topY, w, h, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.path(`M ${cx - w / 2 - 8} ${topY + 4} L ${cx} ${topY - 44} L ${cx + w / 2 + 8} ${topY + 4} Z`, { fill: 'none', stroke: D.INK, sw: 8 }));
+  }
+
+  // --- scene 1: same fork, same wrong house ---
+  // five winding roads fan out from one fork and converge on one house
+  b.push(D.T(60, 64, zh ? '同一个岔路口，同一座错房子' : 'Same fork, same wrong house', 32, { weight: 700, fatten: true }));
+  const roads1 = [180, 225, 270, 315, 360];
+  const excuses = zh
+    ? ['同一个公式', '同一个误读', '同一个失误', '同一个第一步', '同一个错拐弯']
+    : ['same formula', 'same misread', 'same slip', 'same first step', 'same wrong turn'];
+  roads1.forEach((midY, i) => {
+    const d =
+      D.wline(R, 110, 270, 300, midY, 3.0) + ' ' +
+      D.wline(R, 300, midY, 520, midY, 3.0) + ' ' +
+      D.wline(R, 520, midY, 730, 270, 3.0);
+    b.push(D.path(d, { stroke: D.INK, sw: 7 }));
+    b.push(D.T(410, midY - 12, excuses[i], 22, { fill: D.BUDGET, weight: 700, anchor: 'middle' }));
+  });
+  b.push(`<circle cx="95" cy="270" r="10" fill="${D.INK}"/>`);
+  b.push(D.T(95, 350, zh ? '岔路口' : 'fork', 24, { fill: D.MUTED, anchor: 'middle' }));
+  house(785, 180, 110, 160);
+  b.push(D.crossMark(R, 785, 260, 80, D.FAILURE, 11));
+  b.push(D.T(785, 385, zh ? '错的' : 'wrong', 26, { fill: D.FAILURE, weight: 700, anchor: 'middle' }));
+
+  // --- scene 2: different forks, different houses ---
+  b.push(D.T(60, 440, zh ? '不同的岔路口，不同的房子' : 'Different forks, different houses', 32, { weight: 700, fatten: true }));
+  const roads2 = [520, 580, 640, 700, 760];
+  roads2.forEach((y, i) => {
+    b.push(`<circle cx="95" cy="${y}" r="8" fill="${D.INK}"/>`);
+    b.push(D.path(D.wline(R, 115, y, 730, y, 3.0), { stroke: D.INK, sw: 7 }));
+    // small house: body 40 tall, roof 16 tall — fits the 60 px road spacing
+    b.push(D.path(D.wrect(R, 730, y - 20, 90, 40, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    b.push(D.path(`M ${722} ${y - 16} L ${775} ${y - 36} L ${828} ${y - 16} Z`, { fill: 'none', stroke: D.INK, sw: 8 }));
+    if (i === 2) b.push(D.checkMark(R, 775, y, 38, D.SUCCESS, 10));
+  });
+
+  const title = zh ? '共享的错误 vs 独立的路径' : 'Shared mistakes vs independent paths';
+  const desc = zh
+    ? '五条路都从同一个错岔路口出发，各有各的借口，最后都到了同一座打叉的错房子；下面五条路从不同的岔路口出发，到达不同的房子，其中一座打了绿勾。'
+    : 'Five roads all start from the same wrong fork, each with its own excuse, and all arrive at the same wrong house marked with a big X; below, five roads start from different forks and reach different houses, one marked with a green check.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

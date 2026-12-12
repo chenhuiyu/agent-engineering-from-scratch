@@ -7,7 +7,6 @@
   "29-approval",
   "31-rate-limit",
   "38-backpressure",
-  "75-self-consistency",
   "78-mcts",
   "81-memory-ttl",
   "83-mmr",

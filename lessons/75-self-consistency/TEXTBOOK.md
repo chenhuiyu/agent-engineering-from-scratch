@@ -54,7 +54,8 @@ Second, count. The answer `"2"` has 2 votes. The answer `"3"` has 1 vote. The ab
 
 Third, pick the winner. `"2"` has the most votes, so the winner is `"2"`. Its support is $2/4 = 0.5$: two votes out of four samples. The abstention count is 1. The function returns `("2", 0.5, 1)`: the winner, the support, and the abstentions, in that order.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw four ballot slips in a row labeled "2", " 2 " with the spaces crossed out in green, "3", and a blank slip marked "no answer"; below them draw two piles, a tall green pile of two slips labeled "2: 2 votes" and a short pile of one slip labeled "3: 1 vote", plus a small empty box labeled "abstained: 1"; underneath write "winner 2, support 2/4 = 0.5". The picture should show counting ballots, not a chart.]
+![Counting ballots: 2 gets 2 votes, 3 gets 1, 1 abstains](../../docs/diagrams/textbook/75-ballot-count.svg)
+**Figure 75.1.** Four samples normalize to two votes for "2", one for "3", and one abstention; the winner is "2" with support 2/4 = 0.5.
 
 Now the details that make this example worth studying. The support is $0.5$, not $2/3$. The denominator is 4, the total number of samples, not 3, the number of votes cast. The abstention dilutes the support, and that is deliberate: a winner that convinced only half the samples is less trustworthy than a winner that convinced all of them, and the support number should show that. If the abstention were silently dropped, the support would read $2/3 \approx 0.667$, and the report would overstate the agreement.
 
@@ -167,7 +168,8 @@ Work it out for numbers you can feel. Take $p = 0.7$ and $n = 3$. The majority i
 
 Take $p = 0.6$ and $n = 5$. The majority needs 3, 4, or 5 correct: $P = \binom{5}{3} 0.6^3 0.4^2 + \binom{5}{4} 0.6^4 0.4 + \binom{5}{5} 0.6^5 = 0.3456 + 0.2592 + 0.07776 = 0.68256$. A single sample is right 60 percent of the time; the majority of five is right 68.256 percent of the time. The vote bought $0.08256$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a row of five coins, three showing heads in blue labeled "correct" and two showing tails labeled "wrong", with a bracket underneath labeled "3 of 5: majority right"; beside it draw the same five coins with only two heads and three tails, bracketed "2 of 5: majority wrong", and a big arrow between them labeled "p = 0.6, n = 5: right 68.3% of the time". The picture should show counting heads, not a chart.]
+![Majority vote: 3 heads of 5 vs 2 heads of 5](../../docs/diagrams/textbook/75-majority-coins.svg)
+**Figure 75.2.** Five coins with three heads give a correct majority; the same five coins with two heads give a wrong one. At p = 0.6 and n = 5 the majority is right 68.3% of the time (binomial tail, independent samples assumed).
 
 Now the same table for a model that is worse than chance. Take $p = 0.4$ and $n = 5$: the majority is correct with probability $0.31744$. A single sample is right 40 percent of the time, and the majority of five is right only 31.744 percent of the time. The vote made it worse. That is the Condorcet jury theorem in one line: **the majority amplifies whatever the individual tendency is**. When $p > 0.5$, more voters help. When $p < 0.5$, more voters hurt. When $p = 0.5$, the vote does nothing at all.
 
@@ -212,7 +214,8 @@ That is also why diversity of reasoning paths matters, and why it matters more t
 
 The second mathematical question is plurality versus majority in the multiclass case. With three or more distinct answers, the plurality winner can hold a small share: `"x"` wins with support $0.4$ in `["x", "y", "x", "y", "z"]`. The binomial tail does not apply, because it assumes two outcomes. The multiclass plurality is weaker than the binary majority in a precise sense: the winner only needs to beat each rival individually, not to command half the votes. A plurality of $0.4$ against two rivals at $0.4$ and $0.2$ is a tie broken by alphabet, not a consensus. When the answer space is large — free-form text, code, long explanations — the plurality can be small, the ties frequent, and the support the only number that says how much the win meant. Report it, always.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw five reasoning paths as five winding roads that all start from the same wrong fork in the road, each road labeled with a different excuse ("same formula", "same misread", "same slip"), all arriving at the same wrong house marked with a big X; beside them draw five roads that start from different forks and arrive at different houses, one marked with a green check. The picture should show shared mistakes versus independent paths, not a chart.]
+![Shared mistakes vs independent paths](../../docs/diagrams/textbook/75-shared-mistake.svg)
+**Figure 75.3.** Five paths from the same wrong fork, each with its own excuse, all reach the same wrong house; five paths from different forks reach different houses, one of them correct. Correlated errors vote as one, not five.
 
 ## 9. The cost of more voters
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>75-ballot-count — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 75-ballot-count: four ballots counted into piles.
+// Accent: success green on the crossed-out spaces and the winning pile.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('75-ballot-count:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 700;
+
+  function slip(x, y, w, h, fill, stroke) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 12, 2.0), { fill: fill || '#FFFFFF', stroke: stroke || D.INK, sw: 8 }));
+  }
+
+  // four ballot slips in a row
+  const sx = [40, 250, 460, 670];
+  sx.forEach((x) => slip(x, 120, 190, 120));
+  b.push(D.T(135, 195, '2', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(345, 195, ' 2 ', 44, { weight: 700, anchor: 'middle' }));
+  // cross out only the spaces flanking the 2, not the 2 itself
+  b.push(D.path(D.wline(R, 293, 182, 323, 182, 1.5), { stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.path(D.wline(R, 367, 182, 397, 182, 1.5), { stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(555, 195, '3', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(765, 275, zh ? '没答' : 'no answer', 24, { fill: D.MUTED, anchor: 'middle' }));
+
+  // piles below: tall green pile of two, short pile of one, empty box
+  slip(130, 360, 200, 110, '#E1F4E6', D.SUCCESS);
+  slip(120, 400, 200, 110, '#E1F4E6', D.SUCCESS);
+  b.push(D.T(225, 468, '2', 40, { fill: D.SUCCESS, weight: 700, anchor: 'middle' }));
+  b.push(D.T(225, 560, zh ? '2：2 票' : '2: 2 votes', 30, { weight: 700, anchor: 'middle' }));
+
+  slip(410, 420, 200, 110, '#FFFFFF', D.INK);
+  b.push(D.T(510, 488, '3', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(510, 560, zh ? '3：1 票' : '3: 1 vote', 30, { weight: 700, anchor: 'middle' }));
+
+  b.push(D.path(D.wrect(R, 680, 440, 160, 90, 12, 2.0), { fill: 'none', stroke: D.FAINT, sw: 6 }));
+  b.push(D.T(760, 560, zh ? '拒答：1' : 'abstained: 1', 30, { weight: 700, anchor: 'middle' }));
+
+  b.push(D.T(450, 660, zh ? '胜出者 2，支持度 2/4 = 0.5' : 'winner 2, support 2/4 = 0.5', 34, { weight: 700, fatten: true, anchor: 'middle' }));
+  const title = zh ? '数选票：2 得 2 票，3 得 1 票，1 人拒答' : 'Counting ballots: 2 gets 2 votes, 3 gets 1, 1 abstains';
+  const desc = zh
+    ? '四张选票：“2”、“ 2 ”（空格用绿色划掉）、“3”，以及一张空白票。下面摞成两堆：2 得 2 票，3 得 1 票，另有 1 人拒答；胜出者是 2，支持度 2/4 = 0.5。'
+    : 'Four ballots: "2", " 2 " with the spaces crossed out in green, "3", and one blank. Below they form two piles: 2 with 2 votes, 3 with 1 vote, plus 1 abstention; the winner is 2 with support 2/4 = 0.5.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

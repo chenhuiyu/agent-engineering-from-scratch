@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>75-majority-coins — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 75-majority-coins: three heads of five vs two heads of five.
+// Accent: deep tool blue on the heads (correct) coins; bright blue is
+// forbidden by the style guide, so the deep blue stands in for it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('75-majority-coins:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 520;
+
+  b.push(D.T(450, 70, zh ? 'H = 答对 · T = 答错' : 'H = correct · T = wrong', 27, { fill: D.MUTED, anchor: 'middle' }));
+
+  function coin(cx, cy, heads) {
+    if (heads) {
+      b.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="#E5F0FE" stroke="${D.TOOL}" stroke-width="7"/>`);
+      b.push(D.T(cx, cy + 11, 'H', 30, { fill: D.TOOL, weight: 700, anchor: 'middle' }));
+    } else {
+      b.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7"/>`);
+      b.push(D.T(cx, cy + 11, 'T', 30, { weight: 700, anchor: 'middle' }));
+    }
+  }
+  function bracket(x1, x2, y) {
+    b.push(D.path(D.wline(R, x1, y, x2, y, 2.0), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wline(R, x1, y, x1, y - 14, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.path(D.wline(R, x2, y, x2, y - 14, 1.0), { stroke: D.INK, sw: 5 }));
+  }
+
+  // left: 3 heads, 2 tails — majority right
+  const leftX = [80, 146, 212, 278, 344];
+  leftX.forEach((x, i) => coin(x, 210, i < 3));
+  bracket(50, 374, 300);
+  b.push(D.T(212, 345, zh ? '3/5：多数答对' : '3 of 5: majority right', 24, { weight: 700, anchor: 'middle' }));
+
+  // right: 2 heads, 3 tails — majority wrong
+  const rightX = [556, 622, 688, 754, 820];
+  rightX.forEach((x, i) => coin(x, 210, i < 2));
+  bracket(526, 850, 300);
+  b.push(D.T(688, 345, zh ? '2/5：多数答错' : '2 of 5: majority wrong', 24, { weight: 700, anchor: 'middle' }));
+
+  // big arrow between the groups, labelled with the binomial result
+  b.push(D.arrow(R, 392, 210, 508, 210, { color: D.INK, sw: 8, head: 28 }));
+  b.push(D.T(450, 122, 'p = 0.6, n = 5:', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 150, 'right 68.3%', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 178, zh ? '的时候答对' : 'of the time', 22, { weight: 700, anchor: 'middle' }));
+
+  b.push(D.T(450, 450, zh ? '同样的硬币，分布一变，投票结果就翻了。' : 'Same coins, different split — the vote flips.', 30, { weight: 700, fatten: true, anchor: 'middle' }));
+  const title = zh ? '多数投票：5 枚硬币里 3 正 vs 2 正' : 'Majority vote: 3 heads of 5 vs 2 heads of 5';
+  const desc = zh
+    ? '左边 5 枚硬币 3 正 2 反，多数答对；右边 2 正 3 反，多数答错。p = 0.6、n = 5 时，多数答对的概率是 68.3%。'
+    : 'Five coins with 3 heads and 2 tails give a correct majority; with 2 heads and 3 tails the majority is wrong. At p = 0.6 and n = 5 the majority is right 68.3% of the time.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
