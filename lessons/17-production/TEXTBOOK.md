@@ -62,7 +62,9 @@ Third, notice what does not happen. The breaker never asks the model whether the
 
 Now consider the longer version of the same run. A sustained outage, one request per second for sixty seconds, downstream always failing. With the breaker, the downstream sees exactly $7$ calls and $53$ requests are refused fast. Without the breaker, the downstream sees $60$ calls. The breaker cut the load on a dying service to about one in nine, and it did so with two numbers: a threshold of $2$ and a cooldown of $10$. Section 8 measures what those numbers buy at scale.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a small electrical breaker box on a wall with a switch flipped to OFF, a long queue of little paper people waiting patiently in a short line instead of a huge crowd, and one brave scout with a flag walking toward a sleeping server to poke it awake. The picture should read like a fuse box protecting a house, not a flowchart.]
+![Circuit breaker: switch at OFF, a short queue, one scout probing the sleeping server](../../docs/diagrams/textbook/17-circuit-breaker.svg)
+
+**Figure 17.1.** With the switch at OFF, refused calls fail fast, the queue stays a short line, and a single scout probes the sleeping server.
 
 ## 4. Building the breaker
 
@@ -162,7 +164,8 @@ Here $B(t)$ is the backlog after $t$ seconds, $\lambda$ is the arrival rate, $\m
 
 Now add one retry per request. The effective arrival rate doubles to $240$ requests per second, and the backlog after thirty seconds is $(240 - 100) \times 30 = 4200$ requests. One retry — the most reasonable-sounding resilience measure in the book — multiplied the backlog by seven. The retry did not help a single user: every retried request was retried into the same overloaded queue, and the queue is now seven times deeper. This is the arithmetic of overload, and it is why Section 8 says to measure goodput rather than throughput.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw three stacked layers, each tripling the attempts so one user request fans out into 27 downstream calls, next to a queue bar that grows from 600 waiting requests to 4200 when one retry per request is added.]
+![Three stacked layers, each tripling the attempts so one user request fans out into 27 downstream calls, next to a queue bar that grows from 600 waiting requests to 4200 when one retry per request is added](../../docs/diagrams/textbook/17-retry-storm.svg)
+**Figure 17.2.** Three layers, each tripling: one request becomes 3 attempts at the agent, 9 at the tool client, 27 at the load balancer — and the queue after 30 seconds grows from 600 waiting to 4200 with one retry per request. Section 6.
 
 > **Key idea.** A retry is a bet that the next attempt will meet a healthier world than the last one. During an outage, that bet is wrong, and every layer that makes it multiplies the load on the thing that is already broken. Retries need a breaker the way a car needs brakes: not because braking is the point, but because going faster into a wall is not a plan.
 
@@ -211,7 +214,8 @@ $$\frac{7}{60} \approx 0.117$$
 
 Here $7$ is the number of downstream calls with the breaker, $60$ is the number without it, and $0.117$ is the fraction: about one call in nine gets through, and eight in nine are refused at the gate. The seven that get through are two initial failures and five probes, one per cooldown window. Each probe is a real question — "are you back yet?" — and each refusal is load the downstream never had to carry.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes, with eight of nine arrows bouncing off the gate to show the load that never reaches the dying service.]
+![Two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes, with eight of nine arrows bouncing off the gate](../../docs/diagrams/textbook/17-breaker-bars.svg)
+**Figure 17.3.** Sixty failed calls without a breaker, seven with one — two failures plus five probes — and eight of nine arrows bounce off the gate, load the dying service never has to carry. Section 8.
 
 The same arithmetic explains recovery. When the downstream comes back, the breaker learns only at probe times. In the measured run, the downstream recovers at time $25$, and the first successful call happens at time $31$ — six units later, because the probe grid is fixed at $11$, $21$, and $31$. Six units of a healthy service standing idle is the price of the protection. Shorten the cooldown and the price falls, but the probes during the outage rise. There is no cooldown that is right in general — only a trade-off, measured in refused calls on one side and idle recovery on the other.
 

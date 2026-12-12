@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17-circuit-breaker — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 17-circuit-breaker: the breaker box opens, the queue stays short,
+// one scout probes the sleeping server.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('17-circuit-breaker:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 990;
+  if (zh) {
+    b.push(D.T(70, 78, '保险丝断开，房子才安全。', 30));
+    b.push(D.T(70, 138, '熔断器打开，下游才能喘气。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The fuse blows so the house stays safe.', 30));
+    b.push(D.T(70, 138, 'The breaker opens. The server rests.', 44, { weight: 700, fatten: true }));
+  }
+  // Breaker box on the wall, top left.
+  b.push(D.path(D.wrect(R, 80, 230, 280, 300, 18, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(220, 292, zh ? '配电箱' : 'breaker box', 30, { weight: 700, anchor: 'middle' }));
+  // Switch flipped to OFF: pivot + lever pointing down-left.
+  b.push(`<circle cx="220" cy="390" r="14" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 220, 390, 170, 460, 2.0), { stroke: D.INK, sw: 10 }));
+  b.push(D.T(300, 400, 'ON', 28, { weight: 700, fill: D.FAINT }));
+  b.push(D.T(300, 452, 'OFF', 34, { weight: 700, fill: D.SUCCESS, fatten: true }));
+  b.push(D.checkMark(R, 320, 500, 44, D.SUCCESS));
+  // Short queue of little paper people, bottom left.
+  const qy = 700;
+  b.push(D.T(70, 632, zh ? '短队，不是人海' : 'a short line, not a crowd', 28, { weight: 700 }));
+  for (let i = 0; i < 4; i++) {
+    const cx = 130 + i * 90;
+    b.push(D.stick(R, cx, qy, 30, { expr: 'calm' }));
+  }
+  b.push(D.path(D.wline(R, 90, 820, 470, 820, 2.0), { stroke: D.FAINT, sw: 5 }));
+  // Scout with a flag, walking toward the sleeping server.
+  b.push(D.stick(R, 560, 700, 32, { expr: 'calm' }));
+  b.push(D.path(D.wline(R, 596, 660, 596, 760, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 596 660 L 660 680 L 596 700 Z', { fill: D.SUCCESS, stroke: D.INK, 'stroke-width': 5 }));
+  b.push(D.T(560, 820, zh ? '侦察兵' : 'scout', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Sleeping server, right.
+  b.push(D.path(D.wrect(R, 660, 600, 180, 200, 16, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(750, 660, 'Z', 40, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(750, 706, 'z', 30, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(750, 742, 'z', 22, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(750, 790, zh ? '睡着的服务器' : 'sleeping server', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.arrow(R, 640, 730, 655, 730, { color: D.SUCCESS }));
+  if (zh) {
+    b.push(D.T(70, 920, '拒绝得快，队列就短；只派一个侦察兵去探。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Refuse fast, keep the queue short, send one scout.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '熔断器：配电箱、短队与侦察兵' : 'Circuit breaker: fuse box, short queue, scout';
+  const desc = zh
+    ? '开关拨到 OFF，一队小纸人耐心排短队，侦察兵举旗走向睡着的服务器。'
+    : 'Switch flipped to OFF, a short line of paper people waits, a scout with a flag probes the sleeping server.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

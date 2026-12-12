@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17-retry-storm — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 17-retry-storm: three stacked layers each tripling the attempts,
+// next to a queue bar that grows 600 -> 4200. From
+// lessons/17-production/TEXTBOOK.md section 6: agent, tool client, and load
+// balancer each make 3 attempts, so one request fans out into 3^3 = 27
+// downstream calls; with 120/s arriving and 100/s served the backlog is 600
+// after 30 s, and one retry per request doubles arrivals to 240/s, backlog
+// 4200 — seven times deeper.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('17-retry-storm:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 78, '一个请求，变成 27 次调用。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '三层，每层重试两次。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, 'One request becomes 27 calls.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Three layers, each retrying twice.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const layers = zh ? [
+    { y: 230, label: 'Agent 层：1 个请求 → 3 次尝试' },
+    { y: 360, label: '工具客户端：3 → 9' },
+    { y: 490, label: '负载均衡：9 → 27' },
+  ] : [
+    { y: 230, label: 'agent layer: 1 request → 3 attempts' },
+    { y: 360, label: 'tool client: 3 → 9' },
+    { y: 490, label: 'load balancer: 9 → 27' },
+  ];
+  for (const l of layers) {
+    b.push(D.path(D.wrect(R, 60, l.y, 460, 80, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(290, l.y + 50, l.label, 24, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.arrow(R, 290, 315, 290, 355, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.T(330, 350, '×3', 26, { weight: 700, fill: D.FAILURE }));
+  b.push(D.arrow(R, 290, 445, 290, 485, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.T(330, 480, '×3', 26, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(60, 650, zh ? '27 次调用，打向已死的服务' : '27 downstream calls', 30, { weight: 700 }));
+  b.push(D.T(60, 692, zh ? '打向一个已经坏掉的服务' : 'against a service already down', 24, { fill: D.MUTED }));
+
+  // Queue bars on the right, to scale (0.12 px per waiting request).
+  b.push(D.T(640, 220, zh ? '30 秒后的队列' : 'queue after 30 s', 22, { fill: D.MUTED, anchor: 'end' }));
+  b.push(D.path(D.wrect(R, 610, 628, 70, 72, 8, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.path(D.wrect(R, 720, 196, 70, 504, 8, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(645, 742, '600', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(755, 742, '4200', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(800, 230, '×7', 30, { weight: 700, fill: D.FAILURE }));
+  b.push(D.T(700, 780, zh ? '多一次重试，积压翻七倍' : 'one retry: backlog ×7', 22, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 900, '重试把负载成倍压向已经坏掉的服务。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'Retries multiply load on the broken service.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '重试风暴' : 'The retry storm';
+  const desc = zh
+    ? '三层叠在一起，每层把尝试数翻三倍：一个用户请求经过 Agent 层、工具客户端、负载均衡，变成 27 次下游调用；旁边是 30 秒后的队列：不重试积压 600 个，每请求多重试一次就变成 4200 个，七倍。'
+    : 'Three stacked layers, each tripling the attempts, so one user request fans out into 27 downstream calls; next to them the queue after 30 s grows from 600 waiting requests to 4200 when one retry per request is added — seven times deeper.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

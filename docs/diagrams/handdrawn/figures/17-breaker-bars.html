@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17-breaker-bars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 17-breaker-bars: 60 failed calls without a breaker, 7 with one.
+// From lessons/17-production/TEXTBOOK.md section 8: a 60-second outage,
+// one request per second, downstream always failing. Without a breaker the
+// downstream sees 60 calls; with one (threshold 2, cooldown 10) it sees
+// exactly 7 — two initial failures plus five probes — so about eight of
+// nine requests are refused at the gate and never reach the dying service.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('17-breaker-bars:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1240;
+  if (zh) {
+    b.push(D.T(70, 78, '60 次调用，变成 7 次。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '阈值 2，冷却 10，持续 60 秒的故障。', 28, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 78, '60 calls become 7.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Threshold 2, cooldown 10, 60 seconds of outage.', 28, { fill: D.MUTED }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Bars, bottom-aligned at y=800. Scale: 8 px per call.
+  b.push(D.path(D.wrect(R, 150, 320, 200, 480, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(250, 300, '60', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(250, 850, zh ? '没有熔断器' : 'without a breaker', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(250, 890, zh ? '60 次全失败' : '60 failed calls', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 550, 744, 200, 56, 12, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(650, 722, '7', 44, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(650, 850, zh ? '有熔断器' : 'with a breaker', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(650, 890, zh ? '2 次失败 + 5 次探针' : '2 failures + 5 probes', 24, { fill: D.MUTED, anchor: 'middle' }));
+
+  // Gate: eight of nine arrows bounce off, one passes through.
+  b.push(D.T(450, 970, zh ? '九分之八被门挡下' : 'eight of nine refused at the gate', 26, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 8; i++) {
+    const x = 100 + i * 80;
+    b.push(D.arrow(R, x, 990, x, 1060, { color: D.FAILURE, sw: 6, head: 18 }));
+    b.push(D.crossMark(R, x, 1045, 22, D.FAILURE, 7));
+  }
+  b.push(D.arrow(R, 740, 990, 740, 1120, { color: D.SUCCESS, sw: 6, head: 18 }));
+  b.push(D.path(D.wrect(R, 60, 1064, 620, 40, 10, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(370, 1094, 'GATE', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 740, 1150, 26, D.SUCCESS, 8));
+  if (zh) {
+    b.push(D.T(70, 1210, '八个有九个，到不了快死的服务。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1210, 'Eight of nine never reach the dying service.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '熔断器省下的调用' : 'What the breaker saves';
+  const desc = zh
+    ? '两根柱子并排：没有熔断器，60 秒故障里下游收到 60 次全失败的调用；有熔断器，只收到 7 次——2 次初始失败加 5 次探针；下面九支箭里八支被门弹回，只有一支通过。'
+    : 'Two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes; below, eight of nine arrows bounce off the gate and only one passes through, the load that never reaches the dying service.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

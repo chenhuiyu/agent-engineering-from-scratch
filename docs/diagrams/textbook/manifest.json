@@ -96,5 +96,10 @@
     "16-gatekeeper",
     "16-five-tickets",
     "16-defense-layers"
+  ],
+  "17-production": [
+    "17-circuit-breaker",
+    "17-retry-storm",
+    "17-breaker-bars"
   ]
 }
