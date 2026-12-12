@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1060" role="img" aria-labelledby="title desc"><title id="title">退款计划：两个独立获取加一条链</title><desc id="desc">顶部并排的 fetch_order 和 fetch_profile 一样高，表示两者独立；箭头汇入 policy，再往下是 decide 和 notify，排成一列。</desc><rect width="900" height="1060" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="60" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">五步，完成一次退款。</text><text x="60" y="132" font-size="30" font-weight="400" fill="#111111">上面两步互不依赖，下面三步是一条链。</text><path d="M 76.0 249.8 L 404.0 250.3 Q 420.0 250.0 420.0 266.0 L 420.2 344.0 Q 420.0 360.0 404.0 360.0 L 76.0 359.9 Q 60.0 360.0 60.0 344.0 L 58.3 266.0 Q 60.0 250.0 76.0 250.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><text x="240" y="317" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">fetch_order</text><path d="M 496.0 251.4 L 824.0 251.0 Q 840.0 250.0 840.0 266.0 L 839.4 344.0 Q 840.0 360.0 824.0 360.0 L 496.0 359.6 Q 480.0 360.0 480.0 344.0 L 480.7 266.0 Q 480.0 250.0 496.0 250.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><text x="660" y="317" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">fetch_profile</text><path d="M240.0 360.0 L264.0 377.5 L286.0 397.5 L309.4 415.8 L334.4 432.0 L357.2 451.1 L380.0 470.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 380.0 470.0 L 352.8 462.5 L 366.3 445.4 Z" fill="#245FBB"/><path d="M660.0 360.0 L637.3 379.2 L614.5 398.2 L590.6 415.8 L565.7 432.0 L543.6 451.9 L520.0 470.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 520.0 470.0 L 533.7 445.4 L 547.2 462.5 Z" fill="#245FBB"/><path d="M 286.0 471.7 L 614.0 468.3 Q 630.0 470.0 630.0 486.0 L 629.2 564.0 Q 630.0 580.0 614.0 580.0 L 286.0 581.4 Q 270.0 580.0 270.0 564.0 L 269.3 486.0 Q 270.0 470.0 286.0 470.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><text x="450" y="537" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">policy</text><path d="M450.0 580.0 L450.5 588.3 L451.5 596.7 L449.3 605.0 L449.9 613.3 L449.5 621.7 L450.0 630.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 450.0 630.0 L 439.1 604.0 L 460.9 604.0 Z" fill="#245FBB"/><path d="M 286.0 631.3 L 614.0 629.3 Q 630.0 630.0 630.0 646.0 L 629.0 724.0 Q 630.0 740.0 614.0 740.0 L 286.0 738.3 Q 270.0 740.0 270.0 724.0 L 270.0 646.0 Q 270.0 630.0 286.0 630.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><text x="450" y="697" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">decide</text><path d="M450.0 740.0 L452.0 748.3 L451.0 756.7 L449.7 765.0 L450.3 773.3 L449.1 781.7 L450.0 790.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 450.0 790.0 L 439.1 764.0 L 460.9 764.0 Z" fill="#245FBB"/><path d="M 286.0 788.8 L 614.0 791.9 Q 630.0 790.0 630.0 806.0 L 629.4 884.0 Q 630.0 900.0 614.0 900.0 L 286.0 901.2 Q 270.0 900.0 270.0 884.0 L 268.7 806.0 Q 270.0 790.0 286.0 790.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><text x="450" y="857" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">notify</text><text x="60" y="990" font-size="36" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">独立的步骤一起跑，链上的步骤按顺序跑。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 940" role="img" aria-labelledby="title desc">
+<title id="title">Refund plan: two independent fetches, one chain</title>
+<desc id="desc">fetch_order and fetch_profile sit side by side at the same height to show they are independent; arrows join into policy, then decide, then notify in a single column.</desc>
+<rect width="1200" height="940" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">五步，完成一次退款。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">上面两步互不依赖，下面三步是一条链。</text>
+<rect x="180" y="220" width="380" height="90" rx="18" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<text x="370" y="278" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">fetch_order</text>
+<rect x="640" y="220" width="380" height="90" rx="18" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<text x="830" y="278" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">fetch_profile</text>
+<line x1="370" y1="310" x2="520" y2="392" stroke="#111111" stroke-width="5"/>
+<path d="M 520 392 L 504.1 390.7 L 510.3 379.3 Z" fill="#111111"/>
+<line x1="830" y1="310" x2="680" y2="392" stroke="#111111" stroke-width="5"/>
+<path d="M 680 392 L 689.7 379.3 L 695.9 390.7 Z" fill="#111111"/>
+<rect x="410" y="400" width="380" height="90" rx="18" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<text x="600" y="458" font-size="28" font-weight="700" fill="#9A5707" text-anchor="middle">policy</text>
+<line x1="600" y1="490" x2="600" y2="532" stroke="#111111" stroke-width="5"/>
+<path d="M 600 532 L 593.5 517.4 L 606.5 517.4 Z" fill="#111111"/>
+<rect x="410" y="540" width="380" height="90" rx="18" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<text x="600" y="598" font-size="28" font-weight="700" fill="#7043B8" text-anchor="middle">decide</text>
+<line x1="600" y1="630" x2="600" y2="672" stroke="#111111" stroke-width="5"/>
+<path d="M 600 672 L 593.5 657.4 L 606.5 657.4 Z" fill="#111111"/>
+<rect x="410" y="680" width="380" height="90" rx="18" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="600" y="738" font-size="28" font-weight="700" fill="#177245" text-anchor="middle">notify</text>
+<rect x="70" y="830" width="1060" height="80" rx="20" fill="#DCE9FF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="881.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">独立的步骤一起跑，链上的步骤按顺序跑。</text>
+</g>
+</svg>
