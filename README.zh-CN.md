@@ -36,6 +36,10 @@ python capstone/demo.py
 
 每课都有 `exercise.py`（待实现的学生代码）、`solution.py`（参考实现）和 `test_lab.py`（由 `scripts/check.py` 运行的检查）。其中 8 课还附带可运行的 Jupyter notebook，目录中以 📓 标记，每课页面均可一键打开 Colab。
 
+## 论文阅读与复现
+
+[50 篇双语论文阅读卡及复现方案](papers/README.zh-CN.md)（完整复现尚未运行）。
+
 ## 课程目录
 
 按以下顺序学习，编号为稳定 ID。[完整学习计划](docs/STUDY_GUIDE.zh-CN.md) · [参考资料](docs/RESOURCES.zh-CN.md) · [基础知识](docs/foundations/README.zh-CN.md) · [专家课题](docs/EXPERT.zh-CN.md) · [毕业项目](capstone/README.zh-CN.md)

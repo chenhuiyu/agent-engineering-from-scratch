@@ -36,6 +36,10 @@ python capstone/demo.py
 
 Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference implementation) and `test_lab.py` (checks run by `scripts/check.py`). Eight lessons also ship a runnable Jupyter notebook — marked 📓 in the catalog below, each opens in Colab from the lesson page.
 
+## Paper reading and reproduction
+
+[50 bilingual paper reading cards and reproduction protocols](papers/README.md) (full replications not run).
+
 ## Catalog
 
 Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.md) · [Resources](docs/RESOURCES.md) · [Foundations](docs/foundations/README.md) · [Expert studies](docs/EXPERT.md) · [Capstones](capstone/README.md)
