@@ -1,142 +1,61 @@
-# Token Bucket 限流与准入
+<!-- landing-page -->
+# 令牌桶与放行控制
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L4 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-令牌桶每秒补充 r 个令牌，上限 C：b(t)=min(C,b(t0)+r*(t-t0))。余额足够才接受请求。相比固定速率，允许突发流量。分布式需协调或划分配额；本实现单线程。
+**级别：** L4 · **建议用时：** 60–120 分钟（含练习） · **前置知识：** 第 6 课（Agent 循环）、第 20 课（重试）、第 32 课（预算）
 
-图：令牌桶有令牌就放行——桶空时超额请求被拒绝，而不是无限排队。
+## 本课学什么
 
-![Token Bucket 限流与准入 — 图表](../../docs/diagrams/mermaid/31-rate-limit.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 令牌、容量、补充速率、突发、放行分别是什么，以及它们之间怎么配合。
+- 怎么手算一个桶：它放行什么、拒绝什么、拒绝一次花多少钱。
+- 放行量上界是怎么回事，以及桶为什么没有窗口边界可以骑。
+- 固定窗口为什么会在边界漏出双倍突发，滑动窗口又要付出什么代价。
+- 花费超大、时钟往回走、申报花费撒谎，各自怎么击破这道关卡。
+- 为什么拒绝不是失败，调用者拿到一个“否”之后应该怎么办。
+- 每个请求上桶要花多少钱，以及为什么它的状态只有两个数。
+- 桶什么时候是正确的关卡，固定窗口、滑动窗口、漏桶什么时候更合适。
+- 生产在教学桶之上还要加什么：成本模型、拒绝策略、指标和协调。
+- 本课不讲什么：分布式限流、排队、计费——教材把这些列为下一步。
 
-```
-graph TD
-    A["Request arrives"] --> B["Tokens available?"]
-    B -->|"yes"| C["Spend token"]
-    B -->|"no"| D["Deny"]
-    C --> E["Allow request"]
-    F["Refill over time"] --> B
-    D --> G["Retry after delay"]
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算一个桶，并算出它的上界。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-容量 3、速率 2/s：t=0 消耗 3，立即请求拒绝，t=.5 可消耗 1。
+## 跑实验
 
-图：t=0 时三次取用耗尽桶；下一次取用被拒，直到 t=0.5 补充一个令牌。
-
-![工程案例：容量 3、速率每秒 2](../../docs/diagrams/mermaid/31-rate-limit-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Capacity 3, rate 2/s"] --> B["t=0: take 1, take 1, take 1"]
-    B --> C["Bucket empty"]
-    C --> D["t=0: take 1, reject"]
-    D --> E["t=0.5: refill +1 token"]
-    E --> F["t=0.5: take 1, allow"]
-    F --> G["b(t) = min(C, b(t0) + r*(t-t0))"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 Bucket(capacity,rate,now=0) 与 take(cost,now)，根据单调时间补充，余额足够返回 True，非法参数抛 ValueError。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `Bucket(capacity, rate, now=0)` 和 `take(cost, now)`：按流逝时间补充，封顶在容量，只有令牌够付花费时才放行，拒绝免费，无效输入抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 31-rate-limit --exercise
-```
-
-## 4. 进阶研究作业
-
-比较用户级与全局配额，加入有界队列，测试过载和公平性。
-
-图：Token Bucket 允许容量内的突发；固定速率门不允许。分布式配额需要协调或分区。
-
-![Token Bucket 与固定速率门对比](../../docs/diagrams/mermaid/31-rate-limit-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Token bucket"] --> B["Bursts allowed up to C"]
-    A --> C["Refills at rate r"]
-    D["Fixed constant-rate gate"] --> E["No bursts"]
-    D --> F["Steady rate only"]
-    B --> G["Choose bucket for bursty agents"]
-    E --> G
-    C --> H["Distributed: coordinate or partition quota"]
-    F --> H
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://sre.google/sre-book/handling-overload/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-令牌桶按 r 补 token 至 C，准入消费1或加权成本。允许可用 token 内突发且限长程到达。单调时钟和并发原子记账；限速不限制活跃或队列。
-
-### 先预测，再看答案
-
-**问题：** C5、r2/s 初满，t0 用5，.2s 和 .5s 各请求1。谁通过？
-
-<details><summary>完整参考解析</summary>
-
-.2 只有 .4 拒；.5 累补1通过（拒绝不消费）。不超 C；定义等待/拒，防负时间差。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-import math
-class Bucket:
-    def __init__(self,capacity,rate,now=0):
-        if not all(map(math.isfinite,[capacity,rate,now])) or capacity<=0 or rate<=0: raise ValueError('policy')
-        self.capacity=capacity; self.rate=rate; self.time=now; self.tokens=capacity
-    def take(self,cost,now):
-        if not all(map(math.isfinite,[cost,now])) or cost<=0 or now<self.time: raise ValueError('request')
-        self.tokens=min(self.capacity,self.tokens+(now-self.time)*self.rate); self.time=now
-        if self.tokens<cost: return False
-        self.tokens-=cost; return True
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 31-rate-limit
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 31-rate-limit --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：加一个 `wait_time(cost, now)` 方法，返回还要等多久请求才会被放行，再加一个截止时间，超过它调用者就丢弃工作而不是等待。参考设计在教材第 12 节 Q4。
 
-虚拟时钟重放尖峰长闲加权并发，验准入工作≤初 C+rT、无负、闲上限。比固定窗边界，结合并发队列限，拒绝与 Goodput 分报。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Advanced reading](DEEP_DIVE.md)

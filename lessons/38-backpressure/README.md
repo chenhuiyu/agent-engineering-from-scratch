@@ -1,151 +1,61 @@
+<!-- landing-page -->
 # Bounded queues and backpressure
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Little’s Law L=λW relates average in-flight work to throughput and residence time in a stable system. An unbounded queue turns overload into memory growth and latency. Use bounded admission, fixed workers, cancellation and explicit rejection. This lab runs a finite iterable with a bounded asyncio queue; it is not a broker.
+**Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lesson 06 (agent loop), Lesson 31 (rate limit), Lesson 32 (budget)
 
-Figure: when the queue grows past its limit, the system sheds load — new work is refused rather than piling up without bound.
+## What you will learn
 
-![Bounded queues and backpressure — diagram](../../docs/diagrams/mermaid/38-backpressure.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a queue, a capacity, a worker, backpressure, and in-flight work are, and how they fit together.
+- How to trace a bounded pipeline by hand: what it bounds, what it holds, and what it returns.
+- How Little's law works, and when a queue is stable or grows without bound.
+- Why a blocking, rejecting, and shedding queue each fit a different producer.
+- How a worker failure, invalid bounds, and a canceled producer each break the pipeline.
+- Why the in-flight bound is workers plus capacity, not capacity alone.
+- What the pipeline costs in memory, and why its results are not bounded.
+- When a bounded queue is the right design, and when a broker or a thread pool fits better.
+- What production adds on top of the teaching pipeline: deadlines, cancellation, fairness, and persistence.
+- What this lesson does not cover: message brokers, persistence, or scheduling — the textbook names those as the next steps.
 
-```
-graph TD
-    A["Work arrives"] --> B["Queue depth"]
-    B --> C["Over limit?"]
-    C -->|"no"| D["Accept work"]
-    C -->|"yes"| E["Shed load"]
-    E --> F["Reject or delay"]
-    D --> G["Worker processes"]
-    G --> B
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace a pipeline by hand and compute its bound.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-With 3 workers and queue capacity 2, active jobs never exceed 3 and waiting jobs never exceed 2.
+## Run the lab
 
-Figure: active jobs never exceed 3, waiting jobs never exceed 2, and results return in input order.
-
-![Three workers, capacity 2: the bounds hold](../../docs/diagrams/mermaid/38-backpressure-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["process(items, fn, workers=3, capacity=2)"] --> B["Bounded queue, capacity 2"]
-    B --> C["Waiting jobs never exceed 2"]
-    A --> D["3 workers"]
-    D --> E["Active jobs never exceed 3"]
-    C --> F["Results in input order"]
-    E --> F
-    F --> G["Failure: propagate, cancel remaining"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement async process(items,fn,workers=3,capacity=2): return results in input order; use bounded queue, propagate failures and cancel remaining work.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `async process(items, fn, workers=3, capacity=2)` in [exercise.py](exercise.py): it uses a bounded queue, returns results in input order, propagates failures, and cancels remaining work.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 38-backpressure --exercise
-```
-
-## 4. Advanced assignment
-
-Measure queue wait separately from service time, add deadline-based rejection and per-tenant fairness.
-
-Figure: with L = lambda x W, an unbounded queue turns overload into memory growth and latency explosion.
-
-![Little's Law and the unbounded-queue failure](../../docs/diagrams/mermaid/38-backpressure-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Littles Law: L = lambda * W"] --> B["In-flight work grows with arrival rate"]
-    C["Unbounded queue"] --> D["Memory growth"]
-    C --> E["Latency explosion"]
-    D --> F["Bounded admission + fixed workers"]
-    E --> F
-    F --> G["Explicit rejection, cancellation"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://docs.python.org/3/library/asyncio-queue.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A bounded queue limits waiting work; a producer must slow down, block or reject when full. Backpressure protects memory and downstream capacity. Throughput measures processed work; latency includes queue wait. A bounded queue cannot eliminate overload, it makes the response explicit.
-
-### Predict before revealing the answer
-
-**Question:** Queue capacity3, worker stalled, five jobs arrive. How many can wait if no active job counts against queue?
-
-<details><summary>Worked answer</summary>
-
-Three, two must block or reject under policy. If blocked producers themselves retain unlimited request objects, memory can still grow. Bound ingress, queue and active work and propagate cancellation.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import asyncio
-async def process(items,fn,workers=3,capacity=2):
-    if workers<1 or capacity<1: raise ValueError('bounds')
-    q=asyncio.Queue(capacity); out={}; sentinel=object()
-    async def produce():
-        for i,item in enumerate(items): await q.put((i,item))
-        for _ in range(workers): await q.put(sentinel)
-    async def work():
-        while True:
-            job=await q.get()
-            if job is sentinel: return
-            i,item=job; out[i]=await fn(item)
-    tasks=[asyncio.create_task(produce()),*[asyncio.create_task(work()) for _ in range(workers)]]
-    try: await asyncio.gather(*tasks)
-    finally:
-        for t in tasks:
-            if not t.done(): t.cancel()
-        await asyncio.gather(*tasks,return_exceptions=True)
-    return [out[i] for i in sorted(out)]
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 38-backpressure
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 38-backpressure --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: add a per-item deadline so queued work past its deadline is shed instead of processed, and make cancellation reach queued work. The reference design is in the textbook, §12, Q4.
 
-Simulate bursts and a slow consumer; compare unbounded, block, reject and deadline-aware shedding. Track queue high-water, memory objects, goodput, rejected count and p95 queue wait. Ensure canceled queued jobs do not execute and shutdown drains or marks remaining work explicitly.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

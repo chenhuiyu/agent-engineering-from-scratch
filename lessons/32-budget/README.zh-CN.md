@@ -1,150 +1,61 @@
+<!-- landing-page -->
 # 成本预算与预留
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L4 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-Agent 成本跨模型调用、重试和工具累积。执行前预留最坏成本，结束按真实用量结算。金额采用整数最小单位或 Decimal。预算不等于供应商账单保证，未知费用需对账。
+**级别：** L4 · **建议用时：** 60–120 分钟（含练习） · **前置知识：** 第 6 课（Agent 循环）、第 31 课（速率限制）
 
-图：任务执行中持续跟踪花费对照上限——接近上限降级，到达上限停止。
+## 本课学什么
 
-![成本预算与预留 — 图表](../../docs/diagrams/mermaid/32-budget.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 上限、预留、结算、待处理预留、已花分别是什么，以及它们之间怎么配合。
+- 怎么手算一个预算账本：它放行什么、拒绝什么、拒绝一次记录什么。
+- 不变量是怎么回事，以及先预留再运行为什么没有竞争。
+- 先检查再运行为什么让两个 worker 合谋超支，事后计费又做不到什么。
+- 超额结算、重复的键、浮点数记账，各自怎么击破这本账。
+- 为什么用量未知的超时需要一个显式的不确定状态，而不是一个猜测。
+- 每次操作上账本要花多少钱，以及为什么它的内存随键的数量增长。
+- 账本什么时候是正确的控制，先检查再运行或事后计费什么时候更合适。
+- 生产在教学账本之上还要加什么：原子预留、范围和对账。
+- 本课不讲什么：分布式账本、服务商计费、重试策略——教材把这些列为下一步。
 
-```
-graph TD
-    A["Start task"] --> B["Track spend"]
-    B --> C["Near cap?"]
-    C -->|"yes"| D["Degrade quality"]
-    C -->|"no"| E["Continue"]
-    B --> F["Cap reached?"]
-    F -->|"yes"| G["Stop task"]
-    F -->|"no"| E
-    E --> B
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算一个账本，并证明它的不变量。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-预算 100：预留 60，拒绝另一笔 60，第一笔实际 30，释放 30。
+## 跑实验
 
-图：第一笔预留按 30 结算后释放 30 个单位，第二笔预留随之成功。
-
-![工程案例：预留 60、被拒、结算、重试](../../docs/diagrams/mermaid/32-budget-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant B as Budget limit 100
-    participant A as Agent
-    A->>B: reserve(key1, max 60)
-    B-->>A: true, reserved 60
-    A->>B: reserve(key2, max 60)
-    B-->>A: false, only 40 left
-    A->>B: settle(key1, actual 30)
-    B-->>A: freed 30, spent 30
-    A->>B: reserve(key2, max 60)
-    B-->>A: true, 70 available
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 Budget(limit)、reserve(key,max_cost)、settle(key,actual)；拒绝重复 key、非法费用、超预留结算；保留完成 key。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `Budget(limit)` 和 `reserve(key, max_cost)`、`settle(key, actual)`：只有已花加待处理加新预留够得上上限时才放行，拒绝免费，结算时释放没用掉的预留，无效输入抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 32-budget --exercise
-```
-
-## 4. 进阶研究作业
-
-加入原子分布式预留与超时计费不确定状态，比较任务与用户预算。
-
-图：重复键、超出预留的实际金额与非法金额都会被拒绝；金额用整数最小单位或 Decimal。
-
-![预算拒绝规则与浮点金额陷阱](../../docs/diagrams/mermaid/32-budget-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Budget rules"] --> B["Duplicate reserve key"]
-    A --> C["Actual above reservation"]
-    A --> D["Nonpositive or invalid cost"]
-    A --> E["Float money rounding"]
-    B --> F["Reject"]
-    C --> F
-    D --> F
-    E --> G["Use integer minor units or Decimal"]
-    F --> H["Completed keys preserved"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://developers.openai.com/cookbook/topic/agents
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-预算 Ledger 工作前预留、后结算。独立限制 token、模型/工具调用、墙时和钱。预留防并发各看够合计超。实耗可超估需显式策略。
-
-### 先预测，再看答案
-
-**问题：** 剩预算10，两 Worker 同时各预留6。应怎样？
-
-<details><summary>完整参考解析</summary>
-
-原子预留最多一成功，剩4不足。后结实耗、释放未用、记失败超支不隐瞒；拒绝工作不启动。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-class Budget:
-    def __init__(self,limit):
-        if type(limit) is not int or limit<0: raise ValueError('limit')
-        self.limit=limit; self.spent=0; self.pending={}; self.done=set()
-    def reserve(self,key,max_cost):
-        if key in self.pending or key in self.done or type(max_cost) is not int or max_cost<0: raise ValueError('reservation')
-        if self.spent+sum(self.pending.values())+max_cost>self.limit: return False
-        self.pending[key]=max_cost; return True
-    def settle(self,key,actual):
-        if key not in self.pending or type(actual) is not int or not 0<=actual<=self.pending[key]: raise ValueError('settlement')
-        del self.pending[key]; self.done.add(key); self.spent+=actual
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 32-budget
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 32-budget --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：给超时的调用加一个显式的不确定状态，结算前先拿服务商回执对账。参考设计在教材第 12 节 Q4。
 
-假 Ledger 交错 Worker 比先查再跑与事务预留结算。无超时验 spent+reserved+available=cap、余非负、幂等结算；含取消崩溃估差，尽量外部硬限。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Advanced reading](DEEP_DIVE.md)

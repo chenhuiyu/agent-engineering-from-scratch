@@ -1,150 +1,61 @@
+<!-- landing-page -->
 # Cost budgets and reservations
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Agent cost accumulates across model calls, retries and tools. Reserve a worst-case cost before executing a call; settle with actual usage afterwards. Money should use integer minor units or Decimal rather than floating point. A budget is not a provider billing guarantee; unobserved costs require reconciliation.
+**Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lesson 06 (agent loop), Lesson 31 (rate limit)
 
-Figure: spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
+## What you will learn
 
-![Cost budgets and reservations — diagram](../../docs/diagrams/mermaid/32-budget.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a limit, a reservation, a settlement, a pending reservation, and spent are, and how they fit together.
+- How to trace a budget ledger by hand: what it admits, what it refuses, and what a refusal records.
+- How the invariant works, and why reserve-then-run has no race.
+- Why check-then-run lets two workers jointly overspend, and what post-hoc billing cannot do.
+- How an over-settlement, a duplicate key, and a float-money ledger each break the account.
+- Why a timeout with unknown usage needs an explicit uncertain state instead of a guess.
+- What the ledger costs per operation, and why its memory grows with the number of keys.
+- When a ledger is the right control, and when check-then-run or post-hoc billing fits better.
+- What production adds on top of the teaching ledger: atomic reservations, scopes, and reconciliation.
+- What this lesson does not cover: distributed ledgers, provider billing, or retry policy — the textbook names those as the next steps.
 
-```
-graph TD
-    A["Start task"] --> B["Track spend"]
-    B --> C["Near cap?"]
-    C -->|"yes"| D["Degrade quality"]
-    C -->|"no"| E["Continue"]
-    B --> F["Cap reached?"]
-    F -->|"yes"| G["Stop task"]
-    F -->|"no"| E
-    E --> B
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace a ledger by hand and prove its invariant.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Budget 100 units: reserve 60, reject another 60, settle first at 30 and free 30 units.
+## Run the lab
 
-Figure: settling the first reservation at 30 frees 30 units, so the second reservation then succeeds.
-
-![Worked example: reserve 60, reject, settle, retry](../../docs/diagrams/mermaid/32-budget-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant B as Budget limit 100
-    participant A as Agent
-    A->>B: reserve(key1, max 60)
-    B-->>A: true, reserved 60
-    A->>B: reserve(key2, max 60)
-    B-->>A: false, only 40 left
-    A->>B: settle(key1, actual 30)
-    B-->>A: freed 30, spent 30
-    A->>B: reserve(key2, max 60)
-    B-->>A: true, 70 available
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement Budget(limit), reserve(key,max_cost) -> bool, settle(key,actual) -> None; reject duplicate keys, invalid costs or actual above reservation; preserve completed keys.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `Budget(limit)` with `reserve(key, max_cost)` and `settle(key, actual)` in [exercise.py](exercise.py): it admits only when spent plus pending plus the new reservation fits the limit, refuses for free, releases the unused reservation on settle, and rejects invalid inputs with `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 32-budget --exercise
-```
-
-## 4. Advanced assignment
-
-Add atomic distributed reservations and an explicit uncertain state for timed-out billable calls; compare budget per task versus per user.
-
-Figure: duplicate keys, over-reservation actuals and invalid costs are rejected; money uses integer minor units or Decimal.
-
-![Budget rejections and the float-money trap](../../docs/diagrams/mermaid/32-budget-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Budget rules"] --> B["Duplicate reserve key"]
-    A --> C["Actual above reservation"]
-    A --> D["Nonpositive or invalid cost"]
-    A --> E["Float money rounding"]
-    B --> F["Reject"]
-    C --> F
-    D --> F
-    E --> G["Use integer minor units or Decimal"]
-    F --> H["Completed keys preserved"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://developers.openai.com/cookbook/topic/agents
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A budget ledger reserves expected resources before starting work and settles actual usage afterward. Independent limits may include tokens, model calls, tool calls, wall time and money. Reservation prevents concurrent workers individually observing enough capacity and jointly overspending. Actual cost can exceed estimate, requiring explicit policy.
-
-### Predict before revealing the answer
-
-**Question:** Remaining money 10, two workers each reserve6 simultaneously. What should happen?
-
-<details><summary>Worked answer</summary>
-
-At most one succeeds if reservation is atomic; remaining4 cannot fund second. Later settle actual usage, release unused reservation, record failures/overages rather than hiding them. Rejected work must not start.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-class Budget:
-    def __init__(self,limit):
-        if type(limit) is not int or limit<0: raise ValueError('limit')
-        self.limit=limit; self.spent=0; self.pending={}; self.done=set()
-    def reserve(self,key,max_cost):
-        if key in self.pending or key in self.done or type(max_cost) is not int or max_cost<0: raise ValueError('reservation')
-        if self.spent+sum(self.pending.values())+max_cost>self.limit: return False
-        self.pending[key]=max_cost; return True
-    def settle(self,key,actual):
-        if key not in self.pending or type(actual) is not int or not 0<=actual<=self.pending[key]: raise ValueError('settlement')
-        del self.pending[key]; self.done.add(key); self.spent+=actual
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 32-budget
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 32-budget --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: add an explicit uncertain state for timed-out calls, with reconciliation against a provider receipt before settling. The reference design is in the textbook, §12, Q4.
 
-Compare check-then-run versus transactional reserve/settle in a fake ledger with interleaved workers. Assert conservation (spent+reserved+available=cap under no overage), nonnegative remaining and idempotent settlement. Include cancellation, crash and estimate error; enforce hard external limits where possible.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
