@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-compaction — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 26-compaction — generated from docs/diagrams/mermaid/26-compaction.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Long history", "label_zh": "Long history"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Budget exceeded?", "label_zh": "Budget exceeded?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Keep as is", "label_zh": "Keep as is"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Summarize old turns", "label_zh": "Summarize old turns"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Keep key facts", "label_zh": "Keep key facts"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Compacted context", "label_zh": "Compacted context"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Continue task", "label_zh": "Continue task"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "26-compaction", "title": {"en": "Context compaction and evidence preservation — diagram"}, "desc": {"en": "Flowchart: Long history to Continue task (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-compaction');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

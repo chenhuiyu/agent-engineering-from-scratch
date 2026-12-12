@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-compaction-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 26-compaction-3 — generated from docs/diagrams/mermaid/26-compaction-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Long history", "label_zh": "Long history"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Pinned policy + latest order state", "label_zh": "Pinned policy + latest order state"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Older status events, same key", "label_zh": "Older status events, same key"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Compacted context", "label_zh": "Compacted context"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Replaced by newer event", "label_zh": "Replaced by newer event"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Continue task", "label_zh": "Continue task"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Model-written summary", "label_zh": "Model-written summary"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Lossy: can invent facts", "label_zh": "Lossy: can invent facts"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Never elevate a summary to policy", "label_zh": "Never elevate a summary to policy"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "26-compaction-3", "title": {"en": "What compaction keeps — and what summaries must not become"}, "desc": {"en": "Flowchart: Long history to Never elevate a summary to policy (9 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-compaction-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

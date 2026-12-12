@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-compaction-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 26-compaction-2 — generated from docs/diagrams/mermaid/26-compaction-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "compact(events)", "label_zh": "compact(events)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Event pinned?", "label_zh": "Event pinned?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Keep", "label_zh": "Keep"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Event has key?", "label_zh": "Event has key?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Latest per key?", "label_zh": "Latest per key?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Drop older event", "label_zh": "Drop older event"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Preserve original order", "label_zh": "Preserve original order"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "26-compaction-2", "title": {"en": "How compact(events) decides what survives"}, "desc": {"en": "Flowchart: compact(events) to Preserve original order (7 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-compaction-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
