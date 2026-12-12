@@ -365,5 +365,10 @@
     "39-ledger-four-calls",
     "39-lost-update",
     "39-balance-scale"
+  ],
+  "43-memory-lineage": [
+    "43-iceberg",
+    "43-impact-graph",
+    "43-river-delta"
   ]
 }

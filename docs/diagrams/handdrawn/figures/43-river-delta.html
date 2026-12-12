@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>43-river-delta — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 43-river-delta: a flood spreads from one source through every channel;
+// one dry island was never derived from it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('43-river-delta:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '一场洪水，从一个源头漫开。', 30));
+    b.push(D.T(70, 138, '每条水道都被淹了——除了一座岛。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One flood, spreading from one source.', 30));
+    b.push(D.T(70, 138, 'Every channel floods — except one island.', 40, { weight: 700, fatten: true }));
+  }
+  // Source at the top.
+  b.push(D.path(D.wcircle(R, 450, 240, 52, 2.5), { stroke: D.INK, sw: 9, fill: '#E5F0FE' }));
+  b.push(D.T(450, 252, zh ? '源头' : 'source', 28, { weight: 700, anchor: 'middle' }));
+  // Flood wash behind the streams (light blue region).
+  b.push(D.path('M 450 292 L 260 470 L 200 700 L 300 880 L 600 880 L 700 700 L 640 470 Z', { fill: '#E5F0FE', stroke: null }));
+  // Streams: branch, rejoin, reach the sea.
+  const streams = [
+    'M 450 292 L 330 420 L 280 560 L 250 700 L 300 830',
+    'M 450 292 L 450 430 L 420 560 L 450 700 L 440 830',
+    'M 450 292 L 570 420 L 620 560 L 650 700 L 600 830',
+    'M 330 420 L 450 430',
+    'M 570 420 L 450 430',
+    'M 280 560 L 420 560',
+    'M 620 560 L 420 560',
+    'M 250 700 L 450 700',
+    'M 650 700 L 450 700',
+  ];
+  for (const d of streams) {
+    b.push(D.path(d, { stroke: D.TOOL, sw: 10 }));
+  }
+  // Sea at the bottom.
+  b.push(D.path(D.wline(R, 120, 920, 780, 920, 2.5), { stroke: D.TOOL, sw: 9 }));
+  b.push(D.path('M 160 950 Q 220 930 280 950 Q 340 970 400 950 Q 460 930 520 950 Q 580 970 640 950 Q 700 930 760 950', { stroke: D.TOOL, sw: 7 }));
+  b.push(D.T(450, 1010, zh ? '大海' : 'the sea', 28, { weight: 700, anchor: 'middle', fill: D.TOOL }));
+  // Dry island off to the side, untouched.
+  b.push(D.path('M 700 560 Q 760 500 820 560 Q 850 620 800 660 Q 730 680 700 620 Z', { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+  b.push(D.path(D.wline(R, 730, 600, 790, 600, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(775, 592, '!', 44, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(775, 730, '从来不是由', 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(775, 762, '这个源头衍生的', 24, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(775, 730, 'never derived', 24, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(775, 762, 'from the source', 24, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1058, '下游的一切都在洪水里。', 26, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1058, 'Everything downstream is in the flood.', 26, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '河口三角洲：洪水与干岛' : 'River delta: flood and dry island';
+  const desc = zh
+    ? '蓝墨水从源头顺每条水道漫向大海；旁边的小岛始终干燥。'
+    : 'Blue ink floods every channel from the source down to the sea; the island stays dry.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

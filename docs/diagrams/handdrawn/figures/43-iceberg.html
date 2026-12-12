@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>43-iceberg — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 43-iceberg: deleting a message does not delete what it became.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('43-iceberg:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 78, '删掉一条消息，冰山还在水下。', 30));
+    b.push(D.T(70, 138, '你删的只是水面上的那一行。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Delete a message — the iceberg stays underwater.', 30));
+    b.push(D.T(70, 138, 'You deleted one line above the water.', 44, { weight: 700, fatten: true }));
+  }
+  // The message above the water.
+  b.push(D.path(D.wrect(R, 255, 210, 390, 70, 14, 2.5), { stroke: D.INK, sw: 9, fill: '#FFFFFF' }));
+  b.push(D.T(450, 257, zh ? '你删掉的那条消息' : 'the message you deleted', 26, { weight: 700, anchor: 'middle' }));
+  // Iceberg tip.
+  b.push(D.path('M 380 300 L 430 350 L 470 320 L 520 380 L 560 300 Z', { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+  // Water line.
+  b.push(D.path(D.wline(R, 40, 400, 860, 400, 2.5), { stroke: D.STEEL, sw: 8 }));
+  b.push(D.T(820, 380, zh ? '水面' : 'water', 24, { fill: D.STEEL, anchor: 'end' }));
+  // Iceberg body below the water.
+  b.push(D.path('M 260 400 L 640 400 L 700 640 L 620 900 L 330 900 L 220 640 Z', { stroke: D.INK, sw: 9, fill: '#E5F0FE' }));
+  // Derived boxes inside the berg.
+  const boxes = zh ? [
+    [290, 470, 180, 70, '事实'],
+    [480, 470, 180, 70, '摘要'],
+    [290, 580, 180, 70, '向量'],
+    [480, 580, 180, 70, '缓存'],
+  ] : [
+    [290, 470, 180, 70, 'fact'],
+    [480, 470, 180, 70, 'summary'],
+    [290, 580, 180, 70, 'vector'],
+    [480, 580, 180, 70, 'cache'],
+  ];
+  for (const [x, y, w, h, label] of boxes) {
+    b.push(D.path(D.wrect(R, x, y, w, h, 12, 2.5), { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+    b.push(D.T(x + w / 2, y + 46, label, 28, { weight: 700, anchor: 'middle' }));
+  }
+  // Arrows from the boxes back up: fact and summary point at the message,
+  // vector and cache point at the boxes they were derived from.
+  b.push(D.arrow(R, 380, 468, 420, 392, { color: D.STEEL, sw: 5 }));
+  b.push(D.arrow(R, 570, 468, 480, 392, { color: D.STEEL, sw: 5 }));
+  b.push(D.arrow(R, 380, 578, 380, 544, { color: D.STEEL, sw: 5 }));
+  b.push(D.arrow(R, 570, 578, 570, 544, { color: D.STEEL, sw: 5 }));
+  if (zh) {
+    b.push(D.T(70, 990, '删掉消息，不等于删掉它变成的东西。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'Deleting the message does not delete what it became.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '删除只是一座冰山的水面部分' : 'Deletion is only the tip of the iceberg';
+  const desc = zh
+    ? '水面之上是被删的消息；水面之下，事实、摘要、向量和缓存都由它衍生而来。'
+    : 'Above the water: the deleted message. Below: the fact, summary, vector and cache derived from it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

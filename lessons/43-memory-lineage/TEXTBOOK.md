@@ -36,7 +36,9 @@ Notice what is missing from these definitions. There is no mention of a particul
 
 One more distinction, because it prevents a common confusion later: **logical invalidation** is the decision that an artifact must no longer be served, and it must happen before the next retrieval. **Physical erasure** is the removal of the bytes from every store, including backups, and it may happen asynchronously. The two are separate obligations with separate deadlines, and confusing them is how deletions fail silently.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw an iceberg: above the water a small row labeled "the message you deleted"; below the water a big family of boxes — fact, summary, vector, cache — all connected by arrows back up to the message, with a big red X over the whole underwater part. The picture should read like an iceberg, not a flowchart.]
+![Iceberg: the deleted message above the water, its derivatives below](../../docs/diagrams/textbook/43-iceberg.svg)
+
+**Figure 43.1.** Deleting the message removes only the tip: the fact, summary, vector, and cache derived from it remain underwater.
 
 ## 3. One complete run, step by step
 
@@ -83,7 +85,9 @@ Now consider the other deletions on the same graph, all computed by running the 
 - Delete `m1` and `m2` together: the impact set is all seven nodes, $\{m1, f1, s1, v1, cache, m2, s2\}$.
 
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent for the impact set and one bright gray accent for the survivors. Draw the seven-node graph: m1 at the top left with arrows down to f1 and s1, f1 down to v1, s1 and v1 both down to cache, m2 off to the side with an arrow to s2. Circle the five nodes reached from m1 in green and leave m2 and s2 gray, with a small label "delete m1, lose five". The picture should read like a family tree, not a flowchart.]
+![Impact graph: deleting m1 loses five nodes, m2 and s2 survive](../../docs/diagrams/textbook/43-impact-graph.svg)
+
+**Figure 43.2.** The impact set of deleting m1 is five nodes (green rings); m2 and s2 are unrelated and survive (gray).
 
 ## 4. Building the search
 
@@ -186,7 +190,9 @@ Think of the derivation graph as a map, and the deletion as a flood: starting fr
 
 The reverse direction is a different question, and it is worth naming so the two are not confused. The impact set answers "what was derived from this target" — forward reachability. The reverse question is "what was this artifact derived from" — backward reachability, following edges in reverse, from a node to its ancestors. The two need different maps: forward reachability uses the children map this chapter builds, and backward reachability uses a parents map, built the same way with the edges reversed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a small river delta: a single source at the top splits into streams that branch and rejoin, with a flood of blue ink spreading downstream through every channel until it reaches the sea; one dry island off to the side stays white with a small label "never derived from the source". The picture should read like a flood map, not a flowchart.]
+![River delta: flood spreads from one source, one dry island never derived from it](../../docs/diagrams/textbook/43-river-delta.svg)
+
+**Figure 43.3.** The flood spreads from one source through every channel to the sea; the dry island was never derived from the source.
 
 Now the guarantee, stated without code: **the impact set is exactly the set of nodes reachable from the targets by following edges forward, and the search returns that set and nothing else.** Two directions, both provable from the code. Soundness: every node the search returns was reached by following edges from a target, so everything returned is genuinely affected. Completeness: every reachable node is eventually taken from the queue and its children examined, so everything genuinely affected is returned. The proof of completeness is the `seen` set again: a node is added to the queue exactly when it is first discovered, and it is processed exactly once, so no reachable node is ever skipped — and no node is ever processed twice, so no cycle can hide a reachable node behind an already-visited one.
 

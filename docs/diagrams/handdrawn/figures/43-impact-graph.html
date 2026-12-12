@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>43-impact-graph — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 43-impact-graph: delete m1, lose five; m2 and s2 survive.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('43-impact-graph:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '删 m1，丢五个。', 30));
+    b.push(D.T(70, 138, 'm2 和 s2 不受影响。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Delete m1, lose five.', 30));
+    b.push(D.T(70, 138, 'm2 and s2 survive.', 44, { weight: 700, fatten: true }));
+  }
+  // Nodes: [cx, cy, label, reached?]
+  const nodes = [
+    [180, 290, 'm1', true],
+    [180, 520, 'f1', true],
+    [480, 520, 's1', true],
+    [180, 750, 'v1', true],
+    [480, 750, 'cache', true],
+    [765, 290, 'm2', false],
+    [765, 520, 's2', false],
+  ];
+  const edges = [
+    [180, 290, 180, 520],
+    [180, 290, 480, 520],
+    [180, 520, 180, 750],
+    [480, 520, 480, 750],
+    [180, 750, 480, 750],
+    [765, 290, 765, 520],
+  ];
+  // Arrows first (under the nodes).
+  for (const [x1, y1, x2, y2] of edges) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const L = Math.hypot(dx, dy);
+    const ux = dx / L, uy = dy / L;
+    b.push(D.arrow(R, x1 + ux * 62, y1 + uy * 62, x2 - ux * 62, y2 - uy * 62, { color: D.INK, sw: 6 }));
+  }
+  // Nodes: green ring for reached, gray for survivors.
+  for (const [cx, cy, label, reached] of nodes) {
+    if (reached) {
+      b.push(D.path(D.wcircle(R, cx, cy, 78, 2.5), { stroke: D.SUCCESS, sw: 7 }));
+      b.push(D.path(D.wcircle(R, cx, cy, 58, 2.5), { stroke: D.INK, sw: 8, fill: '#FFFFFF' }));
+      b.push(D.T(cx, cy + 12, label, 30, { weight: 700, anchor: 'middle' }));
+    } else {
+      b.push(D.path(D.wcircle(R, cx, cy, 58, 2.5), { stroke: D.FAINT, sw: 8, fill: '#DDE4EC' }));
+      b.push(D.T(cx, cy + 12, label, 30, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+    }
+  }
+  if (zh) {
+    b.push(D.T(450, 920, '删 m1，丢五个', 34, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 920, 'delete m1, lose five', 34, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '删除 m1 的影响集' : 'Impact set of deleting m1';
+  const desc = zh
+    ? '从 m1 出发能到达五个节点（绿圈），m2 和 s2 与它无关（灰色）。'
+    : 'Five nodes are reachable from m1 (green rings); m2 and s2 are unrelated (gray).';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
