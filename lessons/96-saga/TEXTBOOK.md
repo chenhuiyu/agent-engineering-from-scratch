@@ -40,7 +40,7 @@ One more distinction, because it prevents a common confusion later: a **compensa
 
 Let us watch a single booking go through the saga. Three steps: reserve a seat, reserve funds, issue a ticket. Here is the happy run first, and then the run where the third step fails.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained red accent and big bold labels. Draw three boxes in a row for the three steps, each with a small curved arrow looping back underneath it labelled as its undo; a big arrow walks forward across the boxes, then a second arrow walks backward along the undo loops. The picture should read like a path walked forward and then walked back, not a flowchart.]
+![Three steps forward with undo loops underneath, and the backward walk](../../docs/diagrams/textbook/96-forward-back.svg)
 
 **Figure 96.1.** Three steps forward, three undo loops waiting underneath. The backward walk uses the loops in reverse order.
 
@@ -191,7 +191,7 @@ Now consider undoing. The compensation $C_2$ of step $s_2$ undoes an effect that
 
 The rule is therefore: **compensate in the reverse of the dependency order**. In symbols, if the forward order is $s_1, s_2, \ldots, s_n$, where $n$ is the number of steps, then the compensation order is $C_n, C_{n-1}, \ldots, C_1$, where $C_i$ is the compensation of step $s_i$. The reverse of a topological order is a topological order of the reversed dependencies, which is exactly the property the undo needs: each compensation runs while everything it depends on is still in place.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained teal accent and big bold labels. Draw a small tower of three blocks, each block resting on the one below; a hand lifts the blocks off from the top down, while a second hand tries to pull the bottom block out first and the tower wobbles. The picture should read like unstacking blocks, not a flowchart.]
+![Undo a tower from the top down; pulling the bottom block first topples it](../../docs/diagrams/textbook/96-block-tower.svg)
 
 **Figure 96.2.** Undo a tower from the top down. Pulling the bottom block first is how towers fall.
 
@@ -249,7 +249,9 @@ $$C_i(C_i(x)) = C_i(x)$$
 
 Here $C_i$ is the compensation of step $i$, $x$ is the world state before the compensation runs, $C_i(x)$ is the state after running it once, and $C_i(C_i(x))$ is the state after running it twice. The equation says the second run changes nothing. A compensation that satisfies it can be retried safely, replayed from a trace, or run by two workers at once without double damage. A compensation that does not satisfy it — a refund that pays twice — is a bug waiting for a retry to trigger it. The saga in this chapter cannot check idempotency. It can only assume it, and the assumption must be tested for each compensation separately, with a test that runs the compensation twice and asserts the world is unchanged by the second run.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw a staircase of three steps going up, labelled with the number of actions at each failure point: 1 action if the first step fails, 3 if the second fails, 5 if the third fails; a small arrow shows the count growing by two each time. The picture should read like a staircase with a price tag on each step, not a flowchart.]
+![A staircase of three steps: a failure costs 1, 3, or 5 actions](../../docs/diagrams/textbook/96-staircase-cost.svg)
+
+**Figure 96.3.** A failure at step 1 costs 1 action, at step 2 costs 3, at step 3 costs 5 — two more for each step later.
 
 ## 9. The cost of unwinding
 

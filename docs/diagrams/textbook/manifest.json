@@ -484,5 +484,10 @@
     "95-bouncer-door",
     "95-fence-line",
     "95-counting-hosts"
+  ],
+  "96-saga": [
+    "96-forward-back",
+    "96-block-tower",
+    "96-staircase-cost"
   ]
 }

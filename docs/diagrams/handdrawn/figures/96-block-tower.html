@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>96-block-tower — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 96-block-tower: a tower of three blocks. One hand lifts blocks off
+// from the top down; a second hand tries to pull the bottom block out first
+// and the tower wobbles.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('96-block-tower:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 840;
+  if (zh) {
+    b.push(D.T(70, 130, '从上往下拆塔。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Unstack from the top down.', 44, { weight: 700, fatten: true }));
+  }
+  // Hand 1 (top right): a hand above the tower lifting the top block, with
+  // an upward arrow and a check mark.
+  b.push(D.arrow(R, 660, 320, 660, 240, { color: D.STATE, sw: 8, head: 26 }));
+  b.push(D.T(700, 280, zh ? '从上面拿' : 'from the top', 27, { weight: 700, fill: D.STATE }));
+  b.push(D.path(D.wline(R, 560, 220, 500, 330, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 600, 210, 540, 320, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 505, 352, 26, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 492 374 L 492 388 Q 492 398 505 398 Q 518 398 518 388 L 518 374', { stroke: D.INK, sw: 7 }));
+  b.push(D.checkMark(R, 620, 350, 44, D.STATE, 9));
+  // The tower: three blocks, the top one shifted right so it wobbles.
+  const blocks = zh
+    ? ['3 · 出票', '2 · 占款', '1 · 订座']
+    : ['3 · ticket', '2 · funds', '1 · seat'];
+  b.push(D.path(D.wrect(R, 354, 404, 220, 78, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(464, 454, blocks[0], 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 340, 482, 220, 78, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 532, blocks[1], 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 340, 560, 220, 78, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 610, blocks[2], 30, { weight: 700, anchor: 'middle' }));
+  // Wobble marks on both sides of the tower.
+  b.push(D.path('M 318 500 L 304 510 L 318 520 L 304 530', { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 592 500 L 606 510 L 592 520 L 606 530', { stroke: D.INK, sw: 6 }));
+  // Ground line.
+  b.push(D.path(D.wline(R, 300, 644, 600, 644, 2.0), { stroke: D.INK, sw: 7 }));
+  // Hand 2 (bottom left): a hand pulling at the bottom block, with a
+  // leftward arrow, a cross mark, and a warning label.
+  b.push(D.path(D.wline(R, 170, 680, 268, 622, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 190, 640, 288, 592, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 300, 600, 26, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 320 592 L 332 592 Q 340 600 332 608 L 320 608', { stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 320, 668, 220, 668, { color: D.INK, sw: 8, head: 24 }));
+  b.push(D.crossMark(R, 250, 520, 44, D.INK, 9));
+  b.push(D.T(60, 730, zh ? '别先抽最下面那块！' : 'not the bottom first!', 27, { weight: 700 }));
+  if (zh) {
+    b.push(D.T(70, 800, '先抽最下面那块，塔就倒了。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Pull the bottom first and the tower falls.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '从上往下拆一座三块积木的塔' : 'Unstacking a three-block tower from the top down';
+  const desc = zh
+    ? '一座三块积木搭成的小塔，每块都压在下面那块上；一只手从上往下把积木拿掉，另一只手试图先抽走最下面那块，塔摇摇欲坠。'
+    : 'A small tower of three blocks, each resting on the one below; a hand lifts the blocks off from the top down, while a second hand tries to pull the bottom block out first and the tower wobbles.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

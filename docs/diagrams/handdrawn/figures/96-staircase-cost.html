@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>96-staircase-cost — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 96-staircase-cost: a staircase of three steps going up, each with a
+// price tag for the actions a failure there costs: 1, 3, 5. A small arrow
+// shows the count growing by two each time.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('96-staircase-cost:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 760;
+  if (zh) {
+    b.push(D.T(70, 130, '越晚失败，越贵。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Late failures cost more.', 44, { weight: 700, fatten: true }));
+  }
+  // The staircase: one stepped outline.
+  b.push(D.path('M 70 640 L 70 560 L 320 560 L 320 440 L 570 440 L 570 320 L 830 320 L 830 640 Z', { stroke: D.INK, sw: 9 }));
+  // Price tags on each step.
+  const tags = zh
+    ? ['1 个动作', '3 个动作', '5 个动作']
+    : ['1 action', '3 actions', '5 actions'];
+  const tagPos = [[120, 480], [390, 360], [650, 240]];
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = tagPos[i];
+    b.push(D.path(D.wrect(R, x, y, 140, 56, 12, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+    b.push(D.T(x + 70, y + 39, tags[i], 30, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  }
+  // The +2 arrow above the steps.
+  b.push(D.arrow(R, 290, 420, 640, 190, { color: D.BUDGET, sw: 8, head: 26 }));
+  b.push(D.T(330, 290, zh ? '每上一级 +2' : '+2 each step', 30, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Which failure each step is.
+  const fails = zh
+    ? ['第 1 步失败', '第 2 步失败', '第 3 步失败']
+    : ['fails at step 1', 'fails at step 2', 'fails at step 3'];
+  b.push(D.T(195, 610, fails[0], 24, { anchor: 'middle' }));
+  b.push(D.T(445, 610, fails[1], 24, { anchor: 'middle' }));
+  b.push(D.T(700, 610, fails[2], 24, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 724, '第三步失败，要花五个动作。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 724, 'A failure at step 3 costs five actions.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三级台阶，每级挂着失败的价签' : 'A three-step staircase with a price tag on each step';
+  const desc = zh
+    ? '一段三级台阶往上走，每一级标着在该处失败时的动作个数：第一步失败是 1 个，第二步是 3 个，第三步是 5 个，每往上一级加二。'
+    : 'A staircase of three steps going up, labelled with the number of actions at each failure point: 1 if the first step fails, 3 if the second fails, 5 if the third fails, growing by two each time.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
