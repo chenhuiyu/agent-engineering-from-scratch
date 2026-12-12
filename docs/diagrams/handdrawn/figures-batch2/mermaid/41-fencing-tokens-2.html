@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-fencing-tokens-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 41-fencing-tokens-2 — generated from docs/diagrams/mermaid/41-fencing-tokens-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "A", "label": "Worker A"}, {"id": "B", "label": "Worker B"}, {"id": "L", "label": "Lease coordinator"}, {"id": "S", "label": "Sink"}], "messages": [{"a": "A", "b": "L", "label": "acquire(t=0, ttl=5)", "reply": false, "self": false}, {"a": "L", "b": "A", "label": "token 1", "reply": true, "self": false}, {"a": "B", "b": "L", "label": "acquire(t=5, ttl=5)", "reply": false, "self": false}, {"a": "L", "b": "B", "label": "token 2", "reply": true, "self": false}, {"a": "B", "b": "S", "label": "write(token 2, value)", "reply": false, "self": false}, {"a": "S", "b": "B", "label": "accepted, highest=2", "reply": true, "self": false}, {"a": "A", "b": "S", "label": "write(token 1, value)", "reply": false, "self": false}, {"a": "S", "b": "A", "label": "rejected, token 1 is stale", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["A"], "text": "A pauses past t=5"}], "rows": [{"t": "msg", "m": {"a": "A", "b": "L", "label": "acquire(t=0, ttl=5)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "L", "b": "A", "label": "token 1", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["A"], "text": "A pauses past t=5"}}, {"t": "msg", "m": {"a": "B", "b": "L", "label": "acquire(t=5, ttl=5)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "L", "b": "B", "label": "token 2", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "S", "label": "write(token 2, value)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "B", "label": "accepted, highest=2", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "S", "label": "write(token 1, value)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "A", "label": "rejected, token 1 is stale", "reply": true, "self": false}}], "id": "41-fencing-tokens-2", "title": {"en": "Worked example: worker A pauses, worker B takes over"}, "desc": {"en": "Sequence diagram: Worker A, Worker B, Lease coordinator, Sink exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-fencing-tokens-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

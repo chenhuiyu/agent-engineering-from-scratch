@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-fencing-tokens-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 41-fencing-tokens-1 — generated from docs/diagrams/mermaid/41-fencing-tokens-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Coordinator: Lease.acquire(now, ttl)", "label_zh": "Coordinator: Lease.acquire(now, ttl)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Monotonic token: 1, 2, 3...", "label_zh": "Monotonic token: 1, 2, 3..."}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Worker holds lease + token", "label_zh": "Worker holds lease + token"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Sink.write(token, value)", "label_zh": "Sink.write(token, value)"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "token >= highest accepted?", "label_zh": "token >= highest accepted?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Reject stale write", "label_zh": "Reject stale write"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Accept, update highest", "label_zh": "Accept, update highest"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Lock alone", "label_zh": "Lock alone"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Cannot stop a paused worker", "label_zh": "Cannot stop a paused worker"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "41-fencing-tokens-1", "title": {"en": "Fencing tokens: rejecting stale workers in distributed execution."}, "desc": {"en": "Flowchart: Coordinator: Lease.acquire(now, ttl) to Reject stale write (9 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-fencing-tokens-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>41-fencing-tokens-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 41-fencing-tokens-3 — generated from docs/diagrams/mermaid/41-fencing-tokens-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "B holds token 2", "label_zh": "B holds token 2"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "B has not written yet", "label_zh": "B has not written yet"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Sink has seen only token 1", "label_zh": "Sink has seen only token 1"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Sink cannot infer A expired", "label_zh": "Sink cannot infer A expired"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Fencing alone cannot order unseen tokens", "label_zh": "Fencing alone cannot order unseen tokens"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Needs atomic token check with write", "label_zh": "Needs atomic token check with write"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Fencing is not idempotency", "label_zh": "Fencing is not idempotency"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "41-fencing-tokens-3", "title": {"en": "What fencing alone cannot tell the sink"}, "desc": {"en": "Flowchart: B holds token 2 to Needs atomic token check with write (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('41-fencing-tokens-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
