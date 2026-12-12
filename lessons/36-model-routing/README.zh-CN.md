@@ -1,0 +1,33 @@
+# 模型级联与质量成本前沿
+
+[English](README.md) · [课程主页](../../README.zh-CN.md)
+
+**L5 · 60–120 min**
+
+## 1. 原理、数学与取舍
+
+级联把简单任务给低成本模型，不确定任务升级更强模型。期望成本 C=c_small+P(escalate)c_large，延迟包含串行升级。置信阈值需在代表性数据校准；小模型可能自信地错。Pareto 最优方案不会在质量、时延、成本三个维度同时被支配。
+
+## 2. 工程案例
+
+小模型成本 1、大模型 5、升级率 20%，期望成本 2，全部大模型为 5；仅示例。
+
+## 3. 动手实验与契约
+
+实现 frontier(options)，每项 id、quality 最大化、cost 与 latency 最小化，返回排序后的非支配 ID。
+
+先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+
+```bash
+python scripts/check.py 36-model-routing --exercise
+```
+
+## 4. 进阶研究作业
+
+在开发轨迹扫描阈值，在质量和安全约束下选择，报告独立集质量与真实成本。
+
+## 5. 验收与阅读
+
+交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
+
+- https://developers.openai.com/cookbook/topic/agents

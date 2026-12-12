@@ -1,0 +1,63 @@
+# Multi-agent routing and handoffs
+
+[中文讲义](README.zh-CN.md) · [Previous lesson](../11-mcp/) · [Course home](../../README.md) · [Next lesson](../13-harness/)
+
+**Level:** Advanced · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
+
+**Foundation reading:** [Extended notes](../../docs/foundations/05-production.md)
+
+## 1. Learn the foundations
+
+A multi-agent system separates tasks across specialized roles. A router assigns work, a handoff transfers responsibility, and an orchestrator coordinates workers. More agents mean more model calls, larger attack surfaces and harder debugging. Keep shared state explicit, bound handoff count and establish a single owner for side effects. Independent parallel work can be useful; multiple personas alone are not a benefit.
+
+## 2. Walk through a concrete example
+
+Route a support intent to a named specialist. The specialist can finish or hand off to another specialist. A visited set detects simple cycles; a hop budget bounds work. The lab models handoffs as names rather than nested model calls.
+
+## 3. Read and run the example
+
+The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
+
+```bash
+# From the repository root
+python -m unittest discover -s lessons/12-multi-agent -p 'test_lab.py' -v
+```
+
+## 4. Hands-on lab
+
+Implement handoff(start, handlers, max_hops=4). Each handler returns {answer: string} or {next: name}. Return answer; reject unknown names, cycles and exhausted budget with RuntimeError.
+
+1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
+2. Run the same acceptance tests against your work:
+
+```bash
+python scripts/check.py 12-multi-agent --exercise
+```
+
+3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+
+## 5. Stretch assignment
+
+Compare a single-agent baseline with routed specialists using task success, number of model calls and latency.
+
+## 6. Check your understanding
+
+- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
+- Which assumption does this toy implementation make that would break at production scale?
+- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
+
+## 7. Further study (primary references where possible)
+
+- [OpenAI agent orchestration](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
+- [Agents SDK](https://openai.github.io/openai-agents-python/agents/)
+
+## Done when
+
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
+
+## Advanced engineering analysis
+
+Compare against a single-agent baseline at equal token and tool budgets. Parallel subagents can reduce wall time for independent subtasks, but duplicated prompts and merging may increase cost; correlated errors invalidate independence assumptions.

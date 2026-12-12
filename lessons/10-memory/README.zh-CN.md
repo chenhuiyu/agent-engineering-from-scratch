@@ -1,0 +1,40 @@
+# 短期、长期记忆与 SQLite
+
+[English](README.md) · [课程主页](../../README.zh-CN.md)
+
+## 1. 原理与基础知识
+
+工作记忆用于当前任务，情景记忆记录事件，语义记忆保存事实。持久化记忆需要用户隔离、来源、更新与删除机制。SQL 参数绑定防止将数据解释为 SQL。
+
+## 2. 工程案例与运行机制
+
+用户 A 的语言偏好不能被用户 B 读取；同一用户更新偏好后返回最新值。
+
+## 3. 动手实验
+
+实现 Memory(path)，支持 put(user,key,value)、get、delete、close；SQLite 以 (user,key) 为主键，get 缺失返回 None。
+
+先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+
+```bash
+python scripts/check.py 10-memory --exercise
+```
+
+完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
+
+## 4. 进阶作业
+
+加入版本、证据、时间有效性、冲突策略和遗忘测试；分析删除对索引、备份和摘要的影响。
+
+## 5. 验收与面试
+
+- 给出正常、边界、失败各一个例子并新增测试。
+- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
+- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+## 6. 延伸学习
+
+
+- [SQLite Python docs](https://docs.python.org/3/library/sqlite3.html)
+- [Generative Agents paper](https://arxiv.org/abs/2304.03442)
+- [Awesome LLM Memory](https://github.com/chenhuiyu/awesome-llm-memory)

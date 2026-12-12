@@ -1,0 +1,40 @@
+# Agent Loop 与终止条件
+
+[English](README.md) · [课程主页](../../README.zh-CN.md)
+
+## 1. 原理与基础知识
+
+Workflow 的路径主要由代码指定；Agent 根据观察动态选择动作。Agent Loop 是一个状态机：模型提出动作、runtime 校验、工具执行、观察加入历史、再次决策。每一步消耗预算，终止条件必须明确。
+
+## 2. 工程案例与运行机制
+
+订单查询 Agent 第一步提出 lookup，工具返回状态，第二步输出答案。异常动作、循环、预算耗尽都必须有可观测的失败结果。
+
+## 3. 动手实验
+
+实现 run(model,tool,max_steps=5)。model 接收历史，返回 {final: string} 或 {tool: name,args: dict}。返回 (answer,events)，非法动作或超步数抛 RuntimeError。
+
+先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+
+```bash
+python scripts/check.py 06-agent-loop --exercise
+```
+
+完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
+
+## 4. 进阶作业
+
+区分合法轮询与死循环；加入总时间、token、费用和最大工具调用预算；对工具失败设计恢复策略。
+
+## 5. 验收与面试
+
+- 给出正常、边界、失败各一个例子并新增测试。
+- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
+- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+## 6. 延伸学习
+
+
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [ReAct paper](https://arxiv.org/abs/2210.03629)
+- [A practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)

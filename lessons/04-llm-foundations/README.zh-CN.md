@@ -1,0 +1,40 @@
+# LLM 基础与结构化输出
+
+[English](README.md) · [课程主页](../../README.zh-CN.md)
+
+## 1. 原理与基础知识
+
+自回归模型按 p(x_t|x_<t) 生成 token。温度 T 改变 softmax 分布而非事实正确率。上下文包括指令、历史、工具定义及输出。Schema 只能保证结构，不能保证语义正确或授权合法。
+
+## 2. 工程案例与运行机制
+
+客服分类器返回 intent 和 confidence。即使 confidence=0.99，也不能直接批准退款。
+
+## 3. 动手实验
+
+实现 parse_triage(text)，字段只能有 intent 和 confidence；intent 属于 billing/shipping/other；confidence 是 0 到 1 的有限数值，不接受 bool。
+
+先阅读 [exercise.py](exercise.py) 与 [test_lab.py](test_lab.py)，写下输入、输出、不变量和错误路径，再实现练习。不要先复制答案。
+
+```bash
+python scripts/check.py 04-llm-foundations --exercise
+```
+
+完成后对照 [solution.py](solution.py)，解释每个分支存在的原因。
+
+## 4. 进阶作业
+
+比较不同温度的结构合法率、准确率和校准误差；解释为何模型自报置信度不是概率保证。
+
+## 5. 验收与面试
+
+- 给出正常、边界、失败各一个例子并新增测试。
+- 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
+- 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+## 6. 延伸学习
+
+
+- [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
+- [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step)
+- [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)

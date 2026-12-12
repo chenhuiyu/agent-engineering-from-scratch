@@ -1,0 +1,64 @@
+# Embeddings, retrieval and RAG
+
+[中文讲义](README.zh-CN.md) · [Previous lesson](../08-context-engineering/) · [Course home](../../README.md) · [Next lesson](../10-memory/)
+
+**Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
+
+**Foundation reading:** [Extended notes](../../docs/foundations/04-retrieval.md)
+
+## 1. Learn the foundations
+
+Retrieval-augmented generation finds relevant external evidence and presents it to the model. Sparse search matches terms; dense search compares vector embeddings; hybrid search combines both. Cosine similarity is dot(a,b)/(||a|| ||b||), undefined for a zero vector. Retrieval has its own metrics: recall@k, precision@k, MRR. Generation correctness and citation grounding are separate. Chunking, filtering and reranking can matter more than changing the embedding model.
+
+## 2. Walk through a concrete example
+
+Implement exact cosine ranking over tiny fixed vectors, avoiding vector-database dependencies. A document ID remains attached to each score so the generation layer can cite it. This lab uses synthetic embeddings to isolate the algorithm. Later replace vectors with a real embedding provider and compare with BM25.
+
+## 3. Read and run the example
+
+The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
+
+```bash
+# From the repository root
+python -m unittest discover -s lessons/09-rag-retrieval -p 'test_lab.py' -v
+```
+
+## 4. Hands-on lab
+
+Implement search(query, documents, k), where documents maps ID to vectors. Rank by descending cosine, break ties by ID, reject zero vectors and dimension mismatch, return IDs.
+
+1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
+2. Run the same acceptance tests against your work:
+
+```bash
+python scripts/check.py 09-rag-retrieval --exercise
+```
+
+3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+
+## 5. Stretch assignment
+
+Implement recall@k for ten labeled queries; compare sparse keyword ranking with dense vectors and reciprocal rank fusion.
+
+## 6. Check your understanding
+
+- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
+- Which assumption does this toy implementation make that would break at production scale?
+- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
+
+## 7. Further study (primary references where possible)
+
+- [RAG paper](https://arxiv.org/abs/2005.11401)
+- [Sentence Transformers semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Faiss](https://github.com/facebookresearch/faiss)
+
+## Done when
+
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
+
+## Advanced engineering analysis
+
+Exact dense search over N d-dimensional vectors costs O(Nd) for scoring plus O(N log N) for full sorting; top-k heaps reduce ranking cost to O(N log k). ANN reduces typical query work at a recall and index-maintenance cost.

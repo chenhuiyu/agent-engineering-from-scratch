@@ -1,0 +1,66 @@
+# Python for agent engineers
+
+[中文讲义](README.zh-CN.md)
+
+[Start here](../../README.md) · [Course home](../../README.md) · [Next lesson](../02-http-pagination/)
+
+**Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** none beyond installing Python
+
+**Foundation reading:** [Extended notes](../../docs/foundations/01-python.md)
+
+## 1. Learn the foundations
+
+An agent exchanges structured messages, not arbitrary strings. Learn dictionaries (named fields), lists (ordered events), functions (reusable transformations), type hints (documentation, not runtime enforcement), exceptions (explicit failure), and immutability at boundaries. JSON is a portable serialization format; Python objects can contain things JSON cannot, such as sets or callables. A message has a role and content. Never trust a caller to set privileged roles.
+
+## 2. Walk through a concrete example
+
+A support request comes in as a JSON string. Parse it, check its shape, then normalize whitespace. Keep system instructions outside this user-input parser. The result is a new dictionary, rather than a mutation of the input. A malformed request must fail explicitly instead of silently becoming an empty message.
+
+## 3. Read and run the example
+
+The reference implementation is in [solution.py](solution.py). Read it line by line and predict the output for the examples in [test_lab.py](test_lab.py) before running them.
+
+```bash
+# From the repository root
+python -m unittest discover -s lessons/01-python-data -p 'test_lab.py' -v
+```
+
+## 4. Hands-on lab
+
+Implement parse_message(raw). Accept only user messages with nonempty string content, reject extra fields, malformed JSON and unknown roles with ValueError.
+
+1. Open [exercise.py](exercise.py). Implement the contract without copying the reference solution.
+2. Run the same acceptance tests against your work:
+
+```bash
+python scripts/check.py 01-python-data --exercise
+```
+
+3. Add at least two negative or boundary cases to the tests. Compare your approach with the reference only after attempting the lab.
+
+## 5. Stretch assignment
+
+Extend the parser with a maximum UTF-8 byte length. Explain why a type hint does not validate untrusted JSON.
+
+## 6. Check your understanding
+
+- Explain the core mechanism without using a framework name. Draw the input, state, output and failure path.
+- Which assumption does this toy implementation make that would break at production scale?
+- How would you measure correctness, latency and failure recovery? Give one concrete test case for each.
+
+## 7. Further study (primary references where possible)
+
+- [Python tutorial](https://docs.python.org/3/tutorial/)
+- [JSON module](https://docs.python.org/3/library/json.html)
+- [Type hints](https://docs.python.org/3/library/typing.html)
+
+## Done when
+
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
+
+## Advanced engineering analysis
+
+A message is a trust-boundary object: validate before using it. JSON decoding is O(n) in input size; cap bytes before decoding to avoid resource exhaustion. Duplicate JSON keys need an explicit rejection policy if messages are signed or audited.

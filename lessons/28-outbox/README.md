@@ -1,0 +1,33 @@
+# Transactional outbox and deduplication
+
+[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+
+**L4 · 60–120 min**
+
+## 1. Theory, mathematics and trade-offs
+
+Dual writes to a database and message broker can diverge. Store business change and outbox event in one local transaction; relay retries pending messages. Delivery is at least once unless stronger guarantees are proven. A consumer deduplicates stable event IDs; remote systems need their own idempotency support.
+
+## 2. Worked engineering example
+
+A relay sends an event then crashes before marking sent. The retry must not apply the same credit twice.
+
+## 3. Hands-on implementation contract
+
+Implement consume(db,event_id,delta) using SQLite: atomically apply delta once to a balance, reject same ID with different delta, return balance.
+
+Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+
+```bash
+python scripts/check.py 28-outbox --exercise
+```
+
+## 4. Advanced assignment
+
+Add producer outbox, relay, consumer and crash simulation before/after ack; explain why this only protects one local database.
+
+## 5. Mastery and further reading
+
+Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
+
+- https://microservices.io/patterns/data/transactional-outbox.html
