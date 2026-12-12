@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>06-crossroads — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 06-crossroads: the agent loop at a crossroads — four exits, one success.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('06-crossroads:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(70, 78, '一个循环，四个出口。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '只有一个是成功。', 30));
+  } else {
+    b.push(D.T(70, 78, 'One loop, four exits.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Only one is success.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const cx = 450, cy = 560;
+  // Roads radiating to the four corners.
+  const corners = [[180, 300], [720, 300], [180, 800], [720, 800]];
+  for (const [x, y] of corners) {
+    b.push(D.path(D.wline(R, cx, cy, x, y, 3.0), { stroke: D.INK, sw: 7 }));
+  }
+  // Running character at the crossroads, leaning forward with motion lines.
+  b.push(D.stick(R, cx, cy - 40, 34, { expr: 'surprised', tie: D.TOOL }));
+  for (const dy of [-30, 0, 30]) {
+    b.push(D.path(D.wline(R, cx - 120, cy + dy, cx - 80, cy + dy, 1.5), { stroke: D.TOOL, sw: 6 }));
+  }
+  // Signposts at the four corners: post + board + icon.
+  function signpost(x, y, color, label, sub) {
+    b.push(D.path(D.wline(R, x, y, x, y + 110, 1.5), { stroke: D.INK, sw: 8 }));
+    b.push(D.path(D.wrect(R, x - 125, y - 64, 250, 64, 10, 2.0), { fill: '#FFFFFF', stroke: color, sw: 8 }));
+    b.push(D.T(x, y - 24, label, 22, { weight: 700, fill: color, anchor: 'middle' }));
+    if (sub) b.push(D.T(x, y + 150, sub, 24, { anchor: 'middle' }));
+  }
+  // Top-left: finish flag — SUCCESS
+  signpost(180, 300, D.SUCCESS, 'SUCCESS', zh ? '终点小旗' : 'finish flag');
+  b.push(D.path(D.wline(R, 180, 250, 180, 196, 1.0), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(`<path d="M 180 196 L 232 208 L 180 224 Z" fill="${D.SUCCESS}"/>`);
+  // Top-right: stop sign — INVALID_ACTION
+  signpost(720, 300, D.FAILURE, 'INVALID_ACTION', zh ? '停车标志' : 'stop sign');
+  b.push(D.path(D.wcircle(R, 720, 208, 26, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(720, 218, '!', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Bottom-left: empty fuel gauge — BUDGET_EXHAUSTED
+  signpost(180, 800, D.BUDGET, 'BUDGET_EXHAUSTED', zh ? '空油表' : 'empty gauge');
+  b.push(D.path(`M ${180 - 30} 732 A 30 30 0 0 1 ${180 + 30} 732`, { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.arrow(R, 180, 732, 180 - 26, 716, { color: D.BUDGET, sw: 6, head: 14 }));
+  // Bottom-right: big question mark — UNKNOWN_EFFECT
+  signpost(720, 800, D.TOOL, 'UNKNOWN_EFFECT', zh ? '大问号' : 'big question mark');
+  b.push(D.T(720, 728, '?', 56, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 1010, '开跑之前，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, '先认清四个出口。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1010, 'Know the exits', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1062, 'before you run.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '循环的十字路口：四个终态' : 'Crossroads: four terminal states';
+  const desc = zh ? '奔跑的小人在十字路口：一条路通向终点小旗 SUCCESS，一条通向停车标志 INVALID_ACTION，一条通向空油表 BUDGET_EXHAUSTED，一条通向大问号 UNKNOWN_EFFECT。'
+    : 'A running character at a crossroads: one road leads to a finish flag (SUCCESS), one to a stop sign (INVALID_ACTION), one to an empty fuel gauge (BUDGET_EXHAUSTED), and one to a big question mark (UNKNOWN_EFFECT).';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

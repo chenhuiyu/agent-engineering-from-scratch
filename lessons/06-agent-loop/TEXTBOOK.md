@@ -170,7 +170,7 @@ Now consider the same first two observations, but the job never finishes: `pendi
 The actions are identical in both cases. The difference lives entirely in the observations. Any detector that looks only at action names cannot tell them apart — and that is the first lesson of this section.
 
 ![Contrast legitimate polling with unchanged observations](../../docs/diagrams/textbook/06-failure.svg)
-**Figure 6.2.** Align three polls: A changes to ready; B stays pending. Outcomes assume the progress detector and enough remaining decisions; a slower legitimate task can still be stopped falsely.
+**Figure 6.2.** Align three polls: the action-only detector stops after two — the third would be ready — while the action-plus-observation detector waits and succeeds. Outcomes assume the progress detector and enough remaining decisions; a slower legitimate task can still be stopped falsely.
 
 ### Three detectors, one experiment
 
@@ -238,7 +238,8 @@ A state machine describes categories of state and the transitions allowed betwee
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "No subsequent tool action" is a test: propose a final answer, then check that the tool was never called. "Do not execute it" is a test: propose a malformed action, then check that nothing happened. "Do not claim task success" is a test: exhaust the budget, then check that the result is an error and not a cheerful message. The state machine turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a little running character at a crossroads with signposts: one road leads to a finish flag (SUCCESS), one to a stop sign (INVALID_ACTION), one to an empty fuel gauge (BUDGET_EXHAUSTED), and one to a big question mark (UNKNOWN_EFFECT). Arrows show the moves from the table above. The picture should read like a road map, not a flowchart.]
+![Crossroads: four exits from the loop](../../docs/diagrams/textbook/06-crossroads.svg)
+**Figure 6.4.** The loop at a crossroads: the finish flag is SUCCESS, the stop sign INVALID_ACTION, the empty gauge BUDGET_EXHAUSTED, the question mark UNKNOWN_EFFECT. Only one of the four exits is success.
 
 A policy $\pi(a|s)$ describes the probability of each action given the state. Here $\pi$ is the policy, $a$ is an action, $s$ is the state, and $|$ reads as "given": $\pi(a|s)$ is the probability of choosing action $a$ when the state is $s$. That notation is worth a moment, because it draws the boundary between the two halves of the system precisely. The policy lives in probability: it may be stochastic, it may be uncertain, it may change its mind. The runtime lives in guarantees: its transitions are deterministic rules, and its invariants hold no matter what the policy proposes. When something goes wrong, that boundary tells you where to look. If the policy proposed something foolish, fix the policy. If an invariant broke, fix the runtime.
 
@@ -259,7 +260,7 @@ Three steps: $p^3$. $H$ steps: $p^H$, where $H$ is the number of steps (the hori
 Work it out for numbers you can feel. Take $p = 0.95$, a step that is right nineteen times out of twenty. That sounds reliable. For four steps, $0.95^4 \approx 0.81$ — still good. For twenty steps, $0.95^{20} \approx 0.358$. The same per-step reliability, the same agent, and the chance that all twenty steps go right has fallen below a coin flip. At $p = 0.90$ and $H = 20$, it is $0.90^{20} \approx 0.12$. At $p = 0.99$ — a step that fails once in a hundred — twenty steps still leave $0.99^{20} \approx 0.82$.
 
 ![All-step correctness against horizon length](../../docs/diagrams/textbook/06-reliability.svg)
-**Figure 6.4.** Analytical curves $p^H$ for $p=.90$, $.95$ and $.99$. The horizontal axis is steps, the vertical axis all-step correctness. Independence and necessity of every step are teaching assumptions.
+**Figure 6.5.** Analytical curves $p^H$ for $p=.90$, $.95$ and $.99$. The horizontal axis is steps, the vertical axis all-step correctness. Independence and necessity of every step are teaching assumptions.
 
 Look at the curves and notice two things. First, they fall fast and then flatten: most of the damage is done in the early steps, which is why cutting a horizon from twenty steps to ten is worth more than improving any single step by a point or two. Second, the gap between the curves is enormous at $H = 20$ — $0.99^{20} \approx 0.82$ against $0.95^{20} \approx 0.358$ against $0.90^{20} \approx 0.12$ — which is why per-step reliability is worth investing in, even though it never removes the exponential.
 
@@ -276,7 +277,7 @@ Look again at the code. Every iteration hands the policy a deep copy of the enti
 That sum has a closed form. The numbers 0 through $H-1$ add up to $\frac{H(H-1)}{2}$, so the total copy work is roughly $\frac{bH^2}{2}$, or $O(bH^2)$ in the usual notation. The history retained at the end is only $bH$ — linear. But the work done copying it along the way is quadratic. For $H = 20$, that is $\frac{H(H-1)}{2} = \frac{20 \times 19}{2} = 190$ event-copies to retain 20 events. The loop does almost ten times more copying than storing.
 
 ![Cumulative copies against retained events](../../docs/diagrams/textbook/06-copy-cost.svg)
-**Figure 6.5.** Analytical quadratic cumulative copies versus linear retained events. Assumes fixed event size and one append per step; it is not measured memory peak or API cost.
+**Figure 6.6.** Analytical quadratic cumulative copies versus linear retained events. Assumes fixed event size and one append per step; it is not measured memory peak or API cost.
 
 The same quadratic growth appears in a second place, and it is more expensive. When the policy is a real model, the runtime typically resends the full history with every decision. The model's input grows with every step, so the total input tokens across a run also grow quadratically in the number of steps. Copying is cheap; model input is not. A long loop with full history is a loop that pays more and more for each decision it makes.
 
