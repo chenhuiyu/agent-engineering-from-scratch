@@ -42,9 +42,6 @@ One more distinction, because it prevents a common confusion later: **a cache hi
 
 Let us watch two requests go through a cache. The cache already holds one entry: under the namespace `("A", "v1")`, the token sequence `[1, 2, 3]`. A new request arrives under the same namespace with tokens `[1, 2, 4]`. Here is the whole run:
 
-![Two requests sharing a prefix and diverging](../../docs/diagrams/textbook/56-prefix.svg)
-**Figure 56.1.** The stored prefix `[1, 2, 3]` and the new request `[1, 2, 4]` agree on the first two tokens and diverge on the third. The reusable part is the shared stem; the differing tail is computed fresh.
-
 Walk through it slowly, because every later section refers back to this example.
 
 The new request's tokens are `[1, 2, 4]`. The cache compares them, position by position, with the stored `[1, 2, 3]`. Position 0: 1 matches 1. Position 1: 2 matches 2. Position 2: 4 does not match 3, so the comparison stops. The longest matching prefix has length 2, and the request reuses 2 tokens; the third token, 4, is new, and its prefill work is done fresh.

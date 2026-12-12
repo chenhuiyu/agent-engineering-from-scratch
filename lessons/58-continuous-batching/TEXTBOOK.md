@@ -42,9 +42,6 @@ One more distinction: **completion time is not latency**. A request that arrives
 
 Let us schedule the four requests from Section 1 — lengths `[1, 5, 1, 1]`, capacity 2 — both ways, tick by tick. Here is the whole run.
 
-![Static versus continuous timelines for four requests](../../docs/diagrams/textbook/58-schedule.svg)
-**Figure 58.1.** Two slots, four requests. Static batching holds the second batch until tick 5; continuous batching fills the freed slot at ticks 1 and 2. The long request finishes at tick 5 under both rules.
-
 Walk through the static schedule first: it is the baseline everything else is measured against.
 
 The first batch takes requests 1 and 2, lengths 1 and 5. They start at tick 0 and run together: request 1 finishes at tick 1, request 2 at tick 5. The second batch takes requests 3 and 4, lengths 1 and 1. They start at tick 5 and both finish at tick 6. Completion times are `[1, 5, 6, 6]`: mean $(1 + 5 + 6 + 6) / 4 = 18 / 4 = 4.5$ ticks, makespan 6 ticks.
