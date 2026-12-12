@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>84-evidence-cover-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 84-evidence-cover-1 — generated from docs/diagrams/mermaid/84-evidence-cover-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Required fact IDs", "label_zh": "Required fact IDs"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Marginal coverage/cost", "label_zh": "Marginal coverage/cost"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Budget check", "label_zh": "Budget check"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Missing evidence", "label_zh": "Missing evidence"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "84-evidence-cover-1", "title": {"en": "Budgeted evidence coverage"}, "desc": {"en": "Flowchart: Required fact IDs to Missing evidence (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('84-evidence-cover-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
