@@ -141,5 +141,10 @@
     "28-postman",
     "28-geometric",
     "28-van"
+  ],
+  "30-tenant-isolation": [
+    "30-librarian",
+    "30-funnels",
+    "30-lockers"
   ]
 }

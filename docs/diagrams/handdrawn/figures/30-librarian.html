@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>30-librarian — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 30.1: the librarian strip. Three panels: (1) the shelf holds
+// three books — "B only" scored 99, "mine" scored 1, "public" scored 2;
+// (2) the librarian hands "mine" and "public" to reader A; (3) A walks
+// off with the two allowed books while the locked book stays put.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('30-librarian:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '锁说了算，不是分数。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The lock decides, not the score.', 44, { weight: 700, fatten: true }));
+  }
+  const lock = (cx, cy, s) => {
+    const w = s, h = s * 0.85, r = s * 0.18;
+    return `<path d="M ${cx - w / 2} ${cy} L ${cx - w / 2} ${cy + h - r} Q ${cx - w / 2} ${cy + h} ${cx - w / 2 + r} ${cy + h} L ${cx + w / 2 - r} ${cy + h} Q ${cx + w / 2} ${cy + h} ${cx + w / 2} ${cy + h - r} L ${cx + w / 2} ${cy} Z" fill="${D.FAILURE}"/>` +
+      `<path d="M ${cx - w * 0.28} ${cy} L ${cx - w * 0.28} ${cy - s * 0.3} Q ${cx - w * 0.28} ${cy - s * 0.55} ${cx} ${cy - s * 0.55} Q ${cx + w * 0.28} ${cy - s * 0.55} ${cx + w * 0.28} ${cy - s * 0.3} L ${cx + w * 0.28} ${cy}" fill="none" stroke="${D.FAILURE}" stroke-width="8"/>`;
+  };
+  const book = (x, y, w, h, label, tag, locked) => {
+    b.push(D.path(D.wrect(R, x, y, w, h, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + w / 2, y + h / 2 - 6, label, 20, { weight: 700, anchor: 'middle' }));
+    if (locked) b.push(lock(x + w / 2, y + h / 2 + 26, 34));
+    b.push(`<circle cx="${x + w / 2}" cy="${y - 28}" r="24" fill="#FFF0D6" stroke="${D.INK}" stroke-width="6"/>`);
+    b.push(D.T(x + w / 2, y - 19, tag, 24, { weight: 700, anchor: 'middle' }));
+  };
+  // Panels.
+  const panels = [[50, 330], [320, 600], [610, 860]];
+  for (const [x0, x1] of panels) b.push(D.path(D.wrect(R, x0, 170, x1 - x0, 620, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(190, 220, zh ? '1. 书架' : '1. the shelf', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(460, 220, zh ? '2. 递书' : '2. the handover', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(735, 220, zh ? '3. 结果' : '3. the result', 26, { weight: 700, anchor: 'middle' }));
+  // Panel 1: three books on a shelf line.
+  b.push(D.path(D.wline(R, 70, 700, 310, 700, 2.0), { stroke: D.INK, sw: 8 }));
+  book(76, 480, 72, 220, 'B only', '99', true);
+  book(156, 500, 72, 200, 'mine', '1', false);
+  book(236, 500, 72, 200, 'public', '2', false);
+  // Panel 2: librarian behind a counter hands two books to reader A.
+  b.push(D.stick(R, 395, 420, 26, { expr: 'happy' }));
+  b.push(D.T(395, 600, zh ? '管理员' : 'librarian', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.path(D.wrect(R, 340, 640, 120, 90, 10, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 7 }));
+  b.push(D.stick(R, 545, 420, 26, { expr: 'happy' }));
+  b.push(D.T(545, 600, 'A', 28, { weight: 700, anchor: 'middle' }));
+  // Two books mid-handover.
+  b.push(D.path(D.wrect(R, 455, 520, 40, 56, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 500, 520, 40, 56, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(475, 556, 'm', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(520, 556, 'p', 22, { weight: 700, anchor: 'middle' }));
+  // Panel 3: A holds mine + public; locked book stays on the shelf.
+  b.push(D.stick(R, 680, 420, 26, { expr: 'happy' }));
+  b.push(D.T(680, 600, 'A', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 640, 520, 36, 52, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 682, 520, 36, 52, 6, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.checkMark(R, 745, 545, 30, D.SUCCESS, 8));
+  b.push(D.path(D.wline(R, 630, 700, 850, 700, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 766, 520, 70, 180, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(801, 590, 'B only', 20, { weight: 700, anchor: 'middle' }));
+  b.push(lock(801, 620, 30));
+  if (zh) {
+    b.push(D.T(70, 880, '99 分留在架上，1 分跟 A 回家。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, '排名再高，没权限也拿不走。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Score 99 stays on the shelf; score 1 goes home with A.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, 'No permission, no book.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '图书管理员：锁说了算' : 'The librarian: the lock decides';
+  const desc = zh
+    ? '书架上有三本书：B only（99 分，带锁）、mine（1 分）、public（2 分）。管理员把 mine 和 public 递给读者 A，带锁的书留在架上。'
+    : 'Three books on the shelf: B only (score 99, locked), mine (score 1), public (score 2). The librarian hands mine and public to reader A; the locked book stays.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

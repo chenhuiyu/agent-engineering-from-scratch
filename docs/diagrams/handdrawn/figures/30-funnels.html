@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>30-funnels — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 30.2: filter first vs rank first, as two funnels.
+// Left: five marbles pour through, one marble a1 comes out into a cup.
+// Right: five marbles clog the top, nothing comes out, a 0 underneath.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('30-funnels:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 78, '先过滤，不然堵死。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Filter first, or clog the drain.', 44, { weight: 700, fatten: true }));
+  }
+  const marble = (cx, cy, r, fill) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${D.INK}" stroke-width="6"/>`;
+  const funnel = (x0, x1, yTop, yNeck, yStem, label, labelY) => {
+    // Wide mouth narrowing to a stem.
+    const mx = (x0 + x1) / 2;
+    const d = `M ${x0} ${yTop} L ${mx - 26} ${yNeck} L ${mx - 26} ${yStem} M ${x1} ${yTop} L ${mx + 26} ${yNeck} L ${mx + 26} ${yStem}`;
+    b.push(D.path(d, { stroke: D.INK, sw: 8 }));
+    b.push(D.T(mx, labelY, label, 32, { weight: 700, anchor: 'middle' }));
+  };
+  // Left panel.
+  b.push(D.path(D.wrect(R, 50, 150, 390, 640, 18, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 7 }));
+  b.push(D.T(245, 210, zh ? '先过滤' : 'filter first', 34, { weight: 700, anchor: 'middle' }));
+  funnel(90, 400, 280, 420, 520, '', 0);
+  // Five marbles pouring in.
+  b.push(marble(160, 320, 17, '#FFFFFF'));
+  b.push(marble(210, 300, 17, '#FFFFFF'));
+  b.push(marble(262, 318, 17, '#FFFFFF'));
+  b.push(marble(310, 300, 17, '#FFFFFF'));
+  b.push(marble(245, 360, 17, '#FFFFFF'));
+  // One marble in the stem, one out into the cup.
+  b.push(marble(245, 470, 17, '#FFFFFF'));
+  b.push(D.path(D.wline(R, 175, 560, 315, 560, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 175, 560, 190, 660, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 315, 560, 300, 660, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 190, 660, 300, 660, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(marble(245, 610, 17, '#FFFFFF'));
+  b.push(D.T(245, 730, 'a1', 34, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Right panel.
+  b.push(D.path(D.wrect(R, 470, 150, 390, 640, 18, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 7 }));
+  b.push(D.T(665, 210, zh ? '先排序' : 'rank first', 34, { weight: 700, anchor: 'middle' }));
+  funnel(510, 820, 280, 420, 520, '', 0);
+  // Five marbles clogged at the mouth.
+  b.push(marble(585, 300, 17, '#FFFFFF'));
+  b.push(marble(630, 285, 17, '#FFFFFF'));
+  b.push(marble(678, 300, 17, '#FFFFFF'));
+  b.push(marble(720, 285, 17, '#FFFFFF'));
+  b.push(marble(655, 330, 17, '#FFFFFF'));
+  b.push(D.crossMark(R, 655, 300, 130, D.FAILURE, 10));
+  // Empty cup outline + big 0.
+  b.push(D.path(D.wline(R, 595, 560, 735, 560, 2.0), { stroke: D.FAINT, sw: 7 }));
+  b.push(D.path(D.wline(R, 595, 560, 610, 660, 2.0), { stroke: D.FAINT, sw: 7 }));
+  b.push(D.path(D.wline(R, 735, 560, 720, 660, 2.0), { stroke: D.FAINT, sw: 7 }));
+  b.push(D.path(D.wline(R, 610, 660, 720, 660, 2.0), { stroke: D.FAINT, sw: 7 }));
+  b.push(D.T(665, 730, '0', 44, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 880, '同样的五颗弹珠：左边找到 a1，右边什么都没有。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, '顺序错了，召回就是 0。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Same five marbles: the left finds a1, the right finds nothing.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, 'Wrong order, recall zero.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '先过滤 vs 先排序：两个漏斗' : 'Filter first vs rank first: two funnels';
+  const desc = zh
+    ? '左边先过滤：五颗弹珠倒进去，一颗 a1 落进杯子。右边先排序：五颗弹珠堵在漏斗口，底下什么都没有，召回为 0。'
+    : 'Left, filter first: five marbles pour in, one a1 drops into the cup. Right, rank first: five marbles clog the mouth, nothing comes out, recall 0.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

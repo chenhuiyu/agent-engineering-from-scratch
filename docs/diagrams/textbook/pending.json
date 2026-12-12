@@ -7,7 +7,6 @@
   "22-bm25",
   "23-hybrid",
   "29-approval",
-  "30-tenant-isolation",
   "31-rate-limit",
   "32-budget",
   "34-trace-evals",

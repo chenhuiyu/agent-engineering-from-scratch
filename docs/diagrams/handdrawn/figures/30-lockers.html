@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>30-lockers — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 30.3: lockers vs the shared shelf. Three lockers A, B, C each
+// hold their own small stack of papers; next to them one open shelf
+// labeled "shared" with papers spilling out and a big red question mark.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('30-lockers:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '你的纸，留在你的柜子里。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Your papers stay in your locker.', 44, { weight: 700, fatten: true }));
+  }
+  const locker = (x0, letter) => {
+    b.push(D.path(D.wrect(R, x0, 300, 180, 380, 14, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 8 }));
+    b.push(D.T(x0 + 90, 400, letter, 64, { weight: 700, anchor: 'middle' }));
+    // Small stack of papers inside.
+    for (let i = 0; i < 3; i++) {
+      b.push(D.path(D.wrect(R, x0 + 40, 500 + i * 34, 100, 26, 4, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+    }
+    b.push(D.T(x0 + 90, 470, zh ? '自己的纸' : 'own papers', 24, { anchor: 'middle', fill: D.MUTED }));
+  };
+  locker(60, 'A');
+  locker(260, 'B');
+  locker(460, 'C');
+  // Shared shelf: open, papers spilling out, big red question mark above.
+  b.push(D.T(760, 250, '?', 90, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 670, 300, 180, 380, 14, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 8 }));
+  b.push(D.T(760, 400, zh ? '共用' : 'shared', 40, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, 700, 500 + i * 34, 100, 26, 4, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  }
+  // Papers spilling out of the shelf onto the floor.
+  b.push(D.path(D.wrect(R, 690, 690, 90, 24, 4, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wrect(R, 780, 700, 90, 24, 4, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  b.push(D.T(760, 770, zh ? '谁的纸？' : 'whose papers?', 26, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 880, 'A、B、C 各锁各的；共用架子不属于谁。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, '共用架子就是带命中率的泄漏。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'A, B, C lock their own; the shared shelf holds none.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, 'A shared shelf is a leak with a hit rate.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '储物柜 vs 共用架子' : 'Lockers vs the shared shelf';
+  const desc = zh
+    ? 'A、B、C 三个储物柜各放自己的纸；旁边一个标着“共用”的开放架子，纸撒了出来，上面一个大问号。'
+    : 'Three lockers A, B, C each hold their own papers; beside them an open shelf labeled shared spills papers, with a big question mark above it.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

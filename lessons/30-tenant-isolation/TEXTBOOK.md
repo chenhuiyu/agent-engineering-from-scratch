@@ -40,7 +40,9 @@ One more distinction, because it prevents a common confusion later: filtering be
 
 Let us watch a single query go through the whole path. Tenant `a` asks for the top 2 documents from a store holding three: `secret`, owned by tenant `b` with a score of 99; `mine`, owned by `a` with a score of 1; and `pub`, marked public with a score of 2. Here is the whole run, measured by running the reference code:
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a librarian at a counter with three books: one stamped with a big lock that says "B only" and a score tag "99", one labeled "mine" with a score tag "1", one labeled "public" with a score tag "2". The librarian hands the "mine" and "public" books to a reader labeled "A" while the locked book stays on the shelf. The picture should read like a cartoon strip with three panels, not a flowchart.]
+![Librarian hands the allowed books to reader A while the locked book stays on the shelf](../../docs/diagrams/textbook/30-librarian.svg)
+
+**Figure 30.1.** The librarian hands the books the reader is allowed to see — mine (score 1) and public (score 2) — to reader A, while the locked book B only (score 99) stays on the shelf. The lock decides, not the score.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -137,7 +139,9 @@ Now measure the prefilter against the postfilter on recall, not just on leakage.
 
 Work it out for the measured example from Section 3. Tenant `a` has one relevant authorized document, `a1`, so $|Rel| = 1$. The prefilter returns `['a1']`, so $|Ret \cap Rel| = 1$ and $\text{recall} = \frac{1}{1} = 1$. The postfilter returns `[]`, so $|Ret \cap Rel| = 0$ and $\text{recall} = \frac{0}{1} = 0$. Same store, same query, same top-5 request: the prefilter finds everything the tenant was allowed to find, and the postfilter finds nothing. The postfilter's recall is zero not because the tenant has no relevant documents, but because the ranking filled all five slots with unauthorized ones before the filter ran.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw two funnels side by side: the left funnel is labeled "filter first" and pours five marbles into a cup with one marble coming out the bottom labeled "a1"; the right funnel is labeled "rank first" and five marbles clog the top, with nothing coming out the bottom and a small "0" written underneath. The picture should read like a joke about a clogged drain, not a diagram.]
+![Two funnels: filter first finds a1, rank first clogs and finds nothing](../../docs/diagrams/textbook/30-funnels.svg)
+
+**Figure 30.2.** Filter first: five marbles pour through and a1 drops out. Rank first: the same five marbles clog the funnel and nothing comes out — recall 0.
 
 Now the assumptions, because they matter as much as the formulas. The recall arithmetic assumed the relevance set is known — in the lab it is, because the fixtures are tiny and hand-built. In production, relevance is judged, not given, and a recall of 1 on a frozen fixture is not a recall of 1 on live traffic. And the leak count assumes the returned IDs are the whole story: if scores, counts, or traces carry information about unauthorized documents, the leak count is zero while the leak is real. So $R \subseteq A$ is a necessary condition, not a sufficient one. Its value is what it motivates: test the invariant on every query path, including the cache path, the error path, and the background-job path — and audit the traces and the scores as well as the returned IDs.
 
@@ -179,7 +183,9 @@ Work it out for numbers you can feel. Take a store of $N = 1{,}000{,}000$ docume
 
 Now the cache, because the cache is where the arithmetic changes. A cache key must include the tenant, the resource version, and the policy version, so the number of cache entries multiplies by the number of tenants: $T$ tenants with the same query produce $T$ entries, where $T$ is the tenant count. That is the price of isolation in the cache, and it is linear in $T$ — ten tenants cost ten entries, not a hundred. The alternative is one shared entry, which costs nothing in storage and everything in correctness, because the first tenant to fill it decides what every later tenant sees. **A shared cache entry is a leak with a hit rate.**
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent colour and big bold labels. Draw a row of lockers, each labeled with a different tenant letter — A, B, C — and each holding its own small stack of papers; next to them a single open shelf labeled "shared" with papers spilling out and a big question mark above it. The picture should read like a joke about a communal fridge, not a diagram.]
+![Lockers A, B, C hold their own papers; the shared shelf spills papers](../../docs/diagrams/textbook/30-lockers.svg)
+
+**Figure 30.3.** Lockers A, B, and C each hold their own papers; the open shelf labeled shared spills papers that belong to no one in particular. A shared shelf is a leak with a hit rate.
 
 Now the assumptions. The arithmetic assumed the scan is a single pass and the sort dominates only when $M$ is large. Real systems violate both: the store is indexed, so the scan is not a scan at all but an index lookup scoped by tenant — which is faster, not slower — and the ranking is approximate, not exact, so the sort cost is not the real cost. So $O(N + M \log M)$ is a teaching model, not a production measurement. Its value is what it motivates: push the filter into the index, so that unauthorized documents are never read from disk at all, and never let a performance argument move the filter after the ranking — because the ranking is where the leak happens, and moving the filter there is how the leak is built.
 
