@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-labelledby="title desc"><title id="title">按组划分，不按行划分</title><desc id="desc">十个方块按颜色聚成四组，中间一道砖墙；整个簇要么全在训练侧，要么全在测试侧，横跨墙的簇打红叉。</desc><rect width="900" height="1000" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">十行，四组。</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">按组划分，</text><text x="70" y="192" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">不按行划分。</text><path d="M 58.0 339.8 L 98.0 338.6 Q 108.0 340.0 108.0 350.0 L 109.6 390.0 Q 108.0 400.0 98.0 400.0 L 58.0 401.5 Q 48.0 400.0 48.0 390.0 L 46.4 350.0 Q 48.0 340.0 58.0 340.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><path d="M 132.0 338.3 L 172.0 338.2 Q 182.0 340.0 182.0 350.0 L 180.1 390.0 Q 182.0 400.0 172.0 400.0 L 132.0 400.2 Q 122.0 400.0 122.0 390.0 L 121.9 350.0 Q 122.0 340.0 132.0 340.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><path d="M 206.0 341.3 L 246.0 338.3 Q 256.0 340.0 256.0 350.0 L 257.6 390.0 Q 256.0 400.0 246.0 400.0 L 206.0 399.0 Q 196.0 400.0 196.0 390.0 L 194.6 350.0 Q 196.0 340.0 206.0 340.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><path d="M 280.0 338.9 L 320.0 339.5 Q 330.0 340.0 330.0 350.0 L 330.9 390.0 Q 330.0 400.0 320.0 400.0 L 280.0 398.5 Q 270.0 400.0 270.0 390.0 L 271.3 350.0 Q 270.0 340.0 280.0 340.0 Z" fill="#DDF5F1" stroke="#111111" stroke-width="7"/><path d="M 354.0 340.5 L 394.0 341.3 Q 404.0 340.0 404.0 350.0 L 402.7 390.0 Q 404.0 400.0 394.0 400.0 L 354.0 400.3 Q 344.0 400.0 344.0 390.0 L 342.2 350.0 Q 344.0 340.0 354.0 340.0 Z" fill="#DDF5F1" stroke="#111111" stroke-width="7"/><path d="M 428.0 340.7 L 468.0 341.2 Q 478.0 340.0 478.0 350.0 L 476.6 390.0 Q 478.0 400.0 468.0 400.0 L 428.0 400.7 Q 418.0 400.0 418.0 390.0 L 417.0 350.0 Q 418.0 340.0 428.0 340.0 Z" fill="#FFF0D6" stroke="#111111" stroke-width="7"/><path d="M 526.0 341.7 L 566.0 338.1 Q 576.0 340.0 576.0 350.0 L 576.7 390.0 Q 576.0 400.0 566.0 400.0 L 526.0 398.4 Q 516.0 400.0 516.0 390.0 L 516.2 350.0 Q 516.0 340.0 526.0 340.0 Z" fill="#FFF0D6" stroke="#111111" stroke-width="7"/><path d="M 600.0 340.7 L 640.0 338.6 Q 650.0 340.0 650.0 350.0 L 648.9 390.0 Q 650.0 400.0 640.0 400.0 L 600.0 399.6 Q 590.0 400.0 590.0 390.0 L 589.1 350.0 Q 590.0 340.0 600.0 340.0 Z" fill="#F2EAFE" stroke="#111111" stroke-width="7"/><path d="M 674.0 338.6 L 714.0 340.0 Q 724.0 340.0 724.0 350.0 L 724.7 390.0 Q 724.0 400.0 714.0 400.0 L 674.0 398.3 Q 664.0 400.0 664.0 390.0 L 664.8 350.0 Q 664.0 340.0 674.0 340.0 Z" fill="#F2EAFE" stroke="#111111" stroke-width="7"/><path d="M 748.0 338.2 L 788.0 340.5 Q 798.0 340.0 798.0 350.0 L 797.9 390.0 Q 798.0 400.0 788.0 400.0 L 748.0 400.1 Q 738.0 400.0 738.0 390.0 L 737.1 350.0 Q 738.0 340.0 748.0 340.0 Z" fill="#F2EAFE" stroke="#111111" stroke-width="7"/><path d="M 488.0 280.3 L 506.0 280.0 Q 512.0 280.0 512.0 286.0 L 511.6 614.0 Q 512.0 620.0 506.0 620.0 L 488.0 621.7 Q 482.0 620.0 482.0 614.0 L 483.0 286.0 Q 482.0 280.0 488.0 280.0 Z" fill="#DDE4EC" stroke="#111111" stroke-width="8"/><path d="M484.0 340.0 L488.3 339.9 L492.7 340.8 L497.0 338.6 L501.3 341.3 L505.7 339.9 L510.0 340.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M484.0 400.0 L488.3 400.4 L492.7 400.9 L497.0 401.1 L501.3 399.6 L505.7 398.8 L510.0 400.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M484.0 460.0 L488.3 459.2 L492.7 461.5 L497.0 460.7 L501.3 458.9 L505.7 459.9 L510.0 460.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M484.0 520.0 L488.3 519.0 L492.7 519.2 L497.0 520.1 L501.3 519.8 L505.7 518.7 L510.0 520.0" fill="none" stroke="#111111" stroke-width="5"/><path d="M484.0 580.0 L488.3 580.7 L492.7 578.6 L497.0 579.4 L501.3 580.7 L505.7 578.7 L510.0 580.0" fill="none" stroke="#111111" stroke-width="5"/><text x="497" y="262" font-size="26" font-weight="700" fill="#245FBB" text-anchor="middle">按组划分</text><text x="263" y="312" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">训练</text><text x="657" y="312" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">测试</text><path d="M 410 322 L 580 322 L 580 418 L 410 418 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/><path d="M472.2 345.2 L481.0 352.9 L488.5 361.9 L497.5 369.5 L504.3 379.2 L513.0 387.1 L521.8 394.8" fill="none" stroke="#B4233A" stroke-width="10"/><path d="M521.8 345.2 L514.6 354.5 L504.2 360.7 L497.9 370.9 L489.2 378.7 L479.8 385.9 L472.2 394.8" fill="none" stroke="#B4233A" stroke-width="10"/><text x="260" y="480" font-size="27" font-weight="400" fill="#536579" text-anchor="middle">全在训练侧</text><text x="700" y="480" font-size="27" font-weight="400" fill="#536579" text-anchor="middle">全在测试侧</text><text x="575" y="480" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">跨墙！</text><text x="70" y="700" font-size="27" font-weight="400" fill="#536579">同色 = 同一组</text><text x="70" y="920" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">一组只站一边，永远如此。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1150" role="img" aria-labelledby="title desc">
+<title id="title">按组划分，不按行划分</title>
+<desc id="desc">十个方块按颜色聚成四组，中间一道砖墙；整个簇要么全在训练侧，要么全在测试侧，横跨墙的簇打红叉。</desc>
+<rect width="1200" height="1150" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="61.9" y="389.4" width="84.3" height="72.3" fill="#DCE9FF" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="162.5" y="388.9" width="80.1" height="71.3" fill="#DCE9FF" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="259.5" y="389" width="84" height="71" fill="#DCE9FF" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="360" y="389.7" width="81.2" height="70.3" fill="#DDF5F1" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="456.3" y="391" width="82.4" height="69.3" fill="#DDF5F1" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="556" y="391" width="81.3" height="69.8" fill="#FFF0D6" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="688" y="388.8" width="80.9" height="71.2" fill="#FFF0D6" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="785.5" y="389.4" width="81.2" height="70.6" fill="#F2EAFE" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="885.3" y="389.4" width="80.9" height="70.6" fill="#F2EAFE" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="982.8" y="388.9" width="81.2" height="71.2" fill="#F2EAFE" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="642.7" y="322" width="40" height="393" fill="#DDE4EC" rx="18" stroke="#111111" stroke-width="8"/>
+<path d="M 645.3 391 L 680 391" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 645.3 460 L 680 460" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 645.3 529 L 680 529" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 645.3 598 L 680 598" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 645.3 667 L 680 667" fill="none" stroke="#111111" stroke-width="5"/>
+<path d="M 546.7 370.3 L 773.3 370.3 L 773.3 480.7 L 546.7 480.7 Z" fill="none" stroke="#111111" stroke-width="6" stroke-dasharray="14 12"/>
+<path d="M 629.6 397 L 695.7 454" fill="none" stroke="#B4233A" stroke-width="10"/>
+<path d="M 695.7 397 L 629.6 454" fill="none" stroke="#B4233A" stroke-width="10"/>
+<path d="M 1016.4 1062.4 L 1014.8 1078.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<path d="M 1043.6 1062.4 L 1045.2 1078.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<ellipse cx="1014.8" cy="1078.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1045.2" cy="1078.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 997.2 1019.2 Q 977.2 981.6 983.6 955.2" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<path d="M 1062.8 1019.2 Q 1082.8 981.6 1076.4 955.2" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<ellipse cx="1030" cy="1025.6" rx="38.4" ry="41.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1030" cy="949.6" r="33.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1018" cy="945.6" r="4.4" fill="#2E2E2E"/>
+<circle cx="1042" cy="945.6" r="4.4" fill="#2E2E2E"/>
+<ellipse cx="1008.4" cy="962.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1051.6" cy="962.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1018 964 Q 1030 975.2 1042 964" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">十行，四组。</text>
+<text x="70" y="161" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">按组划分，</text>
+<text x="70" y="220.8" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">不按行划分。</text>
+<text x="662.7" y="301.3" font-size="26" fill="#245FBB" font-weight="700" text-anchor="middle">按组划分</text>
+<text x="350.7" y="358.8" font-size="33" fill="#111111" font-weight="700" text-anchor="middle">训练</text>
+<text x="876" y="358.8" font-size="33" fill="#111111" font-weight="700" text-anchor="middle">测试</text>
+<text x="346.7" y="552" font-size="27" fill="#536579" font-weight="400" text-anchor="middle">全在训练侧</text>
+<text x="933.3" y="552" font-size="27" fill="#536579" font-weight="400" text-anchor="middle">全在测试侧</text>
+<text x="766.7" y="552" font-size="30" fill="#B4233A" font-weight="700" text-anchor="middle">跨墙！</text>
+<text x="70" y="805" font-size="27" fill="#536579" font-weight="400">同色 = 同一组</text>
+<text x="70" y="1058" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">一组只站一边，永远如此。</text>
+</g>
+</svg>
