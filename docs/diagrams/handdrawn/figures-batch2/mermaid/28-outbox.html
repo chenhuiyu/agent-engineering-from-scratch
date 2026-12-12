@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-outbox — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 28-outbox — generated from docs/diagrams/mermaid/28-outbox.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Intent", "label_zh": "Intent"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Write outbox row", "label_zh": "Write outbox row"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Commit transaction", "label_zh": "Commit transaction"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Deliver message", "label_zh": "Deliver message"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Ack received?", "label_zh": "Ack received?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Mark delivered", "label_zh": "Mark delivered"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Retry delivery", "label_zh": "Retry delivery"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "G", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "28-outbox", "title": {"en": "Transactional outbox and deduplication — diagram"}, "desc": {"en": "Flowchart: Intent to Mark delivered (7 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-outbox');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

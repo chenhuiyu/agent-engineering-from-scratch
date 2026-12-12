@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-outbox-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 28-outbox-3 — generated from docs/diagrams/mermaid/28-outbox-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Dual write", "label_zh": "Dual write"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "DB commit ok", "label_zh": "DB commit ok"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Broker publish fails", "label_zh": "Broker publish fails"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Diverged state", "label_zh": "Diverged state"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Outbox", "label_zh": "Outbox"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Business change + outbox row", "label_zh": "Business change + outbox row"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "One local transaction", "label_zh": "One local transaction"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Relay retries pending", "label_zh": "Relay retries pending"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "At-least-once delivery", "label_zh": "At-least-once delivery"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "28-outbox-3", "title": {"en": "Dual write vs outbox"}, "desc": {"en": "Flowchart: Dual write to At-least-once delivery (9 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-outbox-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>28-outbox-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 28-outbox-2 — generated from docs/diagrams/mermaid/28-outbox-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "R", "label": "Relay"}, {"id": "C", "label": "Consumer"}, {"id": "DB", "label": "Balance DB"}], "messages": [{"a": "R", "b": "C", "label": "deliver event e1, delta +10", "reply": false, "self": false}, {"a": "C", "b": "DB", "label": "apply once, record e1", "reply": false, "self": false}, {"a": "DB", "b": "C", "label": "balance updated", "reply": true, "self": false}, {"a": "R", "b": "C", "label": "retry deliver e1, delta +10", "reply": false, "self": false}, {"a": "C", "b": "DB", "label": "e1 already seen", "reply": false, "self": false}, {"a": "DB", "b": "C", "label": "skip, return balance", "reply": true, "self": false}, {"a": "C", "b": "R", "label": "ack, no double credit", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["R"], "text": "relay crashes before marking sent"}], "rows": [{"t": "msg", "m": {"a": "R", "b": "C", "label": "deliver event e1, delta +10", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "C", "b": "DB", "label": "apply once, record e1", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "DB", "b": "C", "label": "balance updated", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["R"], "text": "relay crashes before marking sent"}}, {"t": "msg", "m": {"a": "R", "b": "C", "label": "retry deliver e1, delta +10", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "C", "b": "DB", "label": "e1 already seen", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "DB", "b": "C", "label": "skip, return balance", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "C", "b": "R", "label": "ack, no double credit", "reply": true, "self": false}}], "id": "28-outbox-2", "title": {"en": "Relay crash before marking sent: dedupe saves the balance"}, "desc": {"en": "Sequence diagram: Relay, Consumer, Balance DB exchange 7 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('28-outbox-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
