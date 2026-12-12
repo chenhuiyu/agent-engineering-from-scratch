@@ -162,5 +162,10 @@
     "34-three-failures",
     "34-six-cards",
     "34-ticket-window"
+  ],
+  "35-release-gates": [
+    "35-traffic-light",
+    "35-three-jars",
+    "35-peeking-doors"
   ]
 }

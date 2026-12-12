@@ -66,7 +66,8 @@ Third, **the boundaries are exact, and exactness is the point**. Quality $0.88$ 
 
 Across all seventeen measured cases, the gate promotes $9$, holds $3$, and rolls back $5$. The full grid is in Section 4, and Section 8 explains why the hold cases are not indecision but the gate doing its job.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright amber accent and big bold labels. Draw a small traffic light with three lamps labeled PROMOTE in green, HOLD in amber, ROLLBACK in red, and a nervous engineer holding a clipboard with the numbers 0.95 and 1 violation on it, standing at a fork in the road. The picture should read like a border checkpoint, not a flowchart.]
+![Traffic light with PROMOTE, HOLD and ROLLBACK lamps; engineer with 0.95 and 1 violation at a fork](../../docs/diagrams/textbook/35-traffic-light.svg)
+**Figure 35.1.** Quality 0.95 with 1 violation: the gate lights ROLLBACK, not PROMOTE — the violation check comes first and is absolute.
 
 ## 4. Building the gate
 
@@ -142,7 +143,8 @@ Here $p$ is the true failure probability, $n$ is the number of requests observed
 
 Run the numbers. With $n = 100$ observations and zero failures, the rule of three gives an upper bound of $3/100 = 0.030$, and the exact value is $0.02951$. The true failure rate could be three percent — three in a hundred requests — and you would still see zero failures five percent of the time. With $n = 1000$, the bound tightens to $0.003$, exact $0.00299$. With $n = 10000$, it is $0.0003$. The bound shrinks in proportion to the sample, which is why the gate's minimum sample matters: **a small sample does not prove safety; it proves that you have not looked hard enough to see the danger**.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright amber accent and big bold labels. Draw three sample jars labelled n = 100, 1000, and 10000, each showing zero red marbles, with a magnifier over each jar revealing the hidden true failure rate shrinking from 0.03 to 0.003 to 0.0003.]
+![Three sample jars labelled n = 100, 1000, 10000, each showing zero red marbles, with a magnifier over each revealing the hidden true failure rate 0.03, 0.003, 0.0003](../../docs/diagrams/textbook/35-three-jars.svg)
+**Figure 35.2.** Three sample jars, n = 100, 1000, 10000, each with zero red marbles; the magnifier over each reveals the hidden true failure-rate bound: 0.03, 0.003, 0.0003.
 
 The detection arithmetic makes the same point from the other side. Suppose the true failure rate is $0.001$ — one in a thousand requests. How many observations do you need for a 95% chance of seeing at least one failure? The measured answer is $2995$. With only $1000$ observations, the chance of seeing zero failures is about $0.368$ — more than one time in three, the canary misses it entirely. And at one percent rollout, a canary of $1000$ users facing a $0.001$ failure rate expects exactly $1$ event. One event. The difference between zero and one, on that sample, is the difference between promoting and rolling back — and it is decided by luck as much as by the model.
 
@@ -189,7 +191,8 @@ Here $P(\text{false alarm})$ is the probability that at least one of the checks 
 
 This is why repeated peeking inflates false alarms, and why the fix is not to check less often but to plan the checks. A fixed-horizon design checks once, at the end, on the full sample. A sequential design plans the looks in advance and spends the false-alarm budget across them deliberately, so that the total stays at five percent. What both designs share is the principle from Section 1: **the decision procedure is fixed before the data arrives**. A gate that is checked whenever someone feels nervous is a gate whose false-alarm rate is whatever the team's anxiety produced that week.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright amber accent and big bold labels. Draw a row of doors labelled 1 look, 5 looks, and 20 looks, with the false-alarm chance climbing 0.05, 0.226, 0.642 above them and a shared budget jar draining a little at each door, while an opposite arrow shows detection demanding a bigger sample for rarer failures.]
+![A row of doors labelled 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them and a shared budget jar draining under each door](../../docs/diagrams/textbook/35-peeking-doors.svg)
+**Figure 35.3.** A row of doors: 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them; the shared budget jar under each door drains a little more; the opposite arrow shows detection demanding a bigger sample for rarer failures.
 
 Now the detection side. Section 6 showed that zero failures in $n$ observations bounds the true rate at about $3/n$. The same arithmetic answers the planning question: how large must $n$ be to see a failure of a given rate? For a true rate of $0.001$, the measured sample for a 95% chance of at least one event is $2995$. For a rate of $0.005$, it is $598$. For a rate of $0.01$, it is $299$. The pattern is simple: rarer failures need proportionally larger samples, and the sample needed is roughly three divided by the rate. A team that wants to rule out a one-in-a-thousand failure with a hundred-observation canary is not being efficient. It is asking a question its sample cannot answer.
 

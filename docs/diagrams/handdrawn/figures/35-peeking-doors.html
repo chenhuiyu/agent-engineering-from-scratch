@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-peeking-doors — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 35-peeking-doors: a row of doors, one per look.
+// From lessons/35-release-gates/TEXTBOOK.md section 8: at a 5%
+// false-alarm rate per check, 1 look gives 0.05, 5 looks give 0.226,
+// 20 looks give 0.642 — each look drains a little of the shared
+// false-alarm budget, while detection demands a bigger sample for
+// rarer failures (the opposite arrow). Accent: bright amber (BUDGET).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-peeking-doors:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '每看一次，花一笔预算。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '查一次 5%，查二十次 64%。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Every look spends the budget.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Check once: 5%. Check twenty times: 64%.', 26));
+  }
+  const doors = [
+    { x: 90, label: zh ? '查 1 次' : '1 look', chance: '0.05', drain: 0.95 },
+    { x: 350, label: zh ? '查 5 次' : '5 looks', chance: '0.226', drain: 0.55 },
+    { x: 610, label: zh ? '查 20 次' : '20 looks', chance: '0.642', drain: 0.15 },
+  ];
+  for (const d of doors) {
+    const cx = d.x + 100;
+    b.push(D.T(cx, 210, d.label + ' · ' + d.chance, 28, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    // Door: tall rounded rect + knob.
+    b.push(D.path(D.wrect(R, d.x, 240, 200, 360, 16, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, d.x + 100, 240, d.x + 100, 600, 1.5), { stroke: '#8A94A6', sw: 3 }));
+    b.push(`<circle cx="${d.x + 168}" cy="430" r="10" fill="${D.INK}"/>`);
+    b.push(D.T(cx, 520, '?', 56, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    // Budget jar under each door, draining a little more each time.
+    const jarY = 650;
+    b.push(D.path(D.wrect(R, d.x + 20, jarY, 160, 70, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    const fillW = Math.round(160 * d.drain);
+    b.push(D.path(D.wrect(R, d.x + 20, jarY, fillW, 70, 12, 1.0), { fill: '#FFF0D6', stroke: 'none', sw: 0 }));
+    b.push(D.path(D.wrect(R, d.x + 20, jarY, 160, 70, 12, 2.0), { fill: 'none', stroke: D.INK, sw: 6 }));
+  }
+  b.push(D.T(450, 780, zh ? '共用的误报预算' : 'one shared false-alarm budget', 26, { weight: 700, anchor: 'middle' }));
+  // Opposite arrow: detection wants a bigger sample for rarer failures.
+  b.push(D.arrow(R, 90, 860, 810, 860, { color: D.INK, sw: 7, head: 24 }));
+  if (zh) {
+    b.push(D.T(450, 920, '失败越罕见，样本要越大 →', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(70, 990, '多看不等于更严，只等于误报更多。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(450, 920, 'rarer failure → bigger sample needed', 26, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(70, 990, 'More looks is not stricter. It is just more false alarms.', 28, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '每看一次，花一笔预算' : 'Every look spends the budget';
+  const desc = zh
+    ? '一排门：查 1 次、5 次、20 次，误报概率分别是 0.05、0.226、0.642；每扇门下面共用的误报预算罐都少一点；反方向的箭头表示检测要求失败越罕见、样本越大。'
+    : 'A row of doors: 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them; the shared budget jar under each door drains a little more; the opposite arrow shows detection demanding a bigger sample for rarer failures.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-traffic-light — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 35-traffic-light: PROMOTE / HOLD / ROLLBACK — quality 0.95, 1 violation: rollback.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-traffic-light:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1010;
+
+  if (zh) {
+    b.push(D.T(70, 78, '质量 0.95，一次违规。', 30));
+    b.push(D.T(70, 140, '门说：回滚。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Quality 0.95. One violation.', 30));
+    b.push(D.T(70, 140, 'The gate says rollback.', 44, { weight: 700, fatten: true }));
+  }
+
+  // ---- traffic light: three lamps, only ROLLBACK lit ----
+  b.push(D.path(D.wrect(R, 150, 210, 140, 330, 20, 2), { fill: '#FFFFFF', stroke: D.INK, sw: 9 }));
+  const lamps = [
+    [270, 'PROMOTE', D.SUCCESS, '#E1F4E6', false],
+    [375, 'HOLD', D.BUDGET, '#FFF0D6', false],
+    [480, 'ROLLBACK', D.FAILURE, '#FCE9EB', true],
+  ];
+  for (const [cy, label, color, fill, lit] of lamps) {
+    if (lit) {
+      b.push(D.path(D.wcircle(R, 220, cy, 50, 2.5), { fill: 'none', stroke: color, sw: 5 }));
+    }
+    b.push(D.path(D.wcircle(R, 220, cy, 38, 2.5), { fill: lit ? fill : '#FFFFFF', stroke: color, sw: 7 }));
+    if (lit) b.push(`<circle cx="220" cy="${cy}" r="14" fill="${color}"/>`);
+    b.push(D.T(310, cy + 10, label, 28, { weight: 700, fill: color }));
+  }
+  // pole under the light
+  b.push(D.path(D.wline(R, 220, 540, 220, 590, 2), { stroke: D.INK, sw: 9 }));
+
+  // ---- nervous engineer with a clipboard ----
+  b.push(D.stick(R, 620, 380, 40, { expr: 'surprised', tie: D.FAILURE }));
+  // clipboard held out to the right
+  b.push(D.path(D.wrect(R, 680, 440, 150, 110, 10, 2), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(755, 488, '0.95', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(755, 528, zh ? '1 次违规' : '1 violation', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(580, 572, zh ? '紧张的工程师' : 'nervous engineer', 22, { fill: D.MUTED, anchor: 'middle' }));
+
+  // ---- fork in the road: trunk splits at (450, 680) into two roads ----
+  b.push(D.path(D.wline(R, 435, 590, 435, 680, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 465, 590, 465, 680, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 435, 680, 270, 800, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 680, 335, 800, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 450, 680, 565, 800, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 465, 680, 630, 800, 2), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(300, 835, zh ? '放行' : 'promote', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(600, 835, zh ? '回滚' : 'rollback', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 920, '违规检查排第一，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, '而且是绝对的。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'The violation check comes first,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 968, 'and it is absolute.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '红绿灯：放行、暂缓、回滚' : 'Traffic light: promote, hold, rollback';
+  const desc = zh
+    ? '三盏灯分别标着 PROMOTE、HOLD、ROLLBACK，只有红色的 ROLLBACK 亮着；工程师拿着写字板，上面写着 0.95 和 1 次违规，站在岔路口。'
+    : 'A traffic light with three lamps labelled PROMOTE, HOLD and ROLLBACK — only the red ROLLBACK lamp is lit; a nervous engineer holding a clipboard with 0.95 and 1 violation stands at a fork in the road.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

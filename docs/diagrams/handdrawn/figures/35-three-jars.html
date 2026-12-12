@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>35-three-jars — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 35-three-jars: three sample jars, each with zero red marbles.
+// From lessons/35-release-gates/TEXTBOOK.md section 6 (rule of three):
+// with n clean observations the true failure rate could still be about
+// 3/n — 0.03 at n = 100, 0.003 at n = 1000, 0.0003 at n = 10000.
+// The magnifier over each jar reveals the hidden bound.
+// Accent: bright amber (BUDGET).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('35-three-jars:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 78, '零颗红弹珠，三种真相。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '每只罐子都是零失败。凑近看。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Zero red marbles. Three truths.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Every jar shows zero failures. Look closer.', 26));
+  }
+  const jars = [
+    { x: 90, n: 'n = 100', rate: '0.03', note: zh ? '仍可能是 3%' : 'could still be 3%' },
+    { x: 350, n: 'n = 1000', rate: '0.003', note: zh ? '仍可能是 0.3%' : 'could still be 0.3%' },
+    { x: 610, n: 'n = 10000', rate: '0.0003', note: zh ? '仍可能是 0.03%' : 'could still be 0.03%' },
+  ];
+  for (const j of jars) {
+    const cx = j.x + 100;
+    b.push(D.T(cx, 190, j.n, 30, { weight: 700, anchor: 'middle' }));
+    // Jar: wide body, narrow neck.
+    b.push(D.path(D.wrect(R, j.x, 230, 200, 330, 18, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wline(R, j.x, 230, j.x + 200, 230, 2.0), { stroke: D.INK, sw: 7 }));
+    // White marbles at the bottom, none red.
+    const marbles = [[cx - 55, 500], [cx + 5, 520], [cx + 55, 498], [cx - 25, 538], [cx + 38, 540]];
+    for (const [mx, my] of marbles) {
+      b.push(`<circle cx="${mx}" cy="${my}" r="20" fill="#FFFFFF" stroke="${D.INK}" stroke-width="5"/>`);
+    }
+    b.push(D.T(cx, 470, zh ? '0 颗红色' : '0 red', 24, { weight: 700, anchor: 'middle' }));
+    // Magnifier over the jar, revealing the hidden bound.
+    b.push(D.path(D.wcircle(R, cx + 62, 300, 62, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+    b.push(D.path(D.wline(R, cx + 106, 344, cx + 138, 376, 1.5), { stroke: D.BUDGET, sw: 8 }));
+    b.push(D.T(cx + 62, 312, j.rate, 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    b.push(D.T(cx, 640, j.note, 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 760, '观测到零失败，不等于零风险。上界是 3/n。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Zero observed failures is not zero risk. The bound is 3/n.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '零颗红弹珠，三种真相' : 'Zero red marbles. Three truths';
+  const desc = zh
+    ? '三只样本罐 n = 100、1000、10000，里面都没有红色弹珠；放大镜揭示隐藏的真实失败率上界：0.03、0.003、0.0003。'
+    : 'Three sample jars, n = 100, 1000, 10000, each with zero red marbles; the magnifier over each reveals the hidden true failure-rate bound: 0.03, 0.003, 0.0003.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
