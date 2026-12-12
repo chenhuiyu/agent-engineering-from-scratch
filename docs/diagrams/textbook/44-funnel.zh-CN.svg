@@ -1,1 +1,255 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">漏斗：1000 进，118 出</title><desc id="desc">1000 个请求进来（20 个错误），只出来 118 个（20 红、98 灰）；仪表盘喊 17% errors，真相是 2%。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一千个请求走进来。</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">仪表盘说 17%，真相是 2%。</text><text x="335" y="172" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">1000 个请求进来：20 个错误，980 个成功</text><circle cx="474.1" cy="198.4" r="6" fill="#B4233A"/><circle cx="296.0" cy="226.5" r="6" fill="#B4233A"/><circle cx="340.1" cy="255.5" r="6" fill="#B4233A"/><circle cx="447.9" cy="202.1" r="6" fill="#B4233A"/><circle cx="296.1" cy="204.3" r="6" fill="#B4233A"/><circle cx="380.9" cy="221.8" r="6" fill="#B4233A"/><circle cx="238.0" cy="257.9" r="6" fill="#B4233A"/><circle cx="531.6" cy="191.4" r="6" fill="#B4233A"/><circle cx="368.3" cy="267.3" r="6" fill="#B4233A"/><circle cx="402.7" cy="256.1" r="6" fill="#B4233A"/><circle cx="473.2" cy="211.6" r="6" fill="#B4233A"/><circle cx="346.7" cy="191.3" r="6" fill="#B4233A"/><circle cx="396.2" cy="236.9" r="6" fill="#B4233A"/><circle cx="158.8" cy="229.4" r="6" fill="#B4233A"/><circle cx="132.0" cy="211.2" r="6" fill="#B4233A"/><circle cx="490.0" cy="236.3" r="6" fill="#B4233A"/><circle cx="377.3" cy="208.1" r="6" fill="#B4233A"/><circle cx="524.4" cy="232.1" r="6" fill="#B4233A"/><circle cx="340.3" cy="251.6" r="6" fill="#B4233A"/><circle cx="269.8" cy="193.2" r="6" fill="#B4233A"/><circle cx="374.7" cy="199.2" r="6" fill="#8292A6"/><circle cx="124.6" cy="225.8" r="6" fill="#8292A6"/><circle cx="255.9" cy="234.7" r="6" fill="#8292A6"/><circle cx="412.2" cy="267.7" r="6" fill="#8292A6"/><circle cx="541.2" cy="239.9" r="6" fill="#8292A6"/><circle cx="314.5" cy="255.6" r="6" fill="#8292A6"/><circle cx="142.7" cy="192.8" r="6" fill="#8292A6"/><circle cx="383.8" cy="238.0" r="6" fill="#8292A6"/><circle cx="296.4" cy="265.5" r="6" fill="#8292A6"/><circle cx="412.9" cy="219.0" r="6" fill="#8292A6"/><circle cx="154.7" cy="208.1" r="6" fill="#8292A6"/><circle cx="199.8" cy="196.0" r="6" fill="#8292A6"/><circle cx="310.3" cy="237.9" r="6" fill="#8292A6"/><circle cx="187.6" cy="216.9" r="6" fill="#8292A6"/><circle cx="139.1" cy="211.7" r="6" fill="#8292A6"/><circle cx="324.5" cy="198.5" r="6" fill="#8292A6"/><circle cx="221.1" cy="192.0" r="6" fill="#8292A6"/><circle cx="174.7" cy="205.0" r="6" fill="#8292A6"/><circle cx="327.4" cy="214.7" r="6" fill="#8292A6"/><circle cx="506.4" cy="258.3" r="6" fill="#8292A6"/><circle cx="231.7" cy="190.1" r="6" fill="#8292A6"/><circle cx="345.1" cy="250.4" r="6" fill="#8292A6"/><circle cx="548.6" cy="206.5" r="6" fill="#8292A6"/><circle cx="267.5" cy="203.6" r="6" fill="#8292A6"/><circle cx="334.2" cy="201.5" r="6" fill="#8292A6"/><circle cx="346.6" cy="210.1" r="6" fill="#8292A6"/><circle cx="536.9" cy="219.8" r="6" fill="#8292A6"/><circle cx="257.2" cy="257.1" r="6" fill="#8292A6"/><circle cx="232.2" cy="196.2" r="6" fill="#8292A6"/><circle cx="520.8" cy="249.0" r="6" fill="#8292A6"/><circle cx="334.6" cy="243.2" r="6" fill="#8292A6"/><circle cx="415.3" cy="190.5" r="6" fill="#8292A6"/><circle cx="544.2" cy="225.0" r="6" fill="#8292A6"/><circle cx="446.0" cy="198.1" r="6" fill="#8292A6"/><circle cx="399.9" cy="257.0" r="6" fill="#8292A6"/><circle cx="164.1" cy="255.0" r="6" fill="#8292A6"/><circle cx="200.8" cy="268.2" r="6" fill="#8292A6"/><circle cx="254.0" cy="218.7" r="6" fill="#8292A6"/><circle cx="170.6" cy="207.5" r="6" fill="#8292A6"/><circle cx="308.6" cy="195.9" r="6" fill="#8292A6"/><circle cx="171.1" cy="237.8" r="6" fill="#8292A6"/><circle cx="506.6" cy="230.9" r="6" fill="#8292A6"/><circle cx="331.5" cy="205.8" r="6" fill="#8292A6"/><circle cx="499.1" cy="252.8" r="6" fill="#8292A6"/><circle cx="291.2" cy="224.8" r="6" fill="#8292A6"/><circle cx="323.6" cy="213.2" r="6" fill="#8292A6"/><circle cx="456.1" cy="227.8" r="6" fill="#8292A6"/><circle cx="156.0" cy="198.5" r="6" fill="#8292A6"/><circle cx="202.3" cy="207.2" r="6" fill="#8292A6"/><circle cx="319.5" cy="260.2" r="6" fill="#8292A6"/><circle cx="492.0" cy="267.7" r="6" fill="#8292A6"/><circle cx="421.9" cy="241.5" r="6" fill="#8292A6"/><circle cx="332.1" cy="227.5" r="6" fill="#8292A6"/><circle cx="457.1" cy="261.5" r="6" fill="#8292A6"/><circle cx="213.7" cy="266.6" r="6" fill="#8292A6"/><circle cx="362.0" cy="244.1" r="6" fill="#8292A6"/><circle cx="377.4" cy="227.8" r="6" fill="#8292A6"/><circle cx="443.6" cy="190.7" r="6" fill="#8292A6"/><circle cx="414.6" cy="202.4" r="6" fill="#8292A6"/><circle cx="130.6" cy="234.5" r="6" fill="#8292A6"/><circle cx="208.1" cy="224.6" r="6" fill="#8292A6"/><circle cx="398.5" cy="237.3" r="6" fill="#8292A6"/><circle cx="404.1" cy="219.9" r="6" fill="#8292A6"/><circle cx="181.4" cy="224.3" r="6" fill="#8292A6"/><circle cx="274.0" cy="266.7" r="6" fill="#8292A6"/><circle cx="149.4" cy="258.7" r="6" fill="#8292A6"/><circle cx="378.4" cy="247.9" r="6" fill="#8292A6"/><circle cx="184.0" cy="256.0" r="6" fill="#8292A6"/><circle cx="528.2" cy="208.0" r="6" fill="#8292A6"/><circle cx="548.8" cy="269.3" r="6" fill="#8292A6"/><circle cx="534.5" cy="237.7" r="6" fill="#8292A6"/><circle cx="224.8" cy="249.7" r="6" fill="#8292A6"/><circle cx="158.2" cy="263.5" r="6" fill="#8292A6"/><circle cx="337.9" cy="257.7" r="6" fill="#8292A6"/><circle cx="412.6" cy="221.4" r="6" fill="#8292A6"/><circle cx="331.0" cy="211.4" r="6" fill="#8292A6"/><circle cx="244.4" cy="256.9" r="6" fill="#8292A6"/><circle cx="243.7" cy="240.8" r="6" fill="#8292A6"/><circle cx="392.0" cy="212.7" r="6" fill="#8292A6"/><circle cx="354.4" cy="201.8" r="6" fill="#8292A6"/><path d="M 110 300 L 560 300 L 420 520 L 250 520 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M250.0 520.0 L250.2 526.7 L251.1 533.3 L250.5 540.0 L251.2 546.7 L250.0 553.3 L250.0 560.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M420.0 520.0 L419.1 526.7 L420.0 533.3 L420.0 540.0 L420.9 546.7 L421.2 553.3 L420.0 560.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M250.0 560.0 L278.3 560.9 L306.7 560.2 L335.0 560.3 L363.3 561.5 L391.7 560.0 L420.0 560.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 614.0 176.5 L 846.0 176.4 Q 860.0 175.0 860.0 189.0 L 858.6 266.0 Q 860.0 280.0 846.0 280.0 L 614.0 279.8 Q 600.0 280.0 600.0 266.0 L 598.9 189.0 Q 600.0 175.0 614.0 175.0 Z" fill="#FCE9EB" stroke="#B4233A" stroke-width="8"/><text x="730" y="240" font-size="40" font-weight="700" fill="#B4233A" text-anchor="middle">17% errors!</text><text x="730" y="320" font-size="27" font-weight="400" fill="#536579" text-anchor="middle">真的只有 2%</text><text x="450" y="600" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">只出来 118 个：20 个红色，98 个灰色</text><circle cx="289.3" cy="625.3" r="5.5" fill="#B4233A"/><circle cx="313.1" cy="623.5" r="5.5" fill="#B4233A"/><circle cx="341.5" cy="625.0" r="5.5" fill="#B4233A"/><circle cx="366.8" cy="623.5" r="5.5" fill="#B4233A"/><circle cx="392.7" cy="626.4" r="5.5" fill="#B4233A"/><circle cx="417.0" cy="623.6" r="5.5" fill="#B4233A"/><circle cx="445.9" cy="625.6" r="5.5" fill="#B4233A"/><circle cx="471.1" cy="625.9" r="5.5" fill="#B4233A"/><circle cx="496.7" cy="626.6" r="5.5" fill="#B4233A"/><circle cx="525.6" cy="624.1" r="5.5" fill="#B4233A"/><circle cx="548.4" cy="624.4" r="5.5" fill="#B4233A"/><circle cx="576.9" cy="625.4" r="5.5" fill="#B4233A"/><circle cx="291.3" cy="645.7" r="5.5" fill="#B4233A"/><circle cx="313.9" cy="644.5" r="5.5" fill="#B4233A"/><circle cx="344.6" cy="645.0" r="5.5" fill="#B4233A"/><circle cx="366.6" cy="644.3" r="5.5" fill="#B4233A"/><circle cx="393.7" cy="643.0" r="5.5" fill="#B4233A"/><circle cx="419.0" cy="643.3" r="5.5" fill="#B4233A"/><circle cx="448.7" cy="644.4" r="5.5" fill="#B4233A"/><circle cx="474.4" cy="643.8" r="5.5" fill="#B4233A"/><circle cx="498.4" cy="645.4" r="5.5" fill="#8292A6"/><circle cx="523.5" cy="642.8" r="5.5" fill="#8292A6"/><circle cx="552.0" cy="645.8" r="5.5" fill="#8292A6"/><circle cx="575.5" cy="645.6" r="5.5" fill="#8292A6"/><circle cx="287.4" cy="663.7" r="5.5" fill="#8292A6"/><circle cx="318.0" cy="664.4" r="5.5" fill="#8292A6"/><circle cx="339.0" cy="664.4" r="5.5" fill="#8292A6"/><circle cx="370.0" cy="664.4" r="5.5" fill="#8292A6"/><circle cx="391.5" cy="661.9" r="5.5" fill="#8292A6"/><circle cx="423.0" cy="662.7" r="5.5" fill="#8292A6"/><circle cx="445.4" cy="661.7" r="5.5" fill="#8292A6"/><circle cx="469.2" cy="661.5" r="5.5" fill="#8292A6"/><circle cx="500.5" cy="661.8" r="5.5" fill="#8292A6"/><circle cx="523.3" cy="661.1" r="5.5" fill="#8292A6"/><circle cx="548.4" cy="664.3" r="5.5" fill="#8292A6"/><circle cx="575.3" cy="662.8" r="5.5" fill="#8292A6"/><circle cx="288.0" cy="680.9" r="5.5" fill="#8292A6"/><circle cx="318.5" cy="680.7" r="5.5" fill="#8292A6"/><circle cx="342.0" cy="683.2" r="5.5" fill="#8292A6"/><circle cx="365.0" cy="682.2" r="5.5" fill="#8292A6"/><circle cx="396.2" cy="680.1" r="5.5" fill="#8292A6"/><circle cx="417.4" cy="683.3" r="5.5" fill="#8292A6"/><circle cx="448.7" cy="681.5" r="5.5" fill="#8292A6"/><circle cx="471.8" cy="683.4" r="5.5" fill="#8292A6"/><circle cx="496.5" cy="682.1" r="5.5" fill="#8292A6"/><circle cx="524.0" cy="682.7" r="5.5" fill="#8292A6"/><circle cx="547.5" cy="680.9" r="5.5" fill="#8292A6"/><circle cx="578.2" cy="680.1" r="5.5" fill="#8292A6"/><circle cx="291.0" cy="699.2" r="5.5" fill="#8292A6"/><circle cx="315.0" cy="701.4" r="5.5" fill="#8292A6"/><circle cx="340.4" cy="700.8" r="5.5" fill="#8292A6"/><circle cx="366.0" cy="701.2" r="5.5" fill="#8292A6"/><circle cx="395.1" cy="700.2" r="5.5" fill="#8292A6"/><circle cx="419.0" cy="702.2" r="5.5" fill="#8292A6"/><circle cx="443.6" cy="699.9" r="5.5" fill="#8292A6"/><circle cx="474.6" cy="702.1" r="5.5" fill="#8292A6"/><circle cx="497.9" cy="702.2" r="5.5" fill="#8292A6"/><circle cx="521.0" cy="702.4" r="5.5" fill="#8292A6"/><circle cx="547.6" cy="700.8" r="5.5" fill="#8292A6"/><circle cx="574.8" cy="702.7" r="5.5" fill="#8292A6"/><circle cx="289.5" cy="720.6" r="5.5" fill="#8292A6"/><circle cx="316.9" cy="721.4" r="5.5" fill="#8292A6"/><circle cx="344.4" cy="721.6" r="5.5" fill="#8292A6"/><circle cx="366.1" cy="719.6" r="5.5" fill="#8292A6"/><circle cx="394.8" cy="720.9" r="5.5" fill="#8292A6"/><circle cx="422.8" cy="719.9" r="5.5" fill="#8292A6"/><circle cx="447.4" cy="718.1" r="5.5" fill="#8292A6"/><circle cx="469.5" cy="719.7" r="5.5" fill="#8292A6"/><circle cx="499.4" cy="720.3" r="5.5" fill="#8292A6"/><circle cx="527.0" cy="720.0" r="5.5" fill="#8292A6"/><circle cx="551.4" cy="721.6" r="5.5" fill="#8292A6"/><circle cx="573.3" cy="720.2" r="5.5" fill="#8292A6"/><circle cx="290.2" cy="739.8" r="5.5" fill="#8292A6"/><circle cx="314.9" cy="740.7" r="5.5" fill="#8292A6"/><circle cx="343.8" cy="740.1" r="5.5" fill="#8292A6"/><circle cx="368.0" cy="738.9" r="5.5" fill="#8292A6"/><circle cx="396.4" cy="740.8" r="5.5" fill="#8292A6"/><circle cx="417.8" cy="738.7" r="5.5" fill="#8292A6"/><circle cx="444.6" cy="737.8" r="5.5" fill="#8292A6"/><circle cx="471.9" cy="737.9" r="5.5" fill="#8292A6"/><circle cx="496.2" cy="740.6" r="5.5" fill="#8292A6"/><circle cx="526.5" cy="739.5" r="5.5" fill="#8292A6"/><circle cx="548.7" cy="738.6" r="5.5" fill="#8292A6"/><circle cx="577.1" cy="740.1" r="5.5" fill="#8292A6"/><circle cx="289.0" cy="756.8" r="5.5" fill="#8292A6"/><circle cx="316.8" cy="757.6" r="5.5" fill="#8292A6"/><circle cx="342.5" cy="759.7" r="5.5" fill="#8292A6"/><circle cx="370.6" cy="758.9" r="5.5" fill="#8292A6"/><circle cx="392.6" cy="756.9" r="5.5" fill="#8292A6"/><circle cx="420.7" cy="757.0" r="5.5" fill="#8292A6"/><circle cx="444.8" cy="758.3" r="5.5" fill="#8292A6"/><circle cx="469.6" cy="756.6" r="5.5" fill="#8292A6"/><circle cx="498.9" cy="758.7" r="5.5" fill="#8292A6"/><circle cx="521.3" cy="758.8" r="5.5" fill="#8292A6"/><circle cx="551.4" cy="756.9" r="5.5" fill="#8292A6"/><circle cx="573.5" cy="758.7" r="5.5" fill="#8292A6"/><circle cx="290.9" cy="777.2" r="5.5" fill="#8292A6"/><circle cx="316.3" cy="777.0" r="5.5" fill="#8292A6"/><circle cx="339.5" cy="775.3" r="5.5" fill="#8292A6"/><circle cx="368.4" cy="775.7" r="5.5" fill="#8292A6"/><circle cx="394.5" cy="778.9" r="5.5" fill="#8292A6"/><circle cx="418.5" cy="777.1" r="5.5" fill="#8292A6"/><circle cx="445.8" cy="778.8" r="5.5" fill="#8292A6"/><circle cx="469.2" cy="778.5" r="5.5" fill="#8292A6"/><circle cx="500.3" cy="776.1" r="5.5" fill="#8292A6"/><circle cx="523.8" cy="777.9" r="5.5" fill="#8292A6"/><circle cx="547.9" cy="776.3" r="5.5" fill="#8292A6"/><circle cx="573.4" cy="777.3" r="5.5" fill="#8292A6"/><circle cx="289.3" cy="797.6" r="5.5" fill="#8292A6"/><circle cx="315.1" cy="796.2" r="5.5" fill="#8292A6"/><circle cx="343.1" cy="796.3" r="5.5" fill="#8292A6"/><circle cx="369.7" cy="796.9" r="5.5" fill="#8292A6"/><circle cx="392.7" cy="797.5" r="5.5" fill="#8292A6"/><circle cx="417.2" cy="795.0" r="5.5" fill="#8292A6"/><circle cx="443.8" cy="795.2" r="5.5" fill="#8292A6"/><circle cx="473.5" cy="796.6" r="5.5" fill="#8292A6"/><circle cx="497.0" cy="795.1" r="5.5" fill="#8292A6"/><circle cx="521.8" cy="797.1" r="5.5" fill="#8292A6"/><text x="70" y="885" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">错误被过度抽样，比例就虚高。</text><text x="70" y="933" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">加权能修回来。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1104" role="img" aria-labelledby="title desc">
+<title id="title">漏斗：1000 进，118 出</title>
+<desc id="desc">1000 个请求进来（20 个错误），只出来 118 个（20 红、98 灰）；仪表盘喊 17% errors，真相是 2%。</desc>
+<rect width="1200" height="1104" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="632.1" cy="228.2" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="394.7" cy="260.5" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="453.5" cy="293.8" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="597.2" cy="232.4" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="394.8" cy="234.9" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="507.9" cy="255.1" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="317.3" cy="296.6" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="708.8" cy="220.1" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="491.1" cy="307.4" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="536.9" cy="294.5" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="630.9" cy="243.3" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="462.3" cy="220" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="528.3" cy="272.4" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="211.7" cy="263.8" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="176" cy="242.9" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="653.3" cy="271.7" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="503.1" cy="239.3" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="699.2" cy="266.9" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="453.7" cy="289.3" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="359.7" cy="222.2" rx="8" ry="6.9" fill="#B4233A"/>
+<ellipse cx="499.6" cy="229.1" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="166.1" cy="259.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="341.2" cy="269.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="549.6" cy="307.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="721.6" cy="275.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="419.3" cy="293.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="190.3" cy="221.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="511.7" cy="273.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="395.2" cy="305.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="550.5" cy="251.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="206.3" cy="239.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="266.4" cy="225.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="413.7" cy="273.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="250.1" cy="249.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="185.5" cy="243.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="432.7" cy="228.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="294.8" cy="220.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="232.9" cy="235.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="436.5" cy="246.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="675.2" cy="297" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="308.9" cy="218.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="460.1" cy="288" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="731.5" cy="237.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="356.7" cy="234.1" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="445.6" cy="231.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="462.1" cy="241.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="715.9" cy="252.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="342.9" cy="295.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="309.6" cy="225.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="694.4" cy="286.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="446.1" cy="279.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="553.7" cy="219.1" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="725.6" cy="258.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="594.7" cy="227.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="533.2" cy="295.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="218.8" cy="293.2" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="267.7" cy="308.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="338.7" cy="251.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="227.5" cy="238.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="411.5" cy="225.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="228.1" cy="273.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="675.5" cy="265.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="442" cy="236.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="665.5" cy="290.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="388.3" cy="258.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="431.5" cy="245.2" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="608.1" cy="262" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="208" cy="228.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="269.7" cy="238.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="426" cy="299.2" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="656" cy="307.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="562.5" cy="277.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="442.8" cy="261.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="609.5" cy="300.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="284.9" cy="306.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="482.7" cy="280.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="503.2" cy="262" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="591.5" cy="219.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="552.8" cy="232.8" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="174.1" cy="269.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="277.5" cy="258.3" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="531.3" cy="272.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="538.8" cy="252.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="241.9" cy="257.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="365.3" cy="306.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="199.2" cy="297.5" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="504.5" cy="285.1" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="245.3" cy="294.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="704.3" cy="239.2" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="731.7" cy="309.7" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="712.7" cy="273.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="299.7" cy="287.2" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="210.9" cy="303" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="450.5" cy="296.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="550.1" cy="254.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="441.3" cy="243.1" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="325.9" cy="295.4" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="324.9" cy="276.9" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="522.7" cy="244.6" rx="8" ry="6.9" fill="#8292A6"/>
+<ellipse cx="472.5" cy="232.1" rx="8" ry="6.9" fill="#8292A6"/>
+<path d="M 146.7 345 L 746.7 345 L 560 598 L 333.3 598 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
+<path d="M 333.3 598 L 333.3 644" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 560 598 L 560 644" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 333.3 644 L 560 644" fill="none" stroke="#111111" stroke-width="8"/>
+<rect x="798.5" y="201.2" width="348.1" height="120.7" fill="#FCE9EB" rx="18" stroke="#B4233A" stroke-width="8"/>
+<ellipse cx="385.7" cy="719.1" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="417.5" cy="717" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="455.3" cy="718.8" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="489.1" cy="717" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="523.6" cy="720.4" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="556" cy="717.1" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="594.5" cy="719.4" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="628.1" cy="719.8" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="662.3" cy="720.6" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="700.8" cy="717.7" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="731.2" cy="718.1" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="769.2" cy="719.2" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="388.4" cy="742.6" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="418.5" cy="741.2" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="459.5" cy="741.7" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="488.8" cy="740.9" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="524.9" cy="739.4" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="558.7" cy="739.8" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="598.3" cy="741.1" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="632.5" cy="740.4" rx="7.3" ry="6.3" fill="#B4233A"/>
+<ellipse cx="664.5" cy="742.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="698" cy="739.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="736" cy="742.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="767.3" cy="742.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="383.2" cy="763.3" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="424" cy="764.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="452" cy="764.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="493.3" cy="764.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="522" cy="761.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="564" cy="762.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="593.9" cy="761" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="625.6" cy="760.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="667.3" cy="761.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="697.7" cy="760.3" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="731.2" cy="763.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="767.1" cy="762.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="384" cy="783" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="424.7" cy="782.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="456" cy="785.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="486.7" cy="784.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="528.3" cy="782.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="556.5" cy="785.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="598.3" cy="783.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="629.1" cy="785.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="662" cy="784.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="698.7" cy="785.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="730" cy="783" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="770.9" cy="782.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="388" cy="804.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="420" cy="806.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="453.9" cy="805.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="488" cy="806.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="526.8" cy="805.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="558.7" cy="807.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="591.5" cy="804.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="632.8" cy="807.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="663.9" cy="807.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="694.7" cy="807.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="730.1" cy="805.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="766.4" cy="808.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="386" cy="828.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="422.5" cy="829.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="459.2" cy="829.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="488.1" cy="827.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="526.4" cy="829" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="563.7" cy="827.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="596.5" cy="825.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="626" cy="827.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="665.9" cy="828.3" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="702.7" cy="828" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="735.2" cy="829.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="764.4" cy="828.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="386.9" cy="850.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="419.9" cy="851.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="458.4" cy="851.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="490.7" cy="849.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="528.5" cy="851.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="557.1" cy="849.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="592.8" cy="848.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="629.2" cy="848.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="661.6" cy="851.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="702" cy="850.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="731.6" cy="849.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="769.5" cy="851.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="385.3" cy="870.3" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="422.4" cy="871.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="456.7" cy="873.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="494.1" cy="872.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="523.5" cy="870.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="560.9" cy="870.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="593.1" cy="872" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="626.1" cy="870.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="665.2" cy="872.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="695.1" cy="872.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="735.2" cy="870.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="764.7" cy="872.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="387.9" cy="893.8" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="421.7" cy="893.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="452.7" cy="891.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="491.2" cy="892.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="526" cy="895.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="558" cy="893.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="594.4" cy="895.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="625.6" cy="895.3" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="667.1" cy="892.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="698.4" cy="894.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="730.5" cy="892.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="764.5" cy="893.9" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="385.7" cy="917.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="420.1" cy="915.6" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="457.5" cy="915.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="492.9" cy="916.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="523.6" cy="917.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="556.3" cy="914.2" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="591.7" cy="914.5" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="631.3" cy="916.1" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="662.7" cy="914.4" rx="7.3" ry="6.3" fill="#8292A6"/>
+<ellipse cx="695.7" cy="916.7" rx="7.3" ry="6.3" fill="#8292A6"/>
+<path d="M 1015.5 1061.3 L 1013.9 1078.3" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<path d="M 1044.5 1061.3 L 1046.2 1078.3" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<ellipse cx="1013.9" cy="1078.3" rx="11" ry="5.1" fill="#2E2E2E"/>
+<ellipse cx="1046.2" cy="1078.3" rx="11" ry="5.1" fill="#2E2E2E"/>
+<path d="M 995.1 1015.4 Q 976.5 989.9 983.2 967.8" fill="none" stroke="#2E2E2E" stroke-width="9.3"/>
+<path d="M 1064.8 1015.4 Q 1083.5 989.9 1076.8 967.8" fill="none" stroke="#2E2E2E" stroke-width="9.3"/>
+<ellipse cx="1030" cy="1022.2" rx="40.8" ry="44.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4.2"/>
+<circle cx="1030" cy="941.5" r="35.7" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="4.2"/>
+<circle cx="1017.2" cy="937.2" r="4.7" fill="#2E2E2E"/>
+<circle cx="1042.8" cy="937.2" r="4.7" fill="#2E2E2E"/>
+<ellipse cx="1007" cy="955.1" rx="6" ry="6" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1053" cy="955.1" rx="6" ry="6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1012.1 925.3 Q 1019 920.2 1025.8 924.5" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<path d="M 1034.2 924.5 Q 1041 920.2 1047.8 925.3" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<ellipse cx="1030" cy="960.2" rx="6.8" ry="8.5" fill="#2E2E2E"/>
+<path d="M 985.8 901.5 Q 978.1 912.6 985.8 916.8 Q 993.4 912.6 985.8 901.5 Z" fill="#6FA8DC"/>
+<path d="M 1074.2 930.4 Q 1068.2 938.9 1074.2 942.3 Q 1080.2 938.9 1074.2 930.4 Z" fill="#6FA8DC"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">一千个请求走进来。</text>
+<text x="70" y="161" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">仪表盘说 17%，真相是 2%。</text>
+<text x="446.7" y="197.8" font-size="24" fill="#536579" font-weight="400" text-anchor="middle">1000 个请求进来：20 个错误，980 个成功</text>
+<text x="973.3" y="276" font-size="42" fill="#B4233A" font-weight="700" text-anchor="middle">17% errors!</text>
+<text x="973.3" y="368" font-size="27" fill="#536579" font-weight="400" text-anchor="middle">真的只有 2%</text>
+<text x="600" y="690" font-size="24" fill="#536579" font-weight="400" text-anchor="middle">只出来 118 个：20 个红色，98 个灰色</text>
+<text x="70" y="1017.7" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">错误被过度抽样，比例就虚高。</text>
+<text x="70" y="1072.9" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">加权能修回来。</text>
+</g>
+</svg>

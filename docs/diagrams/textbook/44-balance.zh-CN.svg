@@ -1,1 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">天平：20 × 1 对 98 × 10</title><desc id="desc">左盘 20 个红色错误点各 ×1，右盘 98 个灰色成功点各 ×10，天平在“20 out of 1000 = 2%”处平衡。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">二十个错误，九十八个成功。</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">每个按 1/p 加权——天平就平了。</text><path d="M450.0 240.0 L450.4 316.7 L450.3 393.3 L450.4 470.0 L448.5 546.7 L450.3 623.3 L450.0 700.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M459.2 232.0 L457.7 236.4 L454.3 239.5 L450.0 241.8 L444.3 241.8 L442.0 236.6 L440.6 232.0 L442.2 227.5 L444.3 222.1 L450.0 221.5 L455.0 223.3 L458.9 226.8 Z" fill="#111111" stroke="#111111" stroke-width="7"/><path d="M380.0 700.0 L403.3 698.6 L426.7 701.8 L450.0 699.9 L473.3 699.9 L496.7 700.5 L520.0 700.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M395.0 700.0 L391.3 702.8 L389.5 707.0 L388.6 711.8 L384.8 714.5 L382.7 718.5 L380.0 722.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M505.0 700.0 L506.8 704.1 L511.1 706.6 L511.8 711.5 L515.6 714.3 L517.8 718.1 L520.0 722.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M220.0 300.0 L296.7 301.6 L373.3 298.5 L450.0 299.7 L526.7 298.9 L603.3 298.1 L680.0 300.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M461.7 300.0 L459.6 305.5 L456.2 310.7 L450.0 311.9 L444.4 309.7 L440.6 305.4 L436.8 300.0 L440.5 294.5 L443.7 289.2 L450.0 289.3 L455.5 290.5 L461.2 293.5 Z" fill="#111111" stroke="#111111" stroke-width="7"/><path d="M220.0 300.0 L209.1 314.6 L194.9 326.4 L184.0 341.0 L171.1 353.8 L160.1 368.4 L148.0 382.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M220.0 300.0 L230.9 314.6 L244.2 327.2 L256.7 340.4 L269.0 353.7 L280.6 367.8 L292.0 382.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 148 380 Q 220 540 292 380" fill="none" stroke="#111111" stroke-width="8"/><path d="M680.0 300.0 L663.0 313.3 L647.5 328.3 L630.9 342.1 L613.4 354.8 L596.9 368.7 L580.0 382.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M680.0 300.0 L695.8 314.7 L712.9 327.9 L730.9 339.8 L746.5 354.8 L763.2 368.5 L780.0 382.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 580 380 Q 680 540 780 380" fill="none" stroke="#111111" stroke-width="8"/><circle cx="174.1" cy="385.3345942166634" r="6.5" fill="#B4233A"/><circle cx="191.3" cy="387.0059825628996" r="6.5" fill="#B4233A"/><circle cx="205.2" cy="385.2543732516933" r="6.5" fill="#B4233A"/><circle cx="220.3" cy="385.450923941331" r="6.5" fill="#B4233A"/><circle cx="233.8" cy="385.6633748267777" r="6.5" fill="#B4233A"/><circle cx="250.5" cy="386.461148733506" r="6.5" fill="#B4233A"/><circle cx="263.7" cy="386.4281249444466" r="6.5" fill="#B4233A"/><circle cx="181.4" cy="396.51856972649693" r="6.5" fill="#B4233A"/><circle cx="196.3" cy="397.49422138999216" r="6.5" fill="#B4233A"/><circle cx="212.0" cy="396.8830904259812" r="6.5" fill="#B4233A"/><circle cx="226.8" cy="397.7041524727829" r="6.5" fill="#B4233A"/><circle cx="241.6" cy="398.63534093182534" r="6.5" fill="#B4233A"/><circle cx="257.7" cy="399.4496879992075" r="6.5" fill="#B4233A"/><circle cx="196.3" cy="409.6620830001775" r="6.5" fill="#B4233A"/><circle cx="211.4" cy="411.1704152559396" r="6.5" fill="#B4233A"/><circle cx="228.5" cy="409.8774340604432" r="6.5" fill="#B4233A"/><circle cx="243.8" cy="409.6287165309768" r="6.5" fill="#B4233A"/><circle cx="204.9" cy="420.7545280107297" r="6.5" fill="#B4233A"/><circle cx="218.6" cy="422.94031116808765" r="6.5" fill="#B4233A"/><circle cx="235.0" cy="422.0450322413817" r="6.5" fill="#B4233A"/><text x="220" y="500" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">每个 ×1</text><text x="220" y="536" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">20 个错误</text><circle cx="619.0" cy="385.5" r="4.5" fill="#8292A6"/><circle cx="627.0" cy="386.9" r="4.5" fill="#8292A6"/><circle cx="636.4" cy="385.3" r="4.5" fill="#8292A6"/><circle cx="647.6" cy="385.9" r="4.5" fill="#8292A6"/><circle cx="656.3" cy="385.5" r="4.5" fill="#8292A6"/><circle cx="666.7" cy="386.9" r="4.5" fill="#8292A6"/><circle cx="676.3" cy="385.2" r="4.5" fill="#8292A6"/><circle cx="684.4" cy="386.6" r="4.5" fill="#8292A6"/><circle cx="693.8" cy="385.9" r="4.5" fill="#8292A6"/><circle cx="703.3" cy="385.6" r="4.5" fill="#8292A6"/><circle cx="713.4" cy="387.0" r="4.5" fill="#8292A6"/><circle cx="722.2" cy="386.1" r="4.5" fill="#8292A6"/><circle cx="731.8" cy="386.7" r="4.5" fill="#8292A6"/><circle cx="742.0" cy="386.8" r="4.5" fill="#8292A6"/><circle cx="618.7" cy="395.9" r="4.5" fill="#8292A6"/><circle cx="626.8" cy="396.2" r="4.5" fill="#8292A6"/><circle cx="638.4" cy="395.4" r="4.5" fill="#8292A6"/><circle cx="646.8" cy="395.0" r="4.5" fill="#8292A6"/><circle cx="657.1" cy="395.8" r="4.5" fill="#8292A6"/><circle cx="666.7" cy="395.1" r="4.5" fill="#8292A6"/><circle cx="674.6" cy="396.8" r="4.5" fill="#8292A6"/><circle cx="685.3" cy="396.2" r="4.5" fill="#8292A6"/><circle cx="693.1" cy="396.1" r="4.5" fill="#8292A6"/><circle cx="703.6" cy="395.1" r="4.5" fill="#8292A6"/><circle cx="713.2" cy="395.4" r="4.5" fill="#8292A6"/><circle cx="721.7" cy="396.6" r="4.5" fill="#8292A6"/><circle cx="731.6" cy="395.4" r="4.5" fill="#8292A6"/><circle cx="742.0" cy="396.4" r="4.5" fill="#8292A6"/><circle cx="617.8" cy="406.9" r="4.5" fill="#8292A6"/><circle cx="626.6" cy="405.3" r="4.5" fill="#8292A6"/><circle cx="636.1" cy="405.2" r="4.5" fill="#8292A6"/><circle cx="647.3" cy="406.2" r="4.5" fill="#8292A6"/><circle cx="656.1" cy="406.6" r="4.5" fill="#8292A6"/><circle cx="665.1" cy="405.1" r="4.5" fill="#8292A6"/><circle cx="675.6" cy="406.9" r="4.5" fill="#8292A6"/><circle cx="684.9" cy="406.5" r="4.5" fill="#8292A6"/><circle cx="693.9" cy="405.5" r="4.5" fill="#8292A6"/><circle cx="704.3" cy="405.1" r="4.5" fill="#8292A6"/><circle cx="713.1" cy="405.5" r="4.5" fill="#8292A6"/><circle cx="723.1" cy="406.0" r="4.5" fill="#8292A6"/><circle cx="733.4" cy="406.3" r="4.5" fill="#8292A6"/><circle cx="742.0" cy="405.1" r="4.5" fill="#8292A6"/><circle cx="623.9" cy="416.8" r="4.5" fill="#8292A6"/><circle cx="632.5" cy="416.2" r="4.5" fill="#8292A6"/><circle cx="642.3" cy="415.2" r="4.5" fill="#8292A6"/><circle cx="650.5" cy="415.4" r="4.5" fill="#8292A6"/><circle cx="661.8" cy="415.6" r="4.5" fill="#8292A6"/><circle cx="670.0" cy="416.9" r="4.5" fill="#8292A6"/><circle cx="680.7" cy="416.4" r="4.5" fill="#8292A6"/><circle cx="689.1" cy="416.9" r="4.5" fill="#8292A6"/><circle cx="699.9" cy="415.9" r="4.5" fill="#8292A6"/><circle cx="708.0" cy="415.9" r="4.5" fill="#8292A6"/><circle cx="718.7" cy="415.4" r="4.5" fill="#8292A6"/><circle cx="727.0" cy="416.4" r="4.5" fill="#8292A6"/><circle cx="736.9" cy="415.7" r="4.5" fill="#8292A6"/><circle cx="626.6" cy="425.5" r="4.5" fill="#8292A6"/><circle cx="638.1" cy="425.5" r="4.5" fill="#8292A6"/><circle cx="647.2" cy="425.4" r="4.5" fill="#8292A6"/><circle cx="656.2" cy="425.8" r="4.5" fill="#8292A6"/><circle cx="666.0" cy="425.4" r="4.5" fill="#8292A6"/><circle cx="676.3" cy="426.4" r="4.5" fill="#8292A6"/><circle cx="685.8" cy="426.1" r="4.5" fill="#8292A6"/><circle cx="693.3" cy="426.8" r="4.5" fill="#8292A6"/><circle cx="703.4" cy="426.8" r="4.5" fill="#8292A6"/><circle cx="714.0" cy="425.8" r="4.5" fill="#8292A6"/><circle cx="722.2" cy="425.2" r="4.5" fill="#8292A6"/><circle cx="732.1" cy="426.5" r="4.5" fill="#8292A6"/><circle cx="633.2" cy="435.9" r="4.5" fill="#8292A6"/><circle cx="640.8" cy="435.0" r="4.5" fill="#8292A6"/><circle cx="650.5" cy="436.1" r="4.5" fill="#8292A6"/><circle cx="660.6" cy="436.4" r="4.5" fill="#8292A6"/><circle cx="670.4" cy="435.7" r="4.5" fill="#8292A6"/><circle cx="681.1" cy="435.9" r="4.5" fill="#8292A6"/><circle cx="689.3" cy="435.5" r="4.5" fill="#8292A6"/><circle cx="698.8" cy="435.4" r="4.5" fill="#8292A6"/><circle cx="709.2" cy="435.3" r="4.5" fill="#8292A6"/><circle cx="718.3" cy="436.2" r="4.5" fill="#8292A6"/><circle cx="728.7" cy="436.0" r="4.5" fill="#8292A6"/><circle cx="637.5" cy="445.2" r="4.5" fill="#8292A6"/><circle cx="647.3" cy="445.5" r="4.5" fill="#8292A6"/><circle cx="655.9" cy="445.7" r="4.5" fill="#8292A6"/><circle cx="666.9" cy="445.0" r="4.5" fill="#8292A6"/><circle cx="674.2" cy="445.3" r="4.5" fill="#8292A6"/><circle cx="685.8" cy="446.0" r="4.5" fill="#8292A6"/><circle cx="694.7" cy="445.5" r="4.5" fill="#8292A6"/><circle cx="702.6" cy="445.6" r="4.5" fill="#8292A6"/><circle cx="714.4" cy="446.2" r="4.5" fill="#8292A6"/><circle cx="723.7" cy="446.8" r="4.5" fill="#8292A6"/><circle cx="655.9" cy="454.2" r="4.5" fill="#8292A6"/><circle cx="666.2" cy="453.7" r="4.5" fill="#8292A6"/><circle cx="674.8" cy="453.1" r="4.5" fill="#8292A6"/><circle cx="685.8" cy="454.3" r="4.5" fill="#8292A6"/><circle cx="694.9" cy="454.9" r="4.5" fill="#8292A6"/><circle cx="703.5" cy="453.7" r="4.5" fill="#8292A6"/><circle cx="666.1" cy="459.5" r="4.5" fill="#8292A6"/><circle cx="676.2" cy="459.8" r="4.5" fill="#8292A6"/><circle cx="685.3" cy="460.6" r="4.5" fill="#8292A6"/><circle cx="693.9" cy="459.4" r="4.5" fill="#8292A6"/><text x="680" y="500" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">每个 ×10</text><text x="680" y="536" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">98 个成功</text><path d="M300.0 725.0 L300.5 733.3 L301.1 741.7 L300.2 750.0 L301.4 758.3 L301.3 766.7 L300.0 775.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M 300 725 L 335 737 L 300 749 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="5" stroke-linejoin="round"/><text x="490" y="768" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">20 out of 1000 = 2%</text><text x="70" y="860" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">每个被抽到的单位，</text><text x="70" y="908" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">代表总体里的 1/p 个单位。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1104" role="img" aria-labelledby="title desc">
+<title id="title">天平：20 × 1 对 98 × 10</title>
+<desc id="desc">左盘 20 个红色错误点各 ×1，右盘 98 个灰色成功点各 ×10，天平在“20 out of 1000 = 2%”处平衡。</desc>
+<rect width="1200" height="1104" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 600 276 L 600 805" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 612.3 266.8 L 610.3 271.9 L 605.7 275.4 L 600 278.1 L 592.4 278.1 L 589.3 272.1 L 587.5 266.8 L 589.6 261.6 L 592.4 255.4 L 600 254.7 L 606.7 256.8 L 611.9 260.8 Z" fill="#111111" stroke="#111111" stroke-width="7"/>
+<path d="M 506.7 805 L 693.3 805" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 526.7 805 L 506.7 830.3" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 673.3 805 L 693.3 830.3" fill="none" stroke="#111111" stroke-width="7"/>
+<path d="M 293.3 345 L 906.7 345" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 615.6 345 L 612.8 351.3 L 608.3 357.3 L 600 358.7 L 592.5 356.2 L 587.5 351.2 L 582.4 345 L 587.3 338.7 L 591.6 332.6 L 600 332.7 L 607.3 334.1 L 614.9 337.5 Z" fill="#111111" stroke="#111111" stroke-width="7"/>
+<path d="M 293.3 345 L 197.3 439.3" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 293.3 345 L 389.3 439.3" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 197.3 437 Q 293.3 621 389.3 437" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 906.7 345 L 773.3 439.3" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 906.7 345 L 1040 439.3" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 773.3 437 Q 906.7 621 1040 437" fill="none" stroke="#111111" stroke-width="8"/>
+<ellipse cx="232.1" cy="443.1" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="255.1" cy="445.1" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="273.6" cy="443" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="293.7" cy="443.3" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="311.7" cy="443.5" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="334" cy="444.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="351.6" cy="444.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="241.9" cy="456" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="261.7" cy="457.1" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="282.7" cy="456.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="302.4" cy="457.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="322.1" cy="458.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="343.6" cy="459.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="261.7" cy="471.1" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="281.9" cy="472.8" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="304.7" cy="471.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="325.1" cy="471.1" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="273.2" cy="483.9" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="291.5" cy="486.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="313.3" cy="485.4" rx="8.7" ry="7.5" fill="#B4233A"/>
+<ellipse cx="825.3" cy="443.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="836" cy="444.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="848.5" cy="443.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="863.5" cy="443.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="875.1" cy="443.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="888.9" cy="444.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="901.7" cy="443" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="912.5" cy="444.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="925.1" cy="443.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="937.7" cy="443.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="951.2" cy="445" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="962.9" cy="444" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="975.7" cy="444.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="989.3" cy="444.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="824.9" cy="455.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="835.7" cy="455.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="851.2" cy="454.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="862.4" cy="454.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="876.1" cy="455.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="888.9" cy="454.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="899.5" cy="456.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="913.7" cy="455.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="924.1" cy="455.5" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="938.1" cy="454.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="950.9" cy="454.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="962.3" cy="456.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="975.5" cy="454.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="989.3" cy="455.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="823.7" cy="467.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="835.5" cy="466.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="848.1" cy="466" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="863.1" cy="467.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="874.8" cy="467.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="886.8" cy="465.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="900.8" cy="467.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="913.2" cy="467.5" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="925.2" cy="466.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="939.1" cy="465.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="950.8" cy="466.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="964.1" cy="466.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="977.9" cy="467.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="989.3" cy="465.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="831.9" cy="479.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="843.3" cy="478.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="856.4" cy="477.5" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="867.3" cy="477.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="882.4" cy="477.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="893.3" cy="479.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="907.6" cy="478.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="918.8" cy="479.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="933.2" cy="478.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="944" cy="478.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="958.3" cy="477.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="969.3" cy="478.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="982.5" cy="478.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="835.5" cy="489.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="850.8" cy="489.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="862.9" cy="489.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="874.9" cy="489.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="888" cy="489.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="901.7" cy="490.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="914.4" cy="490" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="924.4" cy="490.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="937.9" cy="490.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="952" cy="489.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="962.9" cy="489" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="976.1" cy="490.5" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="844.3" cy="501.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="854.4" cy="500.2" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="867.3" cy="501.5" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="880.8" cy="501.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="893.9" cy="501.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="908.1" cy="501.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="919.1" cy="500.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="931.7" cy="500.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="945.6" cy="500.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="957.7" cy="501.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="971.6" cy="501.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="850" cy="512" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="863.1" cy="512.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="874.5" cy="512.6" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="889.2" cy="511.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="898.9" cy="512.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="914.4" cy="512.9" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="926.3" cy="512.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="936.8" cy="512.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="952.5" cy="513.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="964.9" cy="513.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="874.5" cy="522.3" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="888.3" cy="521.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="899.7" cy="521.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="914.4" cy="522.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="926.5" cy="523.1" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="938" cy="521.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="888.1" cy="528.4" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="901.6" cy="528.8" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="913.7" cy="529.7" rx="6" ry="5.2" fill="#8292A6"/>
+<ellipse cx="925.2" cy="528.3" rx="6" ry="5.2" fill="#8292A6"/>
+<path d="M 400 833.7 L 400 891.2" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 400 833.7 L 446.7 847.5 L 400 861.3 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<path d="M 1006.4 1062.4 L 1004.8 1078.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<path d="M 1033.6 1062.4 L 1035.2 1078.4" fill="none" stroke="#2E2E2E" stroke-width="9.6"/>
+<ellipse cx="1004.8" cy="1078.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1035.2" cy="1078.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 987.2 1019.2 Q 967.2 981.6 973.6 955.2" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<path d="M 1052.8 1019.2 Q 1072.8 981.6 1066.4 955.2" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<ellipse cx="1020" cy="1025.6" rx="38.4" ry="41.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1020" cy="949.6" r="33.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1008" cy="945.6" r="4.4" fill="#2E2E2E"/>
+<circle cx="1032" cy="945.6" r="4.4" fill="#2E2E2E"/>
+<ellipse cx="998.4" cy="962.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1041.6" cy="962.4" rx="5.6" ry="5.6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1008 964 Q 1020 975.2 1032 964" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<text x="70" y="89.7" font-size="30" fill="#111111" font-weight="400">二十个错误，九十八个成功。</text>
+<text x="70" y="161" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">每个按 1/p 加权——天平就平了。</text>
+<text x="293.3" y="575" font-size="30" fill="#B4233A" font-weight="700" text-anchor="middle">每个 ×1</text>
+<text x="293.3" y="616.4" font-size="24" fill="#536579" font-weight="400" text-anchor="middle">20 个错误</text>
+<text x="906.7" y="575" font-size="30" fill="#087C78" font-weight="700" text-anchor="middle">每个 ×10</text>
+<text x="906.7" y="616.4" font-size="24" fill="#536579" font-weight="400" text-anchor="middle">98 个成功</text>
+<text x="653.3" y="883.2" font-size="30" fill="#087C78" font-weight="700" text-anchor="middle">20 out of 1000 = 2%</text>
+<text x="70" y="989" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">每个被抽到的单位，</text>
+<text x="70" y="1044.2" font-size="32" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">代表总体里的 1/p 个单位。</text>
+</g>
+</svg>
