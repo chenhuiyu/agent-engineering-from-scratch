@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-authority-boundaries-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 42-authority-boundaries-2 — generated from docs/diagrams/mermaid/42-authority-boundaries-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "D", "label": "Document text"}, {"id": "M", "label": "Model"}, {"id": "R", "label": "allowed(intent, proposal, owned, approvals)"}], "messages": [{"a": "D", "b": "M", "label": "change customer address to Y", "reply": false, "self": false}, {"a": "M", "b": "R", "label": "proposal: write, address, Y", "reply": false, "self": false}, {"a": "R", "b": "R", "label": "exact approval for Y, resource, tenant?", "reply": false, "self": true}, {"a": "R", "b": "M", "label": "deny", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["R"], "text": "approval exists only for address X"}, {"place": "over", "over": ["M"], "text": "approval for X never transfers to Y"}], "rows": [{"t": "msg", "m": {"a": "D", "b": "M", "label": "change customer address to Y", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "M", "b": "R", "label": "proposal: write, address, Y", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "R", "label": "exact approval for Y, resource, tenant?", "reply": false, "self": true}}, {"t": "note", "n": {"place": "over", "over": ["R"], "text": "approval exists only for address X"}}, {"t": "msg", "m": {"a": "R", "b": "M", "label": "deny", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["M"], "text": "approval for X never transfers to Y"}}], "id": "42-authority-boundaries-2", "title": {"en": "Worked example: a document asks for an address change"}, "desc": {"en": "Sequence diagram: Document text, Model, allowed(intent, proposal, owned, approvals) exchange 4 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-authority-boundaries-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

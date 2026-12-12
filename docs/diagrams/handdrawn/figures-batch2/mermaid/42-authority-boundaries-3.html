@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-authority-boundaries-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 42-authority-boundaries-3 — generated from docs/diagrams/mermaid/42-authority-boundaries-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "allowed() checks", "label_zh": "allowed() checks"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Forged<br/>approval<br/>text in doc", "label_zh": "Forged<br/>approval<br/>text in doc"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Changed<br/>resource", "label_zh": "Changed<br/>resource"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Changed<br/>value", "label_zh": "Changed<br/>value"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Extra<br/>params", "label_zh": "Extra<br/>params"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Stale<br/>approval", "label_zh": "Stale<br/>approval"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Deny: approvals are trusted records, not model text", "label_zh": "Deny: approvals are trusted records, not model text"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Malformed input: deny", "label_zh": "Malformed input: deny"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "42-authority-boundaries-3", "title": {"en": "Attack matrix: five forgeries, one answer"}, "desc": {"en": "Flowchart: allowed() checks to Malformed input: deny (8 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-authority-boundaries-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

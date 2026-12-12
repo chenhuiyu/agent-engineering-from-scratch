@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>42-authority-boundaries-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 42-authority-boundaries-1 — generated from docs/diagrams/mermaid/42-authority-boundaries-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Model proposal: data, not authorization", "label_zh": "Model proposal: data, not authorization"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Runtime reference monitor", "label_zh": "Runtime reference monitor"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Trusted identity, tenant, intent, approval", "label_zh": "Trusted identity, tenant, intent, approval"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Closed set of typed actions", "label_zh": "Closed set of typed actions"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Exact resource + value check", "label_zh": "Exact resource + value check"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Allow or deny", "label_zh": "Allow or deny"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Prompt instructions alone", "label_zh": "Prompt instructions alone"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Cannot enforce authority", "label_zh": "Cannot enforce authority"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "42-authority-boundaries-1", "title": {"en": "The runtime as reference monitor"}, "desc": {"en": "Flowchart: Model proposal: data, not authorization to Allow or deny (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('42-authority-boundaries-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
