@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-workflows-planning-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 07-workflows-planning-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "07-workflows-planning-3", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Chaining", "label_zh": "01  串行链", "shape": "rect", "role": "t", "sub": null}, {"id": "B", "label_en": "02  A then B then C", "label_zh": "02  A 后 B 后 C", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  Routing", "label_zh": "03  条件路由", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Select one branch", "label_zh": "04  选择一个分支", "shape": "rect", "role": "s", "sub": null}, {"id": "E", "label_en": "05  Parallel fan-out", "label_zh": "05  并行分发", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Independent tasks together", "label_zh": "06  独立任务并行", "shape": "rect", "role": "s", "sub": null}, {"id": "G", "label_en": "07  Evaluator and reviser", "label_zh": "07  评价与修订", "shape": "rect", "role": "m", "sub": null}, {"id": "H", "label_en": "08  Draft, critique, revise", "label_zh": "08  草稿、批评、修订", "shape": "rect", "role": "s", "sub": null}, {"id": "I", "label_en": "09  Orchestrator and workers", "label_zh": "09  规划器与执行器", "shape": "rect", "role": "m", "sub": null}, {"id": "J", "label_en": "10  Split work, run subtasks", "label_zh": "10  拆任务、执行子任务", "shape": "rect", "role": "s", "sub": null}], "edges": [{"a": "I", "b": "J", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Five workflow patterns — diagram", "zh-CN": "五种工作流模式 — 图表"}, "desc": {"en": "Redesigned diagram: Chaining → A then B then C → Routing → Select one branch → Parallel fan-out → Independent tasks together → Evaluator and reviser → Draft, critique, revise → Orchestrator and workers → Split work, run subtasks.", "zh-CN": "重绘示意图：串行链 → A 后 B 后 C → 条件路由 → 选择一个分支 → 并行分发 → 独立任务并行 → 评价与修订 → 草稿、批评、修订 → 规划器与执行器 → 拆任务、执行子任务。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-workflows-planning-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

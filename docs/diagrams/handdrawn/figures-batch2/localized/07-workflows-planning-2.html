@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-workflows-planning-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 07-workflows-planning-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "07-workflows-planning-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Plan dependencies", "label_zh": "01  计划依赖", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  All dependencies exist?", "label_zh": "02  依赖均存在？", "shape": "rect", "role": "b", "sub": null}, {"id": "D", "label_en": "04  Ready set", "label_zh": "04  就绪集合", "shape": "rect", "role": "s", "sub": null}, {"id": "C", "label_en": "03  ValueError", "label_zh": "03  ValueError 异常", "shape": "rect", "role": "r", "sub": null}, {"id": "E", "label_en": "05  Pick smallest task ID", "label_zh": "05  选最小任务 ID", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Emit and remove edges", "label_zh": "06  输出任务并删边", "shape": "rect", "role": "t", "sub": null}, {"id": "G", "label_en": "07  Any tasks left?", "label_zh": "07  仍有任务？", "shape": "rect", "role": "b", "sub": null}, {"id": "H", "label_en": "08  Order complete", "label_zh": "08  排序完成", "shape": "rect", "role": "g", "sub": null}, {"id": "I", "label_en": "09  Cycle detected", "label_zh": "09  检测到环", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "nonempty", "label_zh": "非空", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "I", "label_en": "empty with tasks", "label_zh": "有任务却无就绪", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "D", "label_en": "yes", "label_zh": "是", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "no", "label_zh": "否", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Kahn-style topological order — diagram", "zh-CN": "Kahn 式拓扑排序 — 图表"}, "desc": {"en": "Redesigned diagram: Plan dependencies → All dependencies exist? → ValueError → Ready set → Pick smallest task ID → Emit and remove edges → Any tasks left? → Order complete → Cycle detected.", "zh-CN": "重绘示意图：计划依赖 → 依赖均存在？ → ValueError 异常 → 就绪集合 → 选最小任务 ID → 输出任务并删边 → 仍有任务？ → 排序完成 → 检测到环。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-workflows-planning-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

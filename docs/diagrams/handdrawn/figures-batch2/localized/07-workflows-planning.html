@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>07-workflows-planning — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 07-workflows-planning — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "07-workflows-planning", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Plan graph", "label_zh": "01  任务图", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Validate dependencies", "label_zh": "02  验证依赖", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Reject cycle", "label_zh": "03  拒绝环", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Fetch order", "label_zh": "04  读取订单", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Fetch profile", "label_zh": "05  读取用户资料", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Check policy", "label_zh": "06  检查政策", "shape": "rect", "role": "b", "sub": null}, {"id": "G", "label_en": "07  Decide refund", "label_zh": "07  决定退款方案", "shape": "rect", "role": "m", "sub": null}, {"id": "H", "label_en": "08  Notify customer", "label_zh": "08  通知顾客", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "cycle", "label_zh": "有环", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "valid", "label_zh": "合法", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "E", "label_en": "valid", "label_zh": "合法", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Workflows, routing and planning — diagram", "zh-CN": "Workflow、规划与 DAG — 图表"}, "desc": {"en": "Redesigned diagram: Plan graph → Validate dependencies → Reject cycle → Fetch order → Fetch profile → Check policy → Decide refund → Notify customer.", "zh-CN": "重绘示意图：任务图 → 验证依赖 → 拒绝环 → 读取订单 → 读取用户资料 → 检查政策 → 决定退款方案 → 通知顾客。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('07-workflows-planning');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
