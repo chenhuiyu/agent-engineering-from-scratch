@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-sql-transactions-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 39-sql-transactions-1 — generated from docs/diagrams/mermaid/39-sql-transactions-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "debit(db, op, amount)", "label_zh": "debit(db, op, amount)"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "BEGIN IMMEDIATE", "label_zh": "BEGIN IMMEDIATE"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Read balance", "label_zh": "Read balance"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Balance >= amount?", "label_zh": "Balance >= amount?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "ROLLBACK, return False", "label_zh": "ROLLBACK, return False"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Conditional UPDATE, record op id", "label_zh": "Conditional UPDATE, record op id"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "COMMIT, return True", "label_zh": "COMMIT, return True"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "No partial state", "label_zh": "No partial state"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "39-sql-transactions-1", "title": {"en": "debit() in one transaction: commit or rollback"}, "desc": {"en": "Flowchart: debit(db, op, amount) to No partial state (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-sql-transactions-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

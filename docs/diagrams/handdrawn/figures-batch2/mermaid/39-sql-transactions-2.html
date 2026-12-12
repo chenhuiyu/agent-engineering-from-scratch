@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-sql-transactions-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 39-sql-transactions-2 — generated from docs/diagrams/mermaid/39-sql-transactions-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Balance 10", "label_zh": "Balance 10"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "debit(a, 7): success, balance 3", "label_zh": "debit(a, 7): success, balance 3"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Replay debit(a, 7): previous success", "label_zh": "Replay debit(a, 7): previous success"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "debit(a, 8): conflict, reject", "label_zh": "debit(a, 8): conflict, reject"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "debit(b, 4): insufficient, False", "label_zh": "debit(b, 4): insufficient, False"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "b is NOT recorded", "label_zh": "b is NOT recorded"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "One transaction: all or nothing", "label_zh": "One transaction: all or nothing"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "39-sql-transactions-2", "title": {"en": "Worked example: replay, conflict, insufficient balance"}, "desc": {"en": "Flowchart: Balance 10 to One transaction: all or nothing (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-sql-transactions-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

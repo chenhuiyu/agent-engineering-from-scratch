@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>39-sql-transactions-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 39-sql-transactions-3 — generated from docs/diagrams/mermaid/39-sql-transactions-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "C", "label": "Connection"}, {"id": "DB", "label": "SQLite"}], "messages": [{"a": "C", "b": "DB", "label": "BEGIN IMMEDIATE", "reply": false, "self": false}, {"a": "C", "b": "DB", "label": "UPDATE balance, record op", "reply": false, "self": false}, {"a": "C", "b": "DB", "label": "reconnect, ROLLBACK", "reply": false, "self": false}, {"a": "DB", "b": "C", "label": "no partial debit", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["C"], "text": "crash before COMMIT"}, {"place": "over", "over": ["DB"], "text": "atomicity holds, isolation needs strategy"}], "rows": [{"t": "msg", "m": {"a": "C", "b": "DB", "label": "BEGIN IMMEDIATE", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "C", "b": "DB", "label": "UPDATE balance, record op", "reply": false, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["C"], "text": "crash before COMMIT"}}, {"t": "msg", "m": {"a": "C", "b": "DB", "label": "reconnect, ROLLBACK", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "DB", "b": "C", "label": "no partial debit", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["DB"], "text": "atomicity holds, isolation needs strategy"}}], "id": "39-sql-transactions-3", "title": {"en": "Crash after UPDATE: rollback proves atomicity"}, "desc": {"en": "Sequence diagram: Connection, SQLite exchange 4 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('39-sql-transactions-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
