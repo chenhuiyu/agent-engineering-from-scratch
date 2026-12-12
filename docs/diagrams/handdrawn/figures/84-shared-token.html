@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>84-shared-token — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 84-shared-token: D takes the shared y from E, and E's price per unit halves.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('84-shared-token:' + locale);
+  const b = [];
+  const W = 900, H = 940;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+
+  function hand(cx, cy, s) {
+    const parts = [];
+    parts.push(D.path(D.wrect(R, cx - s * 0.5, cy - s * 0.15, s, s * 0.65, 14, 2), { stroke: D.INK, sw: 8 }));
+    for (let i = 0; i < 4; i++) {
+      const fx = cx - s * 0.38 + i * s * 0.25;
+      parts.push(D.path(D.wcircle(R, fx, cy - s * 0.22, s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    parts.push(D.path(D.wline(R, cx + s * 0.5, cy + s * 0.12, cx + s * 0.72, cy - s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    return parts.join('');
+  }
+
+  b.push(D.T(70, 82, zh ? '同一篇文档，价值减半。' : 'Same document, half the value.', 34, { weight: 700, fatten: true }));
+
+  // Three buckets D, E, F.
+  const buckets = [
+    { x: 90, label: 'D', tokens: ['x', 'y'] },
+    { x: 350, label: 'E', tokens: ['y', 'z'] },
+    { x: 610, label: 'F', tokens: ['x', 'z'] },
+  ];
+  for (const bk of buckets) {
+    b.push(D.path(D.wrect(R, bk.x, 300, 200, 180, 14, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(D.T(bk.x + 100, 352, bk.label, 36, { weight: 700, anchor: 'middle' }));
+    const ty = 420;
+    bk.tokens.forEach((tk, i) => {
+      const tx = bk.x + 62 + i * 76;
+      b.push(D.path(D.wcircle(R, tx, ty, 30, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 7 }));
+      b.push(D.T(tx, ty + 10, tk, 28, { weight: 700, anchor: 'middle', fill: AMBER }));
+    });
+  }
+  // The shared y sits between D and E.
+  b.push(D.T(330, 278, zh ? '共享的 y' : 'shared y', 24, { anchor: 'middle', fill: AMBER }));
+
+  // Hand lifts y out of E and drops it into D.
+  b.push(hand(450, 180, 100));
+  b.push(D.arrow(R, 420, 300, 240, 330, { color: AMBER, sw: 8, head: 26 }));
+
+  // Price tags under each bucket.
+  b.push(D.T(190, 540, zh ? '每单位 1.0' : '1.0 per unit', 26, { anchor: 'middle' }));
+  b.push(D.T(710, 540, zh ? '每单位 0.667' : '0.667 per unit', 26, { anchor: 'middle' }));
+  // E's tag flips from 1.0 to 0.5.
+  b.push(D.path(D.wrect(R, 350, 560, 200, 110, 14, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(450, 606, '1.0', 30, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  b.push(D.path(D.wline(R, 400, 596, 500, 596, 1.5), { stroke: '#B4233A', sw: 6 }));
+  b.push(D.T(450, 650, '0.5', 34, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(450, 706, zh ? 'E 的价格牌翻了个面' : "E's price tag flips", 24, { anchor: 'middle', fill: D.MUTED }));
+
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 50, 770, 800, 110, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  b.push(D.T(80, 824, zh ? '同一篇文档，价值减半。' : 'Same document, half the value.', 32, { weight: 700, fatten: true }));
+  b.push(D.T(80, 866, zh ? '不是文档变了，是它共享的事实被别人先拿走了。' : 'The document did not change — its shared fact was taken first.', 26, { fill: D.MUTED }));
+
+  const title = zh ? '同一篇文档，价值减半' : 'Same document, half the value';
+  const desc = zh
+    ? '三张文档卡片 D、E、F 像三个桶，各装着事实标记；D 与 E 共享一个标着 y 的标记。一只手把 y 从 E 的桶里拿出来放进 D 的桶，E 的价格牌从每单位 1.0 翻成 0.5。'
+    : 'Three document cards D, E and F are buckets holding fact tokens; D and E share one token labelled y. A hand lifts y out of E’s bucket and drops it into D’s, and E’s price tag flips from 1.0 per unit to 0.5 per unit.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>84-lunchbox — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 84-lunchbox: cards a and b cover x, y, z; card c adds nothing.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('84-lunchbox:' + locale);
+  const b = [];
+  const W = 900, H = 850;
+  const zh = locale === 'zh-CN';
+  const TEAL = '#087C78', TEAL_FILL = '#DDF5F1';
+
+  function hand(cx, cy, s) {
+    const parts = [];
+    parts.push(D.path(D.wrect(R, cx - s * 0.5, cy - s * 0.15, s, s * 0.65, 14, 2), { stroke: D.INK, sw: 8 }));
+    for (let i = 0; i < 4; i++) {
+      const fx = cx - s * 0.38 + i * s * 0.25;
+      parts.push(D.path(D.wcircle(R, fx, cy - s * 0.22, s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    parts.push(D.path(D.wline(R, cx + s * 0.5, cy + s * 0.12, cx + s * 0.72, cy - s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    return parts.join('');
+  }
+
+  b.push(D.T(70, 82, zh ? '打包午餐盒：a 和 b 就够了。' : 'Packing the lunchbox: a and b are enough.', 34, { weight: 700, fatten: true }));
+
+  // Document cards on top.
+  b.push(D.path(D.wrect(R, 90, 150, 200, 120, 14, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+  b.push(D.T(190, 222, 'a', 44, { weight: 700, anchor: 'middle', fill: TEAL }));
+  b.push(D.path(D.wrect(R, 360, 150, 200, 120, 14, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+  b.push(D.T(460, 222, 'b', 44, { weight: 700, anchor: 'middle', fill: TEAL }));
+  // Card c sits aside, lower right, with its tag.
+  b.push(D.path(D.wrect(R, 660, 400, 180, 110, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(750, 468, 'c', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(750, 580, zh ? '0 个新事实' : '0 new facts', 28, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+
+  // Strings from cards to the tokens they cover.
+  b.push(D.path(D.wline(R, 160, 270, 160, 400, 1.5), { stroke: TEAL, sw: 6 }));
+  b.push(D.path(D.wline(R, 230, 270, 360, 400, 1.5), { stroke: TEAL, sw: 6 }));
+  b.push(D.path(D.wline(R, 460, 270, 500, 400, 1.5), { stroke: TEAL, sw: 6 }));
+  // c's string arcs over the tokens to x, overlapping a's string to x.
+  b.push(D.path('M 680 430 Q 450 330 215 398', { stroke: D.MUTED, sw: 6 }));
+
+  // Fact tokens x, y, z as lit-up circles on the table.
+  const tokens = [[185, 440, 'x'], [385, 440, 'y'], [500, 440, 'z']];
+  for (const [tx, ty, tl] of tokens) {
+    b.push(D.path(D.wcircle(R, tx, ty, 42, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+    b.push(D.T(tx, ty + 12, tl, 36, { weight: 700, anchor: 'middle', fill: TEAL }));
+  }
+  // Sparkles: all three light up.
+  for (const [tx, ty] of [[185, 440], [385, 440], [500, 440]]) {
+    b.push(D.path(D.wline(R, tx - 58, ty - 52, tx - 46, ty - 40, 1.0), { stroke: TEAL, sw: 6 }));
+    b.push(D.path(D.wline(R, tx + 58, ty - 52, tx + 46, ty - 40, 1.0), { stroke: TEAL, sw: 6 }));
+  }
+
+  // The table.
+  b.push(D.path(D.wline(R, 60, 520, 840, 520, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 580, zh ? '三个事实全部亮起' : 'all three facts light up', 28, { anchor: 'middle', fill: TEAL }));
+
+  // Hand placing a and b.
+  b.push(hand(700, 210, 110));
+  b.push(D.T(700, 300, zh ? '手放下 a 和 b' : 'a hand places a and b', 24, { anchor: 'middle', fill: D.MUTED }));
+
+  b.push(D.T(450, 700, zh ? 'c 只盖住 x，而 x 已经被 a 盖住了。' : 'c covers only x, and a already covered x.', 28, { anchor: 'middle' }));
+  b.push(D.T(450, 750, zh ? '成本 2 + 1 = 3，刚好用完预算。' : 'Cost 2 + 1 = 3, exactly the budget.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '打包午餐盒：a 和 b 就够了' : 'Packing the lunchbox: a and b are enough';
+  const desc = zh
+    ? '桌上有三个事实标记 x、y、z；卡片 a 用两根线连着 x 与 y，卡片 b 用一根线连着 z，卡片 c 只连着 x 且与 a 的线重叠。一只手放下 a 和 b，三个圆圈全部亮起，c 放在一边，贴着“0 个新事实”。'
+    : 'Three fact tokens x, y, z sit on a table; card a covers x and y with two strings, card b covers z with one string, card c covers only x with a string that overlaps a’s. A hand places a and b, all three circles light up, and c sits aside tagged "0 new facts".';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

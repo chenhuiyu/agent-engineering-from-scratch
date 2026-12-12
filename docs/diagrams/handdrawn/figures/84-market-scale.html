@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>84-market-scale — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 84-market-scale: greedy grabs X (5 facts, cost 3) while Y + Z together give 6 facts for cost 4.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('84-market-scale:' + locale);
+  const b = [];
+  const W = 900, H = 980;
+  const zh = locale === 'zh-CN';
+  const RED = '#B4233A', RED_FILL = '#FCE9EB';
+
+  function hand(cx, cy, s) {
+    const parts = [];
+    parts.push(D.path(D.wrect(R, cx - s * 0.5, cy - s * 0.15, s, s * 0.65, 14, 2), { stroke: D.INK, sw: 8 }));
+    for (let i = 0; i < 4; i++) {
+      const fx = cx - s * 0.38 + i * s * 0.25;
+      parts.push(D.path(D.wcircle(R, fx, cy - s * 0.22, s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    parts.push(D.path(D.wline(R, cx + s * 0.5, cy + s * 0.12, cx + s * 0.72, cy - s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    return parts.join('');
+  }
+
+  b.push(D.T(70, 82, zh ? '最好的单次购买，不是最好的一组。' : 'The best single buy is not the best set.', 34, { weight: 700, fatten: true }));
+
+  // Beam tilted: right pan lower (heavier: 6 facts beats 5).
+  b.push(D.path(D.wline(R, 170, 240, 730, 300, 2.0), { stroke: D.INK, sw: 9 }));
+  // Pole and base.
+  b.push(D.path(D.wline(R, 450, 270, 450, 640, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 370, 640, 530, 640, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 428 270 L 450 234 L 472 270 Z', { fill: RED_FILL, stroke: D.INK, sw: 7 }));
+
+  // Left pan (higher): one big document X.
+  b.push(D.path(D.wline(R, 170, 240, 120, 320, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 170, 240, 220, 320, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 100 320 Q 170 368 240 320', { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 110, 210, 120, 100, 12, 2.0), { fill: RED_FILL, stroke: RED, sw: 8 }));
+  b.push(D.T(170, 272, 'X', 40, { weight: 700, anchor: 'middle', fill: RED }));
+  b.push(D.T(170, 412, zh ? '5 个事实，成本 3' : '5 facts, cost 3', 27, { weight: 700, anchor: 'middle' }));
+
+  // Right pan (lower): two smaller documents Y and Z.
+  b.push(D.path(D.wline(R, 730, 300, 670, 390, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 730, 300, 790, 390, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 650 390 Q 730 440 810 390', { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wrect(R, 640, 300, 90, 80, 10, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(685, 352, 'Y', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 740, 300, 90, 80, 10, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(785, 352, 'Z', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(730, 482, zh ? '3 + 3 个事实，成本 2 + 2' : '3 + 3 facts, cost 2 + 2', 27, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(730, 522, zh ? '右盘更低' : 'right pan sits lower', 24, { anchor: 'middle', fill: RED }));
+  b.push(D.T(730, 560, zh ? '6 个事实，成本 4' : '6 facts, cost 4', 26, { weight: 700, anchor: 'middle', fill: RED }));
+
+  // Hand reaching for the left pan anyway.
+  b.push(hand(330, 470, 100));
+  b.push(D.T(430, 560, zh ? '手还是伸向左边' : 'the hand reaches left anyway', 24, { anchor: 'end', fill: D.MUTED }));
+
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 50, 700, 800, 200, 16, 2.0), { fill: D.PANEL, stroke: D.INK, sw: 7 }));
+  b.push(D.T(80, 762, zh ? '最好的单次购买，' : 'The best single buy', 32, { weight: 700, fatten: true }));
+  b.push(D.T(80, 812, zh ? '不是最好的集合。' : 'is not the best set.', 32, { weight: 700, fatten: true }));
+  b.push(D.T(80, 862, zh ? '贪心先拿 X：5 个事实；Y + Z 一共 6 个事实。' : 'Greedy takes X first: 5 facts. Y + Z together cover 6.', 26, { fill: D.MUTED }));
+
+  const title = zh ? '最好的单次购买，不是最好的一组' : 'The best single buy is not the best set';
+  const desc = zh
+    ? '一杆秤：左盘一篇大文档 X，标着“5 个事实，成本 3”；右盘两篇小文档 Y 与 Z，标着“3 + 3 个事实，成本 2 + 2”。右盘沉得更低，标着“6 个事实，成本 4”，而一只手还是伸向左盘。'
+    : 'A scale with two pans: the left pan holds one big document X labelled "5 facts, cost 3"; the right pan holds two smaller documents Y and Z labelled "3 + 3 facts, cost 2 + 2". The right pan sits lower, marked "6 facts, cost 4", while a hand reaches for the left pan anyway.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
