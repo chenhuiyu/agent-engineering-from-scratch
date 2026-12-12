@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-paired-evals-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 33-paired-evals-2 — generated from docs/diagrams/mermaid/33-paired-evals-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Paired results per task", "label_zh": "Paired results per task"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Resample task pairs with replacement", "label_zh": "Resample task pairs with replacement"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Compute Delta per resample", "label_zh": "Compute Delta per resample"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Repeat 1000 draws, seed 0", "label_zh": "Repeat 1000 draws, seed 0"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "2.5 and 97.5 percentiles", "label_zh": "2.5 and 97.5 percentiles"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Interval for Delta", "label_zh": "Interval for Delta"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Small sample: wide interval, no certainty", "label_zh": "Small sample: wide interval, no certainty"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "33-paired-evals-2", "title": {"en": "Bootstrap flow: resample pairs, read the interval"}, "desc": {"en": "Flowchart: Paired results per task to Small sample: wide interval, no certainty (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-paired-evals-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>33-paired-evals-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 33-paired-evals-3 — generated from docs/diagrams/mermaid/33-paired-evals-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Unpaired comparison", "label_zh": "Unpaired comparison"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Between-task variation swamps Delta", "label_zh": "Between-task variation swamps Delta"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Correlated tasks", "label_zh": "Correlated tasks"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Need cluster resampling", "label_zh": "Need cluster resampling"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Repeated tuning on same set", "label_zh": "Repeated tuning on same set"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Naive certainty is invalid", "label_zh": "Naive certainty is invalid"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Compare on identical task IDs", "label_zh": "Compare on identical task IDs"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "33-paired-evals-3", "title": {"en": "What breaks a paired comparison"}, "desc": {"en": "Flowchart: Unpaired comparison to Compare on identical task IDs (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('33-paired-evals-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
