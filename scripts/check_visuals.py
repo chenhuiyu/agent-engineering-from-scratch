@@ -93,7 +93,17 @@ def inspect(p, zh):
     assert outer<=.20, (p,"estimated outer whitespace",round(outer,3))
     return (w,h)
 
-assert set(manifest)=={p.parent.name for p in (ROOT/'lessons').glob('*/TEXTBOOK.md')}, 'missing textbook chapter'
+# Chapters whose TEXTBOOK.md exists but whose figures are still pending live in
+# pending.json (figure batch fills them in later). They must carry at least one
+# [FIGURE NEEDED] marker so the figure handoff is explicit.
+pending_path = DIR / "pending.json"
+pending = set(json.loads(pending_path.read_text(encoding="utf-8"))) if pending_path.exists() else set()
+assert set(manifest) | pending == {p.parent.name for p in (ROOT/'lessons').glob('*/TEXTBOOK.md')}, 'missing textbook chapter'
+assert not (set(manifest) & pending), 'chapter in both manifest and pending'
+for lesson in pending:
+    for suffix in ("", ".zh-CN"):
+        md = (ROOT/"lessons"/lesson/f"TEXTBOOK{suffix}.md").read_text(encoding="utf-8")
+        assert "[FIGURE NEEDED" in md, (lesson, suffix, "pending chapter without figure markers")
 for lesson, ids in manifest.items():
     assert len(ids)>=3 and len(ids)==len(set(ids)), lesson
     chapter=int(lesson.split("-")[0])
