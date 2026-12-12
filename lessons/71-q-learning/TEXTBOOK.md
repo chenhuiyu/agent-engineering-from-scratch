@@ -40,7 +40,8 @@ One more distinction, because it prevents a common confusion later: the **target
 
 Let us compute one Q-learning update by hand, twice: once for an ordinary transition and once for a terminal transition. The numbers come from the lab tests, so you can check every step against the code.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one teal accent and big bold labels. Draw a little robot taking one step from a state to a next state, a coin for the reward in its hand, a thought bubble over the next state showing the best next action with a crown, and an arrow nudging the old Q value a short distance toward a target flag.]
+![Robot taking one Q-learning step](../../docs/diagrams/textbook/71-one-step.svg)
+**Figure 71.1.** One step from s to s′ with reward r = 1: the best next action is worth 4, so Q nudges from 2 toward the target y = 3, landing at 2.1.
 
 **Case 1 — an ordinary transition.** The old estimate is $Q = 2$, the observed reward is $r = 1$, the next state's action values are $[4, 3]$, the discount is $\gamma = 0.5$, and the learning rate is $\alpha = 0.1$. Here $Q$ is the old estimate, $r$ is the reward, $\gamma$ is the discount factor, and $\alpha$ is the learning rate. First the target: the best next value is $\max(4, 3) = 4$, so $y = 1 + 0.5 \times 4 = 3$. Here $y$ is the TD target. Then the TD error: $\delta = 3 - 2 = 1$. Then the update: $Q \leftarrow 2 + 0.1 \times 1 = 2.1$. The code returns exactly $2.1$. The estimate moved a tenth of the way from $2$ toward the target $3$ — a small, cautious step, because one sample is weak evidence.
 
@@ -129,7 +130,8 @@ An update that only works when the inputs are clean is a demo. The interesting p
 
 So far we have used the `max` in the target. Now let us derive what it means, because the derivation is where the off-policy idea stops looking like a trick.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw two paths splitting from one state: the upper path is the greedy road with a crown and the higher value, the lower path is the wandering exploratory road the robot actually walked, and a signpost shows the learned value follows the crowned road, not the walked one.]
+![Greedy road versus walked road](../../docs/diagrams/textbook/71-two-paths.svg)
+**Figure 71.2.** The greedy road is worth 4, the road actually walked is worth 3 — and the learned value follows the crowned road, not the walked one.
 
 Start with the Bellman optimality equation from Lesson 70: $Q^*(s, a) = \mathbb{E}[r + \gamma \max_{a'} Q^*(s', a')]$, where $Q^*$ is the optimal action-value function, $s$ is the state, $a$ is the action, $r$ is the reward, $\gamma$ is the discount factor, $s'$ is the next state, $a'$ ranges over the actions in $s'$, and $\mathbb{E}$ is the expectation over the environment's randomness. The expectation is over what the environment does — the next state and the reward — not over what the agent does next. The agent's next action is already decided by the equation: it is the best one, $\max_{a'}$. That is why the target uses the maximum. It is not a choice the algorithm makes; it is what the equation for optimal values demands.
 
@@ -159,7 +161,8 @@ That expectation is the key to the convergence theorem. In a finite, stationary 
 
 Now the limits, because they matter as much as the theorem. The theorem needs a finite table, one number per state-action pair. With function approximation — a neural network standing in for the table — the convergence proof breaks: the update to one pair changes the values of other pairs, the contraction argument fails, and Q-learning with a neural network can diverge. That combination, deep Q-learning, works in practice only with extra machinery: a replay buffer, a frozen target network, and careful tuning. The theorem also needs a stationary MDP. If the environment changes while the agent learns — a warehouse that rearranges its shelves — old estimates become stale, and the algorithm must keep learning forever rather than converge. A teaching update on one transition is the beginning of that design, not the end of it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one deep red accent and big bold labels. Draw a wobbly staircase of estimates climbing toward a flat line labelled as the true value, with small jitter marks around each step, and a shrinking arrow for the learning rate getting smaller as the staircase rises.]
+![Staircase of estimates](../../docs/diagrams/textbook/71-staircase.svg)
+**Figure 71.3.** Wobbly estimates climb toward the true value while the learning rate α shrinks with every step.
 
 ## 9. The cost of learning one transition at a time
 

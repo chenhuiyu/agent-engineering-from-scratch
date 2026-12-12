@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>71-staircase — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 71-staircase: wobbly estimates climb toward the true value while the learning-rate arrows shrink.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('71-staircase:' + locale);
+  const b = [];
+  const W = 900, H = 900;
+  const zh = locale === 'zh-CN';
+  const RED = '#B4233A', RED_FILL = '#FCE9EB';
+
+  b.push(D.T(70, 82, zh ? '估计一步步爬向真实值。' : 'Estimates climb toward the true value.', 34, { weight: 700, fatten: true }));
+
+  // Axes: x = updates, y = Q.
+  b.push(D.axes(R, 110, 700, 820, 150, {
+    xticks: [
+      { x: 180, label: '1' }, { x: 330, label: '2' }, { x: 480, label: '3' },
+      { x: 630, label: '4' }, { x: 780, label: '5' },
+    ],
+    yticks: [{ y: 250, label: "Q*" }],
+  }));
+  b.push(D.T(450, 760, zh ? '更新次数' : 'updates', 24, { anchor: 'middle', fill: D.MUTED }));
+
+  // The flat true-value line.
+  b.push(D.path(D.wline(R, 130, 250, 800, 250, 2.0), { color: RED, stroke: RED, sw: 8 }));
+  b.push(D.T(810, 232, zh ? '真实值' : 'true value', 26, { weight: 700, anchor: 'end', fill: RED }));
+
+  // Wobbly staircase of estimates climbing toward the line.
+  const steps = [
+    [140, 640, 230, 640], [230, 640, 230, 560], [230, 560, 360, 560],
+    [360, 560, 360, 480], [360, 480, 500, 480], [500, 480, 500, 410],
+    [500, 410, 640, 410], [640, 410, 640, 340], [640, 340, 780, 340],
+  ];
+  for (const [x1, y1, x2, y2] of steps) {
+    b.push(D.path(D.wline(R, x1, y1, x2, y2, 2.5), { stroke: D.INK, sw: 8 }));
+  }
+  // Jitter marks around each step.
+  const jitter = [[185, 640], [295, 560], [430, 480], [570, 410], [710, 340]];
+  for (const [jx, jy] of jitter) {
+    b.push(D.path(D.wline(R, jx - 12, jy - 22, jx + 12, jy - 38, 1.0), { stroke: RED, sw: 6 }));
+    b.push(D.path(D.wline(R, jx - 12, jy - 38, jx + 12, jy - 22, 1.0), { stroke: RED, sw: 6 }));
+    b.push(D.path(D.wcircle(R, jx, jy - 30, 5, 1.0), { fill: RED, stroke: RED, sw: 4 }));
+  }
+
+  // Shrinking learning-rate arrows above the staircase.
+  b.push(D.T(150, 130, 'α', 30, { weight: 700, fill: RED }));
+  b.push(D.arrow(R, 190, 128, 330, 128, { color: RED, sw: 8, head: 26 }));
+  b.push(D.arrow(R, 380, 128, 480, 128, { color: RED, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 520, 128, 590, 128, { color: RED, sw: 6, head: 18 }));
+  b.push(D.T(640, 140, zh ? 'α 越来越小' : 'α shrinks', 28, { weight: 700, fill: RED }));
+
+  b.push(D.T(450, 830, zh ? '步子越小，抖动越小，越靠近真实值。' : 'Smaller steps, smaller jitter, closer to the truth.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '估计一步步爬向真实值' : 'Estimates climb toward the true value';
+  const desc = zh
+    ? '一座摇晃的估计楼梯爬向标为真实值的平线，每级台阶周围有小抖动标记，学习率 α 的箭头随楼梯升高而越缩越小。'
+    : 'A wobbly staircase of estimates climbs toward a flat line labelled as the true value, with small jitter marks around each step, and the learning-rate arrows shrink as the staircase rises.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

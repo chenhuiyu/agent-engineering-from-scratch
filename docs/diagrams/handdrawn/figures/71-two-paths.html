@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>71-two-paths — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 71-two-paths: the greedy road wears the crown; the walked road wanders. The learned value follows the crown.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('71-two-paths:' + locale);
+  const b = [];
+  const W = 900, H = 900;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+  const TEAL = '#087C78', TEAL_FILL = '#DDF5F1';
+
+  function crown(cx, cy, s, color) {
+    const w = s, h = s * 0.7;
+    const d = `M ${cx - w / 2} ${cy + h / 2} L ${cx - w / 2} ${cy - h / 4} L ${cx - w / 4} ${cy + h / 8} L ${cx} ${cy - h / 2} L ${cx + w / 4} ${cy + h / 8} L ${cx + w / 2} ${cy - h / 4} L ${cx + w / 2} ${cy + h / 2} Z`;
+    return D.path(d, { fill: AMBER_FILL, stroke: color || D.INK, sw: 7 });
+  }
+
+  b.push(D.T(70, 82, zh ? '学到的价值跟随皇冠，不跟随脚步。' : 'The value follows the crown, not the walk.', 34, { weight: 700, fatten: true }));
+
+  // Starting state.
+  b.push(D.path(D.wrect(R, 60, 330, 150, 120, 16, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+  b.push(D.T(135, 406, 's', 44, { weight: 700, anchor: 'middle', fill: TEAL }));
+  b.push(D.T(135, 490, zh ? '从这里出发' : 'start here', 24, { anchor: 'middle', fill: D.MUTED }));
+
+  // Upper road: the greedy road, straight, crowned, higher value.
+  b.push(D.arrow(R, 220, 330, 760, 240, { color: AMBER, sw: 9, head: 28 }));
+  b.push(crown(430, 240, 56, AMBER));
+  b.push(D.T(560, 212, zh ? '贪心大道' : 'greedy road', 30, { weight: 700, fill: AMBER }));
+  b.push(D.T(800, 212, '4', 40, { weight: 700, anchor: 'middle', fill: AMBER }));
+
+  // Lower road: the wandering exploratory road the robot actually walked.
+  const wob = [];
+  const pts = [[220, 450], [320, 500], [400, 460], [500, 520], [580, 470], [680, 510], [770, 480]];
+  b.push(D.curveLine(pts, { color: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 770, 480, 800, 480, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(450, 562, zh ? '探索小路 · 实际走过' : 'exploratory road · actually walked', 28, { anchor: 'middle' }));
+  b.push(D.T(835, 492, '3', 40, { weight: 700, anchor: 'middle' }));
+  // Little robot feet marks on the wandering road.
+  for (const [fx, fy] of [[320, 500], [500, 520], [680, 510]]) {
+    b.push(D.path(D.wcircle(R, fx, fy - 26, 12, 1.5), { stroke: D.INK, sw: 6 }));
+  }
+
+  // Signpost at the fork's end.
+  b.push(D.path(D.wline(R, 820, 560, 820, 760, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 620, 570, 240, 90, 12, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(740, 606, zh ? '学 4，不学 3' : 'learn 4, not 3', 28, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(740, 644, zh ? '目标 y = 3' : 'target y = 3', 24, { anchor: 'middle', fill: AMBER }));
+  b.push(D.T(450, 830, zh ? '目标用最大值，所以学的是最优策略。' : 'The target takes the max, so it learns the optimal policy.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '学到的价值跟随皇冠，不跟随脚步' : 'The value follows the crown, not the walk';
+  const desc = zh
+    ? '两条路从一个状态分叉：上面是戴皇冠的贪心大道，值 4；下面是机器人实际走过的蜿蜒探索小路，值 3。路标写着“学 4，不学 3”，目标 y = 3。'
+    : 'Two paths split from one state: the upper greedy road wears a crown and is worth 4; the lower wandering road is the one the robot actually walked, worth 3. The signpost reads "learn 4, not 3"; the target is y = 3.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

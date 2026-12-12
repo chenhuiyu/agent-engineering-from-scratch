@@ -284,5 +284,10 @@
     "69-conveyor-gate",
     "69-buffer-box",
     "69-cost-coins"
+  ],
+  "71-q-learning": [
+    "71-one-step",
+    "71-two-paths",
+    "71-staircase"
   ]
 }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>71-one-step — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 71-one-step: the robot steps from s to s', takes a coin, and Q nudges toward the target.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('71-one-step:' + locale);
+  const b = [];
+  const W = 900, H = 940;
+  const zh = locale === 'zh-CN';
+  const TEAL = '#087C78', TEAL_FILL = '#DDF5F1';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+
+  function crown(cx, cy, s, color) {
+    const w = s, h = s * 0.7;
+    const d = `M ${cx - w / 2} ${cy + h / 2} L ${cx - w / 2} ${cy - h / 4} L ${cx - w / 4} ${cy + h / 8} L ${cx} ${cy - h / 2} L ${cx + w / 4} ${cy + h / 8} L ${cx + w / 2} ${cy - h / 4} L ${cx + w / 2} ${cy + h / 2} Z`;
+    return D.path(d, { fill: AMBER_FILL, stroke: color || D.INK, sw: 7 });
+  }
+  function robot(cx, cy, s) {
+    const parts = [];
+    parts.push(D.path(D.wrect(R, cx - s * 0.28, cy - s * 0.78, s * 0.56, s * 0.42, 10, 2), { stroke: D.INK, sw: 8 }));
+    parts.push(D.path(D.wline(R, cx, cy - s * 0.78, cx, cy - s * 0.98, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wcircle(R, cx, cy - s * 1.02, s * 0.07, 1.5), { fill: TEAL_FILL, stroke: TEAL, sw: 6 }));
+    parts.push(`<circle cx="${cx - s * 0.12}" cy="${cy - s * 0.57}" r="6" fill="${D.INK}"/><circle cx="${cx + s * 0.12}" cy="${cy - s * 0.57}" r="6" fill="${D.INK}"/>`);
+    parts.push(D.path(D.wrect(R, cx - s * 0.35, cy - s * 0.32, s * 0.7, s * 0.62, 12, 2), { stroke: D.INK, sw: 8 }));
+    parts.push(D.path(D.wline(R, cx - s * 0.35, cy - s * 0.1, cx - s * 0.58, cy + s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wline(R, cx + s * 0.35, cy - s * 0.1, cx + s * 0.58, cy + s * 0.12, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wline(R, cx - s * 0.15, cy + s * 0.3, cx - s * 0.22, cy + s * 0.58, 1.5), { stroke: D.INK, sw: 7 }));
+    parts.push(D.path(D.wline(R, cx + s * 0.15, cy + s * 0.3, cx + s * 0.25, cy + s * 0.58, 1.5), { stroke: D.INK, sw: 7 }));
+    return parts.join('');
+  }
+
+  b.push(D.T(70, 82, zh ? '走一步，拿一枚硬币，Q 往前挪一点。' : 'One step, one coin, one small nudge.', 34, { weight: 700, fatten: true }));
+
+  // Thought bubble over the next state: the best next action wears a crown.
+  b.push(D.path(D.wcircle(R, 600, 140, 13, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wcircle(R, 640, 118, 18, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 520, 150, 340, 140, 40, 2.0), { fill: AMBER_FILL, stroke: D.INK, sw: 8 }));
+  b.push(crown(690, 196, 52, AMBER));
+  b.push(D.T(690, 262, zh ? '最好的下一步：4' : 'best next action: 4', 26, { weight: 700, anchor: 'middle', fill: AMBER }));
+
+  // States s and s' with a step arrow between them.
+  b.push(D.path(D.wrect(R, 90, 320, 170, 120, 16, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+  b.push(D.T(175, 396, 's', 44, { weight: 700, anchor: 'middle', fill: TEAL }));
+  b.push(D.arrow(R, 280, 380, 430, 380, { color: D.INK, sw: 8, head: 26 }));
+  b.push(D.path(D.wrect(R, 450, 320, 170, 120, 16, 2.0), { fill: TEAL_FILL, stroke: TEAL, sw: 8 }));
+  b.push(D.T(535, 396, "s'", 44, { weight: 700, anchor: 'middle', fill: TEAL }));
+  b.push(D.T(175, 480, zh ? '当前状态' : 'state', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(535, 480, zh ? '下一状态' : 'next state', 24, { anchor: 'middle', fill: D.MUTED }));
+
+  // The robot mid-step, holding a coin for the reward.
+  b.push(robot(355, 590, 150));
+  b.push(D.path(D.wcircle(R, 440, 560, 30, 2.0), { fill: AMBER_FILL, stroke: AMBER, sw: 8 }));
+  b.push(D.T(440, 571, '1', 30, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.T(500, 566, zh ? '奖励 r = 1' : 'reward r = 1', 27, { fill: AMBER }));
+  b.push(D.T(355, 720, zh ? '机器人走了一步' : 'the robot takes one step', 24, { anchor: 'middle', fill: D.MUTED }));
+
+  // The nudge: old Q moves a short distance toward the target flag.
+  b.push(D.path(D.wrect(R, 90, 780, 150, 80, 14, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(165, 832, 'Q = 2', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 260, 820, 420, 820, { color: TEAL, sw: 8, head: 26 }));
+  b.push(D.T(340, 790, 'α = 0.1', 26, { anchor: 'middle', fill: TEAL }));
+  b.push(D.path(D.wline(R, 480, 860, 480, 760, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 480 760 L 548 778 L 480 798 Z', { fill: TEAL_FILL, stroke: TEAL, sw: 6 }));
+  b.push(D.T(560, 800, zh ? '目标 y = 3' : 'target y = 3', 28, { weight: 700, fill: TEAL }));
+  b.push(D.T(560, 838, zh ? '新的 Q = 2.1' : 'new Q = 2.1', 28, { fill: TEAL }));
+
+  const title = zh ? '走一步，拿一枚硬币，Q 往前挪一点' : 'One step, one coin, one small nudge';
+  const desc = zh
+    ? '小机器人从状态 s 走一步到下一状态 s’，手里拿着奖励硬币 r = 1；气泡里是戴皇冠的最佳下一步（值 4）；下面的箭头把旧 Q = 2 往目标旗 y = 3 推一小段，变成 2.1。'
+    : 'A little robot steps from state s to next state s’, holding a reward coin r = 1; the thought bubble shows the crowned best next action (value 4); below, an arrow nudges the old Q = 2 a short distance toward the target flag y = 3, to 2.1.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
