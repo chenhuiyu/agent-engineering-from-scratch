@@ -516,5 +516,12 @@
     "04-tokenizer-scissors",
     "04-validation-sieves",
     "04-temperature-bars"
+  ],
+  "21-chunking": [
+    "21-window-stride",
+    "21-worked-example",
+    "21-tradeoffs",
+    "21-chunking-overlap",
+    "21-count-windows"
   ]
 }

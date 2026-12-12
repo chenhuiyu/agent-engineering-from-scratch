@@ -30,7 +30,8 @@ Before any code, any formula, or any trade-off, there are five words. Learn them
 
 > **Definition — overlap.** Overlap is the number of words shared by two neighbouring chunks, written $O$. Here $O$ is the count of words that appear in both chunks, so $O = W - S$. Overlap is the insurance premium you pay against facts that straddle a boundary: it costs index space, and it buys boundary recall.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a document strip with two windows of W = 3 sliding by a stride of S = 2, the one-word overlap shaded and labelled O = 1, catching a fact that straddles the boundary between the windows. The picture should read like a measuring tape, not a flowchart.]
+![Sliding windows: stride 2, overlap 1](../../docs/diagrams/textbook/21-window-stride.svg)
+**Figure 21.1.** Two windows of $W = 3$ sliding by stride $S = 2$ share the word `c` ($O = 1$), so the fact `c d` that straddles the boundary is whole in window 2.
 
 > **Definition — provenance.** Provenance is the record of where a chunk came from: its document id, its start and end offsets, and the version of the document it was cut from. A chunk without provenance is a quote without a source: it cannot be cited, checked, or invalidated when the document changes.
 
@@ -42,8 +43,8 @@ One more distinction, because it prevents a common confusion later: a **chunk** 
 
 Let us watch a tiny document go through the chunker. The document has five words, `a b c d e`, and the settings are $W = 3$ and $O = 1$. The stride is therefore $S = W - O = 3 - 1 = 2$. Here is the whole run:
 
-![Chunking worked example: size 3, overlap 1](../../docs/diagrams/mermaid/21-chunking-2.svg)
-**Figure 21.1.** Words `a b c d e` become `[a b c]` and `[c d e]`, sliding by size minus overlap; each chunk keeps doc id, start, end, and text with exclusive-end word offsets.
+![Chunking worked example: size 3, overlap 1](../../docs/diagrams/textbook/21-worked-example.svg)
+**Figure 21.2.** Words `a b c d e` become `[a b c]` and `[c d e]`, sliding by size minus overlap; each chunk keeps doc id, start, end, and text with exclusive-end word offsets.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -147,8 +148,8 @@ Now the other side of the trade. A fact that spans words 195–205 in that docum
 
 The window size itself trades in the opposite direction. A small window makes each chunk specific: a query matching one chunk is strong evidence, because the chunk contains little else. But a small window also makes each chunk context-poor: a pronoun without its antecedent, a number without its unit, a claim without its condition. A large window keeps context together but dilutes the match: a query term that appears once in a 1,000-word chunk is weak evidence about that chunk, and the chunk consumes a large share of the context budget when it is retrieved.
 
-![Chunk size trade-offs](../../docs/diagrams/mermaid/21-chunking-3.svg)
-**Figure 21.2.** Chunks too small lose surrounding context, chunks too large dilute specificity, overlap buys boundary recall at index and token cost, and every chunk keeps source id, offsets, and doc version.
+![Chunk size trade-offs](../../docs/diagrams/textbook/21-tradeoffs.svg)
+**Figure 21.3.** Chunks too small lose surrounding context, chunks too large dilute specificity, overlap buys boundary recall at index and token cost, and every chunk keeps source id, offsets, and doc version.
 
 There is no formula that outputs the right window size, and anyone who sells you one is selling a default, not a derivation. The honest procedure is an experiment, and the editorial extension for this lesson states it: build labelled facts that straddle boundaries and sections of varying length, sweep size and overlap, and measure gold-span containment, retrieval recall, duplicate tokens, and index size — keeping generation quality separate, because a better answer can hide a worse retriever. Sweep on validation data, freeze the settings, and report on held-out data. Section 12, Q4 turns this into a concrete design.
 
@@ -182,7 +183,8 @@ Check it against the small cases too. For the worked example, $L = 5$, $W = 3$, 
 
 Every row agrees. The formula is not a prediction; it is a restatement of the loop, and the table is the evidence that the restatement is correct. When a formula and a program agree on seven different inputs, you can trust the formula to budget the cases you have not run yet.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a long ruler-like document strip marked 0 to 1000, with three sliding windows drawn as overlapping rectangles: one pair with no overlap and a fact straddling the gap with a red X, one pair with a small overlap and the same fact now whole inside one window with a green check. Label the stride arrows S and the overlap region O. The picture should read like a measuring tape, not a flowchart.]
+![Overlap keeps the fact whole](../../docs/diagrams/textbook/21-chunking-overlap.svg)
+**Figure 21.4.** On a 1000-word strip, a pair of windows with no overlap splits a fact across the gap (red X), while a small overlap keeps the same fact whole inside one window (green check); stride arrows are labelled $S$ and the overlap region $O$.
 
 Notice what the formula says about scaling. The count grows roughly like $L/S$: double the document and you double the chunks; halve the stride and you roughly double the chunks. The overlap enters only through the stride, which is why a large overlap is expensive twice over: it shrinks the stride, which raises the chunk count, and each chunk is still $W$ words long, so the total indexed words grow as well. That total is the subject of the next section.
 
@@ -200,7 +202,8 @@ Check it against the measured runs. For $L = 1000$, $W = 200$, $O = 50$, the chu
 
 Look at the windows: they start at 0, 150, 300, 450, 600, 750, 900, and each is 200 words long except that the last one ends exactly at 1,000. Every window is full, so the total is $7 \times 200 = 1400$. The error is in the reasoning, not the code: the formula $L + O(N-1)$ assumes the windows tile the document with no gaps and no overshoot, but the last window starts at 900 and extends to 1,100 in the unclipped arithmetic — it is clipped to 1,000 by the `min`, which is why it is still full here. The correct accounting is simpler: $T$ is the sum of the actual window lengths, and when every window is full, $T = N \times W$. For this case, $7 \times 200 = 1400$, matching the measurement.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw seven 200-word windows starting at 0, 150, 300, 450, 600, 750, and 900 on a 1000-word strip, the last one clipped at 1000, with the shaded overlap regions counted up to 1400 while the formula's 1300 is crossed out, to show why the sum of actual window lengths is the honest count. The picture should read like a measuring tape, not a flowchart.]
+![Counting the windows honestly](../../docs/diagrams/textbook/21-count-windows.svg)
+**Figure 21.5.** Seven windows starting at 0, 150, 300, 450, 600, 750, 900 on a 1000-word strip; the last is clipped at 1000 to only 100 words, so the honest count is $6 \times 200 + 100 = 1300$ indexed occurrences — the sum of actual window lengths, not the naive $7 \times 200 = 1400$. Measured with `solution.py` `chunk`.
 
 The editorial case shows the other shape. For $L = 10$, $W = 4$, $O = 2$, the windows are $[0, 4)$, $[2, 6)$, $[4, 8)$, $[6, 10)$ — four full windows of 4 words, so $T = 4 \times 4 = 16$ indexed occurrences for 10 unique words, a ratio of 1.6. The general lesson is that the duplication ratio $T/L$ is approximately $W/S$ when the document is long relative to the window: each word is covered by roughly $W/S$ windows. For $W = 200$, $S = 150$, that ratio is $200/150 \approx 1.33$, and the measured $1400/1000 = 1.4$ is close to it, differing only because of the end effects. For $W = 10$, $S = 5$, the ratio is $10/5 = 2$, and the measured $190/100 = 1.9$ is close. For $W = 100$, $S = 80$, the ratio is $100/80 = 1.25$, and the measured $600/500 = 1.2$ is close.
 

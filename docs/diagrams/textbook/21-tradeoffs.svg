@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+<title id="title">The cost of too small and too large</title>
+<desc id="desc">A tiny chunk loses context, a huge chunk dilutes specificity, overlap buys boundary recall at index and token cost, and every chunk keeps provenance.</desc>
+<rect width="1200" height="1100" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">How big should a chunk be? Look at both ends.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Too small loses context.</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">Too large dilutes it.</text>
+<rect x="60" y="250" width="340" height="410" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="230" y="302" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">too small</text>
+<rect x="110" y="330" width="240" height="100" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="230" y="390" font-size="28" fill="#111111" text-anchor="middle">refund…</text>
+<text x="230" y="478" font-size="26" fill="#111111" text-anchor="middle">loses surrounding context</text>
+<text x="230" y="520" font-size="26" fill="#536579" text-anchor="middle">1 match in 1000 words</text>
+<path d="M 223.2 644.4 L 222.4 652.4" fill="none" stroke="#2E2E2E" stroke-width="4.800000000000001"/>
+<path d="M 236.8 644.4 L 237.6 652.4" fill="none" stroke="#2E2E2E" stroke-width="4.800000000000001"/>
+<ellipse cx="222.4" cy="653.2" rx="5.2" ry="2.4" fill="#2E2E2E"/>
+<ellipse cx="237.6" cy="653.2" rx="5.2" ry="2.4" fill="#2E2E2E"/>
+<path d="M 213.6 622.8 Q 204.8 610.8 208.0 600.4" fill="none" stroke="#2E2E2E" stroke-width="4.4"/>
+<path d="M 246.4 622.8 Q 255.2 610.8 252.0 600.4" fill="none" stroke="#2E2E2E" stroke-width="4.4"/>
+<ellipse cx="230" cy="626" rx="19.2" ry="20.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="230" cy="588" r="16.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 220.4 580.0 Q 224.0 577.6 227.6 579.6" fill="none" stroke="#2E2E2E" stroke-width="1.6"/>
+<path d="M 232.4 579.6 Q 236.0 577.6 239.6 580.0" fill="none" stroke="#2E2E2E" stroke-width="1.6"/>
+<circle cx="224" cy="586" r="2.2" fill="#2E2E2E"/>
+<circle cx="236" cy="586" r="2.2" fill="#2E2E2E"/>
+<ellipse cx="230" cy="595.2" rx="3.2" ry="4" fill="#2E2E2E"/>
+<path d="M 209.2 574.4 Q 205.6 579.6 209.2 581.6 Q 212.8 579.6 209.2 574.4 Z" fill="#6FA8DC"/>
+<path d="M 250.8 572.0 Q 248.0 576.0 250.8 577.6 Q 253.6 576.0 250.8 572.0 Z" fill="#6FA8DC"/>
+<rect x="430" y="250" width="340" height="410" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="302" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">too large</text>
+<rect x="480" y="330" width="240" height="100" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<line x1="500" y1="358" x2="700" y2="358" stroke="#8292A6" stroke-width="5"/>
+<line x1="500" y1="386" x2="700" y2="386" stroke="#8292A6" stroke-width="5"/>
+<line x1="500" y1="414" x2="700" y2="414" stroke="#8292A6" stroke-width="5"/>
+<text x="600" y="478" font-size="26" fill="#111111" text-anchor="middle">dilutes specificity</text>
+<path d="M 593.2 644.4 L 592.4 652.4" fill="none" stroke="#2E2E2E" stroke-width="4.800000000000001"/>
+<path d="M 606.8 644.4 L 607.6 652.4" fill="none" stroke="#2E2E2E" stroke-width="4.800000000000001"/>
+<ellipse cx="592.4" cy="653.2" rx="5.2" ry="2.4" fill="#2E2E2E"/>
+<ellipse cx="607.6" cy="653.2" rx="5.2" ry="2.4" fill="#2E2E2E"/>
+<path d="M 583.6 622.8 Q 574.8 610.8 578.0 600.4" fill="none" stroke="#2E2E2E" stroke-width="4.4"/>
+<path d="M 616.4 622.8 Q 625.2 610.8 622.0 600.4" fill="none" stroke="#2E2E2E" stroke-width="4.4"/>
+<ellipse cx="600" cy="626" rx="19.2" ry="20.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="600" cy="588" r="16.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 590.4 580.0 Q 594.0 577.6 597.6 579.6" fill="none" stroke="#2E2E2E" stroke-width="1.6"/>
+<path d="M 602.4 579.6 Q 606.0 577.6 609.6 580.0" fill="none" stroke="#2E2E2E" stroke-width="1.6"/>
+<circle cx="594" cy="586" r="2.2" fill="#2E2E2E"/>
+<circle cx="606" cy="586" r="2.2" fill="#2E2E2E"/>
+<ellipse cx="600" cy="595.2" rx="3.2" ry="4" fill="#2E2E2E"/>
+<path d="M 579.2 574.4 Q 575.6 579.6 579.2 581.6 Q 582.8 579.6 579.2 574.4 Z" fill="#6FA8DC"/>
+<path d="M 620.8 572.0 Q 618.0 576.0 620.8 577.6 Q 623.6 576.0 620.8 572.0 Z" fill="#6FA8DC"/>
+<rect x="800" y="250" width="340" height="410" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="6"/>
+<text x="970" y="302" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">overlap</text>
+<rect x="850" y="330" width="110" height="90" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<rect x="920" y="330" width="110" height="90" rx="12" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<text x="975" y="388" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">O</text>
+<text x="970" y="490" font-size="28" fill="#111111" text-anchor="middle">buys boundary recall</text>
+<text x="970" y="532" font-size="24" fill="#536579" text-anchor="middle">costs index + tokens</text>
+<text x="970" y="572" font-size="24" font-weight="700" fill="#087C78" text-anchor="middle">O = 50 → +30%</text>
+<rect x="60" y="710" width="1080" height="120" rx="18" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="90" y="762" font-size="26" font-weight="700" fill="#111111">Provenance: source id, offsets, doc version.</text>
+<text x="90" y="806" font-size="24" fill="#536579">Production measures in tokens, not words.</text>
+<text x="70" y="990" font-size="32" font-weight="700" fill="#111111">Sweep size and overlap on validation data.</text>
+<path d="M 1043.1 998.7 L 1041.7 1012.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<path d="M 1066.9 998.7 L 1068.3 1012.7" fill="none" stroke="#2E2E2E" stroke-width="8.399999999999999"/>
+<ellipse cx="1041.7" cy="1014.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<ellipse cx="1068.3" cy="1014.1" rx="9.1" ry="4.2" fill="#2E2E2E"/>
+<path d="M 1026.3 960.9 Q 1008.8 935.0 1014.4 912.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<path d="M 1083.7 960.9 Q 1101.2 935.0 1095.6 912.6" fill="none" stroke="#2E2E2E" stroke-width="7.699999999999999"/>
+<ellipse cx="1055" cy="966.5" rx="33.6" ry="36.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1055" cy="900" r="29.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1049.4 872.7 Q 1055 862.9 1060.6 872.7" fill="none" stroke="#2E2E2E" stroke-width="2.8"/>
+<circle cx="1044.5" cy="896.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1065.5" cy="896.5" r="3.8" fill="#2E2E2E"/>
+<circle cx="1036.1" cy="907.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1073.9" cy="907.7" r="4.9" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1044.5 909.1 Q 1055 918.9 1065.5 909.1" fill="none" stroke="#2E2E2E" stroke-width="3.15"/>
+</g>
+</svg>

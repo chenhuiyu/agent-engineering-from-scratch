@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">One run: two chunks, each with provenance</title>
+<desc id="desc">Words a b c d e become chunk 1 [a b c] and chunk 2 [c d e] by sliding S = 2; each chunk keeps doc id, start, end and text.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Five words a b c d e, window 3, overlap 1.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">One run, two chunks.</text>
+<rect x="301" y="210" width="110" height="90" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="356" y="270" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">a</text>
+<rect x="423" y="210" width="110" height="90" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="478" y="270" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">b</text>
+<rect x="545" y="210" width="110" height="90" rx="14" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="600" y="270" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">c</text>
+<rect x="667" y="210" width="110" height="90" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="722" y="270" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">d</text>
+<rect x="789" y="210" width="110" height="90" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="844" y="270" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">e</text>
+<text x="600" y="352" font-size="22" font-weight="700" fill="#087C78" text-anchor="middle">c appears in both chunks</text>
+<rect x="70" y="420" width="450" height="230" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<text x="100" y="478" font-size="26" fill="#536579">step 1 · start 0</text>
+<text x="100" y="530" font-size="30" font-weight="700" fill="#111111">chunk 1 · [0, 3)</text>
+<text x="100" y="592" font-size="34" font-weight="700" fill="#111111">a b c</text>
+<text x="100" y="632" font-size="26" fill="#536579">('d', 0, 3, 'a b c')</text>
+<rect x="680" y="420" width="450" height="230" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<text x="710" y="478" font-size="26" fill="#536579">step 2 · start 2</text>
+<text x="710" y="530" font-size="30" font-weight="700" fill="#111111">chunk 2 · [2, 5)</text>
+<text x="710" y="592" font-size="34" font-weight="700" fill="#111111">c d e</text>
+<text x="710" y="632" font-size="26" fill="#536579">('d', 2, 5, 'c d e')</text>
+<text x="600" y="512" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">slide S = 2</text>
+<line x1="540" y1="545" x2="644" y2="545" stroke="#111111" stroke-width="6"/>
+<path d="M 660 545 L 642 535 L 642 555 Z" fill="#111111"/>
+<text x="600" y="730" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">end 5 = doc length → stop.</text>
+<text x="600" y="772" font-size="24" fill="#536579" text-anchor="middle">No empty chunk, no infinite tail.</text>
+<path d="M 1041.4 942.8 L 1039.8 958.8" fill="none" stroke="#2E2E2E" stroke-width="9.600000000000001"/>
+<path d="M 1068.6 942.8 L 1070.2 958.8" fill="none" stroke="#2E2E2E" stroke-width="9.600000000000001"/>
+<ellipse cx="1039.8" cy="960.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1070.2" cy="960.4" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 1022.2 899.6 Q 1002.2 870.0 1008.6 844.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<path d="M 1087.8 899.6 Q 1107.8 870.0 1101.4 844.4" fill="none" stroke="#2E2E2E" stroke-width="8.8"/>
+<ellipse cx="1055" cy="906" rx="38.4" ry="41.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1055" cy="830" r="33.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1048.6 798.8 Q 1055 787.6 1061.4 798.8" fill="none" stroke="#2E2E2E" stroke-width="3.2"/>
+<circle cx="1043" cy="826" r="4.4" fill="#2E2E2E"/>
+<circle cx="1067" cy="826" r="4.4" fill="#2E2E2E"/>
+<circle cx="1033.4" cy="838.8" r="5.6" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1076.6" cy="838.8" r="5.6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1043.0 840.4 Q 1055 851.6 1067.0 840.4" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<text x="70" y="990" font-size="32" font-weight="700" fill="#111111">Each chunk keeps doc id, start, end, text.</text>
+</g>
+</svg>

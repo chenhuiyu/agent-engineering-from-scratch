@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc">
+<title id="title">Sliding windows: stride 2, overlap 1</title>
+<desc id="desc">Five words a b c d e on a measuring tape; window 1 covers [0, 3), window 2 slides by stride S = 2 to cover [2, 5); the shared word c is shaded and labelled O = 1; the fact 'c d' straddling the boundary is whole in window 2.</desc>
+<rect width="1200" height="1060" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Two windows, one shared word.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">The overlap catches the straddler.</text>
+<rect x="301" y="290" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="356" y="362" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">a</text>
+<rect x="423" y="290" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="478" y="362" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">b</text>
+<rect x="545" y="290" width="110" height="110" rx="14" fill="#DDF5F1" stroke="#087C78" stroke-width="6"/>
+<text x="600" y="362" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">c</text>
+<rect x="667" y="290" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="722" y="362" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">d</text>
+<rect x="789" y="290" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="844" y="362" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">e</text>
+<text x="423" y="232" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">S = 2</text>
+<line x1="301" y1="250" x2="529" y2="250" stroke="#111111" stroke-width="6"/>
+<path d="M 545 250 L 527 240 L 527 260 Z" fill="#111111"/>
+<text x="600" y="452" font-size="24" font-weight="700" fill="#087C78" text-anchor="middle">O = 1 · shared</text>
+<rect x="290" y="500" width="376" height="76" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="303" y="550" font-size="26" font-weight="700" fill="#111111">window 1 · W = 3</text>
+<text x="555" y="616" font-size="24" fill="#536579" text-anchor="middle">[0, 3)</text>
+<rect x="534" y="640" width="376" height="76" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="547" y="690" font-size="26" font-weight="700" fill="#111111">window 2 · W = 3</text>
+<text x="799" y="756" font-size="24" fill="#536579" text-anchor="middle">[2, 5)</text>
+<circle cx="150" cy="830" r="26" fill="none" stroke="#177245" stroke-width="5"/>
+<path d="M 138 830 L 147 840 L 163 819" fill="none" stroke="#177245" stroke-width="7"/>
+<text x="195" y="840" font-size="26" fill="#111111">fact 'c d' is whole in window 2</text>
+<path d="M 1015.55 879.85 L 1013.85 896.85" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<path d="M 1044.45 879.85 L 1046.15 896.85" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<ellipse cx="1013.9" cy="898.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<ellipse cx="1046.2" cy="898.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<path d="M 995.15 833.95 Q 973.9 802.5 980.7 775.3" fill="none" stroke="#2E2E2E" stroke-width="9.35"/>
+<path d="M 1064.85 833.95 Q 1086.1 802.5 1079.3 775.3" fill="none" stroke="#2E2E2E" stroke-width="9.35"/>
+<ellipse cx="1030" cy="840.8" rx="40.8" ry="44.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1030" cy="760" r="35.7" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1023.2 726.85 Q 1030 714.95 1036.8 726.85" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<circle cx="1017.2" cy="755.8" r="4.7" fill="#2E2E2E"/>
+<circle cx="1042.8" cy="755.8" r="4.7" fill="#2E2E2E"/>
+<circle cx="1007" cy="769.4" r="6" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1053" cy="769.4" r="6" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1017.25 771.05 Q 1030 782.95 1042.75 771.05" fill="none" stroke="#2E2E2E" stroke-width="3.8249999999999997"/>
+<text x="70" y="950" font-size="38" font-weight="700" fill="#111111">One shared word saves the fact.</text>
+<text x="70" y="1000" font-size="26" fill="#536579">With no overlap, the boundary splits the fact in half.</text>
+</g>
+</svg>
