@@ -1,1 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc"><title id="title">三种折扣，三种视野</title><desc id="desc">γ = 0.5 的线两枚金币后淡出，γ = 0.9 的线十枚后淡出，γ = 0.99 的线远远伸出页面，末尾标 100。</desc><rect width="900" height="980" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">一个旋钮，三种视野。</text><path d="M70.0 118.0 L200.8 117.4 L331.7 118.2 L462.5 116.6 L593.3 116.9 L724.2 119.2 L855.0 118.0" fill="none" stroke="#111111" stroke-width="6"/><text x="70" y="202" font-size="30" font-weight="700" fill="#245FBB">γ = 0.5 — horizon 2</text><path d="M70.0 280.0 L196.7 278.7 L323.3 280.6 L450.0 278.5 L576.7 281.3 L703.3 280.3 L830.0 280.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 830.0 280.0 L 808.0 289.2 L 808.0 270.8 Z" fill="#111111"/><path d="M164.2 280.0 L161.0 297.9 L147.3 309.9 L130.0 314.5 L113.9 307.9 L99.4 297.7 L98.0 280.0 L99.4 262.3 L112.5 249.7 L130.0 247.3 L146.3 251.7 L158.2 263.7 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="130" y="290" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M239.5 280.0 L235.1 295.7 L223.7 307.2 L208.0 312.7 L192.7 306.5 L182.5 294.7 L175.4 280.0 L179.4 263.5 L192.4 253.0 L208.0 248.2 L223.6 252.9 L234.2 264.9 Z" fill="#FFF0D6" stroke="#8A94A6" stroke-width="7"/><text x="208" y="290" font-size="26" font-weight="700" fill="#8A94A6" text-anchor="middle">r</text><text x="286" y="290" font-size="30" font-weight="400" fill="#8A94A6">· · ·</text><text x="406" y="316" font-size="26" font-weight="400" fill="#8A94A6">淡出</text><text x="70" y="422" font-size="30" font-weight="700" fill="#245FBB">γ = 0.9 — horizon 10</text><path d="M70.0 500.0 L196.7 498.1 L323.3 498.5 L450.0 499.9 L576.7 501.0 L703.3 500.7 L830.0 500.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 830.0 500.0 L 808.0 509.2 L 808.0 490.8 Z" fill="#111111"/><path d="M164.8 500.0 L159.8 517.2 L146.7 529.0 L130.0 533.5 L112.1 531.1 L99.0 517.9 L96.7 500.0 L102.0 483.8 L113.3 471.1 L130.0 465.4 L147.3 470.0 L160.7 482.3 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="130" y="510" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M240.8 500.0 L234.0 515.0 L224.7 528.9 L208.0 531.5 L192.8 526.4 L179.5 516.5 L175.5 500.0 L179.4 483.5 L192.0 472.4 L208.0 469.5 L224.2 471.9 L234.8 484.5 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="208" y="510" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M315.6 500.0 L311.2 514.6 L300.9 525.8 L286.0 530.2 L272.1 524.1 L261.2 514.3 L256.2 500.0 L261.0 485.6 L271.5 474.8 L286.0 471.5 L300.1 475.6 L311.8 485.1 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="286" y="510" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M389.1 500.0 L385.4 512.3 L377.4 523.1 L364.0 526.7 L350.0 524.2 L339.6 514.1 L338.6 500.0 L340.5 486.5 L351.3 478.0 L364.0 472.1 L377.6 476.5 L386.8 486.8 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="364" y="510" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M465.3 500.0 L461.1 511.0 L454.1 521.0 L442.0 525.1 L429.5 521.6 L421.9 511.6 L416.4 500.0 L420.9 487.8 L430.1 479.3 L442.0 476.7 L453.6 479.9 L462.1 488.4 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="442" y="510" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M542.3 500.0 L539.7 511.4 L531.4 519.7 L520.0 521.8 L509.4 518.4 L503.2 509.7 L497.3 500.0 L500.3 488.6 L509.4 481.6 L520.0 479.1 L530.4 481.9 L538.9 489.1 Z" fill="#FFF0D6" stroke="#8A94A6" stroke-width="7"/><text x="520" y="510" font-size="26" font-weight="700" fill="#8A94A6" text-anchor="middle">r</text><text x="598" y="510" font-size="30" font-weight="400" fill="#8A94A6">· · ·</text><text x="718" y="536" font-size="26" font-weight="400" fill="#8A94A6">淡出</text><text x="70" y="642" font-size="30" font-weight="700" fill="#245FBB">γ = 0.99 — horizon 100</text><path d="M70.0 720.0 L196.7 721.3 L323.3 719.7 L450.0 720.8 L576.7 719.5 L703.3 719.8 L830.0 720.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 830.0 720.0 L 808.0 729.2 L 808.0 710.8 Z" fill="#111111"/><path d="M162.6 720.0 L158.2 736.3 L146.8 749.0 L130.0 755.6 L113.7 748.3 L99.1 737.8 L97.8 720.0 L101.4 703.5 L112.7 690.1 L130.0 686.0 L147.6 689.5 L159.4 703.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="130" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M239.2 720.0 L234.7 735.4 L224.5 748.6 L208.0 749.9 L192.5 746.8 L181.0 735.6 L178.4 720.0 L181.6 704.8 L192.8 693.7 L208.0 689.8 L223.1 693.9 L236.6 703.5 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="208" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M315.1 720.0 L311.4 734.6 L301.0 746.0 L286.0 747.1 L271.7 744.7 L259.5 735.3 L257.0 720.0 L259.4 704.6 L271.1 694.2 L286.0 691.7 L301.0 694.0 L309.7 706.3 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="286" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M389.0 720.0 L386.0 732.7 L377.6 743.6 L364.0 746.5 L351.7 741.3 L340.4 733.6 L336.8 720.0 L342.3 707.5 L350.2 696.0 L364.0 692.4 L378.0 695.8 L386.0 707.3 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="364" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M467.2 720.0 L463.6 732.4 L454.3 741.3 L442.0 742.5 L430.2 740.5 L420.3 732.5 L416.5 720.0 L419.9 707.2 L429.6 698.5 L442.0 696.6 L453.7 699.7 L463.7 707.5 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="442" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M541.4 720.0 L539.1 731.0 L530.1 737.5 L520.0 741.1 L508.7 739.6 L501.4 730.7 L497.2 720.0 L500.9 709.0 L510.4 703.3 L520.0 700.6 L530.4 702.0 L538.6 709.3 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="520" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M617.3 720.0 L615.3 730.0 L608.0 737.4 L598.0 738.3 L589.0 735.6 L582.2 729.1 L581.2 720.0 L580.5 709.9 L589.7 705.7 L598.0 702.3 L607.8 703.0 L614.0 710.8 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="598" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><path d="M692.2 720.0 L691.4 728.9 L683.5 733.1 L676.0 735.1 L667.7 734.4 L663.8 727.0 L661.2 720.0 L661.1 711.4 L667.2 704.7 L676.0 704.9 L683.9 706.2 L689.9 712.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="7"/><text x="676" y="730" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">r</text><text x="800" y="680" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">100</text><text x="70" y="880" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">0.9 看 10 步，0.99 看 100 步，</text><text x="70" y="932" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">耐心翻了十倍。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" role="img" aria-labelledby="title desc">
+<title id="title">三种折扣，三种视野</title>
+<desc id="desc">γ = 0.5 的线两枚金币后淡出，γ = 0.9 的线十枚后淡出，γ = 0.99 的线远远伸出页面，末尾标 100。</desc>
+<rect width="1200" height="1300" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="72" font-size="46" font-weight="700" fill="#111111">一个旋钮，三种视野。</text>
+<path d="M 70 110 L 300 112 L 530 109 L 760 112 L 990 109 L 1130 110" fill="none" stroke="#111111" stroke-width="6"/>
+<text x="70" y="270" font-size="38" font-weight="700" fill="#245FBB">γ = 0.5 — horizon 2</text>
+<line x1="70" y1="375" x2="1105" y2="375" stroke="#111111" stroke-width="7"/>
+<path d="M 1105 375 L 1080 365 L 1080 385 Z" fill="#111111"/>
+<circle cx="173" cy="375" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="173" cy="375" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="173" y="387.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="277" cy="375" r="42" fill="#FFF0D6" stroke="#8A94A6" stroke-width="5"/>
+<circle cx="277" cy="375" r="30.2" fill="none" stroke="#8A94A6" stroke-width="3"/>
+<text x="277" y="387.2" font-size="34" font-weight="700" fill="#8A94A6" text-anchor="middle">r</text>
+<text x="381" y="387" font-size="38" fill="#8A94A6">· · ·</text>
+<text x="541" y="423" font-size="34" fill="#8A94A6">淡出</text>
+<text x="70" y="560" font-size="38" font-weight="700" fill="#245FBB">γ = 0.9 — horizon 10</text>
+<line x1="70" y1="665" x2="1105" y2="665" stroke="#111111" stroke-width="7"/>
+<path d="M 1105 665 L 1080 655 L 1080 675 Z" fill="#111111"/>
+<circle cx="173" cy="665" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="173" cy="665" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="173" y="677.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="277" cy="665" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="277" cy="665" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="277" y="677.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="381" cy="665" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="381" cy="665" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="381" y="677.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="485" cy="665" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="485" cy="665" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="485" y="677.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="589" cy="665" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="589" cy="665" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="589" y="677.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="693" cy="665" r="42" fill="#FFF0D6" stroke="#8A94A6" stroke-width="5"/>
+<circle cx="693" cy="665" r="30.2" fill="none" stroke="#8A94A6" stroke-width="3"/>
+<text x="693" y="677.2" font-size="34" font-weight="700" fill="#8A94A6" text-anchor="middle">r</text>
+<text x="797" y="677" font-size="38" fill="#8A94A6">· · ·</text>
+<text x="957" y="713" font-size="34" fill="#8A94A6">淡出</text>
+<text x="70" y="850" font-size="38" font-weight="700" fill="#245FBB">γ = 0.99 — horizon 100</text>
+<line x1="70" y1="955" x2="1105" y2="955" stroke="#111111" stroke-width="7"/>
+<path d="M 1105 955 L 1080 945 L 1080 965 Z" fill="#111111"/>
+<circle cx="173" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="173" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="173" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="277" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="277" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="277" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="381" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="381" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="381" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="485" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="485" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="485" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="589" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="589" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="589" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="693" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="693" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="693" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="797" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="797" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="797" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<circle cx="901" cy="955" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="901" cy="955" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="901" y="967.2" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">r</text>
+<text x="1067" y="900" font-size="38" font-weight="700" fill="#245FBB" text-anchor="middle">100</text>
+<text x="70" y="1165" font-size="34" font-weight="700" fill="#111111">0.9 看 10 步，0.99 看 100 步，</text>
+<text x="70" y="1225" font-size="34" font-weight="700" fill="#111111">耐心翻了十倍。</text>
+</g>
+</svg>

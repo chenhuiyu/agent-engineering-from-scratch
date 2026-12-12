@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">Rewards shrink with distance</title><desc id="desc">A little delivery robot walks a winding path; the coin right next to it is biggest, the one a few steps away is medium, the far one is tiny and faded; the flag marks the end of the episode.</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The future shrinks with distance.</text><path d="M70.0 118.0 L200.8 118.4 L331.7 119.0 L462.5 118.6 L593.3 118.5 L724.2 116.2 L855.0 118.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M120.0 760.0 L260.0 700.0 L380.0 740.0 L520.0 620.0 L640.0 640.0 L760.0 480.0 L800.0 380.0" fill="none" stroke="#6E8FB8" stroke-width="8"/><path d="M 120.0 660.5 L 180.0 659.8 Q 192.0 660.0 192.0 672.0 L 193.4 728.0 Q 192.0 740.0 180.0 740.0 L 120.0 738.5 Q 108.0 740.0 108.0 728.0 L 106.2 672.0 Q 108.0 660.0 120.0 660.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><path d="M 134.0 621.9 L 166.0 623.7 Q 176.0 622.0 176.0 632.0 L 174.8 650.0 Q 176.0 660.0 166.0 660.0 L 134.0 661.6 Q 124.0 660.0 124.0 650.0 L 125.1 632.0 Q 124.0 622.0 134.0 622.0 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><circle cx="138" cy="640" r="6" fill="#111111"/><circle cx="162" cy="640" r="6" fill="#111111"/><path d="M150.0 622.0 L150.5 619.0 L149.6 616.0 L150.0 613.0 L150.4 610.0 L150.8 607.0 L150.0 604.0" fill="none" stroke="#245FBB" stroke-width="7"/><circle cx="150" cy="598" r="8" fill="#245FBB"/><circle cx="124" cy="752" r="14" fill="none" stroke="#111111" stroke-width="8"/><circle cx="176" cy="752" r="14" fill="none" stroke="#111111" stroke-width="8"/><text x="150" y="692" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">r</text><text x="150" y="830" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">robot</text><path d="M382.6 690.0 L376.6 716.9 L357.2 737.2 L330.0 739.7 L303.9 735.2 L285.6 715.7 L280.0 690.0 L283.7 663.2 L304.2 645.3 L330.0 639.0 L356.4 644.2 L374.4 664.4 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="8"/><text x="330" y="702" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">1</text><path d="M600.2 600.0 L594.9 620.1 L578.9 632.8 L560.0 638.8 L541.3 632.3 L526.3 619.5 L520.1 600.0 L525.8 580.3 L541.1 567.3 L560.0 564.0 L579.1 566.9 L593.0 581.0 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="8"/><text x="560" y="612" font-size="34" font-weight="700" fill="#9A5707" text-anchor="middle">γ</text><path d="M751.5 470.0 L748.9 480.9 L740.7 488.5 L730.0 490.6 L719.6 488.0 L713.3 479.7 L709.9 470.0 L712.3 459.8 L718.8 450.6 L730.0 451.4 L740.0 452.7 L746.3 460.6 Z" fill="#FFF0D6" stroke="#9A5707" stroke-width="8"/><text x="730" y="482" font-size="24" font-weight="700" fill="#9A5707" text-anchor="middle">γ²</text><path d="M220.0 660.0 L233.3 660.8 L246.7 659.9 L260.0 659.6 L273.3 661.8 L286.7 660.5 L300.0 660.0" fill="none" stroke="#245FBB" stroke-width="9"/><path d="M 300.0 660.0 L 274.0 670.9 L 274.0 649.1 Z" fill="#245FBB"/><path d="M420.0 600.0 L429.5 595.2 L440.2 593.8 L450.4 591.3 L460.0 586.6 L469.6 582.1 L480.0 580.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 480.0 580.0 L 463.7 594.3 L 458.4 578.4 Z" fill="#245FBB"/><path d="M640.0 520.0 L647.8 514.1 L656.0 508.9 L664.8 504.6 L672.7 499.0 L681.9 495.3 L690.0 490.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M 690.0 490.0 L 681.0 502.2 L 675.0 492.2 Z" fill="#245FBB"/><text x="450" y="560" font-size="26" font-weight="700" fill="#245FBB" text-anchor="middle">smaller with distance</text><path d="M800.0 380.0 L801.7 356.7 L801.7 333.3 L799.6 310.0 L801.9 286.7 L798.7 263.3 L800.0 240.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M 800 240 L 856 258 L 800 278 Z" fill="#B4233A"/><text x="800" y="216" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">END</text><text x="70" y="880" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">A reward ten steps away is worth less than one now.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">Rewards shrink with distance</title>
+<desc id="desc">A little delivery robot walks a winding path; the coin right next to it is biggest, the one a few steps away is medium, the far one is tiny and faded; the flag marks the end of the episode.</desc>
+<rect width="1200" height="1200" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="72" font-size="46" font-weight="700" fill="#111111">The future shrinks with distance.</text>
+<path d="M 70 110 L 300 112 L 530 109 L 760 112 L 990 109 L 1130 110" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 200 1010 L 320 985 L 440 955 L 580 880 L 740 805 L 850 720 L 960 645 L 1025 575 L 1067 520" fill="none" stroke="#6E8FB8" stroke-width="8"/>
+<path d="M 185.6 999.9 L 183.8 1016.9" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 214.4 999.9 L 216.2 1016.9" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="183.8" cy="1018.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<ellipse cx="216.2" cy="1018.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<path d="M 162.6 954.8 Q 150.7 975.2 155.8 995.6" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 237.4 954.8 Q 256.1 922.5 249.3 895.3" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="200" cy="960.8" rx="40.8" ry="44.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="200" cy="880" r="35.7" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="187.2" cy="875.8" r="5.5" fill="#2E2E2E"/>
+<circle cx="212.8" cy="875.8" r="5.5" fill="#2E2E2E"/>
+<path d="M 187.2 891 Q 200 903 212.8 891" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<circle cx="177.1" cy="889.4" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="222.9" cy="889.4" r="7" fill="#FF9E9E" opacity="0.55"/>
+<text x="200" y="985" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">r</text>
+<text x="200" y="1095" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">robot</text>
+<circle cx="440" cy="950" r="68" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="440" cy="950" r="49" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="440" y="966.6" font-size="46" font-weight="700" fill="#9A5707" text-anchor="middle">1</text>
+<circle cx="740" cy="800" r="55" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="740" cy="800" r="39.6" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="740" y="815.8" font-size="44" font-weight="700" fill="#9A5707" text-anchor="middle">γ</text>
+<circle cx="960" cy="640" r="42" fill="#FFF0D6" stroke="#9A5707" stroke-width="5"/>
+<circle cx="960" cy="640" r="30.2" fill="none" stroke="#9A5707" stroke-width="3"/>
+<text x="960" y="650.8" font-size="30" font-weight="700" fill="#9A5707" text-anchor="middle">γ²</text>
+<line x1="520" y1="895" x2="660" y2="820" stroke="#245FBB" stroke-width="7"/>
+<path d="M 660 820 L 650.2 832.6 L 644 821.1 Z" fill="#245FBB"/>
+<line x1="810" y1="745" x2="895" y2="685" stroke="#245FBB" stroke-width="6"/>
+<path d="M 895 685 L 886.8 698.8 L 879.3 688.1 Z" fill="#245FBB"/>
+<text x="600" y="700" font-size="28" fill="#245FBB" text-anchor="middle">smaller with distance</text>
+<line x1="1067" y1="520" x2="1067" y2="330" stroke="#111111" stroke-width="8"/>
+<path d="M 1067 330 L 1130 350 L 1067 372 Z" fill="#B4233A"/>
+<text x="1067" y="305" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">END</text>
+<text x="70" y="1155" font-size="34" font-weight="700" fill="#111111">A reward ten steps away is worth less than one now.</text>
+</g>
+</svg>
