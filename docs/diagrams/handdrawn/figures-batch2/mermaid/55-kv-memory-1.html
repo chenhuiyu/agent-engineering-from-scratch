@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>55-kv-memory-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 55-kv-memory-1 — generated from docs/diagrams/mermaid/55-kv-memory-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Model geometry", "label_zh": "Model geometry"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "KV bytes per token", "label_zh": "KV bytes per token"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Round lengths to pages", "label_zh": "Round lengths to pages"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Used and allocated bytes", "label_zh": "Used and allocated bytes"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "55-kv-memory-1", "title": {"en": "KV cache memory and page fragmentation"}, "desc": {"en": "Flowchart: Model geometry to Used and allocated bytes (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('55-kv-memory-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
