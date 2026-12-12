@@ -444,5 +444,10 @@
     "81-ttl-timeline",
     "81-ttl-staircase",
     "81-ttl-states"
+  ],
+  "83-mmr": [
+    "83-market-picks",
+    "83-crossing-lines",
+    "83-team-picks"
   ]
 }

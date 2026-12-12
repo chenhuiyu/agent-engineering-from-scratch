@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>83-market-picks — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 83-market-picks: five document cards a-e, like fruit at a market.
+// a is tall and bright, b is a photocopy stamped SAME!, c and d overlap like
+// Venn circles, e is small and holds a different-shaped fact. A hand picks
+// a, then c, then e, while b sits crossed out.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('83-market-picks:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 660;
+  if (zh) {
+    b.push(D.T(70, 130, '五份文档，只挑三份。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Five documents, three picks.', 44, { weight: 700, fatten: true }));
+  }
+  const lines = (x, y0, w) => {
+    let s = '';
+    for (let i = 0; i < 3; i++) {
+      s += D.path(D.wline(R, x + 16, y0 + i * 26, x + w - 16, y0 + i * 26, 1.5), { stroke: D.INK, sw: 5 });
+    }
+    return s;
+  };
+  // Card a: tall and bright.
+  b.push(D.path(D.wrect(R, 40, 250, 150, 290, 14, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(115, 318, 'a', 44, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(lines(40, 350, 150));
+  // Card b: the photocopy, stamped SAME! and crossed out.
+  b.push(D.path(D.wrect(R, 210, 290, 150, 240, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(285, 368, 'b', 44, { weight: 700, anchor: 'middle' }));
+  b.push(lines(210, 400, 150));
+  b.push(D.path(D.wline(R, 222, 302, 348, 518, 1.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 348, 302, 222, 518, 1.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wrect(R, 228, 452, 104, 46, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  b.push(D.T(280, 484, zh ? '一样！' : 'SAME!', 26, { weight: 700, anchor: 'middle' }));
+  // Card c and card d, overlapping like two Venn circles.
+  b.push(D.path(D.wrect(R, 390, 290, 140, 240, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(460, 368, 'c', 44, { weight: 700, anchor: 'middle' }));
+  b.push(lines(390, 400, 140));
+  b.push(D.path(D.wrect(R, 480, 290, 140, 240, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(550, 368, 'd', 44, { weight: 700, anchor: 'middle' }));
+  b.push(lines(480, 400, 140));
+  // Card e: small, off to the side, holding a different-shaped fact.
+  b.push(D.path(D.wrect(R, 650, 350, 130, 160, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(715, 408, 'e', 44, { weight: 700, anchor: 'middle' }));
+  b.push(`<path d="M 715 432 L 739 472 L 691 472 Z" fill="none" stroke="${D.INK}" stroke-width="6" stroke-linejoin="round"/>`);
+  // Pick badges: 1 on a, 2 on c, 3 on e.
+  const badge = (cx, cy, n) => {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="26" fill="${D.BUDGET}" stroke="${D.INK}" stroke-width="4"/>`);
+    b.push(D.T(cx, cy + 11, String(n), 30, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  };
+  badge(202, 262, 1);
+  badge(522, 312, 2);
+  badge(772, 362, 3);
+  // A hand reaching down from the top left toward card a: palm, index
+  // finger pointing down at the card, curled fingers, thumb, and a sleeve.
+  b.push(D.path(D.wline(R, 42, 158, 104, 196, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 72, 142, 134, 180, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 130, 208, 30, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 118 232 L 118 246 Q 118 258 130 258 Q 142 258 142 246 L 142 232', { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 102 200 Q 88 214 100 228', { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(70, 640, '先挑 a，再挑 c，再挑 e，复印件不要。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 640, 'Pick a, then c, then e. Skip the copy.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '五份文档像市场上的水果，只挑三份' : 'Five documents like fruit at a market, pick three';
+  const desc = zh
+    ? 'a 又高又亮，b 是 a 的复印件、盖着“一样！”的章，c 和 d 像维恩圆一样重叠，e 又小又靠边、拿着一个形状不同的事实。一只手先挑 a，再挑 c，再挑 e，b 被划掉了。'
+    : 'a is tall and bright, b is a photocopy of a stamped SAME!, c and d overlap like Venn circles, e is small and holds a different-shaped fact. A hand picks a, then c, then e, while b sits crossed out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

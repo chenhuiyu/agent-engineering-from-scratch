@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>83-crossing-lines — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 83-crossing-lines: two lines crossing like two roads on a map.
+// b: steep, low start. c: shallow, high start. They cross at λ ≈ 0.818.
+// Plot: x 180..760 maps λ 0..1, y 620 (low) .. 180 (high).
+// b: (180,620) -> (760,301); c: (180,280) -> (760,377); crossing (654,359).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('83-crossing-lines:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 770;
+  if (zh) {
+    b.push(D.T(70, 130, '两条线在 λ ≈ 0.818 处相交。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Two lines cross at λ ≈ 0.818.', 44, { weight: 700, fatten: true }));
+  }
+  // Shaded left region: c wins (between the lines, left of the crossing).
+  b.push(`<path d="M 180 280 L 654 359 L 180 620 Z" fill="#E1F4E6" stroke="none"/>`);
+  // Axes.
+  b.push(D.axes(R, 180, 620, 800, 180, {
+    xticks: [{ x: 180, label: '0' }, { x: 470, label: '0.5' }, { x: 760, label: '1' }],
+  }));
+  b.push(D.T(160, 200, zh ? '得分' : 'score', 27, { fill: D.MUTED, anchor: 'end' }));
+  b.push(D.T(812, 655, 'λ', 27, { fill: D.MUTED, anchor: 'middle' }));
+  // The two lines.
+  b.push(D.curveLine([[180, 620], [760, 301]], { color: D.INK, sw: 8 }));
+  b.push(D.curveLine([[180, 280], [760, 377]], { color: D.INK, sw: 8 }));
+  // Line labels.
+  b.push(D.T(196, 215, zh ? 'c：平缓、起点高' : 'c: shallow, high start', 27, { weight: 700 }));
+  b.push(D.T(180, 686, zh ? 'b：陡峭、起点低' : 'b: steep, low start', 27, { weight: 700 }));
+  // Region labels.
+  b.push(D.T(338, 430, zh ? 'c 获胜' : 'c wins', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(745, 272, zh ? 'b 获胜' : 'b wins', 30, { weight: 700, anchor: 'middle' }));
+  // Crossing dot with a leader to the λ label.
+  b.push(`<circle cx="654" cy="359" r="13" fill="${D.SUCCESS}" stroke="${D.INK}" stroke-width="4"/>`);
+  b.push(`<path d="${D.wline(R, 668, 372, 700, 490, 1.5)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="10 8"/>`);
+  b.push(D.T(690, 528, 'λ ≈ 0.818', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(70, 748, '胜负在交点处翻转。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 748, 'The winner flips at the crossing.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两条线相交，胜负在交点处翻转' : 'Two lines crossing, the winner flips at the crossing';
+  const desc = zh
+    ? '陡峭的 b 起点低、平缓的 c 起点高，两条线在 λ 约 0.818 处相交，左侧 c 获胜、右侧 b 获胜。'
+    : 'The steep line b starts low and the shallow line c starts high; they cross at λ ≈ 0.818, with c winning on the left and b winning on the right.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

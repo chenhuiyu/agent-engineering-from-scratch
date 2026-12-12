@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>83-team-picks — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 83-team-picks: greedy picks a first, then gets stuck between b and
+// c. a is 0.99 similar to each of them; b and c are 0 similar to each other.
+// The thought bubble shows {b, c} = 0.99 versus {a, b} = 0.5.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('83-team-picks:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 950;
+  if (zh) {
+    b.push(D.T(70, 130, '贪心先挑 a，然后卡住了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 130, 'Greedy picks a — then gets stuck.', 44, { weight: 700, fatten: true }));
+  }
+  const cardLines = (x, y0, w) => {
+    let s = '';
+    for (let i = 0; i < 3; i++) {
+      s += D.path(D.wline(R, x + 18, y0 + i * 22, x + w - 18, y0 + i * 22, 1.5), { stroke: D.INK, sw: 5 });
+    }
+    return s;
+  };
+  // Big central card a.
+  b.push(D.path(D.wrect(R, 330, 230, 240, 170, 14, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(450, 300, 'a', 54, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  b.push(cardLines(330, 330, 240));
+  // A hand reaching for a from the left.
+  b.push(D.path(D.wline(R, 120, 268, 268, 300, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 128, 296, 276, 322, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 292, 312, 26, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 314 302 L 324 302 Q 334 312 324 322 L 314 322', { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 282 334 Q 292 346 304 336', { stroke: D.INK, sw: 7 }));
+  // Arrows a -> b and a -> c, each marked 0.99 similar.
+  b.push(D.arrow(R, 400, 405, 225, 565, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(210, 470, zh ? '0.99 相似' : '0.99 similar', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 500, 405, 675, 565, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(690, 470, zh ? '0.99 相似' : '0.99 similar', 24, { weight: 700, anchor: 'middle' }));
+  // Smaller cards b and c.
+  b.push(D.path(D.wrect(R, 90, 580, 180, 140, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(180, 642, 'b', 44, { weight: 700, anchor: 'middle' }));
+  b.push(cardLines(90, 660, 180));
+  b.push(D.path(D.wrect(R, 630, 580, 180, 140, 14, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(720, 642, 'c', 44, { weight: 700, anchor: 'middle' }));
+  b.push(cardLines(630, 660, 180));
+  // No arrow between b and c: a dashed gap marked 0 similar.
+  b.push(`<path d="${D.wline(R, 285, 650, 615, 650, 1.5)}" fill="none" stroke="${D.INK}" stroke-width="5" stroke-dasharray="12 10"/>`);
+  b.push(D.T(450, 620, zh ? '0 相似' : '0 similar', 27, { weight: 700, anchor: 'middle' }));
+  // Stuck between b and c: a small head with a question mark.
+  b.push(D.path(D.wcircle(R, 450, 742, 26, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="441" cy="736" r="4" fill="${D.INK}"/><circle cx="459" cy="736" r="4" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, 440, 754, 460, 754, 1.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(492, 756, '?', 34, { weight: 700, anchor: 'middle' }));
+  // Thought bubble: the pair comparison.
+  b.push(`<circle cx="450" cy="782" r="6" fill="none" stroke="${D.INK}" stroke-width="4"/>`);
+  b.push(D.path(D.wrect(R, 240, 802, 420, 130, 18, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 852, '{b, c} = 0.99', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 904, '{a, b} = 0.5', 30, { weight: 700, anchor: 'middle' }));
+  const title = zh ? '贪心先挑 a，却错过了最好的搭档' : 'Greedy picks a first and misses the best pair';
+  const desc = zh
+    ? '中央大卡片 a 与小卡片 b、c 各有 0.99 相似，b 与 c 之间没有箭头、0 相似。思考气泡里是 {b, c} 值 0.99 对 {a, b} 值 0.5。'
+    : 'The big central card a is 0.99 similar to each of b and c, while b and c have no arrow between them and are 0 similar. The thought bubble shows {b, c} worth 0.99 versus {a, b} worth 0.5.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

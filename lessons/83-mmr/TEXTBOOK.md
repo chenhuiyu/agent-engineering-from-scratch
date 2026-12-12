@@ -73,7 +73,9 @@ Pick **c** with $0.30$. Document b is the second most relevant passage in the wh
 
 Pick **e** with $0.10$. The final selection is $[\text{a}, \text{c}, \text{e}]$. Compare that with pure relevance, which would have picked $[\text{a}, \text{b}, \text{c}]$: two copies of the same fact plus one more. MMR traded b away — the second most relevant document — and got e instead, the least relevant one, because e covers ground nothing else selected covers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one warm orange accent and big bold labels. Draw five document cards labelled a to e in a row; a is tall and bright, b is a photocopy of a with a "SAME!" stamp, c and d overlap like two Venn circles, e is small and off to the side holding a different-shaped fact. A hand picks a, then c, then e, while b sits crossed out. The picture should read like choosing fruit at a market, not a chart.]
+![Five document cards, pick a, then c, then e; b the copy is crossed out](../../docs/diagrams/textbook/83-market-picks.svg)
+
+**Figure 83.1.** Pick a first, then c, then e. b is a copy of a, so it is crossed out — diversity beats duplication.
 
 Now move the knob and watch the selection change. These are the actual outputs of the reference implementation on the same five documents with $k = 3$:
 
@@ -186,7 +188,9 @@ Apply it to step 2 of the handbook example, where the selected set is $\{\text{a
 
 That number explains the whole table in Section 3. Below $\lambda \approx 0.818$, c scores higher than b, and the second pick is c. Above it, b scores higher, and the second pick is b. At $\lambda = 0.7$ the scores are $0.33$ for b and $0.46$ for c, so c wins — matching the measured selection $[\text{a}, \text{c}, \text{b}]$. At $\lambda = 1.0$ the scores are $0.9$ for b and $0.7$ for c, so b wins — matching $[\text{a}, \text{b}, \text{c}]$. The crossover is not a vague region; it is a single number, $0.818$, and it is computable from the relevance and similarity values before any selection runs.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw two straight lines crossing on a small graph: one steep line labelled "b: steep, low start" and one shallow line labelled "c: shallow, high start", crossing at a point marked with a big dot and the label "lambda about 0.818". Shade the left side "c wins" and the right side "b wins". The picture should read like two roads crossing on a map, not a chart.]
+![Two lines crossing at λ ≈ 0.818; c wins on the left, b wins on the right](../../docs/diagrams/textbook/83-crossing-lines.svg)
+
+**Figure 83.2.** The steep line b starts low and the shallow line c starts high; they cross at λ ≈ 0.818, and the winner flips there.
 
 There is a practical consequence. The selection changes only at crossover points, so the number of distinct selections as $\lambda$ moves from $0$ to $1$ is small — bounded by the number of candidate pairs, not by the number of $\lambda$ values you could try. Sweeping $\lambda$ in steps of $0.01$ gives 101 runs, but most of them produce identical selections. A smarter sweep computes the crossovers first and tests one $\lambda$ value in each interval between them. And there is a design consequence too: if the crossover between your two best candidates sits at $\lambda = 0.818$, then a "balanced" choice of $\lambda = 0.5$ is not balanced at all for that pair — it is deep in c's territory. Balance is a property of the numbers, not of the knob's midpoint.
 
@@ -212,7 +216,9 @@ Second, the cost. The naive implementation recomputes every candidate's redundan
 
 The fix is the observation from Section 6: redundancy is a running maximum. When a new document is selected, each remaining candidate's redundancy becomes the maximum of its old redundancy and its similarity to the new document — one lookup per candidate per step. That brings the total to $O(n \cdot k)$ lookups: $100,000 \times 50 = 5,000,000$ for the large case, fifty times fewer. The reference implementation in this chapter uses the naive form, because it is clearer to read; the cached form is the stretch assignment in the core lesson, and it is the version you would deploy. The lesson is general: a greedy algorithm's cost is usually dominated by the score it recomputes, and the first optimisation is to update the score incrementally instead of recomputing it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one purple accent and big bold labels. Draw three document cards: a big central card labelled "a" with two arrows to smaller cards "b" and "c", each arrow marked "0.99 similar"; b and c have no arrow between them, marked "0 similar". A hand reaches for a first, then looks stuck between b and c, while a thought bubble shows the pair {b, c} worth 0.99 versus the pair {a, b} worth 0.5. The picture should read like picking teammates, not a chart.]
+![Greedy picks a first, then stuck between b and c; the best pair is {b, c}](../../docs/diagrams/textbook/83-team-picks.svg)
+
+**Figure 83.3.** Greedy picks a first, then must choose between b and c — but the best pair, {b, c} at 0.99, never includes a.
 
 ## 9. The cost of remembering the maximum
 
