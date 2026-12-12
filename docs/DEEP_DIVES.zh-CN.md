@@ -6,21 +6,23 @@
 
 学习流程：主讲义与图 → 独立实现原始练习并通过测试 → 进阶手算 → 新失败测试与扩展实现 → 对照实验 → ADR 评审。编号为稳定 ID，按照主目录及前置课安排学习，不要求按编号线性学习。
 
+[零基础入口](../textbook/START.zh-CN.md) · [12 章完整教材与研究 Notebook](../textbook/README.zh-CN.md)
+
 | 编号 | 专题 | 基础 | 进阶 |
 |---|---|---|---|
 | 01 | Python 消息契约 | [主讲义](../lessons/01-python-data/README.zh-CN.md) | [进阶研读](../lessons/01-python-data/DEEP_DIVE.zh-CN.md) |
-| 02 | HTTP 与游标分页 | [主讲义](../lessons/02-http-pagination/README.zh-CN.md) | [进阶研读](../lessons/02-http-pagination/DEEP_DIVE.zh-CN.md) |
+| 02 | HTTP 与游标分页 | [主讲义](../lessons/02-http-pagination/README.zh-CN.md) | [进阶研读](../lessons/02-http-pagination/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/02-http-pagination/TEXTBOOK.zh-CN.md) |
 | 03 | 异步并发与取消 | [主讲义](../lessons/03-async-resilience/README.zh-CN.md) | [进阶研读](../lessons/03-async-resilience/DEEP_DIVE.zh-CN.md) |
 | 04 | LLM 自回归与结构化输出 | [主讲义](../lessons/04-llm-foundations/README.zh-CN.md) | [进阶研读](../lessons/04-llm-foundations/DEEP_DIVE.zh-CN.md) |
-| 05 | 工具调用与授权 | [主讲义](../lessons/05-tool-calling/README.zh-CN.md) | [进阶研读](../lessons/05-tool-calling/DEEP_DIVE.zh-CN.md) |
-| 06 | Agent Loop | [主讲义](../lessons/06-agent-loop/README.zh-CN.md) | [进阶研读](../lessons/06-agent-loop/DEEP_DIVE.zh-CN.md) |
+| 05 | 工具调用与授权 | [主讲义](../lessons/05-tool-calling/README.zh-CN.md) | [进阶研读](../lessons/05-tool-calling/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/05-tool-calling/TEXTBOOK.zh-CN.md) |
+| 06 | Agent Loop | [主讲义](../lessons/06-agent-loop/README.zh-CN.md) | [进阶研读](../lessons/06-agent-loop/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/06-agent-loop/TEXTBOOK.zh-CN.md) |
 | 07 | 工作流与规划 | [主讲义](../lessons/07-workflows-planning/README.zh-CN.md) | [进阶研读](../lessons/07-workflows-planning/DEEP_DIVE.zh-CN.md) |
-| 08 | 上下文预算 | [主讲义](../lessons/08-context-engineering/README.zh-CN.md) | [进阶研读](../lessons/08-context-engineering/DEEP_DIVE.zh-CN.md) |
-| 09 | RAG 检索 | [主讲义](../lessons/09-rag-retrieval/README.zh-CN.md) | [进阶研读](../lessons/09-rag-retrieval/DEEP_DIVE.zh-CN.md) |
-| 10 | 记忆生命周期 | [主讲义](../lessons/10-memory/README.zh-CN.md) | [进阶研读](../lessons/10-memory/DEEP_DIVE.zh-CN.md) |
+| 08 | 上下文预算 | [主讲义](../lessons/08-context-engineering/README.zh-CN.md) | [进阶研读](../lessons/08-context-engineering/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/08-context-engineering/TEXTBOOK.zh-CN.md) |
+| 09 | RAG 检索 | [主讲义](../lessons/09-rag-retrieval/README.zh-CN.md) | [进阶研读](../lessons/09-rag-retrieval/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/09-rag-retrieval/TEXTBOOK.zh-CN.md) |
+| 10 | 记忆生命周期 | [主讲义](../lessons/10-memory/README.zh-CN.md) | [进阶研读](../lessons/10-memory/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/10-memory/TEXTBOOK.zh-CN.md) |
 | 11 | MCP 协议 | [主讲义](../lessons/11-mcp/README.zh-CN.md) | [进阶研读](../lessons/11-mcp/DEEP_DIVE.zh-CN.md) |
 | 12 | 多 Agent 协作 | [主讲义](../lessons/12-multi-agent/README.zh-CN.md) | [进阶研读](../lessons/12-multi-agent/DEEP_DIVE.zh-CN.md) |
-| 13 | Harness 持久执行 | [主讲义](../lessons/13-harness/README.zh-CN.md) | [进阶研读](../lessons/13-harness/DEEP_DIVE.zh-CN.md) |
+| 13 | Harness 持久执行 | [主讲义](../lessons/13-harness/README.zh-CN.md) | [进阶研读](../lessons/13-harness/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/13-harness/TEXTBOOK.zh-CN.md) |
 | 14 | 评估设计 | [主讲义](../lessons/14-evaluation/README.zh-CN.md) | [进阶研读](../lessons/14-evaluation/DEEP_DIVE.zh-CN.md) |
 | 15 | 可观测性 | [主讲义](../lessons/15-observability/README.zh-CN.md) | [进阶研读](../lessons/15-observability/DEEP_DIVE.zh-CN.md) |
 | 16 | 安全威胁模型 | [主讲义](../lessons/16-security/README.zh-CN.md) | [进阶研读](../lessons/16-security/DEEP_DIVE.zh-CN.md) |
@@ -40,7 +42,7 @@
 | 30 | 租户隔离 | [主讲义](../lessons/30-tenant-isolation/README.zh-CN.md) | [进阶研读](../lessons/30-tenant-isolation/DEEP_DIVE.zh-CN.md) |
 | 31 | 令牌桶 | [主讲义](../lessons/31-rate-limit/README.zh-CN.md) | [进阶研读](../lessons/31-rate-limit/DEEP_DIVE.zh-CN.md) |
 | 32 | 成本预算 | [主讲义](../lessons/32-budget/README.zh-CN.md) | [进阶研读](../lessons/32-budget/DEEP_DIVE.zh-CN.md) |
-| 33 | 配对 Bootstrap | [主讲义](../lessons/33-paired-evals/README.zh-CN.md) | [进阶研读](../lessons/33-paired-evals/DEEP_DIVE.zh-CN.md) |
+| 33 | 配对 Bootstrap | [主讲义](../lessons/33-paired-evals/README.zh-CN.md) | [进阶研读](../lessons/33-paired-evals/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/33-paired-evals/TEXTBOOK.zh-CN.md) |
 | 34 | 轨迹评估 | [主讲义](../lessons/34-trace-evals/README.zh-CN.md) | [进阶研读](../lessons/34-trace-evals/DEEP_DIVE.zh-CN.md) |
 | 35 | 灰度发布 | [主讲义](../lessons/35-release-gates/README.zh-CN.md) | [进阶研读](../lessons/35-release-gates/DEEP_DIVE.zh-CN.md) |
 | 36 | 模型路由 | [主讲义](../lessons/36-model-routing/README.zh-CN.md) | [进阶研读](../lessons/36-model-routing/DEEP_DIVE.zh-CN.md) |
@@ -56,15 +58,15 @@
 | 46 | 分组留出 | [主讲义](../lessons/46-grouped-eval-splits/README.zh-CN.md) | [进阶研读](../lessons/46-grouped-eval-splits/DEEP_DIVE.zh-CN.md) |
 | 47 | 折扣回报 | [主讲义](../lessons/47-discounted-returns/README.zh-CN.md) | [进阶研读](../lessons/47-discounted-returns/DEEP_DIVE.zh-CN.md) |
 | 48 | GAE | [主讲义](../lessons/48-gae/README.zh-CN.md) | [进阶研读](../lessons/48-gae/DEEP_DIVE.zh-CN.md) |
-| 49 | PPO | [主讲义](../lessons/49-ppo-objective/README.zh-CN.md) | [进阶研读](../lessons/49-ppo-objective/DEEP_DIVE.zh-CN.md) |
+| 49 | PPO | [主讲义](../lessons/49-ppo-objective/README.zh-CN.md) | [进阶研读](../lessons/49-ppo-objective/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/49-ppo-objective/TEXTBOOK.zh-CN.md) |
 | 50 | DPO | [主讲义](../lessons/50-dpo-loss/README.zh-CN.md) | [进阶研读](../lessons/50-dpo-loss/DEEP_DIVE.zh-CN.md) |
-| 51 | GRPO | [主讲义](../lessons/51-grpo-advantages/README.zh-CN.md) | [进阶研读](../lessons/51-grpo-advantages/DEEP_DIVE.zh-CN.md) |
+| 51 | GRPO | [主讲义](../lessons/51-grpo-advantages/README.zh-CN.md) | [进阶研读](../lessons/51-grpo-advantages/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/51-grpo-advantages/TEXTBOOK.zh-CN.md) |
 | 52 | REINFORCE | [主讲义](../lessons/52-reinforce-bandit/README.zh-CN.md) | [进阶研读](../lessons/52-reinforce-bandit/DEEP_DIVE.zh-CN.md) |
 | 53 | Beam Search | [主讲义](../lessons/53-beam-search/README.zh-CN.md) | [进阶研读](../lessons/53-beam-search/DEEP_DIVE.zh-CN.md) |
-| 54 | 在线 Attention | [主讲义](../lessons/54-online-attention/README.zh-CN.md) | [进阶研读](../lessons/54-online-attention/DEEP_DIVE.zh-CN.md) |
+| 54 | 在线 Attention | [主讲义](../lessons/54-online-attention/README.zh-CN.md) | [进阶研读](../lessons/54-online-attention/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/54-online-attention/TEXTBOOK.zh-CN.md) |
 | 55 | KV Cache | [主讲义](../lessons/55-kv-memory/README.zh-CN.md) | [进阶研读](../lessons/55-kv-memory/DEEP_DIVE.zh-CN.md) |
 | 56 | Prefix Cache | [主讲义](../lessons/56-prefix-cache/README.zh-CN.md) | [进阶研读](../lessons/56-prefix-cache/DEEP_DIVE.zh-CN.md) |
-| 57 | 推测采样 | [主讲义](../lessons/57-speculative-sampling/README.zh-CN.md) | [进阶研读](../lessons/57-speculative-sampling/DEEP_DIVE.zh-CN.md) |
+| 57 | 推测采样 | [主讲义](../lessons/57-speculative-sampling/README.zh-CN.md) | [进阶研读](../lessons/57-speculative-sampling/DEEP_DIVE.zh-CN.md)  · [教材](../lessons/57-speculative-sampling/TEXTBOOK.zh-CN.md) |
 | 58 | 连续批处理 | [主讲义](../lessons/58-continuous-batching/README.zh-CN.md) | [进阶研读](../lessons/58-continuous-batching/DEEP_DIVE.zh-CN.md) |
 | 59 | AST 索引 | [主讲义](../lessons/59-ast-index/README.zh-CN.md) | [进阶研读](../lessons/59-ast-index/DEEP_DIVE.zh-CN.md) |
 | 60 | 文件窗口 | [主讲义](../lessons/60-file-windows/README.zh-CN.md) | [进阶研读](../lessons/60-file-windows/DEEP_DIVE.zh-CN.md) |

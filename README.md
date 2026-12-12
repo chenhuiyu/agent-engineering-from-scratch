@@ -4,9 +4,9 @@
 
 **Learn AI agents by building them, not just by importing them.**
 
-v0.7 · 100 bilingual hands-on labs · Python 3.11+ · offline-first
+v0.8 · 100 bilingual hands-on labs · Python 3.11+ · offline-first
 
-For learners with no agent experience; expert-level outcomes require substantial independent production practice. Labs are teaching components, not production services.
+For readers with zero programming or agent experience, with deeper mathematics and production-system tracks for experienced engineers. Expert outcomes require independent practice. Labs are teaching components, not production services.
 
 ![Course map: six phases from systems foundations to architecture, feeding four capstones](docs/diagrams/mermaid/readme-overview.svg)
 
@@ -24,6 +24,12 @@ graph LR
 
 </details>
 
+## New to agents? Start here
+
+**[Zero-experience onboarding: Python, terminal and first program](textbook/START.md)** · [Textbook edition (first 12 chapters)](textbook/README.md)
+
+First pass: intuition, worked examples and code. Second pass: derivations, counterexamples and research. No API key or GPU needed. All 100 existing lessons have deep dives; expanded textbook chapters and additional research notebooks currently cover 12 lessons.
+
 ## Deep dives for all 100 lessons
 
 [Full advanced reading catalog](docs/DEEP_DIVES.md) · Every lesson now has a bilingual companion with first principles, worked counterexamples, extension experiments and design review. Existing diagrams, labs and notebooks are preserved.
@@ -38,7 +44,7 @@ python scripts/check.py 02-http-pagination --exercise
 python capstone/demo.py
 ```
 
-Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference implementation) and `test_lab.py` (checks run by `scripts/check.py`). Eight lessons also ship a runnable Jupyter notebook — marked 📓 in the catalog below, each opens in Colab from the lesson page.
+Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference implementation) and `test_lab.py` (checks run by `scripts/check.py`). Eight core lessons ship a runnable Jupyter notebook; 12 textbook chapters additionally have research notebooks. The core notebooks are — marked 📓 in the catalog below, each opens in Colab from the lesson page.
 
 ## Paper reading and reproduction
 

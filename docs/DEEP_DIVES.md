@@ -6,21 +6,23 @@ Every core lab has a bilingual companion covering mechanism/derivation, worked e
 
 Study flow: read core notes and diagrams → implement and pass the original lab → derive the worked example → add a failing test and extension → compare baselines → defend a design decision. IDs are stable; follow prerequisites and the main catalog rather than numeric order.
 
+[Zero-experience start](../textbook/START.md) · [12 textbook chapters and research notebooks](../textbook/README.md)
+
 | ID | Topic | Core | Advanced |
 |---|---|---|---|
 | 01 | python data | [Core](../lessons/01-python-data/README.md) | [Deep dive](../lessons/01-python-data/DEEP_DIVE.md) |
-| 02 | http pagination | [Core](../lessons/02-http-pagination/README.md) | [Deep dive](../lessons/02-http-pagination/DEEP_DIVE.md) |
+| 02 | http pagination | [Core](../lessons/02-http-pagination/README.md) | [Deep dive](../lessons/02-http-pagination/DEEP_DIVE.md)  · [Textbook](../lessons/02-http-pagination/TEXTBOOK.md) |
 | 03 | async resilience | [Core](../lessons/03-async-resilience/README.md) | [Deep dive](../lessons/03-async-resilience/DEEP_DIVE.md) |
 | 04 | llm foundations | [Core](../lessons/04-llm-foundations/README.md) | [Deep dive](../lessons/04-llm-foundations/DEEP_DIVE.md) |
-| 05 | tool calling | [Core](../lessons/05-tool-calling/README.md) | [Deep dive](../lessons/05-tool-calling/DEEP_DIVE.md) |
-| 06 | agent loop | [Core](../lessons/06-agent-loop/README.md) | [Deep dive](../lessons/06-agent-loop/DEEP_DIVE.md) |
+| 05 | tool calling | [Core](../lessons/05-tool-calling/README.md) | [Deep dive](../lessons/05-tool-calling/DEEP_DIVE.md)  · [Textbook](../lessons/05-tool-calling/TEXTBOOK.md) |
+| 06 | agent loop | [Core](../lessons/06-agent-loop/README.md) | [Deep dive](../lessons/06-agent-loop/DEEP_DIVE.md)  · [Textbook](../lessons/06-agent-loop/TEXTBOOK.md) |
 | 07 | workflows planning | [Core](../lessons/07-workflows-planning/README.md) | [Deep dive](../lessons/07-workflows-planning/DEEP_DIVE.md) |
-| 08 | context engineering | [Core](../lessons/08-context-engineering/README.md) | [Deep dive](../lessons/08-context-engineering/DEEP_DIVE.md) |
-| 09 | rag retrieval | [Core](../lessons/09-rag-retrieval/README.md) | [Deep dive](../lessons/09-rag-retrieval/DEEP_DIVE.md) |
-| 10 | memory | [Core](../lessons/10-memory/README.md) | [Deep dive](../lessons/10-memory/DEEP_DIVE.md) |
+| 08 | context engineering | [Core](../lessons/08-context-engineering/README.md) | [Deep dive](../lessons/08-context-engineering/DEEP_DIVE.md)  · [Textbook](../lessons/08-context-engineering/TEXTBOOK.md) |
+| 09 | rag retrieval | [Core](../lessons/09-rag-retrieval/README.md) | [Deep dive](../lessons/09-rag-retrieval/DEEP_DIVE.md)  · [Textbook](../lessons/09-rag-retrieval/TEXTBOOK.md) |
+| 10 | memory | [Core](../lessons/10-memory/README.md) | [Deep dive](../lessons/10-memory/DEEP_DIVE.md)  · [Textbook](../lessons/10-memory/TEXTBOOK.md) |
 | 11 | mcp | [Core](../lessons/11-mcp/README.md) | [Deep dive](../lessons/11-mcp/DEEP_DIVE.md) |
 | 12 | multi agent | [Core](../lessons/12-multi-agent/README.md) | [Deep dive](../lessons/12-multi-agent/DEEP_DIVE.md) |
-| 13 | harness | [Core](../lessons/13-harness/README.md) | [Deep dive](../lessons/13-harness/DEEP_DIVE.md) |
+| 13 | harness | [Core](../lessons/13-harness/README.md) | [Deep dive](../lessons/13-harness/DEEP_DIVE.md)  · [Textbook](../lessons/13-harness/TEXTBOOK.md) |
 | 14 | evaluation | [Core](../lessons/14-evaluation/README.md) | [Deep dive](../lessons/14-evaluation/DEEP_DIVE.md) |
 | 15 | observability | [Core](../lessons/15-observability/README.md) | [Deep dive](../lessons/15-observability/DEEP_DIVE.md) |
 | 16 | security | [Core](../lessons/16-security/README.md) | [Deep dive](../lessons/16-security/DEEP_DIVE.md) |
@@ -40,7 +42,7 @@ Study flow: read core notes and diagrams → implement and pass the original lab
 | 30 | tenant isolation | [Core](../lessons/30-tenant-isolation/README.md) | [Deep dive](../lessons/30-tenant-isolation/DEEP_DIVE.md) |
 | 31 | rate limit | [Core](../lessons/31-rate-limit/README.md) | [Deep dive](../lessons/31-rate-limit/DEEP_DIVE.md) |
 | 32 | budget | [Core](../lessons/32-budget/README.md) | [Deep dive](../lessons/32-budget/DEEP_DIVE.md) |
-| 33 | paired evals | [Core](../lessons/33-paired-evals/README.md) | [Deep dive](../lessons/33-paired-evals/DEEP_DIVE.md) |
+| 33 | paired evals | [Core](../lessons/33-paired-evals/README.md) | [Deep dive](../lessons/33-paired-evals/DEEP_DIVE.md)  · [Textbook](../lessons/33-paired-evals/TEXTBOOK.md) |
 | 34 | trace evals | [Core](../lessons/34-trace-evals/README.md) | [Deep dive](../lessons/34-trace-evals/DEEP_DIVE.md) |
 | 35 | release gates | [Core](../lessons/35-release-gates/README.md) | [Deep dive](../lessons/35-release-gates/DEEP_DIVE.md) |
 | 36 | model routing | [Core](../lessons/36-model-routing/README.md) | [Deep dive](../lessons/36-model-routing/DEEP_DIVE.md) |
@@ -56,15 +58,15 @@ Study flow: read core notes and diagrams → implement and pass the original lab
 | 46 | grouped eval splits | [Core](../lessons/46-grouped-eval-splits/README.md) | [Deep dive](../lessons/46-grouped-eval-splits/DEEP_DIVE.md) |
 | 47 | discounted returns | [Core](../lessons/47-discounted-returns/README.md) | [Deep dive](../lessons/47-discounted-returns/DEEP_DIVE.md) |
 | 48 | gae | [Core](../lessons/48-gae/README.md) | [Deep dive](../lessons/48-gae/DEEP_DIVE.md) |
-| 49 | ppo objective | [Core](../lessons/49-ppo-objective/README.md) | [Deep dive](../lessons/49-ppo-objective/DEEP_DIVE.md) |
+| 49 | ppo objective | [Core](../lessons/49-ppo-objective/README.md) | [Deep dive](../lessons/49-ppo-objective/DEEP_DIVE.md)  · [Textbook](../lessons/49-ppo-objective/TEXTBOOK.md) |
 | 50 | dpo loss | [Core](../lessons/50-dpo-loss/README.md) | [Deep dive](../lessons/50-dpo-loss/DEEP_DIVE.md) |
-| 51 | grpo advantages | [Core](../lessons/51-grpo-advantages/README.md) | [Deep dive](../lessons/51-grpo-advantages/DEEP_DIVE.md) |
+| 51 | grpo advantages | [Core](../lessons/51-grpo-advantages/README.md) | [Deep dive](../lessons/51-grpo-advantages/DEEP_DIVE.md)  · [Textbook](../lessons/51-grpo-advantages/TEXTBOOK.md) |
 | 52 | reinforce bandit | [Core](../lessons/52-reinforce-bandit/README.md) | [Deep dive](../lessons/52-reinforce-bandit/DEEP_DIVE.md) |
 | 53 | beam search | [Core](../lessons/53-beam-search/README.md) | [Deep dive](../lessons/53-beam-search/DEEP_DIVE.md) |
-| 54 | online attention | [Core](../lessons/54-online-attention/README.md) | [Deep dive](../lessons/54-online-attention/DEEP_DIVE.md) |
+| 54 | online attention | [Core](../lessons/54-online-attention/README.md) | [Deep dive](../lessons/54-online-attention/DEEP_DIVE.md)  · [Textbook](../lessons/54-online-attention/TEXTBOOK.md) |
 | 55 | kv memory | [Core](../lessons/55-kv-memory/README.md) | [Deep dive](../lessons/55-kv-memory/DEEP_DIVE.md) |
 | 56 | prefix cache | [Core](../lessons/56-prefix-cache/README.md) | [Deep dive](../lessons/56-prefix-cache/DEEP_DIVE.md) |
-| 57 | speculative sampling | [Core](../lessons/57-speculative-sampling/README.md) | [Deep dive](../lessons/57-speculative-sampling/DEEP_DIVE.md) |
+| 57 | speculative sampling | [Core](../lessons/57-speculative-sampling/README.md) | [Deep dive](../lessons/57-speculative-sampling/DEEP_DIVE.md)  · [Textbook](../lessons/57-speculative-sampling/TEXTBOOK.md) |
 | 58 | continuous batching | [Core](../lessons/58-continuous-batching/README.md) | [Deep dive](../lessons/58-continuous-batching/DEEP_DIVE.md) |
 | 59 | ast index | [Core](../lessons/59-ast-index/README.md) | [Deep dive](../lessons/59-ast-index/DEEP_DIVE.md) |
 | 60 | file windows | [Core](../lessons/60-file-windows/README.md) | [Deep dive](../lessons/60-file-windows/DEEP_DIVE.md) |

@@ -1,6 +1,9 @@
 # 24-week mastery path
 [English](STUDY_GUIDE.md) · [中文](STUDY_GUIDE.zh-CN.md)
 Plan 8–12 hours per week, approximately 192–288 hours. Beginners may need additional programming practice. Read, implement independently, test, then review; follow the curriculum order rather than numeric IDs.
+
+**No programming background:** Complete [zero-experience onboarding](../textbook/START.md) first. On pass one, use core and intuition sections; on pass two, select deep dives. The original 24 weeks cover the core path; allow 200–400 additional hours for all deep dives plus independent project time. No fixed graduation time is promised.
+
 | Weeks | Level | Study and project | Mastery |
 |---|---|---|---|
 | 1–3 | L0 | Python, HTTP, SQLite, async; implement paginated client | Explain complexity and failure semantics; pass core labs |

@@ -4,9 +4,9 @@
 
 **从第一性原理实现 Agent，而不只是导入框架。**
 
-v0.7 · 100 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
+v0.8 · 100 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
 
-面向零 Agent 经验开发者；专家阶段是能力训练路线，不保证职业级别。高级实验为教学组件而非生产系统。
+面向零编程、零 Agent 经验读者，也为有经验的工程师提供深入数学与生产系统路线。专家阶段是能力训练，不保证职业级别。高级实验是教学组件而非生产系统。
 
 ![课程地图：从系统基础到架构的六个阶段，通向四个毕业项目](docs/diagrams/mermaid/readme-overview.svg)
 
@@ -24,6 +24,12 @@ graph LR
 
 </details>
 
+## 第一次学 Agent？从这里开始
+
+**[零基础入门：Python、终端、第一段代码](textbook/START.zh-CN.md)** · [深入浅出教材版（首批 12 章）](textbook/README.zh-CN.md)
+
+第一遍只读直觉、手算、逐段代码；第二遍进入数学推导、反例与研究实验。无需 API Key 或 GPU。原 100 门课程全部有进阶研读；长篇教材与额外研究 Notebook 分批完成，目前覆盖 12 章。
+
 ## 100 门课程进阶研读
 
 [完整双语进阶研读目录](docs/DEEP_DIVES.zh-CN.md) · 每课新增第一性原理、手算反例、扩展实验与设计评审。原有图示、基础实验及 Notebook 保留。
@@ -38,7 +44,7 @@ python scripts/check.py 02-http-pagination --exercise
 python capstone/demo.py
 ```
 
-每课都有 `exercise.py`（待实现的学生代码）、`solution.py`（参考实现）和 `test_lab.py`（由 `scripts/check.py` 运行的检查）。其中 8 课还附带可运行的 Jupyter notebook，目录中以 📓 标记，每课页面均可一键打开 Colab。
+每课都有 `exercise.py`（待实现的学生代码）、`solution.py`（参考实现）和 `test_lab.py`（由 `scripts/check.py` 运行的检查）。其中 8 课有原版 Jupyter notebook，另有 12 个教材章节新增研究 Notebook；原版 Notebook，目录中以 📓 标记，每课页面均可一键打开 Colab。
 
 ## 论文阅读与复现
 
