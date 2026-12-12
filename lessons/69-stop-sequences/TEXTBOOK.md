@@ -69,7 +69,8 @@ Now the same machinery with no stop. Take the stream `[[1, 2], [4]]` and the sam
 
 Now the case that breaks naive matchers. Take the stream `[[2, 2, 3]]` and $S = [2, 3]$. Token $2$ arrives: the buffer is $[2]$, a prefix of $S$, held. A second token $2$ arrives: the buffer is $[2, 2]$. Is $[2, 2]$ a prefix of $S = [2, 3]$? No. So the buffer is resolved from the front: emit the first $2$, leaving the buffer $[2]$, which is a prefix of $S$ — the second $2$ might still start a stop. Then token $3$ arrives: the buffer becomes $[2, 3]$, which equals $S$, and the matcher stops. The result is $([2], \text{True})$: the first $2$ is output, the second $2$ and the $3$ are the stop. A matcher that discarded the whole buffer on a mismatch would have thrown away the second $2$ — and with it, the stop. A matcher that searched each chunk for $[2, 3]$ as a contiguous block would have found it here, but it would have missed the cross-chunk case above. Only the buffer handles both.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted red accent and big bold labels. Draw a conveyor belt with tokens 1, 2, 3, 4 riding on it; a gate holds back the 2 with a small waiting sign, lets the 1 through, and slams shut with a STOP sign when the 3 arrives, leaving the 4 behind the gate. The picture should read like a checkpoint, not a flowchart.]
+![Checkpoint on a conveyor belt](../../docs/diagrams/textbook/69-conveyor-gate.svg)
+**Figure 69.1.** The gate holds token 2 as a possible stop, lets 1 through, and stops at 3 — token 4 is never read.
 
 ### The character run, worked by hand
 
@@ -158,7 +159,8 @@ The bound is the reason the matcher is safe to run on an unbounded stream. The m
 
 There is a second consequence worth stating plainly. The bound is also a latency bound: the output lags the input by at most $|S| - 1$ tokens. A token is emitted as soon as it is known not to be part of a stop, and the only tokens ever delayed are the ones in the buffer — at most $|S| - 1$ of them. For a stop of length $3$, the user sees everything except possibly the last $2$ tokens, which arrive as soon as the next token resolves them. Streaming stays streaming: the delay is constant, not proportional to the stream.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted blue accent and big bold labels. Draw a small box labelled buffer that never grows wider than two tokens, with a long ribbon of tokens flowing through it and out the other side, and a ruler underneath marked stop length minus one. The picture should read like a narrow gate, not a chart.]
+![The buffer: two tokens wide](../../docs/diagrams/textbook/69-buffer-box.svg)
+**Figure 69.2.** The buffer never holds more than |S| − 1 tokens: a narrow gate the whole stream passes through.
 
 One more consequence deserves a line of its own. The invariant is what makes the `while` loop correct, and the `while` loop is what maintains the invariant — the two are the same fact viewed from two sides. If you ever modify the matcher, preserve the invariant first and the code second: any change that lets the buffer hold a non-prefix of $S$ has broken the matcher, even if every test still passes, because the next token will be judged against a buffer that means nothing.
 
@@ -202,7 +204,8 @@ Compare that with the naive alternative: after every chunk, search the entire co
 
 There is a second cost, and it is paid by the caller rather than the matcher. The matcher returns as soon as the stop completes, which means the caller must be prepared to stop reading — to cancel the generator, close the connection, or abandon the remaining chunks. A caller that keeps reading after the matcher returns has defeated the no-read-after-stop guarantee from the other side: the tokens were not consumed by the matcher, but they were still produced, and producing them may have cost a model call. The guarantee is a contract with two sides, and the caller's side is to stop asking.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one muted orange accent and big bold labels. Draw two piles of coins: a tall pile labelled rescan after every chunk that grows quadratically, and a short flat pile labelled one buffer pass that grows in a straight line. The picture should read like a cost comparison, not a chart.]
+![Two piles of coins: quadratic vs linear](../../docs/diagrams/textbook/69-cost-coins.svg)
+**Figure 69.3.** Rescanning after every chunk grows quadratically; one buffer pass grows linearly.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-token cost, repeated across a stream, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — a bounded buffer instead of a rescan, a failure table instead of a front-pop loop. That is what streaming engineering is.
 

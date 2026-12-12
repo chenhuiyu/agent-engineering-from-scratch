@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>69-cost-coins — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 69-cost-coins: rescan vs one buffer pass, as two piles of coins.
+// The rescan pile grows quadratically (steep orange curve); the buffer pile
+// stays flat and grows in a straight line. Muted orange accent (budget role)
+// marks the quadratic curve.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('69-cost-coins:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(70, 84, '同一条流，两张账单。', 30));
+    b.push(D.T(70, 148, '重扫描贵得离谱。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The same stream, two bills.', 30));
+    b.push(D.T(70, 148, 'Rescanning costs far more.', 44, { weight: 700, fatten: true }));
+  }
+  const coin = (cx, cy, rx = 95, ry = 24) => {
+    b.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#FFFFFF" stroke="${D.INK}" stroke-width="7"/>`);
+    b.push(`<ellipse cx="${cx}" cy="${cy - 4}" rx="${rx - 18}" ry="${ry - 9}" fill="none" stroke="${D.INK}" stroke-width="4"/>`);
+  };
+  // Left pile: rescan after every chunk — tall, quadratic.
+  b.push(D.T(235, 250, zh ? '每块之后' : 'rescan after', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(235, 292, zh ? '都重扫描' : 'every chunk', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(235, 344, zh ? '二次增长' : 'quadratic', 33, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  for (let i = 0; i < 8; i++) coin(235, 700 - i * 26);
+  // Steep orange curve rising from the tall pile.
+  const curve = [[360, 700], [395, 610], [420, 500], [435, 390]];
+  b.push(D.curveLine(curve, { color: D.BUDGET, sw: 9 }));
+  b.push(D.arrow(R, 435, 390, 440, 330, { color: D.BUDGET, sw: 9, head: 26 }));
+  // Right pile: one buffer pass — short and flat, linear.
+  b.push(D.T(665, 250, zh ? '一次缓冲区' : 'one buffer pass', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(665, 292, zh ? '遍历' : '', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(665, 344, zh ? '直线增长' : 'linear', 33, { weight: 700, anchor: 'middle' }));
+  coin(665, 700);
+  coin(665, 674);
+  // Shallow straight line from the flat pile.
+  b.push(D.arrow(R, 770, 690, 860, 640, { color: D.INK, sw: 8, head: 24 }));
+  // Ground line.
+  b.push(D.path(D.wline(R, 60, 730, 860, 730, 2.0), { stroke: D.INK, sw: 6 }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 860, '重扫描：n²。缓冲区：一遍 n。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 860, 'Rescan: n². Buffer: n.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '两堆硬币：二次与线性' : 'Two piles of coins: quadratic vs linear';
+  const desc = zh
+    ? '每块之后都重扫描的硬币堆又高又陡、二次增长；一次缓冲区遍历的堆又矮又平、直线增长。'
+    : 'The rescan-after-every-chunk pile is tall and steep, growing quadratically; the one-buffer-pass pile is short and flat, growing in a straight line.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

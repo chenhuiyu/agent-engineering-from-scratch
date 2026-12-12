@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>69-buffer-box — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 69-buffer-box: the buffer is a narrow gate, not a warehouse.
+// The box never grows wider than two tokens (|S| - 1 for a stop of length 3);
+// the whole stream flows through it. Muted blue accent (tool role) marks
+// the box. The ruler underneath spans exactly the box width.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('69-buffer-box:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 940;
+  if (zh) {
+    b.push(D.T(70, 84, '缓冲区不是仓库，是一道窄闸门。', 30));
+    b.push(D.T(70, 148, '两个 token 宽——永远不会更宽。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The buffer is a narrow gate, not a warehouse.', 30));
+    b.push(D.T(70, 148, 'Two tokens wide — never wider.', 44, { weight: 700, fatten: true }));
+  }
+  // Long ribbon of tokens flowing left to right.
+  const cy = 400, r = 32;
+  const xs = [95, 195, 295, 395, 495, 595, 695, 795];
+  const nums = ['1', '2', '3', '4', '5', '6', '7', '8'];
+  for (let i = 0; i < xs.length; i++) {
+    const inBox = i === 3 || i === 4;
+    b.push(D.path(D.wcircle(R, xs[i], cy, r, 2.0), { fill: inBox ? '#E5F0FE' : '#FFFFFF', stroke: inBox ? D.TOOL : D.INK, sw: 7 }));
+    b.push(D.T(xs[i], cy + 12, nums[i], 28, { weight: 700, anchor: 'middle', fill: inBox ? D.TOOL : D.INK }));
+  }
+  // Small flow arrows between tokens (skip the gap inside the box).
+  for (let i = 0; i < xs.length - 1; i++) {
+    if (i === 3) continue;
+    b.push(D.T((xs[i] + xs[i + 1]) / 2, cy + 9, '→', 26, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  }
+  // The buffer box around the middle two tokens.
+  b.push(D.path(D.wrect(R, 340, 320, 210, 160, 16, 2.5), { fill: 'none', stroke: D.TOOL, sw: 10 }));
+  b.push(D.T(445, 290, 'buffer', 33, { weight: 700, anchor: 'middle', fill: D.TOOL }));
+  // Ruler underneath, spanning exactly the box width.
+  const ry = 580;
+  b.push(D.path(D.wline(R, 340, ry, 550, ry, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const x of [340, 445, 550]) {
+    b.push(D.path(D.wline(R, x, ry, x, ry + 22, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.T(445, ry + 64, zh ? '停用长度减一' : 'stop length minus one', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(445, ry + 108, '|S| − 1 = 2', 27, { fill: D.MUTED, anchor: 'middle' }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 860, '流再长，内存也不长。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 860, 'The stream grows; the memory does not.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '缓冲区：两个 token 宽' : 'The buffer: two tokens wide';
+  const desc = zh
+    ? '一条长长的 token 带子穿过小盒子、从另一边流出；下面的尺子量出盒子宽度是停用长度减一。'
+    : 'A long ribbon of tokens flows through the small box and out the other side; the ruler below measures the box as stop length minus one.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

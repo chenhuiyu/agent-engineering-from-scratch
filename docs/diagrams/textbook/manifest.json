@@ -279,5 +279,10 @@
     "66-masked-mean",
     "66-gradient-buckets",
     "66-logsumexp-bound"
+  ],
+  "69-stop-sequences": [
+    "69-conveyor-gate",
+    "69-buffer-box",
+    "69-cost-coins"
   ]
 }

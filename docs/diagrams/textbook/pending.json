@@ -19,7 +19,6 @@
   "64-constrained-decoding",
   "65-bpe",
   "67-information-theory",
-  "69-stop-sequences",
   "70-value-iteration",
   "71-q-learning",
   "72-rloo",

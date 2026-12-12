@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>69-conveyor-gate — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 69-conveyor-gate: the stop matcher as a checkpoint.
+// Tokens ride a conveyor left to right; the gate holds 2, lets 1 through,
+// and slams shut with STOP when 3 arrives, leaving 4 behind.
+// Muted red accent (failure role) marks the gate and the STOP sign.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('69-conveyor-gate:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 84, '停用匹配器就是一道检查站。', 30));
+    b.push(D.T(70, 148, '闸门一个一个地放行。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The stop matcher, drawn as a checkpoint.', 30));
+    b.push(D.T(70, 148, 'The gate decides token by token.', 44, { weight: 700, fatten: true }));
+  }
+  // Conveyor belt: two rails.
+  const beltY1 = 380, beltY2 = 500;
+  b.push(D.path(D.wline(R, 60, beltY1, 860, beltY1, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 60, beltY2, 860, beltY2, 2.0), { stroke: D.INK, sw: 8 }));
+  // Direction label.
+  b.push(D.T(70, 340, zh ? '流向 →' : 'stream →', 27, { weight: 700, fill: D.MUTED }));
+  // Tokens on the belt: 4, 3, 2, [gate], 1.
+  const token = (x, n, held) => {
+    b.push(D.path(D.wcircle(R, x, 440, 40, 2.5), { fill: held ? '#FCE9EB' : '#FFFFFF', stroke: held ? D.FAILURE : D.INK, sw: 8 }));
+    b.push(D.T(x, 454, String(n), 34, { weight: 700, anchor: 'middle', fill: held ? D.FAILURE : D.INK }));
+  };
+  token(170, 4, false);
+  token(330, 3, false);
+  token(470, 2, true);
+  token(700, 1, false);
+  // Green check above the token that got through.
+  b.push(D.checkMark(R, 700, 300, 56, D.SUCCESS, 9));
+  // The gate: two red posts with a horizontal barrier bar across the belt.
+  b.push(D.path(D.wline(R, 560, 330, 560, 540, 2.0), { stroke: D.FAILURE, sw: 11 }));
+  b.push(D.path(D.wline(R, 600, 330, 600, 540, 2.0), { stroke: D.FAILURE, sw: 11 }));
+  b.push(D.path(D.wline(R, 545, 440, 615, 440, 2.0), { stroke: D.FAILURE, sw: 11 }));
+  // STOP sign above the gate.
+  b.push(D.path(D.wrect(R, 505, 220, 140, 72, 14, 2.0), { fill: D.FAILURE, stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(575, 272, 'STOP', 34, { weight: 700, anchor: 'middle', fill: '#FFFFFF' }));
+  // Waiting sign hanging below the belt under token 2.
+  b.push(D.path(D.wline(R, 470, 500, 470, 540, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wrect(R, 400, 540, 140, 64, 12, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 6 }));
+  b.push(D.T(470, 584, zh ? '等一下' : 'wait', 27, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Labels under the belt.
+  b.push(D.T(170, 660, zh ? '还在后面' : 'behind', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(330, 660, zh ? '一到就关门' : 'slams shut', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(700, 660, zh ? '已通过' : 'through', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 780, '在 3 处停下——4 根本没被读到。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 780, 'Stop found at 3 — 4 is never read.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '传送带上的检查站' : 'Checkpoint on a conveyor belt';
+  const desc = zh
+    ? '闸门扣下 2 等待、放 1 通过，3 一到就关上 STOP，4 留在闸门后面。'
+    : 'The gate holds 2, lets 1 through, and slams shut with STOP when 3 arrives, leaving 4 behind.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
