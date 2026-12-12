@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>50-dpo-loss-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 50-dpo-loss-1 — generated from docs/diagrams/mermaid/50-dpo-loss-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Chosen vs rejected", "label_zh": "Chosen vs rejected"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Reference correction", "label_zh": "Reference correction"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "β scaled margin", "label_zh": "β scaled margin"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Stable softplus", "label_zh": "Stable softplus"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "50-dpo-loss-1", "title": {"en": "Direct preference optimization loss"}, "desc": {"en": "Flowchart: Chosen vs rejected to Stable softplus (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('50-dpo-loss-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
