@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="title desc"><title id="title">老化：短任务等在长任务后面</title><desc id="desc">100 token 的请求占住槽位 1，1 token 的请求在下面排队；第一根挤进空出的槽位 2，老化把等最久的那根推到队首。</desc><rect width="900" height="660" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="40" y="134" font-size="27" font-weight="400" fill="#111111">槽位 1</text><path d="M 160.0 94.0 L 820.0 95.1 Q 830.0 96.0 830.0 106.0 L 830.8 142.0 Q 830.0 152.0 820.0 152.0 L 160.0 151.0 Q 150.0 152.0 150.0 142.0 L 149.1 106.0 Q 150.0 96.0 160.0 96.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="8"/><text x="490" y="134" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">100 token 的请求</text><text x="40" y="278" font-size="27" font-weight="400" fill="#111111">槽位 2</text><path d="M 160.0 240.1 L 270.0 240.7 Q 280.0 240.0 280.0 250.0 L 278.6 286.0 Q 280.0 296.0 270.0 296.0 L 160.0 294.2 Q 150.0 296.0 150.0 286.0 L 149.9 250.0 Q 150.0 240.0 160.0 240.0 Z" fill="#E1F4E6" stroke="#177245" stroke-width="8"/><text x="215" y="278" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1 token</text><path d="M 300.0 240.2 L 780.0 239.3 Q 790.0 240.0 790.0 250.0 L 788.3 286.0 Q 790.0 296.0 780.0 296.0 L 300.0 294.1 Q 290.0 296.0 290.0 286.0 L 288.2 250.0 Q 290.0 240.0 300.0 240.0 Z" fill="none" stroke="#8A94A6" stroke-width="6"/><text x="540" y="278" font-size="26" font-weight="400" fill="#8A94A6" text-anchor="middle">空闲</text><path d="M207.0 412.0 L206.3 394.0 L205.6 376.0 L207.9 358.0 L207.7 340.0 L208.8 322.0 L207.0 304.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 207.0 304.0 L 217.1 328.0 L 196.9 328.0 Z" fill="#111111"/><text x="290" y="400" font-size="30" font-weight="700" fill="#111111">排队的 1 token 请求</text><path d="M 160.0 419.2 L 255.0 418.8 Q 265.0 420.0 265.0 430.0 L 264.5 466.0 Q 265.0 476.0 255.0 476.0 L 160.0 477.8 Q 150.0 476.0 150.0 466.0 L 150.3 430.0 Q 150.0 420.0 160.0 420.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M 305.0 419.0 L 400.0 419.3 Q 410.0 420.0 410.0 430.0 L 409.6 466.0 Q 410.0 476.0 400.0 476.0 L 305.0 476.3 Q 295.0 476.0 295.0 466.0 L 297.0 430.0 Q 295.0 420.0 305.0 420.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M 450.0 421.6 L 545.0 421.8 Q 555.0 420.0 555.0 430.0 L 554.6 466.0 Q 555.0 476.0 545.0 476.0 L 450.0 476.0 Q 440.0 476.0 440.0 466.0 L 438.1 430.0 Q 440.0 420.0 450.0 420.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M 595.0 421.1 L 690.0 419.1 Q 700.0 420.0 700.0 430.0 L 700.5 466.0 Q 700.0 476.0 690.0 476.0 L 595.0 475.5 Q 585.0 476.0 585.0 466.0 L 586.0 430.0 Q 585.0 420.0 595.0 420.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><text x="207" y="451" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">1</text><text x="352" y="451" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">1</text><text x="497" y="451" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">1</text><text x="642" y="451" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">1</text><path d="M690.0 412.0 L690.2 402.5 L688.9 393.0 L689.2 383.5 L690.9 374.0 L690.7 364.5 L690.0 355.0" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M690.0 355.0 L623.3 355.8 L556.7 356.0 L490.0 353.7 L423.3 354.4 L356.7 356.2 L290.0 355.0" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M 262 355 L 290 341 L 290 369 Z" fill="#B4233A" stroke="#111111" stroke-width="7"/><text x="450" y="342" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle" paint-order="stroke" stroke="#B4233A" stroke-width="1.1" stroke-linejoin="round">老化</text><text x="40" y="580" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">短任务在长任务后面等，</text><text x="40" y="630" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">老化把等最久的往前推。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<title id="title">老化：短任务等在长任务后面</title>
+<desc id="desc">100 token 的请求占住槽位 1，1 token 的请求在下面排队；第一根挤进空出的槽位 2，老化把等最久的那根推到队首。</desc>
+<rect width="1200" height="820" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="140" font-size="28" font-weight="700" fill="#111111">槽位 1</text>
+<rect x="300" y="90" width="840" height="80" rx="10" fill="#93C5FD" stroke="#111111" stroke-width="4"/>
+<text x="720" y="142" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">100 token 的请求</text>
+<text x="70" y="260" font-size="28" font-weight="700" fill="#111111">槽位 2</text>
+<rect x="300" y="210" width="140" height="80" rx="10" fill="#E1F4E6" stroke="#111111" stroke-width="4"/>
+<text x="370" y="262" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1 token</text>
+<path d="M 440 210 L 1140 210 L 1140 290 L 440 290 Z" fill="none" stroke="#536579" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="790" y="262" font-size="26" font-weight="700" fill="#536579" text-anchor="middle">空闲</text>
+<text x="70" y="350" font-size="28" font-weight="700" fill="#111111">排队的 1 token 请求</text>
+<rect x="300" y="370" width="90" height="70" rx="8" fill="#E5F0FE" stroke="#111111" stroke-width="4"/>
+<text x="345" y="415" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<rect x="420" y="370" width="90" height="70" rx="8" fill="#E5F0FE" stroke="#111111" stroke-width="4"/>
+<text x="465" y="415" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<rect x="540" y="370" width="90" height="70" rx="8" fill="#E5F0FE" stroke="#111111" stroke-width="4"/>
+<text x="585" y="415" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<rect x="660" y="370" width="90" height="70" rx="8" fill="#E5F0FE" stroke="#111111" stroke-width="4"/>
+<text x="705" y="415" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<line x1="700" y1="370" x2="574" y2="307" stroke="#177245" stroke-width="5"/><path d="M 560 300 L 578 299 L 570 315 Z" fill="#177245"/>
+<rect x="830" y="370" width="72" height="40" rx="10" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="844" y="398" font-size="22" font-weight="700" fill="#177245">老化</text>
+<line x1="1027" y1="446" x2="1026" y2="463" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="1053" y1="446" x2="1054" y2="463" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1026" cy="466" rx="10" ry="4" fill="#2E2E2E"/>
+<ellipse cx="1054" cy="466" rx="10" ry="4" fill="#2E2E2E"/>
+<path d="M 1006 409 Q 990 426 996 442" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1074 409 Q 1090 426 1084 442" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1040" cy="415" rx="36" ry="39" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1040" cy="342" r="32" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1022 326 Q 1029 322 1036 326" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 1044 326 Q 1051 322 1058 326" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1029" cy="338" r="6" fill="#2E2E2E"/>
+<circle cx="1051" cy="338" r="6" fill="#2E2E2E"/>
+<ellipse cx="1040" cy="354" rx="6" ry="8" fill="#2E2E2E"/>
+<path d="M 1001 320 Q 996 331 1001 334 Q 1006 331 1001 320 Z" fill="#6FA8DC"/>
+<path d="M 1079 320 Q 1074 331 1079 334 Q 1084 331 1079 320 Z" fill="#6FA8DC"/>
+<text x="70" y="700" font-size="32" font-weight="700" fill="#111111">短任务在长任务后面等，</text>
+<text x="70" y="752" font-size="32" font-weight="700" fill="#111111">老化把等最久的往前推。</text>
+</g>
+</svg>
