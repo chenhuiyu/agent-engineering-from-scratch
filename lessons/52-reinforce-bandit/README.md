@@ -1,111 +1,67 @@
-# REINFORCE on a verifiable bandit
+<!-- landing-page -->
+# REINFORCE on a bandit: learning from one sampled action
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../47-discounted-returns/README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, a hand-traced training run, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
 
-## 1. Theory and mathematics
+**L5 · 90–150 min · Python 3.11+ standard library**
 
-For a Bernoulli policy p=sigmoid(θ), ∂logπ(a)/∂θ=a−p. An unbiased single-sample gradient for expected reward is (R−b)(a−p) if b is action-independent. This one-step environment isolates the estimator from long-horizon credit assignment. Use a seeded simulator and do not infer LLM training performance from it.
+## What you will learn
 
-![REINFORCE on a verifiable bandit](../../docs/diagrams/mermaid/52-reinforce-bandit-1.svg)
+- How one sampled action teaches a policy: the score-function gradient estimator.
+- Why the expected update has an exact closed form, and why a single sample is nearly useless on its own.
+- What a baseline does: it changes the variance of the update, not its average.
+- Which constant baseline removes the variance entirely for this reward — and why it stops being optimal as the policy moves.
+- Why a baseline that depends on the sampled action is a bias, not a baseline.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## What you need
 
-```
-graph LR
-    A["Bernoulli policy"] -->
-    B["Sample action"] -->
-    C["Verifiable reward"] -->
-    D["Score gradient"]
-```
-</details>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–150 minutes, including the exercises.
 
-## 2. Worked example
+## Where this lesson sits
 
-Reward is 1 for action 1, else 0. Exact gradient is p(1−p); repeated updates should increase p.
+- Builds on: [Lesson 47, discounted returns](../47-discounted-returns/README.md), where returns first became the thing a policy maximizes.
+- Leads to: [Lesson 53, beam search](../53-beam-search/README.md), where sampling gives way to planning over sequences.
+- In the textbook arc, this is the first chapter on learning a policy from rewards: the estimator here (52), then the search that replaces sampling when a model is available (53).
 
-## 3. Hands-on lab
+## Done means
 
-Implement train(seed,steps,lr,baseline) returning final probability from θ=0; use a local RNG and stable sigmoid.
+- All lab tests pass (see below).
+- You can trace three steps of `train` by hand from the seed, without running the code.
+- You can prove that a constant baseline does not change the expected update, and find the baseline that makes the variance zero at a chosen frozen probability.
+- You can state when a baseline helps and when it only moves the noise around.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py) independently, then review [solution.py](solution.py).
+## Run the lab
+
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `train(seed, steps, lr, baseline=0)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 52-reinforce-bandit --exercise
-python scripts/check.py 52-reinforce-bandit
 ```
 
-## 4. Ablation and advanced study
-
-Run 30 seeds with baseline 0 and .5; compare mean final reward, standard deviation and learning curves, not only the best seed.
-
-Freeze seeds, inputs and budgets; define baseline and success metrics before comparison. Record failures and all versions. Distinguish this teaching component from production and full-paper replication.
-
-## 5. Mastery check
-
-Pass tests, add one original counterexample, submit a hand derivation and reproducible experiment report. Explain time/space complexity, assumptions and production gaps.
-
-## 6. Primary reading
-
-- https://arxiv.org/abs/2402.14740
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Policy gradient learns from sampled actions by weighting the score gradient ∇logπ(a) with reward or return. The score has mean zero under a normalized policy, so subtracting an action-independent baseline does not change expected gradient. It may reduce variance, but action-dependent baselines can introduce bias.
-
-### Predict before revealing the answer
-
-**Question:** Bernoulli action a∈{0,1}, p=.25, reward=a, logit θ. What is exact expected reward gradient?
-
-<details><summary>Worked answer</summary>
-
-E[r(a−p)]=p(1−p)=.1875. a=1 contributes .25×.75, a=0 reward zero. For constant baseline b, E[b(a−p)]=0. Enumerating two actions gives a reference for sampled estimators.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def train(seed,steps,lr,baseline=0):
-    import random,math
-    if type(steps) is not int or steps<0 or not math.isfinite(lr) or lr<=0 or not math.isfinite(baseline):
-        raise ValueError("invalid training settings")
-    rng=random.Random(seed)
-    theta=0.
-    def sigmoid(x):
-        return 1/(1+math.exp(-x)) if x>=0 else math.exp(x)/(1+math.exp(x))
-    for _ in range(steps):
-        p=sigmoid(theta)
-        a=int(rng.random()<p)
-        theta+=lr*(a-baseline)*(a-p)
-    return sigmoid(theta)
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 52-reinforce-bandit
-python scripts/check.py 52-reinforce-bandit --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 53, beam search](../53-beam-search/README.md).
 
-Freeze θ and reward table. Compare no baseline, constant and deliberately action-dependent baseline across seeds; estimate mean, bias, variance vs exact gradient. Then separately train with fixed learning rate and report return curves; training changes the policy and cannot be equated with frozen-policy variance.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the REINFORCE update.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: the exact variance formula, the action-dependent baseline trap, and a layered experiment.

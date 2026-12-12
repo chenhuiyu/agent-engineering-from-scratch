@@ -1,111 +1,67 @@
-# 可验证 Bandit 上的 REINFORCE
+<!-- landing-page -->
+# REINFORCE 与老虎机：从一次采样动作中学习
 
 [English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../47-discounted-returns/README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+> **读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**——完整的教材式讲解，包括故事、定义、手算训练轨迹、逐行代码讲解、失败模式、推导，以及带完整解答的练习题 Q1–Q5。
 
-## 1. 原理与数学
+**L5 · 90–150 分钟 · Python 3.11+ 标准库**
 
-伯努利策略 p=sigmoid(θ) 的 log 策略梯度为 a−p。若基线 b 与动作独立，单样本 (R−b)(a−p) 是期望奖励的无偏梯度估计。一步环境将估计器与长程信用分配隔离。固定随机种子，不外推到 LLM 训练性能。
+## 你会学到什么
 
-![REINFORCE on a verifiable bandit](../../docs/diagrams/mermaid/52-reinforce-bandit-1.svg)
+- 一次采样动作如何教会策略：得分函数梯度估计量。
+- 为什么期望更新有一个精确的闭式解，以及为什么单次采样本身几乎没用。
+- 基线的作用：它改变更新的方差，不改变均值。
+- 哪个常数基线能把这个奖励的方差完全清零——以及它为什么会随着策略移动而不再最优。
+- 为什么依赖于采样动作的基线是一种偏差，而不是基线。
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## 需要准备什么
 
-```
-graph LR
-    A["Bernoulli policy"] -->
-    B["Sample action"] -->
-    C["Verifiable reward"] -->
-    D["Score gradient"]
-```
-</details>
+- Python 3.11 或更新版本，只用标准库。
+- 不需要 GPU、API 密钥、账号，也不需要联网。
+- 一个终端和一个文本编辑器。
+- 大约 90–150 分钟，包括练习题。
 
-## 2. 手算案例
+## 本课的位置
 
-动作 1 奖励 1，否则 0。精确梯度 p(1−p)，多次更新应增大 p。
+- 前置：[第 47 课折扣回报](../47-discounted-returns/README.zh-CN.md)，回报在那里第一次成为策略要最大化的东西。
+- 后续：[第 53 课束搜索](../53-beam-search/README.zh-CN.md)，采样在那里让位于序列上的规划。
+- 在教材主线里，这是“从奖励中学习策略”的第一章：本课讲估计量（52），下一课讲模型可用时替代采样的搜索（53）。
 
-## 3. 动手实验
+## 完成标准
 
-实现从 θ=0 出发的训练，返回概率，使用局部 RNG 和稳定 sigmoid。
+- 所有实验测试通过（见下文）。
+- 不跑代码，能从种子出发手算 `train` 的三步。
+- 能证明常数基线不改变期望更新，并找出在某个冻结概率处让方差为零的基线。
+- 能说清基线什么时候有帮助，什么时候只是在挪动噪声。
 
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
+## 跑实验
+
+1. 先读 [test_lab.py](test_lab.py)：每个测试都点名了它所保护的契约。
+2. 在 [exercise.py](exercise.py) 里实现 `train(seed, steps, lr, baseline=0)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 52-reinforce-bandit --exercise
-python scripts/check.py 52-reinforce-bandit
 ```
 
-## 4. 消融与进阶研究
-
-基线 0 与 .5 各运行 30 个种子，比较平均最终奖励、标准差和学习曲线而非最佳种子。
-
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
-
-## 5. 验收
-
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
-
-## 6. 一手阅读
-
-- https://arxiv.org/abs/2402.14740
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-策略梯度按奖/回报加权采样动作 score 梯度 ∇logπ(a)。归一策略下 score 期望零，减与动作独立基线不改梯度期望，可降方差；依动作基线可引偏。
-
-### 先预测，再看答案
-
-**问题：** Bernoulli a∈{0,1}、p=.25、奖=a、logit θ，精确期望奖励梯度？
-
-<details><summary>完整参考解析</summary>
-
-E[r(a−p)]=p(1−p)=.1875；a1贡献 .25×.75，a0奖零；常基线 b 期望项零。枚举两动作为采样估计 oracle。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def train(seed,steps,lr,baseline=0):
-    import random,math
-    if type(steps) is not int or steps<0 or not math.isfinite(lr) or lr<=0 or not math.isfinite(baseline):
-        raise ValueError("invalid training settings")
-    rng=random.Random(seed)
-    theta=0.
-    def sigmoid(x):
-        return 1/(1+math.exp(-x)) if x>=0 else math.exp(x)/(1+math.exp(x))
-    for _ in range(steps):
-        p=sigmoid(theta)
-        a=int(rng.random()<p)
-        theta+=lr*(a-baseline)*(a-p)
-    return sigmoid(theta)
-```
-
-</details>
+4. 和参考实现对照：
 
 ```bash
 python scripts/check.py 52-reinforce-bandit
-python scripts/check.py 52-reinforce-bandit --exercise
 ```
 
-### 进阶作业：从反例到验证
+第二条命令用同一套测试跑 [solution.py](solution.py)。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 实验之后
 
-<details><summary>参考设计、实验方案及验收</summary>
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，它是本章的进阶 companion。
+- 继续[第 53 课束搜索](../53-beam-search/README.zh-CN.md)。
 
-冻结 θ/奖表，多种子比无基线、常数和刻意依动作基线，估均偏方差对精确梯度。再独立固定 LR 训练报回报曲线；训练改变策略，不等同固定策略方差。
+## 文件
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，从这里开始。
+- [exercise.py](exercise.py)——实验：实现 REINFORCE 更新。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——进阶阅读：精确方差公式、依赖于动作的基线陷阱和分层研究实验。

@@ -1,104 +1,67 @@
-# Leave-one-out reward baselines
+<!-- landing-page -->
+# RLOO: the baseline that leaves your own reward out
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../51-grpo-advantages/README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, hand-computed advantages, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
 
-## 1. Theory and mathematical or engineering contract
+**L5 · 90–150 min · Python 3.11+ standard library**
 
-For K independent samples under one prompt, b_i=Σ_{j≠i}r_j/(K−1); A_i=r_i−b_i. Unlike subtracting the inclusive mean, the baseline excludes the action's own reward, making it action-independent under independent sampling. The sum of advantages is zero; correlated completions violate the independence assumption.
+## What you will learn
 
-![Leave-one-out reward baselines](../../docs/diagrams/mermaid/72-rloo-1.svg)
+- How a leave-one-out baseline compares each sample against the other samples in its group.
+- Why the RLOO advantages are the centered rewards scaled up by a factor set by the group size — larger, not smaller.
+- Why inclusive centering shrinks the gradient by a fixed fraction set by the group size, and how the measurement proves it.
+- Why RLOO reduces variance at a group of four but doubles it at a group of two.
+- Why correlated completions collapse the estimator to exactly zero.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## What you need
 
-```
-graph LR
-    A["Independent completions"] -->
-    B["Exclude own reward"] -->
-    C["Leave-one-out mean"] -->
-    D["Centered advantages"]
-```
-</details>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–150 minutes, including the exercises.
 
-## 2. Worked example
+## Where this lesson sits
 
-Rewards [0,1,2] give [-1.5,0,1.5]. K=1 is undefined.
+- Builds on: [Lesson 51, GRPO advantages](../51-grpo-advantages/README.md), where group advantages first appeared, and [Lesson 52, REINFORCE](../52-reinforce-bandit/README.md), where the score-function estimator was derived.
+- Leads to: [Lesson 73, reward audit](../73-reward-audit/README.md), where the comparison meets the reward being compared.
+- In the textbook arc, this is the chapter on the group baseline: the estimator of Lesson 52 learns from one sample, the baseline of Lesson 72 compares a group.
 
-## 3. Hands-on lab
+## Done means
 
-rloo(rewards) returns advantages for at least two finite values.
+- All lab tests pass (see below).
+- You can compute the RLOO advantages for the rewards 0, 1, 2 by hand, without running the code.
+- You can derive the scaling factor and the inclusive-mean bias fraction from the definitions.
+- You can state when RLOO helps and when it costs more variance than no baseline.
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+## Run the lab
+
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `rloo(rewards)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 72-rloo --exercise
-python scripts/check.py 72-rloo
 ```
 
-## 4. Ablation and research assignment
-
-Estimate gradient variance for independent and deliberately correlated samples; compare inclusive mean and leave-one-out scaling.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2402.14740
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Leave-one-out baseline uses other samples from the same group to estimate expected reward, not the selected sample itself. For iid samples the baseline is action-independent conditional on prompt. Centered numerator equals G/(G−1) times group-mean-centered reward. Correlation can invalidate independence assumptions.
-
-### Predict before revealing the answer
-
-**Question:** Rewards [0,0,1]. Compute RLOO advantages and ordinary centered rewards.
-
-<details><summary>Worked answer</summary>
-
-RLOO: [−.5,−.5,1]; centered [−1/3,−1/3,2/3]. Ratio G/(G−1)=1.5. G=1 has no other samples; reject or use a separate declared baseline.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def rloo(rewards):
-    import math
-    r=list(rewards)
-    if len(r)<2 or not all(math.isfinite(x) for x in r):raise ValueError("need finite group")
-    total=math.fsum(r)
-    return [x-(total-x)/(len(r)-1) for x in r]
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 72-rloo
-python scripts/check.py 72-rloo --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 73, reward audit](../73-reward-audit/README.md).
 
-Freeze a Bernoulli policy and enumerate exact expected gradient. Compare REINFORCE, group mean and LOO at equal rollouts over many seeds; report bias and variance, including correlated-group failure. Then separately train policies and compare returns; do not conflate normalization with full algorithms.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the leave-one-out baseline.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: the dependence algebra, the correlated-group failure, and a layered experiment.
