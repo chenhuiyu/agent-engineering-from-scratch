@@ -19,6 +19,7 @@ This is the problem PPO was built for. It does not forbid large changes. It remo
 The mechanism that does this is one line of mathematics, and it fits in a single function. But that one line hides a sign flip that confuses almost everyone the first time they meet it: whether the clip binds at the top or at the bottom depends on whether the action was good or bad. That is the whole chapter, stated in advance.
 
 ![Three-step pipeline from old action probability to clipped surrogate](../../docs/diagrams/textbook/49-concept.svg)
+
 **Figure 49.1.** Old and new action probabilities become a ratio, the ratio meets the signed advantage, and the clipped surrogate comes out. The figure shows the pipeline; the sign of the advantage decides which end of the clip matters.
 
 ## 2. Five words that do all the work
@@ -44,6 +45,7 @@ One more distinction, because it prevents a common confusion later: the objectiv
 Let us compute the objective by hand for four cases. Fix the clip width at $\varepsilon = 0.2$, so the clip interval is $[0.8, 1.2]$. Here $\varepsilon = 0.2$ is the leash length and $[0.8, 1.2]$ is the allowed range for the ratio $r$. Take each case slowly, because every later section refers back to this table.
 
 ![Three worked cases with signed advantages](../../docs/diagrams/textbook/49-worked.svg)
+
 **Figure 49.2.** Three worked cases: a good action pushed too far, a bad action pushed too far, and a bad action pushed away. The numbers below are computed by hand, not quoted from the figure.
 
 **Case 1 — a good action pushed too far.** The ratio is $r = 1.5$ and the advantage is $A = 2$. Here $r = 1.5$ means the new policy is 1.5 times as likely to take this action, and $A = 2$ means the action was good, so raising its probability is desirable. The unclipped product is $rA = 1.5 \times 2 = 3$. The clipped ratio is $\text{clip}(r, 0.8, 1.2) = 1.2$, because $r = 1.5$ is above the top of the interval, so the clipped product is $1.2 \times 2 = 2.4$. The objective takes the smaller of the two: $\min(3, 2.4) = 2.4$. The optimizer gets credit for $2.4$, not $3$. Pushing the probability further earns nothing more.
@@ -185,7 +187,9 @@ Put both halves together and the pattern is one sentence:
 
 > **Key idea.** The clip binds only on the side the optimizer wants to move toward. A good action's incentive is capped at the top, $r = 1 + \varepsilon$; a bad action's incentive is capped at the bottom, $r = 1 - \varepsilon$. Moves in the wrong direction are never capped, because capping them would hide the mistake.
 
-[FIGURE NEEDED: hand-drawn doodle: draw a tug-of-war rope with a good action on one end and a bad action on the other, and a leash that only goes tight on the side pulling the right way, with a big flat STOP sign where the pull stops paying off.]
+![A tug-of-war with a good action and a bad action, a leash tight only on the side pulling the right way, and STOP signs](../../docs/diagrams/textbook/49-tug-of-war.svg)
+
+**Figure 49.3.** The clip binds only on the side the optimizer wants to move toward: a good action's incentive is capped at r = 1 + ε, a bad action's at r = 1 − ε. Moves in the wrong direction are never capped.
 
 The four-quadrant summary, for $\varepsilon = 0.2$:
 
@@ -202,7 +206,8 @@ Read the table as a story about incentives. Inside the interval, the objective i
 The piecewise form from Section 6 is a shape, and the shape is worth seeing. The research experiment plots the objective against the ratio for $A = 1$ and $A = -1$, with $\varepsilon = 0.2$, over the grid $r = 0.1, 0.2, \ldots, 2.0$. Here $r$ is the ratio, $A$ is the advantage, and $\varepsilon = 0.2$ is the clip width. The values below are the actual output of `research.py`, not a sketch.
 
 ![Surrogate objective against ratio for both advantage signs](../../docs/diagrams/textbook/49-quantitative.svg)
-**Figure 49.3.** Analytical curves for $\varepsilon = 0.2$ and $A = \pm 1$, computed by the research code over $r = 0.1$ to $2.0$. The positive curve rises with slope $1$ and goes flat at $r = 1.2$; the negative curve falls with slope $-1$ and goes flat at $r = 0.8$. These are curves of the objective function, not a training experiment.
+
+**Figure 49.4.** Analytical curves for $\varepsilon = 0.2$ and $A = \pm 1$, computed by the research code over $r = 0.1$ to $2.0$. The positive curve rises with slope $1$ and goes flat at $r = 1.2$; the negative curve falls with slope $-1$ and goes flat at $r = 0.8$. These are curves of the objective function, not a training experiment.
 
 Read the two curves and notice three things.
 
@@ -244,7 +249,9 @@ $$D_{\text{KL}}(p \| q) = \sum_i p_i \log \frac{p_i}{q_i} \approx 0.227$$
 
 Here $D_{\text{KL}}(p \| q)$ is the KL divergence from distribution $q$ to distribution $p$, measured in nats, $p = (0.5, 0.25, 0.25)$ is the old distribution, $q = (0.6, 0.05, 0.35)$ is the new distribution, $p_i$ and $q_i$ are the probabilities of action $i$ under the old and new policies, and $\log$ is the natural logarithm. The value $0.227$ nats is large — for comparison, moving a fair coin from $0.5$ to $0.6$ gives a KL divergence of only about $0.020$ nats, and moving a probability from $0.01$ to $0.012$ gives about $0.00018$ nats. The sampled action's ratio stayed inside the clip, yet the distribution as a whole moved more than ten times further than the coin example. The clip never saw it, because the clip only looks at the sampled action.
 
-[FIGURE NEEDED: hand-drawn doodle: draw three cups of water for the three actions, old level versus new level side by side; the sampled cup barely moves while the other two slosh a lot, with a big exclamation mark over the KL divergence of about 0.227 nats.]
+![Three cups of water showing old and new levels for three actions, with an exclamation mark over KL about 0.227 nats](../../docs/diagrams/textbook/49-kl-cups.svg)
+
+**Figure 49.5.** The sampled action's ratio stays inside the clip (0.5 → 0.6), yet the distribution as a whole moves 0.227 nats — the clip watches one action, the KL divergence watches the whole distribution.
 
 That is why the original PPO paper describes clipping as a heuristic, not a trust region. The older method TRPO enforced a real constraint: it maximized the unclipped surrogate subject to a KL divergence limit, $D_{\text{KL}}(\pi_{\text{old}} \| \pi_{\text{new}}) \leq \delta$, where $\delta$ is a small KL budget. Here $D_{\text{KL}}$ is the KL divergence, $\pi_{\text{old}}$ is the old policy, $\pi_{\text{new}}$ is the new policy, and $\delta$ is the maximum allowed divergence. TRPO's constraint is a genuine bound on the whole distribution, but enforcing it requires second-order optimization that is expensive and fiddly. PPO replaces the constraint with the clip: cheaper, simpler, and in practice usually good enough — but not the same thing. Anyone who tells you PPO "guarantees bounded KL" or "guarantees monotonic improvement" is confusing the heuristic with the method it replaced. The clip bounds the incentive for one action. It does not bound the KL divergence, and it does not guarantee that the new policy is better than the old one.
 

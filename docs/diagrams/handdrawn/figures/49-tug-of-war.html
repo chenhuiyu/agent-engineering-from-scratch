@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>49-tug-of-war — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 49.4: tug-of-war. Good action pulls one way, bad action the other;
+// the leash goes tight only on the side pulling the right way; a big flat
+// STOP sign marks where the pull stops paying off.
+function oct(cx, cy, r) {
+  const pts = [];
+  for (let k = 0; k < 8; k++) {
+    const a = (22.5 + 45 * k) * Math.PI / 180;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('49-tug-of-war:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 80, '裁剪只绑在想要拉的那一边。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'The clip binds only where', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'the pull is wanted.', 40, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // The rope.
+  b.push(D.path(D.wline(R, 170, 480, 730, 480, 2.0), { stroke: D.INK, sw: 10 }));
+  // Good action pulls left; bad action pulls right.
+  b.push(D.stick(R, 130, 400, 42, { expr: 'happy', tie: D.SUCCESS }));
+  b.push(D.T(130, 620, zh ? '好动作' : 'good action', 27, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(130, 656, 'A > 0', 27, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.stick(R, 770, 400, 42, { expr: 'surprised', tie: D.FAILURE }));
+  b.push(D.T(770, 620, zh ? '坏动作' : 'bad action', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(770, 656, 'A < 0', 27, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // Leash: tight (straight) on the good side, slack (loopy) on the bad side.
+  b.push(D.path(D.wline(R, 450, 300, 250, 300, 2.0), { stroke: D.SUCCESS, sw: 9 }));
+  b.push(D.T(350, 272, zh ? '缰绳绷紧' : 'leash tight', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  const slack = 'M 450 300 Q 520 340 580 300 Q 640 260 700 300';
+  b.push(D.path(slack, { stroke: D.FAILURE, sw: 9 }));
+  b.push(D.T(575, 372, zh ? '这边松着' : 'slack here', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Anchor post in the middle.
+  b.push(D.path(D.wline(R, 450, 300, 450, 480, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="450" cy="300" r="10" fill="${D.INK}"/>`);
+
+  // Big flat STOP sign where the pull stops paying off (good side).
+  b.push(D.path(oct(250, 420, 52), { fill: D.FAILURE, stroke: null }));
+  b.push(D.T(250, 432, 'STOP', 28, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  b.push(D.T(250, 520, 'r = 1.2', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // Mirror stop on the bad side, low.
+  b.push(D.path(oct(600, 560, 40), { fill: D.FAILURE, stroke: null }));
+  b.push(D.T(600, 570, 'STOP', 22, { weight: 700, fill: '#FFFFFF', anchor: 'middle' }));
+  b.push(D.T(600, 628, 'r = 0.8', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 760, '好动作封顶 1.2，坏动作封底 0.8；', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 812, '拉错方向从不封顶。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Good action capped at 1.2,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 812, 'bad action at 0.8. Wrong-way moves', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 864, 'are never capped.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '拔河与缰绳' : 'Tug-of-war and the leash';
+  const desc = zh
+    ? '好动作拉一边、坏动作拉另一边；缰绳只在拉对方向的一边绷紧；拉力不再给分的地方立着 STOP 牌：好动作在 r = 1.2，坏动作在 r = 0.8。'
+    : 'A good action pulls one way and a bad action the other; the leash goes tight only on the side pulling the right way; a STOP sign marks where the pull stops paying off: r = 1.2 for the good action, r = 0.8 for the bad one.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>49-kl-cups — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 49.5: three cups for the three actions, old level vs new level.
+// The sampled cup barely moves; the other two slosh a lot; a big
+// exclamation mark hangs over KL ≈ 0.227 nats.
+function cup(R, D, cx, topY, w, h, oldFrac, newFrac) {
+  const x0 = cx - w / 2, x1 = cx + w / 2, y1 = topY + h;
+  const parts = [];
+  // Cup outline (open top).
+  parts.push(D.path(D.wline(R, x0, topY, x0, y1, 2.0), { stroke: D.INK, sw: 8 }));
+  parts.push(D.path(D.wline(R, x0, y1, x1, y1, 2.0), { stroke: D.INK, sw: 8 }));
+  parts.push(D.path(D.wline(R, x1, y1, x1, topY, 2.0), { stroke: D.INK, sw: 8 }));
+  // New level: solid water (fill first, so the old dashed line stays visible).
+  const ny = y1 - newFrac * h;
+  parts.push(D.path(`M ${x0 + 6} ${ny} L ${x0 + 6} ${y1 - 4} L ${x1 - 6} ${y1 - 4} L ${x1 - 6} ${ny} Z`, { fill: '#E5F0FE', stroke: null }));
+  // Old level: dashed line, on top of the water.
+  const oy = y1 - oldFrac * h;
+  for (let i = 0; i < 5; i++) {
+    const ax = x0 + 8 + (i * (w - 16)) / 5, bx = x0 + 8 + ((i + 0.6) * (w - 16)) / 5;
+    parts.push(D.path(D.wline(R, ax, oy, bx, oy, 1.0), { stroke: D.MUTED, sw: 6 }));
+  }
+  parts.push(D.path(D.wline(R, x0 + 6, ny, x1 - 6, ny, 1.5), { stroke: D.TOOL, sw: 8 }));
+  return parts.join('');
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('49-kl-cups:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 960;
+  if (zh) {
+    b.push(D.T(70, 80, '被采样的那杯几乎没动，', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '另外两杯晃得很厉害。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'The sampled cup barely moves.', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'The other two slosh a lot.', 40, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Big exclamation over the KL value.
+  b.push(D.T(450, 268, '!', 90, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  b.push(D.T(450, 330, zh ? 'KL 散度 ≈ 0.227 nat' : 'KL ≈ 0.227 nats', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  // Legend.
+  b.push(D.path(D.wline(R, 90, 380, 150, 380, 1.5), { stroke: D.MUTED, sw: 6 }));
+  b.push(D.T(160, 390, zh ? '旧水位（虚线）' : 'old level (dashed)', 24, { fill: D.MUTED }));
+  b.push(D.path(D.wline(R, 470, 380, 530, 380, 1.5), { stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(540, 390, zh ? '新水位（实线）' : 'new level (solid)', 24, { fill: D.MUTED }));
+
+  // Three cups: sampled 0.5->0.6, 0.25->0.05, 0.25->0.35.
+  const cups = [
+    { x: 200, old: 0.5, nw: 0.6, tag: '0.5 → 0.6', sampled: true },
+    { x: 450, old: 0.25, nw: 0.05, tag: '0.25 → 0.05', sampled: false },
+    { x: 700, old: 0.25, nw: 0.35, tag: '0.25 → 0.35', sampled: false },
+  ];
+  for (const c of cups) {
+    b.push(cup(R, D, c.x, 450, 150, 190, c.old, c.nw));
+    b.push(D.T(c.x, 700, c.tag, 28, { weight: 700, anchor: 'middle' }));
+    if (c.sampled) {
+      b.push(D.T(c.x, 748, zh ? '被采样的动作 ✓' : 'sampled action ✓', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+    } else {
+      b.push(D.T(c.x, 748, zh ? '没被采样' : 'not sampled', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 850, '裁剪只盯一个动作，', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 902, 'KL 看的是整个分布。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 850, 'The clip watches one action.', 36, { weight: 700, fatten: true }));
+    b.push(D.T(70, 902, 'KL watches the whole distribution.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三杯水与 KL 散度' : 'Three cups and the KL divergence';
+  const desc = zh
+    ? '三杯水代表三个动作，旧水位虚线、新水位实线；被采样的那杯从 0.5 到 0.6 几乎没动，另外两杯从 0.25 晃到 0.05 和 0.35；KL 散度约 0.227 nat。'
+    : 'Three cups for the three actions, old level dashed and new level solid; the sampled cup moves only from 0.5 to 0.6 while the other two slosh from 0.25 to 0.05 and 0.35; the KL divergence is about 0.227 nats.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
