@@ -1,145 +1,63 @@
+<!-- landing-page -->
 # Durable workflow checkpoints
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L4 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A checkpoint records completed work and enough state to resume. Persist after successful steps, not before; a crash between external execution and checkpoint still creates ambiguity. This lab assumes pure deterministic functions. Real workflows need a durable store, versioned state and reconciliation.
+**Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 and 07, especially the state machine view of a run
 
-Figure: each step persists its state before moving on, so a crash resumes from the last checkpoint instead of restarting.
+## What you will learn
 
-![Durable workflow checkpoints — diagram](../../docs/diagrams/mermaid/27-checkpoint.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a step, a checkpoint, a prefix, idempotency, and reconciliation are, and how they fit together.
+- How a checkpoint records the completed prefix of a plan so a restart resumes instead of restarting.
+- Why the state must always be an initial segment of the step list, and why anything else is refused.
+- How to validate a checkpoint: duplicate step names and invalid prefixes fail before anything runs.
+- Why state is updated only after success, never before.
+- What the ambiguity window is: a crash between an external effect and its checkpoint.
+- How to respond to an unknown outcome: reconcile by the original operation ID, never blindly retry.
+- How crash probability and checkpoint interval decide the expected rework.
+- What a checkpoint does not do: prove remote effects, survive a process crash, or reconcile by itself.
+- How checkpoint, event log, and snapshot compare as resume mechanisms.
+- How to test a checkpointed runner without any database: the prefix contract is checkable from the code alone.
 
-```
-graph TD
-    A["Run step"] --> B["Persist checkpoint"]
-    B --> C["Advance"]
-    C --> D["Crash?"]
-    D -->|"no"| A
-    D -->|"yes"| E["Load checkpoint"]
-    E --> F["Verify state"]
-    F --> G["Resume next step"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace a crash and a resume by hand, counting each step's executions.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A three-stage pipeline fails on step 2. Resume reuses step 1 result and executes step 2 again.
+## Run the lab
 
-Figure: the checkpoint after step 1 is reused; only step 2 is re-executed.
-
-![Three-stage pipeline: crash on step 2, resume](../../docs/diagrams/mermaid/27-checkpoint-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-sequenceDiagram
-    participant R as Runner
-    participant S as State store
-    R->>R: step 1 ok
-    R->>S: checkpoint after step 1
-    R->>R: step 2 fails
-    Note over R: crash
-    R->>S: load checkpoint
-    S-->>R: step 1 result
-    R->>R: skip step 1, rerun step 2
-    R->>S: checkpoint after step 2
-    R->>R: step 3 ok
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement execute(steps, state): steps is ordered (name, fn) pairs; fn receives a copy of prior results; skip completed names and update state only after success.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `execute(steps, state)` in [exercise.py](exercise.py): steps are ordered `(name, fn)` pairs, each function receives a copy of prior results, completed names are skipped, and state is updated only after success.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 27-checkpoint --exercise
-```
-
-## 4. Advanced assignment
-
-Persist state atomically in SQLite, inject crashes at every transition, and document why non-idempotent external tools need reconciliation.
-
-Figure: a crash after the external effect but before the checkpoint leaves the resume unsure whether the step ran.
-
-![The ambiguity window: crash between effect and checkpoint](../../docs/diagrams/mermaid/27-checkpoint-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Execute step"] --> B["External effect happens"]
-    B --> C["Crash before checkpoint"]
-    C --> D["Resume sees step as not done"]
-    D --> E["Re-run duplicates the effect"]
-    F["Rule: update state only after success"] --> G["Gap remains: effect vs checkpoint"]
-    E --> G
-    G --> H["Needs idempotent tools + reconciliation"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A checkpoint is a durable record of progress, not proof of remote side effects. An atomic write makes the local state all-or-nothing; a crash may occur before or after commit. State schema/version and operation IDs allow a new process to resume. Checkpointing an unfinished operation requires an explicit pending state.
-
-### Predict before revealing the answer
-
-**Question:** Checkpoint says step 3 pending; remote effect succeeded but response was lost. Restart can only see pending. Should it issue a new ID?
-
-<details><summary>Worked answer</summary>
-
-No. Reconcile by original ID; if the service supports deduplication, retry with the same identity and parameters. Otherwise return unknown. A local checkpoint and remote state are two separate consistency domains.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import copy
-def execute(steps,state):
-    names=[n for n,_ in steps]
-    if len(set(names))!=len(names): raise ValueError('duplicate step')
-    if list(state)!=names[:len(state)]: raise ValueError('invalid checkpoint prefix')
-    for name,fn in steps:
-        if name not in state: state[name]=fn(copy.deepcopy(state))
-    return copy.deepcopy(state)
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 27-checkpoint
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 27-checkpoint --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: persist state atomically in SQLite, inject crashes at every transition, and document why non-idempotent external tools need reconciliation.
+The reference design is in the textbook, §12, Q4.
 
-Use a real temporary SQLite database or atomic replace with fsync appropriate to platform; inject process exits around writes and reload in a fresh process. Validate schema version, completed step monotonicity and pending operation identity. Compare replayed effects against fake receipts; report recovery and lost progress.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

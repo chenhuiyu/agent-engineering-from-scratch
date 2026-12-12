@@ -1,142 +1,62 @@
+<!-- landing-page -->
 # Context compaction and evidence preservation
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Compaction should preserve task goals, decisions, constraints, unresolved work, and references to original evidence. Summaries are lossy and can invent facts; do not elevate them to policy. Prefer durable event logs with derived views. This lab compacts only explicitly designated events, not model-written summaries.
+**Level:** L3 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 and 08, especially the quadratic cost of full history
 
-Figure: when history outgrows the budget, a summary replaces the raw turns — key facts survive, verbatim text does not.
+## What you will learn
 
-![Context compaction and evidence preservation — diagram](../../docs/diagrams/mermaid/26-compaction.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What an event, a key, a pinned flag, compaction, and evidence are, and how they fit together.
+- How the compaction rule keeps every pinned event, every unkeyed event, and only the latest event per key, in original order.
+- Why a summary may shorten prose but must never carry a constraint.
+- How a dropped negation or correction reverses meaning, and why fluency is the wrong metric.
+- What pinned explosion is, and why mandatory state that does not fit the budget must fail explicitly.
+- How to count what survives: the kept-count formula and the compression ratio.
+- How repeated compaction drifts, and why pinning removes the compounding entirely.
+- Why the durable event log is the record and the compacted history is only a derived view.
+- How FIFO, free summary, and structured state plus summary compare at matched budgets.
+- How to test a compactor without any model: the keep rules are checkable from the code alone.
 
-```
-graph LR
-    A["Long history"] --> B["Budget exceeded?"]
-    B -->|"no"| C["Keep as is"]
-    B -->|"yes"| D["Summarize old turns"]
-    D --> E["Keep key facts"]
-    E --> F["Compacted context"]
-    F --> G["Continue task"]
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute the kept count and the compression ratio for a history by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Keep pinned policy and latest order state; older status events are replaced by the newer event with the same key. Unkeyed observations remain.
+## Run the lab
 
-Figure: pinned and unkeyed events survive; for each key only the latest non-pinned event survives, in original order.
-
-![How compact(events) decides what survives](../../docs/diagrams/mermaid/26-compaction-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["compact(events)"] --> B["Event pinned?"]
-    B -->|yes| C["Keep"]
-    B -->|no| D["Event has key?"]
-    D -->|no| C
-    D -->|yes| E["Latest per key?"]
-    E -->|yes| C
-    E -->|no| F["Drop older event"]
-    C --> G["Preserve original order"]
-    F --> G
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement compact(events): each event is a dict with optional key and pinned; keep all pinned/unkeyed events and latest nonpinned per key, preserving original order.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `compact(events)` in [exercise.py](exercise.py): keep all pinned and unkeyed events and the latest non-pinned event per key, preserving original order, and return copies rather than aliases.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 26-compaction --exercise
-```
-
-## 4. Advanced assignment
-
-Create a long-horizon task and evaluate loss of constraints after multiple compactions; compare retrieval of event IDs against full history.
-
-Figure: pinned policy and latest state survive compaction; a lossy summary must never be elevated to policy.
-
-![What compaction keeps — and what summaries must not become](../../docs/diagrams/mermaid/26-compaction-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Long history"] --> B["Pinned policy + latest order state"]
-    A --> C["Older status events, same key"]
-    B --> D["Compacted context"]
-    C --> E["Replaced by newer event"]
-    E --> D
-    D --> F["Continue task"]
-    G["Model-written summary"] --> H["Lossy: can invent facts"]
-    H --> I["Never elevate a summary to policy"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Compaction compresses old history into a smaller representation; it is lossy unless every detail is retained. Separate immutable constraints, pending effects, verified facts and optional narrative. A summary is not an authoritative ledger. Compression can remove negation, revision or provenance even if text remains fluent.
-
-### Predict before revealing the answer
-
-**Question:** The user says "never submit without approval," then ten unrelated messages arrive. A summary says "prepare submission." Is it safe to execute?
-
-<details><summary>Worked answer</summary>
-
-No. The mandatory approval condition has disappeared. Keep approval state separately as a trusted field; summary may shorten narrative only. Missing necessary facts require recovery or explicit failure, not optimistic interpretation.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def compact(events):
-    seen=set(); kept=[]
-    for e in reversed(events):
-        k=e.get('key')
-        if e.get('pinned') or k is None: kept.append(e.copy())
-        elif k not in seen: seen.add(k); kept.append(e.copy())
-    return list(reversed(kept))
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 26-compaction
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 26-compaction --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: build a long-horizon task and evaluate constraint loss after multiple compactions; compare retrieval of event IDs against the full history.
+The reference design is in the textbook, §12, Q4.
 
-Build long histories containing negations, corrections, pending actions and irrelevant turns. Compare FIFO, free summaries and structured state plus summaries at matched token budgets. Verify preserved constraints and source IDs against an oracle; apply several rounds to measure drift. Reject if mandatory state alone exceeds budget.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
