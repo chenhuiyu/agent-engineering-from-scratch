@@ -8,6 +8,25 @@ v0.9 · 100 bilingual lessons · 50 papers · 12 offline projects · 20 notebook
 
 For readers with zero programming or agent experience, with deeper mathematics and production-system tracks for experienced engineers. Expert outcomes require independent practice. Labs are teaching components, not production services.
 
+## How to read this course
+
+- **Lesson page** — click the lesson title in the catalog below. It is a short landing page: what you will learn, how to run the lab, and links. The teaching content is not here.
+- **Full textbook chapter** — click **[Textbook]** in the same catalog row. That is the complete book-style chapter: motivation, concepts built step by step, worked examples, math with every symbol explained, and exercises with full solutions. English: `TEXTBOOK.md`. Chinese: `TEXTBOOK.zh-CN.md`.
+- Only rows with a **[Textbook]** link have the full chapter so far; the rest are being written. The full chapters so far:
+
+- [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/TEXTBOOK.md) · [中文](lessons/02-http-pagination/TEXTBOOK.zh-CN.md)
+- [05. Tool calling and typed contracts](lessons/05-tool-calling/TEXTBOOK.md) · [中文](lessons/05-tool-calling/TEXTBOOK.zh-CN.md)
+- [06. The agent loop: observe, act, stop](lessons/06-agent-loop/TEXTBOOK.md) · [中文](lessons/06-agent-loop/TEXTBOOK.zh-CN.md)
+- [08. Context engineering and budgeting](lessons/08-context-engineering/TEXTBOOK.md) · [中文](lessons/08-context-engineering/TEXTBOOK.zh-CN.md)
+- [09. Embeddings, retrieval and RAG](lessons/09-rag-retrieval/TEXTBOOK.md) · [中文](lessons/09-rag-retrieval/TEXTBOOK.zh-CN.md)
+- [10. Session and long-term memory](lessons/10-memory/TEXTBOOK.md) · [中文](lessons/10-memory/TEXTBOOK.zh-CN.md)
+- [13. Harnesses, checkpoints and idempotency](lessons/13-harness/TEXTBOOK.md) · [中文](lessons/13-harness/TEXTBOOK.zh-CN.md)
+- [33. Paired evaluation and bootstrap intervals](lessons/33-paired-evals/TEXTBOOK.md) · [中文](lessons/33-paired-evals/TEXTBOOK.zh-CN.md)
+- [49. PPO clipped surrogate](lessons/49-ppo-objective/TEXTBOOK.md) · [中文](lessons/49-ppo-objective/TEXTBOOK.zh-CN.md)
+- [51. GRPO group-relative advantages](lessons/51-grpo-advantages/TEXTBOOK.md) · [中文](lessons/51-grpo-advantages/TEXTBOOK.zh-CN.md)
+- [54. Online softmax and tiled attention](lessons/54-online-attention/TEXTBOOK.md) · [中文](lessons/54-online-attention/TEXTBOOK.zh-CN.md)
+- [57. Speculative sampling distribution correction](lessons/57-speculative-sampling/TEXTBOOK.md) · [中文](lessons/57-speculative-sampling/TEXTBOOK.zh-CN.md)
+
 ![Course map: six phases from systems foundations to architecture, feeding four capstones](docs/diagrams/mermaid/readme-overview.svg)
 
 <details>

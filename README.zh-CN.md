@@ -8,6 +8,25 @@ v0.9 · 100 门双语课程 · 50 篇论文 · 12 个离线项目 · 20 个 Note
 
 面向零编程、零 Agent 经验读者，也为有经验的工程师提供深入数学与生产系统路线。专家阶段是能力训练，不保证职业级别。高级实验是教学组件而非生产系统。
 
+## 如何读这门课
+
+- **讲义页**——点下面目录里的课程名。它是简短着陆页：这课学什么、怎么跑实验、链接。教学内容不在这里。
+- **完整教材**——点同一行里的 **[教材]**。那是完整的书式章节：引入、概念一步步搭建、实例、数学（每个字母都解释）、带完整解答的习题。英文：`TEXTBOOK.md`，中文：`TEXTBOOK.zh-CN.md`。
+- 只有带 **[教材]** 链接的行已有完整版，其余正在写。已有完整版的章节：
+
+- [02. HTTP、REST API 与游标分页](lessons/02-http-pagination/TEXTBOOK.zh-CN.md) · [English](lessons/02-http-pagination/TEXTBOOK.md)
+- [05. Tool Calling 与工具契约](lessons/05-tool-calling/TEXTBOOK.zh-CN.md) · [English](lessons/05-tool-calling/TEXTBOOK.md)
+- [06. Agent Loop 与终止条件](lessons/06-agent-loop/TEXTBOOK.zh-CN.md) · [English](lessons/06-agent-loop/TEXTBOOK.md)
+- [08. Context Engineering 与预算分配](lessons/08-context-engineering/TEXTBOOK.zh-CN.md) · [English](lessons/08-context-engineering/TEXTBOOK.md)
+- [09. Embedding、向量检索与 RAG](lessons/09-rag-retrieval/TEXTBOOK.zh-CN.md) · [English](lessons/09-rag-retrieval/TEXTBOOK.md)
+- [10. 短期、长期记忆与 SQLite](lessons/10-memory/TEXTBOOK.zh-CN.md) · [English](lessons/10-memory/TEXTBOOK.md)
+- [13. Harness、事务与幂等](lessons/13-harness/TEXTBOOK.zh-CN.md) · [English](lessons/13-harness/TEXTBOOK.md)
+- [33. 配对评估与 Bootstrap 置信区间](lessons/33-paired-evals/TEXTBOOK.zh-CN.md) · [English](lessons/33-paired-evals/TEXTBOOK.md)
+- [49. PPO 裁剪代理目标](lessons/49-ppo-objective/TEXTBOOK.zh-CN.md) · [English](lessons/49-ppo-objective/TEXTBOOK.md)
+- [51. GRPO 组相对优势](lessons/51-grpo-advantages/TEXTBOOK.zh-CN.md) · [English](lessons/51-grpo-advantages/TEXTBOOK.md)
+- [54. 在线 Softmax 与分块 Attention](lessons/54-online-attention/TEXTBOOK.zh-CN.md) · [English](lessons/54-online-attention/TEXTBOOK.md)
+- [57. 推测采样的分布修正](lessons/57-speculative-sampling/TEXTBOOK.zh-CN.md) · [English](lessons/57-speculative-sampling/TEXTBOOK.md)
+
 ![课程地图：从系统基础到架构的六个阶段，通向四个毕业项目](docs/diagrams/mermaid/readme-overview.svg)
 
 <details>
