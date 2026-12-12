@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-evidence-string — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 26-evidence-string: a conclusion card tied to its original
+// event by a string, next to an identical card whose string is cut.
+// From lessons/26-compaction/TEXTBOOK.md section 2 (evidence):
+// a compacted history must keep evidence IDs, or a conclusion becomes
+// a claim nobody can check. Accent: bright green (SUCCESS).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-evidence-string:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 78, '线不断，证据才在。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '结论卡 order-status v12——它从哪来？', 26));
+  } else {
+    b.push(D.T(70, 78, 'Keep the string, keep the proof.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Conclusion card order-status v12 — where did it come from?', 26));
+  }
+  // Left card: string intact, tied to the original event.
+  b.push(D.path(D.wrect(R, 70, 180, 340, 190, 16, 2.0), { fill: '#E1F4E6', stroke: D.INK, sw: 6 }));
+  b.push(D.T(240, 258, 'order-status', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(240, 306, 'v12', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(240, 348, zh ? '结论卡' : 'conclusion card', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 240, 370, 240, 500, 2.0), { stroke: D.SUCCESS, sw: 6 }));
+  b.push(D.path(D.wrect(R, 140, 500, 200, 90, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(240, 557, zh ? '事件 #14' : 'event #14', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 400, 545, 44));
+  b.push(D.T(240, 660, zh ? '可审计' : 'auditable', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Right card: identical, but the string is cut.
+  b.push(D.path(D.wrect(R, 490, 180, 340, 190, 16, 2.0), { fill: '#FCE9EB', stroke: D.INK, sw: 6 }));
+  b.push(D.T(660, 258, 'order-status', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(660, 306, 'v12', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(660, 348, zh ? '结论卡' : 'conclusion card', 22, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 660, 370, 660, 420, 2.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.crossMark(R, 660, 452, 52));
+  b.push(D.path(D.wline(R, 660, 484, 660, 500, 2.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.path(D.wrect(R, 560, 500, 200, 90, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(660, 557, zh ? '事件 #14 ？' : 'event #14 ?', 26, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(660, 660, zh ? '无法审计' : 'unauditable', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 760, '没有事件 ID 的结论，是没法查证的说法。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 760, 'Without its event ID, a conclusion is just a claim.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '线不断，证据才在' : 'Keep the string, keep the proof';
+  const desc = zh
+    ? '结论卡 order-status v12 用一根线系回原始事件 #14，可以审计；同样的卡线断了，就成了无法审计的说法。'
+    : 'Conclusion card order-status v12 tied by a string to its original event #14: auditable. The identical card with its string cut is unauditable.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -126,5 +126,10 @@
     "25-tombstone",
     "25-stale-envelope",
     "25-four-doors"
+  ],
+  "26-compaction": [
+    "26-evidence-string",
+    "26-three-funnels",
+    "26-funnel"
   ]
 }

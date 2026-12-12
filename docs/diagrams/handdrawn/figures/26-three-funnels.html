@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-three-funnels — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 26-three-funnels: three funnels side by side — FIFO, free
+// summary, structured state — on the same history.
+// From lessons/26-compaction/TEXTBOOK.md section 6: FIFO drops the
+// oldest events out the bottom; a free summary lets the never-submit
+// condition evaporate; structured state carries the constraint through
+// as a pinned tag with its source event ID. Accent: bright green.
+function funnel(R, D, x, y, w, color) {
+  const top = y, mid = y + 150, bot = y + 190;
+  const cx = x + w / 2;
+  const d = `M ${x} ${top} L ${x + w} ${top} L ${cx + 34} ${mid} L ${cx + 34} ${bot} L ${cx - 34} ${bot} L ${cx - 34} ${mid} Z`;
+  return D.path(d, { fill: color, stroke: D.INK, sw: 7 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-three-funnels:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 78, '三个漏斗，三种命运。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '同一段历史，三种压缩。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Three funnels, three fates.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Same history, three compactions.', 26));
+  }
+  const cols = [
+    { x: 60, label: 'FIFO', sub: zh ? '最老的先掉' : 'oldest out first' },
+    { x: 320, label: zh ? '自由摘要' : 'Free summary', sub: zh ? '散文一团' : 'a prose blob' },
+    { x: 580, label: zh ? '结构化状态' : 'Structured state', sub: zh ? '钉住的标签' : 'a pinned tag' },
+  ];
+  for (const c of cols) {
+    b.push(D.T(c.x + 130, 196, c.label, 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(c.x + 130, 230, c.sub, 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Column 1 — FIFO: three event boxes in, the oldest drops out below.
+  b.push(funnel(R, D, 80, 260, 220, '#FFFFFF'));
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, 105 + i * 62, 268, 52, 40, 8, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.arrow(R, 210, 452, 210, 472, { color: D.FAILURE, sw: 6, head: 18 }));
+  b.push(D.path(D.wrect(R, 115, 480, 150, 60, 10, 1.5), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 5 }));
+  b.push(D.T(190, 518, zh ? '最老的一条' : 'oldest event', 20, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(190, 620, zh ? '审批丢了。' : 'Approval lost.', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(190, 656, zh ? 'Agent 直接提交。' : 'The agent submits.', 22, { anchor: 'middle' }));
+  // Column 2 — free summary: prose blob, the condition evaporates.
+  b.push(D.path(D.wcircle(R, 450, 375, 118, 3.0), { fill: '#FFF0D6', stroke: D.INK, sw: 7 }));
+  b.push(D.T(450, 336, zh ? '没有批准' : 'never submit', 20, { fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 364, zh ? '不得提交' : 'without approval', 20, { fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 408, zh ? '准备提交' : 'prepare submission', 20, { weight: 700, anchor: 'middle' }));
+  for (const [dx, dy] of [[-30, 252], [0, 244], [30, 252]]) {
+    b.push(`<circle cx="${450 + dx}" cy="${dy}" r="5" fill="${D.FAILURE}"/>`);
+  }
+  b.push(D.T(450, 540, zh ? '条件蒸发了。' : 'The condition', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 574, zh ? '摘要里没提。' : 'evaporated.', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 620, zh ? '审批丢了。' : 'Approval lost.', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(450, 656, zh ? 'Agent 直接提交。' : 'The agent submits.', 22, { anchor: 'middle' }));
+  // Column 3 — structured state: pinned tag rides through the funnel.
+  b.push(funnel(R, D, 600, 260, 220, '#E1F4E6'));
+  b.push(D.path(D.wrect(R, 620, 268, 180, 44, 10, 1.5), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 5 }));
+  b.push(D.T(710, 297, zh ? '钉住 · 事件 #7' : 'pinned · event #7', 18, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 645, 480, 130, 60, 10, 1.5), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 5 }));
+  b.push(D.T(710, 518, zh ? '审批还在' : 'approval kept', 18, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.checkMark(R, 800, 510, 40));
+  b.push(D.T(710, 620, zh ? '审批还在。' : 'Approval kept.', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(710, 656, zh ? 'Agent 必须等批准。' : 'The agent must wait.', 22, { anchor: 'middle' }));
+  // Divider lines between columns.
+  b.push(D.path(D.wline(R, 300, 260, 300, 660, 1.5), { stroke: '#8A94A6', sw: 3 }));
+  b.push(D.path(D.wline(R, 560, 260, 560, 660, 1.5), { stroke: '#8A94A6', sw: 3 }));
+  if (zh) {
+    b.push(D.T(70, 780, '只有钉住的标签活下来，来源事件 ID 一直跟着它。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 780, 'Only the pinned tag survives, source ID attached.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三个漏斗，三种命运' : 'Three funnels, three fates';
+  const desc = zh
+    ? '三个漏斗并排：FIFO 把最老的事件从底部掉出去，自由摘要让“没有批准不得提交”蒸发掉，结构化状态让约束以钉住的标签、带着来源事件 ID 穿过漏斗。'
+    : 'Three funnels side by side: FIFO drops the oldest events out the bottom, a free summary lets the never-submit condition evaporate, structured state carries the constraint through as a pinned tag with its source event ID.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

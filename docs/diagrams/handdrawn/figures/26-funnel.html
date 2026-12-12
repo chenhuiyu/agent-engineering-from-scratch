@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>26-funnel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 26-funnel: nineteen events squeezed down to six.
+// From lessons/26-compaction/TEXTBOOK.md section 7: the longer history
+// has P = 2 pinned, U = 2 unkeyed, D = 2 distinct keys, so
+// |kept| = 2 + 2 + 2 = 6 out of N = 19. The pinned "never submit without
+// approval" constraint rides through untouched.
+function pin(R, D, cx, cy) {
+  return `<circle cx="${cx}" cy="${cy - 12}" r="8" fill="${D.SUCCESS}"/>` +
+    D.path(D.wline(R, cx, cy - 4, cx, cy + 12, 1.0), { stroke: D.SUCCESS, sw: 6 });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('26-funnel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '十九个事件进去。', 30));
+    b.push(D.T(70, 138, '出来六个。钉住的还在。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Nineteen events in.', 30));
+    b.push(D.T(70, 138, 'Six come out. The pin survives.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 190, 855, 190, 2.0), { stroke: D.INK, sw: 6 }));
+  // Input strip: 19 small event boxes, 10 + 9.
+  b.push(D.T(205, 355, zh ? '19 个事件' : '19 events', 28, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 10; i++) {
+    b.push(D.path(D.wrect(R, 40 + i * 34, 380, 28, 28, 6, 1.0), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  }
+  for (let i = 0; i < 9; i++) {
+    b.push(D.path(D.wrect(R, 40 + i * 34, 420, 28, 28, 6, 1.0), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  }
+  // Funnel: wide on the left, narrow spout on the right.
+  b.push(D.path('M 400 340 L 540 430 L 540 530 L 400 580 Z', { fill: D.PANEL, stroke: D.INK, sw: 8 }));
+  b.push(D.path('M 540 450 L 590 450 L 590 510 L 540 510 Z', { fill: D.PANEL, stroke: D.INK, sw: 8 }));
+  // Red tag riding on the first pinned box, untouched by the funnel.
+  b.push(D.path(D.wrect(R, 560, 265, 250, 70, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(685, 295, zh ? '没有批准' : 'never submit', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(685, 322, zh ? '不得提交' : 'without approval', 22, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 675, 335, 675, 350, 1.0), { stroke: D.FAILURE, sw: 5 }));
+  // Output: six boxes — 2 pinned, 2 blank, 2 keyed.
+  const outs = [
+    [610, 350, 'pin'], [750, 350, 'blank'],
+    [610, 450, 'pin'], [750, 450, 'order-status'],
+    [610, 550, 'blank'], [750, 550, 'address'],
+  ];
+  for (const [x, y, kind] of outs) {
+    const cx = x + 65, cy = y + 40;
+    b.push(D.path(D.wrect(R, x, y, 130, 80, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    if (kind === 'pin') {
+      b.push(pin(R, D, cx, cy - 8));
+      b.push(D.T(cx, cy + 30, zh ? '钉住' : 'pinned', 20, { fill: D.MUTED, anchor: 'middle' }));
+    } else if (kind !== 'blank') {
+      b.push(D.T(cx, cy + 7, kind, 19, { weight: 700, anchor: 'middle' }));
+    }
+  }
+  b.push(D.T(745, 685, zh ? '6 个留下' : '6 kept', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 780, '该留的钉住，剩下的任它丢。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 780, 'Pin what must survive. Summaries lose the rest.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '压缩漏斗' : 'Compaction funnel';
+  const desc = zh
+    ? '19 个事件进漏斗，只出来 6 个：2 个钉住、2 个空白、2 个按键；“没有批准不得提交”完好无损。'
+    : '19 events go into the funnel; 6 come out: 2 pinned, 2 blank, 2 keyed; "never submit without approval" rides through untouched.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

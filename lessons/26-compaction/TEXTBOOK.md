@@ -36,7 +36,8 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — evidence.** Evidence is a reference to the original event an assertion came from: an event ID, a source, a timestamp. A compacted history that keeps conclusions but drops their evidence lets a later decision trust a claim nobody can check. Keeping evidence IDs is what makes a compacted history auditable.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a conclusion card labelled order-status v12 with a string tied back to its original event, next to an identical card whose string is cut, labelled unauditable, to show that a compacted history must keep evidence IDs. The picture should read like a kitchen sieve, not a flowchart.]
+![Conclusion card order-status v12 tied to event #14, auditable, next to the identical card with its string cut, unauditable](../../docs/diagrams/textbook/26-evidence-string.svg)
+**Figure 26.1.** Conclusion card order-status v12 tied to its original event #14: auditable. The identical card with its string cut is unauditable.
 
 Notice what is missing from these definitions. There is no mention of a model, a summarizer, or a token counter. That is deliberate. Compaction is a data idea, not a model idea. You can understand all of it with a list of dictionaries standing in for the history, no model, no API key, no account. That is exactly what this chapter does.
 
@@ -156,7 +157,8 @@ Work through the three candidate designs, because the comparison is the lesson.
 
 **Structured state plus summary.** Keep the constraint as a separate trusted field — `requires_approval: true`, with the source event ID — and let the summary shorten only the narrative. The summary may say "prepare submission" and the agent still cannot submit, because the action path checks the structured field, not the prose. The narrative is lossy; the obligation is lossless.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw three funnels side by side: FIFO dropping the oldest events out the bottom, a free summary as a prose blob with the never-submit condition evaporating from it, and structured state where the constraint rides through as a pinned tag carrying its source event ID.]
+![Three funnels: FIFO drops the oldest events, a free summary lets the never-submit condition evaporate, structured state carries the constraint as a pinned tag with its source event ID](../../docs/diagrams/textbook/26-three-funnels.svg)
+**Figure 26.2.** Three funnels side by side: FIFO drops the oldest events out the bottom, a free summary lets the never-submit condition evaporate, structured state carries the constraint through as a pinned tag with its source event ID.
 
 > **Key idea.** Separate what must be true from what is merely narrative. Constraints, pending effects, and verified facts live in structured fields with source IDs. Prose is for background. An action may read the prose for context, but it must never take permission from it.
 
@@ -186,7 +188,8 @@ $$\rho \cdot T \leq B$$
 
 Here $\rho$ is the compression ratio, $T$ is the token cost of the full history, and $B$ is the token budget. If the mandatory state alone — the pinned events plus the unkeyed observations that cannot be dropped — already exceeds $B$, no compaction policy can save the run. That is the infeasibility condition from the deep dive, and the correct response is explicit failure or retrieval, never silent dropping. Rearranged, the condition says the required ratio is $\rho \leq \frac{B}{T}$: a history of $T = 100{,}000$ tokens against a budget of $B = 20{,}000$ tokens needs $\rho \leq 0.2$, and if the pinned and unkeyed events alone already exceed $20{,}000$ tokens, the task is infeasible as stated.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a long horizontal strip of small event boxes on the left; a funnel in the middle squeezes them; on the right only six boxes come out: two with a pin icon, two blank, two labelled with keys. A small red "never submit without approval" tag rides on top of a pinned box, untouched by the funnel. The picture should read like a kitchen sieve, not a flowchart.]
+![Nineteen event boxes squeezed through a funnel into six: two pinned, two blank, two keyed, with a never submit without approval tag on a pinned box](../../docs/diagrams/textbook/26-funnel.svg)
+**Figure 26.3.** Nineteen events enter the funnel; six come out — two pinned, two unkeyed, two latest-per-key — and the pinned "never submit without approval" constraint rides through untouched. Counts from the Section 7 longer history (P = 2, U = 2, D = 2).
 
 A state machine with three outcomes captures the fate of each event: `KEEP` (pinned or unkeyed, or latest for its key), `DROP` (superseded by a newer event with the same key), and `NEVER` (the event was never eligible for keeping — there is no such outcome in this design, and that absence is the point: the rule keeps by default and drops only on a positive reason). The invariants are:
 
