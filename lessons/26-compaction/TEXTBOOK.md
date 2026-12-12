@@ -36,6 +36,8 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — evidence.** Evidence is a reference to the original event an assertion came from: an event ID, a source, a timestamp. A compacted history that keeps conclusions but drops their evidence lets a later decision trust a claim nobody can check. Keeping evidence IDs is what makes a compacted history auditable.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a conclusion card labelled order-status v12 with a string tied back to its original event, next to an identical card whose string is cut, labelled unauditable, to show that a compacted history must keep evidence IDs. The picture should read like a kitchen sieve, not a flowchart.]
+
 Notice what is missing from these definitions. There is no mention of a model, a summarizer, or a token counter. That is deliberate. Compaction is a data idea, not a model idea. You can understand all of it with a list of dictionaries standing in for the history, no model, no API key, no account. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: **compaction** and **summarization** are not the same thing. Compaction is the general operation: make the history smaller while preserving what matters. Summarization is one way to do it — rewrite old turns as prose — and it is the riskiest way, because prose can be fluent and wrong at the same time. The rule in this chapter compacts without summarizing anything. It drops superseded events and keeps everything else verbatim. Section 6 explains why that conservatism is the point.
@@ -153,6 +155,8 @@ Work through the three candidate designs, because the comparison is the lesson.
 **Free summary.** Replace old turns with model-written prose. The approval condition survives only if the summarizer judges it important. Summarizers judge by salience and fluency, and a one-sentence negation in a long conversation is neither salient nor fluent. The condition is dropped, and the summary reads perfectly. Free summarization is fluent, compact, and untrustworthy for obligations.
 
 **Structured state plus summary.** Keep the constraint as a separate trusted field — `requires_approval: true`, with the source event ID — and let the summary shorten only the narrative. The summary may say "prepare submission" and the agent still cannot submit, because the action path checks the structured field, not the prose. The narrative is lossy; the obligation is lossless.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw three funnels side by side: FIFO dropping the oldest events out the bottom, a free summary as a prose blob with the never-submit condition evaporating from it, and structured state where the constraint rides through as a pinned tag carrying its source event ID.]
 
 > **Key idea.** Separate what must be true from what is merely narrative. Constraints, pending effects, and verified facts live in structured fields with source IDs. Prose is for background. An action may read the prose for context, but it must never take permission from it.
 

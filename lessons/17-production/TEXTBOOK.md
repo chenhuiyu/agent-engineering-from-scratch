@@ -162,6 +162,8 @@ Here $B(t)$ is the backlog after $t$ seconds, $\lambda$ is the arrival rate, $\m
 
 Now add one retry per request. The effective arrival rate doubles to $240$ requests per second, and the backlog after thirty seconds is $(240 - 100) \times 30 = 4200$ requests. One retry — the most reasonable-sounding resilience measure in the book — multiplied the backlog by seven. The retry did not help a single user: every retried request was retried into the same overloaded queue, and the queue is now seven times deeper. This is the arithmetic of overload, and it is why Section 8 says to measure goodput rather than throughput.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw three stacked layers, each tripling the attempts so one user request fans out into 27 downstream calls, next to a queue bar that grows from 600 waiting requests to 4200 when one retry per request is added.]
+
 > **Key idea.** A retry is a bet that the next attempt will meet a healthier world than the last one. During an outage, that bet is wrong, and every layer that makes it multiplies the load on the thing that is already broken. Retries need a breaker the way a car needs brakes: not because braking is the point, but because going faster into a wall is not a plan.
 
 The breaker breaks the multiplication. When it opens, the retry layers above it fail fast instead of re-attempting, and the twenty-seven attempts become one refusal. The queue stops growing, because arrivals are rejected instead of admitted. And the downstream, when it recovers, meets a probe instead of a wall of backed-up retries — which is why services that come back up stay up, instead of being knocked down a second time by their own backlog.
@@ -208,6 +210,8 @@ Now measure what the breaker buys. A sustained outage, one request per second fo
 $$\frac{7}{60} \approx 0.117$$
 
 Here $7$ is the number of downstream calls with the breaker, $60$ is the number without it, and $0.117$ is the fraction: about one call in nine gets through, and eight in nine are refused at the gate. The seven that get through are two initial failures and five probes, one per cooldown window. Each probe is a real question — "are you back yet?" — and each refusal is load the downstream never had to carry.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes, with eight of nine arrows bouncing off the gate to show the load that never reaches the dying service.]
 
 The same arithmetic explains recovery. When the downstream comes back, the breaker learns only at probe times. In the measured run, the downstream recovers at time $25$, and the first successful call happens at time $31$ — six units later, because the probe grid is fixed at $11$, $21$, and $31$. Six units of a healthy service standing idle is the price of the protection. Shorten the cooldown and the price falls, but the probes during the outage rise. There is no cooldown that is right in general — only a trade-off, measured in refused calls on one side and idle recovery on the other.
 

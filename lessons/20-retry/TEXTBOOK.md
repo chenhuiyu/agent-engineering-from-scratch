@@ -34,6 +34,8 @@ Before any formula, there are six ideas. Learn them properly and the rest of the
 
 > **Definition — jitter.** Jitter is randomization of the wait. Full jitter draws the actual wait uniformly from $0$ to $d_i$, so the wait is equally likely to be any value in that interval. Here $d_i$ is the cap for attempt $i$ from the backoff rule. Jitter is what stops a thousand clients from retrying at the same instant: each one draws a different wait, so the retries spread out over time.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a crowd of clients all retrying at the same instant, a stampede crashing into one small server, next to the same clients with dice-drawn waits spread out over time so their retries no longer land together.]
+
 > **Definition — deadline.** A deadline is a single end-to-end time budget for the whole operation, measured on a monotonic clock. Here "monotonic" means the clock never goes backwards, even if the system clock is adjusted. Every attempt and every wait consumes the same deadline. The lab expresses the deadline as `remaining`, the seconds left, and returns `None` when the planned wait would consume more than what remains.
 
 > **Definition — idempotency key.** An idempotency key is a stable identifier for one logical operation, sent with every attempt of that operation. Here "logical operation" means the thing the caller wants done once, such as charging one order, and "stable" means the key is the same on every retry. The service uses the key to recognize a repeat and return the original result instead of doing the work twice. The key identifies the operation, not the attempt.
@@ -206,6 +208,8 @@ Four retry policies sit on the same spectrum, and choosing between them is easie
 **Exponential backoff without jitter** doubles the wait each time, up to a cap. It spaces the attempts for one client, and it gives a struggling service more time with each failure. Its weakness is the same as the fixed delay's, only later: clients that failed together still retry together, because the doubling is deterministic and identical for all of them.
 
 **Exponential backoff with full jitter** doubles the maximum each time, up to a cap, and draws the actual wait uniformly from zero to the maximum. It spaces the attempts for one client and spreads the retries across clients. Its weakness is variance: a draw near zero retries almost immediately, and a draw near the maximum waits the full cap. The expected wait is half the maximum, so on average it waits less than the unjittered version, and that is a trade-off, not a free lunch.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw four timelines side by side: no retry with a single X, fixed delay with evenly spaced dots, exponential backoff with widening gaps, and full jitter with widening gaps plus dice, all ending at the same shared deadline hourglass.]
 
 These four compose in practice: classify first, then choose a policy for the transient cases. The rule for choosing is simple, and it is worth memorizing:
 

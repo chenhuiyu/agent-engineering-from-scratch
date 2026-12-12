@@ -32,6 +32,8 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — reconciliation.** Reconciliation is the act of checking what actually happened after an uncertain outcome: asking the remote service, by a stable receipt or operation ID, whether the effect took place. It is the only honest response to a crash whose effect is unknown, and it is the alternative to blindly retrying and risking a duplicate.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a crashed step with a question mark over it and a phone call to the remote service asking by operation ID whether the effect happened, with the service answering yes, no, or unknown. The picture should read like a factory line, not a flowchart.]
+
 Notice what is missing from these definitions. There is no mention of a database, a file system, or a distributed log. That is deliberate. Checkpointing is a state idea, not an infrastructure idea. You can understand all of it with a Python dictionary standing in for the durable store, no disk, no server, no account. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: **persisting after success** and **persisting before execution** are not two flavors of the same thing. Persisting before execution records intent: "I am about to do this." Persisting after success records completion: "this is done." Only the second one can be trusted as a record of progress. A checkpoint written before the step runs is a promise the crash may break. Section 6 makes this precise.
@@ -145,6 +147,8 @@ Work through the timeline, because the window is small and the consequences are 
 | 4 | step 3 pending | effect applied | not done |
 
 At moment 4, the restart sees "not done" and the truth is "done". The restart cannot distinguish moment 4 from moment 1 — in both cases the checkpoint says the same thing. That indistinguishability is the ambiguity window, and it is the reason the chapter's rule is "update state only after success": the rule narrows the window to the gap between the effect and the checkpoint write, but it cannot close it. The window is a fact of distributed systems, not a bug in the runner.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw the four-moment timeline as four frames: moment 1 not started with nothing done, moment 2 effect applied while the checkpoint still says not started, moment 3 a lightning bolt for the crash, moment 4 the restart seeing not done while the truth is done, with moments 1 and 4 circled as indistinguishable.]
 
 Three responses are available, and only two of them are honest.
 

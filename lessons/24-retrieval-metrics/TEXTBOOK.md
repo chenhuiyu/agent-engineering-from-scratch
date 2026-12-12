@@ -32,6 +32,8 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 > **Definition — qrels.** Qrels, short for query relevance judgments, are the stored table of relevance grades for each query. One row per query, one grade per document. Here qrels are the ground truth the metrics compare against. A metric never judges relevance itself; it only compares a ranking against the qrels.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a small qrels table with one row per query and grades 0, 1, 2, and 3 in its cells, with an arrow from the table to a ranked list, to show that qrels are the ground truth the metrics compare against, not a judgment the metric makes itself.]
+
 Notice what is missing from these definitions. There is no mention of embeddings, vector search, or any particular retriever. That is deliberate. These metrics are retriever-agnostic: they score any ranking, from keyword search to a neural retriever, by the same rules. That is what makes them a fair yardstick for comparing systems.
 
 One more distinction, because it prevents a common confusion later: **judged** and **relevant** are different things. A document is judged when a human has graded it. A document is relevant when its grade is above $0$. An unjudged document is neither relevant nor irrelevant; its grade is unknown. This chapter's lab treats unjudged documents as grade $0$, which is a teaching convention, and Section 5 explains why production systems must declare that choice explicitly instead of hiding it.
@@ -256,6 +258,8 @@ Four numbers sit on the same spectrum, and choosing between them is easier once 
 **Reciprocal rank** punishes a late first hit and nothing else. It does not care how many relevant documents exist, what happens after the first hit, or what the grades are. A system that returns one relevant document first and garbage after scores reciprocal rank $1.0$. Use reciprocal rank when the user needs exactly one good answer fast: a factoid question, a "did we already answer this" check. Its weakness is that it is blind to everything after the first hit, which is why it is a poor metric for multi-hop questions that need several pieces of evidence.
 
 **nDCG** punishes bad ordering of graded relevance and nothing else. It does not care how many relevant documents were missed beyond the effect on the ideal, and it is the only one of the four that uses grades. Use nDCG when some documents are much better than others and the order of the whole list matters: a search results page, a ranked reading list. Its weakness is that it depends on the most choices — the gain, the discount, the cutoff — and each choice must be declared for the number to mean anything.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw four panels side by side, each showing what one metric punishes: recall with a relevant document circled outside the returned set, precision with an irrelevant document inside it, reciprocal rank with the first hit buried far down the list, and nDCG with a perfect document sitting at the bottom.]
 
 | Metric | Punishes | Blind to | Best when |
 |---|---|---|---|

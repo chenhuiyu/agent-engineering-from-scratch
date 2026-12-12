@@ -30,6 +30,8 @@ Before any code, there are six ideas. Learn them properly and the rest of the ch
 
 > **Definition — frame.** A frame is one complete line of the stream, ending with a newline byte. In this lab, a frame is one line of newline-delimited JSON, called NDJSON. The frame is the unit that can be parsed. Anything shorter than a frame is a partial record, and parsing it is an error, not an optimization.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a byte stream cut into uneven chunks that reassemble into complete lines only at newline boundaries, with a half-finished line left sitting in a buffer box labelled not yet a frame.]
+
 > **Definition — event.** An event is one parsed frame, and in this lab it has exactly one of two shapes: `{"delta": "..."}` or `{"done": true}`. Here `delta` is a string, a piece of the response text, and `done` is the boolean value `true`, the explicit completion marker. Any other shape is an invalid event.
 
 > **Definition — buffer.** The buffer is the bytes received so far that do not yet form a complete frame. It grows when a chunk arrives and shrinks when a complete line is taken out of it. A buffer that is allowed to grow without a limit is a memory leak waiting for a slow sender.
@@ -212,6 +214,8 @@ Now the bounds, because they are what make the assembler safe to run. The buffer
 The time cost is linear too. Each byte is appended to the buffer once and taken out once, when its line is drained. The work per byte is constant, so the total work is $O(n)$, where $n$ is the total number of bytes in the stream. Here $O(n)$ means the cost grows linearly with the number of bytes $n$. There is no quadratic trap here: a naive implementation that re-scanned the whole buffer after every chunk would be quadratic in the number of chunks.
 
 Finally, the boundary arithmetic, because it is the third piece and it is the one the tests check most directly. A line is accepted when its length is at most `max_line`, and rejected when its length is greater than `max_line`. The first line of the worked example is 18 bytes, so the boundary is between 17 and 18: `max_line = 18` accepts the stream, and `max_line = 17` rejects it. The test checks a coarser version of the same boundary with `max_line = 3`. The two checks together pin the comparison down: it is a strict greater-than, not a greater-than-or-equal. If your implementation uses the wrong comparison, one of the two checks fails, and the failure tells you exactly which direction the boundary is off in.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a ruler of 33 bytes with a split mark between byte 17 and byte 18, one side labelled max_line = 18 accepts and the other max_line = 17 rejects, with a strict greater-than sign on the boundary to show the comparison is > and not >=.]
 
 The honest summary of the mathematics is one paragraph: the output is a function of the byte sequence alone, because the buffer drains at fixed newline positions; the buffer is bounded by `max_line` and the output grows only with the answer; the work is linear in the bytes; and a line is accepted when its length is at most the limit. Everything else — SSE framing, tool-call accumulation, backpressure — is engineering built on these four facts.
 

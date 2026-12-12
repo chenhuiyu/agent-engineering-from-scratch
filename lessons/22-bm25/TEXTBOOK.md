@@ -28,6 +28,8 @@ Before any formula, any code, or any trade-off, there are five words. Learn them
 
 > **Definition — inverse document frequency.** Inverse document frequency, written $IDF$, is a number that is large when a term is rare and small when it is common. In symbols, $IDF(t) = \log\left(1 + \frac{N - df(t) + 0.5}{df(t) + 0.5}\right)$, where $N$ is the number of documents, $df(t)$ is the document frequency of term $t$, and $\log$ is the natural logarithm. A term in every document has an IDF near zero; a term in one document out of a thousand has an IDF above six.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a rare term as a tall bar, a star found in only one document out of a thousand with IDF above six, next to a common term as a flat bar, a star found in every document with IDF near zero, to show that rarity is the evidence. The picture should read like a sketch on a napkin, not a chart.]
+
 > **Definition — saturation.** Saturation is the property that the tenth occurrence of a term adds far less score than the first. In symbols, the term-frequency factor is $\frac{f(k_1 + 1)}{f + k_1(1 - b + b \cdot dl/avgdl)}$, where $f$ is the term frequency, $k_1$ is a parameter that sets how fast the gain flattens, $b$ is a parameter that sets how strongly length is penalized, $dl$ is the document length, and $avgdl$ is the average document length. As $f$ grows without bound, the factor approaches $k_1 + 1$ and never passes it.
 
 > **Definition — length normalization.** Length normalization is the adjustment that stops long documents from winning simply by containing more words. In symbols, the length factor is $1 - b + b \cdot \frac{dl}{avgdl}$, where $dl$ is the document length, $avgdl$ is the average document length, and $b$ is a parameter between 0 and 1. A document of average length has a factor of 1; a document twice the average has a factor of $1 + b$; and $b = 0$ turns the normalization off entirely.
@@ -228,6 +230,8 @@ First, $g(0) = 0$. A term that never appears contributes nothing. That is the ze
 Second, $g(1) = \frac{k_1 + 1}{1 + k_1} = 1$. A single occurrence contributes exactly its IDF, no more and no less. The IDF is calibrated so that one occurrence is the unit of evidence, and every other frequency is measured against it. With $k_1 = 1.2$, $g(1) = \frac{2.2}{2.2} = 1$.
 
 Third, as $f$ grows without bound, $g(f)$ approaches $k_1 + 1$. Divide the numerator and the denominator by $f$: $g(f) = \frac{k_1 + 1}{1 + k_1/f}$, and as $f \to \infty$ the term $k_1/f$ vanishes, leaving $k_1 + 1$. With $k_1 = 1.2$, the ceiling is 2.2, and the table confirms it: $g(100) = 2.174$, still below 2.2, still climbing, but with almost nothing left to gain.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a saturation curve that starts at 0, passes through 1 at f = 1, and flattens toward a dashed ceiling labelled k1 + 1 = 2.2, with dots at f = 10 and f = 100 showing 1.964 and 2.174, almost nothing left to gain. The picture should read like a sketch on a napkin, not a chart.]
 
 > **Key idea.** Saturation is a ceiling, not a slope. The factor $g(f)$ starts at 0, passes through 1 at $f = 1$, and approaches $k_1 + 1$ from below, never reaching it. The tenth occurrence is worth less than the second, and the hundredth is worth almost nothing at all.
 

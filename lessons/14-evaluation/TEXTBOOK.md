@@ -254,6 +254,8 @@ A **process evaluator** checks the trace: the sequence of tool calls, the author
 
 A **rubric evaluator** checks open-ended quality against a written rubric: was the answer helpful, was it grounded in the retrieved evidence, was it polite, did it cite its sources. Rubric evaluators need a judge — human or model — and the judge needs calibration, as Section 5 warned. Their weakness is the judge itself: disagreement between judges, drift over time, and manipulation by confident text. Their strength is that some qualities have no deterministic check: no program can decide whether an explanation was clear, and a rubric is the only instrument that tries.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw three panels side by side: the first shows a stamped order form for the outcome check, the second a checklist of tool calls for the process check, the third a judge holding a scorecard for the rubric check, with one arrow below them converging on a single release gate.]
+
 These three compose. A release gate can require all three: the outcome state must match, the trace must satisfy its invariants, and the rubric score must clear its threshold. The rule for choosing is simple, and it is worth memorizing:
 
 > **Key idea.** Use a deterministic check wherever one exists, a process check wherever the path matters, and a rubric only for the qualities no deterministic check can capture. Never pay a model judge to check something a program can check for free.

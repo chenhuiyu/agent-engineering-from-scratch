@@ -212,6 +212,8 @@ Three kinds of observability sit on the same spectrum, and choosing between them
 
 **Traces** answer "in what order, and how long?" They connect spans into a tree for one request, and the tree shows the critical path, the parallel work, and the attribution. Their strength is diagnosis: a trace says which span is on the critical path and which one is not. Their weakness is cost and incompleteness: traces are the most expensive instrument to store, and a trace with a missing span misleads in exactly the way Section 5 warned about. Use traces to diagnose what the metrics noticed.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw three panels side by side: a magnifying glass over one log line, a gauge with the p95 needle for metrics, and a span tree with the critical path highlighted for traces, with arrows chaining them in order: metric notices, trace diagnoses, log explains.]
+
 These three compose. A metric alerts on a rising p95, a trace shows the slow span on the critical path, and a log shows the error message inside that span. The rule for choosing is simple, and it is worth memorizing:
 
 > **Key idea.** Metrics notice, traces diagnose, logs explain. Start with the metric, follow it to the trace, and end with the log line. Never start with the log file, and never stop at the metric.

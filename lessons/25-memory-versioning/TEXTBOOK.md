@@ -34,6 +34,8 @@ Before any code, there are five words. Learn them properly and the rest of the c
 
 > **Definition — tombstone.** A tombstone is a durable marker that says "this fact was deleted at version $v$". It is a record, not an absence. Deleting by physically removing the row leaves nothing behind to stop a delayed older write from resurrecting the fact. A tombstone stays, so that a stale write arriving after the deletion can be recognized as stale and rejected.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a tombstone standing in the store where a fact was deleted, with a delayed old write labelled v2 arriving late and bouncing off it, while a fresh write labelled v4 passes through. The picture should read like a post office sorting line, not a flowchart.]
+
 Notice what is missing from these definitions. There is no mention of a database, a lock, a transaction, or a distributed system. That is deliberate. Versioning is a data idea, not an infrastructure idea. You can understand all of it with a Python dictionary standing in for the store, no server, no account, no network. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: a **version** counts accepted writes; a **timestamp** records when something happened according to some clock. Wall-clock arrival order can differ from causal order — a delayed event can arrive after a newer one — so a timestamp cannot tell you which write is newer in the sense that matters. Versions can. Section 6 makes this precise.
@@ -248,6 +250,8 @@ The version check is one of four ways to resolve a conflict, and choosing betwee
 **Field merge** keeps both changes when they touch different fields: A changes language, B changes timezone, and the merged record holds both. Its strength is that independent edits never conflict. Its weakness is that it needs to know which fields are independent, and two edits to the *same* field cannot both be kept — someone must still decide. Use it for records with many independent fields, and define the same-field policy in writing before the first conflict arrives.
 
 **Reject** is CAS without retry: the store refuses the stale write and the caller gives up, surfacing the conflict to the user. Its strength is honesty: nothing is silently overwritten and nothing is retried into a storm. Its weakness is that the user must resolve it. Use it when a human is available to decide and the decision is genuinely ambiguous — two different corrections to the same fact, where merging would invent a value nobody stated.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four doors labelled compare-and-set, last-writer-wins, merge, and reject: the first asks for the expected version and opens only on a match, the second lets the late writer overwrite silently, the third splits into two fields, and the fourth hands the conflict back to a person.]
 
 | Strategy | Silent loss? | Retries? | Needs field knowledge? | Best when |
 |---|---|---|---|---|

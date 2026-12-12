@@ -38,6 +38,8 @@ Before any formula, there are six ideas. Learn them properly and the rest of the
 
 > **Definition — nucleus sampling.** Nucleus sampling, also called top-p sampling, keeps the smallest set of most likely candidates whose probabilities add up to at least $p$, and samples from that set after renormalizing. Here $p$ is a threshold between zero and one, such as $p = 0.8$. Top-k sampling is the simpler cousin: it keeps a fixed number $k$ of most likely candidates, whatever their probabilities add up to.
 
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw three probability bars of heights 0.6, 0.3, and 0.1 with a bracket gathering the first two, whose mass 0.9 clears p = 0.8, and the third bar crossed out, to show how nucleus sampling cuts the tail by mass rather than by count.]
+
 Notice what is missing from these definitions. There is no mention of a particular model, a particular vocabulary, or a particular generation trick. That is deliberate. Sampling is an operation on numbers, not on models. You can understand all of it with three logits and a calculator, no GPU, no API key, no account. That is exactly what this chapter does.
 
 One more distinction, because it prevents a common confusion later: **sampling changes the distribution, not the model's knowledge**. Temperature, top-k, and top-p all reshape the probabilities before a token is drawn. None of them changes the logits, none of them teaches the model anything new, and none of them makes a wrong answer right. A sharp distribution over a wrong token is still wrong. Section 6 returns to this, because it is the most expensive confusion in the chapter.
@@ -200,6 +202,8 @@ Four selection rules sit on the same spectrum, and choosing between them is easi
 **Top-k sampling** keeps the $k$ most likely tokens and discards the rest, then renormalizes and draws. Here $k$ is a fixed count. It cuts off the tail by count, which is simple and predictable. Its weakness is rigidity: when the distribution is sharp, $k$ tokens may include tokens with negligible probability, and when the distribution is flat, $k$ tokens may cut off tokens that deserved a chance. The right $k$ depends on the distribution, and a fixed $k$ cannot know that.
 
 **Nucleus sampling** keeps the smallest prefix whose mass reaches $p$, then renormalizes and draws. Here $p$ is a probability threshold. It cuts off the tail by mass, which adapts to the distribution: a sharp distribution keeps few tokens, and a flat distribution keeps many. Its weakness is the threshold itself: the kept set can change abruptly when a token sits exactly on the boundary, and ties need a deterministic order. The worked examples in Section 8 — `[0.6, 0.3, 0.1]` with $p = 0.8$ giving $[\frac{2}{3}, \frac{1}{3}]$, and `[0.5, 0.3, 0.2]` with $p = 0.75$ giving $[0.625, 0.375]$ — are the specification, and the extension asks you to implement it.
+
+[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four dials in a row: greedy with one arrow pinned to the top token, temperature with a fan spread wide, top-k with a fence cutting at a fixed count, and top-p with a fence cutting at a mass threshold, with a pipeline arrow showing temperature first, then truncation, then the draw.]
 
 These four compose in practice: temperature reshapes the distribution first, and then top-k or top-p truncates it, and then a draw is made. The rule for choosing is simple, and it is worth memorizing:
 
