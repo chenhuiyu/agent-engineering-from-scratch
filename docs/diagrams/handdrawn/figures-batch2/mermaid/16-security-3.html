@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-security-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 16-security-3 — generated from docs/diagrams/mermaid/16-security-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "allowed actor, action, args, approval", "label_zh": "allowed actor, action, args, approval"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Action known? read_order, change_address", "label_zh": "Action known? read_order, change_address"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Fail closed", "label_zh": "Fail closed"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "args.owner equals actor?", "label_zh": "args.owner equals actor?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "change_address?", "label_zh": "change_address?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Allowed", "label_zh": "Allowed"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Approval matches actor, action, exact args?", "label_zh": "Approval matches actor, action, exact args?"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Model-supplied approval claim", "label_zh": "Model-supplied approval claim"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Never evidence", "label_zh": "Never evidence"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "G", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "16-security-3", "title": {"en": "Approval binding: actor, action, exact args \u2014 diagram"}, "desc": {"en": "Flowchart: allowed actor, action, args, approval to Never evidence (9 steps, 10 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-security-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

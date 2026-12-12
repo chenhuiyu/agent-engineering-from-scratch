@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-security — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 16-security — generated from docs/diagrams/mermaid/16-security.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Proposed action", "label_zh": "Proposed action"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Policy check", "label_zh": "Policy check"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Block", "label_zh": "Block"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Approval request", "label_zh": "Approval request"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Execute exact action", "label_zh": "Execute exact action"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Audit log", "label_zh": "Audit log"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "deny", "label_zh": "deny"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "allow", "label_zh": "allow"}, {"a": "D", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "deny", "label_zh": "deny"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "approve", "label_zh": "approve"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "16-security", "title": {"en": "Security: trust boundaries, least privilege and approval binding."}, "desc": {"en": "Flowchart: Proposed action to Audit log (6 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-security');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

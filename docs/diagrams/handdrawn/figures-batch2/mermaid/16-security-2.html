@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>16-security-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 16-security-2 — generated from docs/diagrams/mermaid/16-security-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Untrusted data: web page, tool output, memory", "label_zh": "Untrusted data: web page, tool output, memory"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Text resembles an instruction", "label_zh": "Text resembles an instruction"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Model proposes an action", "label_zh": "Model proposes an action"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Policy check OUTSIDE the model", "label_zh": "Policy check OUTSIDE the model"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Blocked: data is not authorization", "label_zh": "Blocked: data is not authorization"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Execute with least privilege", "label_zh": "Execute with least privilege"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Enforce", "label_zh": "Enforce"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Tenant scoping", "label_zh": "Tenant scoping"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Egress restrictions", "label_zh": "Egress restrictions"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Approval for sensitive writes", "label_zh": "Approval for sensitive writes"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "denied", "label_zh": "denied"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "allowed", "label_zh": "allowed"}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "16-security-2", "title": {"en": "Prompt injection: data is not authorization — diagram"}, "desc": {"en": "Flowchart: Untrusted data: web page, tool output, memory to Approval for sensitive writes (10 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('16-security-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
