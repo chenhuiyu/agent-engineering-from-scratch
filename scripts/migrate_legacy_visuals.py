@@ -27,9 +27,14 @@ CSS="""
 """
 def migrate(s):
     if MARK in s:return s
-    if 'id="my-svg"' not in s or "</svg>" not in s:
+    svg=ET.fromstring(s)
+    if svg.tag != NS+"svg" or "</svg>" not in s:
         raise ValueError("unsupported SVG root")
-    result=s.rsplit("</svg>",1)[0]+f'<style id="{MARK}">{CSS}</style></svg>'+s.rsplit("</svg>",1)[1]
+    # Scope the stylesheet to the actual root ID, including sequence diagrams.
+    root_id=svg.get("id")
+    selector="#"+root_id if root_id and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*",root_id) else "svg"
+    css=CSS.replace("#my-svg",selector)
+    result=s.rsplit("</svg>",1)[0]+f'<style id="{MARK}">{css}</style></svg>'+s.rsplit("</svg>",1)[1]
     ET.fromstring(result)
     return result
 
