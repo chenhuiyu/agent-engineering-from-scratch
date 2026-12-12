@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>63-maxsim-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 63-maxsim-1 — generated from docs/diagrams/mermaid/63-maxsim-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Query token vectors", "label_zh": "Query token vectors"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Document token vectors", "label_zh": "Document token vectors"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Max per query token", "label_zh": "Max per query token"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Sum maxima", "label_zh": "Sum maxima"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "63-maxsim-1", "title": {"en": "Late-interaction token retrieval"}, "desc": {"en": "Flowchart: Query token vectors to Sum maxima (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('63-maxsim-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
