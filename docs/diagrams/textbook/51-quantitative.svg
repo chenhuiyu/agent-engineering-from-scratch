@@ -1,1 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1060" role="img" aria-labelledby="title desc"><title id="title">Zero-signal groups (%)</title><desc id="desc">Analytic p^G+(1−p)^G under independent Bernoulli rewards, not LLM training uplift.</desc><rect width="900" height="1060" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">How often does a group teach nothing?</text><text x="70" y="150" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">pᴳ + (1 − p)ᴳ</text><text x="70" y="196" font-size="28" font-weight="400" fill="#111111">zero-signal fraction vs group size G</text><path d="M120.0 770.0 L243.3 769.6 L366.7 771.8 L490.0 771.1 L613.3 769.6 L736.7 769.3 L860.0 770.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M120.0 770.0 L122.0 685.0 L118.5 600.0 L119.5 515.0 L121.0 430.0 L120.3 345.0 L120.0 260.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M225.0 770.0 L225.1 771.7 L225.6 773.3 L225.9 775.0 L225.7 776.7 L225.5 778.3 L225.0 780.0" fill="none" stroke="#111111" stroke-width="5"/><text x="225" y="804" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">2</text><path d="M310.0 770.0 L311.0 771.7 L310.3 773.3 L310.3 775.0 L309.8 776.7 L309.6 778.3 L310.0 780.0" fill="none" stroke="#111111" stroke-width="5"/><text x="310" y="804" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">4</text><path d="M480.0 770.0 L480.6 771.7 L479.1 773.3 L479.1 775.0 L480.8 776.7 L480.3 778.3 L480.0 780.0" fill="none" stroke="#111111" stroke-width="5"/><text x="480" y="804" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">8</text><path d="M820.0 770.0 L819.2 771.7 L821.0 773.3 L819.0 775.0 L820.7 776.7 L820.7 778.3 L820.0 780.0" fill="none" stroke="#111111" stroke-width="5"/><text x="820" y="804" font-size="20" font-weight="400" fill="#536579" text-anchor="middle">16</text><path d="M110.0 770.0 L111.7 770.4 L113.3 769.4 L115.0 769.0 L116.7 769.1 L118.3 770.6 L120.0 770.0" fill="none" stroke="#111111" stroke-width="5"/><text x="104" y="777" font-size="20" font-weight="400" fill="#536579" text-anchor="end">0</text><path d="M110.0 645.0 L111.7 644.2 L113.3 644.0 L115.0 644.2 L116.7 645.5 L118.3 645.9 L120.0 645.0" fill="none" stroke="#111111" stroke-width="5"/><text x="104" y="652" font-size="20" font-weight="400" fill="#536579" text-anchor="end">25</text><path d="M110.0 520.0 L111.7 519.8 L113.3 519.7 L115.0 519.2 L116.7 519.8 L118.3 520.5 L120.0 520.0" fill="none" stroke="#111111" stroke-width="5"/><text x="104" y="527" font-size="20" font-weight="400" fill="#536579" text-anchor="end">50</text><path d="M110.0 395.0 L111.7 394.7 L113.3 394.3 L115.0 394.7 L116.7 395.6 L118.3 394.1 L120.0 395.0" fill="none" stroke="#111111" stroke-width="5"/><text x="104" y="402" font-size="20" font-weight="400" fill="#536579" text-anchor="end">75</text><path d="M110.0 270.0 L111.7 271.0 L113.3 270.1 L115.0 270.6 L116.7 269.8 L118.3 270.7 L120.0 270.0" fill="none" stroke="#111111" stroke-width="5"/><text x="104" y="277" font-size="20" font-weight="400" fill="#536579" text-anchor="end">100</text><text x="120" y="238" font-size="24" font-weight="400" fill="#536579">Zero-signal groups (%)</text><text x="490" y="826" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">Group size G</text><path d="M225.0 360.0 L310.0 441.9 L480.0 554.8 L820.0 677.3" fill="none" stroke="#B4233A" stroke-width="8"/><path d="M225.0 520.0 L310.0 707.5 L480.0 766.1 L820.0 770.0" fill="none" stroke="#177245" stroke-width="8"/><circle cx="225" cy="360" r="9" fill="#B4233A"/><circle cx="310" cy="441.9" r="9" fill="#B4233A"/><circle cx="480" cy="554.76639" r="9" fill="#B4233A"/><circle cx="820" cy="677.34899" r="9" fill="#B4233A"/><circle cx="225" cy="520" r="9" fill="#177245"/><circle cx="310" cy="707.5" r="9" fill="#177245"/><circle cx="480" cy="766.09375" r="9" fill="#177245"/><circle cx="820" cy="769.9847412109375" r="9" fill="#177245"/><circle cx="225" cy="359.375" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="310" cy="446.625" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="480" cy="553.75" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="820" cy="679.625" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="225" cy="365" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="310" cy="441.375" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="480" cy="551.5" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="820" cy="679.25" r="6" fill="#FFFFFF" stroke="#B4233A" stroke-width="4"/><circle cx="225" cy="529.375" r="6" fill="#FFFFFF" stroke="#177245" stroke-width="4"/><circle cx="310" cy="705.75" r="6" fill="#FFFFFF" stroke="#177245" stroke-width="4"/><circle cx="480" cy="766.5" r="6" fill="#FFFFFF" stroke="#177245" stroke-width="4"/><circle cx="820" cy="770" r="6" fill="#FFFFFF" stroke="#177245" stroke-width="4"/><text x="560" y="505" font-size="28" font-weight="700" fill="#B4233A">p = 0.1 or 0.9</text><text x="350" y="655" font-size="28" font-weight="700" fill="#177245">p = 0.5</text><text x="225" y="338" font-size="26" font-weight="700" fill="#B4233A" text-anchor="middle">82%</text><text x="820" y="655.34899" font-size="26" font-weight="700" fill="#B4233A" text-anchor="middle">18.5%</text><text x="225" y="498" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">50%</text><text x="790" y="746" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">≈ 0%</text><text x="70" y="872" font-size="22" font-weight="400" fill="#536579">Curves = formula pᴳ + (1 − p)ᴳ. Circles = observed, 4000 groups each.</text><text x="70" y="950" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">p = 0.5: G = 16 is almost never silent.</text><text x="70" y="996" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">p = 0.1 or 0.9: still ~18% silent.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc"><title id="title">Zero-signal groups (%)</title><desc id="desc">Analytic p^G+(1−p)^G under independent Bernoulli rewards, not LLM training uplift.</desc><rect width="1200" height="1060" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="30" fill="#111111">How often does a group teach nothing?</text>
+<text x="70" y="150" font-size="46" font-weight="700" fill="#111111">pᴳ + (1 − p)ᴳ</text>
+<text x="70" y="196" font-size="28" fill="#111111">zero-signal fraction vs group size G</text>
+<path d="M 160 260 L 160 770" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 160 770 L 1147 770" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 300 770 L 300 780" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="300" y="804" font-size="22" fill="#536579" text-anchor="middle">2</text>
+<path d="M 413 770 L 413 780" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="413" y="804" font-size="22" fill="#536579" text-anchor="middle">4</text>
+<path d="M 640 770 L 640 780" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="640" y="804" font-size="22" fill="#536579" text-anchor="middle">8</text>
+<path d="M 1093 770 L 1093 780" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="1093" y="804" font-size="22" fill="#536579" text-anchor="middle">16</text>
+<path d="M 150 770 L 160 770" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="140" y="777" font-size="22" fill="#536579" text-anchor="end">0</text>
+<path d="M 150 645 L 160 645" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="140" y="652" font-size="22" fill="#536579" text-anchor="end">25</text>
+<path d="M 150 520 L 160 520" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="140" y="527" font-size="22" fill="#536579" text-anchor="end">50</text>
+<path d="M 150 395 L 160 395" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="140" y="402" font-size="22" fill="#536579" text-anchor="end">75</text>
+<path d="M 150 270 L 160 270" fill="none" stroke="#111111" stroke-width="5"/>
+<text x="140" y="277" font-size="22" fill="#536579" text-anchor="end">100</text>
+<text x="160" y="238" font-size="24" fill="#536579">Zero-signal groups (%)</text>
+<text x="653" y="826" font-size="24" fill="#536579" text-anchor="middle">Group size G</text>
+<path d="M 300 360 L 413 442 L 640 555 L 1093 677" fill="none" stroke="#B4233A" stroke-width="8"/>
+<path d="M 300 520 L 413 708 L 640 766 L 1093 770" fill="none" stroke="#177245" stroke-width="8"/>
+<circle cx="300" cy="360" r="9" fill="#B4233A"/>
+<circle cx="300" cy="360" r="5" fill="#FFFFFF" stroke="#B4233A" stroke-width="3"/>
+<circle cx="413" cy="442" r="9" fill="#B4233A"/>
+<circle cx="413" cy="442" r="5" fill="#FFFFFF" stroke="#B4233A" stroke-width="3"/>
+<circle cx="640" cy="555" r="9" fill="#B4233A"/>
+<circle cx="640" cy="555" r="5" fill="#FFFFFF" stroke="#B4233A" stroke-width="3"/>
+<circle cx="1093" cy="677" r="9" fill="#B4233A"/>
+<circle cx="1093" cy="677" r="5" fill="#FFFFFF" stroke="#B4233A" stroke-width="3"/>
+<circle cx="300" cy="520" r="9" fill="#177245"/>
+<circle cx="300" cy="520" r="5" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<circle cx="413" cy="708" r="9" fill="#177245"/>
+<circle cx="413" cy="708" r="5" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<circle cx="640" cy="766" r="9" fill="#177245"/>
+<circle cx="640" cy="766" r="5" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<circle cx="1093" cy="770" r="9" fill="#177245"/>
+<circle cx="1093" cy="770" r="5" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<text x="747" y="505" font-size="28" font-weight="700" fill="#B4233A">p = 0.1 or 0.9</text>
+<text x="467" y="655" font-size="28" font-weight="700" fill="#177245">p = 0.5</text>
+<text x="300" y="338" font-size="26" font-weight="700" fill="#B4233A" text-anchor="middle">82%</text>
+<text x="1093" y="655" font-size="26" font-weight="700" fill="#B4233A" text-anchor="middle">18.5%</text>
+<text x="300" y="498" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">50%</text>
+<text x="1053" y="746" font-size="26" font-weight="700" fill="#177245" text-anchor="middle">≈ 0%</text>
+<text x="70" y="872" font-size="22" fill="#536579">Curves = formula pᴳ + (1 − p)ᴳ. Circles = observed, 4000 groups each.</text>
+<text x="70" y="950" font-size="32" font-weight="700" fill="#111111">p = 0.5: G = 16 is almost never silent.</text>
+<text x="70" y="996" font-size="32" font-weight="700" fill="#111111">p = 0.1 or 0.9: still ~18% silent.</text>
+<path d="M 1081 203 L 1079 217" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 1099 203 L 1101 217" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="1079.0" cy="219.10000000000002" rx="7.15" ry="3.3000000000000003" fill="#2E2E2E"/>
+<ellipse cx="1101.0" cy="219.10000000000002" rx="7.15" ry="3.3000000000000003" fill="#2E2E2E"/>
+<path d="M 1066 178 Q 1056 164 1059 151" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 1114 178 Q 1124 164 1121 151" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="1090" cy="180.6" rx="25.3" ry="27.500000000000004" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1090" cy="130" r="22.0" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 1077 120 Q 1082 117 1086 120" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 1094 120 Q 1098 117 1103 120" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<circle cx="1081.75" cy="127.25" r="5.5" fill="#2E2E2E"/>
+<circle cx="1098.25" cy="127.25" r="5.5" fill="#2E2E2E"/>
+<ellipse cx="1090" cy="139.9" rx="4.4" ry="5.5" fill="#2E2E2E"/>
+<path d="M 1116 115 Q 1111 122 1116 124 Q 1121 122 1116 115 Z" fill="#6FA8DC"/>
+</g></svg>
