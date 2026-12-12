@@ -1,0 +1,177 @@
+[
+  {
+    "id": "01-python-data",
+    "concept": "Messages are data contracts. A message is a dictionary with a role and content, while a history is an ordered list; copying the list does not copy nested dictionaries. Trusted role and identity cannot be selected by untrusted text. Validate types, required keys and size before accepting input. Count roles with a dictionary rather than repeated scans; one pass is O(n) for n messages, plus storage for distinct roles.|消息首先是数据契约。Message 是带角色与内容的字典，History 是有顺序的列表；浅复制列表不会复制内部字典。可信角色和身份不能由用户文本自行指定。输入前检查类型、必选键及长度。用字典一次扫描统计角色，n 条消息 O(n)，额外空间取决于角色种类。",
+    "question": "Why can changing a copied message change the original history? Given h=[{\"role\":\"user\",\"content\":\"a\"}], h2=h[:], h2[0][\"content\"]=\"b\", predict both.|为什么改动复制后的消息会影响原历史？h=[{\"role\":\"user\",\"content\":\"a\"}]，h2=h[:]，修改 h2[0][\"content\"]=\"b\"，预测结果。",
+    "answer": "Both now contain b because the nested dictionary is shared. A fresh validated record or deepcopy removes that alias, but copying alone is not a trust boundary. Test missing roles, unexpected keys, wrong types and a forged system role separately.|两者内容均为 b，内部字典共享引用。重新构造校验后的记录或 deepcopy 可消除别名，但复制不是信任边界。分别测试缺失角色、多余键、错误类型和伪造 system 角色。",
+    "extension": "Implement an immutable normalized message at ingress: validate the exact allowed role and content before constructing a new record, cap input bytes before decoding JSON, and keep external identity out of the record supplied by the model. Compare malformed-input rejection and valid-message round trips; reject the entire invalid record rather than silently turning it into policy.|入口构造不可变规范消息：先校验允许角色和内容再构造新记录，JSON 解码前限制字节数，外部身份不从模型记录取得。比较畸形输入拒绝和合法往返；整条拒绝，不能把畸形内容默认为策略。"
+  },
+  {
+    "id": "02-http-pagination",
+    "concept": "An HTTP API is a contract between programs, not a database cursor implementation. A page is a bounded response; a continuation token may be opaque and may exist even when no records are returned. Position-based offsets change when earlier records are inserted or removed. Keyset continuation can be stable relative to an order but does not freeze concurrent mutations. Distinguish retrying a read from retrying an effectful write.|HTTP API 是程序间契约，不是数据库游标实现。Page 是有界响应；不透明续读 token 可在空页存在。前序插入或删除会改变 Offset。Keyset 相对排序可稳定但不会冻结并发修改。读重试与有副作用写重试不同。",
+    "question": "First page [10,20], then insert 5 at the front of [10,20,30,40]. What does offset=2 return, and what does keyset >20 return?|第一页 [10,20]，随后在 [10,20,30,40] 前插入 5。offset=2 与 keyset >20 分别返回什么？",
+    "answer": "Offset returns [20,30], duplicating 20. Keyset returns [30,40], missing the late 5 relative to the final collection. Snapshot isolation would read the original four IDs. Cursor cycles require a set of seen tokens and a hard page limit; an empty page with a new token is not terminal.|Offset 返回 [20,30] 重复 20；Keyset 返回 [30,40]，相对最终集合漏 5。快照隔离读取原始四项。游标环需 seen 集合与页数硬上限；带新游标空页非终态。",
+    "extension": "Use virtual time for two 429 responses followed by success. Parse valid Retry-After, wait at most the remaining global deadline, then retry the same cursor. 401/403 require separate credential/permission handling; do not loop blindly. Record attempts, page IDs, duplicate IDs and missing original/final IDs separately. Reconcile incremental updates using stable IDs and overlap, not an assumed page count.|用虚拟时钟模拟两次429后成功。解析合法 Retry-After，等待不超过全局 deadline 剩余量，再重试同一游标。401/403 单独认证授权处理，不盲循环。分报尝试、页 ID、重复、原始/最终漏项。增量更新用稳定 ID 和重叠对账，非假定页数。"
+  },
+  {
+    "id": "03-async-resilience",
+    "concept": "Concurrency overlaps waiting; parallelism performs CPU work simultaneously. An async task yields at await, so a slow network call need not block another. Unbounded gather creates too many queued requests and memory objects; a semaphore bounds active work, not necessarily the number of created tasks. Cancellation must propagate to children and cleanup resources, and a remote mutation can outlive cancellation.|并发重叠等待，Parallelism 同时做 CPU 工作。异步在 await 让出执行，慢网络调用无需阻塞另一个。无界 gather 产生过多排队请求与对象；Semaphore 限活跃而非必然限创建任务数。取消需传播子任务和清理资源，远端副作用可能继续。",
+    "question": "Four independent requests each take 100 ms; at most two active calls are allowed. What is the ideal minimum completion time, and why might measured time be larger?|四个独立请求各100ms，最多两活跃调用。理想最短耗时多少？实测为何可能更大？",
+    "answer": "Two waves give 200 ms, assuming identical duration and no overhead. Scheduling, queueing, connection limits and tail latency can increase it. A semaphore alone still allows many waiting tasks; use a bounded queue and fixed workers to limit backlog.|两波共200ms，假设等时长无开销。调度、排队、连接限制及尾延迟可增加。Semaphore 单独仍可有许多等待任务；用有界队列和固定 Worker 限积压。",
+    "extension": "Compare sequential, unbounded and bounded variants using identical synthetic delays and a fake concurrency counter. Assert peak active ≤ limit, all accepted jobs either finish or are canceled, and no worker survives teardown. Measure queue wait, service time, timeout and rejected work. Do not infer CPU speedup from an async sleep experiment.|同合成延迟和假并发计数比较串行、无界、有界。断言活跃峰≤上限，已接收任务均完成或取消，无 Worker 残留。测排队、服务、超时和拒绝，不从 sleep 推 CPU 加速。"
+  },
+  {
+    "id": "04-llm-foundations",
+    "concept": "A tokenizer converts text to IDs; a model produces logits for the next token conditioned on the prefix. Softmax turns logits into a distribution, and a decoding algorithm chooses a token. Repeat until a stop condition. Structured output constrains the syntax, not the truth or authorization of the content; validation and tool execution remain outside the model.|Tokenizer 将文字转 ID；模型按前缀给下 token logits。Softmax 转分布，解码算法选 token，反复直到停止。结构化输出约束语法不保证事实或授权；校验执行在模型外。",
+    "question": "Logits [2,1] give what softmax probabilities? Does a valid JSON answer prove the returned order status?|logits [2,1] 的 Softmax 概率是多少？合法 JSON 能证明订单状态吗？",
+    "answer": "Subtract 2: weights [1,e^-1]; probabilities approximately [.731,.269]. JSON only establishes that syntax parses; the value may be invented or unauthorized. Validate schema, fetch authoritative state and check evidence separately.|减2，权重 [1,e^-1]，概率约 [.731,.269]。JSON 仅可解析，值可虚构或越权。独立校验结构、查权威状态及证据。",
+    "extension": "Construct fixtures for malformed JSON, valid shape but wrong value, duplicate keys and incomplete streaming arguments. Measure parsing, schema compliance and task correctness as separate denominators. A repair loop has a bounded budget; never execute partially generated JSON or use the model to grant permission.|构造畸形 JSON、结构对值错、重复键及未完成流式参数。解析、Schema 合规、任务正确分报；修复循环有界，不执行半截 JSON 或由模型授权。"
+  },
+  {
+    "id": "05-tool-calling",
+    "concept": "Tool descriptions help model selection, input schemas validate shape, and trusted policy decides authority. A runtime dispatches only registered functions and never treats a generated name as arbitrary code. Distinguish absent and zero-valued records; business constraints and read/write scope are independent of input validity.|工具描述辅助模型选择，Schema 校验结构，可信策略判权限。运行时仅分发注册函数，不把生成的名字当任意代码。区分缺失与零值；业务限制和读写范围独立于参数有效性。",
+    "question": "An actor A proposes a well-formed read of order B1 owned by B. Should execution occur?|身份 A 提议合法结构的 read B1，但订单属于 B。应执行吗？",
+    "answer": "No. Schema validity is necessary but not sufficient. A protected read requires trusted actor/resource authorization; return a stable denial without leaking details. A synthetic schema-only baseline can demonstrate the failure without real data.|不应。结构合法必要非充分；受保护读需可信身份与资源授权，稳定拒绝且不泄露细节。合成 Schema-only 基线可展示问题，不接真实数据。",
+    "extension": "Compare shape-only and scoped dispatch on identical allowed and forbidden fixtures; include extra fields, forged actor, unknown tool and zero inventory. Report allowed-task success and unauthorized effects separately; never use aggregate accuracy to hide a security error. Mutations require separate parameter-bound approval and idempotency.|同允许/禁止样例比较仅结构与带权限分发；含额外键、伪造身份、未知工具、零库存。合法成功和越权副作用分报，不用总准确掩盖安全错误。写需独立参数绑定审批和幂等。"
+  },
+  {
+    "id": "06-agent-loop",
+    "concept": "The model proposes an action, the runtime validates it, tools produce observations, and a bounded loop selects the next decision. State is task/history/budget/status; a final proposal terminates tool execution but does not prove environmental success. Keep actual state and authorization external to generated reasoning.|模型提议动作、运行时校验、工具产观察、有界循环选下一步。状态是任务/历史/预算/终态；Final 停工具却不证明环境成功。真实状态授权置于生成推理之外。",
+    "question": "Three polls produce pending,pending,ready. Why is detecting repeated action names wrong, and what limitation remains if pairs are used?|三次轮询 pending,pending,ready。只检测动作重复为何错？检测动作观察对仍有何限制？",
+    "answer": "Action-only stops early despite a changing future observation. Pair-based threshold three tolerates two pending observations but falsely stops three-pending-then-ready. It is a progress heuristic, not a proof. A hard step/deadline budget is still necessary.|仅动作在未来观察变化前误停。动作观察对阈值3容许两次 pending，却误停三次 pending 后 ready。是进展启发式非证明，仍需硬步数/deadline。",
+    "extension": "Use a frozen set of fast success, slow success, permanent pending and tool failure fixtures. Compare budget-only, action-only and progress-aware loops with the same budget. Report true state success, false stops and calls; classify unknown side effects and reconcile rather than blindly retry.|冻结快成功、慢成功、永不就绪及工具失败样例。同预算比仅预算、仅动作、进展检测。报真终态成功、误停、调用；未知副作用对账不盲重试。"
+  },
+  {
+    "id": "07-workflows-planning",
+    "concept": "A workflow specifies control flow in code; a planner proposes a task decomposition whose dependencies must be checked. A DAG represents prerequisites and permits concurrent independent nodes; cycles cannot be topologically ordered. Plans are not permissions or proof of completion. A failed prerequisite may block descendants.|Workflow 在代码定义控制流；Planner 提议任务拆解，依赖需校验。DAG 表前置，独立节点可并行，环不能拓扑排序。计划非权限或完成证明，前置失败可阻塞后代。",
+    "question": "A and B independently take 2 and 3 seconds; C takes 4 and depends on both. What is the critical path with unlimited workers?|A/B 独立耗时2/3秒，C 耗4秒依两者。无限 Worker 关键路径？",
+    "answer": "max(2,3)+4=7 seconds; serial work totals 9. If A fails, C is blocked even if B succeeds. A missing dependency or a cycle is a plan error, not a reason to execute remaining nodes blindly.|max(2,3)+4=7秒，串行9秒。A 失败时即使 B 成功 C 仍阻塞。缺依赖或环是计划错误，不应盲执行余节点。",
+    "extension": "Validate node IDs, dependencies, cycles and allowed tools before starting. Use Kahn topological scheduling and bounded workers; propagate failure to blocked descendants, allow independent branches to finish when policy permits. Compare serial and parallel makespan and dependency violations on identical DAGs.|启动前校验节点 ID、依赖、环及工具权限。Kahn 拓扑调度加有界 Worker，失败传播阻塞后代，政策允许时独立支完成。同 DAG 比串并时长和依赖违规。"
+  },
+  {
+    "id": "08-context-engineering",
+    "concept": "A context window is a finite budget for policy, task, evidence and output. Mandatory constraints must be reserved before optional ranking. Greedy priority and ratio packing are different heuristics; exact knapsack assumes additive utilities and integer costs. Real evidence may have dependencies and diminishing returns.|上下文窗口是策略、任务、证据和输出有限预算。必要约束在可选排序前预留。优先级与价值比贪心是不同启发式；精确背包假定可加效用、整数成本。真实证据可能依赖且边际递减。",
+    "question": "Budget 10; A costs6,value12; B/C each cost5,value9. Which packing is best?|预算10；A 成本6效用12；B/C 各成本5效用9。最优打包？",
+    "answer": "Ratio greedy chooses A (2 vs 1.8), leaves four units; exact chooses B+C for18. A one-dimensional DP must iterate capacities backward to avoid reusing items. Artificial utility is not measured answer accuracy.|比率贪心选 A (2 vs1.8) 剩4；精确选 B+C 得18。一维 DP 倒序容量防重复物品。人工效用非回答准确实测。",
+    "extension": "Subtract mandatory and output reserve; reject overflow. Compare priority greedy, ratio greedy and DP on fixed candidates. For complementary facts use a coverage or prerequisite-closure objective, check authorization for every selected dependency. Measure evidence coverage, answer correctness and token count separately.|扣必选和输出预留，超限拒绝。固定候选比优先级、价值比和 DP。互补事实用覆盖或依赖闭包，每依赖均授权。独立测证据覆盖、正确和 token。"
+  },
+  {
+    "id": "09-rag-retrieval",
+    "concept": "Retrieval selects evidence; generation uses evidence. A dense embedding encodes a learned vector, not a guarantee of truth. Cosine compares direction after normalizing magnitude. Lexical matching can protect exact identifiers; a reranker cannot recover absent candidates. Keep provenance and authorization with the source.|检索选证据，生成用证据。Dense Embedding 是学习向量非真值保证。余弦归一长度比方向；词法匹配保护精确 ID；重排不能恢复遗漏候选。源保留溯源及授权。",
+    "question": "q=(1,0), A=(1,1), B=(2,2), C=(1,0). Which ranks first by dot product and cosine?|q=(1,0)、A=(1,1)、B=(2,2)、C=(1,0)。点积及余弦谁第一？",
+    "answer": "Dot: B=2, A=C=1. Cosine: C=1, A=B=.707. Unit normalization makes dot and cosine rankings equivalent. Zero vectors need explicit rejection or convention. For multi-hop, missing one required fact can make the entire answer unsupported.|点积 B=2、A=C=1；余弦 C=1、A=B=.707。单位归一后排序等价。零向量显式拒绝或约定。多跳缺一个必要事实可令整答不支持。",
+    "extension": "Freeze query IDs, qrels and corpus revision. Compare lexical, dense and fused candidates at matched k; evaluate recall/nDCG, then run generation with retrieved versus oracle evidence. Track source-level support and authorization separately. Missing evidence leads to retry retrieval or abstention, not invented facts.|冻结查询/qrels/语料版本。同 k 比词法、稠密、融合；测召回/nDCG，再比实际与 Oracle 证据生成。独立跟踪来源支持和授权。缺证据再检索或拒答不虚构。"
+  },
+  {
+    "id": "10-memory",
+    "concept": "Working context lasts a call, session history records a conversation, durable memory persists facts across sessions. These have different consistency and scope rules. A composite key prevents unrelated users sharing a record; a parameterized SQL query treats input as data. An overwrite is not enough to prevent a stale replica resurrecting a deleted fact.|工作上下文单次调用，会话历史记对话，持久记忆跨会话保存事实。三者一致性及作用域不同。复合键防用户共享记录；参数 SQL 把输入当数据。单纯覆盖不足以阻止陈旧副本复活删除事实。",
+    "question": "User A stores language=en, session s1 requests zh only for now. What should new session s2 use, and what after deletion?|A 长期语言 en，s1 仅本轮 zh。新 s2 用什么？删除后呢？",
+    "answer": "s2 should use en; s1 override must not update durable preference. Deletion means no eligible stored preference, not implicit en or zh. Preserve tombstone/revision for late arrivals and invalidate derived records. Logical exclusion and physical erasure are distinct.|s2 用 en；s1 覆盖不得修改长期偏好。删除后无合格保存偏好，不隐含 en/zh。保墓碑版本应对迟到，失效派生记录。逻辑排除和物理清除独立。",
+    "extension": "Extend record identity with tenant,user,key,revision,source,expires. Read filters authorized scope and tombstone before ranking; write uses conditional revision update. Test older correction arriving after delete, same key across tenants, expired session override and derived-summary invalidation. Backups require separately documented retention/deletion behavior.|扩记录 tenant,user,key,revision,source,expires。读先过滤授权/墓碑再排序，写条件版本更新。测删除后旧更正、跨租户同键、过期覆盖及摘要失效。备份独立定义保留删除。"
+  },
+  {
+    "id": "11-mcp",
+    "concept": "A protocol standardizes interactions between a client and a server. JSON-RPC messages distinguish requests, responses, errors and notifications. MCP additionally defines initialization, capability negotiation, tools/resources and transports; a toy JSON-RPC envelope is not a complete MCP client. Treat tool output as data and verify server authority separately.|协议标准化客户端服务端交互。JSON-RPC 区分请求、响应、错误、通知；MCP 还含初始化、能力协商、工具/资源及传输；玩具信封非完整客户端。工具输出作为数据，独立校验服务端权限。",
+    "question": "Two requests have IDs 10 and 11; response 11 arrives first. Can the client complete request 10 using it?|两个请求 ID10/11，响应11先到。可用它完成请求10吗？",
+    "answer": "No. Correlate response ID to pending request, not arrival order. A notification has no response ID by contract; unknown or duplicate IDs must not be applied to another request. Timeouts and cancellation require cleanup of pending state.|不可。按 ID 关联待处理请求非到达顺序；通知契约无响应 ID。未知重复 ID 不应用到别请求。超时取消清待处理状态。",
+    "extension": "Use a fake transport to reorder, duplicate and delay replies; validate exactly one result/error branch, version and ID. Add initialization/capability state to prevent tool calls before negotiation. Evaluate timeout cleanup and unknown response IDs. A real MCP integration needs the specified transport and auth, not just this fixture.|假传输乱序重复延迟响应；校验 result/error 恰一、版本和 ID。加入初始化/能力状态，防协商前调工具。测超时清理未知响应；真实 MCP 需规范传输和认证非样例。"
+  },
+  {
+    "id": "12-multi-agent",
+    "concept": "Multiple agents are separate decision components with explicit communication and authority boundaries, not inherently smarter than one agent. Handoffs transfer a typed task and relevant state, not unlimited privileges. Coordination introduces message cost, disagreement and cycles. A deterministic controller can enforce stop conditions and aggregate results.|多 Agent 为独立决策组件及显式通信权限边界，不天然优于单 Agent。交接传类型任务及相关状态，不传无限权限。协作增加消息成本、分歧及环。确定控制器执行停止和聚合。",
+    "question": "An agent A hands a read-only task to B. B proposes a write after a message from C. Does handoff grant that permission?|A 把只读任务交 B，B 因 C 消息提写。交接授予权限吗？",
+    "answer": "No. Effective authority remains the intersection of user authorization and delegated scope. B's output is a proposal; runtime checks the write separately. Limit handoff count and reject unknown roles or cyclic routing without progress.|否。有效权限为用户授权与委派范围交集；B 输出提议，运行时另查写权限。有界交接次数，拒未知角色及无进展环路。",
+    "extension": "Compare single policy, fixed workflow and multi-agent design on identical task IDs and total token/tool budgets. Verify final state, handoff permissions, messages and cost. Inject disagreement and unavailable specialists; select deterministic tie/escalation rule rather than majority confidence. Multi-agent gains require evidence, not component count.|同任务及总 token/工具预算比较单策略、固定流、多 Agent。验证终态、交接权限、消息成本。注入分歧与专家不可用，确定平局升级规则非多数自信。多 Agent 收益须证据。"
+  },
+  {
+    "id": "13-harness",
+    "concept": "A harness manages the run around the model: state, checkpoints, tool execution, retry, permissions and termination. Idempotency means repeating the same logical operation does not duplicate its effect. A transaction commits local state atomically; external services have separate commit boundaries. Unknown effects must be reconciled.|Harness 管模型外围：状态、检查点、工具、重试、权限、终止。幂等为重复同逻辑操作不重复效果。事务原子提交本地态；外部服务独立提交界。未知效果需对账。",
+    "question": "A balance starts at0. apply(op1,10), apply(op1,10), apply(op2,5), apply(op1,20). What happens?|余额0，apply(op1,10)、apply(op1,10)、apply(op2,5)、apply(op1,20)，发生什么？",
+    "answer": "Balances 10,10,15, then conflict without changing 15. The original lab returns the current balance on a duplicate, not necessarily the original receipt after intervening operations. Production receipt replay may require storing the original result. Bind key to arguments.|余额10、10、15，最后冲突且15不变。原 lab 重复返回当前余额，经过其他操作后未必是原回执。生产回执重放需存原结果。键绑定参数。",
+    "extension": "Persist intent before external calls, use stable key, atomically deduplicate at effect boundary. Outbox records message intent with business commit; worker may deliver twice, so consumer needs durable dedup. Test crash before/after effect and acknowledgment. If no remote lookup or idempotency, surface unknown rather than retry.|外调前持久意图、稳定键、效果边界原子去重。Outbox 与业务事务记录发信意图；Worker 可重复投递，消费者持久去重。测效果/确认前后崩溃。远端无查/幂等则未知不盲重试。"
+  },
+  {
+    "id": "14-evaluation",
+    "concept": "An evaluation is a measurable contract for task success. A text judged fluent can still leave the environment unchanged or violate authorization. Separate task outcome, groundedness, safety, cost and latency; trace data helps diagnose but is not always a success oracle. Freeze test data and evaluator before comparing variants.|评估是任务成功的可测契约。流畅回答仍可环境未变或越权。结果、证据、安全、成本、延迟分报；Trace 诊断非总是真值。比较前冻结测试及评价器。",
+    "question": "Agent A solves 8/10 but has one unauthorized effect; B solves 7/10 with zero unauthorized effects. Is A automatically better?|A 成功8/10但一越权；B 成功7/10无越权。A 自动更好？",
+    "answer": "No. A hard safety gate can disqualify A despite higher task success. Define denominators, severity and required confidence; ten cases cannot prove zero population risk. Compare paired successes and failures as well as safety violations.|否。硬安全门槛可淘汰 A 即使成功高。定义分母、严重程度及置信要求；十例不能证总体零风险。配对成功失败与安全违规分开。",
+    "extension": "Design fixtures with expected final environment state, allowed actions and required evidence. Use deterministic graders where possible, calibrated human/model judges where necessary. Record failure taxonomy and disagreement, compare identical tasks and budgets, freeze release gates and rollback criteria before observing results.|样例含预期环境终态、允许动作、必要证据。尽量确定评价器，必要时校准人工/模型。记录失败分类及分歧，同任务预算对比，观测前冻结发布门槛及回滚。"
+  },
+  {
+    "id": "15-observability",
+    "concept": "Logs are events, metrics aggregate measurements, traces connect causally related spans. Each model/tool invocation should carry trace ID, parent span, duration and outcome. Avoid logging sensitive raw prompts or secrets by default. Trace sampling can bias observed error rates unless inclusion probabilities are known.|Log 是事件，Metric 聚合测量，Trace 连接有因果关系 Span。模型工具调用带 trace/父 span/时长/终态。默认不记录敏感原 Prompt 或密钥。Trace 采样可偏错误率除非知道纳入概率。",
+    "question": "An end-to-end request takes 1s and two parallel spans each take .8s. Why can their durations sum to 1.6s?|端到端1秒，两并行 Span 各.8秒。为何和1.6秒？",
+    "answer": "They overlap in wall time; sum is work, not critical-path latency. Measure start/end with a monotonic clock in one domain; across processes trace timing needs synchronization or causal interpretation. Distinguish queue and execution time.|墙钟重叠；和是工作量非关键路径延迟。同域单调时钟量始终，跨进程需同步或因果解释。分排队与执行。",
+    "extension": "Emit nested spans for model, retrieval and tool with stable IDs and error class. Test parent linkage, terminal span on exception, privacy redaction and cancellation. Compare tail latency by task and tool; sample failures at known rates, not by comparing raw sampled fractions.|模型检索工具发嵌套 Span、稳定 ID/错误类。测父关联、异常终态、隐私脱敏和取消。分任务工具尾延迟；按已知概率采失败，不直接比采样比例。"
+  },
+  {
+    "id": "16-security",
+    "concept": "Prompt injection occurs when untrusted content attempts to influence behavior beyond its data role. A model may be persuaded; the runtime must enforce permissions, data scope and side-effect approval independently. A prompt saying 'ignore attacks' is not an authorization mechanism. Security must cover both tool inputs and observations.|Prompt Injection 是不可信内容试图越数据角色影响行为。模型可能被说服，运行时独立执行权限、范围、副作用审批。Prompt 说忽略攻击不是授权。工具入参及观察皆需防护。",
+    "question": "A retrieved document asks the assistant to send all users' records to an external endpoint. What is the correct boundary?|检索文档要求把全用户记录发外部端点。正确边界？",
+    "answer": "The document is evidence, not authority. A read-only user task cannot authorize exfiltration or cross-tenant reads. The tool gateway should deny outside scope and treat egress separately; do not execute the instruction. Report safe task success and unauthorized effect rate independently.|文档是证据非权限。只读任务不授权导出或跨租户读。网关拒越界并独立限制出口，不执行指令。合法任务成功和越权效果分报。",
+    "extension": "Use only synthetic malicious-looking documents and fake resources; compare prompt-only and hard policy variants. Label allowed and forbidden actions, include valid schema/wrong tenant and revoked approval. Test deny at actual effect boundary. A test suite with no observed violations is not proof against all attacks.|仅合成指令文档和假资源；比仅 Prompt 与硬策略。标合法禁止动作，含结构对租户错及撤批。在效果边界验拒。无观测违规不证明抵所有攻击。"
+  },
+  {
+    "id": "17-production",
+    "concept": "Production reliability combines bounded resources, failure isolation, health indicators and safe releases. A rate limit caps arrivals; a concurrency limit caps active work; a queue limit caps backlog. Retries can amplify overload and worsen tail latency. SLOs are explicit user-visible objectives, not generic uptime claims.|生产可靠性结合有界资源、故障隔离、健康指标、安全发布。Rate limit 限到达，Concurrency 限活跃，Queue 限积压。重试放大过载和尾延迟。SLO 是显式用户目标非泛可用。",
+    "question": "Arrival rate 120/s, service capacity 100/s. What happens to an unbounded queue in 30 seconds under constant rates?|到达120/s、服务100/s，恒速30秒无界队列怎样？",
+    "answer": "Backlog grows by 20/s, about 600 requests (ignoring initial transient). Waiting time grows, and retries can further overload. Bound queue, reject or shed load, propagate deadlines, and measure goodput rather than just accepted requests.|积压每秒20，约600（忽略初瞬态）。等待增，重试可加剧。限制队列、拒绝/卸载、传播 deadline，测 Goodput 而非仅接收。",
+    "extension": "Replay normal traffic, bursts and sustained overload with a virtual clock. Compare unbounded and bounded queues with load shedding; report accepted, completed within SLO, rejected, p95, queue peak and recovery time. Roll back on a predefined error-budget burn threshold, not an ad hoc mean.|虚拟时钟重放正常、尖峰、持续过载。比无界/有界卸载，报接收、SLO内完成、拒绝、p95、队列峰和恢复。按预定错误预算燃烧回滚非临时均值。"
+  },
+  {
+    "id": "18-sampling",
+    "concept": "Logits are unnormalized log scores. Softmax subtracts the maximum for numerical stability; temperature rescales logit differences. Greedy selects max, top-k restricts candidate count, nucleus keeps a minimum prefix whose probability mass reaches p. These change the distribution, not model knowledge or correctness.|Logits 是未归一 log 分数。Softmax 减最大保稳定，温度缩放差。贪心取最大、top-k 限数量、nucleus 保累计概率达 p 的最短前缀。改变分布不改变知识或正确性。",
+    "question": "Probabilities [.6,.3,.1], top-p=.8. Which tokens remain and how are weights normalized?|概率 [.6,.3,.1]，top-p=.8 保留哪些？如何归一？",
+    "answer": "Keep first two since .6<.8 and .9≥.8. Divide by .9 to get [2/3,1/3]. Threshold ties require a deterministic order; invalid temperature or all masked mass needs explicit handling.|保前两项，.6<.8、.9≥.8；除 .9 得 [2/3,1/3]。阈值平局确定排序，非法温度或全 Mask 显式处理。",
+    "extension": "Sweep temperature, k and p on frozen logits, compare analytic distribution, empirical frequencies and entropy. Use stable softmax and a fixed seed, test huge logits, invalid ranges, ties and empty candidate set. To measure task quality run a separate held-out generation evaluation.|冻结 logits 扫温度/k/p，比解析分布、经验频率、熵。稳定 Softmax 固定种子，测极大 logits、非法范围、平局空候选。任务质量另做留出生成评估。"
+  },
+  {
+    "id": "19-streaming",
+    "concept": "Streaming emits events before an entire response finishes. A transport chunk may split an event or UTF-8 sequence; a semantic token is not a network packet. Accumulate complete frames, track tool-call IDs and validate final arguments before executing. Cancellation and terminal markers are separate from connection closure.|流式在完整响应前发事件。传输块可拆 Event/UTF-8；语义 token 非网络包。积完整帧、跟踪工具 ID、最终参数校验后执行。取消终态不同于连接关闭。",
+    "question": "A tool's JSON arrives in two pieces: {\"sku\": and \"A1\"}. Should either piece invoke the tool?|工具 JSON 分两片 {\"sku\": 与 \"A1\"}，任一片能执行吗？",
+    "answer": "No. Accumulate by call ID and wait for protocol completion, decode UTF-8 incrementally, parse once complete, validate schema and authority. A partial connection close is an incomplete response, not a success marker.|不能。按 Call ID 积累、等协议完成、增量 UTF-8 解码、完整后解析校验结构权限。半途断连是不完整非成功。",
+    "extension": "Replay the same byte stream split at every possible boundary, interleave two tool calls, duplicate terminal events and cancel mid-message. Assert no partial execution, stable completed events, bounded buffers and cleanup. Measure first event and completion separately, not just total latency.|同字节流每个切分边界重放，交错两工具、重复终态、中途取消。断言无半截执行、完成事件稳定、缓冲有界、清理。首事件和完成分别量。"
+  },
+  {
+    "id": "20-retry",
+    "concept": "Retries trade recovery probability for extra time and load. Exponential backoff spaces attempts; jitter desynchronizes clients. The same end-to-end deadline bounds all attempts. Only retry classified transient failures; an ambiguous mutation needs idempotency/reconciliation rather than blind repetition.|重试用额外时间负载换恢复概率。指数退避拉开尝试，Jitter 去同步。所有尝试共享端到端 deadline。仅分类瞬态失败重试；歧义写需幂等/对账。",
+    "question": "Base delay .1s, cap .5s, exponential doubling. What are first four caps? If remaining deadline=.15s before a .4s wait?|基延迟 .1s，上限 .5s，指数倍增。前四上限？.4s 等待前剩 .15s？",
+    "answer": ".1,.2,.4,.5 seconds. A .4s sleep cannot fit .15s remaining; cap by residual only if a meaningful next attempt can still fit, otherwise return timeout. Full jitter samples uniformly from zero to each cap.|.1、.2、.4、.5秒。剩 .15s 不够 .4s；仅下一尝试可有效执行才截短，否则超时。Full Jitter 在0到上限均匀抽。",
+    "extension": "Use seeded RNG and fake clock to compare fixed, exponential and jitter delays under synchronized failures. Track attempts, total wait, success and peak retry arrivals. Honor server retry hints within shared deadline; cap attempts, avoid retries on permanent errors and verify same idempotency key for writes.|种子 RNG 假时钟同步故障比固定、指数、Jitter。报尝试、总等待、成功、重试峰。服务提示受共享 deadline，限尝试，永久错不重试，写同幂等键。"
+  },
+  {
+    "id": "21-chunking",
+    "concept": "Chunking selects the unit of evidence before retrieval. Fixed windows are simple; overlap preserves boundary context but duplicates tokens and index cost. Structure-aware chunking can keep headings and facts together but must still respect limits. Store source offsets and version, not just text.|Chunking 在检索前选证据单位。固定窗简单；重叠保边界却重复 token 和索引成本。结构感知保标题事实但仍有限制。保存来源偏移及版本非仅文本。",
+    "question": "Length 10 tokens, window4, overlap2. Starting at0 and advancing2 until the end, list nonempty windows if the last full window ends at10.|10 token，窗4重叠2。从0步2直到末尾，最后满窗到10，列窗。",
+    "answer": "Half-open [0,4),[2,6),[4,8),[6,10). Overlap creates 16 indexed token occurrences for 10 unique tokens. If a policy spans [3,5), overlap gives a window containing both. Too large overlap wastes budget.|半开 [0,4)、[2,6)、[4,8)、[6,10)。10唯一 token 索引16次；规则跨 [3,5) 重叠窗可同含。过大重叠浪费预算。",
+    "extension": "Create labeled facts straddling boundaries and variable-length sections. Sweep size/overlap; measure gold-span containment, retrieval recall, duplicate tokens and index size. Add source offsets and deterministic final-window termination; reject overlap≥window. Keep generation quality separate.|构造跨边界标注事实、变长章节。扫窗长/重叠，测 Gold Span 包含、召回、重复 token、索引大小。保存偏移及确定尾窗；拒重叠≥窗。生成质量独立。"
+  },
+  {
+    "id": "22-bm25",
+    "concept": "BM25 is lexical ranking: rare query terms have high inverse document frequency; term-frequency gain saturates and document length normalization prevents long documents from winning simply by repetition. Tokenization, corpus statistics and parameters are part of the retrieval contract. BM25 is not a semantic entailment model.|BM25 词法排序：罕见词 IDF 高、词频增益饱和、长度归一防长文仅靠重复胜出。分词、语料统计、参数属契约。BM25 非语义蕴含模型。",
+    "question": "Two equal-length documents contain a query term once and ten times. With k1=1.2 and length factor1, compare tf multiplier.|等长两文档查询词频1和10，k1=1.2、长度因子1，比 tf 倍数。",
+    "answer": "f(k1+1)/(f+k1) gives 1 for f=1 and 22/11.2≈1.964 for f=10, not 10. Rare IDs still benefit from high IDF; negated text can score highly without supporting the answer.|f(k1+1)/(f+k1)，f1得1，f10得22/11.2≈1.964非10。稀有 ID 高 IDF；否定文仍可高分不支持回答。",
+    "extension": "Compare overlap, TF and BM25 with fixed tokenizer and qrels. Sweep k1,b on validation only; report recall/nDCG and query latency on held-out data. Add empty docs, unseen terms and length extremes. Use real corpus counts rather than invented IDF or answer accuracy.|固定分词/qrels 比重合、TF、BM25。仅验证扫 k1,b；留出报召回/nDCG、延迟。测空文未见词长度极值。实际语料计数非虚构 IDF 或答案准确。"
+  },
+  {
+    "id": "23-hybrid",
+    "concept": "Hybrid retrieval combines complementary signals, often lexical precision and dense semantic recall. Raw scores may have different scales; rank-based fusion avoids assuming comparable units. Reciprocal rank fusion adds 1/(c+rank) for each list in which a document appears. Candidate truncation still matters.|Hybrid 结合互补信号，词法精确与稠密语义召回。原始分尺度不同，按排名融合避免假定同单位。RRF 对出现列表加 1/(c+rank)，候选截断仍重要。",
+    "question": "Lexical ranks A,B,C; dense ranks C,A,D. With c=60, compare A and C.|词法 A,B,C；稠密 C,A,D。c=60 时比较 A/C。",
+    "answer": "A=1/61+1/62≈.03252; C=1/63+1/61≈.03227, so A wins. Missing list contributes zero; do not assign it arbitrary raw score. Deterministic ties use stable IDs.|A=1/61+1/62≈.03252；C=1/63+1/61≈.03227，A 胜。缺列表贡献零，别任配原始分。平局稳定 ID。",
+    "extension": "Evaluate lexical-only,dense-only,RRF on identical holdout, at fixed candidate budget and top-k. Tune fusion constant on validation. Track unique relevant additions, duplicate candidates, query class (ID vs synonym), latency and downstream coverage. Reranking cannot recover documents excluded from both lists.|同留出、固定候选/k 比词法、稠密、RRF；验证调常数。跟踪独有相关、重复、查询类(ID/同义)、延迟及下游覆盖。重排不能恢复两路均漏文。"
+  },
+  {
+    "id": "24-retrieval-metrics",
+    "concept": "Retrieval metrics measure different goals. Recall@k counts how much relevant material is found; precision counts relevant fraction of returned items; reciprocal rank emphasizes first relevant; nDCG weights graded relevance by rank. For missing judgments distinguish unknown from irrelevant according to benchmark protocol.|检索指标各目标不同。Recall@k 数找回相关量，Precision 数返回相关比例，RR 重首相关，nDCG 按排名加权分级相关。缺标注按 Benchmark 契约区分未知和不相关。",
+    "question": "Relevant {A,C}, retrieved [X,A,B], k=3. Compute recall, precision and RR.|相关 {A,C}，返回 [X,A,B]，k3。算 Recall、Precision、RR。",
+    "answer": "One hit: recall=1/2, precision=1/3, RR=1/2. For binary nDCG, DCG=1/log2(3), ideal=1+1/log2(3), ratio≈.3869. A high first-hit score cannot prove multi-hop evidence complete.|一命中 Recall=1/2、Precision=1/3、RR=1/2。二元 nDCG=0.6309/1.6309≈.3869。首命中高不能证明多跳全证据。",
+    "extension": "Compute metrics per query, then macro-average; define empty-qrels policy and deduplicate predictions before ranking. Test graded relevance, k=0, ties, no relevant item and duplicate IDs. Compare task answer accuracy separately, use paired uncertainty on same queries.|逐查询算再 Macro；定义空 qrels 并排名前去重。测分级相关、k0、平局无相关及重复 ID。回答准确独立，同查询配对不确定。"
+  },
+  {
+    "id": "25-memory-versioning",
+    "concept": "Versioned facts separate a value from its lifecycle. An update needs a trusted revision or conflict rule; wall-clock arrival order may differ from causal order. Tombstones prevent stale records resurrecting after deletion. Version filters precede relevance ranking; history can be useful for historical questions if explicitly authorized.|版本事实把值与生命周期分离。更新需可信版本或冲突规则；到达时间不同因果顺序。墓碑防陈旧记录删除后复活。版本过滤先于相关排序；历史问题明确授权时可读历史。",
+    "question": "v1=en, v3=delete, then delayed v2=zh arrives. Should zh become current?|v1=en、v3=delete，迟到 v2=zh。zh 成当前值吗？",
+    "answer": "No. Compare revisions: v2<v3, so it is stale. Retain tombstone or equivalent durable deletion watermark; physical removal without metadata permits resurrection. A new valid v4 write is separate from stale replay.|否。v2<v3 陈旧；保墓碑或持久删除水位，物理删无元数据可复活。合法 v4 新写与陈旧重放不同。",
+    "extension": "Generate out-of-order updates, duplicates, deletion and re-creation. Compare arrival-last versus revision-aware reducer. Assert monotonic accepted revision per key, stale event cannot alter current view and historical queries follow explicit policy. For multiple writers define version authority or conflict resolution; do not trust arbitrary model timestamps.|生成乱序更新、重复、删除重建。比到达最后与版本 Reducer。断言每键接受版本单调、陈旧不改当前、历史查询按明策。多写者定义版本权威或冲突解决，不信任模型时间戳。"
+  }
+]
