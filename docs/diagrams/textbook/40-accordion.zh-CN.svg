@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1010" role="img" aria-labelledby="title desc"><title id="title">手风琴纸条：前缀 0、3、8、6</title><desc id="desc">事件加 3、加 5、减 2 依次折叠，累计总数为 0、3、8、6；对前缀二分查找，找出第一次出错的地方。</desc><rect width="900" height="1010" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">总数第一次是在哪儿错的？</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">折叠前缀，二分查找。</text><path d="M720.3 280.0 L710.5 309.1 L688.7 329.8 L660.0 336.2 L630.3 331.4 L610.5 308.6 L604.1 280.0 L608.0 250.0 L631.5 230.7 L660.0 220.3 L688.7 230.4 L712.1 249.9 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M702.0 322.0 L711.9 329.8 L721.0 338.3 L728.5 348.5 L735.9 358.7 L746.4 366.0 L755.0 375.0" fill="none" stroke="#111111" stroke-width="10"/><text x="70" y="250" font-size="30" font-weight="700" fill="#245FBB">对前缀做二分查找，</text><text x="70" y="292" font-size="30" font-weight="700" fill="#245FBB">找出第一次出错的地方</text><path d="M 70 470 L160 420 L250 470 L340 420 L430 470 L520 420 L610 470 L700 420 L790 470 L830 470 L 830 620 L 70 620 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="8"/><path d="M160.0 420.0 L160.4 453.3 L159.2 486.7 L159.2 520.0 L161.5 553.3 L159.5 586.7 L160.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M250.0 470.0 L249.6 495.0 L249.5 520.0 L251.1 545.0 L249.5 570.0 L250.2 595.0 L250.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M340.0 420.0 L338.7 453.3 L341.4 486.7 L340.9 520.0 L339.1 553.3 L340.2 586.7 L340.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M430.0 470.0 L431.1 495.0 L430.1 520.0 L428.8 545.0 L429.2 570.0 L429.0 595.0 L430.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M520.0 420.0 L518.8 453.3 L520.5 486.7 L518.9 520.0 L521.2 553.3 L521.4 586.7 L520.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M610.0 470.0 L610.0 495.0 L611.1 520.0 L610.5 545.0 L610.5 570.0 L610.3 595.0 L610.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M700.0 420.0 L700.1 453.3 L701.3 486.7 L700.6 520.0 L700.0 553.3 L699.6 586.7 L700.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><path d="M790.0 470.0 L789.7 495.0 L791.4 520.0 L789.1 545.0 L790.2 570.0 L791.5 595.0 L790.0 620.0" fill="none" stroke="#245FBB" stroke-width="5"/><text x="295" y="545" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">加 3</text><text x="475" y="545" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">加 5</text><text x="655" y="545" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">减 2</text><text x="115" y="545" font-size="26" font-weight="400" fill="#536579" text-anchor="middle">起点</text><text x="115" y="700" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">0</text><text x="115" y="740" font-size="22" font-weight="400" fill="#536579" text-anchor="middle">累计</text><text x="295" y="700" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">3</text><text x="295" y="740" font-size="22" font-weight="400" fill="#536579" text-anchor="middle">累计</text><text x="475" y="700" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">8</text><text x="475" y="740" font-size="22" font-weight="400" fill="#536579" text-anchor="middle">累计</text><text x="655" y="700" font-size="44" font-weight="700" fill="#245FBB" text-anchor="middle">6</text><text x="655" y="740" font-size="22" font-weight="400" fill="#536579" text-anchor="middle">累计</text><path d="M171.2 678.2 L187.9 678.6 L186.4 672.1 L201.0 685.1 L188.1 696.8 L186.7 692.7 L168.5 692.2 Z" fill="#245FBB"/><path d="M351.1 676.7 L367.5 678.0 L365.4 671.3 L381.2 685.0 L365.9 697.7 L367.4 691.0 L350.9 690.9 Z" fill="#245FBB"/><path d="M531.3 676.8 L545.5 677.7 L547.4 672.0 L560.8 684.2 L546.1 697.2 L546.1 692.9 L530.2 693.0 Z" fill="#245FBB"/><text x="70" y="830" font-size="30" font-weight="700" fill="#111111">0 + 3 = 3</text><text x="300" y="830" font-size="30" font-weight="700" fill="#111111">3 + 5 = 8</text><text x="530" y="830" font-size="30" font-weight="700" fill="#111111">8 − 2 = 6</text><text x="70" y="940" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">前缀性质把调试变成了搜索。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" role="img" aria-labelledby="title desc">
+<title id="title">Accordion strip: prefixes 0, 3, 8, 6</title>
+<desc id="desc">Events add 3, add 5, subtract 2 fold in order to running totals 0, 3, 8, 6; binary-search the prefixes to find where it first went wrong.</desc>
+<rect width="1200" height="1010" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="30" fill="#111111">总数第一次是在哪儿错的？</text>
+<text x="70" y="140" font-size="44" fill="#111111" font-weight="700">折叠前缀，二分查找。</text>
+<text x="70" y="250" font-size="30" fill="#245FBB" font-weight="700">对前缀做二分查找，</text>
+<text x="70" y="292" font-size="30" fill="#245FBB" font-weight="700">找出第一次出错的地方</text>
+<path d="M 93 470 L 213 420 L 333 470 L 453 420 L 573 470 L 693 420 L 813 470 L 933 420 L 1053 470 L 1053 620 L 93 620 Z" fill="#E5F0FE" stroke="#245FBB" stroke-width="6"/>
+<line x1="213" y1="420" x2="213" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="333" y1="470" x2="333" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="453" y1="420" x2="453" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="573" y1="470" x2="573" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="693" y1="420" x2="693" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="813" y1="470" x2="813" y2="620" stroke="#245FBB" stroke-width="5"/>
+<line x1="933" y1="420" x2="933" y2="620" stroke="#245FBB" stroke-width="5"/>
+<text x="153" y="545" font-size="26" fill="#536579" text-anchor="middle">起点</text>
+<text x="393" y="545" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">加 3</text>
+<text x="633" y="545" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">加 5</text>
+<text x="873" y="545" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">减 2</text>
+<text x="153" y="700" font-size="44" fill="#111111" font-weight="700" text-anchor="middle">0</text>
+<text x="393" y="700" font-size="44" fill="#111111" font-weight="700" text-anchor="middle">3</text>
+<text x="633" y="700" font-size="44" fill="#111111" font-weight="700" text-anchor="middle">8</text>
+<text x="873" y="700" font-size="44" fill="#245FBB" font-weight="700" text-anchor="middle">6</text>
+<text x="153" y="740" font-size="22" fill="#536579" text-anchor="middle">累计</text>
+<text x="393" y="740" font-size="22" fill="#536579" text-anchor="middle">累计</text>
+<text x="633" y="740" font-size="22" fill="#536579" text-anchor="middle">累计</text>
+<text x="873" y="740" font-size="22" fill="#536579" text-anchor="middle">累计</text>
+<line x1="225" y1="685" x2="271" y2="685" stroke="#245FBB" stroke-width="5"/>
+<path d="M 271 685 L 259.1 690.3 L 259.1 679.7 Z" fill="#245FBB"/>
+<line x1="467" y1="685" x2="513" y2="685" stroke="#245FBB" stroke-width="5"/>
+<path d="M 513 685 L 501.1 690.3 L 501.1 679.7 Z" fill="#245FBB"/>
+<line x1="705" y1="685" x2="751" y2="685" stroke="#245FBB" stroke-width="5"/>
+<path d="M 751 685 L 739.1 690.3 L 739.1 679.7 Z" fill="#245FBB"/>
+<text x="93" y="830" font-size="30" fill="#111111" font-weight="700">0 + 3 = 3</text>
+<text x="400" y="830" font-size="30" fill="#111111" font-weight="700">3 + 5 = 8</text>
+<text x="707" y="830" font-size="30" fill="#111111" font-weight="700">8 − 2 = 6</text>
+<text x="70" y="940" font-size="32" fill="#111111" font-weight="700">前缀性质把调试变成了搜索。</text>
+</g>
+</svg>
