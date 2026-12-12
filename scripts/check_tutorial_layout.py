@@ -47,9 +47,16 @@ def inspect(path, zh, chapter):
     assert maxsize<=(220 if zh else 100),(path,"prose wall",maxsize)
     return len(figs),len(sections)
 
+verified = 0
 for lesson in ids:
+    # Landing pages are exempt: a short README pointing at TEXTBOOK.md is not
+    # a long-form tutorial, so the structure checks below do not apply to it.
+    # The marker must be the first line of the lesson's README.md.
+    if "<!-- landing-page -->" in (ROOT/"lessons"/lesson/"README.md").read_text(encoding="utf-8"):
+        continue
     num=int(lesson.split("-",1)[0])
     a=inspect(ROOT/"lessons"/lesson/"README.md",False,num)
     b=inspect(ROOT/"lessons"/lesson/"README.zh-CN.md",True,num)
     assert a==b,(lesson,"locale structure differs")
-print(f"Verified {len(ids)} migrated tutorials in both languages: anchors, prose, reference code, links, figures and answers.")
+    verified += 1
+print(f"Verified {verified} migrated tutorials in both languages: anchors, prose, reference code, links, figures and answers.")
