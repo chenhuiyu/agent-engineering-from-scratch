@@ -1,1 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1040" role="img" aria-labelledby="title desc"><title id="title">Speculative sampling: three steps</title><desc id="desc">Draw from the draft q, accept with min(1, p/q), sample the residual.</desc><rect width="900" height="1040" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">A cheap draft, an expensive judge.</text><text x="70" y="150" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Accept, then repair.</text><path d="M27.0 287.4 L47.0 287.1 L46.9 282.8 L66.1 297.7 L45.9 312.5 L45.7 304.4 L27.2 304.8 Z" fill="#7043B8"/><path d="M136.0 248.0 L186.6 279.2 L186.6 340.0 L136.0 371.2 L85.4 340.0 L85.4 279.2 Z" fill="none" stroke="#7043B8" stroke-width="8"/><path d="M85.4 279.2 L93.6 284.7 L103.1 287.9 L110.1 295.4 L119.7 298.6 L126.9 305.6 L136.0 309.6" fill="none" stroke="#7043B8" stroke-width="8"/><path d="M186.6 279.2 L178.1 284.3 L170.6 290.8 L162.3 296.1 L153.6 300.8 L145.0 305.6 L136.0 309.6" fill="none" stroke="#7043B8" stroke-width="8"/><path d="M136.0 309.6 L137.6 319.9 L134.6 330.1 L137.8 340.4 L135.3 350.7 L138.0 361.0 L136.0 371.2" fill="none" stroke="#7043B8" stroke-width="8"/><text x="225" y="298" font-size="33" font-weight="700" fill="#7043B8">1. Draw from the draft</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">x ~ q(x)</text><path d="M25.0 500.0 L46.7 499.9 L45.0 492.9 L64.1 508.1 L47.6 522.4 L46.0 516.4 L25.6 514.3 Z" fill="#245FBB"/><path d="M 92.8 515.0 L 128.3 548.6 L 184.0 476.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M197.0 515.0 L187.4 544.7 L166.0 566.9 L136.0 573.4 L106.2 566.5 L86.1 543.8 L75.6 515.0 L83.9 484.9 L106.7 464.2 L136.0 456.5 L165.2 464.4 L187.3 485.4 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="508" font-size="33" font-weight="700" fill="#245FBB">2. Accept with min(1, p/q)</text><text x="225" y="552" font-size="27" font-weight="400" fill="#111111">A(x) = min(1, p(x) / q(x))</text><path d="M25.7 708.4 L46.0 708.4 L46.7 700.3 L64.8 715.8 L46.9 731.9 L46.8 726.1 L25.4 727.0 Z" fill="#087C78"/><path d="M 100.0 678.4 L 172.0 677.5 Q 182.0 679.0 182.0 689.0 L 182.3 765.6 Q 182.0 775.6 172.0 775.6 L 100.0 774.8 Q 90.0 775.6 90.0 765.6 L 91.1 689.0 Q 90.0 679.0 100.0 679.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 703.0 L116.0 702.2 L126.0 702.0 L136.0 701.9 L146.0 704.4 L156.0 703.9 L166.0 703.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 727.0 L116.0 727.9 L126.0 725.5 L136.0 727.5 L146.0 726.5 L156.0 728.3 L166.0 727.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 751.0 L116.0 751.6 L126.0 749.7 L136.0 752.2 L146.0 750.4 L156.0 750.4 L166.0 751.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="718" font-size="33" font-weight="700" fill="#087C78">3. Sample the residual</text><text x="225" y="762" font-size="27" font-weight="400" fill="#111111">r(x) = max(p(x) − q(x), 0) / R</text><path d="M 75.0 855.9 L 825.0 857.2 Q 845.0 858.0 845.0 878.0 L 844.6 998.0 Q 845.0 1018.0 825.0 1018.0 L 75.0 1019.3 Q 55.0 1018.0 55.0 998.0 L 53.1 878.0 Q 55.0 858.0 75.0 858.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="70" y="920" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Rejection alone is not enough —</text><text x="70" y="966" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">repair the rejected mass.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Speculative sampling: three steps</title>
+<desc id="desc">Draw from the draft q, accept with min(1, p/q), sample the residual.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="44" font-weight="700" fill="#111111">A cheap draft, an expensive judge.</text>
+<text x="70" y="136" font-size="44" font-weight="700" fill="#111111">Accept, then repair.</text>
+<rect x="60" y="180" width="350" height="520" rx="24" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<rect x="425" y="180" width="350" height="520" rx="24" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<rect x="790" y="180" width="350" height="520" rx="24" fill="#F7FCF7" stroke="#111111" stroke-width="6"/>
+<text x="80" y="240" font-size="26" font-weight="700" fill="#111111">1. Draw from the draft</text>
+<text x="80" y="296" font-size="24" font-weight="700" fill="#111111">x ~ q(x)</text>
+<path d="M 235,368 290,384 235,400 180,384 Z" fill="#DBEAFE" stroke="#245FBB" stroke-width="5"/>
+<path d="M 180,384 235,400 235,432 180,416 Z" fill="#93C5FD" stroke="#245FBB" stroke-width="5"/>
+<path d="M 290,384 235,400 235,432 290,416 Z" fill="#60A5FA" stroke="#245FBB" stroke-width="5"/>
+<text x="235" y="492" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">q</text>
+<line x1="224" y1="647" x2="223" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="246" y1="647" x2="247" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="223" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<ellipse cx="247" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<path d="M 205 615 Q 190 594 196 578" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 265 615 Q 280 594 274 578" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="235" cy="620" rx="31" ry="34" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="235" cy="556" r="27" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="225" cy="554" r="6" fill="#2E2E2E"/>
+<circle cx="245" cy="554" r="6" fill="#2E2E2E"/>
+<ellipse cx="217" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="253" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 225 565 Q 235 574 245 565" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="445" y="240" font-size="22" font-weight="700" fill="#111111">2. Accept with min(1, p/q)</text>
+<text x="445" y="296" font-size="22" font-weight="700" fill="#111111">A(x) = min(1, p(x) / q(x))</text>
+<line x1="493" y1="393" x2="547" y2="447" stroke="#B4233A" stroke-width="9"/>
+<line x1="547" y1="393" x2="493" y2="447" stroke="#B4233A" stroke-width="9"/>
+<path d="M 670 420 L 685 434 L 712 404" fill="none" stroke="#177245" stroke-width="8"/>
+<line x1="589" y1="647" x2="588" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="611" y1="647" x2="612" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="588" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<ellipse cx="612" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<path d="M 570 615 Q 557 629 562 643" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 630 615 Q 643 629 638 643" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="600" cy="620" rx="31" ry="34" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="600" cy="556" r="27" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="590" cy="554" r="6" fill="#2E2E2E"/>
+<circle cx="610" cy="554" r="6" fill="#2E2E2E"/>
+<ellipse cx="582" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="618" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 595 567 Q 600 569 605 567" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<text x="810" y="240" font-size="26" font-weight="700" fill="#111111">3. Sample the residual</text>
+<text x="810" y="296" font-size="20" font-weight="700" fill="#111111">r(x) = max(p(x) − q(x), 0) / R</text>
+<rect x="880" y="380" width="170" height="64" rx="12" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<text x="965" y="422" font-size="34" font-weight="700" fill="#177245" text-anchor="middle">+</text>
+<line x1="954" y1="647" x2="953" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="976" y1="647" x2="977" y2="662" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="953" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<ellipse cx="977" cy="664" rx="8" ry="4" fill="#2E2E2E"/>
+<path d="M 935 615 Q 920 594 926 578" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 995 615 Q 1010 594 1004 578" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="965" cy="620" rx="31" ry="34" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="965" cy="556" r="27" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="955" cy="554" r="6" fill="#2E2E2E"/>
+<circle cx="975" cy="554" r="6" fill="#2E2E2E"/>
+<ellipse cx="947" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="983" cy="564" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 955 565 Q 965 574 975 565" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="800" font-size="32" font-weight="700" fill="#111111">Rejection alone is not enough —</text>
+<text x="70" y="844" font-size="32" font-weight="700" fill="#111111">repair the rejected mass.</text>
+</g>
+</svg>

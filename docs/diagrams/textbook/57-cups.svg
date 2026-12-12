@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc"><title id="title">Two cups: accepted plus repair equals the target</title><desc id="desc">One cup per token: accepted mass poured in as solid fill, then the residual repair poured on top, until each cup reaches the dashed line labelled p(x).</desc><rect width="900" height="1120" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="72" font-size="30" font-weight="400" fill="#111111">Two tokens, two cups.</text><text x="70" y="134" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Accepted + repair</text><text x="70" y="186" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">= exactly the target.</text><rect x="165" y="510" width="150" height="190" fill="#DDF5F1"/><rect x="165" y="396" width="150" height="114.00000000000001" fill="#DCE9FF"/><path d="M 160 377 L 320 377 L 320 706 L 160 706 Z" fill="none" stroke="#111111" stroke-width="9"/><rect x="485" y="624" width="150" height="76" fill="#DDF5F1"/><path d="M 480 377 L 640 377 L 640 706 L 480 706 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M 120 396 L 670 396" fill="none" stroke="#111111" stroke-width="5" stroke-dasharray="14 10"/><path d="M 120 624 L 670 624" fill="none" stroke="#111111" stroke-width="5" stroke-dasharray="14 10"/><text x="685" y="404" font-size="24" font-weight="700" fill="#111111">p(0) = 0.8</text><text x="685" y="632" font-size="24" font-weight="700" fill="#111111">p(1) = 0.2</text><text x="240" y="615" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">0.5</text><text x="240" y="463" font-size="24" font-weight="700" fill="#6E8FB8" text-anchor="middle">0.3 repair</text><text x="560" y="672" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">0.2</text><text x="240" y="748" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">token 0</text><text x="560" y="748" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">token 1</text><rect x="70" y="790" width="30" height="26" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/><text x="112" y="813" font-size="24" font-weight="400" fill="#111111">accepted</text><rect x="280" y="790" width="30" height="26" fill="#DCE9FF" stroke="#6E8FB8" stroke-width="4"/><text x="322" y="813" font-size="24" font-weight="400" fill="#111111">repair (residual)</text><rect x="560" y="790" width="30" height="26" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="8 6"/><text x="602" y="813" font-size="24" font-weight="400" fill="#111111">target p(x)</text><path d="M 75.0 863.0 L 825.0 859.7 Q 845.0 860.0 845.0 880.0 L 847.0 1030.0 Q 845.0 1050.0 825.0 1050.0 L 75.0 1049.2 Q 55.0 1050.0 55.0 1030.0 L 56.7 880.0 Q 55.0 860.0 75.0 860.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="922" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Every rejected proposal</text><text x="80" y="972" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">is repaired, never dropped.</text><text x="70" y="1085" font-size="26" font-weight="400" fill="#111111">Final [0.8, 0.2] = p. Exactly, not approximately.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" role="img" aria-labelledby="title desc">
+<title id="title">Two cups: accepted plus repair equals the target</title>
+<desc id="desc">One cup per token: accepted mass poured in as solid fill, then the residual repair poured on top, until each cup reaches the dashed line labelled p(x).</desc>
+<rect width="1200" height="1020" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="44" font-weight="700" fill="#111111">Two tokens, two cups.</text>
+<text x="70" y="132" font-size="34" font-weight="700" fill="#111111">Accepted + repair = exactly the target.</text>
+<text x="330" y="250" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">p(0) = 0.8</text>
+<text x="870" y="250" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">p(1) = 0.2</text>
+<path d="M 240 430 L 420 430 L 410 580 L 250 580 Z" fill="#93C5FD" stroke="#111111" stroke-width="3"/>
+<path d="M 234 340 L 426 340 L 420 430 L 240 430 Z" fill="#F2EAFE" stroke="#111111" stroke-width="3"/>
+<path d="M 230 280 L 430 280 L 410 580 L 250 580 Z" fill="none" stroke="#111111" stroke-width="5"/>
+<line x1="218" y1="340" x2="442" y2="340" stroke="#B4233A" stroke-width="4" stroke-dasharray="7 8"/>
+<path d="M 786 520 L 954 520 L 950 580 L 790 580 Z" fill="#93C5FD" stroke="#111111" stroke-width="3"/>
+<path d="M 770 280 L 970 280 L 950 580 L 790 580 Z" fill="none" stroke="#111111" stroke-width="5"/>
+<line x1="758" y1="520" x2="982" y2="520" stroke="#B4233A" stroke-width="4" stroke-dasharray="7 8"/>
+<text x="330" y="505" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">0.5</text>
+<text x="330" y="388" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">0.3 repair</text>
+<text x="870" y="552" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">0.2</text>
+<text x="330" y="632" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">token 0</text>
+<text x="870" y="632" font-size="28" font-weight="700" fill="#111111" text-anchor="middle">token 1</text>
+<line x1="126" y1="574" x2="125" y2="591" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="154" y1="574" x2="155" y2="591" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="125" cy="594" rx="10" ry="5" fill="#2E2E2E"/>
+<ellipse cx="155" cy="594" rx="10" ry="5" fill="#2E2E2E"/>
+<path d="M 103 534 Q 87 551 94 569" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 177 534 Q 198 505 190 484" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="140" cy="540" rx="38" ry="42" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="140" cy="462" r="34" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="128" cy="458" r="6" fill="#2E2E2E"/>
+<circle cx="152" cy="458" r="6" fill="#2E2E2E"/>
+<ellipse cx="118" cy="471" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="162" cy="471" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 128 473 Q 140 484 152 473" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<line x1="1046" y1="574" x2="1045" y2="591" stroke="#2E2E2E" stroke-width="11"/>
+<line x1="1074" y1="574" x2="1075" y2="591" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1045" cy="594" rx="10" ry="5" fill="#2E2E2E"/>
+<ellipse cx="1075" cy="594" rx="10" ry="5" fill="#2E2E2E"/>
+<path d="M 1023 534 Q 1007 551 1014 569" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1097 534 Q 1118 505 1110 484" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1060" cy="540" rx="38" ry="42" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1060" cy="462" r="34" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1048" cy="458" r="6" fill="#2E2E2E"/>
+<circle cx="1072" cy="458" r="6" fill="#2E2E2E"/>
+<ellipse cx="1038" cy="471" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="1082" cy="471" rx="7" ry="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1048 473 Q 1060 484 1072 473" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<rect x="70" y="678" width="44" height="30" rx="6" fill="#93C5FD" stroke="#111111" stroke-width="4"/>
+<text x="130" y="702" font-size="24" font-weight="700" fill="#111111">accepted</text>
+<rect x="330" y="678" width="44" height="30" rx="6" fill="#F2EAFE" stroke="#111111" stroke-width="4"/>
+<text x="390" y="702" font-size="24" font-weight="700" fill="#111111">repair (residual)</text>
+<line x1="660" y1="693" x2="730" y2="693" stroke="#B4233A" stroke-width="4" stroke-dasharray="7 8"/>
+<text x="750" y="702" font-size="24" font-weight="700" fill="#111111">target p(x)</text>
+<text x="70" y="790" font-size="32" font-weight="700" fill="#111111">Every rejected proposal</text>
+<text x="70" y="838" font-size="32" font-weight="700" fill="#111111">is repaired, never dropped.</text>
+<text x="70" y="930" font-size="32" font-weight="700" fill="#111111">Final [0.8, 0.2] = p. Exactly, not approximately.</text>
+</g>
+</svg>
