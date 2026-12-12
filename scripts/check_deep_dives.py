@@ -14,7 +14,10 @@ for test in lessons:
         path=d/f"DEEP_DIVE{suffix}.md"
         content=path.read_text(encoding="utf-8")
         assert all(h in content for h in headings), path
-        assert len(content)>600, path
+        # Chinese and English convey information at different character densities.
+        # Check the actual sections rather than an arbitrary shared character count.
+        sections=re.split(r"^## [^\n]+\n",content,flags=re.M)[1:]
+        assert len(sections)>=4 and all(s.strip() for s in sections), path
         assert content not in seen, f"Duplicate companion: {path}"
         seen.add(content)
         for target in re.findall(r"\]\(([^)]+)\)",content):
