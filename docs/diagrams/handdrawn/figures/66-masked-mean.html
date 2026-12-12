@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>66-masked-mean — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 66-masked-mean: kept rows drop coins into the MEAN jar;
+// the masked row is crossed out and its coins fall on the floor.
+// Rows: pos 0 (The cat sat), pos 1 (runs fast !), pos 2 (PAD PAD PAD).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('66-masked-mean:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 78, '三行，一个均值。', 30));
+    b.push(D.T(70, 140, '只有保留的行才付账。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three rows, one mean.', 30));
+    b.push(D.T(70, 140, 'Only kept rows pay.', 44, { weight: 700, fatten: true }));
+  }
+  const rows = [
+    { cy: 320, tokens: ['The', 'cat', 'sat'], keep: true, tag: zh ? '保留' : 'KEEP', pos: 'pos 0' },
+    { cy: 480, tokens: ['runs', 'fast', '!'], keep: true, tag: zh ? '保留' : 'KEEP', pos: 'pos 1' },
+    { cy: 640, tokens: ['PAD', 'PAD', 'PAD'], keep: false, tag: zh ? '掩掉' : 'MASKED', pos: 'pos 2' },
+  ];
+  const xs = [150, 265, 380];
+  function coin(cx, cy, r) {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFF0D6" stroke="${D.BUDGET}" stroke-width="6"/>`);
+    b.push(D.T(cx, cy + 9, '$', 26, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  }
+  for (const row of rows) {
+    b.push(D.T(70, row.cy - 6, row.pos, 26, { fill: D.MUTED }));
+    b.push(D.T(70, row.cy + 28, row.tag, 24, { weight: 700, fill: row.keep ? D.BUDGET : D.INK }));
+    for (let i = 0; i < 3; i++) {
+      const x = xs[i], y = row.cy - 38;
+      b.push(D.path(D.wrect(R, x, y, 95, 76, 10, 2.0),
+        row.keep
+          ? { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }
+          : { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+      b.push(D.T(x + 47, y + 49, row.tokens[i], 27, { weight: 700, anchor: 'middle' }));
+    }
+    if (!row.keep) {
+      // Big X across the whole row (starting right of the row tag).
+      b.push(D.path(D.wline(R, 162, row.cy - 48, 488, row.cy + 48, 2.0), { stroke: D.INK, sw: 10 }));
+      b.push(D.path(D.wline(R, 488, row.cy - 48, 162, row.cy + 48, 2.0), { stroke: D.INK, sw: 10 }));
+    }
+  }
+  // Coins from the kept rows arc into the jar.
+  coin(520, 330, 20); coin(560, 368, 20);
+  coin(520, 490, 20); coin(560, 528, 20);
+  b.push(D.arrow(R, 548, 332, 592, 336, { color: D.BUDGET, sw: 6, head: 18 }));
+  b.push(D.arrow(R, 548, 492, 592, 502, { color: D.BUDGET, sw: 6, head: 18 }));
+  // Coins from the masked row fall on the floor.
+  coin(520, 700, 20); coin(565, 722, 20);
+  b.push(D.path(D.wline(R, 490, 752, 640, 752, 2.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.T(565, 792, zh ? '掉在地上' : 'on the floor', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // MEAN jar, right side.
+  b.push(D.path(D.wrect(R, 600, 280, 230, 280, 16, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 600, 300, 830, 300, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(715, 420, 'MEAN', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  coin(670, 520, 18); coin(720, 525, 18); coin(765, 518, 18);
+  if (zh) {
+    b.push(D.T(70, 880, '被掩的位置什么都不付。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Masked positions pay nothing.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '只有保留的行才付账' : 'Only kept rows pay';
+  const desc = zh
+    ? '三行 Token 方块：前两行发出琥珀色光，把硬币投进写着 MEAN 的罐子；第三行被画了大 X，硬币掉在地上。'
+    : 'Three rows of token boxes: the first two glow amber and drop coins into a jar labeled MEAN, while the third row is crossed out and its coins fall on the floor.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

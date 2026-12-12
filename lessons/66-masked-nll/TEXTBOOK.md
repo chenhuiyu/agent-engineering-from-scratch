@@ -48,7 +48,8 @@ Let us compute the loss by hand for one small batch. Take three positions with a
 
 Wait — position 0 has three logits, so its vocabulary size is $3$, while position 1 has two. In a real batch every row has the same vocabulary size; this table is deliberately ragged so that each row can be checked on its own. Read each row as its own tiny example, and the batch as three separate computations that happen to sit side by side.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one amber accent and big bold labels. Draw three rows of token boxes; the first two rows glow amber and drop coins into a jar labeled MEAN, while the third row is crossed out with a big X and its coins fall on the floor. A small caption reads: masked positions pay nothing.]
+![Three rows of token boxes; the first two glow amber and drop coins into a jar labeled MEAN, the third is crossed out and its coins fall on the floor](../../docs/diagrams/textbook/66-masked-mean.svg)
+**Figure 66.1.** Only the two kept positions pay into the mean; the masked position contributes no loss, no gradient, and no place in the denominator.
 
 **Position 0.** The logits are $[2, 1, 0]$ and the target is $0$. The softmax probabilities are proportional to $\exp(2)$, $\exp(1)$, and $\exp(0)$, which are about $7.389$, $2.718$, and $1$. Their sum is about $11.107$, so the probabilities are about $0.665$, $0.245$, and $0.090$. The target probability is $p_0 \approx 0.665$, and the loss is $-\log(0.665) \approx 0.4076$. Work it as a logsumexp instead: $\log(\exp(2) + \exp(1) + \exp(0)) \approx 2.4076$, minus the target logit $2$, gives $0.4076$. Both routes agree, as they must.
 
@@ -156,7 +157,8 @@ $$\frac{\partial \text{NLL}}{\partial z_j} = p_j - 1[j = y]$$
 
 Here $p_j$ is the softmax probability of item $j$, $y$ is the target token, and $1[j = y]$ is the indicator that equals $1$ when $j$ is the target and $0$ otherwise. The gradient is the difference between what the model predicted and what it should have predicted. If the model assigns probability $1$ to the target, the gradient is $0$ everywhere: nothing to learn. If it assigns probability $0.665$ to the target, the gradient at the target is $0.665 - 1 = -0.335$, pushing that logit up, and the gradient at every other item is its probability, pushing those logits down.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one amber accent and big bold labels. Draw a row of three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; the first bucket has an amber arrow pushing it up and the other two have small arrows pushing them down, with the target star on the first bucket.]
+![Three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; an amber arrow pushes the first up, small arrows push the others down, with a target star on the first](../../docs/diagrams/textbook/66-gradient-buckets.svg)
+**Figure 66.2.** The gradient is p minus one-hot: the target logit (p = 0.67) is pushed up by 0.335, the others are pushed down by their probabilities.
 
 Check it by hand on the row from Section 3. Logits $[2, 1, 0]$, target $0$: the softmax is about $[0.665, 0.245, 0.090]$, so the analytic gradient is $[-0.335, 0.245, 0.090]$. A central finite-difference check with step $h = 10^{-6}$ gives $[-0.33476, 0.24473, 0.09003]$, matching the analytic values to about $10^{-7}$. The gradient is real, it is checkable, and it is the reason the loss works: every training step moves probability from the wrong items toward the target, in proportion to how wrong the model currently is.
 
@@ -197,7 +199,8 @@ The max-shift identity turns the bound into an algorithm. For any shift $m$, $\t
 
 What the identity does not do is equally important. It does not change the value: the stable computation and the naive computation are mathematically identical, and they agree to floating-point precision on any input where the naive one does not overflow. It does not fix underflow either, in the sense that very negative shifted logits exponentiate to $0$ — but that is harmless, because a term of $\exp(-1000)$ contributes nothing to the sum anyway. And it does not make the loss meaningful when the logits are garbage: a `NaN` logit still poisons the sum, which is why the validation in Section 4 rejects non-finite logits before the arithmetic.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one amber accent and big bold labels. Draw a tall bar for the biggest logit with a dashed line at its top labeled max; a cloud of tiny exponentials sits below the line, and a bracket shows the logsumexp squeezed between max and max plus log V.]
+![A tall bar for the biggest logit with a dashed line at its top labeled max; a cloud of tiny exponentials below, and a bracket showing the logsumexp squeezed between max and max plus log V](../../docs/diagrams/textbook/66-logsumexp-bound.svg)
+**Figure 66.3.** The logsumexp sits between max and max + log V; shifting by the max keeps every exponential at most 1, so nothing overflows.
 
 The second piece of mathematics in this chapter is the cross-entropy identity, which connects this chapter to the next one. The expected NLL under a true distribution $p$ is the cross-entropy $H(p, q) = -\sum_j p_j \log q_j$, where $p_j$ is the true probability of item $j$ and $q_j$ is the model's probability. When the true distribution is a single correct token — $p_y = 1$ and $p_j = 0$ elsewhere — the cross-entropy collapses to $-\log q_y$, which is exactly the NLL of this chapter. The NLL is cross-entropy with a one-hot truth. Lesson 67 develops the cross-entropy, the entropy, and the KL divergence in full, and it proves the identity $H(p, q) = H(p) + D_{\text{KL}}(p \| q)$, where $H(p)$ is the entropy of the true distribution and $D_{\text{KL}}(p \| q)$ is the KL divergence from $q$ to $p$. The NLL you compute here is the first term of that decomposition in disguise.
 

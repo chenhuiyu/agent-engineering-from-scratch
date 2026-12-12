@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>66-logsumexp-bound — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 66-logsumexp-bound: max <= LSE(z) <= max + log V.
+// Tall bar = the biggest logit; dashed line at its top = max;
+// cloud of tiny exponentials below; bracket shows where LSE is squeezed.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('66-logsumexp-bound:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 880;
+  if (zh) {
+    b.push(D.T(70, 78, '一个函数，全部数值麻烦。', 30));
+    b.push(D.T(70, 140, 'logsumexp 被夹住了。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One function, all the numerical trouble.', 30));
+    b.push(D.T(70, 140, 'The logsumexp is squeezed.', 44, { weight: 700, fatten: true }));
+  }
+  // Tall bar for the biggest logit.
+  b.push(D.path(D.wrect(R, 180, 300, 120, 400, 12, 2.0), { fill: '#FFF0D6', stroke: D.INK, sw: 9 }));
+  b.push(D.T(240, 520, 'm', 52, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(240, 745, zh ? '最大的 logit' : 'biggest logit', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.T(150, 500, 'm = max z', 27, { anchor: 'end' }));
+  // Dashed line at the top of the bar, labelled max.
+  let dash = '';
+  for (let x = 300; x < 680; x += 28) {
+    dash += D.path(D.wline(R, x, 300, Math.min(x + 18, 680), 300, 1.0), { stroke: D.INK, sw: 5 });
+  }
+  b.push(dash);
+  b.push(D.T(620, 272, 'max', 30, { weight: 700, anchor: 'middle' }));
+  // Cloud of tiny exponentials below the line.
+  const cloud = [
+    [360, 360, 9], [420, 340, 7], [480, 380, 10], [540, 350, 6], [600, 390, 9],
+    [380, 430, 6], [450, 460, 11], [520, 440, 7], [590, 470, 8], [650, 430, 6],
+    [400, 520, 8], [480, 540, 6], [560, 520, 10], [630, 550, 7], [360, 580, 6],
+  ];
+  for (const [cx, cy, r] of cloud) {
+    b.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  b.push(D.T(360, 330, 'exp(z)', 20, { fill: D.MUTED }));
+  b.push(D.T(560, 500, 'exp(z)', 20, { fill: D.MUTED }));
+  // Bracket on the right: LSE squeezed between max and max + log V.
+  b.push(D.path(D.wline(R, 700, 300, 700, 390, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, 682, 300, 718, 300, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, 682, 390, 718, 390, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(732, 352, 'LSE', 30, { weight: 700, fill: D.BUDGET }));
+  b.push(D.T(732, 398, 'max + log V', 26, { weight: 700 }));
+  b.push(D.T(732, 432, zh ? '夹在这里' : 'squeezed here', 24, { fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 828, '按最大值平移：每个 exp 都 ≤ 1。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 828, 'Shift by the max: every exp ≤ 1.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'logsumexp 被夹住了' : 'The logsumexp is squeezed';
+  const desc = zh
+    ? '一根高柱子代表最大的 logit，顶部有一条虚线标着 max；一团小指数云坐在虚线下方，一个括号标出 logsumexp 被夹在 max 和 max 加 log V 之间。'
+    : 'A tall bar for the biggest logit with a dashed line at its top labeled max; a cloud of tiny exponentials sits below the line, and a bracket shows the logsumexp squeezed between max and max plus log V.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

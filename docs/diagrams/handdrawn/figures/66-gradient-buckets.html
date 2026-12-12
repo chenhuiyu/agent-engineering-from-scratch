@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>66-gradient-buckets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 66-gradient-buckets: gradient = softmax minus one-hot.
+// The target bucket (p = 0.67) is pushed up; the others are pushed down.
+// Gradients from the prose: -0.335, +0.245, +0.090.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('66-gradient-buckets:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '梯度就是预测减去真相。', 30));
+    b.push(D.T(70, 140, '目标往上推，其余往下压。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'The gradient is prediction minus truth.', 30));
+    b.push(D.T(70, 140, 'Push the target up, the rest down.', 44, { weight: 700, fatten: true }));
+  }
+  // Five-point star, centred (cx, cy), radius r, BUDGET fill.
+  function star(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 === 0 ? r : r * 0.45;
+      pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+    }
+    return '<path d="M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z" fill="' + D.BUDGET + '"/>';
+  }
+  // Trapezoid bucket, top width 170, bottom width 120, y 380..580.
+  function bucket(cx, fill) {
+    const d = `M ${cx - 85} 380 L ${cx + 85} 380 L ${cx + 60} 580 L ${cx - 60} 580 Z`;
+    return D.path(d, { fill: fill || '#FFFFFF', stroke: D.INK, sw: 9 });
+  }
+  // Target star + label above the first bucket.
+  b.push(star(200, 295, 34));
+  b.push(D.T(200, 362, zh ? '目标' : 'target', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Down arrows above buckets 2 and 3.
+  b.push(D.arrow(R, 450, 290, 450, 362, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 700, 290, 700, 362, { color: D.INK, sw: 7, head: 22 }));
+  // Buckets with softmax probabilities inside.
+  b.push(bucket(200, '#FFF0D6'));
+  b.push(bucket(450));
+  b.push(bucket(700));
+  b.push(D.T(200, 505, '0.67', 44, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(450, 505, '0.24', 44, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(700, 505, '0.09', 44, { weight: 700, anchor: 'middle' }));
+  // Amber arrow pushing the target bucket up from below.
+  b.push(D.arrow(R, 200, 715, 200, 612, { color: D.BUDGET, sw: 11 }));
+  // Gradient values under each bucket.
+  b.push(D.T(200, 775, '-0.335', 26, { anchor: 'middle', fill: D.BUDGET, weight: 700 }));
+  b.push(D.T(450, 775, '+0.245', 26, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(700, 775, '+0.090', 26, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 858, '目标上升，其余下降。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 858, 'The target rises; the rest fall.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '目标往上推，其余往下压' : 'Push the target up, the rest down';
+  const desc = zh
+    ? '一排三个水桶，标着 Softmax 概率 0.67、0.24、0.09；第一个水桶有一支琥珀色箭头往上推，另外两个有小箭头往下推，目标星星落在第一个水桶上。'
+    : 'A row of three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; the first bucket has an amber arrow pushing it up and the other two have small arrows pushing them down, with the target star on the first bucket.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

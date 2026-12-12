@@ -274,5 +274,10 @@
     "62-counting-pairs",
     "62-two-hats",
     "62-average-buckets"
+  ],
+  "66-masked-nll": [
+    "66-masked-mean",
+    "66-gradient-buckets",
+    "66-logsumexp-bound"
   ]
 }
