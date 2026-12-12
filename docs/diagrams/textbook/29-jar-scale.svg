@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-labelledby="title desc"><title id="title">2^128 versus 2^32</title><desc id="desc">In the huge 2^128 jar, one amber grain takes ten billion trillion years to find blindfolded; in the tiny 2^32 thimble, the same grain takes about four seconds.</desc><rect width="900" height="1000" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Guessing is a matter of scale.</text><path d="M70.0 118.0 L200.8 118.4 L331.7 117.2 L462.5 116.5 L593.3 119.2 L724.2 119.0 L855.0 118.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M90.0 230.0 L90.5 293.3 L88.1 356.7 L92.4 420.0 L89.2 483.3 L88.2 546.7 L90.0 610.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M90.0 610.0 L153.3 610.1 L216.7 612.5 L280.0 609.3 L343.3 610.6 L406.7 611.0 L470.0 610.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M470.0 610.0 L469.6 546.7 L469.3 483.3 L470.8 420.0 L469.7 356.7 L472.0 293.3 L470.0 230.0" fill="none" stroke="#111111" stroke-width="9"/><text x="280" y="690" font-size="44" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">2^128</text><circle cx="430.9" cy="545.8" r="5" fill="#536579"/><circle cx="419.8" cy="578.9" r="5" fill="#536579"/><circle cx="331.5" cy="488.9" r="5" fill="#536579"/><circle cx="281.8" cy="431.6" r="5" fill="#536579"/><circle cx="349.1" cy="470.4" r="5" fill="#536579"/><circle cx="244.0" cy="509.5" r="5" fill="#536579"/><circle cx="231.8" cy="379.5" r="5" fill="#536579"/><circle cx="311.0" cy="563.8" r="5" fill="#536579"/><circle cx="404.4" cy="403.0" r="5" fill="#536579"/><circle cx="220.0" cy="469.5" r="5" fill="#536579"/><circle cx="137.1" cy="553.7" r="5" fill="#536579"/><circle cx="278.4" cy="349.4" r="5" fill="#536579"/><circle cx="267.2" cy="398.9" r="5" fill="#536579"/><circle cx="198.4" cy="514.8" r="5" fill="#536579"/><circle cx="231.6" cy="427.7" r="5" fill="#536579"/><circle cx="366.5" cy="397.8" r="5" fill="#536579"/><circle cx="391.6" cy="407.3" r="5" fill="#536579"/><circle cx="358.2" cy="306.3" r="5" fill="#536579"/><circle cx="247.1" cy="295.0" r="5" fill="#536579"/><circle cx="157.0" cy="426.6" r="5" fill="#536579"/><circle cx="122.7" cy="406.8" r="5" fill="#536579"/><circle cx="394.1" cy="415.7" r="5" fill="#536579"/><circle cx="170.1" cy="503.3" r="5" fill="#536579"/><circle cx="253.5" cy="342.7" r="5" fill="#536579"/><circle cx="367.8" cy="528.6" r="5" fill="#536579"/><circle cx="139.7" cy="423.3" r="5" fill="#536579"/><circle cx="366.8" cy="394.9" r="5" fill="#536579"/><circle cx="338.1" cy="435.2" r="5" fill="#536579"/><circle cx="167.2" cy="418.7" r="5" fill="#536579"/><circle cx="297.9" cy="278.2" r="5" fill="#536579"/><circle cx="235.3" cy="547.1" r="5" fill="#536579"/><circle cx="430.0" cy="378.2" r="5" fill="#536579"/><circle cx="408.0" cy="277.7" r="5" fill="#536579"/><circle cx="200.9" cy="471.1" r="5" fill="#536579"/><circle cx="177.7" cy="515.6" r="5" fill="#536579"/><circle cx="306.1" cy="568.1" r="5" fill="#536579"/><circle cx="214.0" cy="295.9" r="5" fill="#536579"/><circle cx="308.7" cy="329.7" r="5" fill="#536579"/><circle cx="426.7" cy="579.3" r="5" fill="#536579"/><circle cx="115.2" cy="562.0" r="5" fill="#536579"/><circle cx="358.3" cy="548.1" r="5" fill="#536579"/><circle cx="210.4" cy="272.2" r="5" fill="#536579"/><circle cx="285.3" cy="474.4" r="5" fill="#536579"/><circle cx="379.4" cy="434.4" r="5" fill="#536579"/><circle cx="421.6" cy="540.4" r="5" fill="#536579"/><circle cx="131.8" cy="420.4" r="5" fill="#536579"/><circle cx="334.5" cy="509.6" r="5" fill="#536579"/><circle cx="394.4" cy="408.6" r="5" fill="#536579"/><circle cx="418.4" cy="572.4" r="5" fill="#536579"/><circle cx="330.2" cy="312.3" r="5" fill="#536579"/><circle cx="337.9" cy="389.6" r="5" fill="#536579"/><circle cx="353.4" cy="387.5" r="5" fill="#536579"/><circle cx="190.7" cy="427.5" r="5" fill="#536579"/><circle cx="282.6" cy="293.4" r="5" fill="#536579"/><circle cx="178.4" cy="316.2" r="5" fill="#536579"/><circle cx="223.4" cy="498.9" r="5" fill="#536579"/><circle cx="284.3" cy="409.2" r="5" fill="#536579"/><circle cx="214.7" cy="482.9" r="5" fill="#536579"/><circle cx="278.4" cy="365.2" r="5" fill="#536579"/><circle cx="336.5" cy="408.7" r="5" fill="#536579"/><circle cx="361.1" cy="284.4" r="5" fill="#536579"/><circle cx="173.4" cy="538.8" r="5" fill="#536579"/><circle cx="279.2" cy="425.9" r="5" fill="#536579"/><circle cx="163.7" cy="416.2" r="5" fill="#536579"/><circle cx="430.4" cy="422.9" r="5" fill="#536579"/><circle cx="412.8" cy="457.4" r="5" fill="#536579"/><circle cx="416.0" cy="382.4" r="5" fill="#536579"/><circle cx="268.6" cy="493.4" r="5" fill="#536579"/><circle cx="275.5" cy="320.1" r="5" fill="#536579"/><circle cx="214.3" cy="326.9" r="5" fill="#536579"/><circle cx="122.3" cy="346.6" r="5" fill="#536579"/><circle cx="254.9" cy="412.7" r="5" fill="#536579"/><circle cx="133.1" cy="509.8" r="5" fill="#536579"/><circle cx="392.7" cy="365.2" r="5" fill="#536579"/><circle cx="190.3" cy="288.5" r="5" fill="#536579"/><circle cx="248.9" cy="417.4" r="5" fill="#536579"/><circle cx="354.5" cy="554.0" r="5" fill="#536579"/><circle cx="149.2" cy="476.0" r="5" fill="#536579"/><circle cx="440.5" cy="302.6" r="5" fill="#536579"/><circle cx="261.3" cy="505.5" r="5" fill="#536579"/><circle cx="112.3" cy="406.7" r="5" fill="#536579"/><circle cx="313.7" cy="333.0" r="5" fill="#536579"/><circle cx="366.3" cy="400.9" r="5" fill="#536579"/><circle cx="431.6" cy="482.4" r="5" fill="#536579"/><circle cx="384.1" cy="511.2" r="5" fill="#536579"/><circle cx="242.3" cy="449.6" r="5" fill="#536579"/><circle cx="137.1" cy="459.9" r="5" fill="#536579"/><circle cx="155.0" cy="276.4" r="5" fill="#536579"/><circle cx="203.8" cy="440.6" r="5" fill="#536579"/><circle cx="358.1" cy="540.8" r="5" fill="#536579"/><circle cx="300" cy="470" r="13" fill="#9A5707"/><path d="M320.7 470.0 L316.5 479.5 L309.5 486.5 L300.0 489.8 L290.7 486.1 L283.6 479.5 L280.5 470.0 L281.6 459.4 L289.4 451.7 L300.0 450.9 L309.3 453.9 L317.5 459.9 Z" fill="none" stroke="#9A5707" stroke-width="5"/><path d="M312.6 168.0 L306.6 183.3 L296.0 195.8 L280.0 198.9 L264.0 195.8 L252.2 184.1 L250.3 168.0 L251.7 151.6 L263.1 138.8 L280.0 138.2 L295.1 141.9 L305.6 153.2 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M252.0 162.0 L261.3 161.7 L270.7 162.2 L280.0 161.7 L289.3 163.0 L298.7 163.4 L308.0 162.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M280.0 200.0 L278.2 220.0 L279.6 240.0 L281.3 260.0 L280.3 280.0 L278.5 300.0 L280.0 320.0" fill="none" stroke="#111111" stroke-width="9"/><circle cx="280" cy="332" r="13" fill="none" stroke="#111111" stroke-width="8"/><text x="280" y="800" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">blindfolded</text><text x="280" y="884" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">about ten billion</text><text x="280" y="920" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">trillion years to guess</text><path d="M 642.0 479.9 L 728.0 478.2 Q 750.0 480.0 750.0 502.0 L 751.6 618.0 Q 750.0 640.0 728.0 640.0 L 642.0 638.3 Q 620.0 640.0 620.0 618.0 L 621.5 502.0 Q 620.0 480.0 642.0 480.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="685" y="452" font-size="40" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">2^32</text><circle cx="704.9" cy="544.0" r="5" fill="#536579"/><circle cx="643.2" cy="582.9" r="5" fill="#536579"/><circle cx="732.3" cy="615.1" r="5" fill="#536579"/><circle cx="709.2" cy="585.0" r="5" fill="#536579"/><circle cx="712.9" cy="607.8" r="5" fill="#536579"/><circle cx="718.4" cy="604.9" r="5" fill="#536579"/><circle cx="662.5" cy="520.5" r="5" fill="#536579"/><circle cx="721.6" cy="619.0" r="5" fill="#536579"/><circle cx="658.7" cy="560.6" r="5" fill="#536579"/><circle cx="644.2" cy="597.2" r="5" fill="#536579"/><circle cx="689.8" cy="521.7" r="5" fill="#536579"/><circle cx="732.7" cy="539.3" r="5" fill="#536579"/><circle cx="659.6" cy="548.3" r="5" fill="#536579"/><circle cx="694.7" cy="553.0" r="5" fill="#536579"/><circle cx="685" cy="570" r="13" fill="#9A5707"/><path d="M704.6 570.0 L703.6 580.7 L695.3 587.9 L685.0 590.6 L675.5 586.4 L668.8 579.4 L664.5 570.0 L668.5 560.5 L675.2 553.0 L685.0 550.0 L695.0 552.6 L702.4 559.9 Z" fill="none" stroke="#9A5707" stroke-width="5"/><text x="685" y="700" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">about four seconds</text><text x="70" y="980" font-size="30" font-weight="400" fill="#536579">Random is safe. The length does the work.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">2¹²⁸ versus 2³²</title>
+<desc id="desc">In the huge 2¹²⁸ jar, one amber grain takes ten billion trillion years to find blindfolded; in the tiny 2³² thimble, the same grain takes about four seconds.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70.0" y="80.0" font-size="44.0" font-weight="700" fill="#111111">Guessing is a matter of scale.</text>
+<rect x="170.0" y="206.0" width="610.0" height="28.0" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<rect x="150.0" y="230.0" width="650.0" height="380.0" rx="28" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<path d="M 465.6 232.6 L 464.6 243.6" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 484.4 232.6 L 485.4 243.6" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="464.6" cy="244.7" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<ellipse cx="485.4" cy="244.7" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<path d="M 452.4 202.8 Q 440.4 186.3 444.8 172.1" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<path d="M 497.6 202.8 Q 509.6 186.3 505.2 172.1" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<ellipse cx="475.0" cy="207.2" rx="26.4" ry="28.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="475.0" cy="155.0" r="23.1" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<rect x="458.5" y="148.4" width="33.0" height="11.0" rx="4.4" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="3"/>
+<path d="M 466.8 162.2 Q 475.0 169.8 483.2 162.2" fill="none" stroke="#2E2E2E" stroke-width="2.5"/>
+<circle cx="460.1" cy="161.1" r="3.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="489.9" cy="161.1" r="3.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="371.1" cy="308.3" r="5.0" fill="#536579"/>
+<circle cx="564.1" cy="283.2" r="5.0" fill="#536579"/>
+<circle cx="496.2" cy="377.0" r="5.0" fill="#536579"/>
+<circle cx="214.2" cy="422.4" r="5.0" fill="#536579"/>
+<circle cx="202.1" cy="398.8" r="5.0" fill="#536579"/>
+<circle cx="221.2" cy="289.0" r="5.0" fill="#536579"/>
+<circle cx="430.5" cy="524.6" r="5.0" fill="#536579"/>
+<circle cx="253.0" cy="331.4" r="5.0" fill="#536579"/>
+<circle cx="550.2" cy="563.3" r="5.0" fill="#536579"/>
+<circle cx="520.5" cy="386.9" r="5.0" fill="#536579"/>
+<circle cx="756.0" cy="274.9" r="5.0" fill="#536579"/>
+<circle cx="686.5" cy="352.7" r="5.0" fill="#536579"/>
+<circle cx="265.1" cy="297.7" r="5.0" fill="#536579"/>
+<circle cx="362.0" cy="521.2" r="5.0" fill="#536579"/>
+<circle cx="286.6" cy="446.1" r="5.0" fill="#536579"/>
+<circle cx="557.0" cy="379.2" r="5.0" fill="#536579"/>
+<circle cx="503.2" cy="280.1" r="5.0" fill="#536579"/>
+<circle cx="215.2" cy="325.9" r="5.0" fill="#536579"/>
+<circle cx="581.4" cy="396.8" r="5.0" fill="#536579"/>
+<circle cx="365.3" cy="447.4" r="5.0" fill="#536579"/>
+<circle cx="447.4" cy="355.9" r="5.0" fill="#536579"/>
+<circle cx="648.7" cy="483.7" r="5.0" fill="#536579"/>
+<circle cx="324.0" cy="443.8" r="5.0" fill="#536579"/>
+<circle cx="489.9" cy="540.0" r="5.0" fill="#536579"/>
+<circle cx="610.4" cy="352.1" r="5.0" fill="#536579"/>
+<circle cx="758.3" cy="297.8" r="5.0" fill="#536579"/>
+<circle cx="426.7" cy="502.3" r="5.0" fill="#536579"/>
+<circle cx="269.7" cy="416.5" r="5.0" fill="#536579"/>
+<circle cx="475.0" cy="470.0" r="13.0" fill="#9A5707"/>
+<circle cx="475.0" cy="470.0" r="22.0" fill="none" stroke="#9A5707" stroke-width="5"/>
+<text x="475.0" y="690.0" font-size="44.0" font-weight="700" fill="#111111" text-anchor="middle">2¹²⁸</text>
+<text x="475.0" y="800.0" font-size="26.0" font-weight="700" fill="#111111" text-anchor="middle">blindfolded</text>
+<text x="475.0" y="884.0" font-size="27.0" font-weight="700" fill="#111111" text-anchor="middle">about ten billion</text>
+<text x="475.0" y="920.0" font-size="27.0" font-weight="700" fill="#111111" text-anchor="middle">trillion years to guess</text>
+<rect x="850.0" y="480.0" width="160.0" height="160.0" rx="16" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<circle cx="976.7" cy="556.2" r="5.0" fill="#536579"/>
+<circle cx="885.4" cy="538.4" r="5.0" fill="#536579"/>
+<circle cx="885.0" cy="594.1" r="5.0" fill="#536579"/>
+<circle cx="951.3" cy="509.6" r="5.0" fill="#536579"/>
+<circle cx="983.0" cy="611.1" r="5.0" fill="#536579"/>
+<circle cx="892.3" cy="506.7" r="5.0" fill="#536579"/>
+<circle cx="933.1" cy="511.6" r="5.0" fill="#536579"/>
+<circle cx="878.3" cy="556.0" r="5.0" fill="#536579"/>
+<circle cx="984.7" cy="614.5" r="5.0" fill="#536579"/>
+<circle cx="906.8" cy="512.7" r="5.0" fill="#536579"/>
+<circle cx="930.0" cy="570.0" r="13.0" fill="#9A5707"/>
+<circle cx="930.0" cy="570.0" r="22.0" fill="none" stroke="#9A5707" stroke-width="5"/>
+<text x="930.0" y="452.0" font-size="40.0" font-weight="700" fill="#111111" text-anchor="middle">2³²</text>
+<text x="930.0" y="700.0" font-size="30.0" font-weight="700" fill="#111111" text-anchor="middle">about four seconds</text>
+<text x="70.0" y="980.0" font-size="30.0" font-weight="400" fill="#536579">Random is safe. The length does the work.</text>
+</g>
+</svg>

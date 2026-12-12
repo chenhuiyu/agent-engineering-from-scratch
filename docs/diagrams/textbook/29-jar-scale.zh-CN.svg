@@ -1,1 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-labelledby="title desc"><title id="title">2 的 128 次方与 2 的 32 次方</title><desc id="desc">大罐子 2^128 里一颗琥珀色颗粒，蒙眼摸中要一百万亿亿年；小顶针 2^32 里同样一颗，约四秒。</desc><rect width="900" height="1000" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">猜测难度，全看数量级。</text><path d="M70.0 118.0 L200.8 117.5 L331.7 117.2 L462.5 117.1 L593.3 118.9 L724.2 118.7 L855.0 118.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M90.0 230.0 L88.4 293.3 L90.4 356.7 L89.8 420.0 L90.8 483.3 L92.0 546.7 L90.0 610.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M90.0 610.0 L153.3 607.7 L216.7 608.5 L280.0 607.8 L343.3 607.7 L406.7 612.4 L470.0 610.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M470.0 610.0 L468.2 546.7 L472.1 483.3 L470.2 420.0 L472.3 356.7 L469.4 293.3 L470.0 230.0" fill="none" stroke="#111111" stroke-width="9"/><text x="280" y="690" font-size="44" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">2^128</text><circle cx="377.4" cy="578.6" r="5" fill="#536579"/><circle cx="207.5" cy="265.0" r="5" fill="#536579"/><circle cx="124.7" cy="369.1" r="5" fill="#536579"/><circle cx="291.7" cy="342.8" r="5" fill="#536579"/><circle cx="272.9" cy="361.5" r="5" fill="#536579"/><circle cx="406.9" cy="342.1" r="5" fill="#536579"/><circle cx="393.0" cy="417.4" r="5" fill="#536579"/><circle cx="199.2" cy="282.8" r="5" fill="#536579"/><circle cx="219.8" cy="539.4" r="5" fill="#536579"/><circle cx="416.9" cy="515.7" r="5" fill="#536579"/><circle cx="201.0" cy="439.8" r="5" fill="#536579"/><circle cx="370.5" cy="463.6" r="5" fill="#536579"/><circle cx="276.3" cy="306.7" r="5" fill="#536579"/><circle cx="331.6" cy="419.7" r="5" fill="#536579"/><circle cx="196.0" cy="492.2" r="5" fill="#536579"/><circle cx="417.1" cy="481.9" r="5" fill="#536579"/><circle cx="420.2" cy="395.2" r="5" fill="#536579"/><circle cx="234.4" cy="413.4" r="5" fill="#536579"/><circle cx="371.4" cy="513.9" r="5" fill="#536579"/><circle cx="202.4" cy="344.1" r="5" fill="#536579"/><circle cx="272.4" cy="431.7" r="5" fill="#536579"/><circle cx="151.4" cy="429.1" r="5" fill="#536579"/><circle cx="424.2" cy="491.2" r="5" fill="#536579"/><circle cx="355.4" cy="434.5" r="5" fill="#536579"/><circle cx="421.8" cy="268.5" r="5" fill="#536579"/><circle cx="273.9" cy="396.8" r="5" fill="#536579"/><circle cx="283.6" cy="356.6" r="5" fill="#536579"/><circle cx="346.4" cy="572.3" r="5" fill="#536579"/><circle cx="400.1" cy="560.9" r="5" fill="#536579"/><circle cx="222.2" cy="369.3" r="5" fill="#536579"/><circle cx="347.3" cy="396.3" r="5" fill="#536579"/><circle cx="296.0" cy="358.8" r="5" fill="#536579"/><circle cx="171.8" cy="494.4" r="5" fill="#536579"/><circle cx="354.9" cy="283.2" r="5" fill="#536579"/><circle cx="226.8" cy="277.8" r="5" fill="#536579"/><circle cx="189.5" cy="389.9" r="5" fill="#536579"/><circle cx="423.5" cy="415.4" r="5" fill="#536579"/><circle cx="344.6" cy="405.0" r="5" fill="#536579"/><circle cx="178.1" cy="386.5" r="5" fill="#536579"/><circle cx="361.5" cy="504.4" r="5" fill="#536579"/><circle cx="375.0" cy="564.4" r="5" fill="#536579"/><circle cx="271.2" cy="427.1" r="5" fill="#536579"/><circle cx="205.3" cy="538.7" r="5" fill="#536579"/><circle cx="396.7" cy="283.7" r="5" fill="#536579"/><circle cx="383.0" cy="373.7" r="5" fill="#536579"/><circle cx="282.6" cy="459.4" r="5" fill="#536579"/><circle cx="354.5" cy="504.5" r="5" fill="#536579"/><circle cx="350.5" cy="463.8" r="5" fill="#536579"/><circle cx="428.6" cy="432.5" r="5" fill="#536579"/><circle cx="157.6" cy="508.8" r="5" fill="#536579"/><circle cx="325.4" cy="292.4" r="5" fill="#536579"/><circle cx="244.1" cy="541.9" r="5" fill="#536579"/><circle cx="158.4" cy="273.8" r="5" fill="#536579"/><circle cx="363.3" cy="534.9" r="5" fill="#536579"/><circle cx="358.3" cy="497.3" r="5" fill="#536579"/><circle cx="259.9" cy="447.7" r="5" fill="#536579"/><circle cx="386.1" cy="412.1" r="5" fill="#536579"/><circle cx="174.9" cy="364.1" r="5" fill="#536579"/><circle cx="279.2" cy="376.0" r="5" fill="#536579"/><circle cx="248.9" cy="451.0" r="5" fill="#536579"/><circle cx="119.5" cy="496.6" r="5" fill="#536579"/><circle cx="240.0" cy="388.9" r="5" fill="#536579"/><circle cx="447.3" cy="547.2" r="5" fill="#536579"/><circle cx="146.8" cy="377.6" r="5" fill="#536579"/><circle cx="138.1" cy="456.6" r="5" fill="#536579"/><circle cx="392.8" cy="441.4" r="5" fill="#536579"/><circle cx="194.0" cy="477.4" r="5" fill="#536579"/><circle cx="113.6" cy="577.5" r="5" fill="#536579"/><circle cx="121.6" cy="352.1" r="5" fill="#536579"/><circle cx="151.8" cy="498.4" r="5" fill="#536579"/><circle cx="360.2" cy="387.6" r="5" fill="#536579"/><circle cx="294.5" cy="553.4" r="5" fill="#536579"/><circle cx="345.7" cy="528.3" r="5" fill="#536579"/><circle cx="273.1" cy="436.3" r="5" fill="#536579"/><circle cx="358.9" cy="280.2" r="5" fill="#536579"/><circle cx="283.4" cy="575.5" r="5" fill="#536579"/><circle cx="440.1" cy="445.0" r="5" fill="#536579"/><circle cx="293.1" cy="273.8" r="5" fill="#536579"/><circle cx="186.2" cy="547.9" r="5" fill="#536579"/><circle cx="303.9" cy="469.9" r="5" fill="#536579"/><circle cx="116.2" cy="456.7" r="5" fill="#536579"/><circle cx="329.9" cy="357.7" r="5" fill="#536579"/><circle cx="336.2" cy="445.9" r="5" fill="#536579"/><circle cx="169.5" cy="389.0" r="5" fill="#536579"/><circle cx="152.2" cy="326.8" r="5" fill="#536579"/><circle cx="163.9" cy="430.8" r="5" fill="#536579"/><circle cx="197.5" cy="310.5" r="5" fill="#536579"/><circle cx="445.3" cy="340.3" r="5" fill="#536579"/><circle cx="251.4" cy="521.5" r="5" fill="#536579"/><circle cx="142.6" cy="451.2" r="5" fill="#536579"/><circle cx="300" cy="470" r="13" fill="#9A5707"/><path d="M320.0 470.0 L316.2 479.4 L309.8 486.9 L300.0 489.1 L289.4 488.4 L283.0 479.8 L280.3 470.0 L281.5 459.3 L289.5 451.8 L300.0 450.3 L309.8 453.0 L317.7 459.8 Z" fill="none" stroke="#9A5707" stroke-width="5"/><path d="M310.2 168.0 L309.5 185.0 L296.4 196.4 L280.0 199.7 L263.0 197.5 L253.2 183.5 L249.6 168.0 L250.9 151.2 L264.7 141.6 L280.0 134.1 L296.9 138.8 L306.2 152.9 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M252.0 162.0 L261.3 163.1 L270.7 161.9 L280.0 162.1 L289.3 161.5 L298.7 163.1 L308.0 162.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M280.0 200.0 L280.7 220.0 L280.6 240.0 L279.4 260.0 L278.2 280.0 L280.5 300.0 L280.0 320.0" fill="none" stroke="#111111" stroke-width="9"/><circle cx="280" cy="332" r="13" fill="none" stroke="#111111" stroke-width="8"/><text x="280" y="800" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">蒙着眼睛摸</text><text x="280" y="884" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">一次猜测，值一百万亿亿年</text><path d="M 642.0 481.4 L 728.0 479.3 Q 750.0 480.0 750.0 502.0 L 748.7 618.0 Q 750.0 640.0 728.0 640.0 L 642.0 638.0 Q 620.0 640.0 620.0 618.0 L 618.8 502.0 Q 620.0 480.0 642.0 480.0 Z" fill="none" stroke="#111111" stroke-width="9"/><text x="685" y="452" font-size="40" font-weight="700" fill="#111111" text-anchor="middle" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">2^32</text><circle cx="659.0" cy="542.6" r="5" fill="#536579"/><circle cx="653.1" cy="596.9" r="5" fill="#536579"/><circle cx="665.1" cy="603.8" r="5" fill="#536579"/><circle cx="662.7" cy="606.7" r="5" fill="#536579"/><circle cx="643.7" cy="574.5" r="5" fill="#536579"/><circle cx="664.1" cy="581.9" r="5" fill="#536579"/><circle cx="656.8" cy="537.9" r="5" fill="#536579"/><circle cx="645.2" cy="536.9" r="5" fill="#536579"/><circle cx="699.7" cy="572.7" r="5" fill="#536579"/><circle cx="727.6" cy="544.2" r="5" fill="#536579"/><circle cx="646.7" cy="558.2" r="5" fill="#536579"/><circle cx="681.3" cy="560.4" r="5" fill="#536579"/><circle cx="651.7" cy="553.3" r="5" fill="#536579"/><circle cx="708.3" cy="562.6" r="5" fill="#536579"/><circle cx="685" cy="570" r="13" fill="#9A5707"/><path d="M706.3 570.0 L702.9 580.3 L695.2 587.6 L685.0 590.9 L674.8 587.6 L668.7 579.4 L665.5 570.0 L668.0 560.2 L675.5 553.6 L685.0 550.0 L695.2 552.3 L701.5 560.5 Z" fill="none" stroke="#9A5707" stroke-width="5"/><text x="685" y="700" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">大约四秒</text><text x="70" y="980" font-size="30" font-weight="400" fill="#536579">随机才安全；长度在干活。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">2 的 128 次方与 2 的 32 次方</title>
+<desc id="desc">大罐子 2¹²⁸ 里一颗琥珀色颗粒，蒙眼摸中要一百万亿亿年；小顶针 2³² 里同样一颗，约四秒。</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70.0" y="80.0" font-size="44.0" font-weight="700" fill="#111111">猜测难度，全看数量级。</text>
+<rect x="170.0" y="206.0" width="610.0" height="28.0" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<rect x="150.0" y="230.0" width="650.0" height="380.0" rx="28" fill="#FFFDF5" stroke="#111111" stroke-width="6"/>
+<path d="M 465.6 232.6 L 464.6 243.6" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<path d="M 484.4 232.6 L 485.4 243.6" fill="none" stroke="#2E2E2E" stroke-width="7"/>
+<ellipse cx="464.6" cy="244.7" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<ellipse cx="485.4" cy="244.7" rx="7.2" ry="3.3" fill="#2E2E2E"/>
+<path d="M 452.4 202.8 Q 440.4 186.3 444.8 172.1" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<path d="M 497.6 202.8 Q 509.6 186.3 505.2 172.1" fill="none" stroke="#2E2E2E" stroke-width="6"/>
+<ellipse cx="475.0" cy="207.2" rx="26.4" ry="28.6" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="475.0" cy="155.0" r="23.1" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<rect x="458.5" y="148.4" width="33.0" height="11.0" rx="4.4" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="3"/>
+<path d="M 466.8 162.2 Q 475.0 169.8 483.2 162.2" fill="none" stroke="#2E2E2E" stroke-width="2.5"/>
+<circle cx="460.1" cy="161.1" r="3.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="489.9" cy="161.1" r="3.9" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="371.1" cy="308.3" r="5.0" fill="#536579"/>
+<circle cx="564.1" cy="283.2" r="5.0" fill="#536579"/>
+<circle cx="496.2" cy="377.0" r="5.0" fill="#536579"/>
+<circle cx="214.2" cy="422.4" r="5.0" fill="#536579"/>
+<circle cx="202.1" cy="398.8" r="5.0" fill="#536579"/>
+<circle cx="221.2" cy="289.0" r="5.0" fill="#536579"/>
+<circle cx="430.5" cy="524.6" r="5.0" fill="#536579"/>
+<circle cx="253.0" cy="331.4" r="5.0" fill="#536579"/>
+<circle cx="550.2" cy="563.3" r="5.0" fill="#536579"/>
+<circle cx="520.5" cy="386.9" r="5.0" fill="#536579"/>
+<circle cx="756.0" cy="274.9" r="5.0" fill="#536579"/>
+<circle cx="686.5" cy="352.7" r="5.0" fill="#536579"/>
+<circle cx="265.1" cy="297.7" r="5.0" fill="#536579"/>
+<circle cx="362.0" cy="521.2" r="5.0" fill="#536579"/>
+<circle cx="286.6" cy="446.1" r="5.0" fill="#536579"/>
+<circle cx="557.0" cy="379.2" r="5.0" fill="#536579"/>
+<circle cx="503.2" cy="280.1" r="5.0" fill="#536579"/>
+<circle cx="215.2" cy="325.9" r="5.0" fill="#536579"/>
+<circle cx="581.4" cy="396.8" r="5.0" fill="#536579"/>
+<circle cx="365.3" cy="447.4" r="5.0" fill="#536579"/>
+<circle cx="447.4" cy="355.9" r="5.0" fill="#536579"/>
+<circle cx="648.7" cy="483.7" r="5.0" fill="#536579"/>
+<circle cx="324.0" cy="443.8" r="5.0" fill="#536579"/>
+<circle cx="489.9" cy="540.0" r="5.0" fill="#536579"/>
+<circle cx="610.4" cy="352.1" r="5.0" fill="#536579"/>
+<circle cx="758.3" cy="297.8" r="5.0" fill="#536579"/>
+<circle cx="426.7" cy="502.3" r="5.0" fill="#536579"/>
+<circle cx="269.7" cy="416.5" r="5.0" fill="#536579"/>
+<circle cx="475.0" cy="470.0" r="13.0" fill="#9A5707"/>
+<circle cx="475.0" cy="470.0" r="22.0" fill="none" stroke="#9A5707" stroke-width="5"/>
+<text x="475.0" y="690.0" font-size="44.0" font-weight="700" fill="#111111" text-anchor="middle">2¹²⁸</text>
+<text x="475.0" y="800.0" font-size="26.0" font-weight="700" fill="#111111" text-anchor="middle">蒙着眼睛摸</text>
+<text x="475.0" y="884.0" font-size="27.0" font-weight="700" fill="#111111" text-anchor="middle">一次猜测，值一百万亿亿年</text>
+<rect x="850.0" y="480.0" width="160.0" height="160.0" rx="16" fill="#F7FBFF" stroke="#111111" stroke-width="6"/>
+<circle cx="976.7" cy="556.2" r="5.0" fill="#536579"/>
+<circle cx="885.4" cy="538.4" r="5.0" fill="#536579"/>
+<circle cx="885.0" cy="594.1" r="5.0" fill="#536579"/>
+<circle cx="951.3" cy="509.6" r="5.0" fill="#536579"/>
+<circle cx="983.0" cy="611.1" r="5.0" fill="#536579"/>
+<circle cx="892.3" cy="506.7" r="5.0" fill="#536579"/>
+<circle cx="933.1" cy="511.6" r="5.0" fill="#536579"/>
+<circle cx="878.3" cy="556.0" r="5.0" fill="#536579"/>
+<circle cx="984.7" cy="614.5" r="5.0" fill="#536579"/>
+<circle cx="906.8" cy="512.7" r="5.0" fill="#536579"/>
+<circle cx="930.0" cy="570.0" r="13.0" fill="#9A5707"/>
+<circle cx="930.0" cy="570.0" r="22.0" fill="none" stroke="#9A5707" stroke-width="5"/>
+<text x="930.0" y="452.0" font-size="40.0" font-weight="700" fill="#111111" text-anchor="middle">2³²</text>
+<text x="930.0" y="700.0" font-size="30.0" font-weight="700" fill="#111111" text-anchor="middle">大约四秒</text>
+<text x="70.0" y="980.0" font-size="30.0" font-weight="400" fill="#536579">随机才安全；长度在干活。</text>
+</g>
+</svg>
