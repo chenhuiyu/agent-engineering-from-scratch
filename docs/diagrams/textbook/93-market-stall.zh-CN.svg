@@ -1,1 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 960" role="img" aria-labelledby="title desc"><title id="title">算苹果的单价，别只看篮子</title><desc id="desc">一个小市场摊位，三个篮子分别标着 cheap、big 和 wide：cheap 篮子里 1 个苹果、代价 1，big 和 wide 各 3 个苹果、代价 3，三家都是每硬币 1.0 个苹果，平局；一个提着标有 budget 3 的钱袋的购物者面前，箭头指向 big——平局按名字打破，挑中 big，旁边一块小牌子写着：三家同分 1.0，按名字挑 big。</desc><rect width="900" height="960" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">三个篮子，预算只有 3。</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">算苹果的单价，别只看篮子。</text><path d="M 210.0 229.7 L 850.0 230.1 Q 860.0 230.0 860.0 240.0 L 861.7 280.0 Q 860.0 290.0 850.0 290.0 L 210.0 291.1 Q 200.0 290.0 200.0 280.0 L 201.7 240.0 Q 200.0 230.0 210.0 230.0 Z" fill="#DDF5F1" stroke="#111111" stroke-width="8"/><path d="M 220 290 Q 240 312 260 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 300 290 Q 320 312 340 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 380 290 Q 400 312 420 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 460 290 Q 480 312 500 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 540 290 Q 560 312 580 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 620 290 Q 640 312 660 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 700 290 Q 720 312 740 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M 780 290 Q 800 312 820 290" fill="none" stroke="#111111" stroke-width="6"/><path d="M210.0 290.0 L208.7 348.3 L211.6 406.7 L210.8 465.0 L208.6 523.3 L209.2 581.7 L210.0 640.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M850.0 290.0 L851.5 348.3 L849.9 406.7 L849.3 465.0 L850.6 523.3 L849.5 581.7 L850.0 640.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M190.0 640.0 L303.3 638.3 L416.7 638.2 L530.0 640.6 L643.3 639.3 L756.7 639.8 L870.0 640.0" fill="none" stroke="#111111" stroke-width="8"/><text x="320" y="440" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">cheap</text><text x="540" y="440" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">big</text><text x="760" y="440" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">wide</text><path d="M 235 480 L 405 480 L 380 640 L 260 640 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M 455 480 L 625 480 L 600 640 L 480 640 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><path d="M 675 480 L 845 480 L 820 640 L 700 640 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><circle cx="320" cy="575" r="22" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M320.0 553.0 L321.2 550.9 L321.9 548.5 L324.7 547.4 L325.6 545.2 L327.2 543.4 L328.0 541.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="500" cy="578" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M500.0 558.0 L501.8 556.3 L503.1 554.3 L504.7 552.5 L505.0 549.8 L505.9 547.5 L508.0 546.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="540" cy="548" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M540.0 528.0 L541.8 526.3 L542.0 523.5 L543.4 521.6 L544.9 519.7 L546.2 517.7 L548.0 516.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="580" cy="578" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M580.0 558.0 L580.9 555.7 L583.3 554.4 L583.8 551.9 L585.8 550.3 L586.9 548.2 L588.0 546.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="720" cy="578" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M720.0 558.0 L721.1 555.9 L722.3 553.7 L723.4 551.6 L725.2 549.9 L727.0 548.2 L728.0 546.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="760" cy="548" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M760.0 528.0 L761.4 526.1 L763.3 524.4 L764.4 522.3 L765.6 520.2 L767.0 518.2 L768.0 516.0" fill="none" stroke="#111111" stroke-width="5"/><circle cx="800" cy="578" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M800.0 558.0 L801.4 556.0 L802.6 554.0 L804.6 552.4 L804.8 549.7 L807.1 548.3 L808.0 546.0" fill="none" stroke="#111111" stroke-width="5"/><text x="320" y="690" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">1 个苹果 · 代价 1</text><text x="540" y="690" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">3 个苹果 · 代价 3</text><text x="760" y="690" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">3 个苹果 · 代价 3</text><text x="320" y="730" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">每硬币 1.0 个</text><text x="540" y="730" font-size="24" font-weight="700" fill="#087C78" text-anchor="middle">每硬币 1.0 个</text><text x="760" y="730" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">每硬币 1.0 个</text><path d="M176.4 800.0 L174.7 814.3 L164.3 824.7 L150.0 827.9 L136.1 824.1 L127.8 812.8 L120.0 800.0 L126.1 786.2 L136.8 777.1 L150.0 771.7 L164.8 774.4 L175.4 785.3 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M158.0 768.0 L162.2 764.2 L166.6 760.5 L171.8 757.9 L176.0 754.2 L179.0 748.8 L184.0 746.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="124" cy="798" r="8" fill="#111111"/><path d="M108.0 778.0 L113.4 777.5 L118.7 776.9 L124.1 776.9 L129.3 774.8 L134.8 775.6 L140.0 774.0" fill="none" stroke="#111111" stroke-width="6"/><circle cx="176" cy="798" r="8" fill="#111111"/><path d="M160.0 778.0 L165.4 778.0 L170.7 777.1 L176.1 776.9 L181.2 774.5 L186.7 775.3 L192.0 774.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M134.0 834.0 L139.3 833.1 L144.7 834.4 L150.0 834.7 L155.3 834.1 L160.7 834.1 L166.0 834.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M150.0 828.0 L149.4 838.3 L151.2 848.7 L151.6 859.0 L149.8 869.3 L150.7 879.7 L150.0 890.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M150.0 846.0 L139.8 850.0 L129.1 852.8 L119.0 856.9 L109.0 861.5 L98.0 863.3 L88.0 868.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="84" cy="870" r="9" fill="#111111"/><path d="M150.0 846.0 L159.7 851.5 L171.3 851.6 L180.5 858.4 L191.4 860.6 L201.7 864.3 L212.0 868.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="216" cy="870" r="9" fill="#111111"/><path d="M 139 836 L 161 836 L 155 874 L 150 884 L 145 874 Z" fill="#111111"/><path d="M259.8 862.0 L254.0 874.7 L245.0 884.5 L232.0 890.2 L218.5 885.4 L207.6 876.1 L205.2 862.0 L209.6 849.1 L218.4 838.5 L232.0 834.8 L245.0 839.6 L256.3 848.0 Z" fill="#DDF5F1" stroke="#111111" stroke-width="7"/><text x="232" y="872" font-size="26" font-weight="700" fill="#111111" text-anchor="middle">3</text><text x="232" y="922" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">budget 3</text><path d="M275.0 855.0 L310.0 818.6 L342.1 779.5 L377.0 743.0 L413.1 707.7 L447.1 670.4 L480.0 632.0" fill="none" stroke="#087C78" stroke-width="8"/><path d="M 480.0 632.0 L 470.4 658.5 L 454.4 643.8 Z" fill="#087C78"/><path d="M 572.0 801.6 L 858.0 800.5 Q 870.0 800.0 870.0 812.0 L 870.5 880.0 Q 870.0 892.0 858.0 892.0 L 572.0 893.8 Q 560.0 892.0 560.0 880.0 L 558.5 812.0 Q 560.0 800.0 572.0 800.0 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="715" y="840" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">三家同分 1.0，</text><text x="715" y="876" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">按名字挑 big。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" role="img" aria-labelledby="title desc">
+<title id="title">算苹果的单价，别只看篮子</title>
+<desc id="desc">一个小市场摊位，三个篮子分别标着 cheap、big 和 wide：cheap 篮子里 1 个苹果、代价 1，big 和 wide 各 3 个苹果、代价 3，三家都是每硬币 1.0 个苹果，平局；一个提着标有 budget 3 的钱袋的购物者面前，箭头指向 big——平局按名字打破，挑中 big，旁边一块小牌子写着：三家同分 1.0，按名字挑 big。</desc>
+<rect width="1200" height="960" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">三个篮子，预算只有 3。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">算苹果的单价，别只看篮子。</text>
+<rect x="80" y="170" width="1040" height="64" rx="18" fill="#DDF5F1" stroke="#111111" stroke-width="6"/>
+<path d="M 80 234 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 q 26 26 52 0 " fill="#DDF5F1" stroke="#111111" stroke-width="5"/>
+<text x="300" y="318" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">cheap</text>
+<path d="M 190.0 350 L 410.0 350 L 390.0 500 L 210.0 500 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="204" y1="372" x2="396" y2="372" stroke="#111111" stroke-width="4"/>
+<text x="600" y="318" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">big</text>
+<path d="M 490.0 350 L 710.0 350 L 690.0 500 L 510.0 500 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="504" y1="372" x2="696" y2="372" stroke="#111111" stroke-width="4"/>
+<text x="900" y="318" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">wide</text>
+<path d="M 790.0 350 L 1010.0 350 L 990.0 500 L 810.0 500 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="804" y1="372" x2="996" y2="372" stroke="#111111" stroke-width="4"/>
+<circle cx="300" cy="440" r="22" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 300 418 Q 302 409 307 407" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 304 412 Q 318 404 324 414 Q 312 422 304 412 Z" fill="#177245"/>
+<circle cx="555" cy="420" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 555 400 Q 557 391 562 389" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 559 394 Q 573 386 579 396 Q 567 404 559 394 Z" fill="#177245"/>
+<circle cx="645" cy="420" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 645 400 Q 647 391 652 389" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 649 394 Q 663 386 669 396 Q 657 404 649 394 Z" fill="#177245"/>
+<circle cx="600" cy="458" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 600 438 Q 602 429 607 427" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 604 432 Q 618 424 624 434 Q 612 442 604 432 Z" fill="#177245"/>
+<circle cx="855" cy="420" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 855 400 Q 857 391 862 389" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 859 394 Q 873 386 879 396 Q 867 404 859 394 Z" fill="#177245"/>
+<circle cx="945" cy="420" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 945 400 Q 947 391 952 389" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 949 394 Q 963 386 969 396 Q 957 404 949 394 Z" fill="#177245"/>
+<circle cx="900" cy="458" r="20" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 900 438 Q 902 429 907 427" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 904 432 Q 918 424 924 434 Q 912 442 904 432 Z" fill="#177245"/>
+<text x="300" y="545" font-size="24" fill="#111111" text-anchor="middle">1 个苹果 · 代价 1</text>
+<text x="600" y="545" font-size="24" fill="#111111" text-anchor="middle">3 个苹果 · 代价 3</text>
+<text x="900" y="545" font-size="24" fill="#111111" text-anchor="middle">3 个苹果 · 代价 3</text>
+<text x="300" y="588" font-size="24" fill="#536579" text-anchor="middle">每硬币 1.0 个</text>
+<text x="600" y="588" font-size="24" font-weight="700" fill="#087C78" text-anchor="middle">每硬币 1.0 个</text>
+<text x="900" y="588" font-size="24" fill="#536579" text-anchor="middle">每硬币 1.0 个</text>
+<path d="M 194.7 826.9 L 192.9 844.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<path d="M 225.3 826.9 L 227.1 844.9" fill="none" stroke="#2E2E2E" stroke-width="10.8"/>
+<ellipse cx="192.9" cy="846.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<ellipse cx="227.1" cy="846.7" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<path d="M 173.1 778.3 Q 153.3 751.3 160.5 727.9" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<path d="M 246.9 778.3 Q 280.2 763.0 296.4 739.6" fill="none" stroke="#2E2E2E" stroke-width="9.9"/>
+<ellipse cx="210" cy="785.5" rx="43.2" ry="46.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="210" cy="700" r="37.8" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 202.8 664.9 Q 210 652.3 217.2 664.9" fill="none" stroke="#2E2E2E" stroke-width="3.6"/>
+<circle cx="196.5" cy="695.5" r="5" fill="#2E2E2E"/>
+<circle cx="223.5" cy="695.5" r="5" fill="#2E2E2E"/>
+<circle cx="185.7" cy="709.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="234.3" cy="709.9" r="6.3" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 196.5 711.7 Q 210 724.3 223.5 711.7" fill="none" stroke="#2E2E2E" stroke-width="4.05"/>
+<circle cx="360" cy="800" r="52" fill="#DDF5F1" stroke="#111111" stroke-width="6"/>
+<text x="360" y="812" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<text x="360" y="908" font-size="24" fill="#111111" text-anchor="middle">budget 3</text>
+<path d="M 410 782 Q 500 700 552 618" fill="none" stroke="#087C78" stroke-width="7"/>
+<path d="M 556 612 L 554.9 630.2 L 540 620.8 Z" fill="#087C78"/>
+<rect x="640" y="740" width="480" height="130" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<text x="880" y="795" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">三家同分 1.0，</text>
+<text x="880" y="838" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">按名字挑 big。</text>
+</g>
+</svg>

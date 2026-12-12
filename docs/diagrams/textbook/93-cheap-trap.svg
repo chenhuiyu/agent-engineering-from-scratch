@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 920" role="img" aria-labelledby="title desc"><title id="title">One apple now, ninety-nine missed</title><desc id="desc">A tiny basket with one apple labeled cheap, cost 1, next to a huge basket with a hundred apples labeled big, cost 200; a hand grabs the tiny basket first and then finds the coin purse empty, while the huge basket sits untouched with a big 1/100 label over it.</desc><rect width="900" height="920" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">Greedy grabs the cheap one first.</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">One apple now, ninety-nine missed.</text><path d="M 532.0 231.7 L 708.0 231.2 Q 720.0 230.0 720.0 242.0 L 720.1 284.0 Q 720.0 296.0 708.0 296.0 L 532.0 296.3 Q 520.0 296.0 520.0 284.0 L 519.3 242.0 Q 520.0 230.0 532.0 230.0 Z" fill="#DDF5F1" stroke="#087C78" stroke-width="8"/><text x="620" y="276" font-size="40" font-weight="700" fill="#087C78" text-anchor="middle">1/100</text><text x="200" y="310" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">cheap</text><path d="M 150 480 Q 200 428 250 480" fill="none" stroke="#111111" stroke-width="7"/><path d="M 125 480 L 275 480 L 255 600 L 145 600 Z" fill="none" stroke="#111111" stroke-width="8"/><circle cx="200" cy="548" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M200.0 524.0 L202.2 522.6 L203.3 520.4 L204.2 518.1 L205.8 516.3 L206.8 514.1 L208.0 512.0" fill="none" stroke="#111111" stroke-width="5"/><text x="200" y="652" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">cost 1 · 1 apple</text><path d="M70.0 290.0 L87.9 312.0 L108.1 331.9 L128.9 351.2 L147.1 373.0 L166.5 393.5 L185.0 415.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M218.5 430.0 L216.9 442.1 L207.0 449.0 L196.0 451.7 L183.6 451.4 L176.6 441.2 L169.5 430.0 L174.7 417.7 L183.6 408.5 L196.0 408.4 L208.4 408.6 L217.3 417.7 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="620" y="340" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">big</text><path d="M 460 380 L 780 380 L 740 640 L 500 640 Z" fill="none" stroke="#111111" stroke-width="9"/><circle cx="500" cy="430" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="560" cy="420" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="620" cy="430" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="680" cy="420" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="740" cy="430" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="530" cy="480" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="590" cy="470" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="650" cy="480" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="710" cy="470" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="560" cy="530" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="620" cy="520" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><circle cx="680" cy="530" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="5"/><text x="620" y="600" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">100 apples</text><text x="620" y="692" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">cost 200</text><path d="M191.2 780.0 L185.6 800.5 L170.9 816.2 L150.0 821.8 L130.8 813.3 L116.4 799.4 L110.5 780.0 L114.1 759.3 L129.3 744.2 L150.0 739.1 L169.2 746.7 L184.9 759.8 Z" fill="#DDF5F1" stroke="#111111" stroke-width="8"/><text x="150" y="790" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">$</text><text x="150" y="722" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">budget 200</text><text x="150" y="852" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">199 left</text><text x="430" y="790" font-size="27" font-weight="400" fill="#536579" text-anchor="middle">big costs 200 — no longer fits</text><text x="70" y="888" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Greedy covers 1 of 100. The optimum covers all 100.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" role="img" aria-labelledby="title desc">
+<title id="title">One apple now, ninety-nine missed</title>
+<desc id="desc">A tiny basket with one apple labeled cheap, cost 1, next to a huge basket with a hundred apples labeled big, cost 200; a hand grabs the tiny basket first and then finds the coin purse empty, while the huge basket sits untouched with a big 1/100 label over it.</desc>
+<rect width="1200" height="960" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Greedy grabs the cheap one first.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">One apple now, ninety-nine missed.</text>
+<rect x="720" y="180" width="280" height="90" rx="12" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<text x="860" y="239.4" font-size="40" font-weight="700" fill="#087C78" text-anchor="middle">1/100</text>
+<text x="250" y="312" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">cheap</text>
+<path d="M 150.0 350 L 350.0 350 L 335.0 500 L 165.0 500 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="164" y1="372" x2="336" y2="372" stroke="#111111" stroke-width="4"/>
+<circle cx="250" cy="440" r="24" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 250 416 Q 252 407 257 405" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 254 410 Q 268 402 274 412 Q 262 420 254 410 Z" fill="#177245"/>
+<text x="250" y="560" font-size="27" fill="#111111" text-anchor="middle">cost 1 · 1 apple</text>
+<text x="830" y="312" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">big</text>
+<path d="M 640.0 350 L 1020.0 350 L 990.0 620 L 670.0 620 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="654" y1="372" x2="1006" y2="372" stroke="#111111" stroke-width="4"/>
+<circle cx="700" cy="400" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 700 382 Q 702 373 707 371" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 704 376 Q 718 368 724 378 Q 712 386 704 376 Z" fill="#177245"/>
+<circle cx="760" cy="395" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 760 377 Q 762 368 767 366" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 764 371 Q 778 363 784 373 Q 772 381 764 371 Z" fill="#177245"/>
+<circle cx="820" cy="400" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 820 382 Q 822 373 827 371" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 824 376 Q 838 368 844 378 Q 832 386 824 376 Z" fill="#177245"/>
+<circle cx="880" cy="395" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 880 377 Q 882 368 887 366" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 884 371 Q 898 363 904 373 Q 892 381 884 371 Z" fill="#177245"/>
+<circle cx="940" cy="400" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 940 382 Q 942 373 947 371" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 944 376 Q 958 368 964 378 Q 952 386 944 376 Z" fill="#177245"/>
+<circle cx="730" cy="452" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 730 434 Q 732 425 737 423" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 734 428 Q 748 420 754 430 Q 742 438 734 428 Z" fill="#177245"/>
+<circle cx="790" cy="447" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 790 429 Q 792 420 797 418" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 794 423 Q 808 415 814 425 Q 802 433 794 423 Z" fill="#177245"/>
+<circle cx="850" cy="452" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 850 434 Q 852 425 857 423" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 854 428 Q 868 420 874 430 Q 862 438 854 428 Z" fill="#177245"/>
+<circle cx="910" cy="447" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 910 429 Q 912 420 917 418" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 914 423 Q 928 415 934 425 Q 922 433 914 423 Z" fill="#177245"/>
+<circle cx="760" cy="505" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 760 487 Q 762 478 767 476" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 764 481 Q 778 473 784 483 Q 772 491 764 481 Z" fill="#177245"/>
+<circle cx="820" cy="500" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 820 482 Q 822 473 827 471" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 824 476 Q 838 468 844 478 Q 832 486 824 476 Z" fill="#177245"/>
+<circle cx="880" cy="505" r="18" fill="#FF9E9E" stroke="#B4233A" stroke-width="4"/>
+<path d="M 880 487 Q 882 478 887 476" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 884 481 Q 898 473 904 483 Q 892 491 884 481 Z" fill="#177245"/>
+<text x="830" y="585" font-size="27" font-weight="700" fill="#111111" text-anchor="middle">100 apples</text>
+<text x="830" y="680" font-size="27" fill="#111111" text-anchor="middle">cost 200</text>
+<path d="M 170.55 864.85 L 168.85 881.85" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<path d="M 199.45 864.85 L 201.15 881.85" fill="none" stroke="#2E2E2E" stroke-width="10.2"/>
+<ellipse cx="168.8" cy="883.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<ellipse cx="201.2" cy="883.5" rx="11" ry="5.1" fill="#2E2E2E"/>
+<path d="M 150.15 818.95 Q 131.45 793.45 138.25 771.35" fill="none" stroke="#2E2E2E" stroke-width="9.35"/>
+<path d="M 219.85 818.95 Q 238.55 793.45 231.75 771.35" fill="none" stroke="#2E2E2E" stroke-width="9.35"/>
+<ellipse cx="185" cy="825.8" rx="40.8" ry="44.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="185" cy="745" r="35.7" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 164.6 728.0 Q 172.25 722.9 179.9 727.15" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<path d="M 190.1 727.15 Q 197.75 722.9 205.4 728.0" fill="none" stroke="#2E2E2E" stroke-width="3.4"/>
+<circle cx="172.2" cy="740.8" r="4.7" fill="#2E2E2E"/>
+<circle cx="197.8" cy="740.8" r="4.7" fill="#2E2E2E"/>
+<ellipse cx="185" cy="760.3" rx="6.8" ry="8.5" fill="#2E2E2E"/>
+<path d="M 140.8 716.1 Q 133.15 727.15 140.8 731.4 Q 148.45 727.15 140.8 716.1 Z" fill="#6FA8DC"/>
+<path d="M 229.2 711.0 Q 223.25 719.5 229.2 722.9 Q 235.15 719.5 229.2 711.0 Z" fill="#6FA8DC"/>
+<text x="360" y="712" font-size="27" fill="#111111" text-anchor="middle">budget 200</text>
+<circle cx="360" cy="790" r="50" fill="#DDF5F1" stroke="#111111" stroke-width="6"/>
+<text x="360" y="802" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">$</text>
+<text x="360" y="872" font-size="27" fill="#111111" text-anchor="middle">199 left</text>
+<text x="560" y="800" font-size="27" fill="#536579">big costs 200 — no longer fits</text>
+<text x="70" y="928" font-size="30" font-weight="700" fill="#111111">Greedy covers 1 of 100. The optimum covers all 100.</text>
+</g>
+</svg>
