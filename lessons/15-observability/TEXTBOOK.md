@@ -54,7 +54,9 @@ The second line is the empty-set rule, the same honesty rule as Lesson 14: with 
 
 The third line is the invalid-duration rule: a duration of $-1$ milliseconds is impossible — time does not run backwards — so the function raises `ValueError` instead of silently including it. A negative duration is not a slow span. It is a broken clock, a corrupted record, or a bug in the instrumentation, and the summary refuses to pretend otherwise.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw a waterfall of horizontal bars for one request: a root bar across the top, two long bars below it overlapping in time, and a short red bar for the one failed span; a ruler underneath marks p50 at 10 ms and p95 at 19 ms, with the 19th of 20 sorted dots circled.]
+![Waterfall of one request with p50 at 10 ms and p95 at 19 ms](../../docs/diagrams/textbook/15-waterfall.svg)
+
+**Figure 15.1.** One request's waterfall: two long bars overlap in time, one short red bar is the failed span; the ruler reads p50 10 ms and p95 19 ms, the 19th of 20 sorted durations.
 
 Now the worked examples that make percentiles concrete. Run `summarize` on the integers $1$ through $100$:
 
@@ -168,7 +170,9 @@ A trace is a tree. The root span is the request itself. Its children are the top
 
 The tree gives you three operations a flat list cannot provide. First, **the waterfall**: lay the spans out on a time axis, one row per span, indented by depth, and the critical path is visible as the chain of bars that end where the next one begins. Second, **the attribution**: a slow root span can be blamed on exactly one child, by walking down the tree to the child whose duration plus its own children explain the parent's duration. Third, **the orphan test**: a span whose parent identifier names a span that never arrived is an orphan, and orphans mean the trace is incomplete — a span was dropped, a process crashed, an export failed. The teaching summary cannot run any of these three operations, because it never sees a parent identifier. That is a deliberate teaching choice, and the stretch assignment in the lesson asks you to add exactly this structure.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw a family tree of spans: a root bar at the top labeled request 1000 ms, two child bars below it overlapping in time labeled model 800 ms and tool 800 ms, and a small orphan bar floating off to the side with a dashed line to a missing parent and a question mark over it.]
+![Span family tree: request 1000 ms, two overlapping 800 ms children, one orphan](../../docs/diagrams/textbook/15-span-tree.svg)
+
+**Figure 15.2.** A request of 1000 ms contains two overlapping 800 ms children; the orphan span's dashed line points at a parent that never arrived.
 
 The tree also gives you the vocabulary for the four slow-agent causes from Section 1. Many sequential tool calls are a deep chain: each child waits for the previous one, and the critical path is the whole chain. A slow provider is one fat bar on the critical path. Retries are repeated siblings under the same parent, each one adding its duration to the parent's. Oversized context is a model span whose duration grows with the request, visible only when you plot duration against input size across many traces. Four causes, four shapes in the tree, and the waterfall is what tells them apart.
 
@@ -212,7 +216,8 @@ Three kinds of observability sit on the same spectrum, and choosing between them
 
 **Traces** answer "in what order, and how long?" They connect spans into a tree for one request, and the tree shows the critical path, the parallel work, and the attribution. Their strength is diagnosis: a trace says which span is on the critical path and which one is not. Their weakness is cost and incompleteness: traces are the most expensive instrument to store, and a trace with a missing span misleads in exactly the way Section 5 warned about. Use traces to diagnose what the metrics noticed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color (not a fixed bright blue), big bold labels, generous whitespace. Draw three panels side by side: a magnifying glass over one log line, a gauge with the p95 needle for metrics, and a span tree with the critical path highlighted for traces, with arrows chaining them in order: metric notices, trace diagnoses, log explains.]
+![Three panels: a gauge with the p95 needle for metrics, a span tree with the critical path highlighted for traces, and a magnifying glass over one log line, chained by arrows: metric notices, trace diagnoses, log explains](../../docs/diagrams/textbook/15-three-instruments.svg)
+**Figure 15.3.** Three instruments, one chain: the metric's gauge notices the rising p95, the trace's span tree diagnoses the slow span on the critical path, the log's magnifying glass explains the error in one line. Section 10.
 
 These three compose. A metric alerts on a rising p95, a trace shows the slow span on the critical path, and a log shows the error message inside that span. The rule for choosing is simple, and it is worth memorizing:
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-span-tree — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 15-span-tree: request 1000 ms, two overlapping 800 ms children, one orphan.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-span-tree:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '一棵 Span 的家谱树。', 30));
+    b.push(D.T(70, 138, '两个 800 ms 的孩子，一条 1000 ms 的根。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A family tree of spans.', 30));
+    b.push(D.T(70, 138, 'Two 800 ms children, one 1000 ms root.', 40, { weight: 700, fatten: true }));
+  }
+  // Root bar.
+  b.push(D.path(D.wrect(R, 60, 250, 780, 70, 12, 2.5), { stroke: D.INK, sw: 9, fill: '#DCE9FF' }));
+  b.push(D.T(84, 296, 'request · 1000 ms', 30, { weight: 700 }));
+  // Child bars, overlapping in time.
+  b.push(D.path(D.wrect(R, 100, 400, 600, 70, 12, 2.5), { stroke: D.INK, sw: 9, fill: '#F2EAFE' }));
+  b.push(D.T(124, 446, 'model · 800 ms', 30, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 200, 550, 600, 70, 12, 2.5), { stroke: D.INK, sw: 9, fill: '#E5F0FE' }));
+  b.push(D.T(224, 596, 'tool · 800 ms', 30, { weight: 700 }));
+  // Parent-child connectors.
+  b.push(D.path(D.wline(R, 200, 320, 200, 398, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 760, 320, 760, 548, 1.5), { stroke: D.INK, sw: 5 }));
+  // Orphan bar floating off to the side, dashed line to a missing parent.
+  b.push(D.path(D.wrect(R, 560, 740, 280, 70, 12, 2.5), { stroke: D.INK, sw: 9, fill: '#FFF0D6' }));
+  b.push(D.T(584, 786, zh ? '孤儿 Span' : 'orphan span', 28, { weight: 700 }));
+  b.push(`<path d="M 620 738 L 480 660" fill="none" stroke="${D.FAILURE}" stroke-width="6" stroke-dasharray="12 10" stroke-linecap="round"/>`);
+  b.push(D.path(D.wrect(R, 380, 620, 120, 56, 12, 2.5), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(440, 662, '?', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(440, 712, zh ? '缺失的父亲' : 'missing parent', 22, { fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 920, '800 + 800 不是 1600 ms：它们在时间上重叠。', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, '孤儿说明这条 trace 并不完整。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, '800 + 800 is not 1600 ms: the spans overlap in time.', 30, { weight: 700, fatten: true }));
+    b.push(D.T(70, 972, 'An orphan means the trace is incomplete.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? 'Span 家谱树与孤儿 Span' : 'Span family tree, with an orphan';
+  const desc = zh
+    ? '根 Span 1000 ms，下有两个重叠的 800 ms 孩子；孤儿 Span 用虚线连向缺失的父亲。'
+    : 'Root request 1000 ms, two overlapping 800 ms children; an orphan span points at its missing parent.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

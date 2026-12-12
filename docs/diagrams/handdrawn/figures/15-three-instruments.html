@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-three-instruments — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 15-three-instruments: metrics notice, traces diagnose, logs
+// explain. From lessons/15-observability/TEXTBOOK.md section 10: a gauge
+// with the p95 needle for metrics, a span tree with the critical path
+// highlighted for traces, a magnifying glass over one log line for logs,
+// chained in order.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-three-instruments:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 930;
+  if (zh) {
+    b.push(D.T(70, 78, '指标发现，追踪定位，日志解释。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Notice, diagnose, explain.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  const panels = zh ? [
+    { x: 40, name: '指标', cap: '发现异常' },
+    { x: 320, name: '追踪', cap: '定位慢 Span' },
+    { x: 600, name: '日志', cap: '解释原因' },
+  ] : [
+    { x: 40, name: 'METRICS', cap: 'notices' },
+    { x: 320, name: 'TRACES', cap: 'diagnoses' },
+    { x: 600, name: 'LOGS', cap: 'explains' },
+  ];
+  for (const p of panels) {
+    b.push(D.T(p.x + 130, 200, p.name, 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, p.x, 230, 260, 400, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(p.x + 130, 590, p.cap, 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Panel 1: gauge with the p95 needle.
+  b.push(D.path(D.wcircle(R, 170, 400, 75, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.arrow(R, 170, 400, 225, 345, { color: D.FAILURE, sw: 8, head: 20 }));
+  b.push(D.T(170, 452, 'p95', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(170, 500, zh ? 'p95 200 ms' : 'p95 200 ms', 24, { anchor: 'middle' }));
+  // Panel 2: span tree, critical path highlighted.
+  b.push(D.path(D.wrect(R, 350, 290, 200, 44, 8, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(450, 320, zh ? '请求 1000 ms' : 'request 1000 ms', 20, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 345, 370, 140, 40, 8, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(415, 398, zh ? '模型 800 ms' : 'model 800 ms', 20, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 490, 370, 60, 40, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(520, 398, zh ? '工具' : 'tool', 20, { anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 450, 334, 415, 368, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wline(R, 450, 334, 520, 368, 1.5), { stroke: D.INK, sw: 5 }));
+  b.push(D.T(450, 480, zh ? '关键路径涂绿' : 'critical path in green', 22, { fill: D.SUCCESS, anchor: 'middle' }));
+  // Panel 3: magnifying glass over one log line.
+  b.push(D.path(D.wrect(R, 625, 360, 210, 44, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(730, 390, 'ERROR timeout', 20, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wcircle(R, 700, 382, 52, 2.0), { fill: 'none', stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 740, 420, 790, 465, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(730, 500, zh ? '就是这一行' : 'this one line', 24, { anchor: 'middle' }));
+  // Chaining arrow below the panels.
+  b.push(D.arrow(R, 170, 700, 730, 700, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(170, 745, zh ? '指标先发现' : 'metric notices', 24, { anchor: 'middle' }));
+  b.push(D.T(450, 745, zh ? '追踪再定位' : 'trace diagnoses', 24, { anchor: 'middle' }));
+  b.push(D.T(730, 745, zh ? '日志来解释' : 'log explains', 24, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 880, '先看指标，再跟追踪，最后读日志。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'Start with the metric, end with the log line.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '三种观测工具' : 'Three instruments of observability';
+  const desc = zh
+    ? '指标是指针指着 p95 的仪表盘，追踪是关键路径涂绿的 Span 树，日志是放大镜下的一行报错；箭头按顺序串起三者：指标发现，追踪定位，日志解释。'
+    : 'Metrics are a gauge with the p95 needle, traces are a span tree with the critical path highlighted, logs are a magnifying glass over one log line; arrows chain them in order: metric notices, trace diagnoses, log explains.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

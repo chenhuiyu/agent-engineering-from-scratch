@@ -86,5 +86,10 @@
     "11-request-ids",
     "11-out-of-order",
     "11-nested-boxes"
+  ],
+  "15-observability": [
+    "15-waterfall",
+    "15-span-tree",
+    "15-three-instruments"
   ]
 }

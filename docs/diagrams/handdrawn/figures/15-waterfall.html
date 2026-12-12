@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15-waterfall — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 15-waterfall: one request's bars, then the p50/p95 ruler and 20 sorted dots.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('15-waterfall:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 78, '一次请求的瀑布图。', 30));
+    b.push(D.T(70, 138, '典型情况很快，尾部很慢。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One request, drawn as a waterfall.', 30));
+    b.push(D.T(70, 138, 'Typical is fast. The tail is slow.', 44, { weight: 700, fatten: true }));
+  }
+  // Bars: root across the top, two long overlapping bars, one short failed bar.
+  const bars = zh ? [
+    [60, 840, 250, 310, '#DCE9FF', 'request · 根 Span'],
+    [120, 700, 350, 410, '#F2EAFE', 'model.call'],
+    [300, 840, 450, 510, '#E5F0FE', 'tool.lookup'],
+    [500, 620, 550, 610, '#FCE9EB', '失败的 Span'],
+  ] : [
+    [60, 840, 250, 310, '#DCE9FF', 'request · root'],
+    [120, 700, 350, 410, '#F2EAFE', 'model.call'],
+    [300, 840, 450, 510, '#E5F0FE', 'tool.lookup'],
+    [500, 620, 550, 610, '#FCE9EB', 'failed span'],
+  ];
+  for (const [x0, x1, y0, y1, fill, label] of bars) {
+    const failed = label === 'failed span' || label === '失败的 Span';
+    b.push(D.path(D.wrect(R, x0, y0, x1 - x0, y1 - y0, 12, 2.5), { stroke: D.INK, sw: 8, fill }));
+    if (failed) {
+      b.push(D.T(x1 + 20, y0 + 42, label, 27, { weight: 700, fill: D.FAILURE }));
+    } else {
+      b.push(D.T(x0 + 24, y0 + 42, label, 27, { weight: 700 }));
+    }
+  }
+  // Ruler underneath: 0 to 20 ms across the bar area.
+  const ry = 700;
+  b.push(D.path(D.wline(R, 60, ry, 840, ry, 2.0), { stroke: D.INK, sw: 7 }));
+  const msX = (ms) => 60 + ms * (780 / 20);
+  for (const ms of [0, 5, 10, 15, 20]) {
+    b.push(D.path(D.wline(R, msX(ms), ry, msX(ms), ry + 12, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(msX(ms), ry + 44, String(ms), 22, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.T(860, ry + 8, 'ms', 22, { fill: D.MUTED }));
+  // p50 and p95 markers on the ruler.
+  b.push(D.path(D.wline(R, msX(10), ry, msX(10), ry - 26, 1.0), { stroke: D.STATE, sw: 6 }));
+  b.push(D.T(msX(10), ry - 40, 'p50 · 10 ms', 26, { weight: 700, fill: D.STATE, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, msX(19), ry, msX(19), ry - 26, 1.0), { stroke: D.FAILURE, sw: 6 }));
+  b.push(D.T(msX(19), ry - 40, 'p95 · 19 ms', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // 20 sorted dots, the 19th circled.
+  const dy = 850;
+  b.push(D.T(70, 810, zh ? '20 个排好序的耗时（毫秒）：' : '20 sorted durations (ms):', 26, { weight: 700 }));
+  for (let i = 0; i < 20; i++) {
+    const cx = 110 + i * 37;
+    b.push(`<circle cx="${cx}" cy="${dy}" r="9" fill="${D.INK}"/>`);
+    b.push(D.T(cx, dy + 48, String(i + 1), 20, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  b.push(D.path(D.wcircle(R, 110 + 18 * 37, dy, 22, 2.0), { stroke: D.FAILURE, sw: 6 }));
+  if (zh) {
+    b.push(D.T(70, 980, '第 19 个点就是 p95：19 ms，不是 10 ms。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 980, 'The 19th dot is the p95: 19 ms, not 10 ms.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一次请求的瀑布图与 p95' : 'Waterfall of one request, and its p95';
+  const desc = zh
+    ? '根 Span 之下两条长条在时间上重叠，一条红色短条是唯一失败的 Span；尺子上 p50 为 10 ms，p95 为 19 ms。'
+    : 'Two long bars overlap in time under the root; one short red bar is the failed span; the ruler reads p50 10 ms, p95 19 ms.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
