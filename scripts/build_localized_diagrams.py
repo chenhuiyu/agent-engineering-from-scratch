@@ -1,13 +1,18 @@
-"""Render individually authored bilingual graph redesigns using Graphviz.
+"""Validate the bilingual localized diagrams (now hand-drawn doodle SVGs).
 
-The legacy source/SVG pairs remain untouched. Localized SVGs and DOT sources
-are generated in their own folder and referenced from Markdown.
+The 30 redesigned diagrams live in docs/diagrams/localized/ as doodle SVGs
+(rendered by docs/diagrams/handdrawn/render.mjs from
+docs/diagrams/handdrawn/figures-batch2/localized/*.html, spec in
+docs/diagrams/localized-spec.json). The Graphviz DOT sources are kept on disk
+as historical sources only: this script NEVER runs `dot` and NEVER writes an
+SVG. Render mode validates the doodle SVGs in place and fails loudly if one
+is missing or stale, so the localized-visual-publication workflow cannot
+clobber them with Graphviz output.
 """
 from pathlib import Path
 import argparse
 import json
 import re
-import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,32 +41,54 @@ def dot_source(g,zh):
         lines.append(f'{e["a"]} -> {e["b"]}{label};')
     return "\n".join(lines+["}",""])
 
+def svg_text(path):
+    raw = path.read_text(encoding="utf-8")
+    assert 'role="img"' in raw and '<title id="title">' in raw, f"not a doodle SVG: {path}"
+    root = ET.fromstring(raw)
+    assert root.tag == NS + "svg", path
+    texts = ["".join(t.itertext()) for t in root.iter(NS + "text")]
+    return root, " ".join(" ".join(texts).split())
+
+def view_height(path):
+    root, _ = svg_text(path)
+    view = list(map(float, root.get("viewBox").split()))
+    assert len(view) == 4 and view[2] == 900 and 0 < view[3] <= 1300, path
+    return view[3]
+
 def check_svg(path,g,zh):
-    svg=ET.parse(path).getroot()
-    assert svg.tag==NS+"svg",path
-    nodes=[n for n in svg.iter(NS+"g") if n.get("class")=="node"]
-    edges=[n for n in svg.iter(NS+"g") if n.get("class")=="edge"]
-    assert len(nodes)==len(g["nodes"]) and len(edges)==len(g["edges"]),path
-    lang="zh" if zh else "en"
-    found={n.find(NS+"title").text:"".join(t.text or "" for t in n.iter(NS+"text")) for n in nodes}
-    for i,n in enumerate(g["nodes"],1):
-        assert " ".join(f"{i:02d} {n[lang]}".split())==" ".join(found[n["key"]].split()),(path,n["key"],found.get(n["key"]))
+    """Validate a doodle SVG against the spec: viewBox 900 wide, title/desc,
+    every numbered node label and every edge label present, CJK in zh.
+    Labels may wrap across lines, so comparison strips all whitespace."""
+    _, text = svg_text(path)
+    flat = "".join(text.split())
+    lang = "zh" if zh else "en"
+    for i, n in enumerate(g["nodes"], 1):
+        want = "".join(f"{i:02d} {n[lang]}".split())
+        assert want in flat, (path, n["key"], want)
+    for e in g["edges"]:
+        if e[lang]:
+            want = "".join(e[lang].split())
+            assert want in flat, (path, e["a"], e["b"], want)
     if zh:
-        assert any(re.search(r"[\u3400-\u9fff]",s) for s in found.values()),path
-    view=list(map(float,svg.get("viewBox").split()))
-    assert len(view)==4 and view[2]>0 and view[3]>0,path
+        assert re.search(r"[\u3400-\u9fff]", text), path
 
 def render(g,zh,check):
     suffix=".zh-CN" if zh else ""
     stem=g["id"]+suffix
     dot=DIR/(stem+".dot")
     svg=DIR/(stem+".svg")
-    source=dot_source(g,zh)
     if check:
-        assert dot.read_text(encoding="utf-8")==source,dot
-    else:
-        dot.write_text(source,encoding="utf-8")
-        subprocess.run(["dot","-Tsvg",str(dot),"-o",str(svg)],check=True)
+        # DOT sources are historical: they must still match the spec, but
+        # the SVG is validated as a doodle file, never regenerated from DOT.
+        assert dot.read_text(encoding="utf-8")==dot_source(g,zh),dot
+    if not svg.exists():
+        raise SystemExit(
+            f"missing doodle SVG: {svg}\n"
+            "Regenerate it with the hand-drawn pipeline, e.g.:\n"
+            "  cd docs/diagrams/handdrawn && node render.mjs --all "
+            "--figures-dir figures-batch2/localized "
+            "--out ../../diagrams/localized --locales en,zh-CN\n"
+            "This script no longer runs Graphviz and will not recreate it.")
     check_svg(svg,g,zh)
 
 def replace_links(spec,check):
@@ -90,7 +117,6 @@ def main():
     args=a.parse_args()
     spec=json.loads(SPEC.read_text(encoding="utf-8"))["diagrams"]
     assert len(spec)==30 and len({g["id"] for g in spec})==30
-    if not args.check:DIR.mkdir(exist_ok=True)
     for g in spec:
         assert (ROOT/"docs/diagrams/mermaid"/(g["id"]+".mmd")).exists(),g["id"]
         keys={n["key"] for n in g["nodes"]}
@@ -98,8 +124,12 @@ def main():
         assert all(n["role"] in PALETTE and n["en"] and n["zh"] for n in g["nodes"])
         assert all(e["a"] in keys and e["b"] in keys for e in g["edges"])
         for zh in (False,True):render(g,zh,args.check)
+        # EN/zh twins share one geometry: identical viewBox height.
+        en_h = view_height(DIR/(g["id"]+".svg"))
+        zh_h = view_height(DIR/(g["id"]+".zh-CN.svg"))
+        assert en_h == zh_h, (g["id"], en_h, zh_h)
     replace_links(spec,args.check)
-    print(f"{'Verified' if args.check else 'Rendered'} {len(spec)} redesigned diagrams in two languages, with 60 SVGs and DOT sources.")
+    print(f"{'Verified' if args.check else 'Validated'} {len(spec)} redesigned doodle diagrams in two languages (60 SVGs, same geometry per pair).")
 
 if __name__=="__main__":
     main()

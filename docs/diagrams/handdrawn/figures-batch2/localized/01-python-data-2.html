@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>01-python-data-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 01-python-data-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "01-python-data-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Raw JSON", "label_zh": "01  原始 JSON", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  json.loads", "label_zh": "02  json.loads 解析", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  ValueError", "label_zh": "03  ValueError 异常", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Validate shape and fields", "label_zh": "04  校验字段与类型", "shape": "rect", "role": "t", "sub": null}, {"id": "E", "label_en": "05  Normalize whitespace", "label_zh": "05  清理空白", "shape": "rect", "role": "t", "sub": null}, {"id": "F", "label_en": "06  Return new dict", "label_zh": "06  返回新字典", "shape": "rect", "role": "g", "sub": null}, {"id": "G", "label_en": "07  Original unchanged", "label_zh": "07  原输入不变", "shape": "rect", "role": "s", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "malformed", "label_zh": "格式错误", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "D", "label_en": "parsed", "label_zh": "解析成功", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "C", "label_en": "invalid fields", "label_zh": "字段非法", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "valid", "label_zh": "合法", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "F", "b": "G", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Validation and failure paths", "zh-CN": "消息解析与运行时校验"}, "desc": {"en": "Redesigned diagram: Raw JSON → json.loads → ValueError → Validate shape and fields → Normalize whitespace → Return new dict → Original unchanged.", "zh-CN": "重绘示意图：原始 JSON → json.loads 解析 → ValueError 异常 → 校验字段与类型 → 清理空白 → 返回新字典 → 原输入不变。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('01-python-data-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+{
+ "100-vad-turns-1": {
+  "height": 640,
+  "violations": []
+ },
+ "11-mcp-2": {
+  "height": 906,
+  "violations": []
+ },
+ "11-mcp-3": {
+  "height": 876,
+  "violations": []
+ },
+ "11-mcp": {
+  "height": 836,
+  "violations": []
+ },
+ "12-multi-agent-2": {
+  "height": 592,
+  "violations": []
+ },
+ "12-multi-agent-3": {
+  "height": 702,
+  "violations": []
+ },
+ "12-multi-agent": {
+  "height": 786,
+  "violations": []
+ },
+ "13-harness-2": {
+  "height": 696,
+  "violations": []
+ },
+ "13-harness-3": {
+  "height": 876,
+  "violations": []
+ },
+ "13-harness": {
+  "height": 786,
+  "violations": []
+ },
+ "14-evaluation-2": {
+  "height": 897,
+  "violations": []
+ },
+ "14-evaluation-3": {
+  "height": 683,
+  "violations": []
+ },
+ "14-evaluation": {
+  "height": 1078,
+  "violations": []
+ },
+ "15-observability-2": {
+  "height": 945,
+  "violations": []
+ },
+ "15-observability-3": {
+  "height": 1110,
+  "violations": []
+ },
+ "15-observability": {
+  "height": 786,
+  "violations": []
+ },
+ "16-security-2": {
+  "height": 1095,
+  "violations": []
+ },
+ "16-security-3": {
+  "height": 1112,
+  "violations": []
+ },
+ "16-security": {
+  "height": 786,
+  "violations": []
+ },
+ "17-production-2": {
+  "height": 1284,
+  "violations": []
+ },
+ "17-production": {
+  "height": 932,
+  "violations": []
+ },
+ "18-sampling-2": {
+  "height": 816,
+  "violations": []
+ },
+ "18-sampling-3": {
+  "height": 898,
+  "violations": []
+ },
+ "18-sampling": {
+  "height": 932,
+  "violations": []
+ },
+ "19-streaming-2": {
+  "height": 794,
+  "violations": []
+ },
+ "19-streaming-3": {
+  "height": 1138,
+  "violations": []
+ },
+ "19-streaming": {
+  "height": 1078,
+  "violations": []
+ },
+ "20-retry-2": {
+  "height": 910,
+  "violations": []
+ },
+ "20-retry-3": {
+  "height": 1198,
+  "violations": []
+ },
+ "20-retry": {
+  "height": 786,
+  "violations": []
+ },
+ "21-chunking-2": {
+  "height": 1022,
+  "violations": []
+ },
+ "21-chunking-3": {
+  "height": 782,
+  "violations": []
+ },
+ "21-chunking": {
+  "height": 932,
+  "violations": []
+ },
+ "22-bm25-2": {
+  "height": 876,
+  "violations": []
+ },
+ "22-bm25-3": {
+  "height": 782,
+  "violations": []
+ },
+ "22-bm25": {
+  "height": 786,
+  "violations": []
+ },
+ "23-hybrid-2": {
+  "height": 730,
+  "violations": []
+ },
+ "23-hybrid-3": {
+  "height": 722,
+  "violations": []
+ },
+ "23-hybrid": {
+  "height": 786,
+  "violations": []
+ },
+ "24-retrieval-metrics-2": {
+  "height": 670,
+  "violations": []
+ },
+ "24-retrieval-metrics-3": {
+  "height": 876,
+  "violations": []
+ },
+ "24-retrieval-metrics": {
+  "height": 786,
+  "violations": []
+ },
+ "25-memory-versioning-2": {
+  "height": 836,
+  "violations": []
+ },
+ "25-memory-versioning-3": {
+  "height": 1022,
+  "violations": []
+ },
+ "25-memory-versioning": {
+  "height": 932,
+  "violations": []
+ },
+ "26-compaction-2": {
+  "height": 932,
+  "violations": []
+ },
+ "26-compaction-3": {
+  "height": 975,
+  "violations": []
+ },
+ "26-compaction": {
+  "height": 932,
+  "violations": []
+ },
+ "27-checkpoint-2": {
+  "height": 1064,
+  "violations": []
+ },
+ "27-checkpoint-3": {
+  "height": 1258,
+  "violations": []
+ },
+ "27-checkpoint": {
+  "height": 1078,
+  "violations": []
+ },
+ "28-outbox-2": {
+  "height": 928,
+  "violations": []
+ },
+ "28-outbox-3": {
+  "height": 816,
+  "violations": []
+ },
+ "28-outbox": {
+  "height": 932,
+  "violations": []
+ },
+ "29-approval-2": {
+  "height": 1016,
+  "violations": []
+ },
+ "29-approval-3": {
+  "height": 1138,
+  "violations": []
+ },
+ "29-approval": {
+  "height": 786,
+  "violations": []
+ },
+ "30-tenant-isolation-2": {
+  "height": 1108,
+  "violations": []
+ },
+ "30-tenant-isolation-3": {
+  "height": 876,
+  "violations": []
+ },
+ "30-tenant-isolation": {
+  "height": 786,
+  "violations": []
+ },
+ "31-rate-limit-2": {
+  "height": 1138,
+  "violations": []
+ },
+ "31-rate-limit-3": {
+  "height": 554,
+  "violations": []
+ },
+ "31-rate-limit": {
+  "height": 640,
+  "violations": []
+ },
+ "32-budget-2": {
+  "height": 836,
+  "violations": []
+ },
+ "32-budget-3": {
+  "height": 730,
+  "violations": []
+ },
+ "32-budget": {
+  "height": 640,
+  "violations": []
+ },
+ "33-paired-evals-2": {
+  "height": 1198,
+  "violations": []
+ },
+ "33-paired-evals-3": {
+  "height": 584,
+  "violations": []
+ },
+ "33-paired-evals": {
+  "height": 786,
+  "violations": []
+ },
+ "34-trace-evals-2": {
+  "height": 936,
+  "violations": []
+ },
+ "34-trace-evals-3": {
+  "height": 584,
+  "violations": []
+ },
+ "34-trace-evals": {
+  "height": 932,
+  "violations": []
+ },
+ "35-release-gates-2": {
+  "height": 992,
+  "violations": []
+ },
+ "35-release-gates-3": {
+  "height": 992,
+  "violations": []
+ },
+ "35-release-gates": {
+  "height": 1078,
+  "violations": []
+ },
+ "36-model-routing-2": {
+  "height": 846,
+  "violations": []
+ },
+ "36-model-routing-3": {
+  "height": 876,
+  "violations": []
+ },
+ "36-model-routing": {
+  "height": 932,
+  "violations": []
+ },
+ "37-grounding-2": {
+  "height": 834,
+  "violations": []
+ },
+ "37-grounding-3": {
+  "height": 700,
+  "violations": []
+ },
+ "37-grounding": {
+  "height": 640,
+  "violations": []
+ },
+ "38-backpressure-2": {
+  "height": 906,
+  "violations": []
+ },
+ "38-backpressure-3": {
+  "height": 760,
+  "violations": []
+ },
+ "38-backpressure": {
+  "height": 786,
+  "violations": []
+ },
+ "39-sql-transactions-1": {
+  "height": 1108,
+  "violations": []
+ },
+ "39-sql-transactions-2": {
+  "height": 1228,
+  "violations": []
+ },
+ "39-sql-transactions-3": {
+  "height": 788,
+  "violations": []
+ },
+ "40-deterministic-replay-1": {
+  "height": 1082,
+  "violations": []
+ },
+ "40-deterministic-replay-2": {
+  "height": 846,
+  "violations": []
+ },
+ "40-deterministic-replay-3": {
+  "height": 992,
+  "violations": []
+ },
+ "41-fencing-tokens-1": {
+  "height": 1082,
+  "violations": []
+ },
+ "41-fencing-tokens-2": {
+  "height": 936,
+  "violations": []
+ },
+ "41-fencing-tokens-3": {
+  "height": 1082,
+  "violations": []
+ },
+ "42-authority-boundaries-1": {
+  "height": 1035,
+  "violations": []
+ },
+ "42-authority-boundaries-2": {
+  "height": 780,
+  "violations": []
+ },
+ "42-authority-boundaries-3": {
+  "height": 764,
+  "violations": []
+ },
+ "43-memory-lineage-1": {
+  "height": 1108,
+  "violations": []
+ },
+ "43-memory-lineage-2": {
+  "height": 730,
+  "violations": []
+ },
+ "43-memory-lineage-3": {
+  "height": 936,
+  "violations": []
+ },
+ "44-trace-sampling-1": {
+  "height": 1082,
+  "violations": []
+ },
+ "44-trace-sampling-2": {
+  "height": 730,
+  "violations": []
+ },
+ "44-trace-sampling-3": {
+  "height": 760,
+  "violations": []
+ },
+ "45-calibration-abstention-1": {
+  "height": 1022,
+  "violations": []
+ },
+ "45-calibration-abstention-2": {
+  "height": 876,
+  "violations": []
+ },
+ "45-calibration-abstention-3": {
+  "height": 966,
+  "violations": []
+ },
+ "46-grouped-eval-splits-1": {
+  "height": 1082,
+  "violations": []
+ },
+ "46-grouped-eval-splits-2": {
+  "height": 760,
+  "violations": []
+ },
+ "46-grouped-eval-splits-3": {
+  "height": 554,
+  "violations": []
+ },
+ "47-discounted-returns-1": {
+  "height": 640,
+  "violations": []
+ },
+ "48-gae-1": {
+  "height": 640,
+  "violations": []
+ },
+ "49-ppo-objective-1": {
+  "height": 700,
+  "violations": []
+ },
+ "50-dpo-loss-1": {
+  "height": 640,
+  "violations": []
+ },
+ "51-grpo-advantages-1": {
+  "height": 640,
+  "violations": []
+ },
+ "52-reinforce-bandit-1": {
+  "height": 640,
+  "violations": []
+ },
+ "53-beam-search-1": {
+  "height": 640,
+  "violations": []
+ },
+ "54-online-attention-1": {
+  "height": 640,
+  "violations": []
+ },
+ "55-kv-memory-1": {
+  "height": 670,
+  "violations": []
+ },
+ "56-prefix-cache-1": {
+  "height": 640,
+  "violations": []
+ },
+ "57-speculative-sampling-1": {
+  "height": 640,
+  "violations": []
+ },
+ "58-continuous-batching-1": {
+  "height": 640,
+  "violations": []
+ },
+ "59-ast-index-1": {
+  "height": 640,
+  "violations": []
+ },
+ "60-file-windows-1": {
+  "height": 640,
+  "violations": []
+ },
+ "61-guarded-edits-1": {
+  "height": 640,
+  "violations": []
+ },
+ "62-pass-at-k-1": {
+  "height": 640,
+  "violations": []
+ },
+ "63-maxsim-1": {
+  "height": 670,
+  "violations": []
+ },
+ "64-constrained-decoding-1": {
+  "height": 640,
+  "violations": []
+ },
+ "65-bpe-1": {
+  "height": 640,
+  "violations": []
+ },
+ "66-masked-nll-1": {
+  "height": 640,
+  "violations": []
+ },
+ "67-information-theory-1": {
+  "height": 670,
+  "violations": []
+ },
+ "68-cosine-geometry-1": {
+  "height": 640,
+  "violations": []
+ },
+ "69-stop-sequences-1": {
+  "height": 640,
+  "violations": []
+ },
+ "70-value-iteration-1": {
+  "height": 640,
+  "violations": []
+ },
+ "71-q-learning-1": {
+  "height": 640,
+  "violations": []
+ },
+ "72-rloo-1": {
+  "height": 670,
+  "violations": []
+ },
+ "73-reward-audit-1": {
+  "height": 670,
+  "violations": []
+ },
+ "74-ucb-1": {
+  "height": 640,
+  "violations": []
+ },
+ "75-self-consistency-1": {
+  "height": 640,
+  "violations": []
+ },
+ "76-best-of-n-1": {
+  "height": 640,
+  "violations": []
+ },
+ "77-a-star-1": {
+  "height": 640,
+  "violations": []
+ },
+ "78-mcts-1": {
+  "height": 640,
+  "violations": []
+ },
+ "79-critical-path-1": {
+  "height": 640,
+  "violations": []
+ },
+ "80-weighted-lru-1": {
+  "height": 670,
+  "violations": []
+ },
+ "81-memory-ttl-1": {
+  "height": 670,
+  "violations": []
+ },
+ "82-memory-ranking-1": {
+  "height": 640,
+  "violations": []
+ },
+ "83-mmr-1": {
+  "height": 640,
+  "violations": []
+ },
+ "84-evidence-cover-1": {
+  "height": 640,
+  "violations": []
+ },
+ "85-ece-1": {
+  "height": 640,
+  "violations": []
+ },
+ "86-mcnemar-1": {
+  "height": 640,
+  "violations": []
+ },
+ "87-error-budget-1": {
+  "height": 640,
+  "violations": []
+ },
+ "88-fair-queue-1": {
+  "height": 640,
+  "violations": []
+ },
+ "89-import-graph-1": {
+  "height": 640,
+  "violations": []
+ },
+ "90-change-impact-1": {
+  "height": 640,
+  "violations": []
+ },
+ "91-line-hunks-1": {
+  "height": 640,
+  "violations": []
+ },
+ "92-path-boundary-1": {
+  "height": 640,
+  "violations": []
+ },
+ "93-test-selection-1": {
+  "height": 640,
+  "violations": []
+ },
+ "94-context-dependencies-1": {
+  "height": 640,
+  "violations": []
+ },
+ "95-egress-policy-1": {
+  "height": 670,
+  "violations": []
+ },
+ "96-saga-1": {
+  "height": 640,
+  "violations": []
+ },
+ "97-deadline-propagation-1": {
+  "height": 640,
+  "violations": []
+ },
+ "98-stream-latency-1": {
+  "height": 640,
+  "violations": []
+ },
+ "99-temporal-alignment-1": {
+  "height": 640,
+  "violations": []
+ },
+ "basics-http-basics-1": {
+  "height": 232,
+  "violations": []
+ },
+ "basics-http-basics-2": {
+  "height": 704,
+  "violations": []
+ },
+ "basics-http-basics-3": {
+  "height": 330,
+  "violations": []
+ },
+ "basics-llm-basics-1": {
+  "height": 906,
+  "violations": []
+ },
+ "basics-llm-basics-2": {
+  "height": 790,
+  "violations": []
+ },
+ "basics-llm-basics-3": {
+  "height": 330,
+  "violations": []
+ },
+ "basics-production-basics-1": {
+  "height": 966,
+  "violations": []
+ },
+ "basics-production-basics-2": {
+  "height": 936,
+  "violations": []
+ },
+ "basics-production-basics-3": {
+  "height": 300,
+  "violations": []
+ },
+ "basics-python-basics-1": {
+  "height": 1112,
+  "violations": []
+ },
+ "basics-python-basics-2": {
+  "height": 592,
+  "violations": []
+ },
+ "basics-python-basics-3": {
+  "height": 544,
+  "violations": []
+ },
+ "basics-retrieval-basics-1": {
+  "height": 846,
+  "violations": []
+ },
+ "basics-retrieval-basics-2": {
+  "height": 1138,
+  "violations": []
+ },
+ "basics-retrieval-basics-3": {
+  "height": 556,
+  "violations": []
+ },
+ "capstone-2": {
+  "height": 1224,
+  "violations": []
+ },
+ "capstone-3": {
+  "height": 1107,
+  "violations": []
+ },
+ "capstone": {
+  "height": 836,
+  "violations": []
+ },
+ "foundations-01-python-1": {
+  "height": 1138,
+  "violations": []
+ },
+ "foundations-01-python-2": {
+  "height": 1146,
+  "violations": []
+ },
+ "foundations-01-python-3": {
+  "height": 1116,
+  "violations": []
+ },
+ "foundations-01-python-part-2-2": {
+  "height": 972,
+  "violations": []
+ },
+ "foundations-01-python-part-2-3": {
+  "height": 910,
+  "violations": []
+ },
+ "foundations-01-python-part-2": {
+  "height": 1280,
+  "violations": []
+ },
+ "foundations-01-python-part-3-1": {
+  "height": 1116,
+  "violations": []
+ },
+ "foundations-01-python-part-3-2": {
+  "height": 844,
+  "violations": []
+ },
+ "foundations-01-python-part-3-3": {
+  "height": 960,
+  "violations": []
+ },
+ "foundations-02-http-1": {
+  "height": 1192,
+  "violations": []
+ },
+ "foundations-02-http-2": {
+  "height": 1116,
+  "violations": []
+ },
+ "foundations-02-http-3": {
+  "height": 1123,
+  "violations": []
+ },
+ "foundations-02-http-part-2-2": {
+  "height": 872,
+  "violations": []
+ },
+ "foundations-02-http-part-2-3": {
+  "height": 1118,
+  "violations": []
+ },
+ "foundations-02-http-part-2": {
+  "height": 958,
+  "violations": []
+ },
+ "foundations-02-http-part-3-1": {
+  "height": 1172,
+  "violations": []
+ },
+ "foundations-02-http-part-3-2": {
+  "height": 1006,
+  "violations": []
+ },
+ "foundations-02-http-part-3-3": {
+  "height": 1140,
+  "violations": []
+ },
+ "foundations-03-llm-2": {
+  "height": 1080,
+  "violations": []
+ },
+ "foundations-03-llm-3": {
+  "height": 1232,
+  "violations": []
+ },
+ "foundations-03-llm-part-2-1": {
+  "height": 1236,
+  "violations": []
+ },
+ "foundations-03-llm-part-2-2": {
+  "height": 1204,
+  "violations": []
+ },
+ "foundations-03-llm-part-3-1": {
+  "height": 1037,
+  "violations": []
+ },
+ "foundations-03-llm-part-3-2": {
+  "height": 1146,
+  "violations": []
+ },
+ "foundations-03-llm-part-3-3": {
+  "height": 1059,
+  "violations": []
+ },
+ "foundations-03-llm": {
+  "height": 1288,
+  "violations": []
+ },
+ "foundations-04-retrieval-1": {
+  "height": 1026,
+  "violations": []
+ },
+ "foundations-04-retrieval-2": {
+  "height": 880,
+  "violations": []
+ },
+ "foundations-04-retrieval-3": {
+  "height": 893,
+  "violations": []
+ },
+ "foundations-04-retrieval-part-2-2": {
+  "height": 1245,
+  "violations": []
+ },
+ "foundations-04-retrieval-part-2": {
+  "height": 1022,
+  "violations": []
+ },
+ "foundations-04-retrieval-part-3-1": {
+  "height": 1024,
+  "violations": []
+ },
+ "foundations-04-retrieval-part-3-2": {
+  "height": 1249,
+  "violations": []
+ },
+ "foundations-05-production-2": {
+  "height": 1249,
+  "violations": []
+ },
+ "foundations-05-production-part-2-1": {
+  "height": 1114,
+  "violations": []
+ },
+ "foundations-05-production-part-2-2": {
+  "height": 1134,
+  "violations": []
+ },
+ "foundations-05-production-part-2-3": {
+  "height": 1295,
+  "violations": []
+ },
+ "foundations-05-production": {
+  "height": 1194,
+  "violations": []
+ },
+ "interview-coding-map-eval": {
+  "height": 526,
+  "violations": []
+ },
+ "interview-coding-map-retrieval": {
+  "height": 466,
+  "violations": []
+ },
+ "interview-coding-map-runtime-loop": {
+  "height": 466,
+  "violations": []
+ },
+ "interview-coding-map-runtime-tools": {
+  "height": 526,
+  "violations": []
+ },
+ "interview-fde-1": {
+  "height": 1214,
+  "violations": []
+ },
+ "interview-fde-2": {
+  "height": 931,
+  "violations": []
+ },
+ "interview-fde-3": {
+  "height": 594,
+  "violations": []
+ },
+ "interview-system-design-1": {
+  "height": 1148,
+  "violations": []
+ },
+ "interview-system-design-2": {
+  "height": 938,
+  "violations": []
+ },
+ "interview-system-design-3": {
+  "height": 1288,
+  "violations": []
+ },
+ "interview-troubleshooting-1": {
+  "height": 1214,
+  "violations": []
+ },
+ "interview-troubleshooting-2": {
+  "height": 1098,
+  "violations": []
+ },
+ "interview-troubleshooting-3": {
+  "height": 564,
+  "violations": []
+ },
+ "readme-overview": {
+  "height": 1138,
+  "violations": []
+ },
+ "01-python-data-2": {
+  "height": 992,
+  "violations": []
+ },
+ "01-python-data-3": {
+  "height": 670,
+  "violations": []
+ },
+ "01-python-data": {
+  "height": 786,
+  "violations": []
+ },
+ "02-http-pagination-2": {
+  "height": 739,
+  "violations": []
+ },
+ "02-http-pagination-3": {
+  "height": 808,
+  "violations": []
+ },
+ "02-http-pagination": {
+  "height": 906,
+  "violations": []
+ },
+ "03-async-resilience-2": {
+  "height": 906,
+  "violations": []
+ },
+ "03-async-resilience-3": {
+  "height": 636,
+  "violations": []
+ },
+ "03-async-resilience": {
+  "height": 962,
+  "violations": []
+ },
+ "04-llm-foundations-2": {
+  "height": 1108,
+  "violations": []
+ },
+ "04-llm-foundations-3": {
+  "height": 1198,
+  "violations": []
+ },
+ "04-llm-foundations": {
+  "height": 932,
+  "violations": []
+ },
+ "05-tool-calling-2": {
+  "height": 1082,
+  "violations": []
+ },
+ "05-tool-calling-3": {
+  "height": 816,
+  "violations": []
+ },
+ "05-tool-calling": {
+  "height": 992,
+  "violations": []
+ },
+ "06-agent-loop-2": {
+  "height": 1254,
+  "violations": []
+ },
+ "06-agent-loop": {
+  "height": 932,
+  "violations": []
+ },
+ "07-workflows-planning-2": {
+  "height": 1138,
+  "violations": []
+ },
+ "07-workflows-planning-3": {
+  "height": 636,
+  "violations": []
+ },
+ "07-workflows-planning": {
+  "height": 962,
+  "violations": []
+ },
+ "08-context-engineering-2": {
+  "height": 850,
+  "violations": []
+ },
+ "08-context-engineering-3": {
+  "height": 606,
+  "violations": []
+ },
+ "08-context-engineering": {
+  "height": 1228,
+  "violations": []
+ },
+ "09-rag-retrieval-2": {
+  "height": 1052,
+  "violations": []
+ },
+ "09-rag-retrieval": {
+  "height": 883,
+  "violations": []
+ },
+ "10-memory-2": {
+  "height": 1138,
+  "violations": []
+ },
+ "10-memory": {
+  "height": 846,
+  "violations": []
+ },
+ "interview-coding-2": {
+  "height": 992,
+  "violations": []
+ },
+ "interview-coding-3": {
+  "height": 816,
+  "violations": []
+ },
+ "interview-coding-map-correctness": {
+  "height": 632,
+  "violations": []
+ }
+}

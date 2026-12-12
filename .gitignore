@@ -11,3 +11,5 @@ benchmarks/results/
 # hand-drawn figure pipeline (doodle style)
 docs/diagrams/handdrawn/node_modules/
 docs/diagrams/handdrawn/proofs/
+docs/diagrams/handdrawn/proofs-batch2/
+docs/diagrams/handdrawn/batch2-geometry-report.json

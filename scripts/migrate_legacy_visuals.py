@@ -2,6 +2,9 @@
 
 This is a CSS migration, not a layout redesign or translation. Reapply after
 rendering .mmd sources. No third-party libraries or network access.
+
+Hand-drawn doodle SVGs (docs/diagrams/handdrawn pipeline, role="img") are
+skipped in both modes: restyling them would corrupt the doodle output.
 """
 from pathlib import Path
 import argparse
@@ -25,8 +28,14 @@ CSS="""
 #my-svg .edgeLabel .labelBkg {background-color:#FFFFFF!important}
 #my-svg .edgeLabel rect {fill:#FFFFFF!important;opacity:1!important}
 """
+def is_doodle(s):
+    # Hand-drawn doodle SVGs (batches 1-2): role="img" + <title id="title">.
+    # Legacy Mermaid SVGs carry role="graphics-document document" instead.
+    return 'role="img"' in s and '<title id="title">' in s
+
 def migrate(s):
     if MARK in s:return s
+    if is_doodle(s):return s
     svg=ET.fromstring(s)
     if svg.tag != NS+"svg" or "</svg>" not in s:
         raise ValueError("unsupported SVG root")
@@ -44,12 +53,16 @@ def main():
     args=p.parse_args()
     svgs=sorted(directory.glob("*.svg"))
     assert {x.stem for x in svgs}=={x.stem for x in directory.glob("*.mmd")}, "source pairs differ"
+    skipped=0
     for f in svgs:
         s=f.read_text(encoding="utf-8")
+        if is_doodle(s):
+            skipped+=1
+            continue
         normalized=migrate(s)
         if args.check:
             assert normalized==s,f
         elif normalized!=s:
             f.write_text(normalized,encoding="utf-8")
-    print(f"{'Verified' if args.check else 'Styled'} {len(svgs)} legacy source/SVG pairs; topology and labels unchanged")
+    print(f"{'Verified' if args.check else 'Styled'} {len(svgs)-skipped} legacy source/SVG pairs; topology and labels unchanged ({skipped} doodle SVGs skipped)")
 if __name__=="__main__":main()

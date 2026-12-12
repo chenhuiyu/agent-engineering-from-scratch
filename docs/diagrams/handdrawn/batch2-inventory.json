@@ -1,0 +1,6407 @@
+{
+ "topics": [
+  {
+   "id": "01-python-data-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/01-python-data-2.svg",
+    "docs/diagrams/localized/01-python-data-2.zh-CN.svg"
+   ],
+   "title_en": "Validation and failure paths",
+   "title_zh": "消息解析与运行时校验",
+   "referenced_by": [
+    "lessons/01-python-data/README.md",
+    "lessons/01-python-data/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "01-python-data-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 10,
+   "edges": 9,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/01-python-data-3.svg",
+    "docs/diagrams/localized/01-python-data-3.zh-CN.svg"
+   ],
+   "title_en": "Trust boundaries and type annotations",
+   "title_zh": "输入信任边界与类型注解",
+   "referenced_by": [
+    "lessons/01-python-data/README.md",
+    "lessons/01-python-data/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "01-python-data",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/01-python-data.svg",
+    "docs/diagrams/localized/01-python-data.zh-CN.svg"
+   ],
+   "title_en": "Programming and systems foundations",
+   "title_zh": "编程与计算机系统基础",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "lessons/01-python-data/README.md",
+    "lessons/01-python-data/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "02-http-pagination-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/02-http-pagination-2.svg",
+    "docs/diagrams/localized/02-http-pagination-2.zh-CN.svg"
+   ],
+   "title_en": "HTTP status and recovery decisions",
+   "title_zh": "HTTP 状态码与处理策略",
+   "referenced_by": [
+    "lessons/02-http-pagination/README.md",
+    "lessons/02-http-pagination/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "02-http-pagination-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 11,
+   "edges": 8,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/02-http-pagination-3.svg",
+    "docs/diagrams/localized/02-http-pagination-3.zh-CN.svg"
+   ],
+   "title_en": "Offset versus cursor pagination",
+   "title_zh": "Offset 与 Cursor 对比",
+   "referenced_by": [
+    "lessons/02-http-pagination/README.md",
+    "lessons/02-http-pagination/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "02-http-pagination",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "B",
+     "D",
+     "F",
+     "G",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/02-http-pagination.svg",
+    "docs/diagrams/localized/02-http-pagination.zh-CN.svg"
+   ],
+   "title_en": "Cursor control flow",
+   "title_zh": "游标分页控制流程",
+   "referenced_by": [
+    "lessons/02-http-pagination/README.md",
+    "lessons/02-http-pagination/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "03-async-resilience-2",
+   "source": "localized",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 4,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/localized/03-async-resilience-2.svg",
+    "docs/diagrams/localized/03-async-resilience-2.zh-CN.svg"
+   ],
+   "title_en": "One fetch_all execution and cleanup",
+   "title_zh": "一次 fetch_all 的执行和清理轨迹",
+   "referenced_by": [
+    "lessons/03-async-resilience/README.md",
+    "lessons/03-async-resilience/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "03-async-resilience-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 6,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/03-async-resilience-3.svg",
+    "docs/diagrams/localized/03-async-resilience-3.zh-CN.svg"
+   ],
+   "title_en": "Active I/O versus bounded admission",
+   "title_zh": "活跃 I/O 限制与有界准入队列",
+   "referenced_by": [
+    "lessons/03-async-resilience/README.md",
+    "lessons/03-async-resilience/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "03-async-resilience",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/03-async-resilience.svg",
+    "docs/diagrams/localized/03-async-resilience.zh-CN.svg"
+   ],
+   "title_en": "Requests, semaphore, timeout and termination",
+   "title_zh": "异步请求、信号量、超时与终止",
+   "referenced_by": [
+    "lessons/03-async-resilience/README.md",
+    "lessons/03-async-resilience/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "04-llm-foundations-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 10,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/04-llm-foundations-2.svg",
+    "docs/diagrams/localized/04-llm-foundations-2.zh-CN.svg"
+   ],
+   "title_en": "Sources of context",
+   "title_zh": "一次调用的上下文来源",
+   "referenced_by": [
+    "lessons/04-llm-foundations/README.md",
+    "lessons/04-llm-foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "04-llm-foundations-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 38,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/04-llm-foundations-3.svg",
+    "docs/diagrams/localized/04-llm-foundations-3.zh-CN.svg"
+   ],
+   "title_en": "Intent validation and separate authority",
+   "title_zh": "意图验证与权限检查",
+   "referenced_by": [
+    "lessons/04-llm-foundations/README.md",
+    "lessons/04-llm-foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "04-llm-foundations",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/04-llm-foundations.svg",
+    "docs/diagrams/localized/04-llm-foundations.zh-CN.svg"
+   ],
+   "title_en": "LLM foundations and application engineering",
+   "title_zh": "大模型原理与应用工程",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "examples/README.md",
+    "examples/README.zh-CN.md",
+    "lessons/04-llm-foundations/README.md",
+    "lessons/04-llm-foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "05-tool-calling-2",
+   "source": "localized",
+   "type": "sequence",
+   "participants": 4,
+   "messages": 6,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/localized/05-tool-calling-2.svg",
+    "docs/diagrams/localized/05-tool-calling-2.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "05-tool-calling-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/05-tool-calling-3.svg",
+    "docs/diagrams/localized/05-tool-calling-3.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "05-tool-calling",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "A",
+     "B",
+     "C",
+     "E",
+     "F",
+     "G",
+     "A"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/05-tool-calling.svg",
+    "docs/diagrams/localized/05-tool-calling.zh-CN.svg"
+   ],
+   "title_en": "Tool calling: the model asks, the tool executes, the result returns.",
+   "title_zh": "工具调用：模型提问、工具执行、结果返回。",
+   "referenced_by": [
+    "examples/README.md",
+    "examples/README.zh-CN.md",
+    "lessons/05-tool-calling/README.md",
+    "lessons/05-tool-calling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "06-agent-loop-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 11,
+   "cycles": [
+    [
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "B"
+    ]
+   ],
+   "components": 2,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/06-agent-loop-2.svg",
+    "docs/diagrams/localized/06-agent-loop-2.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "06-agent-loop",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "E",
+     "G",
+     "H",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/06-agent-loop.svg",
+    "docs/diagrams/localized/06-agent-loop.zh-CN.svg"
+   ],
+   "title_en": "The agent loop around the call: decide, act, observe, repeat.",
+   "title_zh": "调用之外的 agent 循环：决策、行动、观察、重复。",
+   "referenced_by": [
+    "examples/README.md",
+    "examples/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "07-workflows-planning-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 9,
+   "cycles": [
+    [
+     "D",
+     "E",
+     "F",
+     "G",
+     "D"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/07-workflows-planning-2.svg",
+    "docs/diagrams/localized/07-workflows-planning-2.zh-CN.svg"
+   ],
+   "title_en": "Kahn-style topological order — diagram",
+   "title_zh": "Kahn 式拓扑排序 — 图表",
+   "referenced_by": [
+    "lessons/07-workflows-planning/README.md",
+    "lessons/07-workflows-planning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "07-workflows-planning-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 12,
+   "edges": 6,
+   "cycles": [],
+   "components": 6,
+   "shapes": {
+    "rect": 12
+   },
+   "longest_label": 53,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/07-workflows-planning-3.svg",
+    "docs/diagrams/localized/07-workflows-planning-3.zh-CN.svg"
+   ],
+   "title_en": "Five workflow patterns — diagram",
+   "title_zh": "五种工作流模式 — 图表",
+   "referenced_by": [
+    "lessons/07-workflows-planning/README.md",
+    "lessons/07-workflows-planning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "07-workflows-planning",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/07-workflows-planning.svg",
+    "docs/diagrams/localized/07-workflows-planning.zh-CN.svg"
+   ],
+   "title_en": "Workflows, routing and planning — diagram",
+   "title_zh": "Workflow、规划与 DAG — 图表",
+   "referenced_by": [
+    "lessons/07-workflows-planning/README.md",
+    "lessons/07-workflows-planning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "08-context-engineering-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 10,
+   "cycles": [
+    [
+     "F",
+     "G",
+     "F"
+    ],
+    [
+     "F",
+     "H",
+     "F"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/08-context-engineering-2.svg",
+    "docs/diagrams/localized/08-context-engineering-2.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "08-context-engineering-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 6,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 47,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/08-context-engineering-3.svg",
+    "docs/diagrams/localized/08-context-engineering-3.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "08-context-engineering",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/08-context-engineering.svg",
+    "docs/diagrams/localized/08-context-engineering.zh-CN.svg"
+   ],
+   "title_en": "Context engineering and budgeting",
+   "title_zh": "Context Engineering 与预算分配",
+   "referenced_by": [
+    "lessons/08-context-engineering/README.md",
+    "lessons/08-context-engineering/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "09-rag-retrieval-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/09-rag-retrieval-2.svg",
+    "docs/diagrams/localized/09-rag-retrieval-2.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "09-rag-retrieval",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/09-rag-retrieval.svg",
+    "docs/diagrams/localized/09-rag-retrieval.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "10-memory-2",
+   "source": "localized",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 6,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/localized/10-memory-2.svg",
+    "docs/diagrams/localized/10-memory-2.zh-CN.svg"
+   ],
+   "title_en": "Memory lifecycle: put, get, delete — diagram",
+   "title_zh": "记忆生命周期：put、get、delete — 图表",
+   "referenced_by": [
+    "lessons/10-memory/README.md",
+    "lessons/10-memory/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "10-memory",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/10-memory.svg",
+    "docs/diagrams/localized/10-memory.zh-CN.svg"
+   ],
+   "title_en": "Session and long-term memory — diagram",
+   "title_zh": "短期、长期记忆与 SQLite — 图表",
+   "referenced_by": [
+    "lessons/10-memory/README.md",
+    "lessons/10-memory/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "100-vad-turns-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/100-vad-turns-1.svg"
+   ],
+   "title_en": "Voice agent turn segmentation with hysteresis",
+   "title_zh": "Voice agent turn segmentation with hysteresis",
+   "referenced_by": [
+    "lessons/100-vad-turns/README.md",
+    "lessons/100-vad-turns/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "11-mcp-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 9,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 27,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/11-mcp-2.svg"
+   ],
+   "title_en": "JSON-RPC request and response envelopes — diagram",
+   "title_zh": "JSON-RPC 请求与响应信封 — 图表",
+   "referenced_by": [
+    "lessons/11-mcp/README.md",
+    "lessons/11-mcp/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "11-mcp-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 10,
+   "edges": 7,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/11-mcp-3.svg"
+   ],
+   "title_en": "MCP lifecycle: initialize, negotiate, discover, call — diagram",
+   "title_zh": "MCP 生命周期：初始化、协商、发现、调用 — 图表",
+   "referenced_by": [
+    "lessons/11-mcp/README.md",
+    "lessons/11-mcp/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "11-mcp",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 8,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/11-mcp.svg"
+   ],
+   "title_en": "MCP and interoperability — diagram",
+   "title_zh": "MCP 与 JSON-RPC 基础 — 图表",
+   "referenced_by": [
+    "lessons/11-mcp/README.md",
+    "lessons/11-mcp/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "12-multi-agent-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 4,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/mermaid/12-multi-agent-2.svg"
+   ],
+   "title_en": "Handoff sequence: router to specialists — diagram",
+   "title_zh": "交接时序：路由器到专家 — 图表",
+   "referenced_by": [
+    "lessons/12-multi-agent/README.md",
+    "lessons/12-multi-agent/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "12-multi-agent-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/12-multi-agent-3.svg"
+   ],
+   "title_en": "Handoff failure modes — diagram",
+   "title_zh": "交接的失败模式 — 图表",
+   "referenced_by": [
+    "lessons/12-multi-agent/README.md",
+    "lessons/12-multi-agent/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "12-multi-agent",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/12-multi-agent.svg"
+   ],
+   "title_en": "Multi-agent routing and handoffs — diagram",
+   "title_zh": "Multi-Agent 路由与交接 — 图表",
+   "referenced_by": [
+    "lessons/12-multi-agent/README.md",
+    "lessons/12-multi-agent/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "13-harness-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 5,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/mermaid/13-harness-2.svg"
+   ],
+   "title_en": "Crash recovery with the same operation id — diagram",
+   "title_zh": "用同一个操作 ID 恢复崩溃 — 图表",
+   "referenced_by": [
+    "lessons/13-harness/README.md",
+    "lessons/13-harness/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "13-harness-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/13-harness-3.svg"
+   ],
+   "title_en": "apply: idempotent points update — diagram",
+   "title_zh": "apply：幂等的积分更新 — 图表",
+   "referenced_by": [
+    "lessons/13-harness/README.md",
+    "lessons/13-harness/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "13-harness",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/13-harness.svg"
+   ],
+   "title_en": "Harnesses, checkpoints and idempotency — diagram",
+   "title_zh": "Harness、事务与幂等 — 图表",
+   "referenced_by": [
+    "lessons/13-harness/README.md",
+    "lessons/13-harness/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "14-evaluation-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 11,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 30,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/14-evaluation-2.svg"
+   ],
+   "title_en": "evaluate: per-label counts and accuracy — diagram",
+   "title_zh": "evaluate：按标签计数与准确率 — 图表",
+   "referenced_by": [
+    "lessons/14-evaluation/README.md",
+    "lessons/14-evaluation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "14-evaluation-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 12,
+   "edges": 9,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 12
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/14-evaluation-3.svg"
+   ],
+   "title_en": "Measure five things separately — diagram",
+   "title_zh": "五项指标分开测 — 图表",
+   "referenced_by": [
+    "lessons/14-evaluation/README.md",
+    "lessons/14-evaluation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "14-evaluation",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/14-evaluation.svg"
+   ],
+   "title_en": "Evaluation science and release engineering",
+   "title_zh": "评估科学、模型选择与发布",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/STUDY_GUIDE.md",
+    "docs/STUDY_GUIDE.zh-CN.md",
+    "lessons/14-evaluation/README.md",
+    "lessons/14-evaluation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "15-observability-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 13,
+   "edges": 10,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 13
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/15-observability-2.svg"
+   ],
+   "title_en": "Trace anatomy: spans, ids, clocks — diagram",
+   "title_zh": "Trace 结构：span、ID 与时钟 — 图表",
+   "referenced_by": [
+    "lessons/15-observability/README.md",
+    "lessons/15-observability/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "15-observability-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 9,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 29,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/15-observability-3.svg"
+   ],
+   "title_en": "Reading latency: p50, p95, and slow-agent causes — diagram",
+   "title_zh": "读延迟：p50、p95 与变慢的原因 — 图表",
+   "referenced_by": [
+    "lessons/15-observability/README.md",
+    "lessons/15-observability/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "15-observability",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/15-observability.svg"
+   ],
+   "title_en": "Tracing, metrics and debugging — diagram",
+   "title_zh": "Tracing、Metrics 与 Debugging — 图表",
+   "referenced_by": [
+    "lessons/15-observability/README.md",
+    "lessons/15-observability/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "16-security-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 45,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/16-security-2.svg"
+   ],
+   "title_en": "Prompt injection: data is not authorization — diagram",
+   "title_zh": "提示注入：数据不是授权 — 图表",
+   "referenced_by": [
+    "lessons/16-security/README.md",
+    "lessons/16-security/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "16-security-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 10,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/16-security-3.svg"
+   ],
+   "title_en": "Approval binding: actor, action, exact args — diagram",
+   "title_zh": "审批绑定：操作者、动作、精确参数 — 图表",
+   "referenced_by": [
+    "lessons/16-security/README.md",
+    "lessons/16-security/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "16-security",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/16-security.svg"
+   ],
+   "title_en": "Security: trust boundaries, least privilege and approval binding.",
+   "title_zh": "安全：信任边界、最小权限与审批绑定。",
+   "referenced_by": [
+    "docs/EXPERT.md",
+    "docs/EXPERT.zh-CN.md",
+    "lessons/16-security/README.md",
+    "lessons/16-security/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "17-production-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 11,
+   "cycles": [
+    [
+     "A",
+     "B",
+     "C",
+     "D",
+     "A"
+    ],
+    [
+     "E",
+     "F",
+     "E"
+    ],
+    [
+     "E",
+     "F",
+     "G",
+     "E"
+    ]
+   ],
+   "components": 2,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 39,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/17-production-2.svg"
+   ],
+   "title_en": "Circuit breaker state machine — diagram",
+   "title_zh": "熔断器状态机 — 图表",
+   "referenced_by": [
+    "lessons/17-production/README.md",
+    "lessons/17-production/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "17-production",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [
+    [
+     "D",
+     "E",
+     "H",
+     "D"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/17-production.svg"
+   ],
+   "title_en": "Production serving and reliability — diagram",
+   "title_zh": "生产可靠性与 Circuit Breaker — 图表",
+   "referenced_by": [
+    "lessons/17-production/README.md",
+    "lessons/17-production/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "18-sampling-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 8,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/18-sampling-2.svg"
+   ],
+   "title_en": "Naive vs stable softmax on logits 1000, 1001 — diagram",
+   "title_zh": "朴素 vs 稳定 softmax：logits 1000、1001 — 图表",
+   "referenced_by": [
+    "lessons/18-sampling/README.md",
+    "lessons/18-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "18-sampling-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 11,
+   "edges": 7,
+   "cycles": [],
+   "components": 4,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/18-sampling-3.svg"
+   ],
+   "title_en": "Greedy vs nucleus sampling — diagram",
+   "title_zh": "贪心解码 vs 核采样 — 图表",
+   "referenced_by": [
+    "lessons/18-sampling/README.md",
+    "lessons/18-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "18-sampling",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/18-sampling.svg"
+   ],
+   "title_en": "Numerical stability and sampling — diagram",
+   "title_zh": "数值稳定性与采样 — 图表",
+   "referenced_by": [
+    "lessons/18-sampling/README.md",
+    "lessons/18-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "19-streaming-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 7,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/19-streaming-2.svg"
+   ],
+   "title_en": "A UTF-8 character split across chunks — diagram",
+   "title_zh": "一个 UTF-8 字符被切在两个 chunk 里 — 图表",
+   "referenced_by": [
+    "lessons/19-streaming/README.md",
+    "lessons/19-streaming/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "19-streaming-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 12,
+   "edges": 12,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "E",
+     "F",
+     "I",
+     "B"
+    ]
+   ],
+   "components": 2,
+   "shapes": {
+    "rect": 12
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/19-streaming-3.svg"
+   ],
+   "title_en": "Streaming failure modes — diagram",
+   "title_zh": "流式传输的失败模式 — 图表",
+   "referenced_by": [
+    "lessons/19-streaming/README.md",
+    "lessons/19-streaming/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "19-streaming",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "B"
+    ],
+    [
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 14,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/19-streaming.svg"
+   ],
+   "title_en": "Streaming responses and event assembly — diagram",
+   "title_zh": "流式响应与事件组装 — 图表",
+   "referenced_by": [
+    "lessons/19-streaming/README.md",
+    "lessons/19-streaming/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "20-retry-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/20-retry-2.svg"
+   ],
+   "title_en": "Exponential backoff with full jitter — diagram",
+   "title_zh": "带全抖动的指数退避 — 图表",
+   "referenced_by": [
+    "lessons/20-retry/README.md",
+    "lessons/20-retry/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "20-retry-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 12,
+   "edges": 10,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 12
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/20-retry-3.svg"
+   ],
+   "title_en": "What not to retry — diagram",
+   "title_zh": "哪些失败不该重试 — 图表",
+   "referenced_by": [
+    "lessons/20-retry/README.md",
+    "lessons/20-retry/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "20-retry",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [
+    [
+     "A",
+     "B",
+     "D",
+     "F",
+     "H",
+     "A"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/20-retry.svg"
+   ],
+   "title_en": "Deadlines, retries and jitter — diagram",
+   "title_zh": "Deadline、重试与抖动 — 图表",
+   "referenced_by": [
+    "lessons/20-retry/README.md",
+    "lessons/20-retry/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "21-chunking-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 7,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/21-chunking-2.svg"
+   ],
+   "title_en": "Chunking worked example: size 3, overlap 1 — diagram",
+   "title_zh": "分块示例：size 3、overlap 1 — 图表",
+   "referenced_by": [
+    "lessons/21-chunking/README.md",
+    "lessons/21-chunking/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "21-chunking-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 11,
+   "edges": 6,
+   "cycles": [],
+   "components": 5,
+   "shapes": {
+    "rect": 11
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/21-chunking-3.svg"
+   ],
+   "title_en": "Chunk size trade-offs — diagram",
+   "title_zh": "分块大小的取舍 — 图表",
+   "referenced_by": [
+    "lessons/21-chunking/README.md",
+    "lessons/21-chunking/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "21-chunking",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 5,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/21-chunking.svg"
+   ],
+   "title_en": "Chunking, indexing and provenance — diagram",
+   "title_zh": "文档切分、索引与溯源 — 图表",
+   "referenced_by": [
+    "lessons/21-chunking/README.md",
+    "lessons/21-chunking/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "22-bm25-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/22-bm25-2.svg"
+   ],
+   "title_en": "BM25 worked example: SKU123 — diagram",
+   "title_zh": "BM25 示例：SKU123 — 图表",
+   "referenced_by": [
+    "lessons/22-bm25/README.md",
+    "lessons/22-bm25/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "22-bm25-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 10,
+   "edges": 6,
+   "cycles": [],
+   "components": 4,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/22-bm25-3.svg"
+   ],
+   "title_en": "BM25 vs dense retrieval — diagram",
+   "title_zh": "BM25 vs 稠密检索 — 图表",
+   "referenced_by": [
+    "lessons/22-bm25/README.md",
+    "lessons/22-bm25/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "22-bm25",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/22-bm25.svg"
+   ],
+   "title_en": "Lexical retrieval with BM25 — diagram",
+   "title_zh": "BM25 关键词检索 — 图表",
+   "referenced_by": [
+    "lessons/22-bm25/README.md",
+    "lessons/22-bm25/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "23-hybrid-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 7,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 38,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/23-hybrid-2.svg"
+   ],
+   "title_en": "RRF worked example: second place twice beats first place once — diagram",
+   "title_zh": "RRF 示例：两次第二胜过一次第一 — 图表",
+   "referenced_by": [
+    "lessons/23-hybrid/README.md",
+    "lessons/23-hybrid/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "23-hybrid-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 10,
+   "edges": 6,
+   "cycles": [],
+   "components": 4,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/23-hybrid-3.svg"
+   ],
+   "title_en": "RRF vs score fusion vs reranker — diagram",
+   "title_zh": "RRF vs 分数融合 vs 重排 — 图表",
+   "referenced_by": [
+    "lessons/23-hybrid/README.md",
+    "lessons/23-hybrid/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "23-hybrid",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/23-hybrid.svg"
+   ],
+   "title_en": "Hybrid search and reciprocal rank fusion — diagram",
+   "title_zh": "混合检索与 RRF — 图表",
+   "referenced_by": [
+    "lessons/23-hybrid/README.md",
+    "lessons/23-hybrid/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "24-retrieval-metrics-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 25,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/24-retrieval-metrics-2.svg"
+   ],
+   "title_en": "Worked example: recall and reciprocal rank",
+   "title_zh": "工程案例：召回率与倒数排名",
+   "referenced_by": [
+    "lessons/24-retrieval-metrics/README.md",
+    "lessons/24-retrieval-metrics/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "24-retrieval-metrics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 11,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/24-retrieval-metrics-3.svg"
+   ],
+   "title_en": "What each metric catches",
+   "title_zh": "每个指标捕捉的失败",
+   "referenced_by": [
+    "lessons/24-retrieval-metrics/README.md",
+    "lessons/24-retrieval-metrics/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "24-retrieval-metrics",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/24-retrieval-metrics.svg"
+   ],
+   "title_en": "Recall, MRR and nDCG — diagram",
+   "title_zh": "召回、MRR 与 nDCG — 图表",
+   "referenced_by": [
+    "lessons/24-retrieval-metrics/README.md",
+    "lessons/24-retrieval-metrics/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "25-memory-versioning-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 8,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/25-memory-versioning-2.svg"
+   ],
+   "title_en": "Two workers, one stale version: the conflict",
+   "title_zh": "两个写者、一个过期版本：冲突如何发生",
+   "referenced_by": [
+    "lessons/25-memory-versioning/README.md",
+    "lessons/25-memory-versioning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "25-memory-versioning-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/25-memory-versioning-3.svg"
+   ],
+   "title_en": "Version chain with provenance",
+   "title_zh": "带来源信息的版本链",
+   "referenced_by": [
+    "lessons/25-memory-versioning/README.md",
+    "lessons/25-memory-versioning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "25-memory-versioning",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/25-memory-versioning.svg"
+   ],
+   "title_en": "Versioned memory and conflict resolution — diagram",
+   "title_zh": "版本化记忆与冲突处理 — 图表",
+   "referenced_by": [
+    "lessons/25-memory-versioning/README.md",
+    "lessons/25-memory-versioning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "26-compaction-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/26-compaction-2.svg"
+   ],
+   "title_en": "How compact(events) decides what survives",
+   "title_zh": "compact(events) 如何决定保留什么",
+   "referenced_by": [
+    "lessons/26-compaction/README.md",
+    "lessons/26-compaction/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "26-compaction-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/26-compaction-3.svg"
+   ],
+   "title_en": "What compaction keeps — and what summaries must not become",
+   "title_zh": "压缩保留什么——以及摘要绝不能变成什么",
+   "referenced_by": [
+    "lessons/26-compaction/README.md",
+    "lessons/26-compaction/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "26-compaction",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/26-compaction.svg"
+   ],
+   "title_en": "Context compaction and evidence preservation — diagram",
+   "title_zh": "上下文压缩与证据保留 — 图表",
+   "referenced_by": [
+    "lessons/26-compaction/README.md",
+    "lessons/26-compaction/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "27-checkpoint-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 8,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/mermaid/27-checkpoint-2.svg"
+   ],
+   "title_en": "Three-stage pipeline: crash on step 2, resume",
+   "title_zh": "三阶段流水线：第 2 步崩溃后恢复",
+   "referenced_by": [
+    "lessons/27-checkpoint/README.md",
+    "lessons/27-checkpoint/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "27-checkpoint-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 39,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/27-checkpoint-3.svg"
+   ],
+   "title_en": "The ambiguity window: crash between effect and checkpoint",
+   "title_zh": "歧义窗口：副作用与检查点之间的崩溃",
+   "referenced_by": [
+    "lessons/27-checkpoint/README.md",
+    "lessons/27-checkpoint/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "27-checkpoint",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "A",
+     "B",
+     "C",
+     "D",
+     "A"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/27-checkpoint.svg"
+   ],
+   "title_en": "Durable execution: checkpoints that survive crashes.",
+   "title_zh": "持久执行：能在崩溃后恢复的检查点。",
+   "referenced_by": [
+    "docs/EXPERT.md",
+    "docs/EXPERT.zh-CN.md",
+    "lessons/27-checkpoint/README.md",
+    "lessons/27-checkpoint/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "28-outbox-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 7,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/mermaid/28-outbox-2.svg"
+   ],
+   "title_en": "Relay crash before marking sent: dedupe saves the balance",
+   "title_zh": "中继在标记已发送前崩溃：去重保住余额",
+   "referenced_by": [
+    "lessons/28-outbox/README.md",
+    "lessons/28-outbox/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "28-outbox-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 28,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/28-outbox-3.svg"
+   ],
+   "title_en": "Dual write vs outbox",
+   "title_zh": "双写与 Outbox 对比",
+   "referenced_by": [
+    "lessons/28-outbox/README.md",
+    "lessons/28-outbox/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "28-outbox",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "D",
+     "E",
+     "G",
+     "D"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/28-outbox.svg"
+   ],
+   "title_en": "Transactional outbox and deduplication — diagram",
+   "title_zh": "事务 Outbox 与去重 — 图表",
+   "referenced_by": [
+    "lessons/28-outbox/README.md",
+    "lessons/28-outbox/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "29-approval-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 9,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/29-approval-2.svg"
+   ],
+   "title_en": "Approval lifecycle: approve once, replay rejected",
+   "title_zh": "审批生命周期：批准一次，重放被拒",
+   "referenced_by": [
+    "lessons/29-approval/README.md",
+    "lessons/29-approval/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "29-approval-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 13,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 28,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/29-approval-3.svg"
+   ],
+   "title_en": "Every way an approval can fail",
+   "title_zh": "审批可能失败的每一种情况",
+   "referenced_by": [
+    "lessons/29-approval/README.md",
+    "lessons/29-approval/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "29-approval",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/29-approval.svg"
+   ],
+   "title_en": "Approval binding and replay protection — diagram",
+   "title_zh": "审批绑定与防重放 — 图表",
+   "referenced_by": [
+    "lessons/29-approval/README.md",
+    "lessons/29-approval/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "30-tenant-isolation-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 29,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/30-tenant-isolation-2.svg"
+   ],
+   "title_en": "How retrieve() scopes, sorts and returns top-k",
+   "title_zh": "retrieve() 如何划定范围、排序并返回 top-k",
+   "referenced_by": [
+    "lessons/30-tenant-isolation/README.md",
+    "lessons/30-tenant-isolation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "30-tenant-isolation-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/30-tenant-isolation-3.svg"
+   ],
+   "title_en": "Filter before ranking, not after",
+   "title_zh": "先过滤再排序，而不是先排序再过滤",
+   "referenced_by": [
+    "lessons/30-tenant-isolation/README.md",
+    "lessons/30-tenant-isolation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "30-tenant-isolation",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/30-tenant-isolation.svg"
+   ],
+   "title_en": "Tenant isolation and retrieval ACLs — diagram",
+   "title_zh": "多租户隔离与检索 ACL — 图表",
+   "referenced_by": [
+    "lessons/30-tenant-isolation/README.md",
+    "lessons/30-tenant-isolation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "31-rate-limit-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/31-rate-limit-2.svg"
+   ],
+   "title_en": "Worked example: capacity 3, rate 2 per second",
+   "title_zh": "工程案例：容量 3、速率每秒 2",
+   "referenced_by": [
+    "lessons/31-rate-limit/README.md",
+    "lessons/31-rate-limit/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "31-rate-limit-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 42,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/31-rate-limit-3.svg"
+   ],
+   "title_en": "Token bucket vs fixed-rate gate",
+   "title_zh": "Token Bucket 与固定速率门对比",
+   "referenced_by": [
+    "lessons/31-rate-limit/README.md",
+    "lessons/31-rate-limit/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "31-rate-limit",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/31-rate-limit.svg"
+   ],
+   "title_en": "Token bucket and admission control — diagram",
+   "title_zh": "Token Bucket 限流与准入 — 图表",
+   "referenced_by": [
+    "lessons/31-rate-limit/README.md",
+    "lessons/31-rate-limit/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "32-budget-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 8,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/32-budget-2.svg"
+   ],
+   "title_en": "Worked example: reserve 60, reject, settle, retry",
+   "title_zh": "工程案例：预留 60、被拒、结算、重试",
+   "referenced_by": [
+    "lessons/32-budget/README.md",
+    "lessons/32-budget/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "32-budget-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/32-budget-3.svg"
+   ],
+   "title_en": "Budget rejections and the float-money trap",
+   "title_zh": "预算拒绝规则与浮点金额陷阱",
+   "referenced_by": [
+    "lessons/32-budget/README.md",
+    "lessons/32-budget/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "32-budget",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "E",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/32-budget.svg"
+   ],
+   "title_en": "Cost budgets and reservations — diagram",
+   "title_zh": "成本预算与预留 — 图表",
+   "referenced_by": [
+    "lessons/32-budget/README.md",
+    "lessons/32-budget/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "33-paired-evals-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 41,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/33-paired-evals-2.svg"
+   ],
+   "title_en": "Bootstrap flow: resample pairs, read the interval",
+   "title_zh": "Bootstrap 流程：重采样配对，读取区间",
+   "referenced_by": [
+    "lessons/33-paired-evals/README.md",
+    "lessons/33-paired-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "33-paired-evals-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/33-paired-evals-3.svg"
+   ],
+   "title_en": "What breaks a paired comparison",
+   "title_zh": "什么会破坏配对比较",
+   "referenced_by": [
+    "lessons/33-paired-evals/README.md",
+    "lessons/33-paired-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "33-paired-evals",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/33-paired-evals.svg"
+   ],
+   "title_en": "Paired evaluation and bootstrap intervals — diagram",
+   "title_zh": "配对评估与 Bootstrap 置信区间 — 图表",
+   "referenced_by": [
+    "lessons/33-paired-evals/README.md",
+    "lessons/33-paired-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "34-trace-evals-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/34-trace-evals-2.svg"
+   ],
+   "title_en": "How grade() checks a trace",
+   "title_zh": "grade() 如何检查轨迹",
+   "referenced_by": [
+    "lessons/34-trace-evals/README.md",
+    "lessons/34-trace-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "34-trace-evals-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/34-trace-evals-3.svg"
+   ],
+   "title_en": "Two failures a fluent answer hides",
+   "title_zh": "流畅答案掩盖的两种失败",
+   "referenced_by": [
+    "lessons/34-trace-evals/README.md",
+    "lessons/34-trace-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "34-trace-evals",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/34-trace-evals.svg"
+   ],
+   "title_en": "Trajectory evaluation and state-based checks — diagram",
+   "title_zh": "轨迹评估与状态验证 — 图表",
+   "referenced_by": [
+    "lessons/34-trace-evals/README.md",
+    "lessons/34-trace-evals/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "35-release-gates-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/35-release-gates-2.svg"
+   ],
+   "title_en": "Gate decision tree: rollback, hold, promote",
+   "title_zh": "门槛决策树：回滚、暂缓、放行",
+   "referenced_by": [
+    "lessons/35-release-gates/README.md",
+    "lessons/35-release-gates/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "35-release-gates-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 26,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/35-release-gates-3.svg"
+   ],
+   "title_en": "Canary rollout with monitoring and rollback",
+   "title_zh": "带监控与回滚的灰度发布",
+   "referenced_by": [
+    "lessons/35-release-gates/README.md",
+    "lessons/35-release-gates/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "35-release-gates",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 12,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/35-release-gates.svg"
+   ],
+   "title_en": "Canary rollout and release guardrails — diagram",
+   "title_zh": "灰度发布与门槛 — 图表",
+   "referenced_by": [
+    "lessons/35-release-gates/README.md",
+    "lessons/35-release-gates/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "36-model-routing-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/36-model-routing-2.svg"
+   ],
+   "title_en": "Cascade math: expected cost 2 vs always-large 5",
+   "title_zh": "级联算术：期望成本 2，对比全用大模型 5",
+   "referenced_by": [
+    "lessons/36-model-routing/README.md",
+    "lessons/36-model-routing/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "36-model-routing-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 38,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/36-model-routing-3.svg"
+   ],
+   "title_en": "Pareto frontier: dominated options drop out",
+   "title_zh": "帕累托前沿：被支配的选项出局",
+   "referenced_by": [
+    "lessons/36-model-routing/README.md",
+    "lessons/36-model-routing/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "36-model-routing",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/36-model-routing.svg"
+   ],
+   "title_en": "Model cascades and quality-cost frontiers — diagram",
+   "title_zh": "模型级联与质量成本前沿 — 图表",
+   "referenced_by": [
+    "lessons/36-model-routing/README.md",
+    "lessons/36-model-routing/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "37-grounding-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 5,
+   "notes": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/37-grounding-2.svg"
+   ],
+   "title_en": "Worked example: a quote that lives only in doc B",
+   "title_zh": "工程案例：只存在于文档 B 的引文",
+   "referenced_by": [
+    "lessons/37-grounding/README.md",
+    "lessons/37-grounding/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "37-grounding-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 7,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 42,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/37-grounding-3.svg"
+   ],
+   "title_en": "Existence is not entailment",
+   "title_zh": "存在不等于蕴含",
+   "referenced_by": [
+    "lessons/37-grounding/README.md",
+    "lessons/37-grounding/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "37-grounding",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 6,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/37-grounding.svg"
+   ],
+   "title_en": "Evidence grounding and citation validation — diagram",
+   "title_zh": "证据溯源与引用验证 — 图表",
+   "referenced_by": [
+    "lessons/37-grounding/README.md",
+    "lessons/37-grounding/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "38-backpressure-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 41,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/38-backpressure-2.svg"
+   ],
+   "title_en": "Three workers, capacity 2: the bounds hold",
+   "title_zh": "3 个工作者、容量 2：边界成立",
+   "referenced_by": [
+    "lessons/38-backpressure/README.md",
+    "lessons/38-backpressure/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "38-backpressure-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 38,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/38-backpressure-3.svg"
+   ],
+   "title_en": "Little's Law and the unbounded-queue failure",
+   "title_zh": "Little 定律与无界队列的失败",
+   "referenced_by": [
+    "lessons/38-backpressure/README.md",
+    "lessons/38-backpressure/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "38-backpressure",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "D",
+     "G",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 16,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/38-backpressure.svg"
+   ],
+   "title_en": "Bounded queues and backpressure — diagram",
+   "title_zh": "有界队列与背压 — 图表",
+   "referenced_by": [
+    "lessons/38-backpressure/README.md",
+    "lessons/38-backpressure/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "39-sql-transactions-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/39-sql-transactions-1.svg"
+   ],
+   "title_en": "debit() in one transaction: commit or rollback",
+   "title_zh": "debit() 在一个事务内：提交或回滚",
+   "referenced_by": [
+    "lessons/39-sql-transactions/README.md",
+    "lessons/39-sql-transactions/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "39-sql-transactions-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/39-sql-transactions-2.svg"
+   ],
+   "title_en": "Worked example: replay, conflict, insufficient balance",
+   "title_zh": "工程案例：重放、冲突、余额不足",
+   "referenced_by": [
+    "lessons/39-sql-transactions/README.md",
+    "lessons/39-sql-transactions/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "39-sql-transactions-3",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 4,
+   "notes": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/39-sql-transactions-3.svg"
+   ],
+   "title_en": "Crash after UPDATE: rollback proves atomicity",
+   "title_zh": "UPDATE 后崩溃：回滚证明原子性",
+   "referenced_by": [
+    "lessons/39-sql-transactions/README.md",
+    "lessons/39-sql-transactions/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "40-deterministic-replay-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 44,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/40-deterministic-replay-1.svg"
+   ],
+   "title_en": "Replay folds an ordered event history into state",
+   "title_zh": "重放把有序事件历史折叠成状态",
+   "referenced_by": [
+    "lessons/40-deterministic-replay/README.md",
+    "lessons/40-deterministic-replay/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "40-deterministic-replay-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 5,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 33,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/40-deterministic-replay-2.svg"
+   ],
+   "title_en": "Worked example: three events, zero new tool calls",
+   "title_zh": "工程案例：三个事件，零次新工具调用",
+   "referenced_by": [
+    "lessons/40-deterministic-replay/README.md",
+    "lessons/40-deterministic-replay/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "40-deterministic-replay-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 10,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/40-deterministic-replay-3.svg"
+   ],
+   "title_en": "Replay validation: gaps, duplicates and bad transitions",
+   "title_zh": "重放校验：缺口、重复与非法转移",
+   "referenced_by": [
+    "lessons/40-deterministic-replay/README.md",
+    "lessons/40-deterministic-replay/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "41-fencing-tokens-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/41-fencing-tokens-1.svg"
+   ],
+   "title_en": "Fencing tokens: rejecting stale workers in distributed execution.",
+   "title_zh": "Fencing token：拒绝分布式执行中的过期 worker。",
+   "referenced_by": [
+    "docs/EXPERT.md",
+    "docs/EXPERT.zh-CN.md",
+    "lessons/41-fencing-tokens/README.md",
+    "lessons/41-fencing-tokens/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "41-fencing-tokens-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 4,
+   "messages": 8,
+   "notes": 1,
+   "outputs": [
+    "docs/diagrams/mermaid/41-fencing-tokens-2.svg"
+   ],
+   "title_en": "Worked example: worker A pauses, worker B takes over",
+   "title_zh": "工程案例：工作者 A 暂停，工作者 B 接管",
+   "referenced_by": [
+    "lessons/41-fencing-tokens/README.md",
+    "lessons/41-fencing-tokens/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "41-fencing-tokens-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 40,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/41-fencing-tokens-3.svg"
+   ],
+   "title_en": "What fencing alone cannot tell the sink",
+   "title_zh": "仅靠 Fencing 时接收端无法知道的事",
+   "referenced_by": [
+    "lessons/41-fencing-tokens/README.md",
+    "lessons/41-fencing-tokens/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "42-authority-boundaries-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 42,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/42-authority-boundaries-1.svg"
+   ],
+   "title_en": "The runtime as reference monitor",
+   "title_zh": "运行时即引用监控器",
+   "referenced_by": [
+    "lessons/42-authority-boundaries/README.md",
+    "lessons/42-authority-boundaries/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "42-authority-boundaries-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 3,
+   "messages": 4,
+   "notes": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/42-authority-boundaries-2.svg"
+   ],
+   "title_en": "Worked example: a document asks for an address change",
+   "title_zh": "工程案例：文档要求改地址",
+   "referenced_by": [
+    "lessons/42-authority-boundaries/README.md",
+    "lessons/42-authority-boundaries/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "42-authority-boundaries-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 11,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 51,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/42-authority-boundaries-3.svg"
+   ],
+   "title_en": "Attack matrix: five forgeries, one answer",
+   "title_zh": "攻击矩阵：五种伪造，一个答案",
+   "referenced_by": [
+    "lessons/42-authority-boundaries/README.md",
+    "lessons/42-authority-boundaries/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "43-memory-lineage-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 30,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/43-memory-lineage-1.svg"
+   ],
+   "title_en": "Derivation graph and the transitive impact set",
+   "title_zh": "派生图与传递影响集",
+   "referenced_by": [
+    "lessons/43-memory-lineage/README.md",
+    "lessons/43-memory-lineage/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "43-memory-lineage-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 7,
+   "cycles": [],
+   "components": 3,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 59,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/43-memory-lineage-2.svg"
+   ],
+   "title_en": "Worked example: deleting message1 affects five nodes",
+   "title_zh": "工程案例：删除 message1 影响五个节点",
+   "referenced_by": [
+    "lessons/43-memory-lineage/README.md",
+    "lessons/43-memory-lineage/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "43-memory-lineage-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 41,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/43-memory-lineage-3.svg"
+   ],
+   "title_en": "Shared summaries: regenerate, do not blanket-erase",
+   "title_zh": "共享摘要：重新生成，而不是一概抹除",
+   "referenced_by": [
+    "lessons/43-memory-lineage/README.md",
+    "lessons/43-memory-lineage/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "44-trace-sampling-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 7,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 42,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/44-trace-sampling-1.svg"
+   ],
+   "title_en": "Head vs tail sampling and the Horvitz-Thompson fix",
+   "title_zh": "头部与尾部采样，以及 Horvitz-Thompson 修正",
+   "referenced_by": [
+    "lessons/44-trace-sampling/README.md",
+    "lessons/44-trace-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "44-trace-sampling-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/44-trace-sampling-2.svg"
+   ],
+   "title_en": "Worked example: naive 16.95 percent vs true 2 percent",
+   "title_zh": "工程案例：朴素的 16.95% 对比真实的 2%",
+   "referenced_by": [
+    "lessons/44-trace-sampling/README.md",
+    "lessons/44-trace-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "44-trace-sampling-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/44-trace-sampling-3.svg"
+   ],
+   "title_en": "What breaks the estimator: clipping, ratios, correlation",
+   "title_zh": "什么会破坏估计器：截断、比值、相关性",
+   "referenced_by": [
+    "lessons/44-trace-sampling/README.md",
+    "lessons/44-trace-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "45-calibration-abstention-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/45-calibration-abstention-1.svg"
+   ],
+   "title_en": "Brier score, coverage and selective risk",
+   "title_zh": "Brier 分数、覆盖率与选择性风险",
+   "referenced_by": [
+    "lessons/45-calibration-abstention/README.md",
+    "lessons/45-calibration-abstention/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "45-calibration-abstention-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/45-calibration-abstention-2.svg"
+   ],
+   "title_en": "Worked example: threshold 0.8 vs 0.95",
+   "title_zh": "工程案例：阈值 0.8 对比 0.95",
+   "referenced_by": [
+    "lessons/45-calibration-abstention/README.md",
+    "lessons/45-calibration-abstention/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "45-calibration-abstention-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 41,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/45-calibration-abstention-3.svg"
+   ],
+   "title_en": "Higher threshold, same risk: when confidence misranks",
+   "title_zh": "阈值更高、风险不变：置信度排序失灵时",
+   "referenced_by": [
+    "lessons/45-calibration-abstention/README.md",
+    "lessons/45-calibration-abstention/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "46-grouped-eval-splits-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/46-grouped-eval-splits-1.svg"
+   ],
+   "title_en": "Split by group, not by row",
+   "title_zh": "按组切分，而不是按行切分",
+   "referenced_by": [
+    "lessons/46-grouped-eval-splits/README.md",
+    "lessons/46-grouped-eval-splits/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "46-grouped-eval-splits-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 42,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/46-grouped-eval-splits-2.svg"
+   ],
+   "title_en": "Worked example: ticket A's three variants stay together",
+   "title_zh": "工程案例：工单 A 的三个变体待在一起",
+   "referenced_by": [
+    "lessons/46-grouped-eval-splits/README.md",
+    "lessons/46-grouped-eval-splits/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "46-grouped-eval-splits-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 39,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/46-grouped-eval-splits-3.svg"
+   ],
+   "title_en": "Random row split leaks near-duplicates",
+   "title_zh": "随机按行切分会泄漏近重复样本",
+   "referenced_by": [
+    "lessons/46-grouped-eval-splits/README.md",
+    "lessons/46-grouped-eval-splits/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "47-discounted-returns-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/47-discounted-returns-1.svg"
+   ],
+   "title_en": "Discounted returns and terminal masks",
+   "title_zh": "Discounted returns and terminal masks",
+   "referenced_by": [
+    "lessons/47-discounted-returns/README.md",
+    "lessons/47-discounted-returns/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "48-gae-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/48-gae-1.svg"
+   ],
+   "title_en": "Generalized advantage estimation",
+   "title_zh": "Generalized advantage estimation",
+   "referenced_by": [
+    "lessons/48-gae/README.md",
+    "lessons/48-gae/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "49-ppo-objective-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 27,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/49-ppo-objective-1.svg"
+   ],
+   "title_en": "PPO clipped surrogate",
+   "title_zh": "PPO clipped surrogate",
+   "referenced_by": [
+    "lessons/49-ppo-objective/README.md",
+    "lessons/49-ppo-objective/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "50-dpo-loss-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/50-dpo-loss-1.svg"
+   ],
+   "title_en": "Direct preference optimization loss",
+   "title_zh": "Direct preference optimization loss",
+   "referenced_by": [
+    "lessons/50-dpo-loss/README.md",
+    "lessons/50-dpo-loss/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "51-grpo-advantages-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/51-grpo-advantages-1.svg"
+   ],
+   "title_en": "GRPO group-relative advantages",
+   "title_zh": "GRPO group-relative advantages",
+   "referenced_by": [
+    "lessons/51-grpo-advantages/README.md",
+    "lessons/51-grpo-advantages/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "52-reinforce-bandit-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/52-reinforce-bandit-1.svg"
+   ],
+   "title_en": "REINFORCE on a verifiable bandit",
+   "title_zh": "REINFORCE on a verifiable bandit",
+   "referenced_by": [
+    "lessons/52-reinforce-bandit/README.md",
+    "lessons/52-reinforce-bandit/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "53-beam-search-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/53-beam-search-1.svg"
+   ],
+   "title_en": "Bounded beam search and planning",
+   "title_zh": "Bounded beam search and planning",
+   "referenced_by": [
+    "lessons/53-beam-search/README.md",
+    "lessons/53-beam-search/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "54-online-attention-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/54-online-attention-1.svg"
+   ],
+   "title_en": "Online softmax and tiled attention",
+   "title_zh": "Online softmax and tiled attention",
+   "referenced_by": [
+    "lessons/54-online-attention/README.md",
+    "lessons/54-online-attention/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "55-kv-memory-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 24,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/55-kv-memory-1.svg"
+   ],
+   "title_en": "KV cache memory and page fragmentation",
+   "title_zh": "KV cache memory and page fragmentation",
+   "referenced_by": [
+    "lessons/55-kv-memory/README.md",
+    "lessons/55-kv-memory/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "56-prefix-cache-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/56-prefix-cache-1.svg"
+   ],
+   "title_en": "Prefix reuse and cache isolation",
+   "title_zh": "Prefix reuse and cache isolation",
+   "referenced_by": [
+    "lessons/56-prefix-cache/README.md",
+    "lessons/56-prefix-cache/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "57-speculative-sampling-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/57-speculative-sampling-1.svg"
+   ],
+   "title_en": "Speculative sampling distribution correction",
+   "title_zh": "Speculative sampling distribution correction",
+   "referenced_by": [
+    "lessons/57-speculative-sampling/README.md",
+    "lessons/57-speculative-sampling/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "58-continuous-batching-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/58-continuous-batching-1.svg"
+   ],
+   "title_en": "Continuous batching scheduling",
+   "title_zh": "Continuous batching scheduling",
+   "referenced_by": [
+    "lessons/58-continuous-batching/README.md",
+    "lessons/58-continuous-batching/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "59-ast-index-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 18,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/59-ast-index-1.svg"
+   ],
+   "title_en": "Python AST symbol indexing",
+   "title_zh": "Python AST symbol indexing",
+   "referenced_by": [
+    "lessons/59-ast-index/README.md",
+    "lessons/59-ast-index/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "60-file-windows-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/60-file-windows-1.svg"
+   ],
+   "title_en": "Bounded repository context windows",
+   "title_zh": "Bounded repository context windows",
+   "referenced_by": [
+    "lessons/60-file-windows/README.md",
+    "lessons/60-file-windows/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "61-guarded-edits-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/61-guarded-edits-1.svg"
+   ],
+   "title_en": "Guarded edits and optimistic concurrency",
+   "title_zh": "Guarded edits and optimistic concurrency",
+   "referenced_by": [
+    "lessons/61-guarded-edits/README.md",
+    "lessons/61-guarded-edits/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "62-pass-at-k-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/62-pass-at-k-1.svg"
+   ],
+   "title_en": "Unbiased finite-sample pass@k",
+   "title_zh": "Unbiased finite-sample pass@k",
+   "referenced_by": [
+    "lessons/62-pass-at-k/README.md",
+    "lessons/62-pass-at-k/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "63-maxsim-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/63-maxsim-1.svg"
+   ],
+   "title_en": "Late-interaction token retrieval",
+   "title_zh": "Late-interaction token retrieval",
+   "referenced_by": [
+    "lessons/63-maxsim/README.md",
+    "lessons/63-maxsim/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "64-constrained-decoding-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/64-constrained-decoding-1.svg"
+   ],
+   "title_en": "Finite-language constrained decoding",
+   "title_zh": "Finite-language constrained decoding",
+   "referenced_by": [
+    "lessons/64-constrained-decoding/README.md",
+    "lessons/64-constrained-decoding/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "65-bpe-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/65-bpe-1.svg"
+   ],
+   "title_en": "Byte-pair encoding: one merge step",
+   "title_zh": "Byte-pair encoding: one merge step",
+   "referenced_by": [
+    "lessons/65-bpe/README.md",
+    "lessons/65-bpe/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "66-masked-nll-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/66-masked-nll-1.svg"
+   ],
+   "title_en": "Masked sequence negative log-likelihood",
+   "title_zh": "Masked sequence negative log-likelihood",
+   "referenced_by": [
+    "lessons/66-masked-nll/README.md",
+    "lessons/66-masked-nll/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "67-information-theory-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 25,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/67-information-theory-1.svg"
+   ],
+   "title_en": "Entropy, cross-entropy and KL divergence",
+   "title_zh": "Entropy, cross-entropy and KL divergence",
+   "referenced_by": [
+    "lessons/67-information-theory/README.md",
+    "lessons/67-information-theory/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "68-cosine-geometry-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 14,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/68-cosine-geometry-1.svg"
+   ],
+   "title_en": "Cosine geometry and normalization",
+   "title_zh": "Cosine geometry and normalization",
+   "referenced_by": [
+    "lessons/68-cosine-geometry/README.md",
+    "lessons/68-cosine-geometry/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "69-stop-sequences-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/69-stop-sequences-1.svg"
+   ],
+   "title_en": "Streaming stop-sequence detection",
+   "title_zh": "Streaming stop-sequence detection",
+   "referenced_by": [
+    "lessons/69-stop-sequences/README.md",
+    "lessons/69-stop-sequences/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "70-value-iteration-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/70-value-iteration-1.svg"
+   ],
+   "title_en": "MDP value iteration and Bellman optimality",
+   "title_zh": "MDP value iteration and Bellman optimality",
+   "referenced_by": [
+    "lessons/70-value-iteration/README.md",
+    "lessons/70-value-iteration/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "71-q-learning-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/71-q-learning-1.svg"
+   ],
+   "title_en": "Tabular Q-learning update",
+   "title_zh": "Tabular Q-learning update",
+   "referenced_by": [
+    "lessons/71-q-learning/README.md",
+    "lessons/71-q-learning/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "72-rloo-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/72-rloo-1.svg"
+   ],
+   "title_en": "Leave-one-out reward baselines",
+   "title_zh": "Leave-one-out reward baselines",
+   "referenced_by": [
+    "lessons/72-rloo/README.md",
+    "lessons/72-rloo/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "73-reward-audit-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/73-reward-audit-1.svg"
+   ],
+   "title_en": "Reward hacking and proxy auditing",
+   "title_zh": "Reward hacking and proxy auditing",
+   "referenced_by": [
+    "lessons/73-reward-audit/README.md",
+    "lessons/73-reward-audit/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "74-ucb-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/74-ucb-1.svg"
+   ],
+   "title_en": "Upper confidence bound for exploration",
+   "title_zh": "Upper confidence bound for exploration",
+   "referenced_by": [
+    "lessons/74-ucb/README.md",
+    "lessons/74-ucb/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "75-self-consistency-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/75-self-consistency-1.svg"
+   ],
+   "title_en": "Self-consistency and answer aggregation",
+   "title_zh": "Self-consistency and answer aggregation",
+   "referenced_by": [
+    "lessons/75-self-consistency/README.md",
+    "lessons/75-self-consistency/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "76-best-of-n-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 16,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/76-best-of-n-1.svg"
+   ],
+   "title_en": "Best-of-N with an independent verifier",
+   "title_zh": "Best-of-N with an independent verifier",
+   "referenced_by": [
+    "lessons/76-best-of-n/README.md",
+    "lessons/76-best-of-n/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "77-a-star-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 13,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/77-a-star-1.svg"
+   ],
+   "title_en": "A* graph search and admissible heuristics",
+   "title_zh": "A* graph search and admissible heuristics",
+   "referenced_by": [
+    "lessons/77-a-star/README.md",
+    "lessons/77-a-star/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "78-mcts-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/78-mcts-1.svg"
+   ],
+   "title_en": "Monte Carlo tree search with UCT",
+   "title_zh": "Monte Carlo tree search with UCT",
+   "referenced_by": [
+    "lessons/78-mcts/README.md",
+    "lessons/78-mcts/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "79-critical-path-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/79-critical-path-1.svg"
+   ],
+   "title_en": "Critical-path planning under dependencies",
+   "title_zh": "Critical-path planning under dependencies",
+   "referenced_by": [
+    "lessons/79-critical-path/README.md",
+    "lessons/79-critical-path/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "80-weighted-lru-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/80-weighted-lru-1.svg"
+   ],
+   "title_en": "Byte-budgeted LRU cache",
+   "title_zh": "Byte-budgeted LRU cache",
+   "referenced_by": [
+    "lessons/80-weighted-lru/README.md",
+    "lessons/80-weighted-lru/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "81-memory-ttl-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/81-memory-ttl-1.svg"
+   ],
+   "title_en": "TTL and time-aware memory retrieval",
+   "title_zh": "TTL and time-aware memory retrieval",
+   "referenced_by": [
+    "lessons/81-memory-ttl/README.md",
+    "lessons/81-memory-ttl/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "82-memory-ranking-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/82-memory-ranking-1.svg"
+   ],
+   "title_en": "Recency, relevance and importance scoring",
+   "title_zh": "Recency, relevance and importance scoring",
+   "referenced_by": [
+    "lessons/82-memory-ranking/README.md",
+    "lessons/82-memory-ranking/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "83-mmr-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/83-mmr-1.svg"
+   ],
+   "title_en": "Maximal marginal relevance for context diversity",
+   "title_zh": "Maximal marginal relevance for context diversity",
+   "referenced_by": [
+    "lessons/83-mmr/README.md",
+    "lessons/83-mmr/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "84-evidence-cover-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/84-evidence-cover-1.svg"
+   ],
+   "title_en": "Budgeted evidence coverage",
+   "title_zh": "Budgeted evidence coverage",
+   "referenced_by": [
+    "lessons/84-evidence-cover/README.md",
+    "lessons/84-evidence-cover/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "85-ece-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/85-ece-1.svg"
+   ],
+   "title_en": "Expected calibration error and reliability bins",
+   "title_zh": "Expected calibration error and reliability bins",
+   "referenced_by": [
+    "lessons/85-ece/README.md",
+    "lessons/85-ece/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "86-mcnemar-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/86-mcnemar-1.svg"
+   ],
+   "title_en": "Paired binary testing: exact McNemar",
+   "title_zh": "Paired binary testing: exact McNemar",
+   "referenced_by": [
+    "lessons/86-mcnemar/README.md",
+    "lessons/86-mcnemar/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "87-error-budget-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/87-error-budget-1.svg"
+   ],
+   "title_en": "SLO error budgets and burn rates",
+   "title_zh": "SLO error budgets and burn rates",
+   "referenced_by": [
+    "lessons/87-error-budget/README.md",
+    "lessons/87-error-budget/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "88-fair-queue-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 15,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/88-fair-queue-1.svg"
+   ],
+   "title_en": "Deficit round-robin for variable-cost tools",
+   "title_zh": "Deficit round-robin for variable-cost tools",
+   "referenced_by": [
+    "lessons/88-fair-queue/README.md",
+    "lessons/88-fair-queue/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "89-import-graph-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 24,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/89-import-graph-1.svg"
+   ],
+   "title_en": "Static import dependency extraction",
+   "title_zh": "Static import dependency extraction",
+   "referenced_by": [
+    "lessons/89-import-graph/README.md",
+    "lessons/89-import-graph/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "90-change-impact-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/90-change-impact-1.svg"
+   ],
+   "title_en": "Reverse dependency change-impact analysis",
+   "title_zh": "Reverse dependency change-impact analysis",
+   "referenced_by": [
+    "lessons/90-change-impact/README.md",
+    "lessons/90-change-impact/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "91-line-hunks-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 22,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/91-line-hunks-1.svg"
+   ],
+   "title_en": "Exact line-hunk patch application",
+   "title_zh": "Exact line-hunk patch application",
+   "referenced_by": [
+    "lessons/91-line-hunks/README.md",
+    "lessons/91-line-hunks/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "92-path-boundary-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 17,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/92-path-boundary-1.svg"
+   ],
+   "title_en": "Repository path containment and symlinks",
+   "title_zh": "Repository path containment and symlinks",
+   "referenced_by": [
+    "lessons/92-path-boundary/README.md",
+    "lessons/92-path-boundary/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "93-test-selection-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/93-test-selection-1.svg"
+   ],
+   "title_en": "Regression test selection from coverage",
+   "title_zh": "Regression test selection from coverage",
+   "referenced_by": [
+    "lessons/93-test-selection/README.md",
+    "lessons/93-test-selection/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "94-context-dependencies-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 19,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/94-context-dependencies-1.svg"
+   ],
+   "title_en": "Dependency-aware context packing",
+   "title_zh": "Dependency-aware context packing",
+   "referenced_by": [
+    "lessons/94-context-dependencies/README.md",
+    "lessons/94-context-dependencies/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "95-egress-policy-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/95-egress-policy-1.svg"
+   ],
+   "title_en": "Strict network egress policy for tools",
+   "title_zh": "Strict network egress policy for tools",
+   "referenced_by": [
+    "lessons/95-egress-policy/README.md",
+    "lessons/95-egress-policy/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "96-saga-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/96-saga-1.svg"
+   ],
+   "title_en": "Saga compensation for partial workflows",
+   "title_zh": "Saga compensation for partial workflows",
+   "referenced_by": [
+    "lessons/96-saga/README.md",
+    "lessons/96-saga/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "97-deadline-propagation-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/97-deadline-propagation-1.svg"
+   ],
+   "title_en": "End-to-end deadline propagation",
+   "title_zh": "End-to-end deadline propagation",
+   "referenced_by": [
+    "lessons/97-deadline-propagation/README.md",
+    "lessons/97-deadline-propagation/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "98-stream-latency-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 20,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/98-stream-latency-1.svg"
+   ],
+   "title_en": "TTFT, inter-token latency and throughput",
+   "title_zh": "TTFT, inter-token latency and throughput",
+   "referenced_by": [
+    "lessons/98-stream-latency/README.md",
+    "lessons/98-stream-latency/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "99-temporal-alignment-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 21,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/99-temporal-alignment-1.svg"
+   ],
+   "title_en": "Multimodal timestamp alignment",
+   "title_zh": "Multimodal timestamp alignment",
+   "referenced_by": [
+    "lessons/99-temporal-alignment/README.md",
+    "lessons/99-temporal-alignment/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-http-basics-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 2,
+   "edges": 2,
+   "cycles": [
+    [
+     "Client",
+     "Server",
+     "Client"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 2
+   },
+   "longest_label": 26,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-http-basics-1.svg"
+   ],
+   "title_en": "One HTTP exchange: the client sends a request, the server sends a response",
+   "title_zh": "一次 HTTP 交换：客户端发请求，服务端发响应",
+   "referenced_by": [
+    "docs/basics/http-basics.md",
+    "docs/basics/http-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-http-basics-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 3,
+   "edges": 2,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 3
+   },
+   "longest_label": 57,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-http-basics-2.svg"
+   ],
+   "title_en": "A request and its response, step by step, for order A100",
+   "title_zh": "请求与响应逐步拆解：以 A100 订单为例",
+   "referenced_by": [
+    "docs/basics/http-basics.md",
+    "docs/basics/http-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-http-basics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 2,
+   "edges": 0,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 2
+   },
+   "longest_label": 49,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-http-basics-3.svg"
+   ],
+   "title_en": "401 vs 403: unknown identity vs a known identity that is refused",
+   "title_zh": "401 与 403：身份未知 vs 身份已知但被拒绝",
+   "referenced_by": [
+    "docs/basics/http-basics.md",
+    "docs/basics/http-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-llm-basics-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 5,
+   "edges": 5,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "D",
+     "E",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 36,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-llm-basics-1.svg"
+   ],
+   "title_en": "How a language model writes: predict one token, append it, repeat",
+   "title_zh": "语言模型怎么写字：预测一个 token，追加，再重复",
+   "referenced_by": [
+    "docs/basics/llm-basics.md",
+    "docs/basics/llm-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-llm-basics-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 57,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-llm-basics-2.svg"
+   ],
+   "title_en": "From a probability distribution to one sampled token: temperature, then top-p",
+   "title_zh": "从概率分布到一个被采样的 token：先温度，再 top-p",
+   "referenced_by": [
+    "docs/basics/llm-basics.md",
+    "docs/basics/llm-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-llm-basics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 2,
+   "edges": 0,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 2
+   },
+   "longest_label": 53,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-llm-basics-3.svg"
+   ],
+   "title_en": "Fixing a hallucination: turning the temperature down does not help; grounding does",
+   "title_zh": "修复幻觉：调低温度没用，grounding 才有用",
+   "referenced_by": [
+    "docs/basics/llm-basics.md",
+    "docs/basics/llm-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-production-basics-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 5,
+   "edges": 4,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 50,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-production-basics-1.svg"
+   ],
+   "title_en": "Production in one picture: trace, measure, set an SLO, eval",
+   "title_zh": "生产一张图讲清：trace、度量、定 SLO、做评估",
+   "referenced_by": [
+    "docs/basics/production-basics.md",
+    "docs/basics/production-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-production-basics-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 5,
+   "edges": 4,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 39,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-production-basics-2.svg"
+   ],
+   "title_en": "Little's Law: arrival rate times time in system tells you how many workers you need",
+   "title_zh": "Little 定律：到达率乘以在系统内的时间，告诉你需要多少 worker",
+   "referenced_by": [
+    "docs/basics/production-basics.md",
+    "docs/basics/production-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-production-basics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 2,
+   "edges": 0,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 2
+   },
+   "longest_label": 39,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-production-basics-3.svg"
+   ],
+   "title_en": "The mean hides the slow requests; percentiles show them",
+   "title_zh": "均值藏起了慢请求；百分位把它们露出来",
+   "referenced_by": [
+    "docs/basics/production-basics.md",
+    "docs/basics/production-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-python-basics-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 5,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 35,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-python-basics-1.svg"
+   ],
+   "title_en": "The building blocks of a program: variables, functions, lists and dicts, JSON, errors and tests",
+   "title_zh": "一个程序的构成单元：变量、函数、列表与字典、JSON、错误与测试",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/RESOURCES.md",
+    "docs/RESOURCES.zh-CN.md",
+    "docs/basics/python-basics.md",
+    "docs/basics/python-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-python-basics-2",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 2,
+   "messages": 4,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-python-basics-2.svg"
+   ],
+   "title_en": "A function call: the caller hands over 21, double returns 42",
+   "title_zh": "一次函数调用：调用方递入 21，double 返回 42",
+   "referenced_by": [
+    "docs/basics/python-basics.md",
+    "docs/basics/python-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-python-basics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 2,
+   "edges": 1,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 2
+   },
+   "longest_label": 39,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-python-basics-3.svg"
+   ],
+   "title_en": "`=` binds a name to a value; `==` asks whether two things are equal",
+   "title_zh": "`=` 把名字绑定到值；`==` 问两样东西是否相等",
+   "referenced_by": [
+    "docs/basics/python-basics.md",
+    "docs/basics/python-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-retrieval-basics-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 5,
+   "edges": 4,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 39,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-retrieval-basics-1.svg"
+   ],
+   "title_en": "Retrieval in one picture: search first, then answer from the passages",
+   "title_zh": "检索一张图讲清：先搜索，再根据段落作答",
+   "referenced_by": [
+    "docs/basics/retrieval-basics.md",
+    "docs/basics/retrieval-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-retrieval-basics-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 33,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-retrieval-basics-2.svg"
+   ],
+   "title_en": "The RAG pipeline: documents to chunks to embeddings to an answer with citations",
+   "title_zh": "RAG 流程：文档 → 切片 → embedding → 带引用的答案",
+   "referenced_by": [
+    "docs/basics/retrieval-basics.md",
+    "docs/basics/retrieval-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "basics-retrieval-basics-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 5,
+   "edges": 0,
+   "cycles": [],
+   "components": 5,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 53,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/basics-retrieval-basics-3.svg"
+   ],
+   "title_en": "BM25 vs dense retrieval: exact terms vs paraphrases",
+   "title_zh": "BM25 与 dense 检索：精确词条 vs 改述",
+   "referenced_by": [
+    "docs/basics/retrieval-basics.md",
+    "docs/basics/retrieval-basics.zh-CN.md"
+   ]
+  },
+  {
+   "id": "capstone-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 13,
+   "edges": 13,
+   "cycles": [
+    [
+     "R",
+     "M",
+     "R"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 13
+   },
+   "longest_label": 48,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/capstone-2.svg"
+   ],
+   "title_en": "Capstone architecture: runtime, tools, and extensions",
+   "title_zh": "毕业项目架构：runtime、工具与扩展",
+   "referenced_by": [
+    "capstone/README.md",
+    "capstone/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "capstone-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 6,
+   "edges": 5,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 85,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/capstone-3.svg"
+   ],
+   "title_en": "Capstone build order: Projects 1-8",
+   "title_zh": "毕业项目搭建顺序：项目 1–8",
+   "referenced_by": [
+    "capstone/README.md",
+    "capstone/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "capstone",
+   "source": "mermaid",
+   "type": "sequence",
+   "participants": 4,
+   "messages": 8,
+   "notes": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/capstone.svg"
+   ],
+   "title_en": "Capstone: a customer support agent",
+   "title_zh": "毕业项目：客服 Agent",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "capstone/README.md",
+    "capstone/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 6,
+    "diamond": 1
+   },
+   "longest_label": 53,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-1.svg"
+   ],
+   "title_en": "the agent loop in plain Python: a list of message dicts, a dict of tool arguments, and a function that returns a value.",
+   "title_zh": "纯 Python 的 agent 循环：消息 dict 的列表、工具参数 dict，以及返回值的函数。",
+   "referenced_by": [
+    "docs/foundations/01-python.md",
+    "docs/foundations/01-python.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TB",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 78,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-2.svg"
+   ],
+   "title_en": "shallow vs deep copy on a 10,000-message history: about 1,000x apart in cost, and only the deep copy is safe from nested mutation.",
+   "title_zh": "10,000 条消息历史上的浅拷贝与深拷贝：成本相差约 1,000 倍，只有深拷贝能防嵌套修改。",
+   "referenced_by": [
+    "docs/foundations/01-python.md",
+    "docs/foundations/01-python.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 93,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-3.svg"
+   ],
+   "title_en": "the str/bytes boundary: decode on input, work in str, encode on output; records are frozen dataclasses.",
+   "title_zh": "str/bytes 边界：输入时解码、内部全用 str、输出时编码；记录用 frozen dataclass。",
+   "referenced_by": [
+    "docs/foundations/01-python.md",
+    "docs/foundations/01-python.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-2-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 94,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-2-2.svg"
+   ],
+   "title_en": "the mutable-default trap: one shared list makes turn 2 inherit turn 1's history; the fix is history=None plus a copy inside.",
+   "title_zh": "可变默认值陷阱：一个共享列表让第 2 轮继承第 1 轮的历史；修复是 history=None 加函数内拷贝。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-2.md",
+    "docs/foundations/01-python-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-2-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 59,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-2-3.svg"
+   ],
+   "title_en": "True is not an integer: isinstance(True, int) is True, so a strict type(value) is int check is needed at the boundary.",
+   "title_zh": "True 不是整数：isinstance(True, int) 为 True，所以边界处要用严格的 type(value) is int 检查。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-2.md",
+    "docs/foundations/01-python-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 9,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7,
+    "diamond": 2
+   },
+   "longest_label": 32,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-2.svg"
+   ],
+   "title_en": "a JSON message becomes a function call only after parsing, shape validation and authorization — in that order.",
+   "title_zh": "JSON 消息只有依次经过解析、形状校验和授权之后，才能变成一次函数调用。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-2.md",
+    "docs/foundations/01-python-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-3-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 81,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-3-1.svg"
+   ],
+   "title_en": "the validator test matrix: 3 shapes x 2 roles x 2 transports = 12 cases, including the stranger-with-valid-shape authorization test.",
+   "title_zh": "校验器测试矩阵：3 种形状 × 2 种角色 × 2 种传输 = 12 个用例，包括陌生人加合法形状的授权测试。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-3.md",
+    "docs/foundations/01-python-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-3-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 73,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-3-2.svg"
+   ],
+   "title_en": "the cost of a growing loop: 50 turns x 10,000 tokens = 500,000 tokens, and s += chunk is O(n^2) while join is O(n).",
+   "title_zh": "循环增长的代价：50 轮 × 10,000 token = 500,000 token；s += chunk 是 O(n²)，join 是 O(n)。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-3.md",
+    "docs/foundations/01-python-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-01-python-part-3-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 6,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 58,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-01-python-part-3-3.svg"
+   ],
+   "title_en": "dependency injection: inject a fake fetch, a fake clock and a seeded RNG, and the test runs in milliseconds with no live call.",
+   "title_zh": "依赖注入：注入假 fetch、假时钟和固定种子的随机数，测试毫秒级跑完，不发真实请求。",
+   "referenced_by": [
+    "docs/foundations/01-python-part-3.md",
+    "docs/foundations/01-python-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7,
+    "diamond": 1
+   },
+   "longest_label": 90,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-1.svg"
+   ],
+   "title_en": "status class decides the retry policy: never retry 400/403, retry 429 only after Retry-After, retry 5xx with backoff.",
+   "title_zh": "状态码类别决定重试策略：400/403 绝不重试，429 只在 Retry-After 之后重试，5xx 用退避重试。",
+   "referenced_by": [
+    "docs/foundations/02-http.md",
+    "docs/foundations/02-http.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 90,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-2.svg"
+   ],
+   "title_en": "offset drift on 100 orders: inserts duplicate items 18-20, deletes silently skip items 21-23, and the client sees 97 of 100 with no error.",
+   "title_zh": "100 个订单上的 offset 漂移：插入让 18–20 号重复，删除让 21–23 号悄悄丢失，客户端只看到 97/100 且无任何错误。",
+   "referenced_by": [
+    "docs/foundations/02-http.md",
+    "docs/foundations/02-http.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 11,
+   "edges": 12,
+   "cycles": [
+    [
+     "B",
+     "D",
+     "E",
+     "F",
+     "H",
+     "J",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 8,
+    "diamond": 3
+   },
+   "longest_label": 46,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-3.svg"
+   ],
+   "title_en": "the collector's four defenses: a seen set of IDs, a visited set of cursors, a page budget of 50, and a time cap.",
+   "title_zh": "收集器的四道防线：ID 的 seen 集合、游标的 visited 集合、50 页预算和时间上限。",
+   "referenced_by": [
+    "docs/foundations/02-http.md",
+    "docs/foundations/02-http.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-2-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 12,
+   "edges": 11,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 12
+   },
+   "longest_label": 83,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-2-2.svg"
+   ],
+   "title_en": "the retry schedule: caps 0.25/0.5/1/2/4 s sum to 7.75 s of backoff, so five 2 s attempts can take 17.75 s end to end.",
+   "title_zh": "重试计划：退避上限 0.25/0.5/1/2/4 秒共 7.75 秒，5 次 2 秒尝试端到端可达 17.75 秒。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-2.md",
+    "docs/foundations/02-http-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-2-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 100,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-2-3.svg"
+   ],
+   "title_en": "a semaphore bounds concurrency, not rate: semaphore 5 at 20 ms latency allows 250 QPS against a 10 QPS limit.",
+   "title_zh": "信号量限制并发数，不限制速率：信号量 5、延迟 20 毫秒时可达 250 QPS，远超 10 QPS 的限额。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-2.md",
+    "docs/foundations/02-http-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 9,
+   "cycles": [
+    [
+     "B",
+     "C",
+     "E",
+     "F",
+     "B"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7,
+    "diamond": 2
+   },
+   "longest_label": 49,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-2.svg"
+   ],
+   "title_en": "one request's lifecycle — success, retryable failure, and the timeout branch that must reconcile instead of retrying.",
+   "title_zh": "一次请求的生命周期——成功、可重试失败，以及超时分支：超时必须对账，而不是重试。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-2.md",
+    "docs/foundations/02-http-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-3-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 73,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-3-1.svg"
+   ],
+   "title_en": "index lookup on 1,000,000 orders: a scan averages 500,000 rows, a B-tree index about 20 comparisons, paid for on every write.",
+   "title_zh": "1,000,000 个订单上的索引查找：无索引平均扫描 500,000 行，B 树索引约 20 次比较，代价在每次写入时支付。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-3.md",
+    "docs/foundations/02-http-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-3-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 104,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-3-2.svg"
+   ],
+   "title_en": "a transaction covers the database, not the world: the outbox writes the intent and the record in one transaction, then a worker delivers it.",
+   "title_zh": "事务只覆盖数据库，不覆盖世界：outbox 把意图和记录写进同一个事务，再由 worker 投递。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-3.md",
+    "docs/foundations/02-http-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-02-http-part-3-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 98,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-02-http-part-3-3.svg"
+   ],
+   "title_en": "the connection pool: 10 connections and 50 concurrent requests leave 40 waiting, about 0.8 s at the back of the queue.",
+   "title_zh": "连接池：10 个连接、50 个并发请求时 40 个在等待，队尾约等 0.8 秒。",
+   "referenced_by": [
+    "docs/foundations/02-http-part-3.md",
+    "docs/foundations/02-http-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 76,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-2.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "foundations-03-llm-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6,
+    "diamond": 1
+   },
+   "longest_label": 99,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-3.svg"
+   ],
+   "title_en": "greedy vs temperature sampling: low entropy means the model is certain, not that it is right.",
+   "title_zh": "贪心与温度采样：低熵只说明模型确定，不说明它正确。",
+   "referenced_by": [
+    "docs/foundations/03-llm.md",
+    "docs/foundations/03-llm.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-part-2-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 93,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-part-2-1.svg"
+   ],
+   "title_en": "KV-cache memory per token: 0.5 MB for a 32-layer, d = 4096 model and 2.5 MB for an 80-layer, d = 8192 model.",
+   "title_zh": "每 token 的 KV cache 显存：32 层、d = 4096 的模型约 0.5 MB，80 层、d = 8192 的模型约 2.5 MB。",
+   "referenced_by": [
+    "docs/foundations/03-llm-part-2.md",
+    "docs/foundations/03-llm-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-part-2-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 83,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-part-2-2.svg"
+   ],
+   "title_en": "same workload, three model sizes: $0.0012 vs $0.0160 vs $0.1275 per run, and a 5-turn loop at 12.9 s per turn is about 65 s.",
+   "title_zh": "同一工作负载、三种模型规模：每次运行 $0.0012 / $0.0160 / $0.1275；每轮 12.9 秒的 5 轮循环约 65 秒。",
+   "referenced_by": [
+    "docs/foundations/03-llm-part-2.md",
+    "docs/foundations/03-llm-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-part-3-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 79,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-part-3-1.svg"
+   ],
+   "title_en": "one turn's 32k budget: 2k system, 4k schemas, 8k evidence, 8k history, 2k notes, 8k reserved for output.",
+   "title_zh": "一轮的 32k 预算：2k 系统指令、4k schema、8k 检索证据、8k 对话历史、2k 工作笔记、8k 预留输出。",
+   "referenced_by": [
+    "docs/foundations/03-llm-part-3.md",
+    "docs/foundations/03-llm-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-part-3-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 6,
+   "edges": 5,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 91,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-part-3-2.svg"
+   ],
+   "title_en": "context overflow mid-loop: history grows while the output reservation stays fixed; compact at 70% and checkpoint.",
+   "title_zh": "循环中途上下文溢出：历史在增长，输出预留固定不变；用到 70% 就压缩并 checkpoint。",
+   "referenced_by": [
+    "docs/foundations/03-llm-part-3.md",
+    "docs/foundations/03-llm-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm-part-3-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 12,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 67,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm-part-3-3.svg"
+   ],
+   "title_en": "six LLM failure modes, one common thread: the fix lives in the runtime, not in the prompt.",
+   "title_zh": "六种 LLM 故障模式，共同点：修复在 runtime 里，不在提示里。",
+   "referenced_by": [
+    "docs/foundations/03-llm-part-3.md",
+    "docs/foundations/03-llm-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-03-llm",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-03-llm.svg"
+   ],
+   "title_en": "LLM foundations: prediction is the whole trick; the rest is scaffolding",
+   "title_zh": "LLM 基础：预测就是全部诀窍，其余都是脚手架",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/foundations/03-llm.md",
+    "docs/foundations/03-llm.zh-CN.md",
+    "docs/foundations/README.md",
+    "docs/foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 6,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 87,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-1.svg"
+   ],
+   "title_en": "cosine similarity: the cosine of the angle between two vectors; 1 is the same direction, 0 is unrelated, -1 is opposite.",
+   "title_zh": "余弦相似度：两个向量夹角的余弦；1 是同向，0 是无关，−1 是反向。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval.md",
+    "docs/foundations/04-retrieval.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 84,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-2.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "foundations-04-retrieval-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 5,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 97,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-3.svg"
+   ],
+   "title_en": "embedding warnings: different models live in different spaces, and embeddings can leak information.",
+   "title_zh": "embedding 的警告：不同模型属于不同空间，embedding 可能泄露信息。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval.md",
+    "docs/foundations/04-retrieval.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-part-2-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 84,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-part-2-2.svg"
+   ],
+   "title_en": "BM25 step by step: IDF 2.987, d1 scores 4.904, d2 scores 2.398, d3 scores 5.386; term frequency saturates and length is normalized.",
+   "title_zh": "BM25 逐步计算：IDF 2.987，d1 得 4.904，d2 得 2.398，d3 得 5.386；词频会饱和，长度会被归一化。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval-part-2.md",
+    "docs/foundations/04-retrieval-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-part-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 33,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-part-2.svg"
+   ],
+   "title_en": "the RAG pipeline. Filtering happens before ranking reaches the model; anything after the filter is already trusted to be shown.",
+   "title_zh": "RAG 流程。过滤发生在排序结果进入模型之前；过了过滤器的内容才被允许展示。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval-part-2.md",
+    "docs/foundations/04-retrieval-part-2.zh-CN.md",
+    "docs/foundations/README.md",
+    "docs/foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-part-3-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 6,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 6
+   },
+   "longest_label": 93,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-part-3-1.svg"
+   ],
+   "title_en": "the metrics worked example: recall@5 0.75, precision@5 0.60, MRR 0.50, nDCG@5 0.593 — no single metric tells the story.",
+   "title_zh": "指标算例：recall@5 0.75、precision@5 0.60、MRR 0.50、nDCG@5 0.593——没有单个指标能讲清全貌。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval-part-3.md",
+    "docs/foundations/04-retrieval-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-04-retrieval-part-3-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 95,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-04-retrieval-part-3-2.svg"
+   ],
+   "title_en": "chunk-size budget on a 10,000-token document: 256-token chunks cost $0.0026 per query, 1024-token chunks cost $0.0102.",
+   "title_zh": "10,000 token 文档的切片预算：256 token 切片每次查询 $0.0026，1024 token 切片 $0.0102。",
+   "referenced_by": [
+    "docs/foundations/04-retrieval-part-3.md",
+    "docs/foundations/04-retrieval-part-3.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-05-production-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 117,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-05-production-2.svg"
+   ],
+   "title_en": "percentiles on 20 samples: mean 280.25 ms, p50 210 ms, p95 450 ms, p99 1,200 ms — the mean hides the tail.",
+   "title_zh": "20 个样本的百分位：均值 280.25 ms，p50 210 ms，p95 450 ms，p99 1,200 ms——均值掩盖了尾部。",
+   "referenced_by": [
+    "docs/foundations/05-production.md",
+    "docs/foundations/05-production.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-05-production-part-2-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 8,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 86,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-05-production-part-2-1.svg"
+   ],
+   "title_en": "error budget for a 99.9% SLO over 30 days: 43.2 minutes of downtime, or 25,920 failed requests at 10 requests per second.",
+   "title_zh": "99.9% SLO 在 30 天内的错误预算：43.2 分钟停机，或 10 请求/秒下 25,920 次失败请求。",
+   "referenced_by": [
+    "docs/foundations/05-production-part-2.md",
+    "docs/foundations/05-production-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-05-production-part-2-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 98,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-05-production-part-2-2.svg"
+   ],
+   "title_en": "distinguishing 80% from 90% success: n = 100 gives a +/-7.0 pp interval, and the test needs 196 tasks per variant.",
+   "title_zh": "区分 80% 与 90% 的成功率：n = 100 时置信区间 ±7.0 个百分点，检验每组需要 196 个任务。",
+   "referenced_by": [
+    "docs/foundations/05-production-part-2.md",
+    "docs/foundations/05-production-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-05-production-part-2-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 128,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-05-production-part-2-3.svg"
+   ],
+   "title_en": "threat model: assets, actors and three trust boundaries — gateway to worker, worker to model, worker to tools.",
+   "title_zh": "威胁模型：资产、行为者与三条信任边界——网关到 worker、worker 到模型、worker 到工具。",
+   "referenced_by": [
+    "docs/foundations/05-production-part-2.md",
+    "docs/foundations/05-production-part-2.zh-CN.md"
+   ]
+  },
+  {
+   "id": "foundations-05-production",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 10,
+   "cycles": [
+    [
+     "C",
+     "D",
+     "E",
+     "F",
+     "C"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7,
+    "diamond": 1
+   },
+   "longest_label": 30,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/foundations-05-production.svg"
+   ],
+   "title_en": "the request path. The model proposes; the worker validates, authorizes, and executes. Telemetry is emitted by the worker, not by the model.",
+   "title_zh": "请求路径。模型提议；worker 校验、授权并执行。遥测由 worker 发出，不是模型。",
+   "referenced_by": [
+    "docs/foundations/05-production.md",
+    "docs/foundations/05-production.zh-CN.md",
+    "docs/foundations/README.md",
+    "docs/foundations/README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-coding-2",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [
+    [
+     "M",
+     "E",
+     "R",
+     "M"
+    ]
+   ],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 57,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/interview-coding-2.svg",
+    "docs/diagrams/localized/interview-coding-2.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "interview-coding-3",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 26,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/localized/interview-coding-3.svg",
+    "docs/diagrams/localized/interview-coding-3.zh-CN.svg"
+   ],
+   "title_en": null,
+   "title_zh": null,
+   "referenced_by": []
+  },
+  {
+   "id": "interview-coding-map-correctness",
+   "source": "localized",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 26,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/localized/interview-coding-map-correctness.svg",
+    "docs/diagrams/localized/interview-coding-map-correctness.zh-CN.svg"
+   ],
+   "title_en": "Coding drills map: correctness under failure (6 questions)",
+   "title_zh": "Coding 题库地图：正确性与失败（6 道）",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-coding-map-eval",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 5,
+   "edges": 4,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-coding-map-eval.svg"
+   ],
+   "title_en": "Coding drills map: evaluation and observability (4 questions)",
+   "title_zh": "Coding 题库地图：评测与可观测性（4 道）",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-coding.md",
+    "docs/interview-coding.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-coding-map-retrieval",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 23,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-coding-map-retrieval.svg"
+   ],
+   "title_en": "Coding drills map: retrieval and ranking (3 questions)",
+   "title_zh": "Coding 题库地图：检索与排序（3 道）",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-coding.md",
+    "docs/interview-coding.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-coding-map-runtime-loop",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 5,
+   "edges": 4,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 5
+   },
+   "longest_label": 31,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-coding-map-runtime-loop.svg"
+   ],
+   "title_en": "Coding drills map: agent runtime — loop and context (4 questions)",
+   "title_zh": "Coding 题库地图：Agent 运行时——循环与上下文（4 道）",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-coding.md",
+    "docs/interview-coding.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-coding-map-runtime-tools",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 4,
+   "edges": 3,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 4
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-coding-map-runtime-tools.svg"
+   ],
+   "title_en": "Coding drills map: agent runtime — tools and streaming (3 questions)",
+   "title_zh": "Coding 题库地图：Agent 运行时——工具与流式（3 道）",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-coding.md",
+    "docs/interview-coding.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-fde-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 16,
+   "edges": 15,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 16
+   },
+   "longest_label": 37,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-fde-1.svg"
+   ],
+   "title_en": "FDE scenarios map: 10 questions by theme",
+   "title_zh": "FDE 场景题地图：10 道题按主题分组",
+   "referenced_by": [
+    "docs/interview-fde.md",
+    "docs/interview-fde.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-fde-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 8,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 59,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-fde-2.svg"
+   ],
+   "title_en": "How to handle a client scenario",
+   "title_zh": "如何处理客户场景",
+   "referenced_by": [
+    "docs/interview-fde.md",
+    "docs/interview-fde.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-fde-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 38,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-fde-3.svg"
+   ],
+   "title_en": "Strong vs weak client responses",
+   "title_zh": "好的 vs 弱的客户回应",
+   "referenced_by": [
+    "docs/interview-fde.md",
+    "docs/interview-fde.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-system-design-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 25,
+   "edges": 24,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 25
+   },
+   "longest_label": 34,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-system-design-1.svg"
+   ],
+   "title_en": "System design questions grouped by theme — 20 questions.",
+   "title_zh": "系统设计题目按主题分组——20 道。",
+   "referenced_by": [
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-system-design.md",
+    "docs/interview-system-design.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-system-design-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 7,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 53,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-system-design-2.svg"
+   ],
+   "title_en": "Agent vs deterministic workflow: the decision",
+   "title_zh": "Agent 还是确定性工作流：如何判断",
+   "referenced_by": [
+    "docs/interview-system-design.md",
+    "docs/interview-system-design.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-system-design-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 7,
+   "edges": 6,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 7
+   },
+   "longest_label": 47,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-system-design-3.svg"
+   ],
+   "title_en": "The design process, end to end",
+   "title_zh": "系统设计全流程",
+   "referenced_by": [
+    "docs/interview-system-design.md",
+    "docs/interview-system-design.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-troubleshooting-1",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 16,
+   "edges": 15,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 16
+   },
+   "longest_label": 43,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-troubleshooting-1.svg"
+   ],
+   "title_en": "Troubleshooting scenarios grouped by symptom — 10 questions.",
+   "title_zh": "排障场景按症状分组——10 道。",
+   "referenced_by": [
+    "docs/INTERVIEW.md",
+    "docs/INTERVIEW.zh-CN.md",
+    "docs/interview-troubleshooting.md",
+    "docs/interview-troubleshooting.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-troubleshooting-2",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "TD",
+   "nodes": 9,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 9
+   },
+   "longest_label": 44,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-troubleshooting-2.svg"
+   ],
+   "title_en": "Debugging decision tree",
+   "title_zh": "调试决策树",
+   "referenced_by": [
+    "docs/interview-troubleshooting.md",
+    "docs/interview-troubleshooting.zh-CN.md"
+   ]
+  },
+  {
+   "id": "interview-troubleshooting-3",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 8,
+   "edges": 6,
+   "cycles": [],
+   "components": 2,
+   "shapes": {
+    "rect": 8
+   },
+   "longest_label": 30,
+   "subgraphs": 2,
+   "outputs": [
+    "docs/diagrams/mermaid/interview-troubleshooting-3.svg"
+   ],
+   "title_en": "Strong vs weak incident answers",
+   "title_zh": "好的 vs 弱的故障排查回答",
+   "referenced_by": [
+    "docs/interview-troubleshooting.md",
+    "docs/interview-troubleshooting.zh-CN.md"
+   ]
+  },
+  {
+   "id": "readme-overview",
+   "source": "mermaid",
+   "type": "flowchart",
+   "direction": "LR",
+   "nodes": 10,
+   "edges": 9,
+   "cycles": [],
+   "components": 1,
+   "shapes": {
+    "rect": 10
+   },
+   "longest_label": 29,
+   "subgraphs": 0,
+   "outputs": [
+    "docs/diagrams/mermaid/readme-overview.svg"
+   ],
+   "title_en": "Course map: six phases from systems foundations to architecture, feeding four capstones",
+   "title_zh": "课程地图：从系统基础到架构的六个阶段，通向四个毕业项目",
+   "referenced_by": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/RESOURCES.md",
+    "docs/RESOURCES.zh-CN.md",
+    "docs/STUDY_GUIDE.md",
+    "docs/STUDY_GUIDE.zh-CN.md"
+   ]
+  }
+ ]
+}

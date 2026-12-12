@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>01-python-data — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 01-python-data — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "01-python-data", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  JSON text", "label_zh": "01  JSON 文本", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Parse JSON", "label_zh": "02  解析 JSON", "shape": "rect", "role": "t", "sub": null}, {"id": "C", "label_en": "03  Validate schema", "label_zh": "03  校验结构", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Check trusted role", "label_zh": "04  检查可信角色", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  Clean dictionary", "label_zh": "05  返回规范字典", "shape": "rect", "role": "g", "sub": null}, {"id": "F", "label_en": "06  Reject", "label_zh": "06  拒绝", "shape": "rect", "role": "r", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "valid", "label_zh": "合法", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "F", "label_en": "privileged", "label_zh": "特权角色", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "F", "label_en": "invalid", "label_zh": "非法", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Programming and systems foundations", "zh-CN": "编程与计算机系统基础"}, "desc": {"en": "Redesigned diagram: JSON text → Parse JSON → Validate schema → Check trusted role → Clean dictionary → Reject.", "zh-CN": "重绘示意图：JSON 文本 → 解析 JSON → 校验结构 → 检查可信角色 → 返回规范字典 → 拒绝。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('01-python-data');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

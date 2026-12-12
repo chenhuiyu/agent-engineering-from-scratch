@@ -5,10 +5,16 @@
 //   node render.mjs figures/06-loop-trace.html [figures/...]
 //   node render.mjs --all            (every figures/*.html)
 //
-// For each figure topic <id>.html it produces:
-//   docs/diagrams/textbook/<id>.svg        (EN)
-//   docs/diagrams/textbook/<id>.zh-CN.svg  (Chinese twin, same geometry)
-//   docs/diagrams/handdrawn/proofs/<id>.en.png / <id>.zh.png
+//   Batch-2 options (defaults preserve the batch-1 textbook flow):
+//   --figures-dir <dir>   HTML sources (default: docs/diagrams/handdrawn/figures)
+//   --out <dir>           SVG output dir (default: docs/diagrams/textbook)
+//   --locales <list>      comma list, subset of en,zh-CN (default: en,zh-CN)
+//   --proofs <dir>        PNG proof dir (default: docs/diagrams/handdrawn/proofs)
+//
+// For each figure topic <id>.html it produces, per requested locale:
+//   <out>/<id>.svg        (EN)
+//   <out>/<id>.zh-CN.svg  (Chinese twin, same geometry)
+//   <proofs>/<id>.en.png / <id>.zh.png
 //
 // Rules enforced here (mirrors the updated scripts/check_visuals.py):
 //   - viewBox width exactly 900; height unified to max(EN, zh) so the
@@ -16,7 +22,7 @@
 //   - title + desc present; all fill/stroke colours in the v2.0 palette;
 //   - every text font-size >= 15; every primitive inside the canvas.
 // Run from docs/diagrams/handdrawn/ (or pass --root).
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -26,8 +32,33 @@ const puppeteer = require('puppeteer-core');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const HAND = join(ROOT, 'docs', 'diagrams', 'handdrawn');
-const OUT = join(ROOT, 'docs', 'diagrams', 'textbook');
-const PROOFS = join(HAND, 'proofs');
+
+const rawArgs = process.argv.slice(2);
+const OPTS = { '--figures-dir': 1, '--out': 1, '--locales': 1, '--proofs': 1 };
+const optVals = {};
+const positionals = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  const a = rawArgs[i];
+  if (OPTS[a]) { optVals[a] = rawArgs[++i]; }
+  else if (a === '--all') { optVals['--all'] = true; }
+  else if (a.startsWith('--')) { throw new Error(`unknown option ${a}`); }
+  else { positionals.push(a); }
+}
+const FIGURES_DIR = resolve(optVals['--figures-dir'] || join(HAND, 'figures'));
+const OUT = resolve(optVals['--out'] || join(ROOT, 'docs', 'diagrams', 'textbook'));
+const PROOFS = resolve(optVals['--proofs'] || join(HAND, 'proofs'));
+const LOCALES = (optVals['--locales'] || 'en,zh-CN')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+for (const l of LOCALES) {
+  if (!['en', 'zh-CN'].includes(l)) throw new Error(`unknown locale ${l}`);
+}
+// CHROME_PATH lets another machine / CI point at its own Chrome build;
+// the default is this VM's puppeteer-managed Chrome for Testing.
+const CHROME_PATH =
+  process.env.CHROME_PATH ||
+  '/home/hatch/.cache/puppeteer/chrome/linux-158.0.8127.88/chrome-linux64/chrome';
 
 const PALETTE = new Set([
   '#F2EAFE', '#7043B8', '#E5F0FE', '#245FBB', '#DDF5F1', '#087C78',
@@ -74,7 +105,7 @@ async function renderOne(browser, htmlPath) {
   await page.setViewport({ width: 1000, height: 900 });
   await page.goto('file://' + resolve(htmlPath), { waitUntil: 'load' });
   const res = {};
-  for (const locale of ['en', 'zh-CN']) {
+  for (const locale of LOCALES) {
     const r = await page.evaluate((loc) => {
       const out = window.__draw(loc);
       document.getElementById('fig').innerHTML = out.svg;
@@ -82,45 +113,48 @@ async function renderOne(browser, htmlPath) {
     }, locale);
     res[locale] = r;
   }
-  const H = Math.max(res.en.height, res['zh-CN'].height);
+  const H = Math.max(...Object.values(res).map((r) => r.height));
   const outputs = {};
-  for (const locale of ['en', 'zh-CN']) {
+  for (const locale of LOCALES) {
     let svg = unifyHeight(res[locale].svg, H);
     validateSvg(id, locale, svg);
     const suffix = locale === 'zh-CN' ? '.zh-CN' : '';
     const outPath = join(OUT, `${id}${suffix}.svg`);
+    mkdirSync(OUT, { recursive: true });
     writeFileSync(outPath, svg);
     outputs[locale] = outPath;
     // PNG proof of the final file (re-render from the written SVG).
-    const shot = await page.evaluate((s) => {
+    await page.evaluate((s) => {
       document.getElementById('fig').innerHTML = s;
-      return document.querySelector('#fig svg').getBoundingClientRect().toJSON();
     }, svg);
     const el = await page.$('#fig svg');
     mkdirSync(PROOFS, { recursive: true });
     await el.screenshot({ path: join(PROOFS, `${id}.${locale === 'zh-CN' ? 'zh' : 'en'}.png`) });
-    void shot;
   }
   await page.close();
-  console.log(`${id}: ${res.en.width}x${H} -> ${outputs.en} + zh twin`);
+  console.log(`${id}: ${res[LOCALES[0]].width}x${H} -> ${Object.values(outputs).join(' + ')}`);
 }
 
-const args = process.argv.slice(2);
 let files;
-if (args.includes('--all')) {
-  files = readdirSync(join(HAND, 'figures')).filter((f) => f.endsWith('.html')).map((f) => join(HAND, 'figures', f));
+if (optVals['--all']) {
+  files = readdirSync(FIGURES_DIR).filter((f) => f.endsWith('.html')).map((f) => join(FIGURES_DIR, f));
 } else {
-  files = args.filter((a) => !a.startsWith('--')).map((a) => resolve(a));
+  files = positionals.map((a) => resolve(a));
 }
 if (!files.length) {
-  console.error('usage: node render.mjs [--all | figures/<id>.html ...]');
+  console.error('usage: node render.mjs [--all | figures/<id>.html ...] [--figures-dir D --out D --locales en,zh-CN --proofs D]');
   process.exit(1);
 }
 for (const f of files) if (!existsSync(f)) fail(`missing file: ${f}`);
 
 const browser = await puppeteer.launch({
-  executablePath: '/home/hatch/.cache/puppeteer/chrome/linux-158.0.8127.88/chrome-linux64/chrome',
-  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+  executablePath: CHROME_PATH,
+  // headless:'new' (not the default shell) — the default hangs on this VM's
+  // Chrome for Testing build; generous timeouts for a slow shared CPU.
+  headless: 'new',
+  timeout: 120000,
+  protocolTimeout: 120000,
+  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
 });
 try {
   for (const f of files) await renderOne(browser, f);
