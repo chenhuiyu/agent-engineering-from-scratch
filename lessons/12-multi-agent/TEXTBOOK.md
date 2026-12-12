@@ -50,7 +50,8 @@ Walk through it slowly, because every later section refers back to this trace.
 
 The runtime starts with the name `"router"` and an empty visited set. It checks the name: it is a string, it has not been visited, and it has a handler. It marks `"router"` visited and calls its handler. The handler returns `{"next": "billing"}` — not an answer, but a pointer to the next agent. The runtime follows the pointer: it checks `"billing"`, marks it visited, calls its handler. The handler returns `{"answer": "ok"}`. The runtime returns `"ok"` immediately. Two hops, one answer, no further handoff.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three boxes in a row labelled router, billing, and shipping. An arrow from router to billing is labelled next, an arrow from billing to shipping is labelled next with state, and an arrow back from shipping is labelled answer. A small checkmark sits on the shipping box, and a small counter on the side reads hops 3 of 4.]
+![Router hands to billing, which answers ok at once; two hops of four](../../docs/diagrams/textbook/12-handoff-chain.svg)
+**Figure 12.1.** Router hands to billing, billing returns `"ok"` at once. Two hops used of the budget of four; the visited set grows by one per hop, and the answer exits immediately with no further handoff.
 
 | Step | Current agent | Visited before | Handler returns | Result |
 |---|---|---|---|---|
@@ -205,7 +206,8 @@ $$P_{\text{chain}} = p^k$$
 
 Here $P_{\text{chain}}$ is the probability that every hop in the chain succeeds. The derivation is the same as Lesson 06's: independent probabilities multiply. Work it out for numbers you can feel. At $p = 0.95$ and $k = 4$ hops, the chain succeeds with probability $0.95^4 \approx 0.81$. At $p = 0.90$ and $k = 4$, it is $0.90^4 \approx 0.66$. At $p = 0.95$ and $k = 8$, it is $0.95^8 \approx 0.66$. Every handoff is another chance to fail, which is why the hop budget is a safety feature and not just a cost control: it bounds the exponent as well as the bill.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two bars side by side: the left bar labelled one agent is short and marked 5k tokens, the right bar labelled three agents is three times taller and marked 15k tokens, split into three stacked segments labelled router, specialist, specialist. A small arrow shows the extra height is duplicated context, not extra work.]
+![One agent at 5k tokens beside three agents at 15k tokens, split into router and two specialists](../../docs/diagrams/textbook/12-token-cost.svg)
+**Figure 12.2.** One agent costs 5k tokens; three agents cost 15k tokens before synthesis, 3 × (4k input + 1k output), split into router and two specialists. The extra height is duplicated context, not extra work.
 
 Now the assumptions, because they matter as much as the formulas. The token sum assumes each agent's input is independent, which is the pessimistic case: agents that share a context pay for it once each, and the sum counts every copy. The chain formula assumes the hops are independent, which is also optimistic in the wrong direction: agents that share a model, a prompt, or a context tend to make the same mistake together, so their errors are correlated rather than independent, and the chain fails more often than $p^k$ predicts. Both formulas are teaching models. Their value is what they motivate: fewer hops, less duplicated context, and a comparison against the single-agent baseline at equal budgets — because a design that costs more and fails more is not a design, it is a demo with extra steps.
 
@@ -237,7 +239,8 @@ A **supervisor** arbitrates between agents. It fits when disagreement is expecte
 
 These four compose. A router can hand off to an orchestrator. An orchestrator can fan out to workers. A supervisor can arbitrate the fan-out's proposals.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a small decision tree: one box at the top labelled task, with four branches going down to four boxes labelled router, orchestrator, fan-out, and supervisor. Under each box, one short line: one specialist, split and combine, many proposals, arbitrate disagreement.]
+![One task branches to router, orchestrator, fan-out, and supervisor](../../docs/diagrams/textbook/12-pattern-tree.svg)
+**Figure 12.3.** One task branches to four patterns: router delegates to one specialist, orchestrator splits and combines, fan-out collects many proposals, supervisor arbitrates disagreement. Start with one agent and add a shape only when the task needs it.
 
 The rule for choosing is simple, and it is worth memorizing:
 

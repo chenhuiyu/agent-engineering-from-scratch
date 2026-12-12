@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12-handoff-chain — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 12-handoff-chain: router -> billing, billing answers "ok".
+// Matches §3 trace exactly: two hops, no shipping agent, the lab handoff
+// carries nothing but a name, and the answer returns immediately.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('12-handoff-chain:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 760;
+  if (zh) {
+    b.push(D.T(70, 78, '一个问题，两跳搞定。', 30));
+    b.push(D.T(70, 138, 'router 交给 billing，', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'billing 直接回答。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One question, two hops.', 30));
+    b.push(D.T(70, 138, 'Router hands to billing,', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'billing answers at once.', 40, { weight: 700, fatten: true }));
+  }
+  // Hop counter, top right: 2 hops used of the budget of 4.
+  b.push(D.path(D.wrect(R, 620, 168, 220, 60, 14, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(730, 210, 'hops 2 of 4', 30, { weight: 700, anchor: 'middle' }));
+  // Two boxes in a row: router, billing.
+  const boxes = [
+    [120, 'router', null],
+    [530, 'billing', 'check'],
+  ];
+  for (const [x, label, mark] of boxes) {
+    b.push(D.path(D.wrect(R, x, 300, 250, 120, 16, 2.5), { stroke: D.INK, sw: 9 }));
+    b.push(D.T(x + 125, 372, label, 30, { weight: 700, anchor: 'middle' }));
+    if (mark === 'check') b.push(D.checkMark(R, x + 205, 318, 44, D.SUCCESS));
+  }
+  // Forward arrow: router -> billing, labelled next.
+  b.push(D.arrow(R, 375, 360, 525, 360, { color: D.TOOL }));
+  b.push(D.T(450, 278, 'next', 27, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  // Answer exits from billing at once: no further handoff.
+  b.push(D.arrow(R, 655, 420, 655, 500, { color: D.SUCCESS }));
+  b.push(D.T(655, 560, 'answer: "ok"', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  // Visited set after each hop.
+  b.push(D.T(245, 472, zh ? '已访问：{router}' : 'visited: {router}', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(655, 615, zh ? '已访问：{router, billing}' : 'visited: {router, billing}', 24, { anchor: 'middle', fill: D.MUTED }));
+  if (zh) {
+    b.push(D.T(70, 700, '两跳，一个答案。答案一到就立即返回，不再交接。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 700, 'Two hops, one answer. The answer exits at once.', 27, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '交接链：router 到 billing，两跳' : 'Handoff chain: router to billing in two hops';
+  const desc = zh
+    ? 'router 交给 billing，billing 返回答案 "ok"；两跳，用掉预算 4 跳中的 2 跳，不再交接。'
+    : 'Router hands to billing, billing returns the answer "ok"; 2 hops used of a budget of 4, no further handoff.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

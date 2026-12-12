@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12-pattern-tree — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 12-pattern-tree: task branches into router, orchestrator, fan-out, supervisor.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('12-pattern-tree:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '一个任务，四种组织方式。', 30));
+    b.push(D.T(70, 138, '先选结构，再加 Agent。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'One task, four ways to organize it.', 30));
+    b.push(D.T(70, 138, 'Pick the shape before adding agents.', 44, { weight: 700, fatten: true }));
+  }
+  // Top box: task.
+  b.push(D.path(D.wrect(R, 350, 230, 200, 90, 16, 2.5), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(450, 288, zh ? '任务' : 'task', 36, { weight: 700, anchor: 'middle' }));
+  // Four branches.
+  const cols = zh ? [
+    [30, 230, 'router', '一位专家'],
+    [240, 440, 'orchestrator', '拆分与合并'],
+    [460, 660, 'fan-out', '多个提议'],
+    [670, 870, 'supervisor', '仲裁分歧'],
+  ] : [
+    [30, 230, 'router', 'one specialist'],
+    [240, 440, 'orchestrator', 'split and combine'],
+    [460, 660, 'fan-out', 'many proposals'],
+    [670, 870, 'supervisor', 'arbitrate disagreement'],
+  ];
+  for (const [x0, x1, label, sub] of cols) {
+    const cx = (x0 + x1) / 2;
+    b.push(D.arrow(R, 450, 322, cx, 540, { color: D.INK }));
+    b.push(D.path(D.wrect(R, x0, 545, x1 - x0, 100, 16, 2.5), { stroke: D.INK, sw: 9 }));
+    b.push(D.T(cx, 610, label, label === 'orchestrator' ? 26 : 30, { weight: 700, anchor: 'middle' }));
+    if (!zh && sub === 'arbitrate disagreement') {
+      b.push(D.T(cx, 692, 'arbitrate', 24, { anchor: 'middle', fill: D.MUTED }));
+      b.push(D.T(cx, 722, 'disagreement', 24, { anchor: 'middle', fill: D.MUTED }));
+    } else {
+      b.push(D.T(cx, 700, sub, 24, { anchor: 'middle', fill: D.MUTED }));
+    }
+  }
+  if (zh) {
+    b.push(D.T(70, 820, '先用一个 Agent；只有任务确实需要，才加一种结构。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 820, 'Start with one agent. Add a shape only when needed.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四种多 Agent 结构' : 'Four multi-agent patterns';
+  const desc = zh
+    ? '任务分给 router、orchestrator、fan-out 或 supervisor，各配一句用途。'
+    : 'One task branches to router, orchestrator, fan-out, or supervisor, each with its job.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

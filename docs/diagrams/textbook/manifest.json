@@ -506,5 +506,10 @@
     "29-bouncer",
     "29-cents-dollars",
     "29-jar-scale"
+  ],
+  "12-multi-agent": [
+    "12-handoff-chain",
+    "12-token-cost",
+    "12-pattern-tree"
   ]
 }

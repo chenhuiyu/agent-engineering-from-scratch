@@ -50,7 +50,8 @@ handoff("router", {"router": lambda: {"next": "billing"},
 
 运行时从名字 `"router"` 和一个空的 visited 集合开始。它检查这个名字：是字符串，没访问过，有 handler。它把 `"router"` 标记为已访问，调用它的 handler。handler 返回 `{"next": "billing"}`——不是答案，而是指向下一个 Agent 的指针。运行时顺着指针走：检查 `"billing"`，标记为已访问，调用它的 handler。handler 返回 `{"answer": "ok"}`。运行时立即返回 `"ok"`。两跳，一个答案，不再交接。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑记号笔线条加一个亮蓝色点缀，标签大而粗。画三个方框排成一行，分别标 router、billing、shipping。从 router 到 billing 画一支箭头，标 next；从 billing 到 shipping 画一支箭头，标 next with state；从 shipping 画一支箭头返回，标 answer。shipping 方框上画一个小对勾，旁边一个小计数器写着 hops 3 of 4。]
+![router 交给 billing，billing 立即回答 ok；4 跳预算中用了 2 跳](../../docs/diagrams/textbook/12-handoff-chain.zh-CN.svg)
+**图 12.1.** router 交给 billing，billing 立即返回 `"ok"`。预算 4 跳中用了 2 跳；已访问集合每跳加一个名字，答案一到就立即返回，不再交接。
 
 | 步骤 | 当前 Agent | 之前已访问 | handler 返回 | 结果 |
 |---|---|---|---|---|
@@ -205,7 +206,8 @@ $$P_{\text{chain}} = p^k$$
 
 这里 $P_{\text{chain}}$ 是链里每一跳都成功的概率。推导和第 6 课的一样：独立的概率相乘。用能摸得着的数字算一遍。$p = 0.95$、$k = 4$ 跳时，链成功的概率是 $0.95^4 \approx 0.81$。$p = 0.90$、$k = 4$ 时，是 $0.90^4 \approx 0.66$。$p = 0.95$、$k = 8$ 时，是 $0.95^8 \approx 0.66$。每次交接都是一次新的失败机会，这就是跳数预算之所以是安全机制、不只是成本控制的原因：它既限定账单，也限定指数。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑记号笔线条加一个亮蓝色点缀，标签大而粗。并排画两根条形：左边标一个 Agent 的很矮，标 5k token；右边标三个 Agent 的高三倍，标 15k token，分成三段叠起来，分别标 router、specialist、specialist。一支小箭头指出多出来的高度是重复的上下文，不是多出来的工作。]
+![一个 Agent 5k token，三个 Agent 15k token，分成 router 和两个 specialist](../../docs/diagrams/textbook/12-token-cost.zh-CN.svg)
+**图 12.2.** 一个 Agent 花 5k token；三个 Agent 合成前花 15k token，即 3 ×（4k 输入 + 1k 输出），分成 router 和两个 specialist 三段。多出来的高度是重复的上下文，不是多出来的工作。
 
 现在说假定，因为假定和公式本身一样重要。token 求和假定了每个 Agent 的输入是独立的，这是悲观的情况：共享上下文的 Agent 每个都要付一次钱，求和把每个副本都数进去了。链的公式假定了各跳是独立的，这在错误的方向上是乐观的：共享模型、提示词或上下文的 Agent 倾向于一起犯同样的错误，所以它们的错误是相关的而不是独立的，链失败的频率比 $p^k$ 预测的更高。两个公式都是教学模型。它们的价值在于它们推动的东西：更少的跳数、更少的重复上下文，以及在相同预算下对照单 Agent 基线做比较——因为一个更贵、失败更多的设计不是设计，是多了几步的演示。
 
@@ -237,7 +239,8 @@ $$P_{\text{chain}} = p^k$$
 
 这四个可以组合。路由器可以交接给编排器，编排器可以扇出给 worker，监督者可以仲裁扇出的提议。
 
-[FIGURE NEEDED: 手绘涂鸦风，粗黑记号笔线条加一个亮蓝色点缀，标签大而粗。画一棵小决策树：顶部一个方框标任务，分出四条分支，分别指向四个方框，标 router、orchestrator、fan-out、supervisor。每个方框下面写一行短说明：一位专家、拆分与合并、多个提议、仲裁分歧。]
+![一个任务分出 router、orchestrator、fan-out、supervisor 四种结构](../../docs/diagrams/textbook/12-pattern-tree.zh-CN.svg)
+**图 12.3.** 一个任务分出四种结构：router 委派给一位专家，orchestrator 拆分与合并，fan-out 收集多个提议，supervisor 仲裁分歧。先用一个 Agent，只有任务确实需要时才加一种结构。
 
 选择的规则很简单，值得背下来：
 

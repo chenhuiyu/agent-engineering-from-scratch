@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12-token-cost — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 12-token-cost: one agent 5k tokens vs three agents 15k tokens.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('12-token-cost:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '三个 Agent，三倍账单。', 30));
+    b.push(D.T(70, 138, '多出来的不是工作，是重复的上下文。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three agents, three times the bill.', 30));
+    b.push(D.T(70, 138, 'The extra height is duplicated context.', 40, { weight: 700, fatten: true }));
+  }
+  const base = 780;
+  // Left bar: one agent, 5k.
+  b.push(D.path(D.wrect(R, 150, 630, 200, base - 630, 14, 2.5), { stroke: D.INK, sw: 9, fill: '#DCE9FF' }));
+  b.push(D.T(250, 600, '5k tokens', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(250, 840, zh ? '一个 Agent' : 'one agent', 30, { weight: 700, anchor: 'middle' }));
+  // Right bar: three agents, 15k, three stacked segments.
+  const segs = [
+    [330, 480, '#F2EAFE', 'router'],
+    [480, 630, '#E5F0FE', 'specialist'],
+    [630, 780, '#DDF5F1', 'specialist'],
+  ];
+  for (const [y0, y1, fill, label] of segs) {
+    b.push(D.path(D.wrect(R, 550, y0, 200, y1 - y0, 12, 2.5), { stroke: D.INK, sw: 8, fill }));
+    b.push(D.T(650, y0 + 96, label, 28, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.T(650, 300, '15k tokens', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(650, 840, zh ? '三个 Agent' : 'three agents', 30, { weight: 700, anchor: 'middle' }));
+  // Baseline.
+  b.push(D.path(D.wline(R, 100, base, 800, base, 2.0), { stroke: D.INK, sw: 7 }));
+  // Bracket showing the extra height is duplicated context.
+  b.push(D.arrow(R, 800, 340, 800, 620, { color: D.TOOL }));
+  b.push(D.path(D.wline(R, 785, 340, 815, 340, 1.5), { stroke: D.TOOL, sw: 6 }));
+  b.push(D.path(D.wline(R, 785, 620, 815, 620, 1.5), { stroke: D.TOOL, sw: 6 }));
+  if (zh) {
+    b.push(D.T(70, 940, '多出来的高度是重复的上下文，不是多出来的工作。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 940, 'The extra height is duplicated context, not extra work.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个 Agent 与三个 Agent 的 token 成本' : 'Token cost: one agent vs three agents';
+  const desc = zh
+    ? '一个 Agent 5k token；三个 Agent 15k token，分成 router 和两个 specialist 三段。'
+    : 'One agent costs 5k tokens; three agents cost 15k, split into router and two specialists.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
