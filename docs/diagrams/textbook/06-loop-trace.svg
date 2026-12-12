@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1210" role="img" aria-labelledby="title desc"><title id="title">Six-step order lookup trace</title><desc id="desc">Six numbered steps: two model decisions, one tool call, one finish.</desc><rect width="900" height="1210" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">One order lookup, through the agent loop.</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Six steps, two decisions,</text><text x="70" y="190" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">one tool call</text><path d="M27.5 288.5 L47.3 288.8 L47.7 281.0 L64.3 295.9 L45.5 311.1 L47.4 306.9 L25.5 306.6 Z" fill="#087C78"/><path d="M 102.0 252.6 L 170.0 252.7 Q 184.0 255.0 184.0 269.0 L 183.5 341.0 Q 184.0 355.0 170.0 355.0 L 102.0 357.0 Q 88.0 355.0 88.0 341.0 L 88.2 269.0 Q 88.0 255.0 102.0 255.0 Z" fill="none" stroke="#111111" stroke-width="10"/><text x="136" y="323" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. Task</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">Where is order A100?</text><path d="M26.1 417.2 L45.8 415.3 L45.2 410.9 L65.2 424.5 L46.1 439.0 L45.8 432.8 L25.1 432.5 Z" fill="#7043B8"/><path d="M 106.0 386.8 L 166.0 384.7 Q 184.0 385.0 184.0 403.0 L 182.7 463.0 Q 184.0 481.0 166.0 481.0 L 106.0 482.2 Q 88.0 481.0 88.0 463.0 L 87.9 403.0 Q 88.0 385.0 106.0 385.0 Z" fill="none" stroke="#111111" stroke-width="10"/><path d="M 100 421 Q 114 435 128 421" fill="none" stroke="#111111" stroke-width="7"/><path d="M 144 421 Q 158 435 172 421" fill="none" stroke="#111111" stroke-width="7"/><path d="M 122 457 Q 136 467 150 457" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="426" font-size="33" font-weight="700" fill="#7043B8">2. Model decides</text><text x="225" y="470" font-size="27" font-weight="400" fill="#111111">lookup(A100)</text><path d="M25.0 543.7 L45.4 544.3 L46.0 536.3 L63.8 553.8 L45.7 568.9 L47.8 560.5 L25.1 562.8 Z" fill="#245FBB"/><path d="M136.0 504.0 L186.6 535.2 L186.6 596.0 L136.0 627.2 L85.4 596.0 L85.4 535.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 535.2 L93.6 540.6 L102.9 544.2 L110.8 550.2 L118.4 556.7 L128.4 559.2 L136.0 565.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 535.2 L178.1 540.1 L169.3 544.6 L161.3 550.4 L153.8 557.0 L144.5 560.7 L136.0 565.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 565.6 L137.8 575.9 L134.9 586.1 L134.3 596.4 L135.2 606.7 L134.2 617.0 L136.0 627.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="554" font-size="33" font-weight="700" fill="#245FBB">3. Tool runs</text><text x="225" y="598" font-size="27" font-weight="400" fill="#111111">Result: shipped</text><path d="M26.1 672.4 L46.5 671.6 L46.2 667.1 L64.8 680.2 L45.7 697.1 L47.1 689.4 L25.5 688.6 Z" fill="#087C78"/><path d="M 100.0 641.0 L 172.0 644.0 Q 182.0 643.0 182.0 653.0 L 182.0 729.6 Q 182.0 739.6 172.0 739.6 L 100.0 741.1 Q 90.0 739.6 90.0 729.6 L 89.8 653.0 Q 90.0 643.0 100.0 643.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 667.0 L116.0 666.9 L126.0 667.3 L136.0 666.7 L146.0 665.8 L156.0 666.0 L166.0 667.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 691.0 L116.0 690.2 L126.0 692.3 L136.0 690.1 L146.0 691.3 L156.0 689.6 L166.0 691.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 715.0 L116.0 715.5 L126.0 716.3 L136.0 716.0 L146.0 716.2 L156.0 714.8 L166.0 715.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="682" font-size="33" font-weight="700" fill="#087C78">4. Observe</text><text x="225" y="726" font-size="27" font-weight="400" fill="#111111">Append to history</text><path d="M25.7 800.7 L45.3 801.9 L47.7 795.1 L65.3 809.9 L46.7 824.4 L47.0 817.1 L25.4 817.0 Z" fill="#7043B8"/><path d="M 106.0 770.2 L 166.0 768.6 Q 184.0 769.0 184.0 787.0 L 185.2 847.0 Q 184.0 865.0 166.0 865.0 L 106.0 863.9 Q 88.0 865.0 88.0 847.0 L 86.9 787.0 Q 88.0 769.0 106.0 769.0 Z" fill="none" stroke="#111111" stroke-width="10"/><circle cx="114" cy="807" r="7" fill="#111111"/><circle cx="158" cy="807" r="7" fill="#111111"/><path d="M 118 833 Q 136 855 154 833" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="810" font-size="33" font-weight="700" fill="#7043B8">5. Model decides</text><text x="225" y="854" font-size="27" font-weight="400" fill="#111111">Return final answer</text><path d="M24.6 929.3 L45.3 927.5 L46.1 921.7 L64.8 938.3 L47.6 951.2 L45.9 944.3 L25.9 945.1 Z" fill="#177245"/><path d="M 92.8 945.0 L 128.3 978.6 L 184.0 906.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M197.2 945.0 L186.9 974.4 L165.0 995.2 L136.0 1004.1 L105.2 998.4 L86.4 973.6 L76.6 945.0 L82.5 914.1 L106.4 893.7 L136.0 886.7 L165.3 894.2 L188.9 914.4 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="938" font-size="33" font-weight="700" fill="#177245">6. Finish</text><text x="225" y="982" font-size="27" font-weight="400" fill="#111111">No more tools</text><text x="70" y="1108" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The model proposes. The runtime disposes.</text><text x="70" y="1158" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Budget, checks, stopping — all in code.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Six-step order lookup trace</title>
+<desc id="desc">Six numbered steps: two model decisions, one tool call, one finish.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">One order lookup, through the agent loop.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Six steps, two decisions,</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">one tool call</text>
+<rect x="70" y="240" width="520" height="170" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<circle cx="118" cy="288" r="22" fill="#087C78"/>
+<text x="118" y="296.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="155" y="298" font-size="28" font-weight="700" fill="#087C78">1. Task</text>
+<text x="155" y="340" font-size="24" fill="#111111">Where is order A100?</text>
+<rect x="610" y="240" width="520" height="170" rx="18" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<circle cx="658" cy="288" r="22" fill="#7043B8"/>
+<text x="658" y="296.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="695" y="298" font-size="28" font-weight="700" fill="#7043B8">2. Model decides</text>
+<text x="695" y="340" font-size="24" fill="#111111">lookup(A100)</text>
+<rect x="70" y="430" width="520" height="170" rx="18" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<circle cx="118" cy="478" r="22" fill="#245FBB"/>
+<text x="118" y="486.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="155" y="488" font-size="28" font-weight="700" fill="#245FBB">3. Tool runs</text>
+<text x="155" y="530" font-size="24" fill="#111111">Result: shipped</text>
+<rect x="610" y="430" width="520" height="170" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<circle cx="658" cy="478" r="22" fill="#087C78"/>
+<text x="658" y="486.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="695" y="488" font-size="28" font-weight="700" fill="#087C78">4. Observe</text>
+<text x="695" y="530" font-size="24" fill="#111111">Append to history</text>
+<rect x="70" y="620" width="520" height="170" rx="18" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<circle cx="118" cy="668" r="22" fill="#7043B8"/>
+<text x="118" y="676.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="155" y="678" font-size="28" font-weight="700" fill="#7043B8">5. Model decides</text>
+<text x="155" y="720" font-size="24" fill="#111111">Return final answer</text>
+<rect x="610" y="620" width="520" height="170" rx="18" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<circle cx="658" cy="668" r="22" fill="#177245"/>
+<text x="658" y="676.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="695" y="678" font-size="28" font-weight="700" fill="#177245">6. Finish</text>
+<text x="695" y="720" font-size="24" fill="#111111">No more tools</text>
+<circle cx="550" cy="282" r="20" fill="#FFFFFF" stroke="#087C78" stroke-width="5"/>
+<text x="550" y="293" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">?</text>
+<path d="M 610 325 L 592 314 L 592 336 Z" fill="#111111"/>
+<path d="M 610 515 L 592 504 L 592 526 Z" fill="#111111"/>
+<path d="M 610 705 L 592 694 L 592 716 Z" fill="#111111"/>
+<line x1="870" y1="410" x2="870" y2="428" stroke="#111111" stroke-width="5"/>
+<path d="M 870 428 L 863.5 413.4 L 876.5 413.4 Z" fill="#111111"/>
+<line x1="330" y1="600" x2="330" y2="618" stroke="#111111" stroke-width="5"/>
+<path d="M 330 618 L 323.5 603.4 L 336.5 603.4 Z" fill="#111111"/>
+<rect x="70" y="830" width="1060" height="130" rx="20" fill="#DCE9FF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="882.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">The model proposes. The runtime disposes.</text>
+<text x="600" y="930.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">Budget, checks, stopping — all in code.</text>
+</g>
+</svg>

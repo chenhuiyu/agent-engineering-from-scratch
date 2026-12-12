@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1210" role="img" aria-labelledby="title desc"><title id="title">一次订单查询的六步轨迹</title><desc id="desc">六个编号步骤：两次模型决策，一次工具调用，一次完成。</desc><rect width="900" height="1210" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">一个订单查询，是怎么走完 agent loop 的？</text><text x="70" y="148" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">六步，两次决策，一次工具调用</text><path d="M27.4 243.1 L45.7 242.9 L47.5 236.1 L63.9 252.9 L46.4 266.4 L47.4 261.1 L27.1 261.0 Z" fill="#087C78"/><path d="M 102.0 209.0 L 170.0 211.4 Q 184.0 210.0 184.0 224.0 L 184.4 296.0 Q 184.0 310.0 170.0 310.0 L 102.0 309.9 Q 88.0 310.0 88.0 296.0 L 86.4 224.0 Q 88.0 210.0 102.0 210.0 Z" fill="none" stroke="#111111" stroke-width="10"/><text x="136" y="278" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text><text x="225" y="253" font-size="33" font-weight="700" fill="#087C78">1. 当前任务</text><text x="225" y="297" font-size="27" font-weight="400" fill="#111111">查询订单 A100</text><path d="M27.2 379.3 L45.5 380.0 L46.6 371.3 L66.6 389.2 L45.6 402.6 L47.0 396.6 L24.8 397.1 Z" fill="#7043B8"/><path d="M 106.0 346.3 L 166.0 345.7 Q 184.0 348.0 184.0 366.0 L 185.7 426.0 Q 184.0 444.0 166.0 444.0 L 106.0 442.0 Q 88.0 444.0 88.0 426.0 L 88.3 366.0 Q 88.0 348.0 106.0 348.0 Z" fill="none" stroke="#111111" stroke-width="10"/><path d="M 100 384 Q 114 398 128 384" fill="none" stroke="#111111" stroke-width="7"/><path d="M 144 384 Q 158 398 172 384" fill="none" stroke="#111111" stroke-width="7"/><path d="M 122 420 Q 136 430 150 420" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="389" font-size="33" font-weight="700" fill="#7043B8">2. 模型决策</text><text x="225" y="433" font-size="27" font-weight="400" fill="#111111">查 lookup(A100)</text><path d="M27.3 514.4 L46.0 514.5 L47.3 508.0 L66.4 523.1 L46.7 538.6 L45.8 532.1 L26.5 531.1 Z" fill="#245FBB"/><path d="M136.0 475.0 L186.6 506.2 L186.6 567.0 L136.0 598.2 L85.4 567.0 L85.4 506.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 506.2 L92.9 512.9 L101.4 517.9 L111.4 520.2 L120.1 524.9 L128.3 530.3 L136.0 536.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 506.2 L177.2 509.6 L169.3 515.6 L161.9 522.5 L153.7 527.8 L144.7 532.0 L136.0 536.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 536.6 L137.6 546.9 L134.7 557.1 L137.1 567.4 L134.7 577.7 L135.1 588.0 L136.0 598.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="525" font-size="33" font-weight="700" fill="#245FBB">3. 工具执行</text><text x="225" y="569" font-size="27" font-weight="400" fill="#111111">结果：已发货</text><path d="M25.4 652.9 L46.9 651.9 L46.0 644.0 L66.4 658.5 L46.8 674.9 L47.4 668.6 L27.1 667.6 Z" fill="#087C78"/><path d="M 100.0 622.0 L 172.0 623.9 Q 182.0 622.0 182.0 632.0 L 182.1 708.6 Q 182.0 718.6 172.0 718.6 L 100.0 720.3 Q 90.0 718.6 90.0 708.6 L 89.0 632.0 Q 90.0 622.0 100.0 622.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 646.0 L116.0 644.6 L126.0 646.1 L136.0 645.0 L146.0 646.3 L156.0 645.5 L166.0 646.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 670.0 L116.0 669.4 L126.0 670.3 L136.0 668.9 L146.0 671.5 L156.0 670.4 L166.0 670.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 694.0 L116.0 692.6 L126.0 694.8 L136.0 694.8 L146.0 694.2 L156.0 694.3 L166.0 694.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="661" font-size="33" font-weight="700" fill="#087C78">4. 记录观察</text><text x="225" y="705" font-size="27" font-weight="400" fill="#111111">追加到历史</text><path d="M27.4 788.7 L47.4 786.2 L45.5 781.1 L65.5 795.6 L46.3 812.5 L47.0 805.2 L25.7 804.2 Z" fill="#7043B8"/><path d="M 106.0 754.6 L 166.0 755.8 Q 184.0 756.0 184.0 774.0 L 186.3 834.0 Q 184.0 852.0 166.0 852.0 L 106.0 851.0 Q 88.0 852.0 88.0 834.0 L 88.5 774.0 Q 88.0 756.0 106.0 756.0 Z" fill="none" stroke="#111111" stroke-width="10"/><circle cx="114" cy="794" r="7" fill="#111111"/><circle cx="158" cy="794" r="7" fill="#111111"/><path d="M 118 820 Q 136 842 154 820" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="797" font-size="33" font-weight="700" fill="#7043B8">5. 模型决策</text><text x="225" y="841" font-size="27" font-weight="400" fill="#111111">返回最终答案</text><path d="M27.0 922.3 L45.2 923.7 L46.4 918.2 L66.2 931.0 L47.8 948.2 L44.9 939.4 L27.1 939.1 Z" fill="#177245"/><path d="M 92.8 940.0 L 128.3 973.6 L 184.0 901.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M193.9 940.0 L187.0 969.4 L166.4 992.7 L136.0 998.8 L105.1 993.6 L83.2 970.5 L74.2 940.0 L84.1 910.0 L105.7 887.5 L136.0 879.7 L167.0 886.3 L189.5 909.1 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="933" font-size="33" font-weight="700" fill="#177245">6. 完成任务</text><text x="225" y="977" font-size="27" font-weight="400" fill="#111111">不再调用工具</text><text x="70" y="1080" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">模型提议，程序说了算——</text><text x="70" y="1136" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">预算、校验、终止都在 runtime 手里。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Six-step order lookup trace</title>
+<desc id="desc">Six numbered steps: two model decisions, one tool call, one finish.</desc>
+<rect width="1200" height="1000" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">一个订单查询，是怎么走完 agent loop 的？</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">六步，两次决策，一次工具调用</text>
+<rect x="70" y="240" width="520" height="170" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<circle cx="118" cy="288" r="22" fill="#087C78"/>
+<text x="118" y="296.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="155" y="298" font-size="28" font-weight="700" fill="#087C78">1. 当前任务</text>
+<text x="155" y="340" font-size="24" fill="#111111">查询订单 A100</text>
+<rect x="610" y="240" width="520" height="170" rx="18" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<circle cx="658" cy="288" r="22" fill="#7043B8"/>
+<text x="658" y="296.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="695" y="298" font-size="28" font-weight="700" fill="#7043B8">2. 模型决策</text>
+<text x="695" y="340" font-size="24" fill="#111111">查 lookup(A100)</text>
+<rect x="70" y="430" width="520" height="170" rx="18" fill="#E5F0FE" stroke="#245FBB" stroke-width="5"/>
+<circle cx="118" cy="478" r="22" fill="#245FBB"/>
+<text x="118" y="486.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="155" y="488" font-size="28" font-weight="700" fill="#245FBB">3. 工具执行</text>
+<text x="155" y="530" font-size="24" fill="#111111">结果：已发货</text>
+<rect x="610" y="430" width="520" height="170" rx="18" fill="#DDF5F1" stroke="#087C78" stroke-width="5"/>
+<circle cx="658" cy="478" r="22" fill="#087C78"/>
+<text x="658" y="486.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="695" y="488" font-size="28" font-weight="700" fill="#087C78">4. 记录观察</text>
+<text x="695" y="530" font-size="24" fill="#111111">追加到历史</text>
+<rect x="70" y="620" width="520" height="170" rx="18" fill="#F2EAFE" stroke="#7043B8" stroke-width="5"/>
+<circle cx="118" cy="668" r="22" fill="#7043B8"/>
+<text x="118" y="676.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="155" y="678" font-size="28" font-weight="700" fill="#7043B8">5. 模型决策</text>
+<text x="155" y="720" font-size="24" fill="#111111">返回最终答案</text>
+<rect x="610" y="620" width="520" height="170" rx="18" fill="#E1F4E6" stroke="#177245" stroke-width="5"/>
+<circle cx="658" cy="668" r="22" fill="#177245"/>
+<text x="658" y="676.4" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="695" y="678" font-size="28" font-weight="700" fill="#177245">6. 完成任务</text>
+<text x="695" y="720" font-size="24" fill="#111111">不再调用工具</text>
+<circle cx="550" cy="282" r="20" fill="#FFFFFF" stroke="#087C78" stroke-width="5"/>
+<text x="550" y="293" font-size="30" font-weight="700" fill="#087C78" text-anchor="middle">?</text>
+<path d="M 610 325 L 592 314 L 592 336 Z" fill="#111111"/>
+<path d="M 610 515 L 592 504 L 592 526 Z" fill="#111111"/>
+<path d="M 610 705 L 592 694 L 592 716 Z" fill="#111111"/>
+<line x1="870" y1="410" x2="870" y2="428" stroke="#111111" stroke-width="5"/>
+<path d="M 870 428 L 863.5 413.4 L 876.5 413.4 Z" fill="#111111"/>
+<line x1="330" y1="600" x2="330" y2="618" stroke="#111111" stroke-width="5"/>
+<path d="M 330 618 L 323.5 603.4 L 336.5 603.4 Z" fill="#111111"/>
+<rect x="70" y="830" width="1060" height="130" rx="20" fill="#DCE9FF" stroke="#111111" stroke-width="6"/>
+<text x="600" y="882.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">模型提议，程序说了算——</text>
+<text x="600" y="930.9" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">预算、校验、终止都在 runtime 手里。</text>
+</g>
+</svg>
