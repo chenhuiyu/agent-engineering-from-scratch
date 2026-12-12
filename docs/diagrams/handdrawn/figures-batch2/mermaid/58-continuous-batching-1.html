@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>58-continuous-batching-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 58-continuous-batching-1 — generated from docs/diagrams/mermaid/58-continuous-batching-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Waiting requests", "label_zh": "Waiting requests"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Admit to active slots", "label_zh": "Admit to active slots"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Decode one tick", "label_zh": "Decode one tick"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Release finished slots", "label_zh": "Release finished slots"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "58-continuous-batching-1", "title": {"en": "Continuous batching scheduling"}, "desc": {"en": "Flowchart: Waiting requests to Release finished slots (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('58-continuous-batching-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
