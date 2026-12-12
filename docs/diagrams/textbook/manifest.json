@@ -70,5 +70,10 @@
     "01-json-twins",
     "01-validation-gates",
     "01-alias-copy"
+  ],
+  "03-async-resilience": [
+    "03-serial-vs-parallel",
+    "03-lost-reply",
+    "03-semaphore-queue"
   ]
 }

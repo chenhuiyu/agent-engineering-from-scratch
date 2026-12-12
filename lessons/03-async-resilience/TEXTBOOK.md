@@ -16,7 +16,9 @@ Now overlap the waiting. Start the second call while the first is still waiting,
 
 But there is a catch, and it is the whole chapter. Ten calls at once is fine. A thousand calls at once is not. Every call in flight holds a connection, a buffer, a task object, and a share of the remote service's capacity. Unbounded overlap turns a fast client into a denial-of-service attack on its own dependencies — and on itself. **Concurrency overlaps waiting; a bound decides how much overlap is allowed.** That one sentence is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two timelines side by side: on top, ten API calls stacked one after another in a long queue stretching to a clock showing 2 seconds; below, the same ten calls overlapped in one short row under a clock showing 200 ms, with a sleepy customer waiting at the end of each line. The picture should read like a before-and-after of waiting, not a Gantt chart.]
+![Ten calls serial vs overlapped](../../docs/diagrams/textbook/03-serial-vs-parallel.svg)
+
+**Figure 3.1.** Ten calls run one after another take 2 seconds; overlapped in one shared wait they take 200 ms — the same work, a tenth of the waiting.
 
 The rest of this chapter is the engineering that makes it hold: how an event loop overlaps waiting without threads, how a semaphore bounds active work, how timeouts and cancellation clean up, and what it costs when the bound is in the wrong place. The client you build here is sixteen lines long. It is also the first piece of resilience engineering in the course, and every later chapter — retries, backpressure, budgets — reuses the distinctions it draws.
 
@@ -151,7 +153,9 @@ A client that only works when every call succeeds is a demo. The interesting par
 
 **The silent danger: a timeout after a write.** Suppose a refund commits on the remote service, but the response is lost. The client times out. Did the refund happen? The timeout alone cannot say. Retrying immediately can charge the customer twice. Not retrying can leave the refund undone. The correct response is neither: reuse a stable idempotency key bound to the logical operation, or query the authoritative status, and only then decide. If neither is supported, report the effect as unknown and reconcile — never guess. **A `TimeoutError` is not proof that a write did not happen.** Semaphores and local cancellation cannot guarantee exactly-once external effects. Lesson 06's unknown-effect state is this danger given a name.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a customer on the left sending a refund request, a remote server on the right stamping it PAID, and the reply letter getting lost halfway back in a storm cloud; the customer holds a red question mark and two identical refund envelopes, unsure whether to send the second one. The picture should read like a letter lost in the mail, not a sequence diagram.]
+![Refund reply lost in a storm cloud](../../docs/diagrams/textbook/03-lost-reply.svg)
+
+**Figure 3.2.** The refund was paid on the server, but the reply was lost on the way back — the client cannot tell from the timeout alone whether the write happened.
 
 > **Common mistake.** Treating `gather` as a cleanup mechanism. `gather` collects results and propagates the first exception. It does not cancel the surviving tasks when one fails, and it does not wait for them. The `finally` block in `fetch_all` exists precisely because `gather` does not do that job. If you remove the `finally` block, a single timeout leaves every other task running in the background, and the program's exit becomes the only thing that stops them.
 
@@ -165,7 +169,9 @@ Consider the eager creation in Section 4. For 1,000 items, 1,000 task objects ar
 
 Measured with 20,000 tasks waiting on a semaphore, the traced memory peaks at 17.0 MB — about 850 bytes per waiting task, plus the machinery around them. That is the cost of admission without a queue: the semaphore limits active work, but the waiting work is unbounded, and its memory grows with the input.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw a narrow doorway labeled "semaphore: 3 at a time" with a huge crowd of little task characters queuing up behind it stretching off the page, and next to it a small waiting room labeled "bounded queue: 6 seats" with a doorkeeper turning people away at the door. The picture should read like a crowd-control problem, not a UML diagram.]
+![Semaphore doorway and bounded-queue waiting room](../../docs/diagrams/textbook/03-semaphore-queue.svg)
+
+**Figure 3.3.** The semaphore lets three tasks through at a time while the crowd waits behind it; the bounded queue holds six and turns the rest away — both the active work and the waiting work have a size.
 
 The fix is to bound the waiting work as well as the active work. A bounded queue with fixed workers does both: a producer puts jobs into a queue of fixed size, and `limit` workers take one job at a time. When the queue is full, the producer waits — it cannot create more waiting work than the queue holds. The number of live task objects stays near `limit` plus the queue size, no matter how large the input is.
 

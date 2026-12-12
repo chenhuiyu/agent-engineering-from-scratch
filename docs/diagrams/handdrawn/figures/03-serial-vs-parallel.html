@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03-serial-vs-parallel — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 03-serial-vs-parallel: ten API calls, serial 2 s vs overlapped 200 ms.
+// Accent: FAILURE red on the clocks and the "2 s" / "200 ms" totals.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('03-serial-vs-parallel:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(60, 78, '同样的十个调用。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '一个一个等，要 2 秒；一起等，只要 200 毫秒。', 30));
+  } else {
+    b.push(D.T(60, 78, 'The same ten calls.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'One after another: 2 s. All at once: 200 ms.', 30));
+  }
+  // Small sleepy customer: round head, closed eyes, "Z" floating, short body.
+  function sleepy(cx, headCy) {
+    const p = [];
+    p.push(D.path(D.wcircle(R, cx, headCy, 24, 2.0), { stroke: D.INK, sw: 8 }));
+    for (const dx of [-9, 9]) {
+      p.push(`<path d="M ${cx + dx - 7} ${headCy - 4} Q ${cx + dx} ${headCy + 3} ${cx + dx + 7} ${headCy - 4}" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+    }
+    p.push(D.path(D.wline(R, cx, headCy + 24, cx, headCy + 66, 2.0), { stroke: D.INK, sw: 8 }));
+    p.push(D.path(D.wline(R, cx, headCy + 40, cx - 26, headCy + 56, 2.0), { stroke: D.INK, sw: 7 }));
+    p.push(D.path(D.wline(R, cx, headCy + 40, cx + 26, headCy + 56, 2.0), { stroke: D.INK, sw: 7 }));
+    p.push(D.T(cx + 26, headCy - 26, 'Z', 26, { weight: 700, fill: D.FAILURE }));
+    p.push(D.T(cx + 42, headCy - 44, 'z', 20, { weight: 700, fill: D.FAILURE }));
+    return p.join('');
+  }
+  // --- Serial row ---
+  b.push(D.T(60, 268, zh ? '串行' : 'SERIAL', 30, { weight: 700 }));
+  for (let i = 0; i < 10; i++) {
+    const x = 60 + i * 56;
+    b.push(D.path(D.wrect(R, x, 300, 48, 60, 10, 1.5), { stroke: D.INK, sw: 7 }));
+  }
+  b.push(D.clock(R, 700, 330, 52, D.FAILURE, 8));
+  b.push(D.T(700, 432, zh ? '2 秒' : '2 s', 40, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  b.push(sleepy(822, 310));
+  // --- Parallel row ---
+  b.push(D.T(60, 528, zh ? '并行' : 'PARALLEL', 30, { weight: 700 }));
+  for (let i = 0; i < 10; i++) {
+    const x = 60 + i * 9;
+    b.push(D.path(D.wrect(R, x, 560, 64, 60, 10, 1.5), { stroke: D.INK, sw: 7 }));
+  }
+  b.push(D.arrow(R, 260, 590, 600, 590, { color: D.INK, sw: 7 }));
+  b.push(D.T(430, 540, zh ? '一次共享的等待' : 'one shared wait', 27, { anchor: 'middle' }));
+  b.push(D.clock(R, 700, 590, 52, D.FAILURE, 8));
+  b.push(D.T(700, 692, zh ? '200 毫秒' : '200 ms', 36, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  b.push(sleepy(822, 570));
+  if (zh) {
+    b.push(D.T(60, 792, '把等待重叠起来，快 10 倍。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 792, 'Overlap the waiting — ten times faster.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '串行 2 秒，并行 200 毫秒' : 'Serial 2 s, parallel 200 ms';
+  const desc = zh
+    ? '十个 API 调用：串行排成长队耗时 2 秒，并行重叠在一次等待里只要 200 毫秒。'
+    : 'Ten API calls: stacked one after another they take 2 s; overlapped in one shared wait they take 200 ms.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

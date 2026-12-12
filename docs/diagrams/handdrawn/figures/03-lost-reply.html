@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03-lost-reply — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 03-lost-reply: refund paid on the server, reply lost in a storm cloud.
+// Accent: FAILURE red on the question mark, the PAID stamp, the lightning,
+// the "lost!" label and the takeaway word.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('03-lost-reply:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(60, 78, '回信再也没有回来。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '退款已经付了，但顾客听到了吗？', 30));
+  } else {
+    b.push(D.T(60, 78, 'The reply never came back.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'The refund was paid — but did the customer hear it?', 30));
+  }
+  function envelope(x, y, w, h) {
+    const p = [];
+    p.push(D.path(D.wrect(R, x, y, w, h, 8, 1.5), { fill: D.PAPER, stroke: D.INK, sw: 7 }));
+    p.push(D.path(D.wline(R, x + 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    p.push(D.path(D.wline(R, x + w - 4, y + 6, x + w / 2, y + h / 2 + 4, 1.5), { stroke: D.INK, sw: 5 }));
+    return p.join('');
+  }
+  // --- Customer (left) ---
+  b.push(D.stick(R, 130, 300, 36, { expr: 'surprised' }));
+  b.push(D.T(52, 250, '?', 76, { weight: 700, fill: D.FAILURE, fatten: true }));
+  b.push(D.T(105, 505, zh ? '顾客' : 'customer', 30, { weight: 700, anchor: 'middle' }));
+  // Two identical envelopes in hand, unsure whether to send the second.
+  b.push(envelope(168, 420, 66, 46));
+  b.push(envelope(196, 446, 66, 46));
+  b.push(D.T(230, 545, zh ? '再寄一次？' : 'send again?', 26, { fill: D.FAILURE, anchor: 'middle' }));
+  // --- Request going out (top arrow) ---
+  b.push(D.arrow(R, 210, 350, 640, 350, { color: D.INK, sw: 7 }));
+  b.push(envelope(400, 322, 82, 56));
+  b.push(D.T(441, 306, zh ? '退款请求' : 'refund request', 27, { anchor: 'middle' }));
+  // --- Server (right) ---
+  b.push(D.path(D.wrect(R, 680, 280, 180, 140, 14, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.T(770, 330, zh ? '服务器' : 'SERVER', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(770, 380, zh ? '远程服务' : 'remote service', 24, { fill: D.MUTED, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 690, 450, 160, 62, 10, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(770, 493, zh ? '已付款' : 'PAID', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  // --- Reply coming back, lost in the storm cloud ---
+  b.push(D.arrow(R, 660, 600, 220, 600, { color: D.INK, sw: 7 }));
+  b.push(D.path(D.wcircle(R, 400, 570, 42, 2.5), { fill: D.PAPER, stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 452, 552, 54, 2.5), { fill: D.PAPER, stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 504, 572, 42, 2.5), { fill: D.PAPER, stroke: D.INK, sw: 8 }));
+  for (const x of [410, 452, 494]) {
+    b.push(D.path(D.wline(R, x, 622, x - 6, 648, 1.5), { stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.path('M 452 620 L 468 652 L 456 652 L 476 688', { stroke: D.FAILURE, sw: 8 }));
+  // The reply envelope, half swallowed by the cloud.
+  b.push(envelope(350, 580, 82, 56));
+  b.push(D.T(452, 736, zh ? '丢了！' : 'lost!', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(60, 812, '超时不等于没写成功。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 812, 'A timeout is not proof the write failed.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '退款回信在半路丢了' : 'The refund reply got lost on the way back';
+  const desc = zh
+    ? '顾客发出退款请求，服务器盖上已付款的章，但回信在半路被乌云卷走，顾客拿着两个一样的信封犹豫要不要重发。'
+    : 'The customer sends a refund request, the server stamps it PAID, but the reply is lost in a storm cloud, and the customer holds two identical envelopes, unsure whether to send the second.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

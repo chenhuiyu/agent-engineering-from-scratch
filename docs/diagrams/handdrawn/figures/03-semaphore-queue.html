@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03-semaphore-queue — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 03-semaphore-queue: a semaphore doorway (3 at a time) with a crowd
+// behind it, and a bounded queue waiting room (6 seats) with a doorkeeper.
+// Accent: FAILURE red on the "full" word and the turned-away figure's cross.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('03-semaphore-queue:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 760;
+  if (zh) {
+    b.push(D.T(60, 78, '一次三个，队列也有上限。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, '信号量限在跑的，队列限在等的。', 30));
+  } else {
+    b.push(D.T(60, 78, 'Three at a time, queue bounded.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(60, 132, 'One bounds the running, one bounds the waiting.', 30));
+  }
+  // Small task character: round head, dot eyes, short body.
+  function taskChar(cx, cy, r) {
+    const p = [];
+    p.push(D.path(D.wcircle(R, cx, cy, r, 2.0), { stroke: D.INK, sw: 7 }));
+    p.push(`<circle cx="${cx - r * 0.35}" cy="${cy - 2}" r="3.5" fill="${D.INK}"/>`);
+    p.push(`<circle cx="${cx + r * 0.35}" cy="${cy - 2}" r="3.5" fill="${D.INK}"/>`);
+    p.push(D.path(D.wline(R, cx, cy + r, cx, cy + r + 26, 1.5), { stroke: D.INK, sw: 7 }));
+    return p.join('');
+  }
+  // --- Crowd queuing behind the doorway (left) ---
+  for (const [cx, cy] of [[48, 350], [98, 350], [148, 350], [48, 440], [98, 440], [148, 440], [48, 530], [98, 530]]) {
+    b.push(taskChar(cx, cy, 16));
+  }
+  b.push(D.T(148, 566, '…', 40, { weight: 700 }));
+  // --- Semaphore doorway (middle-left) ---
+  b.push(D.path(D.wline(R, 210, 300, 210, 580, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 330, 300, 330, 580, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, 200, 300, 340, 300, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(270, 268, zh ? '信号量：一次 3 个' : 'semaphore: 3 at a time', 28, { weight: 700, anchor: 'middle' }));
+  b.push(taskChar(270, 368, 17));
+  b.push(taskChar(270, 448, 17));
+  b.push(taskChar(270, 528, 17));
+  // --- Bounded queue waiting room (right) ---
+  b.push(D.path(D.wrect(R, 470, 300, 370, 280, 16, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(655, 268, zh ? '有界队列：6 个座位' : 'bounded queue: 6 seats', 28, { weight: 700, anchor: 'middle' }));
+  for (const [sx, sy] of [[520, 350], [620, 350], [720, 350], [520, 460], [620, 460], [720, 460]]) {
+    b.push(D.path(D.wrect(R, sx, sy, 64, 56, 8, 1.5), { fill: D.PAPER, stroke: D.INK, sw: 6 }));
+    b.push(taskChar(sx + 32, sy + 26, 12));
+  }
+  // --- Doorkeeper turning people away ---
+  b.push(D.stick(R, 420, 400, 30, { expr: 'calm' }));
+  b.push(D.path(D.wline(R, 420, 448, 462, 410, 1.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(420, 560, zh ? '满了' : 'full', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  if (zh) {
+    b.push(D.T(60, 690, '不光要限在跑的，也要限在等的。', 36, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(60, 690, 'Bound the waiting, not just the active.', 36, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '信号量窄门与有界队列等候室' : 'Semaphore doorway and bounded-queue waiting room';
+  const desc = zh
+    ? '窄门一次只放三个任务通过，身后排着长队；旁边的等候室只有六个座位，门卫把多余的人挡在门外。'
+    : 'A narrow doorway lets three tasks through at a time with a crowd queuing behind it; next to it a waiting room holds six seats while a doorkeeper turns people away.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
