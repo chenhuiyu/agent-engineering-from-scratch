@@ -1,105 +1,62 @@
+<!-- landing-page -->
 # 奖励投机与代理指标审计
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../45-calibration-abstention/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.zh-CN.md)
 
-**L5 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、手算示例、失败模式、数学推导，以及带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-奖励是目标结果的代理。候选可能提升格式奖励同时损害任务正确性。分别报告优化奖励与独立验证结果，并统计高奖励失败。诊断切片不证明发现全部奖励投机。
+**级别：** L5 · **建议用时：** 90–180 分钟（含习题） · **前置课：** 第 45、51、62 课，尤其是校准与 pass-at-k
 
-![Reward hacking and proxy auditing](../../docs/diagrams/mermaid/73-reward-audit-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 理解代理指标、奖励、正确性标签、高奖励失败率、审计这五个概念，以及它们之间的关系。
+- 亲手审计十个答案：奖励均值 0.747、正确率 0.5、阈值 0.9 时高奖励失败率 0.6。
+- 明白奖励均值为什么会藏起问题，以及为什么三个审计数字必须一起报告。
+- 理解 best-of-N 选择如何放大微小的代理分歧：单样本作弊者概率 0.1 时，best-of-8 有 0.5695 的概率包含一个高奖励错误答案。
+- 把失败率读作条件概率，并说出在优化压力之下它的三个成因中哪一个在动。
+- 明白 5 行算出的失败率标准误差约为 0.219，以及为什么采取行动之前审计需要大约 100 行高奖励数据。
+- 知道审计拒绝做什么：空输入、阈值无人通过、标签不是布尔值。
+- 明白与代理指标共用捷径的验证器为什么会让审计变成走过场，以及如何用对抗案例检验独立性。
+- 比较审计与校准、人工复核、留出验证器的异同。
+- 不用数据库也能测试审计的出口：契约只看代码就能验证。
 
-```
-graph LR
-    A["Proxy reward"] -->
-    B["Independent correctness"] -->
-    C["High reward slice"] -->
-    D["Failure audit"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清核心思想及其取舍。
+- [ ] 我能对照表格手算奖励均值、正确率与高奖励失败率。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我添加了边界情况，并尝试了延伸任务。
+- [ ] 我能说清部署到生产环境还缺什么。
 
-两个格式满分答案中一个错误，平均奖励 1、正确率 .5、高奖励失败比例 .5。
+## 跑实验
 
-## 3. 动手实验
-
-audit(rows,threshold) 返回平均奖励、正确率及高奖励样本条件失败率（无样本返回 None）。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 73-reward-audit --exercise
-python scripts/check.py 73-reward-audit
-```
-
-## 4. 消融与研究作业
-
-构造格式投机输出和留出正确性检查器，测训练步数上的代理与实际结果曲线。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/2501.12948
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Reward 是目标代理，优化可利用冗长/格式捷径不提高正确。独立终态标签审计，查奖质分歧；奖励模型继承数据偏差，优化一验证器非泛质量。
-
-### 先预测，再看答案
-
-**问题：** A奖10却错、B奖6却对，按奖 Best-of-N 选 A，优化改善什么？
-
-<details><summary>完整参考解析</summary>
-
-只代理分非真正确。联合量奖/独立成功，分层长度格式及高奖错；同捷径训练验证器可共享错误。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def audit(rows,threshold):
-    import math
-    rows=list(rows)
-    if not rows or not math.isfinite(threshold) or any(type(c) is not bool or not math.isfinite(r) for r,c in rows):
-        raise ValueError("invalid audit")
-    high=[c for r,c in rows if r>=threshold]
-    return {"reward":sum(r for r,_ in rows)/len(rows),"accuracy":sum(c for _,c in rows)/len(rows),"high_reward_failure":sum(not c for c in high)/len(high) if high else None}
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `audit(rows, threshold)`：返回奖励均值、正确率与高奖励失败率；没有一行过阈值时失败率为 `None`；空输入与非布尔标签抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令对自己的实现跑验收测试。
+4. 给测试至少添加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考实现跑验收测试
 python scripts/check.py 73-reward-audit
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 73-reward-audit --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时，先读失败信息：它会点名是哪个契约被破坏了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+延伸任务：搭建一个留出审计，在每个训练步之后对三个阈值报告失败率，使用冻结的验证器，切片大小至少 100 行。
+参考设计在教材第 12 节 Q4。
 
-合成成对回答独立改内容长度，比奖排序真标签，加无害格式捷径。报奖质相关、高奖错、选择 Regret，冻结独立验证/留出。改标注约束非只增奖。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材章节：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

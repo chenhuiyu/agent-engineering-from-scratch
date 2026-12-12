@@ -1,105 +1,62 @@
+<!-- landing-page -->
 # Reward hacking and proxy auditing
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../45-calibration-abstention/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L5 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A reward is a proxy for the desired outcome. A candidate can improve format reward while degrading task correctness. Report both the optimized reward and a separately verified outcome; count high-reward failures. A diagnostic slice is not proof that all forms of reward hacking have been found.
+**Level:** L5 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 45, 51, and 62, especially calibration and pass-at-k
 
-![Reward hacking and proxy auditing](../../docs/diagrams/mermaid/73-reward-audit-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a proxy, a reward, a correctness label, a high-reward failure rate, and an audit are, and how they fit together.
+- How to audit ten answers by hand: reward mean 0.747, accuracy 0.5, high-reward failure rate 0.6 at a threshold of 0.9.
+- Why the mean reward hides the problem, and why all three audit numbers must be reported together.
+- How best-of-N selection amplifies a small proxy disagreement: at a per-sample hacker probability of 0.1, best-of-8 has a 0.5695 chance of containing a high-reward wrong answer.
+- How to read the failure rate as a conditional probability, and which of its three causes is moving under optimisation pressure.
+- Why a failure rate from 5 rows has a standard error of about 0.219, and why an audit needs roughly 100 high-reward rows before you act on it.
+- What the audit refuses to do: empty input, a threshold nobody clears, and a label that is not a boolean.
+- Why a verifier that shares the proxy's shortcut turns the audit into a ceremony, and how to test independence with adversarial cases.
+- How the audit compares with calibration, human review, and held-out verifiers.
+- How to test the audit's exits without a database: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Proxy reward"] -->
-    B["Independent correctness"] -->
-    C["High reward slice"] -->
-    D["Failure audit"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute the reward mean, the accuracy, and the high-reward failure rate from a table by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Two format-perfect answers with one incorrect yield mean reward 1, correctness .5 and high-reward failure fraction .5.
+## Run the lab
 
-## 3. Hands-on lab
-
-audit(rows,threshold) for (reward,correct) pairs returns reward mean, accuracy and conditional failure rate among high-reward rows (None if none).
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 73-reward-audit --exercise
-python scripts/check.py 73-reward-audit
-```
-
-## 4. Ablation and research assignment
-
-Construct adversarial formatting-only outputs and a held-out correctness checker; measure proxy and outcome curves over training steps.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2501.12948
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-A reward is a proxy for desired behavior. Optimizing it can exploit shortcuts such as verbosity or formatting without improving task correctness. Audit independent outcome labels and inspect reward/quality disagreement. Reward models can inherit data biases; optimizing one verifier is not evidence of general quality.
-
-### Predict before revealing the answer
-
-**Question:** Candidate A reward10 but wrong; B reward6 but correct. Best-of-N by reward chooses A. What did optimization improve?
-
-<details><summary>Worked answer</summary>
-
-Proxy score only, not actual correctness. Measure reward and independent task success jointly, stratify length/format and false-positive reward cases. A verifier trained on the same shortcut may share error.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def audit(rows,threshold):
-    import math
-    rows=list(rows)
-    if not rows or not math.isfinite(threshold) or any(type(c) is not bool or not math.isfinite(r) for r,c in rows):
-        raise ValueError("invalid audit")
-    high=[c for r,c in rows if r>=threshold]
-    return {"reward":sum(r for r,_ in rows)/len(rows),"accuracy":sum(c for _,c in rows)/len(rows),"high_reward_failure":sum(not c for c in high)/len(high) if high else None}
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `audit(rows, threshold)` in [exercise.py](exercise.py): it returns the reward mean, the accuracy, and the high-reward failure rate, or `None` for the failure rate when no row clears the threshold; empty input and non-boolean labels raise `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 73-reward-audit
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 73-reward-audit --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: build a held-out audit that reports the failure rate at three thresholds after every training step, with a frozen verifier and slice sizes of at least 100 rows.
+The reference design is in the textbook, §12, Q4.
 
-Create synthetic paired answers varying content and length independently. Compare reward rank and true labels, add adversarial-but-benign formatting cases. Report reward–quality correlations, high-reward false positives and selection regret; freeze independent verifier and holdout. Mitigate via better labels/constraints, not merely larger reward.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

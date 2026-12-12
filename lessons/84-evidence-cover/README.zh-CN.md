@@ -1,108 +1,62 @@
+<!-- landing-page -->
 # 预算约束证据覆盖
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../37-grounding/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.zh-CN.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、手算示例、失败模式、数学推导，以及带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-多跳答案常需互补证据事实集合。贪心 Set Cover 启发式选单位成本未覆盖事实增益最大项。这是预算最大覆盖变体的启发式，不保证任意成本全局最优。用显式必要事实 ID 验证覆盖，而非流畅引用。
+**级别：** L3 · **建议用时：** 90–180 分钟（含习题） · **前置课：** 第 37、83 课，尤其是接地与 MMR
 
-![Budgeted evidence coverage](../../docs/diagrams/mermaid/84-evidence-cover-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 理解必需事实、候选答案、覆盖、边际收益、密度这五个概念，以及它们之间的关系。
+- 亲手对三篇文档跑贪心覆盖：预算为 3 时选出 [a, b]，正好用完预算实现全部覆盖。
+- 明白答案如何随预算变化：预算 0 什么都不选，1 选 [b]，2 选 [a]，5 仍然选 [a, b]。
+- 明白密度为什么必须每轮重新计算：文档的边际收益只会随着事实被覆盖而下降。
+- 明白密度最高的文档为什么不一定是好的选择：在反例中，贪心覆盖 5 个事实，而最优覆盖 6 个。
+- 明白 (1 - 1/e) 保证属于等成本、固定数量的变体，不转移到预算密度版本上。
+- 知道零成本、没有文档覆盖的事实、重叠的事实集会出什么问题。
+- 比较按密度的贪心与按最大收益的贪心、穷举搜索、整数规划、强制性事实约束的异同。
+- 明白未覆盖集合为什么是最重要的输出，以及该拿它怎么办。
+- 不用检索器也能测试覆盖的出口：契约只看代码就能验证。
 
-```
-graph LR
-    A["Required fact IDs"] -->
-    B["Marginal coverage/cost"] -->
-    C["Budget check"] -->
-    D["Missing evidence"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清核心思想及其取舍。
+- [ ] 我能在三篇文档、三种预算下亲手追踪贪心规则。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我添加了边界情况，并尝试了延伸任务。
+- [ ] 我能说清部署到生产环境还缺什么。
 
-预算 3；A 覆盖 {x,y} 成本 2，B 覆盖 {z} 成本 1，C 覆盖 {x} 成本 2，A+B 全覆盖。
+## 跑实验
 
-## 3. 动手实验
-
-cover(required,candidates,budget) 候选映射 ID→(成本,事实集)，返回选中 ID 和未覆盖事实。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 84-evidence-cover --exercise
-python scripts/check.py 84-evidence-cover
-```
-
-## 4. 消融与研究作业
-
-小实例比较贪心与穷举最优覆盖，报告未覆盖约束及成本差距。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://en.wikipedia.org/wiki/Maximum_coverage_problem
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-证据覆盖预算内选文档支持必要原子事实。一文多事实，重叠降边际。单位成本增益贪心变成本非必最优；缺必要事实再检索或拒。
-
-### 先预测，再看答案
-
-**问题：** 预算4，X成本3覆盖5，Y/Z各2覆盖3互斥。比率贪心？最优？
-
-<details><summary>完整参考解析</summary>
-
-X比5/3>1.5，剩1覆盖5；Y+Z成本4覆盖6更优。覆盖验源 Span 非标题；必要事实可硬约束。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def cover(required,candidates,budget):
-    if type(budget) is not int or budget<0 or any(type(cost) is not int or cost<=0 for cost,_ in candidates.values()):
-        raise ValueError("invalid budget")
-    left=set(required);remaining=dict(candidates);out=[]
-    while left:
-        feasible=[d for d,(c,f) in remaining.items() if c<=budget and left&f]
-        if not feasible:break
-        best=min(feasible,key=lambda d:(-len(left&remaining[d][1])/remaining[d][0],d))
-        cost,facts=remaining.pop(best);budget-=cost;left-=facts;out.append(best)
-    return out,left
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `cover(required, candidates, budget)`：候选答案把 id 映射到（成本，事实集）；返回已选 id 与未覆盖的事实；非法成本与负预算抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令对自己的实现跑验收测试。
+4. 给测试至少添加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考实现跑验收测试
 python scripts/check.py 84-evidence-cover
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 84-evidence-cover --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时，先读失败信息：它会点名是哪个契约被破坏了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+延伸任务：在小的已标注例子上比较贪心与穷举搜索，按例子类型报告覆盖差距，包括一个强制性事实变体。
+参考设计在教材第 12 节 Q4。
 
-小标事实集枚举子集，比最大增益、单位增益、Oracle。加重叠多跳、必要依赖越权文；报覆盖/成本差、无支持、拒答。可用时真序列化 token。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材章节：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

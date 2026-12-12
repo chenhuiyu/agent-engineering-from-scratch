@@ -1,110 +1,62 @@
+<!-- landing-page -->
 # Maximal marginal relevance for context diversity
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../23-hybrid/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-MMR greedily picks argmax λrel(d)−(1−λ)max_{s∈S}sim(d,s). It trades relevance against redundancy and can improve coverage under a limited context budget. Similarities and relevance should be on comparable scales; greedy MMR is not globally optimal. First selection uses redundancy zero.
+**Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 09, 22, and 23, especially RAG retrieval and hybrid retrieval
 
-![Maximal marginal relevance for context diversity](../../docs/diagrams/mermaid/83-mmr-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What relevance, similarity, redundancy, the trade-off weight, and greedy selection are, and how they fit together.
+- How to run MMR by hand on five documents: at lambda 0.5 it selects [a, c, e], trading the second most relevant document for the least relevant one.
+- How the selection changes with lambda: [a, b, c] at 1.0, [a, c, b] at 0.7, [a, c, e] at 0.5, [a, e, d] at 0.0.
+- Why redundancy uses the maximum similarity, not the average: one near-duplicate already selected is enough.
+- How each candidate's score is a straight line in lambda, and why the lines for b and c cross at lambda about 0.818.
+- Why greedy selection is not optimal: on a three-document counterexample the greedy set is worth 0.5 while the best set is worth 0.99.
+- Why the naive implementation costs O(n k^2) similarity lookups, and how caching the running maximum brings it to O(n k).
+- What breaks when the scales do not match, when a similarity is missing, and when the pool is smaller than k.
+- How MMR compares with top-k, clustering, determinantal point processes, and round-robin by source.
+- How to test the selector's exits without a retriever: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Relevance scores"] -->
-    B["Selected context"] -->
-    C["Redundancy penalty"] -->
-    D["Greedy next document"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute an MMR score by hand, including the maximum-redundancy term.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-A relevance 1,B .9,C .7; sim(A,B)=1,sim(A,C)=0, λ=.5: after A choose C.
+## Run the lab
 
-## 3. Hands-on lab
-
-mmr(relevance,similarity,k,lam) with similarity mapping of unordered ID pairs (frozenset), default 0; return distinct IDs.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 83-mmr --exercise
-python scripts/check.py 83-mmr
-```
-
-## 4. Ablation and research assignment
-
-Measure retrieval recall and duplicate-content ratio across λ; do not tune λ using final test qrels.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://aclanthology.org/W98-0205/
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Maximal marginal relevance balances relevance to query with novelty relative to selected results. At each step maximize λ rel−(1−λ) max similarity to selected. Greedy selection is not a global optimum guarantee. First selection needs a defined policy and comparable similarity scales.
-
-### Predict before revealing the answer
-
-**Question:** A=.95,B=.9,C=.7 relevance. sim(A,B)=.98, sim(A,C)=.1. After A, λ=.5, choose?
-
-<details><summary>Worked answer</summary>
-
-B=.45−.49=−.04; C=.35−.05=.30, choose C. Diversity may omit highly relevant duplicate but also select irrelevant outliers if λ too low. Use hard relevance/permission eligibility first.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def mmr(relevance,similarity,k,lam):
-    import math
-    if type(k) is not int or k<0 or not 0<=lam<=1 or any(not math.isfinite(v) or not 0<=v<=1 for v in [*relevance.values(),*similarity.values()]):
-        raise ValueError("invalid input")
-    remaining=set(relevance);chosen=[]
-    while remaining and len(chosen)<k:
-        def score(d):
-            red=max((similarity.get(frozenset((d,s)),0) for s in chosen),default=0)
-            return lam*relevance[d]-(1-lam)*red
-        d=min(remaining,key=lambda x:(-score(x),x))
-        chosen.append(d);remaining.remove(d)
-    return chosen
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `mmr(relevance, similarity, k, lam)` in [exercise.py](exercise.py): similarity maps unordered id pairs (frozenset) and defaults to 0; ties break alphabetically; invalid input raises `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 83-mmr
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 83-mmr --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: implement the cached-redundancy version and sweep lambda over the crossover points on a development split, reporting fact coverage, relevance, duplicate tokens, and latency.
+The reference design is in the textbook, §12, Q4.
 
-Implement cached maximum similarity for each remaining item, compare to naive recomputation. Sweep λ on redundant evidence tasks and report fact coverage, relevance, duplicate tokens and latency at same budget. Include ties, negative similarities and first-selection policy.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

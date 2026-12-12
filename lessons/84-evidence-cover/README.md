@@ -1,108 +1,62 @@
+<!-- landing-page -->
 # Budgeted evidence coverage
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../37-grounding/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L3 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Multi-hop answers often require a set of complementary evidence facts. A greedy set-cover heuristic chooses the largest uncovered fact gain per unit cost. This is a heuristic for the budgeted maximum coverage variant, not a guarantee of optimality for arbitrary costs. Verify coverage against explicit required fact IDs rather than fluent citations.
+**Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 37 and 83, especially grounding and MMR
 
-![Budgeted evidence coverage](../../docs/diagrams/mermaid/84-evidence-cover-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a required fact, a candidate, coverage, marginal gain, and density are, and how they fit together.
+- How to run greedy coverage by hand on three documents: with budget 3 it selects [a, b] for full coverage at exactly the budget.
+- How the answer changes with the budget: 0 selects nothing, 1 selects [b], 2 selects [a], 5 still selects [a, b].
+- Why the density must be recomputed every round: a document's marginal gain only falls as facts get covered.
+- Why the highest density is not always a good pick: on the counterexample greedy covers 5 facts where the optimum covers 6.
+- Why the (1 - 1/e) guarantee belongs to the equal-cost, fixed-count variant and does not transfer to the budgeted density version.
+- What breaks with a zero cost, a fact no document covers, and overlapping fact sets.
+- How greedy by density compares with greedy by largest gain, exhaustive search, integer programming, and mandatory-fact constraints.
+- Why the uncovered set is the most important output, and what to do with it.
+- How to test the cover's exits without a retriever: the contract is checkable from the code alone.
 
-```
-graph LR
-    A["Required fact IDs"] -->
-    B["Marginal coverage/cost"] -->
-    C["Budget check"] -->
-    D["Missing evidence"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can trace the greedy rule by hand on three documents at three different budgets.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-Budget 3; A covers {x,y} costs 2, B covers {z} costs 1, C covers {x} costs 2. A and B cover all.
+## Run the lab
 
-## 3. Hands-on lab
-
-cover(required,candidates,budget), candidates maps ID→(cost,fact_set), returns chosen IDs and uncovered facts.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 84-evidence-cover --exercise
-python scripts/check.py 84-evidence-cover
-```
-
-## 4. Ablation and research assignment
-
-Compare greedy and exhaustive optimal coverage on small instances; report uncovered constraints and cost gaps.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://en.wikipedia.org/wiki/Maximum_coverage_problem
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Evidence coverage selects documents to support required atomic facts under budget. A candidate may cover several facts, and overlap reduces marginal gain. Greedy gain per cost is not generally optimal for variable costs. A missing mandatory fact needs more retrieval or abstention.
-
-### Predict before revealing the answer
-
-**Question:** Budget4. X costs3 covers5 facts, Y/Z each cost2 cover3 disjoint facts. Greedy ratio picks which? Optimal?
-
-<details><summary>Worked answer</summary>
-
-X ratio5/3>1.5, leaves1 so covers5. Y+Z covers6 within4, better. Coverage must be validated by source spans; document title alone is not evidence. Required facts can be hard constraints.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def cover(required,candidates,budget):
-    if type(budget) is not int or budget<0 or any(type(cost) is not int or cost<=0 for cost,_ in candidates.values()):
-        raise ValueError("invalid budget")
-    left=set(required);remaining=dict(candidates);out=[]
-    while left:
-        feasible=[d for d,(c,f) in remaining.items() if c<=budget and left&f]
-        if not feasible:break
-        best=min(feasible,key=lambda d:(-len(left&remaining[d][1])/remaining[d][0],d))
-        cost,facts=remaining.pop(best);budget-=cost;left-=facts;out.append(best)
-    return out,left
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `cover(required, candidates, budget)` in [exercise.py](exercise.py): candidates map id to (cost, fact set); it returns the selected ids and the uncovered facts; invalid costs and negative budgets raise `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 84-evidence-cover
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 84-evidence-cover --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: compare greedy against exhaustive search on small labelled instances and report the coverage gap by instance type, including a mandatory-fact variant.
+The reference design is in the textbook, §12, Q4.
 
-Enumerate subsets on small labeled fact sets, compare largest gain, gain/cost and exact oracle. Add overlapping and multi-hop evidence, mandatory dependencies and unauthorized docs; report coverage/cost gap, unsupported claims and abstention. Use actual serialized token cost if available.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

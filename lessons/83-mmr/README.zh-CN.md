@@ -1,110 +1,62 @@
+<!-- landing-page -->
 # MMR 最大边际相关性与上下文多样性
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../23-hybrid/README.zh-CN.md)
+[English](README.md) · [课程首页](../../README.zh-CN.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**阅读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材章节是本课的完整内容：故事、定义、手算示例、失败模式、数学推导，以及带完整解答的习题 Q1–Q5。本页只是着陆页，所有教学内容都在教材里。先读教材章节，再用本页跑实验。
 
-MMR 贪心选 λrel(d)−(1−λ)max_{s∈S}sim(d,s)，在有限上下文预算权衡相关性与冗余。相似度与相关性应尺度可比，贪心 MMR 不保证全局最优。首个选择冗余为零。
+**级别：** L3 · **建议用时：** 90–180 分钟（含习题） · **前置课：** 第 09、22、23 课，尤其是 RAG 检索与混合检索
 
-![Maximal marginal relevance for context diversity](../../docs/diagrams/mermaid/83-mmr-1.svg)
+## 学完本课，你会
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 理解相关性、相似度、冗余、权衡权重、贪心选择这五个概念，以及它们之间的关系。
+- 亲手对五篇文档跑 MMR：lambda 为 0.5 时选出 [a, c, e]，把相关性第二高的文档换成相关性最低的那篇。
+- 明白选择如何随 lambda 变化：1.0 时 [a, b, c]，0.7 时 [a, c, b]，0.5 时 [a, c, e]，0.0 时 [a, e, d]。
+- 明白冗余为什么用最大相似度而不是平均值：一篇已选的近重复就足够了。
+- 明白每个候选答案的分数是关于 lambda 的直线，以及 b 与 c 的直线为什么在 lambda 约 0.818 处相交。
+- 明白贪心选择为什么不是最优的：在一个三篇文档的反例中，贪心集合价值 0.5，而最佳集合价值 0.99。
+- 明白朴素实现为什么花费 O(n k^2) 次相似度查找，以及缓存运行中的最大值如何把它降到 O(n k)。
+- 知道量程不匹配、相似度缺失、池子小于 k 时会出什么问题。
+- 比较 MMR 与 top-k、聚类、行列式点过程、按来源轮询的异同。
+- 不用检索器也能测试选择器的出口：契约只看代码就能验证。
 
-```
-graph LR
-    A["Relevance scores"] -->
-    B["Selected context"] -->
-    C["Redundancy penalty"] -->
-    D["Greedy next document"]
-```
-</details>
+## 完成标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清核心思想及其取舍。
+- [ ] 我能亲手算一个 MMR 分数，包括最大冗余项。
+- [ ] 我的实验通过了提供的测试。
+- [ ] 我添加了边界情况，并尝试了延伸任务。
+- [ ] 我能说清部署到生产环境还缺什么。
 
-A 相关性 1、B .9、C .7；sim(A,B)=1、sim(A,C)=0、λ=.5，A 后选 C。
+## 跑实验
 
-## 3. 动手实验
-
-mmr 使用 frozenset ID 对相似度映射，缺失默认 0；返回不重复 ID。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 83-mmr --exercise
-python scripts/check.py 83-mmr
-```
-
-## 4. 消融与研究作业
-
-扫描 λ 测检索召回与重复内容比例；不使用最终测试 qrels 调参。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://aclanthology.org/W98-0205/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-MMR 平衡查询相关与相对已选新颖，逐步最大 λrel−(1−λ) max相似。贪心非全局最优，首选明策且尺度可比。
-
-### 先预测，再看答案
-
-**问题：** A/B/C相关 .95/.9/.7，sim(A,B)=.98、sim(A,C)=.1，A 后 λ.5选？
-
-<details><summary>完整参考解析</summary>
-
-B=−.04、C=.30，选 C。多样可去高相关重复，也可 λ 低选无关离群；先硬相关资格/权限。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def mmr(relevance,similarity,k,lam):
-    import math
-    if type(k) is not int or k<0 or not 0<=lam<=1 or any(not math.isfinite(v) or not 0<=v<=1 for v in [*relevance.values(),*similarity.values()]):
-        raise ValueError("invalid input")
-    remaining=set(relevance);chosen=[]
-    while remaining and len(chosen)<k:
-        def score(d):
-            red=max((similarity.get(frozenset((d,s)),0) for s in chosen),default=0)
-            return lam*relevance[d]-(1-lam)*red
-        d=min(remaining,key=lambda x:(-score(x),x))
-        chosen.append(d);remaining.remove(d)
-    return chosen
-```
-
-</details>
+1. 先读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前先预测每个测试的结果。
+2. 在 [exercise.py](exercise.py) 里实现 `mmr(relevance, similarity, k, lam)`：相似度用无序 id 对（frozenset）做键，缺失默认为 0；平局按字母顺序打破；非法输入抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令对自己的实现跑验收测试。
+4. 给测试至少添加两个否定或边界情况。
+5. 先自己尝试，再对照参考实现。
 
 ```bash
+# 在仓库根目录下：对参考实现跑验收测试
 python scripts/check.py 83-mmr
+
+# 对 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 83-mmr --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令对参考实现跑测试，第二条对你自己的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时，先读失败信息：它会点名是哪个契约被破坏了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+延伸任务：实现带缓存冗余的版本，在开发集上按交叉点扫描 lambda，报告事实覆盖率、相关性、重复词元与延迟。
+参考设计在教材第 12 节 Q4。
 
-维护余候选最大相似缓存比朴素重算；冗余证据扫 λ，同预算报事实覆盖/相关/重复 token/延迟；含平局负相似首选政策。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材章节：[TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
