@@ -37,7 +37,7 @@ Naming a field system cannot grant system authority. This distinction recurs thr
 
 ![Message parsing and validation](../../docs/diagrams/localized/01-python-data.svg)
 
-*Figure 1.1. Parsing creates structure; validation rejects invalid fields or roles. JSON itself cannot confer authority.*
+**Figure 1.1.** Parsing creates structure; validation rejects invalid fields or roles. JSON itself cannot confer authority.
 
 <a name="structures"></a>
 ## 2. Four essential data structures
@@ -155,7 +155,7 @@ The text "not json" fails parsing. The text "[]" parses successfully into a list
 
 ![Validation and failure paths](../../docs/diagrams/localized/01-python-data-2.svg)
 
-*Figure 1.2. Each invalid path fails explicitly rather than creating a plausible but invalid message.*
+**Figure 1.2.** Each invalid path fails explicitly rather than creating a plausible but invalid message.
 
 <a name="trust"></a>
 ## 4. Why type hints are insufficient
@@ -179,7 +179,7 @@ A trusted runtime determines the real source and authority of messages. The fiel
 
 ![Trust boundaries and type annotations](../../docs/diagrams/localized/01-python-data-3.svg)
 
-*Figure 1.3. Validated user data passes ingress; the trusted runtime establishes system authority separately.*
+**Figure 1.3.** Validated user data passes ingress; the trusted runtime establishes system authority separately.
 
 > [!IMPORTANT]
 > Validation is not authentication, and authentication is not authorization. This lesson implements an ingress data contract only. Tool Calling and Authority Boundaries develop the separate authorization mechanism.

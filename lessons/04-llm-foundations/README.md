@@ -140,7 +140,7 @@ A model usually processes information supplied for the current invocation. The a
 
 ![Sources of context](../../docs/diagrams/localized/04-llm-foundations-2.svg)
 
-*Figure 4.1. System and task information, history, evidence and tool descriptions consume budget. Reserve generation capacity in advance.*
+**Figure 4.1.** System and task information, history, evidence and tool descriptions consume budget. Reserve generation capacity in advance.
 
 Consider an abstract total window of 8192 tokens:
 
@@ -184,7 +184,7 @@ Subsequent code can process named fields rather than guessing intent from arbitr
 
 ![Layers between model output and execution](../../docs/diagrams/localized/04-llm-foundations.svg)
 
-*Figure 4.2. Structured generation still needs parsing, validation and independent authorization.*
+**Figure 4.2.** Structured generation still needs parsing, validation and independent authorization.
 
 ### 5.2 Distinct notions of correctness
 
@@ -214,7 +214,7 @@ Intent must be billing, shipping or other. Confidence must be numeric, between z
 
 ![Intent validation and separate authority](../../docs/diagrams/localized/04-llm-foundations-3.svg)
 
-*Figure 4.3. A valid model output merely qualifies for later decisions. High confidence cannot authorize a refund.*
+**Figure 4.3.** A valid model output merely qualifies for later decisions. High confidence cannot authorize a refund.
 
 ### 6.2 Complete reference implementation
 

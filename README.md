@@ -30,6 +30,8 @@ graph LR
 
 [Editorial and acceptance status](docs/EDITORIAL_STATUS.md): the first bilingual editorial pass for 100 main lessons, 100 deep dives and 50 paper guides is published. Full long-form depth, research replication and visual review are tracked separately.
 
+[Long-form tutorial style](docs/TUTORIAL_STYLE.md) · Lessons 01–04 have been rewritten in the new navigable tutorial format; remaining lessons retain their current material.
+
 [Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). 30 high-visibility legacy diagrams have also been individually redesigned in both languages; 231 legacy topics and full manual visual review remain.
 
 Every learning resource is directly linked here. Read the lesson, then open the exercise, solution, tests, deeper reading, textbook and notebooks as available. Full texts remain in their dedicated files so the homepage stays navigable.

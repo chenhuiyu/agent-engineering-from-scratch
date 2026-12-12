@@ -58,7 +58,7 @@ REST is an architectural style for organizing resources and interfaces; HTTP is 
 
 ![HTTP status and recovery decisions](../../docs/diagrams/localized/02-http-pagination-2.svg)
 
-*Figure 2.1. Different failures require different handling, not unconditional retries.*
+**Figure 2.1.** Different failures require different handling, not unconditional retries.
 
 | Status | Meaning | Typical action |
 |---|---|---|
@@ -98,7 +98,7 @@ A cursor may encode an ordering key, filter, snapshot version or other state. Th
 
 ![Offset versus cursor pagination](../../docs/diagrams/localized/02-http-pagination-3.svg)
 
-*Figure 2.2. Offset describes position; cursor semantics come from the server. A cursor alone does not imply snapshot isolation.*
+**Figure 2.2.** Offset describes position; cursor semantics come from the server. A cursor alone does not imply snapshot isolation.
 
 <a name="consistency"></a>
 ## 3. Work through concurrent insertion on paper
@@ -127,7 +127,7 @@ First define completeness: all records at the start, or all records at the end? 
 
 ![Duplicate counts in three methods](../../docs/diagrams/textbook/02-quantitative.svg)
 
-*Figure 2.3. Deterministic list experiment from research.py. The plot counts duplicates only; zero duplicates does not establish zero omissions.*
+**Figure 2.3.** Deterministic list experiment from research.py. The plot counts duplicates only; zero duplicates does not establish zero omissions.
 
 [Research textbook](TEXTBOOK.md) · [Runnable experiment](research.py) · [Research notebook](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/research.ipynb)
 
@@ -152,7 +152,7 @@ Real APIs may instead expose next URLs, has_more, or other continuation conventi
 
 ![Cursor control flow](../../docs/diagrams/localized/02-http-pagination.svg)
 
-*Figure 2.4. An empty page may continue. Cycles and exhausted budgets are failures. Record deduplication in the diagram is a production extension; the basic lab appends items.*
+**Figure 2.4.** An empty page may continue. Cycles and exhausted budgets are failures. Record deduplication in the diagram is a production extension; the basic lab appends items.
 
 ### 4.2 Trace a concrete example
 

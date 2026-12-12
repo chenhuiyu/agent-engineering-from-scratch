@@ -33,3 +33,8 @@ Maintain topic-specific explanations, worked questions, answers and extension de
 
 
 For redesigned legacy diagrams, edit the explicit bilingual node/edge definitions in `docs/diagrams/localized-spec.json`; regenerate via `python scripts/build_localized_diagrams.py`, review both rendered languages, then run `--check`. Retain original Mermaid sources as historical references and prefer the new SVG/DOT pair for redesigned figures. Do not equate CSS normalization or automatic graph layout with manual visual acceptance.
+
+
+## Long-form tutorial migration
+
+Follow [TUTORIAL_STYLE.md](docs/TUTORIAL_STYLE.md). Rewrite the actual bilingual main pages rather than append an additional generic section. Add only completed rewrites to `editorial/longform-lessons.json` and run `python scripts/check_tutorial_layout.py`. Keep deep-dive companions, working labs and previous editorial sources intact. Review the rendered Markdown manually; automated layout checks are structural, not an aesthetic certification.

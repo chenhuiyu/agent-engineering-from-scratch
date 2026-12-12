@@ -41,7 +41,7 @@
 
 ![消息从输入到校验的流程](../../docs/diagrams/localized/01-python-data.zh-CN.svg)
 
-*图 1.1. 解析把文本变成结构；校验拒绝不合法的角色及字段。信任不是由 JSON 自己赋予的。*
+**图 1.1.** 解析把文本变成结构；校验拒绝不合法的角色及字段。信任不是由 JSON 自己赋予的。
 
 <a name="structures"></a>
 ## 2. 四个必须认识的数据结构
@@ -163,7 +163,7 @@ print(json.dumps(obj, ensure_ascii=False))
 
 ![消息解析与运行时校验](../../docs/diagrams/localized/01-python-data-2.zh-CN.svg)
 
-*图 1.2. 每条异常路径都应明确失败，而不是继续构造一条看似有效的消息。*
+**图 1.2.** 每条异常路径都应明确失败，而不是继续构造一条看似有效的消息。
 
 <a name="trust"></a>
 ## 4. 为什么类型注解并不够？
@@ -187,7 +187,7 @@ print(greet(123))   # Hello, 123
 
 ![输入信任边界与类型注解](../../docs/diagrams/localized/01-python-data-3.zh-CN.svg)
 
-*图 1.3. 只有满足接口契约的用户数据才进入下一层，系统角色仍由可信运行时建立。*
+**图 1.3.** 只有满足接口契约的用户数据才进入下一层，系统角色仍由可信运行时建立。
 
 > [!IMPORTANT]
 > 校验不是认证，认证也不是授权。本课只实现入口数据契约；完整的权限控制将在 Tool Calling 和 Authority Boundaries 中实现。

@@ -58,7 +58,7 @@ REST 是组织资源和接口的一种架构风格；HTTP 是传输请求及响�
 
 ![HTTP 状态码与处理策略](../../docs/diagrams/localized/02-http-pagination-2.zh-CN.svg)
 
-*图 2.1. 不同错误需要不同恢复策略，不能看到失败就机械地重试。*
+**图 2.1.** 不同错误需要不同恢复策略，不能看到失败就机械地重试。
 
 | 状态 | 含义 | 应用策略 |
 |---|---|---|
@@ -102,7 +102,7 @@ Cursor 是服务端定义的继续读取标记，可能编码排序键、过滤�
 
 ![Offset 与 Cursor 对比](../../docs/diagrams/localized/02-http-pagination-3.zh-CN.svg)
 
-*图 2.2. Offset 基于位置；Cursor 由服务端定义续读语义。游标本身并不自动提供快照一致性。*
+**图 2.2.** Offset 基于位置；Cursor 由服务端定义续读语义。游标本身并不自动提供快照一致性。
 
 <a name="consistency"></a>
 ## 3. 纸笔推演：并发插入到底会怎样？
@@ -131,7 +131,7 @@ Cursor 是服务端定义的继续读取标记，可能编码排序键、过滤�
 
 ![三种方法重复记录数](../../docs/diagrams/textbook/02-quantitative.zh-CN.svg)
 
-*图 2.3. 仓库 research.py 的确定性列表实验。只统计重复记录数；零重复并不意味着零遗漏。*
+**图 2.3.** 仓库 research.py 的确定性列表实验。只统计重复记录数；零重复并不意味着零遗漏。
 
 [完整研究教材](TEXTBOOK.zh-CN.md) · [可运行实验](research.py) · [研究 Notebook](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/research.ipynb)
 
@@ -156,7 +156,7 @@ Cursor 是服务端定义的继续读取标记，可能编码排序键、过滤�
 
 ![游标分页控制流程](../../docs/diagrams/localized/02-http-pagination.zh-CN.svg)
 
-*图 2.4. 空页可能继续，重复游标与预算耗尽则属于失败。图中的记录去重是可选生产扩展，基础实验只追加记录。*
+**图 2.4.** 空页可能继续，重复游标与预算耗尽则属于失败。图中的记录去重是可选生产扩展，基础实验只追加记录。
 
 ### 4.2 手工执行一次
 

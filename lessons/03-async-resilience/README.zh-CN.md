@@ -106,7 +106,7 @@ await 可能使当前协程暂停，将执行机会交给其他任务。等 I/O 
 
 ![异步请求、信号量、超时与终止](../../docs/diagrams/localized/03-async-resilience.zh-CN.svg)
 
-*图 3.1. 信号量约束活跃请求；超时后本地任务取消并不意味着远端效果被撤销。*
+**图 3.1.** 信号量约束活跃请求；超时后本地任务取消并不意味着远端效果被撤销。
 
 ### 3.2 先建立数学直觉
 
@@ -132,7 +132,7 @@ n=10、t=0.2 秒、c=3 时，需要 4 批，因此理想耗时 0.8 秒。
 
 ![活跃 I/O 限制与有界准入队列](../../docs/diagrams/localized/03-async-resilience-3.zh-CN.svg)
 
-*图 3.2. Semaphore 只限制持有许可的任务；Queue(maxsize) 和固定 worker 能进一步控制等待中的工作。*
+**图 3.2.** Semaphore 只限制持有许可的任务；Queue(maxsize) 和固定 worker 能进一步控制等待中的工作。
 
 当消费者来不及处理时，生产者需要减速或拒绝额外负载，这就是反压（backpressure）。
 
@@ -184,7 +184,7 @@ finally 块在正常退出或异常退出时执行。它取消仍未结束的任
 
 ![一次 fetch_all 的执行和清理轨迹](../../docs/diagrams/localized/03-async-resilience-2.zh-CN.svg)
 
-*图 3.3. 许可、执行、结果收集与异常清理属于不同阶段。*
+**图 3.3.** 许可、执行、结果收集与异常清理属于不同阶段。
 
 如果下游协程不配合取消，清理可能继续消耗时间。wait_for 在某些情况下会等待取消完成，真实等待时间可能超过配置的 timeout。
 

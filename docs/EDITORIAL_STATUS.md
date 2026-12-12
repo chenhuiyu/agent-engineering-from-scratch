@@ -35,3 +35,10 @@ This is complete first-pass editorial coverage, **not** certification that every
 
 
 **视觉迁移范围：30/261。** 首批高频图已重排并生成独立中英文 SVG 和 DOT 源文件，其余 231 幅尚未完成逐图重绘。嵌入的旧 Mermaid 源仅作历史机制参考，重绘版本以 localized-spec.json 和对应 DOT 为准。
+
+
+## Long-form tutorial migration / 长篇教程版式改造
+
+The main lessons 01–04 have been individually rewritten as full navigable tutorials (eight Markdown pages), replacing the duplicate editorial appendix with integrated examples, three or more localized figures per page, detailed implementation commentary, and worked exercises. The new [tutorial writing standard](TUTORIAL_STYLE.md) and manifest record the exact scope. The other 96 main lessons have not yet been migrated to this layout standard; previously expanded pages still retain their work.
+
+第 01–04 课已按新标准重写为长篇双语教程，不再追加重复补充教材。其余 96 课尚未纳入此次版式迁移；此前已完成的长文继续保留。开放扩展代码与真实模型实验未全部实测，自动检查不是人工排版验收。

@@ -106,7 +106,7 @@ A semaphore owns a finite number of permits. At limit=3, at most three operation
 
 ![Requests, semaphore, timeout and termination](../../docs/diagrams/localized/03-async-resilience.svg)
 
-*Figure 3.1. A semaphore bounds active requests. Local cancellation cannot undo a remote effect.*
+**Figure 3.1.** A semaphore bounds active requests. Local cancellation cannot undo a remote effect.
 
 ### 3.2 Develop mathematical intuition
 
@@ -132,7 +132,7 @@ Creating a million Task objects and making them wait on a semaphore still consum
 
 ![Active I/O versus bounded admission](../../docs/diagrams/localized/03-async-resilience-3.svg)
 
-*Figure 3.2. A semaphore limits active operations. A bounded queue and fixed workers additionally control waiting work.*
+**Figure 3.2.** A semaphore limits active operations. A bounded queue and fixed workers additionally control waiting work.
 
 When consumers cannot keep up, producers must slow down or reject excess load. This is backpressure.
 
@@ -184,7 +184,7 @@ The finally block runs during ordinary and exceptional exits. It cancels unfinis
 
 ![One fetch_all execution and cleanup](../../docs/diagrams/localized/03-async-resilience-2.svg)
 
-*Figure 3.3. Admission, execution, collection and exceptional cleanup are separate stages.*
+**Figure 3.3.** Admission, execution, collection and exceptional cleanup are separate stages.
 
 Cancellation is cooperative. If a coroutine delays cleanup, wait_for may take longer than its configured timeout while awaiting cancellation.
 
