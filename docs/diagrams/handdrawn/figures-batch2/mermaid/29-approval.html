@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-approval — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 29-approval — generated from docs/diagrams/mermaid/29-approval.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Sensitive action", "label_zh": "Sensitive action"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Approval request", "label_zh": "Approval request"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Human decides", "label_zh": "Human decides"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Execute exact action", "label_zh": "Execute exact action"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Blocked", "label_zh": "Blocked"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Expired?", "label_zh": "Expired?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Void request", "label_zh": "Void request"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Audit record", "label_zh": "Audit record"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "approve", "label_zh": "approve"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "deny", "label_zh": "deny"}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "29-approval", "title": {"en": "Approval binding and replay protection — diagram"}, "desc": {"en": "Flowchart: Sensitive action to Audit record (8 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-approval');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

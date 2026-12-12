@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-approval-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 29-approval-2 — generated from docs/diagrams/mermaid/29-approval-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "A", "label": "Agent"}, {"id": "H", "label": "Human"}, {"id": "S", "label": "Server record"}], "messages": [{"a": "A", "b": "S", "label": "request approval, actor, action, args, nonce, expiry", "reply": false, "self": false}, {"a": "S", "b": "H", "label": "approval request", "reply": false, "self": false}, {"a": "H", "b": "S", "label": "approve", "reply": false, "self": false}, {"a": "A", "b": "S", "label": "accept(record, actor, action, args, now, used)", "reply": false, "self": false}, {"a": "S", "b": "S", "label": "exact match and now before expiry?", "reply": false, "self": true}, {"a": "S", "b": "S", "label": "consume nonce", "reply": false, "self": true}, {"a": "S", "b": "A", "label": "true, execute exact action", "reply": true, "self": false}, {"a": "A", "b": "S", "label": "replay same nonce", "reply": false, "self": false}, {"a": "S", "b": "A", "label": "false, nonce already used", "reply": true, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "A", "b": "S", "label": "request approval, actor, action, args, nonce, expiry", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "H", "label": "approval request", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "H", "b": "S", "label": "approve", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "S", "label": "accept(record, actor, action, args, now, used)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "S", "label": "exact match and now before expiry?", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "S", "b": "S", "label": "consume nonce", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "S", "b": "A", "label": "true, execute exact action", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "S", "label": "replay same nonce", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "A", "label": "false, nonce already used", "reply": true, "self": false}}], "id": "29-approval-2", "title": {"en": "Approval lifecycle: approve once, replay rejected"}, "desc": {"en": "Sequence diagram: Agent, Human, Server record exchange 9 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-approval-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

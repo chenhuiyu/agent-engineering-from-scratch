@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>29-approval-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 29-approval-3 — generated from docs/diagrams/mermaid/29-approval-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Approval check", "label_zh": "Approval check"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Wrong order or address?", "label_zh": "Wrong order or address?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Expired?", "label_zh": "Expired?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Nonce already used?", "label_zh": "Nonce already used?", "role": "r"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Args differ from record?", "label_zh": "Args differ from record?"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Deny", "label_zh": "Deny"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Exact match, in time, unused", "label_zh": "Exact match, in time, unused"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Execute exactly once", "label_zh": "Execute exactly once"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "29-approval-3", "title": {"en": "Every way an approval can fail"}, "desc": {"en": "Flowchart: Approval check to Execute exactly once (8 steps, 10 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('29-approval-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
