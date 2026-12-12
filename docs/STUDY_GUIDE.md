@@ -13,3 +13,16 @@ Plan 8–12 hours per week, approximately 192–288 hours. Beginners may need ad
 2 hours theory and papers; 3 implementation; 2 debugging and tests; 2 project/review. Record assumptions, errors, complexity and alternatives. Every four weeks do a 60-minute no-IDE coding drill and architecture defense.
 ## Tracks
 Beginner: all lessons plus official Python exercises. MLE: test out of probability/embedding basics and emphasize backend/runtime. FDE: APIs, troubleshooting, enterprise security, discovery and design communication. Research: add post-training, evaluation science and reproducible ablation.
+
+## Optional four-week advanced engineering sprint (v0.3)
+
+Complete the 24-week core first, then use these focused reviews (8–12 hours/week). Revisit SQL early if you are new to transactions.
+
+| Week | Labs | Deliverable |
+|---|---|---|
+| 25 | 39, 40 | Atomic debit and replay report; crash injection |
+| 26 | 41, 42 | Stale worker and authority-boundary test matrix |
+| 27 | 43, 44 | Memory deletion lineage and sampling simulation |
+| 28 | 45, 46 | Risk-coverage curve and frozen grouped holdout |
+
+Use the relevant prerequisite links in each lesson; report reproducible results, limitations and a short architecture decision record.

@@ -4,7 +4,7 @@
 
 **Learn AI agents by building them, not just by importing them.**
 
-v0.2 · 38 bilingual hands-on labs · Python 3.11+ · offline-first
+v0.3 · 46 bilingual hands-on labs · Python 3.11+ · offline-first
 
 For learners with no agent experience; expert-level outcomes require substantial independent production practice. Labs are teaching components, not production services.
 
@@ -38,6 +38,8 @@ python capstone/demo.py
 - [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/README.md)
 
 - [03. Async I/O and bounded concurrency](lessons/03-async-resilience/README.md)
+
+- [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/README.md)
 
 ### L1 · LLM application engineering
 
@@ -83,6 +85,8 @@ python capstone/demo.py
 
 - [37. Evidence grounding and citation validation](lessons/37-grounding/README.md)
 
+- [43. Memory lineage, deletion and derived artifacts](lessons/43-memory-lineage/README.md)
+
 ### L4 · Reliable and secure production systems
 
 - [13. Harnesses, checkpoints and idempotency](lessons/13-harness/README.md)
@@ -107,6 +111,14 @@ python capstone/demo.py
 
 - [38. Bounded queues and backpressure](lessons/38-backpressure/README.md)
 
+- [40. Deterministic replay and event-sourced execution](lessons/40-deterministic-replay/README.md)
+
+- [41. Worker leases and fencing tokens](lessons/41-fencing-tokens/README.md)
+
+- [42. Prompt injection and authority boundaries](lessons/42-authority-boundaries/README.md)
+
+- [44. Trace sampling and unbiased metrics](lessons/44-trace-sampling/README.md)
+
 ### L5 · Evaluation, optimization and architecture
 
 - [14. Evaluation and regression testing](lessons/14-evaluation/README.md)
@@ -118,6 +130,10 @@ python capstone/demo.py
 - [35. Canary rollout and release guardrails](lessons/35-release-gates/README.md)
 
 - [36. Model cascades and quality-cost frontiers](lessons/36-model-routing/README.md)
+
+- [45. Calibrated confidence and selective prediction](lessons/45-calibration-abstention/README.md)
+
+- [46. Evaluation leakage and grouped holdouts](lessons/46-grouped-eval-splits/README.md)
 
 ## Projects and contributing
 

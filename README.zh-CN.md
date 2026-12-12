@@ -4,7 +4,7 @@
 
 **从第一性原理实现 Agent，而不只是导入框架。**
 
-v0.2 · 38 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
+v0.3 · 46 个双语动手实验 · Python 3.11+ · 核心实验离线可运行
 
 面向零 Agent 经验开发者；专家阶段是能力训练路线，不保证职业级别。高级实验为教学组件而非生产系统。
 
@@ -38,6 +38,8 @@ python capstone/demo.py
 - [02. HTTP、REST API 与游标分页](lessons/02-http-pagination/README.zh-CN.md)
 
 - [03. 异步 I/O、超时与并发](lessons/03-async-resilience/README.zh-CN.md)
+
+- [39. SQL 事务与原子状态更新](lessons/39-sql-transactions/README.zh-CN.md)
 
 ### L1 · LLM 应用工程
 
@@ -83,6 +85,8 @@ python capstone/demo.py
 
 - [37. 证据溯源与引用验证](lessons/37-grounding/README.zh-CN.md)
 
+- [43. 记忆血缘、删除传播与派生产物](lessons/43-memory-lineage/README.zh-CN.md)
+
 ### L4 · 可靠安全的生产系统
 
 - [13. Harness、事务与幂等](lessons/13-harness/README.zh-CN.md)
@@ -107,6 +111,14 @@ python capstone/demo.py
 
 - [38. 有界队列与背压](lessons/38-backpressure/README.zh-CN.md)
 
+- [40. 确定性重放与事件溯源执行](lessons/40-deterministic-replay/README.zh-CN.md)
+
+- [41. 分布式 Worker 租约与 Fencing Token](lessons/41-fencing-tokens/README.zh-CN.md)
+
+- [42. Prompt Injection 与权限信任边界](lessons/42-authority-boundaries/README.zh-CN.md)
+
+- [44. Trace 采样与无偏指标估计](lessons/44-trace-sampling/README.zh-CN.md)
+
 ### L5 · 评估、优化与架构
 
 - [14. Evaluation 与回归测试](lessons/14-evaluation/README.zh-CN.md)
@@ -118,6 +130,10 @@ python capstone/demo.py
 - [35. 灰度发布与门槛](lessons/35-release-gates/README.zh-CN.md)
 
 - [36. 模型级联与质量成本前沿](lessons/36-model-routing/README.zh-CN.md)
+
+- [45. 置信度校准与选择性预测](lessons/45-calibration-abstention/README.zh-CN.md)
+
+- [46. 评估数据泄漏与分组留出](lessons/46-grouped-eval-splits/README.zh-CN.md)
 
 ## 项目与贡献
 
