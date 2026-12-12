@@ -169,33 +169,33 @@ The first case is a useful sanity check: equal scores mean equal weights, so the
 
 ## 5. Blocks: the same state, merged
 
-Streaming one item at a time is correct, but real hardware does not work one item at a time. A GPU processes blocks: it loads a tile of scores and values into fast on-chip memory, reduces them, and moves on. The question is whether the block computation can reuse the same state, and the answer is yes — because the state $(m, l, u)$ of a block merges with the state of another block by exactly the same rescale logic.
+Streaming one item at a time is correct, but real hardware does not work one item at a time. A GPU processes blocks: it loads a tile of scores and values into fast on-chip memory, reduces them, and moves on. The question is whether the block computation can reuse the same state, and the answer is yes — because the state $(m, z, u)$ of a block merges with the state of another block by exactly the same rescale logic.
 
-For a block $A$, define its state as $(m_A, l_A, u_A)$:
+For a block $A$, define its state as $(m_A, z_A, u_A)$:
 
 - $m_A = \max_{i \in A} s_i$ is the maximum score inside block $A$.
-- $l_A = \sum_{i \in A} \exp(s_i - m_A)$ is the block's running sum, shifted by the block's own maximum.
+- $z_A = \sum_{i \in A} \exp(s_i - m_A)$ is the block's running sum, shifted by the block's own maximum.
 - $u_A = \sum_{i \in A} \exp(s_i - m_A) v_i$ is the block's running numerator, shifted the same way, where $v_i$ is the value of item $i$.
 
 Here $A$ denotes one block (a contiguous group of items), $i \in A$ means item $i$ belongs to block $A$, and $s_i$ and $v_i$ are that item's score and value. A block's state is self-contained: it is everything you need to know about the block, and it costs $O(d)$ memory, where $d$ is the value dimension — the same size as the streaming state, no matter how many items the block holds.
 
-Now take two blocks $A$ and $B$ with states $(m_A, l_A, u_A)$ and $(m_B, l_B, u_B)$. Their merged state is:
+Now take two blocks $A$ and $B$ with states $(m_A, z_A, u_A)$ and $(m_B, z_B, u_B)$. Their merged state is:
 
 $$m' = \max(m_A, m_B)$$
 
 Here $m'$ is the merged maximum, $m_A$ is block $A$'s maximum, and $m_B$ is block $B$'s maximum. The sums merge by rescaling each block onto the merged maximum's scale:
 
-$$l' = l_A \exp(m_A - m') + l_B \exp(m_B - m')$$
+$$z' = z_A \exp(m_A - m') + z_B \exp(m_B - m')$$
 
-Here $l'$ is the merged running sum, $l_A$ and $l_B$ are the blocks' running sums, and $\exp(m_A - m')$ and $\exp(m_B - m')$ are the rescale factors that convert each block's sums from its own maximum to the merged maximum. The numerator merges identically:
+Here $z'$ is the merged running sum, $z_A$ and $z_B$ are the blocks' running sums, and $\exp(m_A - m')$ and $\exp(m_B - m')$ are the rescale factors that convert each block's sums from its own maximum to the merged maximum. The numerator merges identically:
 
 $$u' = u_A \exp(m_A - m') + u_B \exp(m_B - m')$$
 
-Here $u'$ is the merged running numerator, $u_A$ and $u_B$ are the blocks' running numerators, and the two exponentials are the same rescale factors as in the $l'$ formula. The merged output is $u' / l'$, where $u'$ is the merged numerator and $l'$ is the merged sum.
+Here $u'$ is the merged running numerator, $u_A$ and $u_B$ are the blocks' running numerators, and the two exponentials are the same rescale factors as in the $z'$ formula. The merged output is $u' / z'$, where $u'$ is the merged numerator and $z'$ is the merged sum.
 
 This is the same idea as Section 4, applied to a whole block instead of a single item. The proof is one line of algebra per block: $\exp(s_i - m_A) \times \exp(m_A - m') = \exp(s_i - m')$, so every term in block $A$ is re-expressed relative to $m'$, and likewise for $B$. The merged state is exactly the state you would have computed by streaming all of $A$'s and $B$'s items one by one. No approximation is involved.
 
-Work it on the two-item example. Block $A$ holds $(1000, 2)$ and block $B$ holds $(999, 4)$. Block $A$'s state is $(m_A, l_A, u_A) = (1000, 1, 2)$: its maximum is 1000, its sum is $\exp(0) = 1$, its numerator is $\exp(0) \times 2 = 2$. Block $B$'s state is $(m_B, l_B, u_B) = (999, 1, 4)$. Merge: $m' = \max(1000, 999) = 1000$. The rescale factors are $\exp(1000 - 1000) = 1$ and $\exp(999 - 1000) = \exp(-1) \approx 0.3679$. So $l' = 1 \times 1 + 1 \times 0.3679 = 1.3679$ and $u' = 2 \times 1 + 4 \times 0.3679 = 3.4715$. Output: $3.4715 / 1.3679 = 2.5379$ — the same answer as streaming, and the same answer as the direct computation.
+Work it on the two-item example. Block $A$ holds $(1000, 2)$ and block $B$ holds $(999, 4)$. Block $A$'s state is $(m_A, z_A, u_A) = (1000, 1, 2)$: its maximum is 1000, its sum is $\exp(0) = 1$, its numerator is $\exp(0) \times 2 = 2$. Block $B$'s state is $(m_B, z_B, u_B) = (999, 1, 4)$. Merge: $m' = \max(1000, 999) = 1000$. The rescale factors are $\exp(1000 - 1000) = 1$ and $\exp(999 - 1000) = \exp(-1) \approx 0.3679$. So $z' = 1 \times 1 + 1 \times 0.3679 = 1.3679$ and $u' = 2 \times 1 + 4 \times 0.3679 = 3.4715$. Output: $3.4715 / 1.3679 = 2.5379$ — the same answer as streaming, and the same answer as the direct computation.
 
 ### Merge order does not matter (in exact arithmetic)
 
@@ -209,7 +209,7 @@ Floating point is the caveat. In exact arithmetic the order is irrelevant; in 64
 
 > **Common mistake.** Concluding from a $10^{-16}$ difference between two merge orders that one of them is wrong. Both are right. Floating-point addition rounds after every operation, so the order of additions changes which roundings happen. A difference at the sixteenth decimal place is the expected signature of roundoff, not a bug. What would be a bug is a difference at the third decimal place.
 
-[FIGURE NEEDED: doodle style — draw two roads leading into the same pot labeled (m, l, u): one road is three boxes in a straight line A → B → C, the other road is two pairs joining hands first and then merging; both pour into the same pot. Big bold label: "any order, same pot."]
+[FIGURE NEEDED: doodle style — draw two roads leading into the same pot labeled (m, z, u): one road is three boxes in a straight line A → B → C, the other road is two pairs joining hands first and then merging; both pour into the same pot. Big bold label: "any order, same pot."]
 
 ## 6. The experiment: block size changes nothing (and that is the point)
 
@@ -255,7 +255,7 @@ The recurrence is exact, but its contract has edges. The code in [solution.py](s
 
 **Extreme score gaps.** If one score exceeds the others by more than about 745, the smaller terms underflow to exactly 0.0 when shifted. That is correct behavior, not a bug: their true weights are below $10^{-323}$, far too small to affect the average in 64-bit arithmetic. What underflow must never do is touch the *largest* term, and it cannot: the largest term is always shifted to exactly 0, giving $\exp(0) = 1$.
 
-**Precision.** Everything above is stated for 64-bit floats. In 16-bit floats (fp16), $\exp(x)$ overflows above about $x = 11$, and the running sums lose precision much faster. The recurrence's algebra is unchanged in lower precision, but the error tolerances are not: an error of $10^{-16}$ in float64 becomes an error of order $10^{-3}$ in fp16, and the merge-order differences from Section 5 grow accordingly. Real kernels handle this with fp32 accumulators for $l$ and $u$ even when the inputs are fp16. That is a hardware detail, but it is the same principle as this chapter: keep the accumulation in a precision that can hold it.
+**Precision.** Everything above is stated for 64-bit floats. In 16-bit floats (fp16), $\exp(x)$ overflows above about $x = 11$, and the running sums lose precision much faster. The recurrence's algebra is unchanged in lower precision, but the error tolerances are not: an error of $10^{-16}$ in float64 becomes an error of order $10^{-3}$ in fp16, and the merge-order differences from Section 5 grow accordingly. Real kernels handle this with fp32 accumulators for $z$ and $u$ even when the inputs are fp16. That is a hardware detail, but it is the same principle as this chapter: keep the accumulation in a precision that can hold it.
 
 ## 8. Why GPUs care: the memory wall
 
@@ -263,7 +263,7 @@ So far this chapter has been about correctness — computing the same answer wit
 
 Standard attention materializes the score matrix. For a sequence of length $n$, where $n$ is the number of tokens, there are $n$ queries and $n$ keys, so the matrix has $n^2$ entries. At $n = 8192$, that is about 67 million scores; at 16-bit precision that is 134 MB for a single attention head, written to GPU memory and read back, for every layer, for every sequence in the batch. The arithmetic is not the bottleneck. Moving those numbers is.
 
-FlashAttention (Dao et al., 2022) applies the block merge from Section 5 to avoid materializing the matrix at all. It tiles the queries and keys into blocks small enough to fit in the GPU's fast on-chip SRAM, computes each block's $(m, l, u)$ state there, merges the states with the rescale rule, and writes out only the final outputs — $O(n)$ numbers, where $n$ is the sequence length — instead of the $O(n^2)$ score matrix, where $n^2$ is the number of query-key pairs. The mathematical content is exactly this chapter's recurrence. The engineering content — SRAM tile sizes, IO-aware scheduling, the backward pass — is beyond it, and this chapter does not pretend otherwise.
+FlashAttention (Dao et al., 2022) applies the block merge from Section 5 to avoid materializing the matrix at all. It tiles the queries and keys into blocks small enough to fit in the GPU's fast on-chip SRAM, computes each block's $(m, z, u)$ state there, merges the states with the rescale rule, and writes out only the final outputs — $O(n)$ numbers, where $n$ is the sequence length — instead of the $O(n^2)$ score matrix, where $n^2$ is the number of query-key pairs. The mathematical content is exactly this chapter's recurrence. The engineering content — SRAM tile sizes, IO-aware scheduling, the backward pass — is beyond it, and this chapter does not pretend otherwise.
 
 Two warnings keep the connection honest. First, the code in this chapter is a CPU teaching recurrence in pure Python. It demonstrates the mathematics; it measures nothing about GPU speed. Do not infer hardware performance from a Python loop's operation count — that requires a real kernel, warm-up runs, synchronized timing, and measured memory. Second, the $O(d)$ state claim is about the *attention* state. A full transformer still stores keys and values for the whole sequence — $O(n)$ vectors — for later layers and for generation. Online softmax removes the $O(n^2)$ score matrix, not all $O(n)$ storage.
 
