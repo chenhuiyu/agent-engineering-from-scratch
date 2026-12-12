@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">Balance scale</title><desc id="desc">Left pan: opening balance minus current balance. Right pan: sum of recorded operations. Level.</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">Balance and ledger always agree.</text><text x="70" y="138" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The equation holds after every call.</text><path d="M 418.5 240.0 L 444.4 264.5 L 485.0 212.0" fill="none" stroke="#177245" stroke-width="10"/><path d="M493.4 240.0 L486.7 261.2 L471.5 277.3 L450.0 284.2 L428.0 278.0 L414.5 260.5 L405.0 240.0 L410.4 217.2 L427.4 200.8 L450.0 195.0 L471.7 202.4 L487.8 218.2 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M450.0 280.0 L449.9 350.0 L450.4 420.0 L449.9 490.0 L451.9 560.0 L451.0 630.0 L450.0 700.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M100.0 330.0 L216.7 330.8 L333.3 328.7 L450.0 330.7 L566.7 330.4 L683.3 331.2 L800.0 330.0" fill="none" stroke="#111111" stroke-width="9"/><circle cx="450" cy="330" r="12" fill="#111111"/><path d="M380.0 700.0 L403.3 699.7 L426.7 700.3 L450.0 701.2 L473.3 698.0 L496.7 700.8 L520.0 700.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M200.0 330.0 L188.1 354.2 L173.4 376.7 L158.9 399.4 L146.3 423.1 L132.2 446.0 L120.0 470.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M200.0 330.0 L213.4 353.3 L226.5 376.7 L240.8 399.5 L253.8 423.1 L265.4 447.4 L280.0 470.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 110 470 Q 200 540 290 470" fill="none" stroke="#111111" stroke-width="8"/><circle cx="200" cy="452" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="5"/><circle cx="200" cy="426" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="5"/><circle cx="200" cy="400" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="5"/><circle cx="200" cy="374" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="5"/><circle cx="200" cy="348" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="5"/><path d="M700.0 330.0 L686.9 353.5 L673.7 376.9 L659.1 399.5 L646.0 423.0 L632.2 446.0 L620.0 470.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M700.0 330.0 L714.2 352.8 L727.4 376.3 L740.4 399.8 L754.2 422.9 L768.4 445.7 L780.0 470.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 610 470 Q 700 540 790 470" fill="none" stroke="#111111" stroke-width="8"/><path d="M 670.0 399.1 L 730.0 399.7 Q 738.0 400.0 738.0 408.0 L 737.8 426.0 Q 738.0 434.0 730.0 434.0 L 670.0 433.3 Q 662.0 434.0 662.0 426.0 L 662.6 408.0 Q 662.0 400.0 670.0 400.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M 680.0 425.6 L 740.0 423.9 Q 748.0 424.0 748.0 432.0 L 748.7 450.0 Q 748.0 458.0 740.0 458.0 L 680.0 459.6 Q 672.0 458.0 672.0 450.0 L 672.1 432.0 Q 672.0 424.0 680.0 424.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M 674.0 448.1 L 734.0 446.7 Q 742.0 448.0 742.0 456.0 L 743.5 474.0 Q 742.0 482.0 734.0 482.0 L 674.0 483.0 Q 666.0 482.0 666.0 474.0 L 667.1 456.0 Q 666.0 448.0 674.0 448.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><text x="200" y="600" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">opening balance</text><text x="200" y="644" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">minus current balance</text><text x="700" y="600" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">sum of recorded</text><text x="700" y="644" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">operations</text><text x="450" y="740" font-size="33" font-weight="700" fill="#087C78" text-anchor="middle">B₀ − B = sum of operations</text><text x="70" y="850" font-size="30" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">If the scale stays level, the books are right.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Balance scale</title>
+<desc id="desc">Left pan: opening balance minus current balance. Right pan: sum of recorded operations. Level.</desc>
+<rect width="1200" height="900" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="78" font-size="30" fill="#111111">Balance and ledger always agree.</text>
+<text x="70" y="138" font-size="44" fill="#111111" font-weight="700">The equation holds after every call.</text>
+<circle cx="600" cy="240" r="45" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<path d="M 579.8 240 L 595.5 257.1 L 622.5 222.9" fill="none" stroke="#177245" stroke-width="6"/>
+<line x1="600" y1="285" x2="600" y2="700" stroke="#111111" stroke-width="6"/>
+<line x1="133" y1="330" x2="1067" y2="330" stroke="#111111" stroke-width="6"/>
+<circle cx="600" cy="330" r="12" fill="#111111"/>
+<line x1="507" y1="700" x2="693" y2="700" stroke="#111111" stroke-width="6"/>
+<line x1="267" y1="330" x2="160" y2="470" stroke="#111111" stroke-width="5"/>
+<line x1="267" y1="330" x2="373" y2="470" stroke="#111111" stroke-width="5"/>
+<path d="M 160 470 Q 267 540 373 470" fill="none" stroke="#111111" stroke-width="5"/>
+<circle cx="267" cy="452" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="4"/>
+<circle cx="267" cy="426" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="4"/>
+<circle cx="267" cy="400" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="4"/>
+<circle cx="267" cy="374" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="4"/>
+<circle cx="267" cy="348" r="15" fill="#FFF0D6" stroke="#111111" stroke-width="4"/>
+<line x1="933" y1="330" x2="827" y2="470" stroke="#111111" stroke-width="5"/>
+<line x1="933" y1="330" x2="1040" y2="470" stroke="#111111" stroke-width="5"/>
+<path d="M 827 470 Q 933 540 1040 470" fill="none" stroke="#111111" stroke-width="5"/>
+<rect x="883" y="400" width="101" height="34" fill="#FFFFFF" rx="10" stroke="#111111" stroke-width="5"/>
+<rect x="896" y="424" width="101" height="34" fill="#FFFFFF" rx="10" stroke="#111111" stroke-width="5"/>
+<rect x="888" y="448" width="101" height="34" fill="#FFFFFF" rx="10" stroke="#111111" stroke-width="5"/>
+<text x="267" y="600" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">opening balance</text>
+<text x="267" y="644" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">minus current balance</text>
+<text x="933" y="600" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">sum of recorded</text>
+<text x="933" y="644" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">operations</text>
+<text x="600" y="740" font-size="33" fill="#087C78" font-weight="700" text-anchor="middle">B₀ − B = sum of operations</text>
+<text x="70" y="850" font-size="30" fill="#111111" font-weight="700">If the scale stays level, the books are right.</text>
+</g>
+</svg>
