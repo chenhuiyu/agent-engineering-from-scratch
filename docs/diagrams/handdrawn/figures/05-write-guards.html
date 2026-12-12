@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-write-guards — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 05-write-guards: approval, idempotency, reconciliation — three guards for a write.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-write-guards:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(70, 78, '写操作的三道关。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '审批、去重、对账。', 30));
+  } else {
+    b.push(D.T(70, 78, 'Three guards for a write.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Approve, deduplicate, reconcile.', 30));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Row 1: bouncer at a door checking an approval stamp. y 200-360.
+  b.push(D.T(70, 230, zh ? '1. 审批' : '1. APPROVAL', 30, { weight: 700, fill: D.SUCCESS }));
+  // door
+  b.push(D.path(D.wrect(R, 480, 210, 110, 170, 10, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<circle cx="572" cy="300" r="7" fill="${D.INK}"/>`);
+  // bouncer
+  b.push(D.stick(R, 640, 250, 32, { expr: 'worried', tie: D.SUCCESS }));
+  // stamp in hand: tilted rect
+  b.push(D.path(D.wrect(R, 720, 330, 150, 54, 8, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(795, 366, 'APPROVED', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(70, 300, zh ? '门卫查批准章，' : 'Bouncer checks the stamp,', 30, { weight: 700 }));
+  b.push(D.T(70, 342, zh ? '没章不让进。' : 'no stamp, no entry.', 30, { weight: 700 }));
+
+  // Row 2: one parcel, same tracking number sent twice, delivered once. y 420-600.
+  b.push(D.T(70, 470, zh ? '2. 去重' : '2. DEDUP', 30, { weight: 700, fill: D.TOOL }));
+  // two parcels with the same tracking number
+  for (const px of [300, 430]) {
+    b.push(D.path(D.wrect(R, px, 430, 100, 90, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 7 }));
+    b.push(D.T(px + 50, 470, 'PKG-42', 24, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+    b.push(D.T(px + 50, 500, zh ? '寄出' : 'sent', 22, { anchor: 'middle' }));
+  }
+  b.push(D.arrow(R, 550, 475, 630, 475, { color: D.TOOL, sw: 7, head: 22 }));
+  // one delivered parcel
+  b.push(D.path(D.wrect(R, 660, 430, 100, 90, 10, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(710, 470, 'PKG-42', 24, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(710, 500, zh ? '只送一次' : 'once', 22, { anchor: 'middle' }));
+  b.push(D.T(70, 570, zh ? '同一单号寄两次，' : 'Same tracking number, sent twice,', 30, { weight: 700 }));
+  b.push(D.T(70, 612, zh ? '只送达一次。' : 'delivered only once.', 30, { weight: 700 }));
+
+  // Row 3: detective with a magnifying glass after a timeout. y 660-860.
+  b.push(D.T(70, 710, zh ? '3. 对账' : '3. RECONCILE', 30, { weight: 700, fill: D.BUDGET }));
+  b.push(D.stick(R, 330, 700, 32, { expr: 'worried', tie: D.BUDGET }));
+  // magnifying glass in hand
+  b.push(D.path(D.wcircle(R, 470, 700, 46, 2.0), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, 505, 735, 545, 775, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.clock(R, 640, 700, 40, D.BUDGET, 8));
+  b.push(D.T(640, 780, zh ? '超时' : 'timeout', 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 830, '侦探问：到底发生没有？', 30, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 830, 'Detective asks: did it actually happen?', 30, { weight: 700 }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 990, '超时不是失败，', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, '也不是成功——要去对账。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'A timeout is not a failure.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, 'Reconcile it — never retry blind.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '写操作的三道关：审批、去重、对账' : 'Three guards for a write: approval, idempotency, reconciliation';
+  const desc = zh ? '门卫在门口查批准章；同一快递单号的包裹寄了两次，只送达一次；超时后侦探拿着放大镜问到底发生没有。'
+    : 'A bouncer checks an approval stamp at the door; a parcel with the same tracking number is sent twice but delivered once; after a timeout a detective with a magnifying glass asks whether it actually happened.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

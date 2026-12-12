@@ -2,7 +2,9 @@
   "05-tool-calling": [
     "05-authority",
     "05-gates",
-    "05-results"
+    "05-results",
+    "05-write-guards",
+    "05-toolbox-clipboard"
   ],
   "06-agent-loop": [
     "06-loop-trace",

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>05-toolbox-clipboard — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 05-toolbox-clipboard: the dispatcher reads the clipboard before opening the box.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('05-toolbox-clipboard:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '先读板子，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, '再开箱子。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Read the clipboard first.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'Then open the box.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Dispatcher stick figure on the left, reading.
+  b.push(D.stick(R, 130, 420, 36, { expr: 'worried', tie: D.TOOL }));
+  b.push(D.T(130, 580, zh ? '分发器' : 'dispatcher', 28, { weight: 700, anchor: 'middle' }));
+
+  // Toolbox: box with handle + name tag, centre.
+  const bx = 260, by = 330, bw = 260, bh = 200;
+  b.push(D.path(D.wrect(R, bx + 70, by - 44, 120, 44, 12, 2.0), { stroke: D.INK, sw: 8 })); // handle
+  b.push(D.path(D.wrect(R, bx, by, bw, bh, 16, 2.5), { fill: '#E5F0FE', stroke: D.TOOL, sw: 9 }));
+  b.push(D.path(D.wline(R, bx, by + 60, bx + bw, by + 60, 2.0), { stroke: D.TOOL, sw: 6 })); // lid seam
+  b.push(D.path(D.wrect(R, bx + bw / 2 - 30, by + 44, 60, 34, 8, 1.5), { stroke: D.TOOL, sw: 6 })); // latch
+  // name tag hanging from the box
+  b.push(D.path(D.wline(R, bx + 60, by + bh, bx + 60, by + bh + 26, 1.0), { stroke: D.INK, sw: 5 }));
+  b.push(D.path(D.wrect(R, bx, by + bh + 26, 140, 44, 8, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(bx + 70, by + bh + 58, 'get_order', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(bx + bw / 2, 272, zh ? '工具箱' : 'toolbox', 28, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  // Clipboard hanging on the right side of the toolbox.
+  const cx = 560, cy = 300, cw = 300, ch = 330;
+  b.push(D.path(D.wrect(R, cx, cy, cw, ch, 14, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, cx + cw / 2 - 34, cy - 16, 68, 34, 10, 1.5), { fill: '#DDE4EC', stroke: D.INK, sw: 7 })); // clip
+  const rows = zh ? [
+    [D.TOOL, '徽章：orders:read'],
+    [D.SUCCESS, '贴纸：只读'],
+    [D.BUDGET, '计时器：5 秒'],
+    [D.STATE, '输入 → 输出：订单'],
+  ] : [
+    [D.TOOL, 'badge: orders:read'],
+    [D.SUCCESS, 'sticker: read-only'],
+    [D.BUDGET, 'timer: 5 s'],
+    [D.STATE, 'in -> out: order'],
+  ];
+  for (let i = 0; i < rows.length; i++) {
+    const y = cy + 62 + i * 68;
+    b.push(`<circle cx="${cx + 26}" cy="${y - 8}" r="9" fill="${rows[i][0]}"/>`);
+    b.push(D.T(cx + 48, y, rows[i][1], 22, { weight: 700, fill: rows[i][0] }));
+  }
+
+  if (zh) {
+    b.push(D.T(70, 780, '板子说什么，箱子才能做什么。', 34, { weight: 700 }));
+    b.push(D.T(70, 830, '名字猜对了也不算数。', 34, { weight: 700 }));
+  } else {
+    b.push(D.T(70, 780, 'The box may only do', 34, { weight: 700 }));
+    b.push(D.T(70, 830, 'what the clipboard allows.', 34, { weight: 700 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 990, '选中不等于授权。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, '注册表才是白名单。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 990, 'Selection is not authorization.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1042, 'The registry is the allowlist.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '工具箱与写字板' : 'Toolbox with a clipboard';
+  const desc = zh ? '工具箱挂着名牌 get_order，箱子上挂一块写字板：权限徽章、只读贴纸、计时器、输入输出形状。分发器先读板子再开箱子。'
+    : 'A toolbox tagged get_order has a clipboard hanging on it: a permission badge, a read-only sticker, a timer, and its input/output shape. The dispatcher reads the clipboard before opening the box.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

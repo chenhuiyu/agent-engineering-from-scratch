@@ -41,6 +41,7 @@ One more distinction, because it prevents a common confusion later: **a descript
 Let us watch a single tool call go through the boundary. The catalog is `{"A1": 7, "B2": 0}`: seven blue shirts in stock, zero red ones. The model proposes `lookup_stock` with `sku: "A1"`. Here is the whole run:
 
 ![Four numbered stages and separate failure exits](../../docs/diagrams/textbook/05-authority.svg)
+
 **Figure 5.1.** Four stages of the tool-call boundary. Purple: model proposal; blue: runtime validation; amber: authorization gate; green: permitted execution; rose: rejection. Neither rejected path may cause a protected effect.
 
 Walk through it slowly, because every later section refers back to this trace.
@@ -147,6 +148,7 @@ where $S(a)$ is the schema predicate for proposal $a$, $P(u, a, r)$ is the autho
 The two gates are independent, and independence is the point. Four combinations exist, and only one permits execution:
 
 ![Two-by-two matrix of schema and authority](../../docs/diagrams/textbook/05-gates.svg)
+
 **Figure 5.2.** Schema validity and authorization are independent predicates. Only the upper-left cell permits execution; valid JSON is not a credential.
 
 The dangerous cell is the upper right: a well-formed proposal that is unauthorized. It looks exactly like a legitimate request. Its JSON parses, its types check, its keys are exact — and it asks actor A to read order B1, which belongs to actor B. Nothing in the proposal itself reveals the problem, because the problem is not in the proposal. It is in the relationship between the actor and the resource, and only the runtime knows that relationship.
@@ -171,6 +173,7 @@ Read the table row by row. The `allowed` case passes under both dispatchers: the
 The row that matters is `other_tenant`. The proposal is perfectly well formed: the name is `read`, the arguments are exactly `{"order": "B1"}`, and the order is a string. The schema-only dispatcher has nothing left to object to, so it executes — and hands actor A the contents of actor B's order. That is the one unauthorized read. The scoped dispatcher compares the trusted actor A against the record owner B, finds they differ, and returns `denied`. The legitimate request still succeeds. The security fix costs nothing in utility on these fixtures.
 
 ![Unauthorized read counts for two dispatchers](../../docs/diagrams/textbook/05-results.svg)
+
 **Figure 5.3.** Actual outputs on the same five synthetic fixtures: schema-only allows one unauthorized read, scoped authority allows zero. Both permit the legitimate request. This is a local component experiment, not a production security certification.
 
 Two cautions before you generalize from this table. First, the denial is deliberately generic: `denied` does not say whether the order exists or who owns it. A specific error — "order B1 belongs to another tenant" — would leak information to an attacker probing for other tenants' orders. A stable, generic denial is a security feature, not a usability failure. Second, this is a local component experiment on synthetic records, not a production security certification. Real tenant isolation additionally requires concurrency tests, revocation handling, and audit integration — the deep dive lists them, and Exercise Q5 asks you to design the evaluation that would cover them.
@@ -183,7 +186,9 @@ A read may execute directly once both gates pass. A mutation — changing invent
 
 The hardest write failure is the timeout after a write. The tool call times out, and the runtime does not know whether the effect happened. Retrying blindly can charge the customer twice. Not retrying can leave the order unprocessed. The correct response is neither: it is reconciliation — asking the environment, with a stable operation ID or receipt, what actually happened — and only then deciding. Lesson 06 names the state this puts the system in, `UNKNOWN_EFFECT`, and Lesson 13 builds the harness that handles it. For now, remember the shape of the rule: **a timeout is not a failure, and it is not a success. It is an unknown, and unknowns are reconciled, never retried blindly.**
 
-[FIGURE NEEDED: draw a bouncer at a door checking an approval stamp, a parcel with the same tracking number being sent twice but delivered once, and a detective with a magnifying glass asking "did it actually happen?" after a timeout.]
+![Three guards for a write](../../docs/diagrams/textbook/05-write-guards.svg)
+
+**Figure 5.4.** Three guards for a write: a bouncer checks the approval stamp at the door, a parcel with tracking number PKG-42 sent twice is delivered once, and after a timeout a detective asks whether it actually happened.
 
 Approval deserves a precise statement, because it is often confused with authorization. Authorization asks whether this actor may perform this action at all. Approval asks whether this particular effect, with these particular parameters, should go ahead right now. A warehouse manager may be authorized to issue refunds in general, and still need approval for a refund above a threshold, or for a refund to a particular customer. The two checks live at different layers, are owned by different people, and fail differently: an authorization failure is a policy violation, and an approval failure is a "not yet." Lesson 29 develops the approval workflow; this chapter only establishes that the dispatcher must have somewhere to put the question.
 
@@ -197,7 +202,9 @@ The second break is tool output. A document returned by a tool may contain instr
 
 A larger registry also needs per-tool metadata: the handler, the required permissions, the side-effect class (read or mutate), the timeout, and the input and output contracts. The dispatcher looks up the metadata, validates, authorizes, and then calls the handler — in that order, always. Stable error classes let the model repair arguments, ask the user, or stop. Internal stack traces, secrets, and other tenants' data do not belong in model observations: an observation is a message to an untrusted reader, and it should contain only what that reader needs to continue the task.
 
-[FIGURE NEEDED: draw a tool as a toolbox with a name tag, and a clipboard hanging on it listing its permission badge, a "read-only" or "changes things" sticker, a timer, and its input/output shape — the dispatcher reads the clipboard before opening the box.]
+![Toolbox with a clipboard](../../docs/diagrams/textbook/05-toolbox-clipboard.svg)
+
+**Figure 5.5.** The tool is a toolbox tagged get_order, with a clipboard listing its permission badge, read-only sticker, timer, and input/output shape. The dispatcher reads the clipboard before opening the box.
 
 ## 9. Five misunderstandings
 

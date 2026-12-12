@@ -10,8 +10,8 @@
 <div id="fig"></div>
 <script>
 // Figure 05-authority: four stages of the tool-call boundary, with local
-// schema and permission rejection exits. Happy path: read(A1) by actor A,
-// the order's owner, returns "shipped" (research.py dispatch, allowed case).
+// schema and permission rejection exits. Happy path: lookup_stock with
+// sku "A1" returns {"ok": true, "stock": 7} (Section 3 trace; solution.py).
 function draw(locale) {
   const D = window.Doodle;
   const R = D.Rng('05-authority:' + locale);
@@ -35,15 +35,15 @@ function draw(locale) {
       D.path(D.wline(R, cx + 50, cy, cx + 50, cy + 20, 1.0), { stroke: D.BUDGET, sw: 7 });
   }
   const steps = zh ? [
-    [D.MODEL, 'brain', '1. 提议', 'read(A1)'],
+    [D.MODEL, 'brain', '1. 提议', 'lookup_stock(A1)'],
     [D.TOOL, 'notepad', '2. 校验', '名字＋类型'],
     [D.BUDGET, 'key', '3. 授权', '调用者＝所有者？'],
-    [D.SUCCESS, 'check', '4. 执行', '已发货'],
+    [D.SUCCESS, 'check', '4. 执行', '库存 7'],
   ] : [
-    [D.MODEL, 'brain', '1. Propose', 'read(A1)'],
+    [D.MODEL, 'brain', '1. Propose', 'lookup_stock(A1)'],
     [D.TOOL, 'notepad', '2. Validate', 'name + types'],
     [D.BUDGET, 'key', '3. Authorize', 'actor = owner?'],
-    [D.SUCCESS, 'check', '4. Execute', 'shipped'],
+    [D.SUCCESS, 'check', '4. Execute', 'stock: 7'],
   ];
   const y0 = 250, rh = 130;
   for (let i = 0; i < steps.length; i++) {
