@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc"><title id="title">Push the target up, the rest down</title><desc id="desc">A row of three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; the first bucket has an amber arrow pushing it up and the other two have small arrows pushing them down, with the target star on the first bucket.</desc><rect width="900" height="900" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">The gradient is prediction minus truth.</text><text x="70" y="140" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Push the target up, the rest down.</text><path d="M200.0 261.0 L209.0 282.6 L232.3 284.5 L214.6 299.7 L220.0 322.5 L200.0 310.3 L180.0 322.5 L185.4 299.7 L167.7 284.5 L191.0 282.6 Z" fill="#9A5707"/><text x="200" y="362" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">target</text><path d="M450.0 290.0 L449.0 302.0 L448.9 314.0 L451.2 326.0 L451.5 338.0 L451.2 350.0 L450.0 362.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 450.0 362.0 L 440.8 340.0 L 459.2 340.0 Z" fill="#111111"/><path d="M700.0 290.0 L698.6 302.0 L701.2 314.0 L701.7 326.0 L698.5 338.0 L700.1 350.0 L700.0 362.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 700.0 362.0 L 690.8 340.0 L 709.2 340.0 Z" fill="#111111"/><path d="M 115 380 L 285 380 L 260 580 L 140 580 Z" fill="#FFF0D6" stroke="#111111" stroke-width="9"/><path d="M 365 380 L 535 380 L 510 580 L 390 580 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/><path d="M 615 380 L 785 380 L 760 580 L 640 580 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/><text x="200" y="505" font-size="44" font-weight="700" fill="#9A5707" text-anchor="middle">0.67</text><text x="450" y="505" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">0.24</text><text x="700" y="505" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">0.09</text><path d="M200.0 715.0 L201.2 697.8 L201.7 680.7 L201.3 663.5 L201.4 646.3 L201.6 629.2 L200.0 612.0" fill="none" stroke="#9A5707" stroke-width="11"/><path d="M 200.0 612.0 L 210.9 638.0 L 189.1 638.0 Z" fill="#9A5707"/><text x="200" y="775" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">-0.335</text><text x="450" y="775" font-size="26" font-weight="400" fill="#536579" text-anchor="middle">+0.245</text><text x="700" y="775" font-size="26" font-weight="400" fill="#536579" text-anchor="middle">+0.090</text><text x="70" y="858" font-size="32" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The target rises; the rest fall.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Push the target up, the rest down</title>
+<desc id="desc">A row of three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; the first bucket has an amber arrow pushing it up and the other two have small arrows pushing them down, with the target star on the first bucket.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="93.3" y="93.6" font-size="30" fill="#111111">The gradient is prediction minus truth.</text>
+<text x="93.3" y="168.0" font-size="44" font-weight="700" fill="#111111">Push the target up, the rest down.</text>
+<path d="M 267.0 310.0 L 276.99234928897204 336.24671109562587 L 305.04226065180615 337.6393202250021 L 283.1679607770176 355.25328890437413 L 290.5114100916989 382.3606797749979 L 267.0 367.0 L 243.4885899083011 382.3606797749979 L 250.8320392229824 355.25328890437413 L 228.95773934819385 337.6393202250021 L 257.00765071102796 336.24671109562587 Z" fill="#9A5707"/>
+<text x="266.7" y="434.4" font-size="24" fill="#536579" text-anchor="middle">target</text>
+<line x1="600.0" y1="348.0" x2="600.0" y2="434.4" stroke="#111111" stroke-width="7"/>
+<path d="M 600.0 434.4 L 591.8 416.1 L 608.2 416.1 Z" fill="#111111"/>
+<line x1="933.3" y1="348.0" x2="933.3" y2="434.4" stroke="#111111" stroke-width="7"/>
+<path d="M 933.3 434.4 L 925.1 416.1 L 941.5 416.1 Z" fill="#111111"/>
+<path d="M 153.3 456.0 L 380.0 456.0 L 346.7 696.0 L 186.7 696.0 Z" fill="#FFF0D6" stroke="#111111" stroke-width="9"/>
+<path d="M 486.7 456.0 L 713.3 456.0 L 680.0 696.0 L 520.0 696.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/>
+<path d="M 820.0 456.0 L 1046.7 456.0 L 1013.3 696.0 L 853.3 696.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="9"/>
+<text x="266.7" y="606.0" font-size="44" font-weight="700" fill="#9A5707" text-anchor="middle">0.67</text>
+<text x="600.0" y="606.0" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">0.24</text>
+<text x="933.3" y="606.0" font-size="44" font-weight="700" fill="#111111" text-anchor="middle">0.09</text>
+<line x1="266.7" y1="858.0" x2="266.7" y2="734.4" stroke="#9A5707" stroke-width="11"/>
+<path d="M 266.7 734.4 L 276.5 756.3 L 256.9 756.3 Z" fill="#9A5707"/>
+<text x="266.7" y="930.0" font-size="26" font-weight="700" fill="#9A5707" text-anchor="middle">-0.335</text>
+<text x="600.0" y="930.0" font-size="26" fill="#536579" text-anchor="middle">+0.245</text>
+<text x="933.3" y="930.0" font-size="26" fill="#536579" text-anchor="middle">+0.090</text>
+<text x="93.3" y="1029.6" font-size="32" font-weight="700" fill="#111111">The target rises; the rest fall.</text>
+<line x1="1046.4" y1="377.49999999999994" x2="1046.4" y2="397.8999999999999" stroke="#2E2E2E" stroke-width="12"/>
+<line x1="1073.6" y1="377.49999999999994" x2="1073.6" y2="397.8999999999999" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1029.4 338.4 Q 1012.4 326.5 1010.7 307.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1090.6 338.4 Q 1107.6 326.5 1109.3 307.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1046.4" cy="399.6" rx="13" ry="6" fill="#2E2E2E"/>
+<ellipse cx="1073.6" cy="399.6" rx="13" ry="6" fill="#2E2E2E"/>
+<ellipse cx="1060" cy="345.2" rx="35.7" ry="40.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1060" cy="278.9" r="28.9" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1049.0" cy="275.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1071.0" cy="275.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1039.6" cy="287.4" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1080.4" cy="287.4" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1047.2 289.1 Q 1060 301.0 1072.8 289.1" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+</g>
+</svg>
