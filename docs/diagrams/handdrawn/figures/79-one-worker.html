@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>79-one-worker — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 79-one-worker: the bound is not a schedule.
+// Two workers finish on day 7; one worker, same work, finishes on day 9.
+// Red accent (failure role) marks the broken promise.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('79-one-worker:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 84, 'makespan 是 bound，不是排程。', 30));
+    b.push(D.T(70, 148, '工人不够，日子就变长。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The makespan is a bound, not a schedule.', 30));
+    b.push(D.T(70, 148, 'Fewer workers, later finish.', 44, { weight: 700, fatten: true }));
+  }
+  const ground = (y) => D.path(D.wline(R, 60, y, 850, y, 2.0), { stroke: D.INK, sw: 6 });
+  const flag = (x, y, label, color) => {
+    b.push(D.path(D.wline(R, x, y - 110, x, y, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(`<path d="M ${x} ${y - 110} L ${x + 72} ${y - 86} L ${x} ${y - 60} Z" fill="${color}"/>`);
+    b.push(D.T(x + 40, y - 132, label, 30, { weight: 700, anchor: 'middle', fill: color }));
+  };
+  const flag2 = (x, y, line1, line2, color) => {
+    b.push(D.path(D.wline(R, x, y - 110, x, y, 2.0), { stroke: D.INK, sw: 8 }));
+    b.push(`<path d="M ${x} ${y - 110} L ${x + 72} ${y - 86} L ${x} ${y - 60} Z" fill="${color}"/>`);
+    b.push(D.T(880, y - 168, line1, 30, { weight: 700, anchor: 'end', fill: color }));
+    b.push(D.T(880, y - 130, line2, 30, { weight: 700, anchor: 'end', fill: color }));
+  };
+  const box = (x, y, s) => {
+    b.push(D.path(D.wrect(R, x, y, s, s, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  };
+  // Panel 1: two workers, day 7.
+  b.push(D.T(70, 250, zh ? '2 个工人' : '2 workers', 33, { weight: 700 }));
+  b.push(ground(400));
+  b.push(D.stick(R, 210, 300, 30, { expr: 'calm' }));
+  box(258, 330, 56); box(258, 272, 56);
+  b.push(D.stick(R, 420, 300, 30, { expr: 'calm' }));
+  box(468, 330, 56); box(468, 272, 56);
+  flag(700, 400, zh ? '第 7 天' : 'day 7', D.SUCCESS);
+  // Panel 2: one worker, tall stack, day 9 far away.
+  b.push(D.T(70, 580, zh ? '1 个工人' : '1 worker', 33, { weight: 700 }));
+  b.push(ground(762));
+  b.push(D.stick(R, 190, 650, 30, { expr: 'surprised' }));
+  // Tall stack of 5 boxes beside the lone worker.
+  for (let i = 0; i < 5; i++) box(300, 704 - i * 62, 58);
+  flag2(790, 762, zh ? '第 9 天，' : 'day 9,', zh ? '不是第 7 天' : 'not day 7', D.FAILURE);
+  // Signpost at the bottom.
+  b.push(D.path(D.wline(R, 150, 850, 150, 990, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wrect(R, 150, 852, 660, 78, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(480, 905, zh ? 'makespan 假设工人无限' : 'makespan assumes unlimited workers', 28, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 1050, '7 天是可能的最早，不是承诺。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1050, 'Day 7 is the earliest possible, not a promise.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '一个工人：第 9 天，不是第 7 天' : 'One worker: day 9, not day 7';
+  const desc = zh
+    ? '两个工人第 7 天完工；同一个活只剩一个工人，要第 9 天。makespan 假设工人无限。'
+    : 'Two workers finish on day 7; the same work with one worker finishes on day 9. The makespan assumes unlimited workers.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

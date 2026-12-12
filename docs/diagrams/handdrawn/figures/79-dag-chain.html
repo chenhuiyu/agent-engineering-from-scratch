@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>79-dag-chain — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 79-dag-chain: the lab project as a dependency graph.
+// Purple accent (model role) marks the critical chain order -> fit -> day 7.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('79-dag-chain:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1000;
+  if (zh) {
+    b.push(D.T(70, 84, 'c 要等 a 和 b 两个都完工。', 30));
+    b.push(D.T(70, 148, '两个任务喂给一个。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'Task c waits for both a and b.', 30));
+    b.push(D.T(70, 148, 'Two tasks feed one.', 44, { weight: 700, fatten: true }));
+  }
+  // Top row: three task boxes.
+  const boxY = 250, boxH = 120, boxW = 250;
+  const xs = [40, 325, 610];
+  const labels = zh
+    ? [['拆旧', '2'], ['订新', '4'], ['水管', '3']]
+    : [['demolish', '2'], ['order', '4'], ['plumbing', '3']];
+  for (let i = 0; i < 3; i++) {
+    const fill = i === 1 ? '#F2EAFE' : '#FFFFFF';
+    const stroke = i === 1 ? D.MODEL : D.INK;
+    b.push(D.path(D.wrect(R, xs[i], boxY, boxW, boxH, 16, 2.5), { fill, stroke, sw: 9 }));
+    b.push(D.T(xs[i] + boxW / 2, boxY + 58, labels[i][0], 33, { weight: 700, anchor: 'middle', fill: stroke }));
+    b.push(D.T(xs[i] + boxW / 2, boxY + 102, labels[i][1], 30, { weight: 700, anchor: 'middle', fill: stroke }));
+  }
+  // Fit box below centre.
+  const fitX = 325, fitY = 560;
+  b.push(D.path(D.wrect(R, fitX, fitY, boxW, boxH, 16, 2.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 9 }));
+  b.push(D.T(fitX + boxW / 2, fitY + 58, zh ? '装新' : 'fit', 33, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  b.push(D.T(fitX + boxW / 2, fitY + 102, '3', 30, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Arrows: demolish -> fit (black), order -> fit (bold purple chain).
+  b.push(D.arrow(R, 165, boxY + boxH, 400, fitY, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 450, boxY + boxH, 450, fitY, { color: D.MODEL, sw: 11, head: 28 }));
+  // Purple chain continues: fit -> flag.
+  b.push(D.arrow(R, fitX + boxW, fitY + boxH / 2, 700, fitY + boxH / 2, { color: D.MODEL, sw: 11, head: 28 }));
+  // Flag at day 7.
+  const fx = 730, fy = fitY + boxH / 2;
+  b.push(D.path(D.wline(R, fx, fy - 95, fx, fy + 95, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(`<path d="M ${fx} ${fy - 95} L ${fx + 86} ${fy - 68} L ${fx} ${fy - 38} Z" fill="${D.MODEL}"/>`);
+  b.push(D.T(fx + 8, fy + 140, zh ? '第 7 天' : 'day 7', 33, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Plumbing has no arrow out: label why, in muted small text.
+  b.push(D.T(735, boxY + boxH + 52, zh ? '独立' : 'independent', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 900, '最长的链子决定完工：4 + 3 = 7。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 900, 'The longest chain sets the finish: 4 + 3 = 7.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '依赖图：c 等 a 和 b' : 'Dependency graph: c waits for a and b';
+  const desc = zh
+    ? '拆旧和订新都指向装新；紫色链条订新到装新再到第 7 天的旗帜，是关键路径。'
+    : 'Demolish and order both point at fit; the purple chain order to fit to the day-7 flag is the critical path.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

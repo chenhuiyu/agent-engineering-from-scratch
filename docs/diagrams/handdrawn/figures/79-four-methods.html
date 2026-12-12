@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>79-four-methods — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 79-four-methods: four ways to schedule the same work.
+// Four narrow panels: Serial (one long bar), Critical path (three bars +
+// purple chain), List schedule (two rows), PERT (bars with fuzzy dashed ends).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('79-four-methods:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 780;
+  if (zh) {
+    b.push(D.T(70, 84, '同一份工作，四种排法。', 30));
+    b.push(D.T(70, 148, '排程方法，各有各的活。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The same work, scheduled four ways.', 30));
+    b.push(D.T(70, 148, 'Four schedules, four ideas.', 44, { weight: 700, fatten: true }));
+  }
+  const titles = zh
+    ? ['串行', '关键路径', '列表排程', 'PERT']
+    : ['Serial', 'Critical path', 'List schedule', 'PERT'];
+  const subs = zh
+    ? ['一个接一个', '找瓶颈', '按工人分', '时长不确定']
+    : ['one after another', 'find the bottleneck', 'assign by worker', 'uncertain durations'];
+  const px = [30, 245, 460, 675];
+  const pw = 195;
+  const bar = (x, y, w, fill, stroke) =>
+    D.path(D.wrect(R, x, y, w, 52, 10, 2.0), { fill, stroke, sw: 7 });
+  const dashed = (x1, y1, x2, y2, color) =>
+    `<path d="${D.wline(R, x1, y1, x2, y2, 2.0)}" fill="none" stroke="${color}" stroke-width="7" stroke-dasharray="12 10" stroke-linecap="round"/>`;
+  for (let i = 0; i < 4; i++) {
+    const x = px[i];
+    b.push(D.path(D.wrect(R, x, 210, pw, 360, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + pw / 2, 268, titles[i], 27, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(x + pw / 2, 302, subs[i], 19, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Panel 1: Serial — one long bar.
+  b.push(bar(px[0] + 14, 380, pw - 28, '#FFFFFF', D.INK));
+  b.push(D.T(px[0] + pw / 2, 470, '9', 27, { weight: 700, anchor: 'middle' }));
+  // Panel 2: Critical path — three bars with a purple chain.
+  b.push(bar(px[1] + 14, 350, 64, '#F2EAFE', D.MODEL));
+  b.push(bar(px[1] + 117, 350, 64, '#F2EAFE', D.MODEL));
+  b.push(bar(px[1] + 66, 430, 64, '#F2EAFE', D.MODEL));
+  b.push(D.arrow(R, px[1] + 78, 376, px[1] + 113, 376, { color: D.MODEL, sw: 7, head: 14 }));
+  b.push(D.arrow(R, px[1] + 149, 402, px[1] + 128, 426, { color: D.MODEL, sw: 7, head: 14 }));
+  b.push(D.T(px[1] + pw / 2, 520, '7', 27, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Panel 3: List schedule — two rows of bars.
+  b.push(bar(px[2] + 14, 350, 100, '#FFFFFF', D.INK));
+  b.push(bar(px[2] + 120, 350, 61, '#FFFFFF', D.INK));
+  b.push(bar(px[2] + 14, 430, 80, '#FFFFFF', D.INK));
+  b.push(bar(px[2] + 100, 430, 81, '#FFFFFF', D.INK));
+  b.push(D.T(px[2] + pw / 2, 520, '7', 27, { weight: 700, anchor: 'middle' }));
+  // Panel 4: PERT — bars with fuzzy dashed ends.
+  b.push(bar(px[3] + 14, 350, 90, '#FFFFFF', D.INK));
+  b.push(dashed(px[3] + 104, 376, px[3] + 168, 376, D.INK));
+  b.push(bar(px[3] + 14, 430, 70, '#FFFFFF', D.INK));
+  b.push(dashed(px[3] + 84, 456, px[3] + 168, 456, D.INK));
+  b.push(D.T(px[3] + pw / 2, 520, '7 ± ?', 27, { weight: 700, anchor: 'middle' }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 680, '先看工人有几个，再看时长确不确定。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 680, 'Count the workers first, then the uncertainty.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四种排程方法' : 'Four scheduling methods';
+  const desc = zh
+    ? '串行一条长横条；关键路径三条横条加紫色链条；列表排程两行横条；PERT 的横条末端是模糊虚线。'
+    : 'Serial is one long bar; critical path is three bars with a purple chain; list schedule is two rows; PERT bars end in fuzzy dashes.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

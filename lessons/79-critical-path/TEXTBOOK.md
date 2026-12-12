@@ -36,7 +36,8 @@ Notice what is missing from these definitions. There is no mention of workers, c
 
 One more distinction, because it prevents a common confusion later: the earliest finish is about **time**, not about **order**. A topological order says which tasks come before which; the earliest finish says when each task can complete. Two tasks can be unordered — neither depends on the other — and still have different earliest finishes, because their durations differ. Order is a constraint. Time is a computation.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one purple accent and big bold labels. Draw three boxes labelled "demolish 2", "order 4", "plumbing 3" side by side, with arrows from the first two into a fourth box labelled "fit 3", and a bold purple chain running from "order 4" through "fit 3" to a flag labelled "day 7". Lots of white space.]
+![Dependency graph: c waits for a and b](../../docs/diagrams/textbook/79-dag-chain.svg)
+**Figure 79.1.** The lab project as a dependency graph: c waits for both a and b, and the purple chain order → fit is the critical path, finishing on day 7.
 
 ## 3. One complete run, step by step
 
@@ -64,7 +65,8 @@ Second, **the makespan is 7, not 9**. The total work is 9, but two time units of
 
 Third, **the slack is visible in the table, even though the code does not compute it**. Task a finishes at 2 and is needed at 4: the gap of 2 is its slack. The code returns only earliest finishes, and slack is derived from them by hand in Section 8. That separation is deliberate: the code computes the bound, and the analysis derives the consequences. Do not confuse the two, or you will think the code knows more than it does.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one purple accent and big bold labels. Draw a horizontal timeline with three bars: a short bar labelled "a: 2" ending early, a longer bar labelled "b: 4" beside it, and a third bar labelled "c: 3" starting where b ends, with a bold purple bracket under b and c labelled "critical path: 7". A small gap after a is labelled "slack 2". Lots of white space.]
+![Timeline: slack and the critical path](../../docs/diagrams/textbook/79-timeline-slack.svg)
+**Figure 79.2.** The same project on a timeline: a finishes at day 2 with slack 2, while b then c form the critical path of length 7.
 
 ## 4. Building the computation
 
@@ -133,7 +135,8 @@ Here is the subtlety that makes this failure mode worth a whole section. The bou
 
 > **Common mistake.** Quoting the makespan as the delivery date. The makespan assumes unlimited workers, exact durations, and no failures. A real delivery date needs a worker count, a buffer for uncertain durations, and a plan for what happens when a task fails. The bound is the starting point of that conversation, not the end of it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one red accent and big bold labels. Draw two workers carrying boxes toward a finish flag, then the same scene with one worker and a tall stack of boxes, the flag much further away and labelled "1 worker: day 9, not day 7". A small signpost reads "makespan assumes unlimited workers". Lots of white space.]
+![One worker: day 9, not day 7](../../docs/diagrams/textbook/79-one-worker.svg)
+**Figure 79.3.** Two workers finish on day 7; one worker finishes on day 9. The makespan of 7 assumes unlimited workers.
 
 ## 6. The hard question: where does parallelism actually help?
 
@@ -216,7 +219,8 @@ These four compose. A planner can run critical-path analysis to find the bottlen
 
 The common failure is the reverse: quoting the critical-path makespan as a delivery date before checking the worker count, and then discovering on the day that the schedule needed two workers and only one showed up. A bound is not a promise. The schedule is the promise, and the schedule needs workers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one purple accent and big bold labels. Draw four small panels side by side labelled "Serial", "Critical path", "List schedule", "PERT", each a tiny timeline: Serial one long bar, Critical path three bars with a bold purple chain, List schedule two rows of bars, PERT bars with fuzzy dashed ends. Lots of white space.]
+![Four scheduling methods](../../docs/diagrams/textbook/79-four-methods.svg)
+**Figure 79.4.** Four ways to schedule the same work: serial, critical path, list schedule, and PERT with uncertain durations.
 
 ## 11. Five misunderstandings
 

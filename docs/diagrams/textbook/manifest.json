@@ -310,5 +310,11 @@
     "77-trace-heap",
     "77-overestimate",
     "77-four-searches"
+  ],
+  "79-critical-path": [
+    "79-dag-chain",
+    "79-timeline-slack",
+    "79-one-worker",
+    "79-four-methods"
   ]
 }

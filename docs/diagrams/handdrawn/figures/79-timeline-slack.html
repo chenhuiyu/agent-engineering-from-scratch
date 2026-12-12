@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>79-timeline-slack — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 79-timeline-slack: the lab project on a timeline.
+// Bars a (2), b (4), c (3); purple bracket under b + c = critical path 7;
+// the gap after a is slack 2. Scale: 1 day = 110 px, day 0 at x = 100.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('79-timeline-slack:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 860;
+  if (zh) {
+    b.push(D.T(70, 84, '同一个项目，画在时间线上。', 30));
+    b.push(D.T(70, 148, '同时开工，不同时间完工。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 84, 'The same project, drawn on a timeline.', 30));
+    b.push(D.T(70, 148, 'Same start, different finish.', 44, { weight: 700, fatten: true }));
+  }
+  const x0 = 100, day = 110;
+  const rowA = 240, rowB = 370, rowC = 500, barH = 64;
+  // Axis line with day ticks.
+  b.push(D.path(D.wline(R, x0, 668, x0 + 7 * day, 668, 2.0), { stroke: D.INK, sw: 6 }));
+  for (const d of [0, 2, 4, 7]) {
+    const x = x0 + d * day;
+    b.push(D.path(D.wline(R, x, 668, x, 684, 1.0), { stroke: D.INK, sw: 5 }));
+    b.push(D.T(x, 718, String(d), 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Bar a: 2 days, ends early.
+  b.push(D.path(D.wrect(R, x0, rowA, 2 * day, barH, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(x0 + 2 * day / 2, rowA + 44, 'a: 2', 30, { weight: 700, anchor: 'middle' }));
+  // Slack gap after a, same row.
+  b.push(D.path(D.wline(R, x0 + 2 * day + 14, rowA + barH / 2, x0 + 4 * day - 14, rowA + barH / 2, 2.0), { stroke: D.MUTED, sw: 5 }));
+  b.push(D.T(x0 + 3 * day, rowA - 18, zh ? '松弛时间 2' : 'slack 2', 27, { weight: 700, anchor: 'middle', fill: D.MUTED }));
+  // Bar b: 4 days, purple fill.
+  b.push(D.path(D.wrect(R, x0, rowB, 4 * day, barH, 12, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(x0 + 4 * day / 2, rowB + 44, 'b: 4', 30, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Bar c: 3 days, starts where b ends, purple fill.
+  b.push(D.path(D.wrect(R, x0 + 4 * day, rowC, 3 * day, barH, 12, 2.0), { fill: '#F2EAFE', stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(x0 + 4 * day + 3 * day / 2, rowC + 44, 'c: 3', 30, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Purple bracket under b and c.
+  const by = 596;
+  b.push(D.path(D.wline(R, x0, by - 26, x0, by, 2.0), { stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wline(R, x0, by, x0 + 7 * day, by, 2.0), { stroke: D.MODEL, sw: 8 }));
+  b.push(D.path(D.wline(R, x0 + 7 * day, by, x0 + 7 * day, by - 26, 2.0), { stroke: D.MODEL, sw: 8 }));
+  b.push(D.T(x0 + 7 * day / 2, by + 40, zh ? '关键路径：7' : 'critical path: 7', 30, { weight: 700, anchor: 'middle', fill: D.MODEL }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 800, 'a 空等 2 天——b 和 c 定下完工日。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'a waits 2 days — b and c set the finish.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '时间线：松弛时间与关键路径' : 'Timeline: slack and the critical path';
+  const desc = zh
+    ? 'a 在第 2 天结束、空出 2 天松弛时间；b 接 c 组成长度为 7 的关键路径。'
+    : 'a ends at day 2 with 2 days of slack; b followed by c forms the critical path of length 7.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
