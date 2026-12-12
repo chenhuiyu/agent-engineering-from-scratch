@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>65-bpe-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 65-bpe-1 — generated from docs/diagrams/mermaid/65-bpe-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Weighted word counts", "label_zh": "Weighted word counts"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Adjacent pairs", "label_zh": "Adjacent pairs"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Deterministic max", "label_zh": "Deterministic max"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Merge occurrences", "label_zh": "Merge occurrences"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "65-bpe-1", "title": {"en": "Byte-pair encoding: one merge step"}, "desc": {"en": "Flowchart: Weighted word counts to Merge occurrences (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('65-bpe-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
