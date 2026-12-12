@@ -12,7 +12,10 @@ def inspect(path, zh, chapter):
     text = path.read_text(encoding="utf-8")
     assert len(text) >= (6000 if zh else 9000), (path, "too short")
     assert "<!-- editorial-v1:" not in text, (path, "duplicate editorial appendix")
-    assert len(re.findall(r"^# ",text,re.M))==1,path
+    # Strip fenced code blocks before counting headings: a "# ..." comment
+    # line inside a python block (e.g. "# {'role': 'system'}") is not a heading.
+    nofence = re.sub(r"^\x60\x60\x60[^\n]*\n.*?^\x60\x60\x60[ \t]*$","",text,flags=re.M|re.S)
+    assert len(re.findall(r"^# ",nofence,re.M))==1,path
     sections = re.findall(r"^## (\d+)\.",text,re.M)
     assert len(sections)>=7 and sections==[str(i) for i in range(1,len(sections)+1)],path
     anchors=set(re.findall(r'<a name="([^"]+)"></a>',text))
