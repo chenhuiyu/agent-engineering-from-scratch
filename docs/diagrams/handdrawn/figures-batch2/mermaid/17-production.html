@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17-production — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 17-production — generated from docs/diagrams/mermaid/17-production.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request", "label_zh": "Request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Gateway", "label_zh": "Gateway"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Worker", "label_zh": "Worker"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Dependency", "label_zh": "Dependency"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Circuit breaker opens", "label_zh": "Circuit breaker opens"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Fallback response", "label_zh": "Fallback response"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Response", "label_zh": "Response"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Probe after cooldown", "label_zh": "Probe after cooldown"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "repeated failures", "label_zh": "repeated failures"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "healthy", "label_zh": "healthy"}, {"a": "E", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "retry", "label_zh": "retry"}], "subgraphs": [], "id": "17-production", "title": {"en": "Production serving and reliability \u2014 diagram"}, "desc": {"en": "Flowchart: Request to Response (8 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('17-production');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

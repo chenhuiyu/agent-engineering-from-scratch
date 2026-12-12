@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17-production-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 17-production-2 — generated from docs/diagrams/mermaid/17-production-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Closed: calls pass", "label_zh": "Closed: calls pass"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Failure?", "label_zh": "Failure?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Count failures", "label_zh": "Count failures"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Threshold 2 reached?", "label_zh": "Threshold 2 reached?"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Open: raise RuntimeError, fn NOT called", "label_zh": "Open: raise RuntimeError, fn NOT called"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Cooldown 10s elapsed?", "label_zh": "Cooldown 10s elapsed?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Half-open: one probe", "label_zh": "Half-open: one probe"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Closed, counter reset", "label_zh": "Closed, counter reset"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Liveness vs readiness", "label_zh": "Liveness vs readiness"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Alive is not ready", "label_zh": "Alive is not ready"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "A", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "success", "label_zh": "success"}, {"a": "G", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "failure", "label_zh": "failure"}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "17-production-2", "title": {"en": "Circuit breaker state machine \u2014 diagram"}, "desc": {"en": "Flowchart: Liveness vs readiness to Alive is not ready to serve (10 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('17-production-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
