@@ -12,7 +12,6 @@
   "39-sql-transactions",
   "43-memory-lineage",
   "46-grouped-eval-splits",
-  "47-discounted-returns",
   "48-gae",
   "50-dpo-loss",
   "52-reinforce-bandit",

@@ -206,5 +206,10 @@
     "45-risk-staircase",
     "45-brier-u",
     "45-cost-scale"
+  ],
+  "47-discounted-returns": [
+    "47-shrinking-coins",
+    "47-gamma-horizons",
+    "47-backward-scan"
   ]
 }

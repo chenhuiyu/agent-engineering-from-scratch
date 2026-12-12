@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>47-shrinking-coins — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 47.1: a little delivery robot on a winding path; three reward
+// coins shrink with distance; a stop flag marks the end of the episode.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('47-shrinking-coins:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 80, '未来随距离缩小。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'The future shrinks with distance.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Winding path.
+  const pathPts = [[120, 760], [260, 700], [380, 740], [520, 620], [640, 640], [760, 480], [800, 380]];
+  b.push(D.curveLine(pathPts, { color: D.STEEL, sw: 8 }));
+
+  // Delivery robot at the start of the path.
+  const rx = 150, ry = 700;
+  b.push(D.path(D.wrect(R, rx - 42, ry - 40, 84, 80, 12, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(D.path(D.wrect(R, rx - 26, ry - 78, 52, 38, 10, 2.0), { fill: '#E5F0FE', stroke: D.TOOL, sw: 8 }));
+  b.push(`<circle cx="${rx - 12}" cy="${ry - 60}" r="6" fill="${D.INK}"/>`);
+  b.push(`<circle cx="${rx + 12}" cy="${ry - 60}" r="6" fill="${D.INK}"/>`);
+  b.push(D.path(D.wline(R, rx, ry - 78, rx, ry - 96, 1.0), { stroke: D.TOOL, sw: 7 }));
+  b.push(`<circle cx="${rx}" cy="${ry - 102}" r="8" fill="${D.TOOL}"/>`);
+  b.push(`<circle cx="${rx - 26}" cy="${ry + 52}" r="14" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(`<circle cx="${rx + 26}" cy="${ry + 52}" r="14" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.T(rx, ry - 8, 'r', 30, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(150, 830, zh ? '机器人' : 'robot', 26, { weight: 700, anchor: 'middle' }));
+
+  // Three coins, shrinking with distance.
+  const coins = [
+    [330, 690, 52, '1', 1.0],
+    [560, 600, 38, 'γ', 0.85],
+    [730, 470, 20, 'γ²', 0.55],
+  ];
+  for (const [cx, cy, r, label, op] of coins) {
+    b.push(D.path(D.wcircle(R, cx, cy, r, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+    b.push(D.T(cx, cy + 12, label, r > 30 ? 34 : 24, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+    void op;
+  }
+  // Shrinking arrow along the path.
+  b.push(D.arrow(R, 220, 660, 300, 660, { color: D.TOOL, sw: 9, head: 26 }));
+  b.push(D.arrow(R, 420, 600, 480, 580, { color: D.TOOL, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 640, 520, 690, 490, { color: D.TOOL, sw: 5, head: 14 }));
+  b.push(D.T(450, 560, zh ? '越远越小' : 'smaller with distance', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  // Stop flag at the end of the episode.
+  b.push(D.path(D.wline(R, 800, 380, 800, 240, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(`<path d="M 800 240 L 856 258 L 800 278 Z" fill="${D.FAILURE}"/>`);
+  b.push(D.T(800, 216, zh ? '终点' : 'END', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 880, '十步外的奖励，不如眼前的值钱。', 30, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 880, 'A reward ten steps away is worth less than one now.', 30, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '奖励随距离缩小' : 'Rewards shrink with distance';
+  const desc = zh
+    ? '小送货机器人走在弯路上；眼前的金币最大，几步外的中等，远处的又小又淡；旗子标出这一集的终点。'
+    : 'A little delivery robot walks a winding path; the coin right next to it is biggest, the one a few steps away is medium, the far one is tiny and faded; the flag marks the end of the episode.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

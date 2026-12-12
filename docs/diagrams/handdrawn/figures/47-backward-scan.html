@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>47-backward-scan — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 47.3: a row of reward coins with values folding backwards,
+// each hop multiplied by gamma; below, the naive suffix sums vs the
+// one-hop-per-step backward scan.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('47-backward-scan:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 980;
+  if (zh) {
+    b.push(D.T(70, 80, '把未来往回折。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Fold the future backwards.', 44, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 118, 855, 118, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Row of five coins, t .. t+4.
+  const coins = ['r(t)', 'r(t+1)', 'r(t+2)', 'r(t+3)', 'r(t+4)'];
+  const cx = [150, 300, 450, 600, 750], cy = 260;
+  for (let i = 0; i < 5; i++) {
+    b.push(D.path(D.wcircle(R, cx[i], cy, 52, 2.5), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+    b.push(D.T(cx[i], cy + 10, coins[i], 27, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  }
+  // Backward arrows: each coin's value flows left, multiplied by gamma.
+  for (let i = 4; i >= 1; i--) {
+    b.push(D.arrow(R, cx[i] - 30, cy - 80, cx[i - 1] + 30, cy - 80, { color: D.TOOL, sw: 7, head: 20 }));
+    b.push(D.T((cx[i] + cx[i - 1]) / 2, cy - 98, '× γ', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  }
+  b.push(D.T(450, 420, zh ? '每枚金币的价值向左流进前一步的回报' : 'each coin flows left into the return before it', 27, { weight: 700, anchor: 'middle' }));
+
+  // Bracket underneath: naive vs backward scan.
+  b.push(D.path(D.wline(R, 90, 500, 90, 520, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 90, 520, 810, 520, 1.5), { stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wline(R, 810, 520, 810, 500, 1.5), { stroke: D.INK, sw: 6 }));
+
+  // Naive method box.
+  b.push(D.path(D.wrect(R, 90, 560, 330, 150, 14, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(255, 610, zh ? '朴素方法' : 'naive', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.T(255, 652, zh ? '每个后缀单独加一遍' : 'adds up every suffix', 25, { anchor: 'middle' }));
+  b.push(D.T(255, 690, 'O(T²)', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  // Backward scan box.
+  b.push(D.path(D.wrect(R, 480, 560, 330, 150, 14, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 8 }));
+  b.push(D.T(645, 610, zh ? '倒序扫描' : 'backward scan', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(645, 652, zh ? '每步只跳一次' : 'one hop per step', 25, { anchor: 'middle' }));
+  b.push(D.T(645, 690, 'O(T)', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 820, '同样的数，O(T) 的活', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 874, '代替 O(T²)。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 820, 'Same numbers, O(T) work', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 874, 'instead of O(T²).', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '倒序扫描算回报' : 'The backward scan for returns';
+  const desc = zh
+    ? '每枚金币的价值向左流进前一步的回报，每跳一步乘一个 γ；朴素方法把每个后缀单独加一遍（O(T²)），倒序扫描每步只跳一次（O(T)）。'
+    : "Each coin's value flows left into the return of the step before it, multiplied by γ at each hop; the naive method adds up every suffix separately (O(T²)) while the backward scan does one hop per step (O(T)).";
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

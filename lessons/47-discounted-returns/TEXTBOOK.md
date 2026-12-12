@@ -22,7 +22,9 @@ The standard fix is to discount the future. Each step into the future, a reward 
 
 The mechanism that computes it is one short function, and it fits in nine lines. But those nine lines hide three mistakes that confuse almost everyone the first time they meet them: confusing a reward with a return, confusing a true terminal state with a time-limit truncation, and computing the sum forwards instead of backwards. That is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a little delivery robot on a winding path with three reward coins ahead of it: a big coin right next to it, a medium coin a few steps away, and a tiny faded coin far down the path, with a shrinking arrow showing each coin getting smaller with distance. A stop flag marks the end of the episode.]
+![A delivery robot on a winding path with three reward coins shrinking with distance and a stop flag at the end](../../docs/diagrams/textbook/47-shrinking-coins.svg)
+
+**Figure 47.1.** A reward right next to the robot is worth its full value; further away it shrinks with distance, and the episode ends at the flag. A return is the discounted sum of everything that happens after a decision.
 
 ## 2. Five words that do all the work
 
@@ -163,7 +165,9 @@ A sharper version of the same idea: how many steps until a reward's weight falls
 
 Now the honest caveat, because it matters as much as the formula. Discounting changes the task. An agent maximizing discounted return is not the same as an agent maximizing total reward: it will prefer a small reward now over a larger reward later, and with a short horizon it may never learn a behaviour whose payoff arrives after the horizon. If the real objective is the undiscounted total — a game score, a delivery completed — then discounting is an approximation, and the approximation error is the price of finite returns and stable learning. In episodic tasks with a true terminal state, the tension is milder: the episode ends, the sum is finite anyway, and $\gamma$ mostly controls how much credit propagates backwards across steps. In continuing tasks with no terminal state, there is no undiscounted return to compare against, and discounting is not an approximation — it is the definition of the task. Know which case you are in before you pick $\gamma$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw three timelines side by side, one for gamma 0.5, one for 0.9, one for 0.99, each with reward coins shrinking along the line; the 0.5 line fades out after two coins, the 0.9 line after ten, the 0.99 line stretches far off the page with a small 100 label at the end.]
+![Three timelines for gamma 0.5, 0.9 and 0.99 with reward coins shrinking along each line](../../docs/diagrams/textbook/47-gamma-horizons.svg)
+
+**Figure 47.2.** The effective horizon is 1/(1 − γ): 2 steps for γ = 0.5, 10 for γ = 0.9, 100 for γ = 0.99. Turning γ from 0.9 to 0.99 makes the agent ten times more patient, not ten percent.
 
 ## 7. From code to numbers
 
@@ -211,7 +215,9 @@ Now the complexity, because it is the reason the code scans backwards. The naive
 
 There is one more subtlety in the expansion, and it is worth naming: the bootstrap term $\gamma^{T-t} \cdot \text{bootstrap}$ is discounted by the distance from $t$ to the end. A bootstrap error of $e$ at the end of the trajectory corrupts $G_t$ by $\gamma^{T-t} e$, which shrinks as $t$ moves away from the end. The earliest steps are the most protected from a wrong bootstrap, and the latest steps are the most exposed. That is a useful property — the steps whose returns matter most for credit assignment are usually the early ones — but it is not a excuse for a bad bootstrap. Section 5 already said the bootstrap is load-bearing inside its segment; the expansion says exactly how load-bearing, step by step.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a long row of reward coins with arrows folding backwards: each coin's value flows left into the return of the step before it, multiplied by a small gamma weight at each hop, and a big bracket underneath shows the naive method adding up every suffix separately while the backward scan does one hop per step.]
+![A row of reward coins with values folding backwards, and the naive suffix sums beside the backward scan](../../docs/diagrams/textbook/47-backward-scan.svg)
+
+**Figure 47.3.** Each coin's value flows left into the return before it, multiplied by γ at each hop. The naive method adds up every suffix separately (O(T²)); the backward scan does one hop per step (O(T)).
 
 ## 9. The cost of computing returns the obvious way
 
