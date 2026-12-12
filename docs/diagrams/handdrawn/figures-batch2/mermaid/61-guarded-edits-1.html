@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>61-guarded-edits-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 61-guarded-edits-1 — generated from docs/diagrams/mermaid/61-guarded-edits-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Observed revision", "label_zh": "Observed revision"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Verify SHA", "label_zh": "Verify SHA"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Unique match", "label_zh": "Unique match"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Return proposed edit", "label_zh": "Return proposed edit"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "61-guarded-edits-1", "title": {"en": "Guarded edits and optimistic concurrency"}, "desc": {"en": "Flowchart: Observed revision to Return proposed edit (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('61-guarded-edits-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
