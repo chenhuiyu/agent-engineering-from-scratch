@@ -433,5 +433,11 @@
     "75-ballot-count",
     "75-majority-coins",
     "75-shared-mistake"
+  ],
+  "78-mcts": [
+    "78-mcts-visits",
+    "78-mcts-footprints",
+    "78-mcts-coin-flip",
+    "78-mcts-four-strategies"
   ]
 }

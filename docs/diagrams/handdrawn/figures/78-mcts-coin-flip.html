@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>78-mcts-coin-flip — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 78-mcts-coin-flip: one step is a coin flip, not learning.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('78-mcts-coin-flip:' + locale);
+  const b = [];
+  const W = 900, H = 800;
+  const zh = locale === 'zh-CN';
+  // Coin spinning in the air, with motion arcs.
+  b.push(D.path(D.wcircle(R, 400, 180, 95, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(400, 198, '?', 56, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.path('M 240 150 Q 290 90 360 105', { stroke: D.INK, sw: 6 }));
+  b.push(D.path('M 440 105 Q 510 90 560 150', { stroke: D.INK, sw: 6 }));
+  // Tiny tree below: root S, two branches.
+  b.push(D.path(D.wcircle(R, 400, 400, 40, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(400, 412, 'S', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.path(D.wline(R, 400, 440, 180, 562, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 400, 440, 620, 562, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wcircle(R, 180, 600, 38, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(180, 612, 'A', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.path(D.wcircle(R, 620, 600, 38, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(620, 612, 'B', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  // Red circle around the branch the coin picked (A).
+  b.push(D.path(D.wcircle(R, 180, 600, 70, 2.5), { stroke: D.FAILURE, sw: 8 }));
+  // Empty notebook beside the tree.
+  b.push(D.path(D.wrect(R, 700, 500, 150, 180, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  for (const cy of [530, 565, 600]) {
+    b.push(`<circle cx="714" cy="${cy}" r="5" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  if (zh) {
+    b.push(D.T(775, 720, '空的', 26, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(450, 780, '1 步：靠运气，不是靠学习', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(775, 720, 'empty', 26, { fill: D.MUTED, anchor: 'middle' }));
+    b.push(D.T(450, 780, '1 step: luck, not learning', 34, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '一步就是一次抛硬币' : 'One step is a coin flip';
+  const desc = zh
+    ? '一枚硬币抛在空中，下面是一棵只有两条分支的小树，其中一条被红圈圈住；旁边的小笔记本是空的。'
+    : 'A coin flips in the air above a tiny two-branch tree, one branch circled in red; the notebook beside it is empty.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

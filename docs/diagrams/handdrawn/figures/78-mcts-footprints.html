@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>78-mcts-footprints — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 78-mcts-footprints: ten steps, eight toward B, two toward A; step 6 looks again.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('78-mcts-footprints:' + locale);
+  const b = [];
+  const W = 900, H = 800;
+  const zh = locale === 'zh-CN';
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  function star(cx, cy, rO, rI) {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? rO : rI;
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      d += (i === 0 ? 'M' : ' L') + fmt(cx + r * Math.cos(a)) + ' ' + fmt(cy + r * Math.sin(a));
+    }
+    return D.path(d + ' Z', { fill: D.SUCCESS, stroke: D.INK, sw: 6 });
+  }
+  function footprint(cx, cy, angDeg) {
+    const a = (angDeg * Math.PI) / 180;
+    const toes = [];
+    for (const [dx, dy] of [[-11, -26], [0, -30], [11, -26]]) {
+      const rx = dx * Math.cos(a) - dy * Math.sin(a);
+      const ry = dx * Math.sin(a) + dy * Math.cos(a);
+      toes.push(`<circle cx="${fmt(cx + rx)}" cy="${fmt(cy + ry)}" r="4.5" fill="${D.INK}"/>`);
+    }
+    return `<ellipse cx="${cx}" cy="${cy}" rx="13" ry="24" transform="rotate(${angDeg} ${cx} ${cy})" fill="none" stroke="${D.INK}" stroke-width="7"/>` + toes.join('');
+  }
+  // Grey dot A (left) and green star B (right).
+  b.push(`<circle cx="100" cy="200" r="18" fill="${D.FAINT}"/>`);
+  b.push(D.T(100, 290, zh ? 'A：0.1' : 'A: 0.1', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(star(800, 200, 64, 26));
+  b.push(D.T(800, 320, zh ? 'B：0.9' : 'B: 0.9', 34, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+  // Ten footprints in a row: first two veer left, the rest veer right.
+  const xs = [];
+  for (let i = 0; i < 10; i++) xs.push(100 + i * 80);
+  for (let i = 0; i < 10; i++) {
+    const y = 530 + (i % 2 === 0 ? -12 : 12);
+    const ang = i < 2 ? -32 : 32;
+    b.push(footprint(xs[i], y, ang));
+  }
+  // Circle the middle footprint (step 6, index 5).
+  b.push(D.path(D.wcircle(R, xs[5], 542, 48, 2.5), { stroke: D.SUCCESS, sw: 8 }));
+  if (zh) {
+    b.push(D.T(490, 670, '第 6 步：再看一眼', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 770, '第 6 步在拍板前再看一眼。', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(490, 670, 'step 6: one more look', 30, { weight: 700, fill: D.SUCCESS, anchor: 'middle', fatten: true }));
+    b.push(D.T(450, 770, 'Step 6 looks again before the search commits.', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '十步里八步走向 B，第 6 步再看一眼' : 'Ten steps, eight toward B, step 6 looks again';
+  const desc = zh
+    ? '十个脚印排成一排：八个向右走向绿色星星 B（0.9），两个向左走向灰点 A（0.1）；中间第 6 步被圈出来。'
+    : 'Ten footprints in a row: eight veer right to the green star B (0.9), two left to the grey dot A (0.1); step 6 is circled.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -34,7 +34,8 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 Notice what is missing from these definitions. There is no mention of games, boards, or opponents. That is deliberate. MCTS is a sampling idea, not a game idea. The nodes could be game positions, tool-call states, or plan prefixes. The definitions work for all of them, and the lab uses a deterministic single-player tree so that nothing distracts from the numbers.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw a small tree with a root and two branches: the left branch is thin with a tiny pile of two pebbles beside it (labelled "A: 2 visits"), the right branch is thick with a tall pile of pebbles (labelled "B: 190 visits"). A magnifying glass hovers over the right branch. Lots of white space.]
+![Tree with two branches: A visited twice, B visited 190 times](../../docs/diagrams/textbook/78-mcts-visits.svg)
+**Figure 78.1.** A has 2 visits, B has 190: the search understands B far better than A, because visit counts are its memory of where it has looked.
 
 ## 3. One complete run, step by step
 
@@ -75,7 +76,8 @@ Second, **step 6 is the whole algorithm in miniature**. A losing branch gets rev
 
 Third, **the path grows longer as the search learns**. Steps 1 and 2 stop at depth 1, because the rollout leaf is not added to the path. From step 3 on, the path includes Y or X, because selection descends through visited children and expands the unvisited grandchild. The path is the search's trail of decisions, and its length shows how deep the search has committed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw ten small footprints in a row, eight of them veering right toward a big green star labelled "B: 0.9", two veering left toward a small grey dot labelled "A: 0.1". One footprint in the middle is circled and labelled "step 6: one more look". Lots of white space.]
+![Ten footprints: eight toward B at 0.9, two toward A at 0.1, step 6 circled](../../docs/diagrams/textbook/78-mcts-footprints.svg)
+**Figure 78.2.** Ten steps of the trace: eight end at B (reward 0.9), two at A (0.1). Step 6 revisits the losing branch — not because it looks good, but because it has been visited too rarely to be sure.
 
 ## 4. Building the search
 
@@ -183,7 +185,8 @@ Here is the subtlety that makes this failure mode worth a whole section. More sa
 
 > **Common mistake.** Treating the seed as a guarantee. A fixed seed guarantees the same result, not a good result. If your conclusion changes when you change the seed, the conclusion was never supported by the evidence — it was supported by one particular random draw. Sweep the seeds, as Section 6 does, and report the range.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one red accent and big bold labels. Draw a single coin flip in the air above a tiny tree with two branches, one branch circled in red and labelled "1 step: luck, not learning". A small notebook beside it is empty. Lots of white space.]
+![A coin flips above a two-branch tree; one branch circled in red, notebook empty](../../docs/diagrams/textbook/78-mcts-coin-flip.svg)
+**Figure 78.3.** One step is a coin flip: the search tries one unseen child at random and reports whatever it finds. The notebook is empty because one sample teaches nothing about the tree.
 
 ## 6. The hard question: how many samples are enough?
 
@@ -265,7 +268,8 @@ These four compose. A planner can run exhaustive search on a small subtree and M
 
 > **Key idea.** Start with exhaustive search when the tree is small enough to enumerate. Add sampling only when enumeration is impossible, and add UCB only when you need the sampling to adapt — to spend more where the doubt is greatest. Add randomness only when you have measured what it costs.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one green accent and big bold labels. Draw four small panels side by side labelled "Exhaustive", "Greedy", "Epsilon", "MCTS", each a tiny tree with dots for samples: Exhaustive every leaf dotted, Greedy one dot per branch then a thick arrow, Epsilon dots scattered with a few strays, MCTS dots piled thick on one branch and thin on the other. Lots of white space.]
+![Four panels comparing how Exhaustive, Greedy, Epsilon and MCTS spend samples](../../docs/diagrams/textbook/78-mcts-four-strategies.svg)
+**Figure 78.4.** Four ways to spend samples on the same tree: exhaustive dots every leaf, greedy dots one per branch then commits, epsilon-greedy scatters a few strays, and MCTS piles samples where the doubt is greatest.
 
 ## 11. Five misunderstandings
 

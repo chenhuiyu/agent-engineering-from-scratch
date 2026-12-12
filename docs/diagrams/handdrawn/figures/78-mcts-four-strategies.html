@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>78-mcts-four-strategies — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 78-mcts-four-strategies: four ways to spend samples on the same tree.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('78-mcts-four-strategies:' + locale);
+  const b = [];
+  const W = 900, H = 720;
+  const zh = locale === 'zh-CN';
+  const labels = ['Exhaustive', 'Greedy', 'Epsilon', 'MCTS'];
+  function dot(cx, cy) {
+    return `<circle cx="${cx}" cy="${cy}" r="8" fill="${D.INK}"/>`;
+  }
+  function tinyTree(cx) {
+    // Root + 2 children + 4 leaves.
+    const parts = [];
+    parts.push(D.path(D.wline(R, cx, 190, cx - 55, 290, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wline(R, cx, 190, cx + 55, 290, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wline(R, cx - 55, 290, cx - 80, 390, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wline(R, cx - 55, 290, cx - 30, 390, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wline(R, cx + 55, 290, cx + 30, 390, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wline(R, cx + 55, 290, cx + 80, 390, 1.5), { stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wcircle(R, cx, 178, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wcircle(R, cx - 55, 300, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    parts.push(D.path(D.wcircle(R, cx + 55, 300, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    for (const lx of [cx - 80, cx - 30, cx + 30, cx + 80]) {
+      parts.push(D.path(D.wcircle(R, lx, 400, 13, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    }
+    return parts.join('');
+  }
+  for (let i = 0; i < 4; i++) {
+    const x0 = 20 + i * 220, cx = x0 + 100;
+    b.push(D.path(D.wrect(R, x0, 110, 200, 420, 14, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    b.push(D.T(cx, 80, labels[i], 28, { weight: 700, anchor: 'middle', fatten: true }));
+    b.push(tinyTree(cx));
+    if (i === 0) {
+      // Exhaustive: every leaf dotted.
+      for (const lx of [cx - 80, cx - 30, cx + 30, cx + 80]) b.push(dot(lx, 400));
+    } else if (i === 1) {
+      // Greedy: one dot per branch, then a thick arrow.
+      b.push(dot(cx - 55, 300));
+      b.push(dot(cx + 55, 300));
+      b.push(D.arrow(R, cx + 55, 330, cx + 80, 380, { color: D.SUCCESS, sw: 12, head: 24 }));
+    } else if (i === 2) {
+      // Epsilon: dots scattered, a few strays.
+      b.push(dot(cx - 80, 400));
+      b.push(dot(cx + 30, 400));
+      b.push(dot(cx + 55, 300));
+      b.push(dot(cx - 85, 470));
+      b.push(dot(cx + 88, 460));
+      b.push(dot(cx + 10, 250));
+    } else {
+      // MCTS: dots piled thick on one branch, thin on the other.
+      b.push(dot(cx - 80, 400));
+      b.push(dot(cx + 30, 372));
+      b.push(dot(cx + 30, 400));
+      b.push(dot(cx + 30, 428));
+      b.push(dot(cx + 55, 386));
+      b.push(dot(cx + 55, 414));
+      b.push(dot(cx + 80, 372));
+      b.push(dot(cx + 80, 400));
+      b.push(dot(cx + 80, 428));
+      b.push(dot(cx + 55, 300));
+    }
+  }
+  if (zh) {
+    b.push(D.T(450, 640, '同一棵树，样本花在不同的地方。', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 640, 'Same tree. Different places to spend samples.', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '四种花样本的方式' : 'Four ways to spend samples';
+  const desc = zh
+    ? '四个面板：穷举给每片叶子打点，贪心每条分支打一个点然后一支粗箭头，epsilon-greedy 的点散落着几颗游离的，MCTS 的点在一边堆得很厚、另一边很薄。'
+    : 'Four panels: exhaustive dots every leaf, greedy dots one per branch then a thick arrow, epsilon-greedy scatters dots with a few strays, MCTS piles dots thick on one branch and thin on the other.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

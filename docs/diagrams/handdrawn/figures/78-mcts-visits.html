@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>78-mcts-visits — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 78-mcts-visits: visit counts are the search's memory.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('78-mcts-visits:' + locale);
+  const b = [];
+  const W = 900, H = 780;
+  const zh = locale === 'zh-CN';
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  function pebble(cx, cy, r) {
+    return D.path(D.wcircle(R, cx, cy, r, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 });
+  }
+  function magnifier(cx, cy, r, color) {
+    return D.path(D.wcircle(R, cx, cy, r, 2.5), { stroke: color, sw: 8 }) +
+      D.path(D.wline(R, cx + r * 0.65, cy + r * 0.65, cx + r * 1.45, cy + r * 1.45, 2.0), { stroke: color, sw: 9 });
+  }
+  // Root.
+  b.push(D.path(D.wcircle(R, 450, 130, 36, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(450, 142, 'S', 34, { weight: 700, anchor: 'middle', fatten: true }));
+  // Left branch: thin. Right branch: thick.
+  b.push(D.path(D.wline(R, 450, 166, 200, 388, 2.0), { stroke: D.INK, sw: 4 }));
+  b.push(D.path(D.wline(R, 450, 166, 700, 388, 2.0), { stroke: D.INK, sw: 14 }));
+  // Child nodes.
+  b.push(D.path(D.wcircle(R, 200, 420, 32, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(200, 432, 'A', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.path(D.wcircle(R, 700, 420, 32, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(700, 432, 'B', 32, { weight: 700, anchor: 'middle', fatten: true }));
+  // Pebbles: two beside A, a tall pile beside B.
+  b.push(pebble(110, 476, 13));
+  b.push(pebble(142, 488, 13));
+  const pileX = 825;
+  b.push(pebble(pileX - 26, 490, 13));
+  b.push(pebble(pileX, 490, 13));
+  b.push(pebble(pileX + 26, 490, 13));
+  b.push(pebble(pileX - 13, 464, 13));
+  b.push(pebble(pileX + 13, 464, 13));
+  b.push(pebble(pileX - 13, 438, 13));
+  b.push(pebble(pileX + 13, 438, 13));
+  b.push(pebble(pileX, 412, 13));
+  b.push(pebble(pileX, 386, 13));
+  // Magnifying glass hovering over the right branch.
+  b.push(magnifier(600, 250, 52, D.SUCCESS));
+  // Labels.
+  if (zh) {
+    b.push(D.T(60, 600, 'A：2 次访问', 33, { weight: 700, fatten: true }));
+    b.push(D.T(590, 600, 'B：190 次访问', 33, { weight: 700, fill: D.SUCCESS, fatten: true }));
+    b.push(D.T(450, 720, '190 次访问：看得透；2 次访问：几乎没看。', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(60, 600, 'A: 2 visits', 33, { weight: 700, fatten: true }));
+    b.push(D.T(590, 600, 'B: 190 visits', 33, { weight: 700, fill: D.SUCCESS, fatten: true }));
+    b.push(D.T(450, 720, '190 visits: understood. 2 visits: barely seen.', 30, { weight: 700, anchor: 'middle', fatten: true }));
+  }
+  const title = zh ? '访问次数就是搜索的记忆' : 'Visit counts are the search memory';
+  const desc = zh
+    ? 'A 只有 2 次访问，B 有 190 次；放大镜悬在被充分探索的分支上。'
+    : 'A has 2 visits, B has 190; the magnifier hovers over the well-explored branch.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
