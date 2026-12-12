@@ -30,3 +30,6 @@ Read [Visual standard / 图表视觉规范](docs/VISUAL_STYLE.md). Each migrated
 ## Editorial material and worked answers
 
 Maintain topic-specific explanations, worked questions, answers and extension designs in `editorial/`. Run `python scripts/publish_editorial.py` to insert them into the actual bilingual lesson and paper pages. Existing prose outside the marked editorial blocks is preserved. Run `python scripts/publish_editorial.py --check` to verify synchronization. The initial editorial pass does not certify long-form textbook depth, full-paper reproduction, or visual localization; open research questions have reference designs, not fabricated executable extensions.
+
+
+For redesigned legacy diagrams, edit the explicit bilingual node/edge definitions in `docs/diagrams/localized-spec.json`; regenerate via `python scripts/build_localized_diagrams.py`, review both rendered languages, then run `--check`. Retain original Mermaid sources as historical references and prefer the new SVG/DOT pair for redesigned figures. Do not equate CSS normalization or automatic graph layout with manual visual acceptance.

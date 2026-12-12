@@ -28,9 +28,9 @@ graph LR
 
 ## Contents and learning routes
 
-[Editorial and acceptance status](docs/EDITORIAL_STATUS.md): topic-specific explanations and worked answers have been authored for 100 lessons and 50 papers; publication, full long-form depth and visual review are tracked separately.
+[Editorial and acceptance status](docs/EDITORIAL_STATUS.md): the first bilingual editorial pass for 100 main lessons, 100 deep dives and 50 paper guides is published. Full long-form depth, research replication and visual review are tracked separately.
 
-[Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). Visual design review and full long-form expansion remain separate tasks.
+[Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). 30 high-visibility legacy diagrams have also been individually redesigned in both languages; 231 legacy topics and full manual visual review remain.
 
 Every learning resource is directly linked here. Read the lesson, then open the exercise, solution, tests, deeper reading, textbook and notebooks as available. Full texts remain in their dedicated files so the homepage stays navigable.
 

@@ -24,6 +24,7 @@ jobs:
       - run: node scripts/build_textbook_figures.mjs --check
       - run: node scripts/build_expanded_figures.mjs --check
       - run: python scripts/check_visuals.py
+      - run: python scripts/build_localized_diagrams.py --check
 
       - run: python -m unittest textbook.test_zero -v
       - run: python -m textbook.run_research

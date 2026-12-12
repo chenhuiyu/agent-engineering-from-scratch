@@ -6,7 +6,8 @@
 - 100 bilingual deep-dive companions: worked answers and research acceptance criteria.
 - 50 bilingual paper guides: 48 expanded in this pass and two existing long-form guides (ReAct and RAG) preserved.
 - 12 bilingual illustrated textbooks: 38 distinct figures in 76 localized SVG files.
-- 261 legacy Mermaid source/SVG pairs with normalized visual styling; topology and existing labels preserved.
+- 261 legacy Mermaid source/SVG pairs retained with base-style normalization.
+- 30 high-visibility diagrams individually redesigned, numbered and localized: 60 SVG files and 60 editable DOT sources, with both language versions linked from the reading pages. [Publication run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/48994307768).
 
 The publication changed 496 reading pages (200 main lesson pages, 200 deep-dive pages, 96 paper pages). The publication workflow verifies generated sections, navigation, deep-dive links, visual assets and original labs before publishing.
 
@@ -20,6 +21,7 @@ python scripts/check_deep_dives.py
 python scripts/check_homepage.py
 python scripts/check_visuals.py
 python scripts/migrate_legacy_visuals.py --check
+python scripts/build_localized_diagrams.py --check
 python scripts/check.py
 ```
 
@@ -27,6 +29,9 @@ The hand-authored editorial source uses explicit English/Chinese pairs so mathem
 
 ## Remaining quality work / 尚未完成的质量工作
 
-This is complete first-pass editorial coverage, **not** certification that every page is a full-length textbook chapter. Open research assignments have reference designs, not necessarily executed extensions. No full-paper replication is claimed. The 261 legacy diagrams have a consistent base style, not complete bilingual label translation or individual layout redesign. New figures have automated checks, not a claim of individual manual aesthetic acceptance. Full-length writing, additional figures, individual visual review and complete research implementations remain separately tracked.
+This is complete first-pass editorial coverage, **not** certification that every page is a full-length textbook chapter. Open research assignments have reference designs, not necessarily executed extensions. No full-paper replication is claimed. 30 of the 261 legacy diagram topics have new bilingual redesigns; the remaining 231 have not been individually redesigned or localized. Base CSS alone is not a reliable restyling of hand-authored SVG geometry. New figures have automated checks, not a claim of individual manual aesthetic acceptance. Full-length writing, additional figures, individual visual review and complete research implementations remain separately tracked.
 
 100 门课的原始代码练习有完整参考实现，主讲义与进阶研读均附逐主题参考答案，50 篇论文均有机制讲解及复现指导。开放研究题有参考方案，不代表所有扩展已经运行。旧图统一基础样式但保留原始布局和标签，不代表全部中文化或逐张重新设计。第一轮编辑覆盖与完整长篇教材质量验收是不同标准。
+
+
+**视觉迁移范围：30/261。** 首批高频图已重排并生成独立中英文 SVG 和 DOT 源文件，其余 231 幅尚未完成逐图重绘。嵌入的旧 Mermaid 源仅作历史机制参考，重绘版本以 localized-spec.json 和对应 DOT 为准。

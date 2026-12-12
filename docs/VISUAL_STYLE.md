@@ -31,3 +31,8 @@ Canvas white; text #18283D, secondary #536579, arrows #8292A6, grid #DDE4EC. Do 
 Run `node scripts/build_textbook_figures.mjs --check`, `node scripts/build_expanded_figures.mjs --check` and `python scripts/check_visuals.py`. These checks cover generated samples, bilingual figure coverage/captions, file existence, SVG metadata and outer bounding extent. They do not replace human render review or certify legacy assets. For existing diagrams, migrate the most visible 30 first (home, core runtime, interviews), then the rest. Do not claim migration complete until each chapter passes coverage and visual review. The manifest declares migrated chapters explicitly; expand it with each batch.
 
 For Mermaid, use a shared theme (see mermaid-theme.json) rather than default theme. Preserve semantic role classes and translate the labels in separate source files. Mermaid layout output still requires inspection; do not simply recolor a broken layout.
+
+
+## Individually redesigned legacy diagrams / 旧图逐张重绘
+
+The first 30 legacy topics have individually authored bilingual graph specifications in [localized-spec.json](diagrams/localized-spec.json), with [generated SVG and editable DOT sources](diagrams/localized/). Graphviz chooses content-sized layouts independently for each language; topology, numbering and role palette remain equivalent. This graph layout is distinct from the 900-unit textbook chart renderer. Legacy embedded Mermaid code may describe the historical figure rather than the corrected redesign. Check both labels and topology using `python scripts/build_localized_diagrams.py --check`. Regenerate with Graphviz and Noto Sans CJK fonts installed. Manual render review remains required; the 231 remaining legacy topics are not certified as redesigned.
