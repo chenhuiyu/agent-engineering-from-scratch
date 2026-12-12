@@ -1,0 +1,9 @@
+graph TD
+    A["search query, documents, k"] --> B["Embed query"]
+    B --> C["For each doc id: cosine"]
+    C --> D["cosine = dot over norms"]
+    D --> E["Zero vector or dim mismatch?"]
+    E -->|"yes"| F["Reject"]
+    E -->|"no"| G["Rank by score desc, tie by id"]
+    G --> H["Return top k ids"]
+    H --> I["Doc id stays attached for citations"]

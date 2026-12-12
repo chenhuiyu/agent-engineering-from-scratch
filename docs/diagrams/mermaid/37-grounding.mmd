@@ -1,0 +1,8 @@
+graph TD
+    A["Claim"] --> B["Find evidence"]
+    B --> C["Evidence supports?"]
+    C -->|"yes"| D["Answer with citation"]
+    C -->|"no"| E["Abstain"]
+    C -->|"unclear"| E
+    B --> F["No evidence found"]
+    F --> E

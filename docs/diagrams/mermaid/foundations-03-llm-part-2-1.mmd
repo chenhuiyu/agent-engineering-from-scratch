@@ -1,0 +1,8 @@
+flowchart TD
+    A["KV cache per token:<br/>2 x layers x d_model x 2 bytes"] --> B["32 layers, d = 4096<br/>524,288 bytes per token<br/>about 0.5 MB"]
+    A --> C["80 layers, d = 8192<br/>2,621,440 bytes per token<br/>about 2.5 MB"]
+    B --> D["8k tokens: 4.19 GB<br/>32k tokens: 16.78 GB<br/>128k tokens: 67.11 GB"]
+    C --> E["8k tokens: 20.97 GB<br/>32k tokens: 83.89 GB<br/>128k tokens: 335.54 GB"]
+    E --> F["128k tokens on the larger shape<br/>cannot fit on one 80 GB GPU<br/>without GQA or offloading"]
+    D --> G["GQA shares key/value heads<br/>and cuts memory substantially"]
+    F --> G

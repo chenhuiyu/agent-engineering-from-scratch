@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant R as Relay
+    participant C as Consumer
+    participant DB as Balance DB
+    R->>C: deliver event e1, delta +10
+    C->>DB: apply once, record e1
+    DB-->>C: balance updated
+    Note over R: relay crashes before marking sent
+    R->>C: retry deliver e1, delta +10
+    C->>DB: e1 already seen
+    DB-->>C: skip, return balance
+    C-->>R: ack, no double credit

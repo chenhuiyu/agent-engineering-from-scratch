@@ -12,7 +12,11 @@ Common workflow patterns are chaining, routing, parallel fan-out, evaluator-revi
 
 Figure: a plan is a DAG — tasks run only after their dependencies finish, and cycles are rejected before execution.
 
-```mermaid
+![Workflows, routing and planning — diagram](../../docs/diagrams/mermaid/07-workflows-planning.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Validate plan"] --> B["Cycle?"]
     B -->|"yes"| C["Reject plan"]
@@ -22,10 +26,31 @@ graph TD
     F --> G["Decide refund"]
     G --> H["Notify customer"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 For a support request, fetch_order precedes policy_check, which precedes answer. Independent tasks can run concurrently, but this lab starts with deterministic topological order. Kahn-style scheduling repeatedly picks a node whose dependencies are complete. A stalled graph has a cycle once unknown dependencies have been excluded.
+
+Figure: repeatedly pick the alphabetically first ready node, emit it, and remove its edges; a missing dependency or an empty ready set with tasks left means ValueError.
+
+![Kahn-style topological order — diagram](../../docs/diagrams/mermaid/07-workflows-planning-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Plan graph: task to dependencies"] --> B["Validate: all deps exist?"]
+    B -->|"missing"| C["ValueError"]
+    B -->|"ok"| D["Ready set: deps complete"]
+    D --> E["Pick alphabetically first"]
+    E --> F["Emit task, remove its edges"]
+    F --> G["Any tasks left?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Deterministic order done"]
+    D -->|"ready set empty, tasks remain"| I["Cycle: ValueError"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -52,6 +77,23 @@ python scripts/check.py 07-workflows-planning --exercise
 ## 5. Stretch assignment
 
 Add parallel execution of independent tasks and persist completed node IDs for crash recovery.
+
+Figure: chaining, routing, parallel fan-out, evaluator-reviser and orchestrator-worker; prefer simple workflows when the task structure is predictable.
+
+![Five workflow patterns — diagram](../../docs/diagrams/mermaid/07-workflows-planning-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Chaining"] --> B["A then B then C"]
+    C["Routing"] --> D["One branch by condition"]
+    E["Parallel fan-out"] --> F["Independent tasks together"]
+    G["Evaluator-reviser"] --> H["Draft, critique, revise"]
+    I["Orchestrator-worker"] --> J["Planner splits, workers run"]
+    K["Rule"] --> L["Prefer simple workflows when structure is predictable"]
+```
+</details>
 
 ## 6. Check your understanding
 

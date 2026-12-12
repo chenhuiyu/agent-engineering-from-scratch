@@ -7,6 +7,19 @@
 ## 什么是检索？
 
 回答之前先查资料，而不是凭记忆回答。你提一个问题，系统在你的文档里搜索相关段落，模型根据这些段落作答。如果文档里没有答案，诚实的输出是“我不知道”——而不是猜一个。
+![检索一张图讲清：先搜索，再根据段落作答](../diagrams/mermaid/basics-retrieval-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Question"] --> B["Search documents"]
+    B --> C["Relevant passages"]
+    C --> D["Model answers<br/>from the passages"]
+    D --> E["No answer in docs?<br/>say I don't know"]
+```
+</details>
+
 
 ## 什么是向量？
 
@@ -42,10 +55,43 @@
 ## 什么是 dense 检索？
 
 按 embedding 相似度而不是关键词搜索。查询被 embedding，每个文档切片也被 embedding，最近的向量获胜。它能抓住 BM25 错过的改述，但可能漏掉罕见精确词条（某个 embedding 后没什么特别邻居的零件号）。大多数生产系统两者都用——这种组合叫混合检索。
+![BM25 与 dense 检索：精确词条 vs 改述](../diagrams/mermaid/basics-retrieval-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph BM25["BM25: keywords"]
+        B1["Great for exact terms<br/>order IDs, error codes"]
+        B2["Blind to paraphrases"]
+    end
+    subgraph Dense["Dense: embeddings"]
+        D1["Catches paraphrases<br/>forgot login = reset password"]
+        D2["Can miss rare exact terms"]
+    end
+    H["Most systems use both<br/>that is hybrid retrieval"]
+```
+</details>
+
 
 ## 什么是 RAG？
 
 检索增强生成：先检索相关段落，再*根据这些段落*生成答案。流程是：文档 → 切片 → embedding → 搜索 → 过滤 → 重排 → 把证据打包进提示 → 带引用作答。关键纪律：答案必须有检索证据支持。引用一篇不支持主张的文档比不引用更糟，因为它看起来已经验证过。
+![RAG 流程：文档 → 切片 → embedding → 带引用的答案](../diagrams/mermaid/basics-retrieval-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Documents"] --> B["Chunks"]
+    B --> C["Embeddings"]
+    C --> D["Search"]
+    D --> E["Filter and rerank"]
+    E --> F["Pack evidence<br/>into the prompt"]
+    F --> G["Answer<br/>with citations"]
+```
+</details>
+
 
 ## 什么是切片（chunk）？
 

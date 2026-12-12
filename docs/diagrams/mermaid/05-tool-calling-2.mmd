@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant M as Model
+    participant D as Dispatcher
+    participant R as Registry
+    participant T as lookup_stock
+    M->>D: propose lookup_stock sku ABC
+    D->>R: lookup name
+    R-->>D: trusted function
+    D->>T: execute with validated args
+    T-->>D: stock count
+    D-->>M: observation

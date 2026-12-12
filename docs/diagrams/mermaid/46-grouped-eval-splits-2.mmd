@@ -1,0 +1,7 @@
+graph LR
+    A["Ticket A: 3 paraphrase variants"] --> B["Same group_id"]
+    B --> C["All three land in one split, even shuffled"]
+    D["New ticket B"] --> E["Hash assigns B independently"]
+    E --> F["Existing groups do not move"]
+    C --> G["Validation and test stay independent"]
+    F --> G

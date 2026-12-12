@@ -1,0 +1,10 @@
+graph TD
+    A["raw: JSON string"] --> B["json.loads"]
+    B -->|"malformed"| C["ValueError"]
+    B -->|"parsed"| D["Validate shape"]
+    D -->|"extra field"| C
+    D -->|"unknown role"| C
+    D -->|"empty content"| C
+    D -->|"role user, content nonempty"| E["Normalize whitespace"]
+    E --> F["Return a NEW dict"]
+    F --> G["Input never mutated"]

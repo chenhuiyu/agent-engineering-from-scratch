@@ -1,0 +1,11 @@
+graph TD
+    A["Failure"] --> B["Transient?"]
+    B -->|"no"| C["Fail fast, no retry"]
+    B -->|"yes"| D["Safe to repeat?"]
+    D -->|"no, side effect"| E["Reconcile first, do not blind-retry"]
+    D -->|"yes"| F["Deadline left?"]
+    F -->|"no"| G["Give up"]
+    F -->|"yes"| H["Schedule delay"]
+    H --> I["Delay would exceed remaining?"]
+    I -->|"yes"| J["Return None: do not schedule"]
+    K["Example"] --> L["0.4s left, 0.5s wait: None"]

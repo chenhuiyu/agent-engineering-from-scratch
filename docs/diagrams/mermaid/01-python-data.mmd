@@ -1,0 +1,7 @@
+graph LR
+    A["JSON text"] --> B["Parse JSON"]
+    B --> C["Validate schema"]
+    C --> D["Check role"]
+    D -->|"role valid"| E["Clean dict"]
+    D -->|"privileged role"| F["Reject"]
+    C -->|"invalid"| F

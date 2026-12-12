@@ -1,0 +1,10 @@
+flowchart TD
+    A["Assets: customer order data<br/>refund capability, model API key"] --> B["Actors: authenticated user<br/>model (untrusted proposer)<br/>tool outputs and documents (untrusted data)"]
+    B --> C["Attacker plants text in a document<br/>or a product review"]
+    C --> D["Trust boundaries"]
+    D --> E["Gateway to worker: authenticated"]
+    D --> F["Worker to model: model sees data<br/>but authorizes nothing"]
+    D --> G["Worker to tools: scoped credential<br/>per tool, never a master key"]
+    E --> H["Controls: allowlisted tools<br/>server-side argument validation<br/>approvals bound to actor, action,<br/>object, amount, expiry"]
+    F --> H
+    G --> H

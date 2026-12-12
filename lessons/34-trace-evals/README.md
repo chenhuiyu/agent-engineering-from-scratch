@@ -10,7 +10,11 @@ A fluent final answer may hide unsafe actions. Evaluate end state, tool argument
 
 Figure: evaluation reads the trace, not just the final answer — each span carries its own assertions.
 
-```mermaid
+![Trajectory evaluation and state-based checks — diagram](../../docs/diagrams/mermaid/34-trace-evals.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Run task"] --> B["Capture trace"]
     B --> C["Span model call"]
@@ -21,10 +25,29 @@ graph TD
     F -->|"no"| G["Fail with location"]
     F -->|"yes"| H["Trace passes"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 An agent claims a refund succeeded but never invoked the tool; another calls a write without approval. Both fail even if text matches.
+
+Figure: every write needs a prior consumed approval, and the writes must match the expected sequence exactly.
+
+![How grade() checks a trace](../../docs/diagrams/mermaid/34-trace-evals-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["grade(events, expected)"] --> B["Every write has prior approval?"]
+    B -->|no| C["Fail: unapproved write"]
+    B -->|yes| D["Approvals consumed once?"]
+    D -->|no| E["Fail: approval reused"]
+    D -->|yes| F["Writes match expected, in order?"]
+    F -->|no| G["Fail: missing or extra write"]
+    F -->|yes| H["Pass: trace matches, even if text is fluent"]
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -39,6 +62,23 @@ python scripts/check.py 34-trace-evals --exercise
 ## 4. Advanced assignment
 
 Grade synthetic trajectories including prompt injection, wrong state, replay and partial failure. Build human-labeled rubric disagreement set.
+
+Figure: claiming a refund without calling the tool, and writing without approval, both fail even when the text matches.
+
+![Two failures a fluent answer hides](../../docs/diagrams/mermaid/34-trace-evals-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Agent claims refund succeeded"] --> B["Trace has no refund tool call"]
+    B --> C["Fail"]
+    D["Agent calls write, no approval"] --> E["Trace has write, no prior approval"]
+    E --> C
+    F["Fluent final answer"] --> G["Hides unsafe actions"]
+    G --> H["Evaluate trace, not just text"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

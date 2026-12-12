@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Strong["Strong response"]
+        G1["State the limit plainly"]
+        G2["Name which errors are unacceptable"]
+        G3["Offer design plus SLO with measurement"]
+        G4["Written scope, signed off"]
+    end
+    subgraph Weak["Weak response"]
+        W1["Promise 100 percent accuracy"]
+        W2["Blame the model"]
+        W3["Build on a verbal policy"]
+        W4["Start without a definition of done"]
+    end
+    G1 --> G2 --> G3 --> G4
+    W1 --> W2 --> W3 --> W4

@@ -10,7 +10,11 @@
 
 图：两个版本跑同一批任务，比较是成对的——按任务计胜负，而不是把差异平均掉。
 
-```mermaid
+![配对评估与 Bootstrap 置信区间 — 图表](../../docs/diagrams/mermaid/33-paired-evals.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Same task set"] --> B["Run variant A"]
     A --> C["Run variant B"]
@@ -19,10 +23,28 @@ graph LR
     D --> E["Count wins and losses"]
     E --> F["Paired comparison"]
 ```
+</details>
 
 ## 2. 工程案例
 
 基线 [0,1,0]、候选 [1,1,0]，Δ=1/3；不能据此证明稳定显著提升。
+
+图：有放回地重采样任务对，得到 Delta 的分布；2.5 与 97.5 百分位构成区间。
+
+![Bootstrap 流程：重采样配对，读取区间](../../docs/diagrams/mermaid/33-paired-evals-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Paired results per task"] --> B["Resample task pairs with replacement"]
+    B --> C["Compute Delta per resample"]
+    C --> D["Repeat 1000 draws, seed 0"]
+    D --> E["2.5 and 97.5 percentiles"]
+    E --> F["Interval for Delta"]
+    F --> G["Small sample: wide interval, no certainty"]
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -37,6 +59,23 @@ python scripts/check.py 33-paired-evals --exercise
 ## 4. 进阶研究作业
 
 与二元配对的 exact McNemar 检验比较，按任务族分层并预先定义发布门槛。
+
+图：非配对比较、相关任务与反复调参都会让朴素的确定性失效。
+
+![什么会破坏配对比较](../../docs/diagrams/mermaid/33-paired-evals-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Unpaired comparison"] --> B["Between-task variation swamps Delta"]
+    C["Correlated tasks"] --> D["Need cluster resampling"]
+    E["Repeated tuning on same set"] --> F["Naive certainty is invalid"]
+    B --> G["Compare on identical task IDs"]
+    D --> G
+    F --> G
+```
+</details>
 
 ## 5. 验收与阅读
 

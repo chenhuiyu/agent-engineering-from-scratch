@@ -1,0 +1,7 @@
+graph LR
+    A["Query terms"] --> B["Term frequency"]
+    A --> C["Document frequency"]
+    B --> D["BM25 score"]
+    C --> D
+    D --> E["Length normalization"]
+    E --> F["Rank documents"]

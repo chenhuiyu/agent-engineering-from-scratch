@@ -1,0 +1,8 @@
+flowchart TB
+    subgraph Wrong["Wrong reading"]
+        W["count = count + 1<br/>means 3 equals 4?"]
+    end
+    subgraph Right["Right reading"]
+        R["count = count + 1<br/>rebind count to 4"]
+    end
+    Wrong -.-> Right

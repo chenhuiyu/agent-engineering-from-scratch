@@ -1,0 +1,7 @@
+graph TD
+    A["Rows: (group_id, item)"] --> B["Hash: SHA-256(seed, group_id)"]
+    B --> C["Deterministic assignment"]
+    C --> D["All rows of a group share one split"]
+    D --> E["Train and test, order preserved"]
+    E --> F["Balances groups only in expectation"]
+    G["Temporal drift"] --> H["Hold out later groups chronologically"]

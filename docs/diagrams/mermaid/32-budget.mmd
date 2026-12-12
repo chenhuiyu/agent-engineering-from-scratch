@@ -1,0 +1,9 @@
+graph TD
+    A["Start task"] --> B["Track spend"]
+    B --> C["Near cap?"]
+    C -->|"yes"| D["Degrade quality"]
+    C -->|"no"| E["Continue"]
+    B --> F["Cap reached?"]
+    F -->|"yes"| G["Stop task"]
+    F -->|"no"| E
+    E --> B

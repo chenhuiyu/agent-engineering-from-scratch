@@ -1,0 +1,7 @@
+graph LR
+    A["Proposed action"] --> B["Policy check"]
+    B -->|"deny"| C["Block"]
+    B -->|"allow"| D["Approval request"]
+    D -->|"deny"| C
+    D -->|"approve"| E["Execute exact action"]
+    E --> F["Audit log"]

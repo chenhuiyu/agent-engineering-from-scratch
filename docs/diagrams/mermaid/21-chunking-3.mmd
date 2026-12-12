@@ -1,0 +1,7 @@
+graph LR
+    A["Chunk too small"] --> B["Loses surrounding context"]
+    C["Chunk too large"] --> D["Dilutes specificity"]
+    E["Overlap"] --> F["Better boundary recall"]
+    E --> G["Costs index size and tokens"]
+    H["Provenance"] --> I["Source id, offsets, doc version"]
+    J["Production"] --> K["Use target tokenizer, not words"]

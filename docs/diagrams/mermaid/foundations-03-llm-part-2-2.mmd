@@ -1,0 +1,7 @@
+flowchart TD
+    A["Same workload: 6,000 input<br/>+ 500 output tokens"] --> B["Small: $0.0012 per run<br/>$36.00 per 30 days"]
+    A --> C["Medium: $0.0160 per run<br/>$480.00 per 30 days"]
+    A --> D["Large: $0.1275 per run<br/>$3,825.00 per 30 days"]
+    D --> E["Large costs about 106x<br/>the small one per run"]
+    E --> F["Latency: TTFT 0.4 s<br/>+ 500 tokens / 40 tok/s<br/>= 12.9 s per turn"]
+    F --> G["5-turn loop: about 65 s<br/>cut turns, cut output tokens,<br/>or use a faster model"]

@@ -1,0 +1,7 @@
+flowchart TB
+    subgraph Wrong["Wrong fix for hallucination"]
+        W["Turn temperature down<br/>still predicts, still wrong"]
+    end
+    subgraph Right["Right fix"]
+        R["Ground it: give evidence<br/>and check the answer"]
+    end

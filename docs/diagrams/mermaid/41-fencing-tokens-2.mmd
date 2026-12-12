@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant A as Worker A
+    participant B as Worker B
+    participant L as Lease coordinator
+    participant S as Sink
+    A->>L: acquire(t=0, ttl=5)
+    L-->>A: token 1
+    Note over A: A pauses past t=5
+    B->>L: acquire(t=5, ttl=5)
+    L-->>B: token 2
+    B->>S: write(token 2, value)
+    S-->>B: accepted, highest=2
+    A->>S: write(token 1, value)
+    S-->>A: rejected, token 1 is stale

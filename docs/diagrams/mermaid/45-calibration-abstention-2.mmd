@@ -1,0 +1,7 @@
+graph LR
+    A["Scores .9, .8, .6, .2"] --> B["Labels 1, 0, 1, 0"]
+    B --> C["Threshold 0.8: accept .9, .8"]
+    C --> D["Coverage 0.5, risk 0.5"]
+    B --> E["Threshold 0.95: accept none"]
+    E --> F["Coverage 0, risk undefined, not zero"]
+    F --> G["Empty accepted set: risk is None"]

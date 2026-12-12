@@ -1,0 +1,9 @@
+flowchart LR
+    A["JSON text from model or user"] --> B["json.loads: parse"]
+    B --> C{"Shape and types valid?"}
+    C -- No --> D["Reject with ValueError"]
+    C -- Yes --> E{"Actor authorized?"}
+    E -- No --> F["Reject with PermissionError"]
+    E -- Yes --> G["dict of validated arguments"]
+    G --> H["Function call: price(3, 100)"]
+    H --> I["Return value recorded in history"]

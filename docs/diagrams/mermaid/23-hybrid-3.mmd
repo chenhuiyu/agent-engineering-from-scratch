@@ -1,0 +1,7 @@
+graph LR
+    A["RRF"] --> B["Robust to score scaling"]
+    A --> C["Ignores score magnitude"]
+    D["Score fusion"] --> E["Needs normalization first"]
+    F["Reranker"] --> G["Better precision"]
+    F --> H["Extra latency and cost"]
+    I["Rule"] --> J["Lexical and dense scores are not comparable"]

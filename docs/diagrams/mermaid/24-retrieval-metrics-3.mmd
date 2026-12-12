@@ -1,0 +1,12 @@
+graph TD
+    A["Retrieval failure"] --> B["Misses relevant docs"]
+    A --> C["Relevant doc ranked low"]
+    A --> D["Top doc only partly relevant"]
+    B --> E["Recall@k drops"]
+    C --> F["MRR drops"]
+    D --> G["nDCG drops"]
+    E --> H["Report all three, per query, by slice"]
+    F --> H
+    G --> H
+    I["Empty ground truth"] --> J["Declared policy: lab rejects it"]
+    H --> J

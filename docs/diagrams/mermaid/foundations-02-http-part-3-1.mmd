@@ -1,0 +1,7 @@
+flowchart TD
+    A["Table: 1,000,000 orders"] --> B["Find one order by ID<br/>no index: scan about 500,000 rows<br/>on average"]
+    A --> C["With B-tree index:<br/>about log2(1,000,000)<br/>= 20 comparisons"]
+    C --> D["Price of the index:<br/>paid on every write"]
+    D --> E["5 indexes = about 6 writes<br/>per insert"]
+    E --> F["16-byte ID x 1M rows<br/>= about 16 MB per index"]
+    F --> G["Index only the columns<br/>you filter or join on"]

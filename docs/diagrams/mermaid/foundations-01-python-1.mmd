@@ -1,0 +1,8 @@
+flowchart LR
+    A["User message<br/>dict: role, content"] --> B["messages: list of dicts<br/>history keeps event order"]
+    B --> C["Model decides<br/>the next step"]
+    C --> D{"Tool call?"}
+    D -- Yes --> E["args: dict<br/>e.g. order_id = A100"]
+    E --> F["Function call<br/>returns a value"]
+    F --> B
+    D -- No --> G["Final answer<br/>appended to history"]

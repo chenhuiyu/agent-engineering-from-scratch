@@ -1,0 +1,7 @@
+flowchart TD
+    A["Refund order A100"] --> B["One DB transaction:<br/>record the refund<br/>and write the outbox intent"]
+    B --> C["Commit: both or neither"]
+    C --> D["Separate worker reads the outbox<br/>and calls the payment API"]
+    D --> E["Mark the intent delivered"]
+    E --> F["Process dies between DB and API?<br/>Worker retries from the outbox<br/>no double refund, no lost refund"]
+    G["A transaction covers the database,<br/>not the world"] --> B

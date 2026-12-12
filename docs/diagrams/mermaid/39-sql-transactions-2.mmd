@@ -1,0 +1,7 @@
+graph LR
+    A["Balance 10"] --> B["debit(a, 7): success, balance 3"]
+    B --> C["Replay debit(a, 7): previous success"]
+    C --> D["debit(a, 8): conflict, reject"]
+    D --> E["debit(b, 4): insufficient, False"]
+    E --> F["b is NOT recorded"]
+    F --> G["One transaction: all or nothing"]

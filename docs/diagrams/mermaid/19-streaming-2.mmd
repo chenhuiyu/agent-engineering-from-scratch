@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant T as Transport
+    participant B as Byte buffer
+    participant D as Decoder
+    T->>B: chunk 1: first byte of UTF-8 char
+    B->>B: hold, line incomplete
+    T->>B: chunk 2: rest of char plus newline
+    B->>D: complete line only
+    D-->>B: event delta
+    T->>B: done true frame
+    B->>D: final output

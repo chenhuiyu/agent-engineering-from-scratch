@@ -1,0 +1,7 @@
+graph LR
+    A["Long history"] --> B["Budget exceeded?"]
+    B -->|"no"| C["Keep as is"]
+    B -->|"yes"| D["Summarize old turns"]
+    D --> E["Keep key facts"]
+    E --> F["Compacted context"]
+    F --> G["Continue task"]

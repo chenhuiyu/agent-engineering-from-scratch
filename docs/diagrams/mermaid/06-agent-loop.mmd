@@ -1,0 +1,9 @@
+graph TD
+    A["Observe"] --> B["Decide"]
+    B --> C["Final answer?"]
+    C -->|"yes"| D["Stop"]
+    C -->|"no"| E["Budget left?"]
+    E -->|"no"| F["Stop, budget spent"]
+    E -->|"yes"| G["Act"]
+    G --> H["New observation"]
+    H --> B

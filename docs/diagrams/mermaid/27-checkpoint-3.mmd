@@ -1,0 +1,8 @@
+graph TD
+    A["Execute step"] --> B["External effect happens"]
+    B --> C["Crash before checkpoint"]
+    C --> D["Resume sees step as not done"]
+    D --> E["Re-run duplicates the effect"]
+    F["Rule: update state only after success"] --> G["Gap remains: effect vs checkpoint"]
+    E --> G
+    G --> H["Needs idempotent tools + reconciliation"]

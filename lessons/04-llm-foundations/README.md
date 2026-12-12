@@ -14,7 +14,11 @@ An autoregressive language model predicts a distribution for the next token give
 
 Figure: the model proposes structured output, but parsing, validation and authorization are separate steps the app owns.
 
-```mermaid
+![LLMs, tokens and structured outputs — diagram](../../docs/diagrams/mermaid/04-llm-foundations.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Prompt"] --> B["Model"]
     B --> C["Structured output"]
@@ -24,10 +28,32 @@ graph LR
     F -->|"allowed"| G["Execute"]
     F -->|"denied"| H["Refuse"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 A triage model returns JSON with intent and confidence. The runtime must validate allowed intent values and finite confidence in [0,1]. Even valid high-confidence output is not evidence that a refund is permitted. Use an injected fake model in offline tests, then compare real model outputs with a fixed eval set.
+
+Figure: instructions, history, retrieved facts and tool schemas all share one budget, and output space must be reserved up front.
+
+![What counts toward the context budget — diagram](../../docs/diagrams/mermaid/04-llm-foundations-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Context budget"] --> B["System instructions"]
+    A --> C["Conversation history"]
+    A --> D["Retrieved facts"]
+    A --> E["Tool schemas"]
+    A --> F["Reserved output space"]
+    B --> G["One model call"]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -54,6 +80,26 @@ python scripts/check.py 04-llm-foundations --exercise
 ## 5. Stretch assignment
 
 Compare three temperatures and track schema-valid rate and classification accuracy separately. Do not use confidence as a calibrated probability without testing.
+
+Figure: intent must be billing, shipping or other and confidence a finite number in [0,1], not a bool; even valid high-confidence output is not permission to refund.
+
+![Validating triage output, then authorizing separately — diagram](../../docs/diagrams/mermaid/04-llm-foundations-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Model JSON: intent, confidence"] --> B["Parse"]
+    B --> C["intent in billing, shipping, other?"]
+    C -->|"no"| D["Reject"]
+    C -->|"yes"| E["confidence finite in 0 to 1, not bool?"]
+    E -->|"no"| D
+    E -->|"yes"| F["Valid output"]
+    F --> G["Authorization is separate"]
+    G --> H["High confidence is NOT permission"]
+    F --> I["Refund needs business approval"]
+```
+</details>
 
 ## 6. Check your understanding
 

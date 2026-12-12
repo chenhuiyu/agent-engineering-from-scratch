@@ -1,0 +1,8 @@
+graph TD
+    A["Run step"] --> B["Persist checkpoint"]
+    B --> C["Advance"]
+    C --> D["Crash?"]
+    D -->|"no"| A
+    D -->|"yes"| E["Load checkpoint"]
+    E --> F["Verify state"]
+    F --> G["Resume next step"]

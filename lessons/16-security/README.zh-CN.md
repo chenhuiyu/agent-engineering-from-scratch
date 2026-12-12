@@ -8,7 +8,11 @@
 
 图：任何动作都不能只凭模型文本执行——提案先过策略检查，再经绑定的审批才能执行。
 
-```mermaid
+![安全、权限与人工审批 — 图表](../../docs/diagrams/mermaid/16-security.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Proposed action"] --> B["Policy check"]
     B -->|"deny"| C["Block"]
@@ -17,10 +21,30 @@ graph LR
     D -->|"approve"| E["Execute exact action"]
     E --> F["Audit log"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 用户 A 可读自己的订单，但不可读 B 的；修改地址要求批准具体订单及地址，参数变化则失效。
+
+图：形似指令的不可信文本只能提议动作；策略检查在模型之外，配合租户隔离、出站限制和敏感写入审批。
+
+![提示注入：数据不是授权 — 图表](../../docs/diagrams/mermaid/16-security-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Untrusted data: web page, tool output, memory"] --> B["Text resembles an instruction"]
+    B --> C["Model proposes an action"]
+    C --> D["Policy check OUTSIDE the model"]
+    D -->|"denied"| E["Blocked: data is not authorization"]
+    D -->|"allowed"| F["Execute with least privilege"]
+    G["Enforce"] --> H["Tenant scoping"]
+    G --> I["Egress restrictions"]
+    G --> J["Approval for sensitive writes"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -43,6 +67,27 @@ python scripts/check.py 16-security --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：未知动作默认拒绝，两个动作都要求 args.owner == actor，change_address 还要审批与操作者、动作、精确参数完全匹配；模型自己声称的审批绝不是证据。
+
+![审批绑定：操作者、动作、精确参数 — 图表](../../docs/diagrams/mermaid/16-security-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["allowed actor, action, args, approval"] --> B["Action known? read_order, change_address"]
+    B -->|"no"| C["Fail closed"]
+    B -->|"yes"| D["args.owner equals actor?"]
+    D -->|"no"| C
+    D -->|"yes"| E["change_address?"]
+    E -->|"no"| F["Allowed"]
+    E -->|"yes"| G["Approval matches actor, action, exact args?"]
+    G -->|"no"| C
+    G -->|"yes"| F
+    H["Model-supplied approval claim"] --> I["Never evidence"]
+```
+</details>
 
 ## 6. 延伸学习
 

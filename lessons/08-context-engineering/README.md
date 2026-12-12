@@ -12,7 +12,11 @@ Context engineering decides what information enters each model call. Separate st
 
 Figure: the context budget is fixed — mandatory items go in first, optional items compete for what is left, and output space is reserved.
 
-```mermaid
+![Context engineering and budgeting — diagram](../../docs/diagrams/mermaid/08-context-engineering.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Total budget"] --> B["Mandatory items first"]
     B --> C["Optional items by value"]
@@ -23,10 +27,32 @@ graph TD
     F --> G
     G --> H["Assemble prompt"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Pack a prompt from mandatory instructions and optional prioritized documents. Costs are supplied by an injected tokenizer so the algorithm does not pretend that characters are tokens. A greedy priority policy is simple but not globally optimal; it can leave unused capacity. Count serialization overhead conservatively in production.
+
+Figure: mandatory items go in first, optional items are sorted by descending priority with stable ties, items that do not fit are skipped, and output space is reserved.
+
+![Greedy context packing, step by step — diagram](../../docs/diagrams/mermaid/08-context-engineering-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["pack required, optional, budget, cost"] --> B["Add all required items"]
+    B --> C["Required over budget?"]
+    C -->|"yes"| D["Reject: mandatory overflow"]
+    C -->|"no"| E["Sort optional by priority desc, stable ties"]
+    E --> F["Next optional item fits?"]
+    F -->|"yes"| G["Include it"]
+    F -->|"no"| H["Skip it"]
+    G --> F
+    H --> F
+    F -->|"list done"| I["Reserve output space, assemble prompt"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -53,6 +79,23 @@ python scripts/check.py 08-context-engineering --exercise
 ## 5. Stretch assignment
 
 Compare greedy priority with a knapsack solver; measure task accuracy at fixed token budgets and reserve capacity for generated output.
+
+Figure: greedy packing is simple and fast but can leave capacity unused; a knapsack solver fits better at higher compute cost — and privileged instructions are never silently truncated.
+
+![Greedy pack vs knapsack solver — diagram](../../docs/diagrams/mermaid/08-context-engineering-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Greedy priority pack"] --> B["Simple, fast"]
+    A --> C["Can leave capacity unused"]
+    D["Knapsack solver"] --> E["Closer to optimal fit"]
+    D --> F["More compute, more complexity"]
+    G["Lesson rule"] --> H["Mandatory first, optional by value"]
+    G --> I["Never silently truncate privileged instructions"]
+```
+</details>
 
 ## 6. Check your understanding
 

@@ -10,7 +10,11 @@
 
 图：评估用固定任务跑系统并打分，按类别报告分数——绝不只看一个总平均分。
 
-```mermaid
+![Evaluation 与回归测试 — 图表](../../docs/diagrams/mermaid/14-evaluation.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Golden tasks"] --> B["Run system"]
     B --> C["Collect outputs"]
@@ -19,10 +23,33 @@ graph LR
     E --> F["Regression report"]
     F --> G["Pass or fail gate"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 分类器在 billing 上表现好但 shipping 较差，总体准确率无法反映该风险。空集合不报告虚假的 100%。
+
+图：异常算作错误，各标签的统计进 by_label，准确率是 correct/total，空集为 None；多数类基线会掩盖稀有意图上的失败。
+
+![evaluate：按标签计数与准确率 — 图表](../../docs/diagrams/mermaid/14-evaluation-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["evaluate predict, cases"] --> B["For each input, expected_label"]
+    B --> C["predict raises?"]
+    C -->|"yes"| D["Counts as incorrect"]
+    C -->|"no"| E["Match expected?"]
+    E -->|"yes"| F["correct plus 1"]
+    E -->|"no"| D
+    F --> G["Per-label totals in by_label"]
+    D --> G
+    G --> H["accuracy = correct over total"]
+    H --> I["Empty set: accuracy None"]
+    J["Majority-class baseline"] --> K["Hides failure on rare intents"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -45,6 +72,26 @@ python scripts/check.py 14-evaluation --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：任务成功、工具正确、安全、延迟和成本是五个独立数字；LLM 评判有用但有偏见，需用人来校准，报告要带分母和失败分类。
+
+![五项指标分开测 — 图表](../../docs/diagrams/mermaid/14-evaluation-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["One eval run"] --> B["Task success"]
+    A --> C["Tool correctness"]
+    A --> D["Safety"]
+    A --> E["Latency"]
+    A --> F["Cost"]
+    G["LLM judge"] --> H["Useful but biased"]
+    H --> I["Calibrate against humans"]
+    J["Report"] --> K["Denominator and failure categories"]
+    K --> L["Never a single aggregate alone"]
+```
+</details>
 
 ## 6. 延伸学习
 

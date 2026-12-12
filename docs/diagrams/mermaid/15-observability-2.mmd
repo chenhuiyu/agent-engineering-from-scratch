@@ -1,0 +1,11 @@
+graph TD
+    A["One request"] --> B["Trace id"]
+    B --> C["Span: tool name"]
+    C --> D["Span: parent span id"]
+    C --> E["Span: duration"]
+    C --> F["Span: status"]
+    C --> G["Span: token usage"]
+    D --> H["Spans join into a trace"]
+    I["Clocks"] --> J["Wall clock: when"]
+    I --> K["Monotonic clock: elapsed time"]
+    L["Never log by default"] --> M["Sensitive prompts and tool args"]

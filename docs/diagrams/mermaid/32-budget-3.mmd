@@ -1,0 +1,10 @@
+graph TD
+    A["Budget rules"] --> B["Duplicate reserve key"]
+    A --> C["Actual above reservation"]
+    A --> D["Nonpositive or invalid cost"]
+    A --> E["Float money rounding"]
+    B --> F["Reject"]
+    C --> F
+    D --> F
+    E --> G["Use integer minor units or Decimal"]
+    F --> H["Completed keys preserved"]

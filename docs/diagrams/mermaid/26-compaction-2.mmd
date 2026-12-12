@@ -1,0 +1,10 @@
+graph TD
+    A["compact(events)"] --> B["Event pinned?"]
+    B -->|yes| C["Keep"]
+    B -->|no| D["Event has key?"]
+    D -->|no| C
+    D -->|yes| E["Latest per key?"]
+    E -->|yes| C
+    E -->|no| F["Drop older event"]
+    C --> G["Preserve original order"]
+    F --> G

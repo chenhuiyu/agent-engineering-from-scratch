@@ -1,0 +1,9 @@
+graph LR
+    A["v0: empty"] --> B["v1: fact A, source S1"]
+    B --> C["v2: fact B, source S2"]
+    C --> D["v3: fact A updated, source S3"]
+    D --> E["Read: latest version"]
+    B --> F["History kept with provenance"]
+    C --> F
+    D --> F
+    F --> G["Delete: tombstone, not silent erase"]

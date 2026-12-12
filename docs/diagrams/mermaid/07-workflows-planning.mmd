@@ -1,0 +1,8 @@
+graph TD
+    A["Validate plan"] --> B["Cycle?"]
+    B -->|"yes"| C["Reject plan"]
+    B -->|"no"| D["Fetch order"]
+    D --> F["Check policy"]
+    E["Fetch profile"] --> F
+    F --> G["Decide refund"]
+    G --> H["Notify customer"]

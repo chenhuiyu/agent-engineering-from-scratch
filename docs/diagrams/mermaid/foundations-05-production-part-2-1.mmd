@@ -1,0 +1,9 @@
+flowchart TD
+    A["SLO: 99.9% success over 30 days<br/>30 days = 43,200 minutes"] --> B["Allowed failure = 0.1% x 43,200<br/>= 43.2 minutes of downtime"]
+    A --> C["At 10 requests per second:<br/>25,920,000 requests per month"]
+    C --> D["Budget allows 25,920<br/>failed requests"]
+    B --> E["One 45-minute outage exhausts<br/>the whole month's budget"]
+    D --> F["Burning errors at 2x rate:<br/>budget gone in 15 days"]
+    F --> G["Burn rate 4x: 144 errors per hour<br/>vs 36 budgeted, budget lasts<br/>7.5 days"]
+    E --> H["After the budget is gone:<br/>freeze risky deploys<br/>alert on rate, not on the total"]
+    G --> H

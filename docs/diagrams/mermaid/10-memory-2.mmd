@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant U as User code
+    participant M as Memory SQLite
+    U->>M: put user, key, value
+    M-->>U: UPSERT, composite key user plus key
+    U->>M: get user, key
+    M-->>U: value, or None if absent
+    U->>M: delete user, key
+    M-->>U: fact removed, other users untouched
+    Note over U,M: parameterized SQL, tenant in the query

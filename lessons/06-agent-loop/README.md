@@ -17,7 +17,11 @@ A workflow follows code-defined paths; an agent uses model outputs to choose act
 
 Figure: the agent loop — every iteration consumes budget and ends at an explicit stop.
 
-```mermaid
+![The agent loop: observe, act, stop — diagram](../../docs/diagrams/mermaid/06-agent-loop.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Observe"] --> B["Decide"]
     B --> C["Final answer?"]
@@ -28,10 +32,33 @@ graph TD
     G --> H["New observation"]
     H --> B
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 The fake model sees a list of events and returns either a final answer or a tool action. The runtime calls an injected dispatcher, records the result, and asks the model again. Each model decision consumes budget; tool exceptions in this minimal implementation propagate to the caller. The lab uses a compact protocol rather than a provider-specific chat schema.
+
+Figure: every exit is explicit: a final answer returns, a malformed action or exhausted budget raises RuntimeError, and a repeated action trips the stuck-loop detector.
+
+![Agent loop failure exits — diagram](../../docs/diagrams/mermaid/06-agent-loop-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["run model, tool, max_steps 5"] --> B["Model returns final?"]
+    B -->|"yes"| C["Return answer, events"]
+    B -->|"no"| D["Malformed action?"]
+    D -->|"yes"| E["RuntimeError"]
+    D -->|"no"| F["Steps left?"]
+    F -->|"no"| E
+    F -->|"yes"| G["Call tool, record event"]
+    G --> H["Same action repeated?"]
+    H -->|"yes"| I["Stuck loop: repeated-action detector"]
+    H -->|"no"| B
+    J["Tool exception"] --> K["Propagates to caller"]
+```
+</details>
 
 ## 3. Read and run the example
 

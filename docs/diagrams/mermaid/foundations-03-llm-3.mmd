@@ -1,0 +1,8 @@
+flowchart TD
+    A["The model hands you a distribution<br/>probabilities sum to 1"] --> B{"How is one token picked?"}
+    B -- Greedy --> C["Always the top token<br/>deterministic, repeatable"]
+    B -- "Temperature sampling" --> D["Reshape the distribution,<br/>then draw at random<br/>same prompt, different outputs"]
+    C --> E["Low entropy, near 0:<br/>the model is effectively certain"]
+    D --> F["High entropy:<br/>the model is guessing<br/>among many options"]
+    E --> G["Confidently wrong is possible:<br/>low entropy, wrong answer<br/>entropy measures spread, not truth"]
+    F --> G

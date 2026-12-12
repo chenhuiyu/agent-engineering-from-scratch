@@ -8,9 +8,42 @@
 
 可重放工作流通过按顺序折叠事件历史重建状态：s(t+1)=reduce(s(t),e(t))。模型调用、当前时间、随机选择、外部 API 返回都是非确定性输入，应记录结果而不是在重放时重新执行。严格序号与状态转换契约可以发现遗漏、重复事件和非法转换。本实验仅实现 Reducer，并不提供持久化事件库。记录意图不代表外部副作用已完成；不确定的执行状态需要稳定幂等键及对账机制。
 
+图：s(t+1) = reduce(s(t), e(t))；非确定性调用只记录、不重放。
+
+![重放把有序事件历史折叠成状态](../../docs/diagrams/mermaid/40-deterministic-replay-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Event history, ordered"] --> B["replay(events)"]
+    B --> C["s(t+1) = reduce(s(t), e(t))"]
+    C --> D["Deterministic state"]
+    E["Model call, time, random, API"] --> F["Recorded, not re-executed"]
+    F --> B
+    D --> G["Same events, same state, zero new tool calls"]
+```
+</details>
+
 ## 2. 具体案例
 
 事件 started、tool_result('order found')、finished 重建已完成状态和历史结果，不产生任何新工具调用。未开始就完成是非法状态转换。
+
+图：started、tool_result 与 finished 仅凭记录的结果重建出完成状态。
+
+![工程案例：三个事件，零次新工具调用](../../docs/diagrams/mermaid/40-deterministic-replay-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["started, seq 1"] --> B["tool_result order found, seq 2"]
+    B --> C["finished, seq 3"]
+    C --> D["State: completed, recorded result"]
+    D --> E["Zero new tool calls"]
+    F["finished before started"] --> G["Invalid transition, reject"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -26,6 +59,26 @@ python scripts/check.py 40-deterministic-replay
 ## 4. 故障驱动进阶作业
 
 为事件 Schema 增加版本，在工作流升级后重放旧测试数据。设计支持原子序号、快照、压缩及恢复的追加式存储，解释为何 LLM 调用不能进入确定性 Reducer。
+
+图：序号缺口、重复开始、运行外收到 tool_result 或第二次完成都会被拒绝。
+
+![重放校验：缺口、重复与非法转移](../../docs/diagrams/mermaid/40-deterministic-replay-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["replay(events)"] --> B["seq 1-based and contiguous?"]
+    B -->|no| C["Reject: sequence gap"]
+    B -->|yes| D["Start once?"]
+    D -->|no| E["Reject: duplicate start"]
+    D -->|yes| F["tool_result only while running?"]
+    F -->|no| G["Reject"]
+    F -->|yes| H["Finish once?"]
+    H -->|no| I["Reject"]
+    H -->|yes| J["Empty history: new state"]
+```
+</details>
 
 ## 5. 验收标准
 

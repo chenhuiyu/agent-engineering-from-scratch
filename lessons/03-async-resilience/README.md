@@ -14,7 +14,11 @@ Concurrency overlaps waiting, while parallelism executes work simultaneously. Py
 
 Figure: concurrent requests pass through a semaphore with a timeout — a slow request is cancelled, never left hanging.
 
-```mermaid
+![Async I/O and bounded concurrency — diagram](../../docs/diagrams/mermaid/03-async-resilience.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Requests"] --> B["Semaphore"]
     B --> C["Run up to N"]
@@ -24,10 +28,30 @@ graph LR
     F --> G["Reconcile before retry"]
     E --> H["Ordered results"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 A retrieval agent must fetch independent records. Launch coroutines but guard each request with a semaphore. Await all results in input order. Use a fake asynchronous fetch to test maximum concurrency and a slow fetch to demonstrate cancellation. This small lab bounds active I/O, not total task allocation; for huge streams use a bounded queue and fixed workers.
+
+Figure: each call acquires the semaphore, at most 3 run at once, results return in input order, and a slow call is cancelled by wait_for.
+
+![fetch_all with a semaphore and timeout — diagram](../../docs/diagrams/mermaid/03-async-resilience-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant C as Caller
+    participant S as Semaphore limit 3
+    participant F as fetch
+    C->>S: acquire per call
+    S->>F: run up to 3 at once
+    F-->>C: results in input order
+    Note over C,F: wait_for timeout 1s cancels a slow call
+    C->>C: reconcile before retrying a write
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -54,6 +78,23 @@ python scripts/check.py 03-async-resilience --exercise
 ## 5. Stretch assignment
 
 Implement bounded retries with exponential backoff and jitter for an injected transient error; use a global deadline.
+
+Figure: spawning all n tasks grows memory with n and blows remote quotas; a semaphore bounds active I/O and turns the rest into a queue.
+
+![Unbounded vs bounded concurrency — diagram](../../docs/diagrams/mermaid/03-async-resilience-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Unbounded: spawn all n tasks"] --> B["Memory grows with n"]
+    A --> C["Remote quota blown"]
+    D["Bounded: semaphore limit 3"] --> E["At most 3 active calls"]
+    D --> F["Rest wait in queue"]
+    D --> G["Backpressure, not pile-up"]
+    H["Rule"] --> I["Bound active I/O, not just tasks"]
+```
+</details>
 
 ## 6. Check your understanding
 

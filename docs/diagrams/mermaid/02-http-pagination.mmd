@@ -1,0 +1,8 @@
+graph TD
+    A["Fetch page"] --> B["Cursor present?"]
+    B -->|"no"| C["Done"]
+    B -->|"yes"| D["Cursor seen before?"]
+    D -->|"yes"| E["Stop, repeated cursor"]
+    D -->|"no"| F["Dedupe records"]
+    F --> G["Fetch next page"]
+    G --> B

@@ -1,0 +1,9 @@
+graph TD
+    A["Options: quality, cost, latency"] --> B["Option X dominated?"]
+    B -->|yes: another option is better on all three| C["Drop X"]
+    B -->|no| D["Keep X on frontier"]
+    C --> E["frontier(options)"]
+    D --> E
+    E --> F["Return sorted non-dominated IDs"]
+    G["Cheap model confidently wrong"] --> H["Confidence thresholds need calibration"]
+    H --> F

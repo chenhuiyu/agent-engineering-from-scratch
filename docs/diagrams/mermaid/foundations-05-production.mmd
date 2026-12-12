@@ -1,0 +1,11 @@
+flowchart LR
+    A["Client request"] --> B["API gateway: auth + rate limit"]
+    B --> C["Worker: build context"]
+    C --> D["Model: propose next step"]
+    D --> E{"Tool call?"}
+    E -->|Yes| F["Validate + authorize + execute"]
+    E -->|No| G["Final answer"]
+    F --> C
+    C --> H["Telemetry + audit log"]
+    D --> H
+    F --> H

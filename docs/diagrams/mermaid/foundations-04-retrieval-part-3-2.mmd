@@ -1,0 +1,8 @@
+flowchart TD
+    A["One 10,000-token document<br/>chunked three ways"] --> B["256 tokens, overlap 32<br/>45 chunks, top-5 = 1,280 tokens<br/>$0.0026 per query"]
+    A --> C["512 tokens, overlap 64<br/>23 chunks, top-5 = 2,560 tokens<br/>$0.0051 per query"]
+    A --> D["1024 tokens, overlap 128<br/>12 chunks, top-5 = 5,120 tokens<br/>$0.0102 per query"]
+    B --> E["1024-token chunks cost 4x<br/>the 256-token chunks"]
+    D --> F["A 40-token answer in a 1024-token<br/>chunk is 4% of what the model reads"]
+    E --> G["Chunk by document structure,<br/>not blind character counts<br/>filter by tenant BEFORE ranking"]
+    F --> G

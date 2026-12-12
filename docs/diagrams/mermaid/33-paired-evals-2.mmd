@@ -1,0 +1,7 @@
+graph TD
+    A["Paired results per task"] --> B["Resample task pairs with replacement"]
+    B --> C["Compute Delta per resample"]
+    C --> D["Repeat 1000 draws, seed 0"]
+    D --> E["2.5 and 97.5 percentiles"]
+    E --> F["Interval for Delta"]
+    F --> G["Small sample: wide interval, no certainty"]

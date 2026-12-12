@@ -1,0 +1,7 @@
+flowchart LR
+    A["Bytes on the wire<br/>UTF-8: 5 bytes, not 4 chars"] --> B["Decode at the<br/>input boundary"]
+    B --> C["Work in str<br/>everywhere inside"]
+    C --> D["Encode at the<br/>output boundary"]
+    D --> E["Bytes on the wire"]
+    C --> F["Records: frozen dataclass<br/>ToolCall(id, name, arguments)<br/>immutable events, no aliasing"]
+    B --> G["Wrong codec = mojibake<br/>slicing mid-character breaks"]

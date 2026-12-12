@@ -7,6 +7,17 @@ This page is the on-ramp to [HTTP, APIs, databases and async I/O](../foundations
 ## What the internet is, in one paragraph
 
 Programs talk to each other over a network by sending messages. Your program (the client) sends a request message to another program (the server), and the server sends a response message back. HTTP is the agreed format for those messages — the same way a letter has an address, a greeting and a body, an HTTP message has a target, headers and a body. Almost everything an agent does — asking a model a question, fetching an order, saving a memory — is one or more of these request/response exchanges.
+![One HTTP exchange: the client sends a request, the server sends a response](../diagrams/mermaid/basics-http-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    Client["Client<br/>your program"] -- "1. request<br/>GET /orders/A100" --> Server["Server<br/>api.example.com"]
+    Server -- "2. response<br/>200 OK + JSON" --> Client
+```
+</details>
+
 
 ## What a URL is
 
@@ -53,6 +64,17 @@ Content-Type: application/json
 ```
 
 The first line carries the **status code** (see below). The headers describe the answer — here, "the body is JSON". The body is the actual data. The blank line between headers and body is part of the format, not decoration.
+![A request and its response, step by step, for order A100](../diagrams/mermaid/basics-http-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Request<br/>GET /orders/A100<br/>Accept: application/json"] --> B["Server<br/>finds order A100"]
+    B --> C["Response<br/>200 OK<br/>body: order A100, shipped"]
+```
+</details>
+
 
 ## What a status code means
 
@@ -66,6 +88,21 @@ The status code is a three-digit number that summarizes what happened. Only the 
 | 5xx | Server error — the server failed | 500 Internal Server Error, 503 Service Unavailable |
 
 Two distinctions the course leans on: **401** means "I don't know who you are" (missing or bad credentials); **403** means "I know who you are, and the answer is no". And **429** means "you asked too fast — slow down", which is why the foundations page teaches retry delays.
+![401 vs 403: unknown identity vs a known identity that is refused](../diagrams/mermaid/basics-http-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph A401["401 Unauthorized"]
+        X["Server does not know<br/>who you are"]
+    end
+    subgraph A403["403 Forbidden"]
+        Y["Server knows who you are<br/>and the answer is no"]
+    end
+```
+</details>
+
 
 ## What an API is
 

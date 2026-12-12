@@ -1,0 +1,8 @@
+flowchart TD
+    A["20 sorted latencies (ms)<br/>120 ... 450, 1200"] --> B["Mean = 5,605 / 20 = 280.25 ms<br/>one 1,200 ms outlier pulls it up"]
+    A --> C["p50 = 10th value = 210 ms<br/>half of users wait about 210 ms"]
+    A --> D["p95 = 19th value = 450 ms<br/>1 in 20 waits 450 ms"]
+    A --> E["p99 = 20th value = 1,200 ms<br/>1 in 100 waits about 6x the median"]
+    B --> F["Report only the mean and you<br/>conclude the service is fine<br/>while the slowest users get<br/>a different product"]
+    E --> G["With n = 20, p99 is just the<br/>maximum: never quote p99<br/>from a small sample"]
+    F --> G

@@ -1,0 +1,8 @@
+graph TD
+    A["Write fact"] --> B["New version"]
+    B --> C["Store with version"]
+    D["Concurrent write"] --> E["Version conflict?"]
+    E -->|"yes"| F["Resolve explicitly"]
+    E -->|"no"| B
+    F --> B
+    C --> G["Read latest version"]

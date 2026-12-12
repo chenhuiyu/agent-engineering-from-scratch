@@ -1,0 +1,11 @@
+graph TD
+    A["pack required, optional, budget, cost"] --> B["Add all required items"]
+    B --> C["Required over budget?"]
+    C -->|"yes"| D["Reject: mandatory overflow"]
+    C -->|"no"| E["Sort optional by priority desc, stable ties"]
+    E --> F["Next optional item fits?"]
+    F -->|"yes"| G["Include it"]
+    F -->|"no"| H["Skip it"]
+    G --> F
+    H --> F
+    F -->|"list done"| I["Reserve output space, assemble prompt"]

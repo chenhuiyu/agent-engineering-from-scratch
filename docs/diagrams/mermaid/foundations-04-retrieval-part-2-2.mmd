@@ -1,0 +1,9 @@
+flowchart TD
+    A["N = 1,000 docs, refund in n = 50<br/>avgdl = 250 tokens, k1 = 1.2, b = 0.75"] --> B["IDF = ln(1 + 950.5/50.5)<br/>= ln(19.822) = 2.987"]
+    B --> C["d1: f = 3, length 200<br/>TF 1.642, score 4.904"]
+    B --> D["d2: f = 1, length 400<br/>TF 0.803, score 2.398"]
+    B --> E["d3: f = 3, length 100<br/>TF 1.803, score 5.386"]
+    C --> F["Term frequency saturates:<br/>tripling f doubles the score"]
+    E --> G["Length normalization: d3 beats d1<br/>same term count, shorter doc"]
+    F --> H["Exact IDs and rare terms dominate BM25<br/>dense retrieval is needed for paraphrases"]
+    G --> H

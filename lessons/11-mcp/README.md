@@ -12,7 +12,11 @@ Model Context Protocol (MCP) standardizes how a host interacts with servers expo
 
 Figure: the host speaks JSON-RPC to the server — requests carry an ID, responses match it, and a discovered tool is not yet trusted.
 
-```mermaid
+![MCP and interoperability — diagram](../../docs/diagrams/mermaid/11-mcp.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 sequenceDiagram
     participant H as Host
     participant S as MCP Server
@@ -26,10 +30,31 @@ sequenceDiagram
     T-->>S: result
     S-->>H: result id 42
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Construct a tools/list request and parse a response whose ID matches the request. Reject mismatches and errors; the next step in a real client is initialization and capability negotiation according to the official specification. Treat descriptions and outputs from servers as untrusted data.
+
+Figure: a 2.0 request carries an id, a method and optional params; the response id must match, it holds result or error but never both, and a wrong id, version or missing result raises ValueError.
+
+![JSON-RPC request and response envelopes — diagram](../../docs/diagrams/mermaid/11-mcp-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["JSON-RPC 2.0 request"] --> B["jsonrpc: 2.0"]
+    A --> C["id: request id"]
+    A --> D["method: tools/list"]
+    A --> E["params: optional"]
+    F["Response"] --> G["id must match request id"]
+    F --> H["result OR error, never both"]
+    G --> I["Wrong id or version?"]
+    I -->|"yes"| J["ValueError"]
+    H --> K["Missing result? ValueError"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -56,6 +81,24 @@ python scripts/check.py 11-mcp --exercise
 ## 5. Stretch assignment
 
 Use the official MCP SDK to implement a local read-only server; inspect initialization, discovery and a tool call. Do not expose arbitrary shell execution.
+
+Figure: initialize negotiates capabilities, tools/list discovers tools, tools/call executes one; a discovered tool is not automatically trusted or authorized, and server output is untrusted data.
+
+![MCP lifecycle: initialize, negotiate, discover, call — diagram](../../docs/diagrams/mermaid/11-mcp-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["initialize"] --> B["Capability negotiation"]
+    B --> C["tools/list"]
+    C --> D["tools/call"]
+    D --> E["Result matched by id"]
+    F["Discovered tool"] --> G["Not automatically trusted"]
+    G --> H["Not automatically authorized"]
+    I["Server descriptions and outputs"] --> J["Untrusted data"]
+```
+</details>
 
 ## 6. Check your understanding
 

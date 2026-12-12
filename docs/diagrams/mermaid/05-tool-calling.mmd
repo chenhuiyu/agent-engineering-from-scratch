@@ -1,0 +1,8 @@
+graph LR
+    A["Model"] --> B["Propose tool call"]
+    B --> C["Registry lookup"]
+    C -->|"unknown tool"| D["Return error"]
+    C -->|"known tool"| E["Validate arguments"]
+    E --> F["Dispatcher executes"]
+    F --> G["Observation"]
+    G --> A

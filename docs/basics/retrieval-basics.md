@@ -7,6 +7,19 @@ This page is the on-ramp to [Retrieval foundations](../foundations/04-retrieval.
 ## What is retrieval?
 
 Looking up information before answering, instead of answering from memory. You ask a question, the system searches your documents for relevant passages, and the model answers using those passages as evidence. If the documents do not contain the answer, the honest output is "I don't know" — not a guess.
+![Retrieval in one picture: search first, then answer from the passages](../diagrams/mermaid/basics-retrieval-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Question"] --> B["Search documents"]
+    B --> C["Relevant passages"]
+    C --> D["Model answers<br/>from the passages"]
+    D --> E["No answer in docs?<br/>say I don't know"]
+```
+</details>
+
 
 ## What is a vector?
 
@@ -42,10 +55,43 @@ A keyword scoring method. It rewards documents that contain the query words, rew
 ## What is dense retrieval?
 
 Searching by embedding similarity instead of by keywords. The query is embedded, every document chunk is embedded, and the nearest vectors win. It catches paraphrases BM25 misses, but it can miss rare exact terms (a part number that embeds near nothing in particular). Most production systems use both — that combination is called hybrid retrieval.
+![BM25 vs dense retrieval: exact terms vs paraphrases](../diagrams/mermaid/basics-retrieval-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph BM25["BM25: keywords"]
+        B1["Great for exact terms<br/>order IDs, error codes"]
+        B2["Blind to paraphrases"]
+    end
+    subgraph Dense["Dense: embeddings"]
+        D1["Catches paraphrases<br/>forgot login = reset password"]
+        D2["Can miss rare exact terms"]
+    end
+    H["Most systems use both<br/>that is hybrid retrieval"]
+```
+</details>
+
 
 ## What is RAG?
 
 Retrieval-augmented generation: retrieve relevant passages, then generate the answer *from those passages*. The pipeline is: documents → chunks → embeddings → search → filter → rerank → pack evidence into the prompt → answer with citations. The key discipline: the answer must be supported by the retrieved evidence. A citation to a document that does not support the claim is worse than no citation, because it looks verified.
+![The RAG pipeline: documents to chunks to embeddings to an answer with citations](../diagrams/mermaid/basics-retrieval-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Documents"] --> B["Chunks"]
+    B --> C["Embeddings"]
+    C --> D["Search"]
+    D --> E["Filter and rerank"]
+    E --> F["Pack evidence<br/>into the prompt"]
+    F --> G["Answer<br/>with citations"]
+```
+</details>
+
 
 ## What is a chunk?
 

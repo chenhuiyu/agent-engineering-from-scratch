@@ -1,0 +1,8 @@
+graph TD
+    A["Work arrives"] --> B["Queue depth"]
+    B --> C["Over limit?"]
+    C -->|"no"| D["Accept work"]
+    C -->|"yes"| E["Shed load"]
+    E --> F["Reject or delay"]
+    D --> G["Worker processes"]
+    G --> B

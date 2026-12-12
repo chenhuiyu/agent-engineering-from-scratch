@@ -1,0 +1,5 @@
+flowchart LR
+    A["Arrival rate<br/>50 requests per second"] --> B["Time in system<br/>0.8 seconds"]
+    B --> C["In flight<br/>50 x 0.8 = 40"]
+    C --> D["Need at least<br/>40 workers"]
+    D --> E["Add headroom<br/>for spikes"]

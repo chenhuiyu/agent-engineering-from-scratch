@@ -8,7 +8,11 @@
 
 图：模型只提出调用，注册表与分发器决定实际执行什么，观察结果再反馈给模型。
 
-```mermaid
+![Tool Calling 与工具契约 — 图表](../../docs/diagrams/mermaid/05-tool-calling.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Model"] --> B["Propose tool call"]
     B --> C["Registry lookup"]
@@ -18,10 +22,32 @@ graph LR
     F --> G["Observation"]
     G --> A
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 库存查询只接受 sku；未知工具、非法参数、找不到商品分别返回稳定错误码，避免暴露底层异常。
+
+图：模型只提议调用 lookup_stock 并给出 sku；分发器在注册表里查名、校验参数、执行，并把观测结果返回。
+
+![dispatch：模型提议，注册表说了算 — 图表](../../docs/diagrams/mermaid/05-tool-calling-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant M as Model
+    participant D as Dispatcher
+    participant R as Registry
+    participant T as lookup_stock
+    M->>D: propose lookup_stock sku ABC
+    D->>R: lookup name
+    R-->>D: trusted function
+    D->>T: execute with validated args
+    T-->>D: stock count
+    D-->>M: observation
+```
+</details>
 
 ## 3. 动手实验
 
@@ -44,6 +70,25 @@ python scripts/check.py 05-tool-calling --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：即使模型要求，未注册的变更操作也不可能执行；只读工具直接执行，变更工具需要认证和审批。
+
+![只读工具 vs 变更工具 — 图表](../../docs/diagrams/mermaid/05-tool-calling-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Model requests a tool"] --> B["In registry?"]
+    B -->|"no"| C["unknown_tool error"]
+    B -->|"yes"| D["Read-only or mutating?"]
+    D -->|"read-only"| E["Execute: lookup_stock"]
+    D -->|"mutating"| F["Needs auth and approval"]
+    F -->|"not registered"| C
+    G["Stretch rule"] --> H["Unregistered mutation is impossible"]
+    H --> I["Even if the model asks for it"]
+```
+</details>
 
 ## 6. 延伸学习
 

@@ -1,0 +1,14 @@
+flowchart TD
+    U["User"] --> R["Runtime"]
+    R --> M["Decision function: deterministic simulator"]
+    M --> R
+    R --> T1["Order tool: tenant authorization"]
+    T1 --> S["Synthetic order store: read-only"]
+    R --> T2["Shipping policy tool: Project 1"]
+    R --> K["Knowledge retrieval and citations: Project 2"]
+    R --> W["Durable workflow and checkpoint: Project 3"]
+    R --> A["Localhost API, rate limits, trace IDs: Project 4"]
+    M --> MEM["Versioned memory: Project 5"]
+    M --> EV["Eval harness and model cascade: Project 6"]
+    R --> V["Voice and multimodal: Project 7"]
+    R --> F["FDE architecture defense: Project 8"]

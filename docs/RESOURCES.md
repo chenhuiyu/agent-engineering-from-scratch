@@ -26,3 +26,11 @@ Prefer official textbooks, papers and engineering blogs. Selected agent/harness/
 | [WebArena](https://webarena.dev/) | Browser tasks and end-state checking |
 | [AgentBench](https://arxiv.org/abs/2308.03688) | Cross-environment agent evaluation |
 | [tau-bench](https://arxiv.org/abs/2406.12045) | Tool-agent-user interactions and reliability |
+
+## Visual map
+
+![Course map: L0 systems to L5 architecture.](diagrams/mermaid/readme-overview.svg)
+
+![Python basics: the building blocks everything else uses.](diagrams/mermaid/basics-python-basics-1.svg)
+
+![Retrieval: how RAG turns documents into answers.](diagrams/mermaid/09-rag-retrieval.svg)

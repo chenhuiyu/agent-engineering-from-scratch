@@ -1,0 +1,8 @@
+graph LR
+    A["1000 traces, 20 errors"] --> B["Keep all 20 errors, p=1"]
+    A --> C["Sample 98 successes, p=0.1"]
+    B --> D["Naive rate: 20/118 = 16.95 percent"]
+    C --> D
+    B --> E["HT estimate: 20/1000 = 2 percent"]
+    C --> E
+    E --> F["Weight by 1/p, divide by N"]

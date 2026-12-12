@@ -1,0 +1,8 @@
+flowchart TD
+    A["Query q = 0.6, 0.8, 0<br/>length 1"] --> B["d1 = 0.8, 0.6, 0<br/>cos = 0.48 + 0.48 = 0.96"]
+    A --> C["d2 = 1, 0, 0<br/>cos = 0.60"]
+    A --> D["d3 = 8, 6, 0<br/>same direction as d1, length 10"]
+    B --> E["Ranking: d1 (0.96)<br/>above d2 (0.60)"]
+    D --> F["Dot product with q = 9.6<br/>ten times d1, yet cos = 0.96"]
+    F --> G["Raw dot product rewards long vectors<br/>cosine does not<br/>normalize at index time"]
+    E --> G

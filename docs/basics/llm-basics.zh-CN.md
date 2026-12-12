@@ -7,6 +7,20 @@
 ## 什么是大语言模型？
 
 一个读文本、逐块预测下一段文本的程序。你给它 "The capital of France is"，它预测 " Paris"；再读 "The capital of France is Paris"，预测下一块，如此继续。它不是在数据库里查事实，而是按训练学到的模式预测。这就是它能流利地说错话的原因。
+![语言模型怎么写字：预测一个 token，追加，再重复](../diagrams/mermaid/basics-llm-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Text in<br/>The capital of France is"] --> B["Split into tokens"]
+    B --> C["Model predicts<br/>the next token"]
+    C --> D["Pick one token<br/>Paris"]
+    D --> E["Append it<br/>and repeat"]
+    E --> B
+```
+</details>
+
 
 ## 什么是 token？
 
@@ -45,6 +59,18 @@
 ## 什么是 top-p（nucleus）采样？
 
 第二个控制手段：只保留概率和至少达到 p 的最小 token 集合，再在集合内采样。概率为 `[0.665, 0.245, 0.090]`、p = 0.9 时，保留前两个 token（0.665 + 0.245 = 0.910），第三个永远不会被采样。Top-p 切掉高温下才会被触及的长尾低概率 token。
+![从概率分布到一个被采样的 token：先温度，再 top-p](../diagrams/mermaid/basics-llm-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Distribution<br/>Paris 0.90, Lyon 0.05<br/>Marseille 0.03"] --> B["Temperature<br/>sharpens or flattens"]
+    B --> C["Top-p 0.9<br/>keep 0.665 + 0.245"]
+    C --> D["Sample<br/>one token"]
+```
+</details>
+
 
 ## 什么是上下文窗口？
 
@@ -61,6 +87,21 @@
 ## 什么是幻觉？
 
 自信、流利、但错误或无依据的输出：编造的引用、捏造的订单号、听起来合理但错误的事实。发生的原因是模型预测的是可能的文本，而不是验证过的文本。修复方法是 grounding——给模型可引用的证据、并对照证据核查答案——而不是调低温度。
+![修复幻觉：调低温度没用，grounding 才有用](../diagrams/mermaid/basics-llm-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong fix for hallucination"]
+        W["Turn temperature down<br/>still predicts, still wrong"]
+    end
+    subgraph Right["Right fix"]
+        R["Ground it: give evidence<br/>and check the answer"]
+    end
+```
+</details>
+
 
 ## 下一步
 

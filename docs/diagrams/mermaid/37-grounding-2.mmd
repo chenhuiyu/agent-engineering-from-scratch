@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as Agent
+    participant V as verify(claims, evidence)
+    A->>V: claim cites doc A, quote Q
+    V->>V: Q in evidence[A]?
+    Note over V: Q exists only in doc B
+    V-->>A: false, reject
+    Note over A: do not guess a replacement
+    A->>V: claim cites doc B, quote Q
+    V-->>A: true

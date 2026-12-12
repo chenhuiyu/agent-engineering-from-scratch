@@ -1,0 +1,8 @@
+flowchart TD
+    Q["Is the input space open-ended?"] -->|No: fixed path| W["Deterministic workflow"]
+    Q -->|Yes| A["Can the plan be enumerated in advance?"]
+    A -->|Yes| W
+    A -->|No| G["Agent"]
+    W --> W1["Cheaper, faster, testable, auditable"]
+    G --> G1["Hybrid: workflow skeleton plus one agent step"]
+    G --> G2["Compare on the same eval set: accuracy, cost, latency"]

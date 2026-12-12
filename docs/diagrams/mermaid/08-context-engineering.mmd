@@ -1,0 +1,9 @@
+graph TD
+    A["Total budget"] --> B["Mandatory items first"]
+    B --> C["Optional items by value"]
+    C --> D["Fits in budget?"]
+    D -->|"yes"| E["Include"]
+    D -->|"no"| F["Drop or summarize"]
+    E --> G["Reserve output space"]
+    F --> G
+    G --> H["Assemble prompt"]

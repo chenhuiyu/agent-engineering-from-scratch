@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant B as Budget limit 100
+    participant A as Agent
+    A->>B: reserve(key1, max 60)
+    B-->>A: true, reserved 60
+    A->>B: reserve(key2, max 60)
+    B-->>A: false, only 40 left
+    A->>B: settle(key1, actual 30)
+    B-->>A: freed 30, spent 30
+    A->>B: reserve(key2, max 60)
+    B-->>A: true, 70 available

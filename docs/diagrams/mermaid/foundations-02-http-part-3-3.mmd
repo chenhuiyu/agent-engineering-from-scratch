@@ -1,0 +1,7 @@
+flowchart TD
+    A["Pool: 10 connections<br/>50 concurrent requests"] --> B["10 requests run queries<br/>40 wait for a connection"]
+    B --> C["Each query 200 ms<br/>pool serves 10 / 0.2<br/>= 50 queries per second"]
+    C --> D["Request at the back of the queue<br/>waits about 40 / 10 x 0.2<br/>= 0.8 s before its query starts"]
+    D --> E["Fix: size the pool from<br/>rate x latency, set a checkout<br/>timeout, fail fast"]
+    E --> F["Never open unbounded<br/>connections: each costs the DB<br/>memory and file descriptors"]
+    F --> G["Log pool wait time separately<br/>from query time"]

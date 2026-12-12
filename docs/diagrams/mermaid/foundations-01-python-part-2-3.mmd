@@ -1,0 +1,7 @@
+flowchart TD
+    A["Model emits quantity: true<br/>a JSON boolean, not a number"] --> B["isinstance(True, int) is True<br/>bool subclasses int"]
+    B --> C["True * 100 = 100<br/>a price computed from True"]
+    C --> D["Bug passes every<br/>happy-path test"]
+    A --> E["Strict check at the boundary:<br/>type(value) is int"]
+    E --> F["True is rejected<br/>ValueError raised"]
+    F --> G["price(True, 100) must fail<br/>price(3, 100) = 300"]

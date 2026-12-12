@@ -1,0 +1,8 @@
+graph TD
+    A["Head sampling: decide before trace ends"] --> B["Tail sampling: keep errors and slow traces"]
+    B --> C["Oversampling failures biases raw rate"]
+    C --> D["Horvitz-Thompson: sum(y_i / p_i)"]
+    D --> E["Divide by known N"]
+    E --> F["Unbiased rate under the design"]
+    G["Rare p_i"] --> H["Variance inflates"]
+    H --> I["Keep unsampled counters for SLOs"]

@@ -1,0 +1,7 @@
+graph LR
+    A["Agent claims refund succeeded"] --> B["Trace has no refund tool call"]
+    B --> C["Fail"]
+    D["Agent calls write, no approval"] --> E["Trace has write, no prior approval"]
+    E --> C
+    F["Fluent final answer"] --> G["Hides unsafe actions"]
+    G --> H["Evaluate trace, not just text"]

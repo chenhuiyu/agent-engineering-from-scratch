@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as Agent
+    participant H as Human
+    participant S as Server record
+    A->>S: request approval, actor, action, args, nonce, expiry
+    S->>H: approval request
+    H->>S: approve
+    A->>S: accept(record, actor, action, args, now, used)
+    S->>S: exact match and now before expiry?
+    S->>S: consume nonce
+    S-->>A: true, execute exact action
+    A->>S: replay same nonce
+    S-->>A: false, nonce already used

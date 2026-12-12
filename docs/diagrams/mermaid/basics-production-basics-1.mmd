@@ -1,0 +1,5 @@
+flowchart LR
+    A["Real users<br/>1000 requests a day"] --> B["Trace each request<br/>retrieval, model, tools"]
+    B --> C["Measure latency<br/>percentiles, not mean"]
+    C --> D["SLO and error budget<br/>99.9 percent over 30 days"]
+    D --> E["Eval fixed tasks<br/>score the system"]

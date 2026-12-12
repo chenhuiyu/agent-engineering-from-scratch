@@ -8,9 +8,52 @@
 
 Worker 可能暂停超过租约期限，在另一个 Worker 获得任务后恢复。单靠锁无法阻止过期 Worker 写入下游资源。每次新租约分配单调递增的 Fencing Token；受保护资源拒绝低于已接受 Token 的写入，且校验和写入必须原子执行。本实验使用调用方提供的单调时钟、单协调器和模拟资源，并未实现共识协议。Fencing 不能替代幂等。
 
+图：每次租约获得更高的令牌；接收端只接受不低于已见最高值的令牌。
+
+![租约、令牌、接收端：Fencing 如何阻止过期写](../../docs/diagrams/mermaid/41-fencing-tokens-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Coordinator: Lease.acquire(now, ttl)"] --> B["Monotonic token: 1, 2, 3..."]
+    B --> C["Worker holds lease + token"]
+    C --> D["Sink.write(token, value)"]
+    D --> E["token >= highest accepted?"]
+    E -->|yes| F["Accept, update highest"]
+    E -->|no| G["Reject stale write"]
+    H["Lock alone"] --> I["Cannot stop a paused worker"]
+    I --> G
+```
+</details>
+
 ## 2. 具体案例
 
 A 在 t=0 获取 Token 1，t=5 到期。B 在 t=5 获取 Token 2 并写入。A 恢复后用 Token 1 写入，资源拒绝。在 B 的 Token 尚未到达资源之前，仅靠 Fencing 无法推断 A 已过期。
+
+图：A 持令牌 1 并在过期后暂停；B 用令牌 2 写入，A 迟到的令牌 1 写操作被拒绝。
+
+![工程案例：工作者 A 暂停，工作者 B 接管](../../docs/diagrams/mermaid/41-fencing-tokens-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant A as Worker A
+    participant B as Worker B
+    participant L as Lease coordinator
+    participant S as Sink
+    A->>L: acquire(t=0, ttl=5)
+    L-->>A: token 1
+    Note over A: A pauses past t=5
+    B->>L: acquire(t=5, ttl=5)
+    L-->>B: token 2
+    B->>S: write(token 2, value)
+    S-->>B: accepted, highest=2
+    A->>S: write(token 1, value)
+    S-->>A: rejected, token 1 is stale
+```
+</details>
 
 ## 3. 动手实验
 
@@ -26,6 +69,23 @@ python scripts/check.py 41-fencing-tokens
 ## 4. 故障驱动进阶作业
 
 构造时钟跳变与 Worker 暂停的故障时间表；用事务计数器替换协调器，并实现原子下游更新。讨论不支持 Fencing Token 的外部 API 如何对账。
+
+图：在 B 的令牌到达接收端之前，接收端无法推断 A 已过期——Fencing 不是幂等性。
+
+![仅靠 Fencing 时接收端无法知道的事](../../docs/diagrams/mermaid/41-fencing-tokens-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["B holds token 2"] --> B["B has not written yet"]
+    B --> C["Sink has seen only token 1"]
+    C --> D["Sink cannot infer A expired"]
+    D --> E["Fencing alone cannot order unseen tokens"]
+    E --> F["Needs atomic token check with write"]
+    G["Fencing is not idempotency"] --> F
+```
+</details>
 
 ## 5. 验收标准
 

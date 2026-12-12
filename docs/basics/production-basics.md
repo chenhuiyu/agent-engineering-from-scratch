@@ -7,6 +7,19 @@ This page is the on-ramp to [Production foundations](../foundations/05-productio
 ## What does "production" mean?
 
 The system runs for real users, without you watching, at real volume. A demo works once, for one person, with you in the room. Production works a thousand times a day, for strangers, while models are slow, tools fail, and someone deploys a bug at 5 pm on a Friday. This chapter is about knowing whether it works and bounding the damage when it does not.
+![Production in one picture: trace, measure, set an SLO, eval](../diagrams/mermaid/basics-production-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Real users<br/>1000 requests a day"] --> B["Trace each request<br/>retrieval, model, tools"]
+    B --> C["Measure latency<br/>percentiles, not mean"]
+    C --> D["SLO and error budget<br/>99.9 percent over 30 days"]
+    D --> E["Eval fixed tasks<br/>score the system"]
+```
+</details>
+
 
 ## What is latency?
 
@@ -25,10 +38,38 @@ Sort all observed latencies from fastest to slowest, then read off a position.
 - p99: 99% were faster; only 1 in 100 was slower.
 
 Tiny example with 20 latencies in milliseconds — `120, 135, 140, 150, 160, 175, 180, 190, 200, 210, 220, 235, 250, 270, 290, 310, 340, 380, 450, 1200` — the mean is 280 ms, but p50 is 210 ms, p95 is 450 ms, and p99 is 1,200 ms. The mean says "about 280 ms"; the percentiles say "half your users wait 210 ms and one in a hundred waits 1.2 seconds". Report percentiles, not just the mean.
+![The mean hides the slow requests; percentiles show them](../diagrams/mermaid/basics-production-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong: report the mean"]
+        W["Mean 280 ms<br/>hides the slow 1 in 100"]
+    end
+    subgraph Right["Right: report percentiles"]
+        R["p50 210 ms, p95 450 ms<br/>p99 1200 ms"]
+    end
+```
+</details>
+
 
 ## What is Little's Law?
 
 A relationship between three numbers in a stable system: L = λ × W, where L is the average number of requests in the system, λ is the arrival rate, and W is the average time each spends there. Example: 10 requests arrive per second and each spends 2 seconds in the system, so on average 20 requests are in flight. It is how you size workers: 50 requests/second × 0.8 seconds = 40 in flight, so you need at least 40 workers — more, once you leave headroom for spikes.
+![Little's Law: arrival rate times time in system tells you how many workers you need](../diagrams/mermaid/basics-production-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Arrival rate<br/>50 requests per second"] --> B["Time in system<br/>0.8 seconds"]
+    B --> C["In flight<br/>50 x 0.8 = 40"]
+    C --> D["Need at least<br/>40 workers"]
+    D --> E["Add headroom<br/>for spikes"]
+```
+</details>
+
 
 ## What are SLI, SLO, and error budget?
 

@@ -1,0 +1,7 @@
+graph LR
+    A["Unbounded: spawn all n tasks"] --> B["Memory grows with n"]
+    A --> C["Remote quota blown"]
+    D["Bounded: semaphore limit 3"] --> E["At most 3 active calls"]
+    D --> F["Rest wait in queue"]
+    D --> G["Backpressure, not pile-up"]
+    H["Rule"] --> I["Bound active I/O, not just tasks"]

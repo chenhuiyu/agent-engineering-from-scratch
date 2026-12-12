@@ -12,7 +12,11 @@ A tool is a named capability with a description, input contract and observable o
 
 Figure: the model only proposes a call — the registry and dispatcher decide what actually runs, and the observation feeds back.
 
-```mermaid
+![Tool calling and typed contracts — diagram](../../docs/diagrams/mermaid/05-tool-calling.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Model"] --> B["Propose tool call"]
     B --> C["Registry lookup"]
@@ -22,10 +26,32 @@ graph LR
     F --> G["Observation"]
     G --> A
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Use a tiny inventory tool with one string argument sku. The executor rejects unknown names and malformed arguments before reading the catalog. Results are structured data with success or error. A real registry should validate every tool against its own schema, enforce identity and record latency.
+
+Figure: the model only proposes lookup_stock with a sku; the dispatcher looks the name up in the registry, validates arguments, executes, and returns the observation.
+
+![dispatch: the model proposes, the registry decides — diagram](../../docs/diagrams/mermaid/05-tool-calling-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant M as Model
+    participant D as Dispatcher
+    participant R as Registry
+    participant T as lookup_stock
+    M->>D: propose lookup_stock sku ABC
+    D->>R: lookup name
+    R-->>D: trusted function
+    D->>T: execute with validated args
+    T-->>D: stock count
+    D-->>M: observation
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -52,6 +78,25 @@ python scripts/check.py 05-tool-calling --exercise
 ## 5. Stretch assignment
 
 Add a read-only order tool and demonstrate that an unregistered mutation is impossible even if the model requests it.
+
+Figure: an unregistered mutation is impossible even if the model requests it; read-only tools execute, mutating tools need auth and approval.
+
+![Read-only vs mutating tools — diagram](../../docs/diagrams/mermaid/05-tool-calling-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Model requests a tool"] --> B["In registry?"]
+    B -->|"no"| C["unknown_tool error"]
+    B -->|"yes"| D["Read-only or mutating?"]
+    D -->|"read-only"| E["Execute: lookup_stock"]
+    D -->|"mutating"| F["Needs auth and approval"]
+    F -->|"not registered"| C
+    G["Stretch rule"] --> H["Unregistered mutation is impossible"]
+    H --> I["Even if the model asks for it"]
+```
+</details>
 
 ## 6. Check your understanding
 

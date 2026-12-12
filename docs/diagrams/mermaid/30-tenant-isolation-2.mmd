@@ -1,0 +1,9 @@
+graph TD
+    A["retrieve(actor, documents, k)"] --> B["For each document"]
+    B --> C["owner == actor?"]
+    C -->|no| D["public == True?"]
+    D -->|no| E["Exclude"]
+    C -->|yes| F["Candidate"]
+    D -->|yes| F
+    F --> G["Sort: score desc, then id"]
+    G --> H["Return top k"]

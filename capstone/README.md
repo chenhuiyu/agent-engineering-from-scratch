@@ -2,7 +2,11 @@
 
 Build a local support agent from components rather than a framework. The supplied baseline uses a deterministic simulator instead of an LLM, a read-only synthetic order store and explicit tenant authorization. This isolates runtime mechanics and gives you repeatable tests. It is not a production service or a model benchmark.
 
-```mermaid
+![Capstone: a customer support agent — diagram](../docs/diagrams/mermaid/capstone.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 sequenceDiagram
     participant U as User
     participant R as Runtime
@@ -17,6 +21,29 @@ sequenceDiagram
     M->>R: Final answer
     R->>U: Answer and trace
 ```
+</details>
+
+![Capstone architecture: runtime, tools, and extensions](../docs/diagrams/mermaid/capstone-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    U["User"] --> R["Runtime"]
+    R --> M["Decision function: deterministic simulator"]
+    M --> R
+    R --> T1["Order tool: tenant authorization"]
+    T1 --> S["Synthetic order store: read-only"]
+    R --> T2["Shipping policy tool: Project 1"]
+    R --> K["Knowledge retrieval and citations: Project 2"]
+    R --> W["Durable workflow and checkpoint: Project 3"]
+    R --> A["Localhost API, rate limits, trace IDs: Project 4"]
+    M --> MEM["Versioned memory: Project 5"]
+    M --> EV["Eval harness and model cascade: Project 6"]
+    R --> V["Voice and multimodal: Project 7"]
+    R --> F["FDE architecture defense: Project 8"]
+```
+</details>
 
 Run `python capstone/demo.py` and `python -m unittest discover -s capstone -v` from the root.
 
@@ -39,6 +66,22 @@ Expose a localhost-only API, validate request schemas, derive actor identity fro
 ## Optional real-model integration
 
 See `../examples/live_model.py`. It demonstrates only a text-model call, not an autonomous tool executor. To connect a model to the capstone, implement a typed decision adapter and retain the authorization checks and step budget. Run a separate real-model eval. Do not deploy the simulator or a naive adapter as a real service.
+
+![Capstone build order: Projects 1-8](../docs/diagrams/mermaid/capstone-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    P1["Project 1: customer support agent baseline<br/>6 automated tests pass"]
+    P2["Project 2: knowledge assistant<br/>recall at k plus citation eval"]
+    P3["Project 3: durable research workflow<br/>crash before and after checkpoint, resume"]
+    P4["Project 4: production-style agent<br/>SLOs, rollback, threat model"]
+    P5["Projects 5 to 7: memory, eval cascade, voice<br/>compare variants on held-out tasks"]
+    P8["Project 8: enterprise FDE architecture defense<br/>ADRs, risk register, rollback plan"]
+    P1 --> P2 --> P3 --> P4 --> P5 --> P8
+```
+</details>
 
 ## Expanded capstones (v0.2)
 

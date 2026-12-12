@@ -14,6 +14,14 @@ Plan 8–12 hours per week, approximately 192–288 hours. Beginners may need ad
 ## Tracks
 Beginner: all lessons plus official Python exercises. MLE: test out of probability/embedding basics and emphasize backend/runtime. FDE: APIs, troubleshooting, enterprise security, discovery and design communication. Research: add post-training, evaluation science and reproducible ablation.
 
+
+![The full path: L0 systems to L5 architecture.](diagrams/mermaid/readme-overview.svg)
+
+![The agent loop — the core runtime every level builds on.](diagrams/mermaid/06-agent-loop.svg)
+
+![Evaluation: how you know whether an agent actually works.](diagrams/mermaid/14-evaluation.svg)
+
+
 ## Optional four-week advanced engineering sprint (v0.3)
 
 Complete the 24-week core first, then use these focused reviews (8–12 hours/week). Revisit SQL early if you are new to transactions.

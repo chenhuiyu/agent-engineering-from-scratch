@@ -7,6 +7,19 @@
 ## “生产”是什么意思？
 
 系统为真实用户运行，没人盯着，按真实流量跑。演示是一次、一个人、你在场。生产是一天一千次、面对陌生人，同时模型变慢、工具失败、有人周五下午 5 点部署了一个 bug。本章讲的是如何知道它是否能用，以及出问题时如何把损害控制在边界内。
+![生产一张图讲清：trace、度量、定 SLO、做评估](../diagrams/mermaid/basics-production-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Real users<br/>1000 requests a day"] --> B["Trace each request<br/>retrieval, model, tools"]
+    B --> C["Measure latency<br/>percentiles, not mean"]
+    C --> D["SLO and error budget<br/>99.9 percent over 30 days"]
+    D --> E["Eval fixed tasks<br/>score the system"]
+```
+</details>
+
 
 ## 什么是时延？
 
@@ -25,10 +38,38 @@
 - p99：99% 的请求比它快；只有 1/100 更慢。
 
 小例子，20 个时延（毫秒）：`120, 135, 140, 150, 160, 175, 180, 190, 200, 210, 220, 235, 250, 270, 290, 310, 340, 380, 450, 1200`——均值 280 ms，但 p50 是 210 ms，p95 是 450 ms，p99 是 1,200 ms。均值说“大约 280 ms”；百分位说“一半用户等 210 ms，每 100 个用户里有 1 个等 1.2 秒”。要报百分位，不只报均值。
+![均值藏起了慢请求；百分位把它们露出来](../diagrams/mermaid/basics-production-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong: report the mean"]
+        W["Mean 280 ms<br/>hides the slow 1 in 100"]
+    end
+    subgraph Right["Right: report percentiles"]
+        R["p50 210 ms, p95 450 ms<br/>p99 1200 ms"]
+    end
+```
+</details>
+
 
 ## 什么是 Little 定律？
 
 稳定系统中三个数字的关系：L = λ × W，其中 L 是系统内平均请求数，λ 是到达率，W 是每个请求平均在系统内的时间。例子：每秒到达 10 个请求，每个在系统里待 2 秒，平均在途 20 个请求。这就是确定 worker 数量的方法：50 请求/秒 × 0.8 秒 = 在途 40 个，至少需要 40 个 worker——留出尖峰余量后还要更多。
+![Little 定律：到达率乘以在系统内的时间，告诉你需要多少 worker](../diagrams/mermaid/basics-production-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Arrival rate<br/>50 requests per second"] --> B["Time in system<br/>0.8 seconds"]
+    B --> C["In flight<br/>50 x 0.8 = 40"]
+    C --> D["Need at least<br/>40 workers"]
+    D --> E["Add headroom<br/>for spikes"]
+```
+</details>
+
 
 ## SLI、SLO、错误预算是什么？
 

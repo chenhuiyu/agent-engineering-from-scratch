@@ -1,0 +1,10 @@
+graph TD
+    A["summarize spans"] --> B["count, errors"]
+    B --> C["p95 nearest rank: ceil 0.95 n"]
+    C --> D["p50 typical, p95 tail"]
+    D --> E["Slow agent? Check:"]
+    E --> F["Many sequential tool calls"]
+    E --> G["Slow provider"]
+    E --> H["Retries"]
+    E --> I["Oversized context"]
+    J["Small samples"] --> K["Percentile estimates unstable"]

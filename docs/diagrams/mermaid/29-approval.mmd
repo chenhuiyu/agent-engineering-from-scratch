@@ -1,0 +1,8 @@
+graph TD
+    A["Sensitive action"] --> B["Approval request"]
+    B --> C["Human decides"]
+    C -->|"approve"| D["Execute exact action"]
+    C -->|"deny"| E["Blocked"]
+    B --> F["Expired?"]
+    F -->|"yes"| G["Void request"]
+    D --> H["Audit record"]

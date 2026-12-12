@@ -1,0 +1,7 @@
+graph LR
+    A["Random row split"] --> B["Near-duplicates cross train/test"]
+    B --> C["Inflated generalization score"]
+    D["Group split"] --> E["No leakage across boundary"]
+    F["Mislabeled groups"] --> G["Lab cannot detect semantic links"]
+    G --> H["Audit groups, freeze manifest with hash"]
+    E --> H

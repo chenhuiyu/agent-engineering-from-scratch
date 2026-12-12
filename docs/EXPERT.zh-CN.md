@@ -2,6 +2,14 @@
 
 [English](EXPERT.md) · [中文](EXPERT.zh-CN.md)
 
+
+![持久执行：能在崩溃后恢复的检查点。](diagrams/mermaid/27-checkpoint.svg)
+
+![Fencing token：拒绝分布式执行中的过期 worker。](diagrams/mermaid/41-fencing-tokens-1.svg)
+
+![安全：信任边界、最小权限与审批绑定。](diagrams/mermaid/16-security.svg)
+
+
 以下为研究与设计作业，并非已经实现的生产系统。每题需提交 RFC、实现/实验、基线、测试、结果、局限及复现命令。
 
 ## 1. 长任务 Harness

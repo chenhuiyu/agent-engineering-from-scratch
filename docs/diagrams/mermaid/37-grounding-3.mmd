@@ -1,0 +1,8 @@
+graph TD
+    A["Evidence exists"] --> B["Does it entail the claim?"]
+    B -->|no| C["Unsupported: abstain"]
+    B -->|yes| D["Answer with citation"]
+    E["Exact quote match"] --> F["Useful but insufficient"]
+    F --> G["Paraphrases and multi-hop claims need more"]
+    G --> C
+    H["Empty claims"] --> I["Fail"]

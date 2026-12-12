@@ -15,7 +15,11 @@ Working memory is the active context; session history records a conversation; du
 
 Figure: writes and reads take different paths — session history is fast and local, durable facts are scoped, sourced and deletable.
 
-```mermaid
+![Session and long-term memory — diagram](../../docs/diagrams/mermaid/10-memory.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["New fact"] --> B["Write path"]
     B --> C["Session store"]
@@ -26,10 +30,31 @@ graph TD
     D --> G["Scope by tenant"]
     G --> H["Return with source"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Store a fact per user and key in SQLite. Use a composite primary key and parameterized SQL. UPSERT replaces a fact for the same scope without affecting other users. Explicit deletion demonstrates user control. SQLite is suitable for the local lab; production requires authentication, encryption and retention policies.
+
+Figure: put upserts on the composite key (user, key), get returns None for absent facts, delete removes only that user's fact, and SQL is parameterized with the tenant in the query.
+
+![Memory lifecycle: put, get, delete — diagram](../../docs/diagrams/mermaid/10-memory-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant U as User code
+    participant M as Memory SQLite
+    U->>M: put user, key, value
+    M-->>U: UPSERT, composite key user plus key
+    U->>M: get user, key
+    M-->>U: value, or None if absent
+    U->>M: delete user, key
+    M-->>U: fact removed, other users untouched
+    Note over U,M: parameterized SQL, tenant in the query
+```
+</details>
 
 ## 3. Read and run the example
 

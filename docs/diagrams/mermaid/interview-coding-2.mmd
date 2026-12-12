@@ -1,0 +1,8 @@
+flowchart TD
+    S["Read the question: which invariant is tested?"] --> I["Name the concept and the lab"]
+    I --> M["State the mechanism in one sentence"]
+    M --> E["Edge cases: timeout, crash, stale data, adversarial input"]
+    E --> T["How to test it: fake model, labeled set, replay"]
+    T --> A["Answer: invariant, mechanism, trade-off, lab"]
+    E -->|stuck| R["Re-read the answer outline"]
+    R --> M

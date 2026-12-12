@@ -8,7 +8,11 @@
 
 图：计划是一个 DAG——任务只有在依赖完成后才能运行，有环的计划在执行前被拒绝。
 
-```mermaid
+![Workflow、规划与 DAG — 图表](../../docs/diagrams/mermaid/07-workflows-planning.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Validate plan"] --> B["Cycle?"]
     B -->|"yes"| C["Reject plan"]
@@ -18,10 +22,31 @@ graph TD
     F --> G["Decide refund"]
     G --> H["Notify customer"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 先查订单，才能检查政策；独立任务可并行。未知依赖和环必须在执行前拒绝。
+
+图：反复取字典序最小的就绪节点、输出它并去掉它的边；缺失依赖或仍有任务但就绪集为空，都是 ValueError。
+
+![Kahn 式拓扑排序 — 图表](../../docs/diagrams/mermaid/07-workflows-planning-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Plan graph: task to dependencies"] --> B["Validate: all deps exist?"]
+    B -->|"missing"| C["ValueError"]
+    B -->|"ok"| D["Ready set: deps complete"]
+    D --> E["Pick alphabetically first"]
+    E --> F["Emit task, remove its edges"]
+    F --> G["Any tasks left?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Deterministic order done"]
+    D -->|"ready set empty, tasks remain"| I["Cycle: ValueError"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -44,6 +69,23 @@ python scripts/check.py 07-workflows-planning --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：链式、路由、并行扇出、评估-修订、编排-工作者；任务结构可预测时优先用简单工作流。
+
+![五种工作流模式 — 图表](../../docs/diagrams/mermaid/07-workflows-planning-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Chaining"] --> B["A then B then C"]
+    C["Routing"] --> D["One branch by condition"]
+    E["Parallel fan-out"] --> F["Independent tasks together"]
+    G["Evaluator-reviser"] --> H["Draft, critique, revise"]
+    I["Orchestrator-worker"] --> J["Planner splits, workers run"]
+    K["Rule"] --> L["Prefer simple workflows when structure is predictable"]
+```
+</details>
 
 ## 6. 延伸学习
 

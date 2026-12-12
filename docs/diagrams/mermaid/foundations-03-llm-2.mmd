@@ -1,0 +1,8 @@
+flowchart TD
+    A["Logits 2.0, 1.0, 0.0<br/>Paris, London, Rome"] --> B["T = 0.7<br/>Paris 0.771, London 0.185, Rome 0.044<br/>entropy 0.651 nats"]
+    A --> C["T = 1.0<br/>Paris 0.665, London 0.245, Rome 0.090<br/>entropy 0.832 nats"]
+    A --> D["T = 1.5<br/>Paris 0.563, London 0.289, Rome 0.148<br/>entropy 0.965 nats"]
+    B --> E["T 0.7 to 1.5 triples the<br/>third-ranked token: 0.044 to 0.148"]
+    C --> F["Top-p = 0.9 at T = 1.0:<br/>Paris + London = 0.910<br/>Rome is never sampled"]
+    E --> G["Temperature controls spread,<br/>not truth"]
+    F --> G

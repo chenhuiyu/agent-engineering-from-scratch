@@ -1,0 +1,7 @@
+flowchart LR
+    A["Documents"] --> B["Chunks"]
+    B --> C["Embeddings"]
+    C --> D["Search"]
+    D --> E["Filter and rerank"]
+    E --> F["Pack evidence<br/>into the prompt"]
+    F --> G["Answer<br/>with citations"]

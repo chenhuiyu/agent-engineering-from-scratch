@@ -10,7 +10,11 @@ Harness 管理模型之外的状态、工具、检查点和执行环境。幂等
 
 图：每一步都幂等——相同 key 重放得到相同结果，检查点在确认进度前持久化。
 
-```mermaid
+![Harness、事务与幂等 — 图表](../../docs/diagrams/mermaid/13-harness.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Step with op id"] --> B["Checkpoint state"]
     B --> C["Execute once"]
@@ -19,10 +23,31 @@ graph LR
     F["Retry same op id"] --> G["Return stored result"]
     G --> E
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 积分增加 10 后客户端超时，使用相同 op_id 重试不会再次增加；改成增加 20 应冲突。
+
+图：远端操作成功了，但响应在崩溃中丢失；用同一个操作 ID 重试会返回已存的结果，而不是重复执行。
+
+![用同一个操作 ID 恢复崩溃 — 图表](../../docs/diagrams/mermaid/13-harness-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant C as Client
+    participant R as Remote system
+    participant L as Local checkpoint
+    C->>R: execute op id 7, delta 10
+    R-->>C: success, but response lost
+    Note over C: crash before persist
+    C->>R: retry same op id 7
+    R-->>C: stored result, no double apply
+    C->>L: persist, then acknowledge
+```
+</details>
 
 ## 3. 动手实验
 
@@ -45,6 +70,24 @@ python scripts/check.py 13-harness --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：新操作 id 在一个 SQLite 事务内执行；同一 id 同一 delta 返回已存积分，同一 id 不同 delta 抛 ValueError。
+
+![apply：幂等的积分更新 — 图表](../../docs/diagrams/mermaid/13-harness-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["apply db, op_id, delta"] --> B["op_id seen before?"]
+    B -->|"no"| C["Apply in one SQLite transaction"]
+    C --> D["Store op_id and delta, update balance"]
+    D --> E["Return current points"]
+    B -->|"yes"| F["Same delta?"]
+    F -->|"yes"| G["Return stored points, no double apply"]
+    F -->|"no"| H["ValueError: conflicting delta"]
+```
+</details>
 
 ## 6. 延伸学习
 

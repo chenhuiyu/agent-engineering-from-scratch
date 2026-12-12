@@ -1,0 +1,9 @@
+graph LR
+    A["Token chunks"] --> B["Buffer bytes"]
+    B --> C["Complete line?"]
+    C -->|"no"| B
+    C -->|"yes"| D["Decode event"]
+    D --> E["Partial render"]
+    E --> F["Done signal?"]
+    F -->|"no"| B
+    F -->|"yes"| G["Final output"]

@@ -17,7 +17,11 @@ Retrieval-augmented generation finds relevant external evidence and presents it 
 
 Figure: retrieval feeds generation — the query is embedded, candidates are reranked, and only packed evidence reaches the model.
 
-```mermaid
+![Embeddings, retrieval and RAG — diagram](../../docs/diagrams/mermaid/09-rag-retrieval.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Query"] --> B["Embed query"]
     B --> C["Retrieve top k"]
@@ -26,10 +30,30 @@ graph LR
     E --> F["Generate answer"]
     F --> G["Cite sources"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Implement exact cosine ranking over tiny fixed vectors, avoiding vector-database dependencies. A document ID remains attached to each score so the generation layer can cite it. This lab uses synthetic embeddings to isolate the algorithm. Later replace vectors with a real embedding provider and compare with BM25.
+
+Figure: embed the query, score each document by cosine similarity, reject zero vectors and dimension mismatches, rank by score with ties broken by id, and keep the doc id attached for citations.
+
+![search: cosine ranking step by step — diagram](../../docs/diagrams/mermaid/09-rag-retrieval-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["search query, documents, k"] --> B["Embed query"]
+    B --> C["For each doc id: cosine"]
+    C --> D["cosine = dot over norms"]
+    D --> E["Zero vector or dim mismatch?"]
+    E -->|"yes"| F["Reject"]
+    E -->|"no"| G["Rank by score desc, tie by id"]
+    G --> H["Return top k ids"]
+    H --> I["Doc id stays attached for citations"]
+```
+</details>
 
 ## 3. Read and run the example
 

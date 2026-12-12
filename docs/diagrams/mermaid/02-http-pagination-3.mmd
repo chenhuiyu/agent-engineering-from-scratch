@@ -1,0 +1,9 @@
+graph LR
+    A["Offset pagination"] --> B["Jump to any page"]
+    A --> C["Unstable under concurrent writes"]
+    A --> D["Duplicates or gaps possible"]
+    E["Cursor pagination"] --> F["Opaque server token"]
+    E --> G["Stable order"]
+    E --> H["Sequential only"]
+    I["Lesson rule"] --> J["Treat cursor as opaque"]
+    I --> K["Empty page is not the end"]

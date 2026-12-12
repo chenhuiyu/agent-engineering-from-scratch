@@ -1,0 +1,8 @@
+graph TD
+    A["Request"] --> B["Span model call"]
+    A --> C["Span tool call"]
+    B --> D["Trace"]
+    C --> D
+    D --> E["Collect durations"]
+    E --> F["p50 typical"]
+    E --> G["p95 tail"]

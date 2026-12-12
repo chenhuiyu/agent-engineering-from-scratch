@@ -1,0 +1,9 @@
+graph TD
+    A["New fact"] --> B["Write path"]
+    B --> C["Session store"]
+    B --> D["Long term store"]
+    E["Recall"] --> F["Read path"]
+    F --> C
+    F --> D
+    D --> G["Scope by tenant"]
+    G --> H["Return with source"]

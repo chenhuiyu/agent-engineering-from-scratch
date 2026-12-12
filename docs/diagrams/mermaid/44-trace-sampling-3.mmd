@@ -1,0 +1,8 @@
+graph TD
+    A["Variable sampling"] --> B["Realized estimate may fall outside 0-1"]
+    B --> C["Clipping changes bias"]
+    D["Self-normalized ratio"] --> E["Estimated denominator, not exactly unbiased"]
+    F["Correlated or adaptive sampling"] --> G["HT assumptions break"]
+    C --> H["Validate design, keep counters"]
+    E --> H
+    G --> H

@@ -1,0 +1,8 @@
+flowchart LR
+    A["Unit test"] --> B["Inject fake fetch<br/>returns status shipped"]
+    A --> C["Inject fake clock<br/>no real sleeping"]
+    A --> D["Inject seeded RNG<br/>random.Random(42)"]
+    B --> E["Function under test<br/>order_status(fetch, A100)"]
+    C --> E
+    D --> E
+    E --> F["Deterministic, milliseconds<br/>no live API, no model call"]

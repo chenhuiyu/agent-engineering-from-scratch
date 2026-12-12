@@ -1,0 +1,7 @@
+sequenceDiagram
+    participant Caller
+    participant F as double(n)
+    Caller->>F: call with 21
+    F->>F: compute n * 2
+    F->>Caller: return 42
+    Caller->>Caller: result = 42

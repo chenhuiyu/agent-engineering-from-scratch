@@ -1,0 +1,8 @@
+graph TD
+    A["Doc X: rank 2 by BM25, rank 2 by dense"] --> B["1/(60+2) + 1/(60+2) = 0.0323"]
+    C["Doc Y: rank 1 by BM25 only"] --> D["1/(60+1) = 0.0164"]
+    B --> E["X beats Y"]
+    D --> E
+    F["Rule"] --> G["Ranks start at 1, c = 60"]
+    G --> H["Deduplicate each list first"]
+    H --> I["Deterministic tie-break"]

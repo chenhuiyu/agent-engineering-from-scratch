@@ -1,0 +1,7 @@
+flowchart TD
+    A["Query vector 1, 0"] --> B["Doc 1, 1: cosine 0.707<br/>partly the same direction"]
+    A --> C["Doc 0, 1: cosine 0.0<br/>perpendicular, unrelated"]
+    B --> D["Cosine = cosine of the angle<br/>1 = same direction<br/>0 = unrelated<br/>-1 = opposite"]
+    C --> D
+    D --> E["Normalized vectors:<br/>cosine = dot product"]
+    E --> F["Zero vector:<br/>cosine is undefined"]

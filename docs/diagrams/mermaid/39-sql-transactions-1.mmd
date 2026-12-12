@@ -1,0 +1,9 @@
+graph TD
+    A["debit(db, op, amount)"] --> B["BEGIN IMMEDIATE"]
+    B --> C["Read balance"]
+    C --> D["Balance >= amount?"]
+    D -->|no| E["ROLLBACK, return False"]
+    D -->|yes| F["Conditional UPDATE, record op id"]
+    F --> G["COMMIT, return True"]
+    E --> H["No partial state"]
+    G --> H

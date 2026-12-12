@@ -13,7 +13,11 @@ Workflow 的路径主要由代码指定；Agent 根据观察动态选择动作�
 
 图：Agent 循环——每次迭代消耗预算，以明确的停止条件结束。
 
-```mermaid
+![Agent Loop 与终止条件 — 图表](../../docs/diagrams/mermaid/06-agent-loop.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Observe"] --> B["Decide"]
     B --> C["Final answer?"]
@@ -24,10 +28,33 @@ graph TD
     G --> H["New observation"]
     H --> B
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 订单查询 Agent 第一步提出 lookup，工具返回状态，第二步输出答案。异常动作、循环、预算耗尽都必须有可观测的失败结果。
+
+图：每个出口都是显式的：最终答案返回，动作畸形或预算耗尽抛 RuntimeError，重复动作触发卡死检测。
+
+![Agent Loop 的失败出口 — 图表](../../docs/diagrams/mermaid/06-agent-loop-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["run model, tool, max_steps 5"] --> B["Model returns final?"]
+    B -->|"yes"| C["Return answer, events"]
+    B -->|"no"| D["Malformed action?"]
+    D -->|"yes"| E["RuntimeError"]
+    D -->|"no"| F["Steps left?"]
+    F -->|"no"| E
+    F -->|"yes"| G["Call tool, record event"]
+    G --> H["Same action repeated?"]
+    H -->|"yes"| I["Stuck loop: repeated-action detector"]
+    H -->|"no"| B
+    J["Tool exception"] --> K["Propagates to caller"]
+```
+</details>
 
 ## 3. 动手实验
 

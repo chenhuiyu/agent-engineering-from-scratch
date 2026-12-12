@@ -1,0 +1,9 @@
+graph LR
+    A["Dual write"] --> B["DB commit ok"]
+    A --> C["Broker publish fails"]
+    B --> D["Diverged state"]
+    C --> D
+    E["Outbox"] --> F["Business change + outbox row"]
+    F --> G["One local transaction"]
+    G --> H["Relay retries pending"]
+    H --> I["At-least-once delivery"]

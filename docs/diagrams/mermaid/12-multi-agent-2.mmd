@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant R as Router
+    participant B as Billing agent
+    participant S as Shipping agent
+    R->>B: route billing intent
+    B-->>R: next shipping
+    R->>S: handoff with state
+    S-->>R: answer
+    Note over R,S: visited set detects cycles, max_hops 4 bounds work

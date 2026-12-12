@@ -10,7 +10,11 @@ HTTP 请求由方法、URL、headers 和 body 组成。401 代表缺少有效认
 
 图：按游标逐页拉取——空页不是终点，重复游标才停止。
 
-```mermaid
+![HTTP、REST API 与游标分页 — 图表](../../docs/diagrams/mermaid/02-http-pagination.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Fetch page"] --> B["Cursor present?"]
     B -->|"no"| C["Done"]
@@ -20,10 +24,30 @@ graph TD
     F --> G["Fetch next page"]
     G --> B
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 第一页有记录，第二页为空但 cursor 非空，第三页结束。不能遇到空页就停止；记录访问过的 cursor 并设置最大页数。
+
+图：401 需要认证，403 不要重试，429 遵守 Retry-After，5xx 在有界预算内重试。
+
+![HTTP 状态码：各自的含义 — 图表](../../docs/diagrams/mermaid/02-http-pagination-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["HTTP response"] --> B["Status code"]
+    B -->|"401"| C["Auth required: add credentials"]
+    B -->|"403"| D["Forbidden: do not retry"]
+    B -->|"429"| E["Rate limited: honor Retry-After"]
+    B -->|"5xx"| F["Server failure: bounded retry"]
+    B -->|"2xx"| G["Success: read body"]
+    E --> H["Backoff with a bounded budget"]
+    F --> H
+```
+</details>
 
 ## 3. 动手实验
 
@@ -46,6 +70,25 @@ python scripts/check.py 02-http-pagination --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：偏移分页能跳到任意页，但在并发写入下不稳定；游标分页稳定且不透明，但只能顺序走。
+
+![偏移分页 vs 游标分页 — 图表](../../docs/diagrams/mermaid/02-http-pagination-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Offset pagination"] --> B["Jump to any page"]
+    A --> C["Unstable under concurrent writes"]
+    A --> D["Duplicates or gaps possible"]
+    E["Cursor pagination"] --> F["Opaque server token"]
+    E --> G["Stable order"]
+    E --> H["Sequential only"]
+    I["Lesson rule"] --> J["Treat cursor as opaque"]
+    I --> K["Empty page is not the end"]
+```
+</details>
 
 ## 6. 延伸学习
 

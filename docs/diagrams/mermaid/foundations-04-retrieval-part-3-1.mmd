@@ -1,0 +1,9 @@
+flowchart TD
+    A["Relevant set: d2, d5, d7, d9<br/>Retrieved top 5: d1, d2, d5, d3, d7"] --> B["Recall@5 = 3/4 = 0.75<br/>d9 was missed entirely"]
+    A --> C["Precision@5 = 3/5 = 0.60<br/>40% of what we showed<br/>was irrelevant"]
+    A --> D["MRR = 1/2 = 0.50<br/>first good hit was second"]
+    A --> E["nDCG@5 = 1.518 / 2.562 = 0.593<br/>ranking is mediocre overall"]
+    B --> F["No single metric tells the story<br/>and none measures whether<br/>the final answer was right"]
+    C --> F
+    D --> F
+    E --> F

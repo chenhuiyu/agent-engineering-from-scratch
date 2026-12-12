@@ -1,0 +1,10 @@
+graph TD
+    A["JSON-RPC 2.0 request"] --> B["jsonrpc: 2.0"]
+    A --> C["id: request id"]
+    A --> D["method: tools/list"]
+    A --> E["params: optional"]
+    F["Response"] --> G["id must match request id"]
+    F --> H["result OR error, never both"]
+    G --> I["Wrong id or version?"]
+    I -->|"yes"| J["ValueError"]
+    H --> K["Missing result? ValueError"]

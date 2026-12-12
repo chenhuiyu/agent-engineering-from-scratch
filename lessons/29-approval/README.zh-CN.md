@@ -10,7 +10,11 @@
 
 图：敏感动作等待绑定的审批——批准只执行那个确切动作，拒绝即停止，过期即作废。
 
-```mermaid
+![审批绑定与防重放 — 图表](../../docs/diagrams/mermaid/29-approval.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Sensitive action"] --> B["Approval request"]
     B --> C["Human decides"]
@@ -20,10 +24,34 @@ graph TD
     F -->|"yes"| G["Void request"]
     D --> H["Audit record"]
 ```
+</details>
 
 ## 2. 工程案例
 
 批准订单 A 改为地址 X 不得授权订单 B、地址 Y、过期请求或二次使用。
+
+图：accept() 仅在精确匹配且未过期时消耗 nonce；重放同一 nonce 返回 false。
+
+![审批生命周期：批准一次，重放被拒](../../docs/diagrams/mermaid/29-approval-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant A as Agent
+    participant H as Human
+    participant S as Server record
+    A->>S: request approval, actor, action, args, nonce, expiry
+    S->>H: approval request
+    H->>S: approve
+    A->>S: accept(record, actor, action, args, now, used)
+    S->>S: exact match and now before expiry?
+    S->>S: consume nonce
+    S-->>A: true, execute exact action
+    A->>S: replay same nonce
+    S-->>A: false, nonce already used
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -38,6 +66,30 @@ python scripts/check.py 29-approval --exercise
 ## 4. 进阶研究作业
 
 使用事务数据库唯一 nonce、可信身份和真实审批事件；加入 TOCTOU 和拒绝测试。
+
+图：订单错、地址错、过期、nonce 已用或参数被改都会拒绝——只有精确匹配才执行。
+
+![审批可能失败的每一种情况](../../docs/diagrams/mermaid/29-approval-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Approval check"] --> B["Wrong order or address?"]
+    A --> C["Expired?"]
+    A --> D["Nonce already used?"]
+    A --> E["Args differ from record?"]
+    B -->|yes| F["Deny"]
+    C -->|yes| F
+    D -->|yes| F
+    E -->|yes| F
+    B -->|no| G["Exact match, in time, unused"]
+    C -->|no| G
+    D -->|no| G
+    E -->|no| G
+    G --> H["Execute exactly once"]
+```
+</details>
 
 ## 5. 验收与阅读
 

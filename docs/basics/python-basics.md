@@ -13,6 +13,20 @@ python3 hello.py
 ```
 
 If the computer prints what you expected, the instructions were right. If it prints an error, read the last line of the error first — that is usually the actual complaint.
+![The building blocks of a program: variables, functions, lists and dicts, JSON, errors and tests](../diagrams/mermaid/basics-python-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Program<br/>hello.py"] --> B["Variables<br/>name, count"]
+    B --> C["Functions<br/>double(n)"]
+    C --> D["Lists and dicts<br/>messages, order"]
+    D --> E["JSON<br/>text in, dict out"]
+    E --> F["Errors and tests<br/>catch, assert"]
+```
+</details>
+
 
 ## What a variable is
 
@@ -26,6 +40,22 @@ print(name, count)  # prints: Yvette 4
 ```
 
 Two things beginners trip on. First, `=` means "bind this name to that value", not "these two things are equal" — equality is `==`. Second, a name can only refer to one value at a time; assigning again replaces the old binding.
+![`=` binds a name to a value; `==` asks whether two things are equal](../diagrams/mermaid/basics-python-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong reading"]
+        W["count = count + 1<br/>means 3 equals 4?"]
+    end
+    subgraph Right["Right reading"]
+        R["count = count + 1<br/>rebind count to 4"]
+    end
+    Wrong -.-> Right
+```
+</details>
+
 
 ## What a function call is
 
@@ -40,6 +70,21 @@ print(result)        # prints: 42
 ```
 
 `def` defines the function; the name in parentheses (`n`) is a placeholder for whatever argument arrives; `return` hands a value back to the caller. A function that returns nothing returns the special value `None`. In this course, a "tool" an agent calls is just a function like this one, reached over HTTP instead of directly.
+![A function call: the caller hands over 21, double returns 42](../diagrams/mermaid/basics-python-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant Caller
+    participant F as double(n)
+    Caller->>F: call with 21
+    F->>F: compute n * 2
+    F->>Caller: return 42
+    Caller->>Caller: result = 42
+```
+</details>
+
 
 ## What a list and a dict are
 

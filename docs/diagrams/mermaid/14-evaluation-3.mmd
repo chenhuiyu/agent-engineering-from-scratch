@@ -1,0 +1,10 @@
+graph LR
+    A["One eval run"] --> B["Task success"]
+    A --> C["Tool correctness"]
+    A --> D["Safety"]
+    A --> E["Latency"]
+    A --> F["Cost"]
+    G["LLM judge"] --> H["Useful but biased"]
+    H --> I["Calibrate against humans"]
+    J["Report"] --> K["Denominator and failure categories"]
+    K --> L["Never a single aggregate alone"]

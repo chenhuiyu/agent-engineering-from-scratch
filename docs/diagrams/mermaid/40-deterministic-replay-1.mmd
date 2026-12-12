@@ -1,0 +1,7 @@
+graph TD
+    A["Event history, ordered"] --> B["replay(events)"]
+    B --> C["s(t+1) = reduce(s(t), e(t))"]
+    C --> D["Deterministic state"]
+    E["Model call, time, random, API"] --> F["Recorded, not re-executed"]
+    F --> B
+    D --> G["Same events, same state, zero new tool calls"]

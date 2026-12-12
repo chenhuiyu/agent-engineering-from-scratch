@@ -1,0 +1,14 @@
+graph TD
+    A["Approval check"] --> B["Wrong order or address?"]
+    A --> C["Expired?"]
+    A --> D["Nonce already used?"]
+    A --> E["Args differ from record?"]
+    B -->|yes| F["Deny"]
+    C -->|yes| F
+    D -->|yes| F
+    E -->|yes| F
+    B -->|no| G["Exact match, in time, unused"]
+    C -->|no| G
+    D -->|no| G
+    E -->|no| G
+    G --> H["Execute exactly once"]

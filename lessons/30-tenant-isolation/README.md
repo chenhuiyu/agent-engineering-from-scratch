@@ -10,7 +10,11 @@ Tenant isolation is a data-plane invariant. Enforce authorization before retriev
 
 Figure: every request carries its tenant scope, and tools and data are filtered by that scope before anything runs.
 
-```mermaid
+![Tenant isolation and retrieval ACLs — diagram](../../docs/diagrams/mermaid/30-tenant-isolation.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Request"] --> B["Resolve tenant"]
     B --> C["Scope tools"]
@@ -19,10 +23,30 @@ graph LR
     D --> E
     E --> F["Tenant scoped result"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 A private document belonging to tenant B matches tenant A query more closely. It must not appear among candidates.
+
+Figure: only the actor's own documents or explicitly public ones are candidates, sorted by score then ID.
+
+![How retrieve() scopes, sorts and returns top-k](../../docs/diagrams/mermaid/30-tenant-isolation-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["retrieve(actor, documents, k)"] --> B["For each document"]
+    B --> C["owner == actor?"]
+    C -->|no| D["public == True?"]
+    D -->|no| E["Exclude"]
+    C -->|yes| F["Candidate"]
+    D -->|yes| F
+    F --> G["Sort: score desc, then id"]
+    G --> H["Return top k"]
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -37,6 +61,23 @@ python scripts/check.py 30-tenant-isolation --exercise
 ## 4. Advanced assignment
 
 Design a multi-tenant cache and test identity confusion, deleted documents, revocation and audit visibility.
+
+Figure: post-filtering top-k underfills results and leaks through caches or scores.
+
+![Filter before ranking, not after](../../docs/diagrams/mermaid/30-tenant-isolation-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Filter AFTER ranking"] --> B["Top-k filled with tenant B docs"]
+    B --> C["Post-filter removes them"]
+    C --> D["Underfilled results"]
+    D --> E["Leakage via cache or scores"]
+    F["Filter BEFORE ranking"] --> G["Scope query by tenant"]
+    G --> H["Full top-k, no leakage"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

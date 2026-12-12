@@ -11,7 +11,11 @@
 
 图：网关在熔断器后接工作节点——反复失败会打开熔断器，流量走降级路径。
 
-```mermaid
+![生产可靠性与 Circuit Breaker — 图表](../../docs/diagrams/mermaid/17-production.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Request"] --> B["Gateway"]
     B --> C["Worker"]
@@ -22,10 +26,33 @@ graph LR
     E --> H["Probe after cooldown"]
     H --> D
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 依赖连续失败两次后打开熔断器，冷却期间不调用；用假单调时钟推进时间，成功探测后恢复。
+
+图：关闭态放行调用，2 次失败后打开熔断器，直接抛 RuntimeError 且不调用 fn；10 秒冷却后放行一次探针，成功则关闭并清零计数。
+
+![熔断器状态机 — 图表](../../docs/diagrams/mermaid/17-production-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Closed: calls pass through"] --> B["Failure?"]
+    B -->|"yes"| C["Count failures"]
+    C --> D["Threshold 2 reached?"]
+    D -->|"no"| A
+    D -->|"yes"| E["Open: raise RuntimeError, fn NOT called"]
+    E --> F["Cooldown 10s elapsed?"]
+    F -->|"no"| E
+    F -->|"yes"| G["Half-open: one probe call"]
+    G -->|"success"| H["Closed, counter reset"]
+    G -->|"failure"| E
+    I["Liveness vs readiness"] --> J["Alive is not ready to serve"]
+```
+</details>
 
 ## 3. 动手实验
 

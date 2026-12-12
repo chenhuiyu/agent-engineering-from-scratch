@@ -1,0 +1,10 @@
+graph LR
+    A["Untrusted caller JSON"] --> B["Trust boundary"]
+    B --> C["Validate first"]
+    C --> D["role must be user"]
+    C --> E["content nonempty string"]
+    D --> F["Trusted dict"]
+    E --> F
+    G["Type hints"] --> H["Documentation only"]
+    H --> I["No runtime check"]
+    I --> J["Never rely on hints to validate"]

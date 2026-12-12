@@ -1,0 +1,9 @@
+graph TD
+    A["Token bucket"] --> B["Bursts allowed up to C"]
+    A --> C["Refills at rate r"]
+    D["Fixed constant-rate gate"] --> E["No bursts"]
+    D --> F["Steady rate only"]
+    B --> G["Choose bucket for bursty agents"]
+    E --> G
+    C --> H["Distributed: coordinate or partition quota"]
+    F --> H

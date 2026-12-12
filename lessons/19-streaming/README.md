@@ -10,7 +10,11 @@ Transport chunks are not logical events; UTF-8 characters and JSON may straddle 
 
 Figure: transport chunks are not events — buffer partial lines, decode only complete ones, and wait for the explicit done signal.
 
-```mermaid
+![Streaming responses and event assembly — diagram](../../docs/diagrams/mermaid/19-streaming.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Token chunks"] --> B["Buffer bytes"]
     B --> C["Complete line?"]
@@ -21,10 +25,32 @@ graph LR
     F -->|"no"| B
     F -->|"yes"| G["Final output"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 A UTF-8 character is split after its first byte, and the completion frame arrives with a preceding delta. Decode only complete lines.
+
+Figure: the first byte arrives alone and waits in the buffer; only a complete line is decoded into a delta event, and the done frame ends the stream.
+
+![A UTF-8 character split across chunks — diagram](../../docs/diagrams/mermaid/19-streaming-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant T as Transport
+    participant B as Byte buffer
+    participant D as Decoder
+    T->>B: chunk 1: first byte of UTF-8 char
+    B->>B: hold, line incomplete
+    T->>B: chunk 2: rest of char plus newline
+    B->>D: complete line only
+    D-->>B: event delta
+    T->>B: done true frame
+    B->>D: final output
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -39,6 +65,29 @@ python scripts/check.py 19-streaming --exercise
 ## 4. Advanced assignment
 
 Add a tool-call argument accumulator keyed by call ID and compare SSE framing from the official spec.
+
+Figure: lines over max_line=4096 are rejected, events after done are rejected, and a stream that ends without done is rejected; partial tool arguments are never executed.
+
+![Streaming failure modes — diagram](../../docs/diagrams/mermaid/19-streaming-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["assemble chunks, max_line 4096"] --> B["Buffer bytes, split on newline"]
+    B --> C["Line over max_line?"]
+    C -->|"yes"| D["Reject"]
+    C -->|"no"| E["Parse NDJSON event"]
+    E --> F["done true seen?"]
+    F -->|"yes"| G["Events after done?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Return assembled text"]
+    F -->|"no"| I["More chunks?"]
+    I -->|"no"| J["Reject: missing done"]
+    I -->|"yes"| B
+    K["Rule"] --> L["Never execute partial tool arguments"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

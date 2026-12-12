@@ -15,7 +15,11 @@ A production agent is a service with an API, authentication, request limits, wor
 
 Figure: the gateway fronts workers behind a circuit breaker — repeated failures open the breaker and traffic falls back.
 
-```mermaid
+![Production serving and reliability — diagram](../../docs/diagrams/mermaid/17-production.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Request"] --> B["Gateway"]
     B --> C["Worker"]
@@ -26,10 +30,33 @@ graph LR
     E --> H["Probe after cooldown"]
     H --> D
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 A dependency fails repeatedly. After the threshold, return a controlled failure without calling it. An injected monotonic clock makes cooldown tests deterministic. When the cooldown elapses, allow the next call to probe. A successful call resets the counter. For concurrent use, synchronize state and limit half-open probes.
+
+Figure: closed passes calls until 2 failures open the breaker, which raises RuntimeError without calling fn; after a 10s cooldown one probe runs, success closes it and resets the counter.
+
+![Circuit breaker state machine — diagram](../../docs/diagrams/mermaid/17-production-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Closed: calls pass through"] --> B["Failure?"]
+    B -->|"yes"| C["Count failures"]
+    C --> D["Threshold 2 reached?"]
+    D -->|"no"| A
+    D -->|"yes"| E["Open: raise RuntimeError, fn NOT called"]
+    E --> F["Cooldown 10s elapsed?"]
+    F -->|"no"| E
+    F -->|"yes"| G["Half-open: one probe call"]
+    G -->|"success"| H["Closed, counter reset"]
+    G -->|"failure"| E
+    I["Liveness vs readiness"] --> J["Alive is not ready to serve"]
+```
+</details>
 
 ## 3. Read and run the example
 

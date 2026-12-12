@@ -10,7 +10,11 @@
 
 图：传输分块不是事件——缓存不完整的行，只解码完整的行，并等待明确的结束信号。
 
-```mermaid
+![流式响应与事件组装 — 图表](../../docs/diagrams/mermaid/19-streaming.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Token chunks"] --> B["Buffer bytes"]
     B --> C["Complete line?"]
@@ -21,10 +25,32 @@ graph LR
     F -->|"no"| B
     F -->|"yes"| G["Final output"]
 ```
+</details>
 
 ## 2. 工程案例
 
 汉字被拆在两个 bytes 分块，完成事件和最后一个 delta 在同一包，必须等完整行才解码。
+
+图：第一个字节先到，留在缓冲区等待；只有完整的行才解码成 delta 事件，done 帧结束流。
+
+![一个 UTF-8 字符被切在两个 chunk 里 — 图表](../../docs/diagrams/mermaid/19-streaming-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant T as Transport
+    participant B as Byte buffer
+    participant D as Decoder
+    T->>B: chunk 1: first byte of UTF-8 char
+    B->>B: hold, line incomplete
+    T->>B: chunk 2: rest of char plus newline
+    B->>D: complete line only
+    D-->>B: event delta
+    T->>B: done true frame
+    B->>D: final output
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -39,6 +65,29 @@ python scripts/check.py 19-streaming --exercise
 ## 4. 进阶研究作业
 
 按 call ID 组装工具参数，对照 SSE 规范并处理取消。
+
+图：超过 max_line=4096 的行拒绝，done 之后的事件拒绝，没有 done 就结束的流拒绝；不完整的工具参数绝不执行。
+
+![流式传输的失败模式 — 图表](../../docs/diagrams/mermaid/19-streaming-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["assemble chunks, max_line 4096"] --> B["Buffer bytes, split on newline"]
+    B --> C["Line over max_line?"]
+    C -->|"yes"| D["Reject"]
+    C -->|"no"| E["Parse NDJSON event"]
+    E --> F["done true seen?"]
+    F -->|"yes"| G["Events after done?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Return assembled text"]
+    F -->|"no"| I["More chunks?"]
+    I -->|"no"| J["Reject: missing done"]
+    I -->|"yes"| B
+    K["Rule"] --> L["Never execute partial tool arguments"]
+```
+</details>
 
 ## 5. 验收与阅读
 

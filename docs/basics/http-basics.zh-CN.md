@@ -7,6 +7,17 @@
 ## 互联网是什么，一段话讲清
 
 程序之间通过网络互相发送消息来交流。你的程序（客户端）向另一个程序（服务端）发送请求消息，服务端发回响应消息。HTTP 就是这些消息约定的格式——就像一封信有地址、问候和正文一样，一条 HTTP 消息有目标、请求头和请求体。Agent 做的几乎所有事——问模型一个问题、取一个订单、存一条记忆——都是一次或多次这样的请求/响应交换。
+![一次 HTTP 交换：客户端发请求，服务端发响应](../diagrams/mermaid/basics-http-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    Client["Client<br/>your program"] -- "1. request<br/>GET /orders/A100" --> Server["Server<br/>api.example.com"]
+    Server -- "2. response<br/>200 OK + JSON" --> Client
+```
+</details>
+
 
 ## URL 是什么
 
@@ -53,6 +64,17 @@ Content-Type: application/json
 ```
 
 第一行携带**状态码**（见下文）。响应头描述答案——这里是“响应体是 JSON”。响应体是真正的数据。请求头与响应体之间的空行是格式的一部分，不是装饰。
+![请求与响应逐步拆解：以 A100 订单为例](../diagrams/mermaid/basics-http-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Request<br/>GET /orders/A100<br/>Accept: application/json"] --> B["Server<br/>finds order A100"]
+    B --> C["Response<br/>200 OK<br/>body: order A100, shipped"]
+```
+</details>
+
 
 ## 状态码是什么意思
 
@@ -66,6 +88,21 @@ Content-Type: application/json
 | 5xx | 服务端错误——服务端失败了 | 500 Internal Server Error、503 Service Unavailable |
 
 课程依赖两个区分：**401** 是“我不知道你是谁”（缺失或错误的凭证）；**403** 是“我知道你是谁，答案是不行”。**429** 是“你问得太快了——慢一点”，这正是基础讲义讲重试延迟的原因。
+![401 与 403：身份未知 vs 身份已知但被拒绝](../diagrams/mermaid/basics-http-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph A401["401 Unauthorized"]
+        X["Server does not know<br/>who you are"]
+    end
+    subgraph A403["403 Forbidden"]
+        Y["Server knows who you are<br/>and the answer is no"]
+    end
+```
+</details>
+
 
 ## API 是什么
 

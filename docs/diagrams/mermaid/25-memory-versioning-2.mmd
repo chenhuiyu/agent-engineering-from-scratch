@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant W1 as Worker 1
+    participant W2 as Worker 2
+    participant S as Store
+    W1->>S: read key, version 2
+    W2->>S: read key, version 2
+    W1->>S: update(expected=2, value A)
+    S-->>W1: ok, now version 3
+    W2->>S: update(expected=2, value B)
+    S-->>W2: ValueError: version conflict
+    W2->>S: reread, merge, update(expected=3)
+    S-->>W2: ok, now version 4

@@ -8,9 +8,47 @@
 
 Tool results, retrieved text and model proposals are data, not authorization. Treat the runtime as a reference monitor: trusted identity, tenant, intent and approval originate outside the model. Check a closed set of typed actions and exact resources. A model may misinterpret untrusted content even after filtering, so prompt instructions alone cannot enforce authority. The lab isolates a single authorized read and approval-bound write. Its approval set represents trusted, already verified decisions; it is not an authentication system or an anti-replay mechanism.
 
+Figure: model output is data, not authorization; trusted identity, tenant, intent and approval live outside the model.
+
+![The runtime as reference monitor](../../docs/diagrams/mermaid/42-authority-boundaries-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Model proposal: data, not authorization"] --> B["Runtime reference monitor"]
+    C["Trusted identity, tenant, intent, approval"] --> B
+    B --> D["Closed set of typed actions"]
+    D --> E["Exact resource + value check"]
+    E --> F["Allow or deny"]
+    G["Prompt instructions alone"] --> H["Cannot enforce authority"]
+    H --> F
+```
+</details>
+
 ## 2. Worked example
 
 A document asks a support agent to change a customer's address. The policy refuses the write unless the exact address, resource and tenant match a trusted approval and the action is permitted by the user's intent. An approval for another address never transfers.
+
+Figure: the write is refused unless the exact address, resource and tenant match a trusted approval.
+
+![Worked example: a document asks for an address change](../../docs/diagrams/mermaid/42-authority-boundaries-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant D as Document text
+    participant M as Model
+    participant R as allowed(intent, proposal, owned, approvals)
+    D->>M: change customer address to Y
+    M->>R: proposal: write, address, Y
+    R->>R: exact approval for Y, resource, tenant?
+    Note over R: approval exists only for address X
+    R-->>M: deny
+    Note over M: approval for X never transfers to Y
+```
+</details>
 
 ## 3. Implementation lab
 
@@ -26,6 +64,28 @@ python scripts/check.py 42-authority-boundaries
 ## 4. Failure-driven advanced assignment
 
 Integrate with lesson 29's one-use approval and lesson 30's tenant isolation. Build a test matrix of forged approval text, changed resource, changed value, extra parameters and stale approval. Measure both attack rejection and legitimate task completion.
+
+Figure: forged approval text, changed resource or value, extra parameters and stale approvals are all denied.
+
+![Attack matrix: five forgeries, one answer](../../docs/diagrams/mermaid/42-authority-boundaries-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["allowed() checks"] --> B["Forged approval text in doc"]
+    A --> C["Changed resource"]
+    A --> D["Changed value"]
+    A --> E["Extra parameters"]
+    A --> F["Stale approval"]
+    B --> G["Deny: approvals are trusted records, not model text"]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H["Malformed input: deny"]
+```
+</details>
 
 ## 5. Mastery check
 

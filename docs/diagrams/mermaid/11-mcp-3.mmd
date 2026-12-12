@@ -1,0 +1,8 @@
+graph LR
+    A["initialize"] --> B["Capability negotiation"]
+    B --> C["tools/list"]
+    C --> D["tools/call"]
+    D --> E["Result matched by id"]
+    F["Discovered tool"] --> G["Not automatically trusted"]
+    G --> H["Not automatically authorized"]
+    I["Server descriptions and outputs"] --> J["Untrusted data"]

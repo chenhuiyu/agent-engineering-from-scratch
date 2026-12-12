@@ -14,7 +14,11 @@ A harness is the runtime around the model: tool execution, permissions, budgets,
 
 Figure: every step is idempotent — the same key replays the same result, and checkpoints persist before progress is acknowledged.
 
-```mermaid
+![Harnesses, checkpoints and idempotency — diagram](../../docs/diagrams/mermaid/13-harness.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Step with op id"] --> B["Checkpoint state"]
     B --> C["Execute once"]
@@ -23,10 +27,31 @@ graph LR
     F["Retry same op id"] --> G["Return stored result"]
     G --> E
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Simulate a local operation that increments a balance of points once per operation ID. Store the operation ID and update in the same SQLite transaction. A duplicate with different parameters must be rejected, not silently accepted. This demonstrates atomicity for one database, not distributed exactly-once execution.
+
+Figure: the remote operation succeeds but its response is lost in a crash; retrying with the same op id returns the stored result instead of applying twice.
+
+![Crash recovery with the same operation id — diagram](../../docs/diagrams/mermaid/13-harness-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant C as Client
+    participant R as Remote system
+    participant L as Local checkpoint
+    C->>R: execute op id 7, delta 10
+    R-->>C: success, but response lost
+    Note over C: crash before persist
+    C->>R: retry same op id 7
+    R-->>C: stored result, no double apply
+    C->>L: persist, then acknowledge
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -53,6 +78,24 @@ python scripts/check.py 13-harness --exercise
 ## 5. Stretch assignment
 
 Inject a crash after a remote operation succeeds but before its response is stored. Explain recovery using the remote idempotency key and read-after-write reconciliation.
+
+Figure: a new op id applies inside one SQLite transaction; the same id with the same delta returns the stored points, and the same id with a different delta raises ValueError.
+
+![apply: idempotent points update — diagram](../../docs/diagrams/mermaid/13-harness-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["apply db, op_id, delta"] --> B["op_id seen before?"]
+    B -->|"no"| C["Apply in one SQLite transaction"]
+    C --> D["Store op_id and delta, update balance"]
+    D --> E["Return current points"]
+    B -->|"yes"| F["Same delta?"]
+    F -->|"yes"| G["Return stored points, no double apply"]
+    F -->|"no"| H["ValueError: conflicting delta"]
+```
+</details>
 
 ## 6. Check your understanding
 

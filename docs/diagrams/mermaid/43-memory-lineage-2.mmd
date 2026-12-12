@@ -1,0 +1,8 @@
+graph LR
+    A["message1"] --> B["fact1"]
+    A --> C["summary1"]
+    B --> D["vector1"]
+    C --> E["cached_context"]
+    D --> E
+    F["Delete message1"] --> G["Affects: message1, fact1, summary1, vector1, cached_context"]
+    H["message2"] --> I["Unrelated: survives"]

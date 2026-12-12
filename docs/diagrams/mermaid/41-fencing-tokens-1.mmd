@@ -1,0 +1,9 @@
+graph TD
+    A["Coordinator: Lease.acquire(now, ttl)"] --> B["Monotonic token: 1, 2, 3..."]
+    B --> C["Worker holds lease + token"]
+    C --> D["Sink.write(token, value)"]
+    D --> E["token >= highest accepted?"]
+    E -->|yes| F["Accept, update highest"]
+    E -->|no| G["Reject stale write"]
+    H["Lock alone"] --> I["Cannot stop a paused worker"]
+    I --> G

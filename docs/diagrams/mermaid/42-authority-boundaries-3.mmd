@@ -1,0 +1,12 @@
+graph TD
+    A["allowed() checks"] --> B["Forged approval text in doc"]
+    A --> C["Changed resource"]
+    A --> D["Changed value"]
+    A --> E["Extra parameters"]
+    A --> F["Stale approval"]
+    B --> G["Deny: approvals are trusted records, not model text"]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H["Malformed input: deny"]

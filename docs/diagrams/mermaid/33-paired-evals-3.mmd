@@ -1,0 +1,7 @@
+graph TD
+    A["Unpaired comparison"] --> B["Between-task variation swamps Delta"]
+    C["Correlated tasks"] --> D["Need cluster resampling"]
+    E["Repeated tuning on same set"] --> F["Naive certainty is invalid"]
+    B --> G["Compare on identical task IDs"]
+    D --> G
+    F --> G

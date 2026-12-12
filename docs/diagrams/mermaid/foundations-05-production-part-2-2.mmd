@@ -1,0 +1,7 @@
+flowchart TD
+    A["Prompt change: success 80% to 90%<br/>is it real?"] --> B["n = 100 tasks: 95% CI is +/-7.0 pp<br/>intervals overlap: could be noise"]
+    A --> C["n = 400 tasks: CI is +/-3.5 pp<br/>the two rates separate"]
+    B --> D["Two-proportion test, 95% confidence<br/>80% power: n = 196 per variant<br/>about 400 tasks total"]
+    D --> E["Below about 100 tasks, only huge<br/>differences (over 15 pp) are believable"]
+    E --> F["Paired evals: same tasks, both variants<br/>removes task-difficulty variance<br/>needs fewer tasks"]
+    F --> G["Always report the denominator<br/>and a confidence interval<br/>never a bare percentage"]

@@ -1,0 +1,8 @@
+graph TD
+    A["process(items, fn, workers=3, capacity=2)"] --> B["Bounded queue, capacity 2"]
+    B --> C["Waiting jobs never exceed 2"]
+    A --> D["3 workers"]
+    D --> E["Active jobs never exceed 3"]
+    C --> F["Results in input order"]
+    E --> F
+    F --> G["Failure: propagate, cancel remaining"]

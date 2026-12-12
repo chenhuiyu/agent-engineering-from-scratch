@@ -1,0 +1,7 @@
+graph TD
+    A["handoff start, handlers, max_hops 4"] --> B["Handler returns answer or next"]
+    B -->|"next unknown"| C["RuntimeError"]
+    B -->|"next visited before"| D["Cycle: RuntimeError"]
+    B -->|"hops exhausted"| E["Budget spent: RuntimeError"]
+    B -->|"answer"| F["Return answer"]
+    G["Single agent vs routed"] --> H["Compare success, model calls, latency"]

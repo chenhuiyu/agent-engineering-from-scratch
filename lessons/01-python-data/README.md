@@ -14,7 +14,11 @@ An agent exchanges structured messages, not arbitrary strings. Learn dictionarie
 
 Figure: a JSON message is parsed, validated, then becomes a trusted dict — untrusted input never sets a privileged role.
 
-```mermaid
+![Python for agent engineers — diagram](../../docs/diagrams/mermaid/01-python-data.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["JSON text"] --> B["Parse JSON"]
     B --> C["Validate schema"]
@@ -23,10 +27,31 @@ graph LR
     D -->|"privileged role"| F["Reject"]
     C -->|"invalid"| F
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 A support request comes in as a JSON string. Parse it, check its shape, then normalize whitespace. Keep system instructions outside this user-input parser. The result is a new dictionary, rather than a mutation of the input. A malformed request must fail explicitly instead of silently becoming an empty message.
+
+Figure: parse_message validates in order — malformed JSON, an unknown role, an extra field or empty content all raise ValueError, and the input is never mutated.
+
+![parse_message: parse, validate, return a new dict — diagram](../../docs/diagrams/mermaid/01-python-data-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["raw: JSON string"] --> B["json.loads"]
+    B -->|"malformed"| C["ValueError"]
+    B -->|"parsed"| D["Validate shape"]
+    D -->|"extra field"| C
+    D -->|"unknown role"| C
+    D -->|"empty content"| C
+    D -->|"role user, content nonempty"| E["Normalize whitespace"]
+    E --> F["Return a NEW dict"]
+    F --> G["Input never mutated"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -53,6 +78,26 @@ python scripts/check.py 01-python-data --exercise
 ## 5. Stretch assignment
 
 Extend the parser with a maximum UTF-8 byte length. Explain why a type hint does not validate untrusted JSON.
+
+Figure: untrusted input crosses a trust boundary only after validation; type hints document, they do not check at runtime.
+
+![Trust boundary: validate first, type hints are not validation — diagram](../../docs/diagrams/mermaid/01-python-data-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Untrusted caller JSON"] --> B["Trust boundary"]
+    B --> C["Validate first"]
+    C --> D["role must be user"]
+    C --> E["content nonempty string"]
+    D --> F["Trusted dict"]
+    E --> F
+    G["Type hints"] --> H["Documentation only"]
+    H --> I["No runtime check"]
+    I --> J["Never rely on hints to validate"]
+```
+</details>
 
 ## 6. Check your understanding
 

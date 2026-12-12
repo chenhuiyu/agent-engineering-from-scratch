@@ -1,0 +1,7 @@
+graph LR
+    A["Filter AFTER ranking"] --> B["Top-k filled with tenant B docs"]
+    B --> C["Post-filter removes them"]
+    C --> D["Underfilled results"]
+    D --> E["Leakage via cache or scores"]
+    F["Filter BEFORE ranking"] --> G["Scope query by tenant"]
+    G --> H["Full top-k, no leakage"]

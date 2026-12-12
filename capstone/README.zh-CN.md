@@ -4,6 +4,27 @@
 
 所有示例数据为虚构数据。离线参考实现不是可直接部署的生产系统。先运行 `python capstone/demo.py` 和 `python -m unittest discover -s capstone -v`。
 
+![毕业项目：客服 Agent — 架构图](../docs/diagrams/mermaid/capstone.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant U as User
+    participant R as Runtime
+    participant M as Decision function
+    participant T as Order tool
+    U->>R: Where is A100?
+    R->>M: Question and history
+    M->>R: lookup_order(A100)
+    R->>T: Actor + validated arguments
+    T->>R: Authorized status or generic error
+    R->>M: Tool result
+    M->>R: Final answer
+    R->>U: Answer and trace
+```
+</details>
+
 ## 项目 1：客服 Agent（已有参考实现）
 
 阅读 agent.py：模型模拟器根据历史提出调用，runtime 验证参数，订单工具验证租户权限，结果返回模型，再得到最终答案。六项原有测试覆盖正常请求及权限与执行错误。自行实现只读物流政策工具，加入未知工具、错误参数、跨租户和循环测试。报告任务完成率、平均工具次数、错误类别。
@@ -11,6 +32,28 @@
 ## 项目 2：知识库 Agent（已有离线检索、引用验证基线）
 
 运行 `python capstone/knowledge_demo.py`。实现文档准入、分词、BM25、排名、证据引用和拒答。参考实现只输出原文证据，不声称生成式问答质量。扩展至 dense + RRF，加入 20 份虚构文档、10 个标注查询与超范围问题。分别报告 Recall@k、MRR、答案准确性和引用正确率。必须先过滤租户权限再检索。
+
+![毕业项目架构：runtime、工具与扩展](../docs/diagrams/mermaid/capstone-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    U["User"] --> R["Runtime"]
+    R --> M["Decision function: deterministic simulator"]
+    M --> R
+    R --> T1["Order tool: tenant authorization"]
+    T1 --> S["Synthetic order store: read-only"]
+    R --> T2["Shipping policy tool: Project 1"]
+    R --> K["Knowledge retrieval and citations: Project 2"]
+    R --> W["Durable workflow and checkpoint: Project 3"]
+    R --> A["Localhost API, rate limits, trace IDs: Project 4"]
+    M --> MEM["Versioned memory: Project 5"]
+    M --> EV["Eval harness and model cascade: Project 6"]
+    R --> V["Voice and multimodal: Project 7"]
+    R --> F["FDE architecture defense: Project 8"]
+```
+</details>
 
 ## 项目 3：可恢复的研究工作流（设计与实现作业）
 
@@ -37,3 +80,19 @@
 针对虚构企业，访谈需求、建立业务基线、提出 PoC、集成契约和生产部署方案。交付 ADR、容量估计、数据治理、风险登记册、评估方案和回滚计划。依据 [专家评分标准](../docs/EXPERT.zh-CN.md) 答辩。
 
 真实模型接入请参考 [示例](../examples/README.zh-CN.md)，需要网络和 API key，尚未在线验证。
+
+![毕业项目搭建顺序：项目 1–8](../docs/diagrams/mermaid/capstone-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    P1["Project 1: customer support agent baseline<br/>6 automated tests pass"]
+    P2["Project 2: knowledge assistant<br/>recall at k plus citation eval"]
+    P3["Project 3: durable research workflow<br/>crash before and after checkpoint, resume"]
+    P4["Project 4: production-style agent<br/>SLOs, rollback, threat model"]
+    P5["Projects 5 to 7: memory, eval cascade, voice<br/>compare variants on held-out tasks"]
+    P8["Project 8: enterprise FDE architecture defense<br/>ADRs, risk register, rollback plan"]
+    P1 --> P2 --> P3 --> P4 --> P5 --> P8
+```
+</details>

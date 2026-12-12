@@ -1,0 +1,9 @@
+graph LR
+    A["New version"] --> B["Eval suite"]
+    B --> C["Gate checks"]
+    C -->|"pass"| D["Promote"]
+    C -->|"fail"| E["Rollback"]
+    D --> F["Monitor live"]
+    F --> G["Regression?"]
+    G -->|"yes"| E
+    G -->|"no"| H["Stay live"]

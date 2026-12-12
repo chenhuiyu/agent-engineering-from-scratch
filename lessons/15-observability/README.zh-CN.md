@@ -10,7 +10,11 @@ Trace 表示一次请求的因果执行链，span 表示模型或工具调用。
 
 图：Span 组成 Trace，延迟从分布中读取——p50 看典型情况，p95 看尾部。
 
-```mermaid
+![Tracing、Metrics 与 Debugging — 图表](../../docs/diagrams/mermaid/15-observability.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Request"] --> B["Span model call"]
     A --> C["Span tool call"]
@@ -20,10 +24,32 @@ graph TD
     E --> F["p50 typical"]
     E --> G["p95 tail"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 将 20 个时延排序，p95 取第 19 个。空集返回 None；负值、NaN 或无穷时延无效。
+
+图：一个 trace id 把多个 span 连起来，每个 span 带父 span id、工具名、时长、状态和 token 用量；挂钟报时间，单调钟量耗时，敏感参数默认不记日志。
+
+![Trace 结构：span、ID 与时钟 — 图表](../../docs/diagrams/mermaid/15-observability-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["One request"] --> B["Trace id"]
+    B --> C["Span: tool name"]
+    C --> D["Span: parent span id"]
+    C --> E["Span: duration"]
+    C --> F["Span: status"]
+    C --> G["Span: token usage"]
+    D --> H["Spans join into a trace"]
+    I["Clocks"] --> J["Wall clock: when"]
+    I --> K["Monotonic clock: elapsed time"]
+    L["Never log by default"] --> M["Sensitive prompts and tool args"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -46,6 +72,26 @@ python scripts/check.py 15-observability --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：p95 用最近秩 ceil(0.95*n)；p50 是典型值，p95 是尾部；智能体变慢可能是串行工具调用、供应商慢、重试或上下文过大。
+
+![读延迟：p50、p95 与变慢的原因 — 图表](../../docs/diagrams/mermaid/15-observability-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["summarize spans"] --> B["count, errors"]
+    B --> C["p95 nearest rank: ceil 0.95 n"]
+    C --> D["p50 typical, p95 tail"]
+    D --> E["Slow agent? Check:"]
+    E --> F["Many sequential tool calls"]
+    E --> G["Slow provider"]
+    E --> H["Retries"]
+    E --> I["Oversized context"]
+    J["Small samples"] --> K["Percentile estimates unstable"]
+```
+</details>
 
 ## 6. 延伸学习
 

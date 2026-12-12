@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph BM25["BM25: keywords"]
+        B1["Great for exact terms<br/>order IDs, error codes"]
+        B2["Blind to paraphrases"]
+    end
+    subgraph Dense["Dense: embeddings"]
+        D1["Catches paraphrases<br/>forgot login = reset password"]
+        D2["Can miss rare exact terms"]
+    end
+    H["Most systems use both<br/>that is hybrid retrieval"]

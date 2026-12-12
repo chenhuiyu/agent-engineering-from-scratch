@@ -13,7 +13,11 @@ Embedding 将对象映射到向量空间。余弦相似度是点积除以两个�
 
 图：检索服务于生成——查询先向量化，候选经重排后，只有打包好的证据才交给模型。
 
-```mermaid
+![Embedding、向量检索与 RAG — 图表](../../docs/diagrams/mermaid/09-rag-retrieval.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Query"] --> B["Embed query"]
     B --> C["Retrieve top k"]
@@ -22,10 +26,30 @@ graph LR
     E --> F["Generate answer"]
     F --> G["Cite sources"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 查询向量 (1,0) 与同方向文档相似度为 1，与正交向量为 0。平分按文档 ID 排序。
+
+图：先嵌入查询，再对每篇文档算余弦相似度，零向量和维度不匹配直接拒绝，按分数降序排列（并列按 id），文档 id 保留下来供引用。
+
+![search：余弦排序的每一步 — 图表](../../docs/diagrams/mermaid/09-rag-retrieval-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["search query, documents, k"] --> B["Embed query"]
+    B --> C["For each doc id: cosine"]
+    C --> D["cosine = dot over norms"]
+    D --> E["Zero vector or dim mismatch?"]
+    E -->|"yes"| F["Reject"]
+    E -->|"no"| G["Rank by score desc, tie by id"]
+    G --> H["Return top k ids"]
+    H --> I["Doc id stays attached for citations"]
+```
+</details>
 
 ## 3. 动手实验
 

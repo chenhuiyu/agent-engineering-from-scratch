@@ -12,7 +12,11 @@ Prompt injection exploits the fact that untrusted data can resemble instructions
 
 Figure: no action runs on model text alone — the proposal passes a policy check and a bound approval before it executes.
 
-```mermaid
+![Security, permissions and human approval — diagram](../../docs/diagrams/mermaid/16-security.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Proposed action"] --> B["Policy check"]
     B -->|"deny"| C["Block"]
@@ -21,10 +25,30 @@ graph LR
     D -->|"approve"| E["Execute exact action"]
     E --> F["Audit log"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 A toy policy lets an authenticated user read their own order, but changing a shipping address requires a trusted approval that matches the user, action and exact arguments. Model-supplied approval claims must never be used as evidence. In this exercise, the runtime injects a trusted approval object; real systems must verify it server-side.
+
+Figure: untrusted text that resembles an instruction can only propose an action; the policy check sits outside the model, with tenant scoping, egress restrictions and approval for sensitive writes.
+
+![Prompt injection: data is not authorization — diagram](../../docs/diagrams/mermaid/16-security-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Untrusted data: web page, tool output, memory"] --> B["Text resembles an instruction"]
+    B --> C["Model proposes an action"]
+    C --> D["Policy check OUTSIDE the model"]
+    D -->|"denied"| E["Blocked: data is not authorization"]
+    D -->|"allowed"| F["Execute with least privilege"]
+    G["Enforce"] --> H["Tenant scoping"]
+    G --> I["Egress restrictions"]
+    G --> J["Approval for sensitive writes"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -51,6 +75,27 @@ python scripts/check.py 16-security --exercise
 ## 5. Stretch assignment
 
 Write negative tests for cross-tenant access, stale approvals, argument changes and replay. Implement one-time approvals in a trusted local database.
+
+Figure: unknown actions fail closed, both actions require args.owner == actor, and change_address additionally needs an approval matching actor, action and exact args; a model-supplied approval claim is never evidence.
+
+![Approval binding: actor, action, exact args — diagram](../../docs/diagrams/mermaid/16-security-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["allowed actor, action, args, approval"] --> B["Action known? read_order, change_address"]
+    B -->|"no"| C["Fail closed"]
+    B -->|"yes"| D["args.owner equals actor?"]
+    D -->|"no"| C
+    D -->|"yes"| E["change_address?"]
+    E -->|"no"| F["Allowed"]
+    E -->|"yes"| G["Approval matches actor, action, exact args?"]
+    G -->|"no"| C
+    G -->|"yes"| F
+    H["Model-supplied approval claim"] --> I["Never evidence"]
+```
+</details>
 
 ## 6. Check your understanding
 

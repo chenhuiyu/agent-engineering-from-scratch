@@ -1,0 +1,9 @@
+graph LR
+    A["Long history"] --> B["Pinned policy + latest order state"]
+    A --> C["Older status events, same key"]
+    B --> D["Compacted context"]
+    C --> E["Replaced by newer event"]
+    E --> D
+    D --> F["Continue task"]
+    G["Model-written summary"] --> H["Lossy: can invent facts"]
+    H --> I["Never elevate a summary to policy"]

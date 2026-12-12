@@ -1,0 +1,13 @@
+graph TD
+    A["assemble chunks, max_line 4096"] --> B["Buffer bytes, split on newline"]
+    B --> C["Line over max_line?"]
+    C -->|"yes"| D["Reject"]
+    C -->|"no"| E["Parse NDJSON event"]
+    E --> F["done true seen?"]
+    F -->|"yes"| G["Events after done?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Return assembled text"]
+    F -->|"no"| I["More chunks?"]
+    I -->|"no"| J["Reject: missing done"]
+    I -->|"yes"| B
+    K["Rule"] --> L["Never execute partial tool arguments"]

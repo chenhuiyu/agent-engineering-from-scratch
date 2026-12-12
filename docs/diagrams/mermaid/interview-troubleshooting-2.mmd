@@ -1,0 +1,10 @@
+flowchart TD
+    S["Symptom reported"] --> C["Contain first if data leak or outage"]
+    C --> R["Reproduce on the same inputs"]
+    R --> B["Compare before vs after: what changed?"]
+    B --> I["Isolate the span or slice in traces"]
+    I --> L["Which layer? prompt, tool, data, infra"]
+    L --> F["Fix plus a regression test that proves it"]
+    F --> V["Verify on the eval set before closing"]
+    R -->|cannot reproduce| N["Check hidden state: cache, seed, environment"]
+    N --> B

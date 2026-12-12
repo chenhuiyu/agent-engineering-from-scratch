@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant C as Connection
+    participant DB as SQLite
+    C->>DB: BEGIN IMMEDIATE
+    C->>DB: UPDATE balance, record op
+    Note over C: crash before COMMIT
+    C->>DB: reconnect, ROLLBACK
+    DB-->>C: no partial debit
+    Note over DB: atomicity holds, isolation needs strategy

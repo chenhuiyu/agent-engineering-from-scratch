@@ -1,0 +1,10 @@
+flowchart TD
+    A["Start request"] --> B["Send HTTP request"]
+    B --> C{"Response received?"}
+    C -- "Yes, 2xx" --> D["Return result"]
+    C -- "Yes, 429 / 5xx" --> E{"Retries left and\nwithin deadline?"}
+    E -- Yes --> F["Wait backoff + jitter"]
+    F --> B
+    E -- No --> G["Fail with last status"]
+    C -- "Timeout" --> H["Outcome unknown:\ndo NOT retry blindly"]
+    H --> I["Reconcile by idempotency key\nor reference lookup"]

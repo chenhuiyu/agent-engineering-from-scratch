@@ -1,0 +1,9 @@
+graph TD
+    A["Run task"] --> B["Capture trace"]
+    B --> C["Span model call"]
+    B --> D["Span tool call"]
+    C --> E["Assert per span"]
+    D --> E
+    E --> F["Span passed?"]
+    F -->|"no"| G["Fail with location"]
+    F -->|"yes"| H["Trace passes"]

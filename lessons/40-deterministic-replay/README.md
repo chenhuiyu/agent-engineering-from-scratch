@@ -8,9 +8,42 @@
 
 A replayable workflow reconstructs state by folding an ordered event history: s(t+1)=reduce(s(t),e(t)). A model call, current time, random choice or external API result is nondeterministic and must be recorded rather than re-executed during replay. A strict sequence and state-transition contract detect gaps, duplicated events and invalid transitions. This is a reducer, not a durable event store. Recording an intent is not proof that an external side effect occurred; reconcile uncertain effects using a stable idempotency key.
 
+Figure: s(t+1) = reduce(s(t), e(t)); nondeterministic calls are recorded, never re-executed.
+
+![Replay folds an ordered event history into state](../../docs/diagrams/mermaid/40-deterministic-replay-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Event history, ordered"] --> B["replay(events)"]
+    B --> C["s(t+1) = reduce(s(t), e(t))"]
+    C --> D["Deterministic state"]
+    E["Model call, time, random, API"] --> F["Recorded, not re-executed"]
+    F --> B
+    D --> G["Same events, same state, zero new tool calls"]
+```
+</details>
+
 ## 2. Worked example
 
 Events started, tool_result('order found'), finished yield a completed state containing the recorded result, with zero new tool calls. A finished event before started is invalid.
+
+Figure: started, tool_result and finished rebuild the completed state from the recorded result alone.
+
+![Worked example: three events, zero new tool calls](../../docs/diagrams/mermaid/40-deterministic-replay-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["started, seq 1"] --> B["tool_result order found, seq 2"]
+    B --> C["finished, seq 3"]
+    C --> D["State: completed, recorded result"]
+    D --> E["Zero new tool calls"]
+    F["finished before started"] --> G["Invalid transition, reject"]
+```
+</details>
 
 ## 3. Implementation lab
 
@@ -26,6 +59,26 @@ python scripts/check.py 40-deterministic-replay
 ## 4. Failure-driven advanced assignment
 
 Version event schemas and replay old fixtures after a workflow upgrade. Design append-only storage with atomic sequence allocation, snapshots, compaction and recovery. Explain why an LLM call belongs outside the deterministic reducer.
+
+Figure: sequence gaps, a duplicate start, a tool_result outside running, or a second finish are all rejected.
+
+![Replay validation: gaps, duplicates and bad transitions](../../docs/diagrams/mermaid/40-deterministic-replay-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["replay(events)"] --> B["seq 1-based and contiguous?"]
+    B -->|no| C["Reject: sequence gap"]
+    B -->|yes| D["Start once?"]
+    D -->|no| E["Reject: duplicate start"]
+    D -->|yes| F["tool_result only while running?"]
+    F -->|no| G["Reject"]
+    F -->|yes| H["Finish once?"]
+    H -->|no| I["Reject"]
+    H -->|yes| J["Empty history: new state"]
+```
+</details>
 
 ## 5. Mastery check
 

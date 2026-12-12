@@ -1,0 +1,6 @@
+flowchart LR
+    A["Text in<br/>The capital of France is"] --> B["Split into tokens"]
+    B --> C["Model predicts<br/>the next token"]
+    C --> D["Pick one token<br/>Paris"]
+    D --> E["Append it<br/>and repeat"]
+    E --> B

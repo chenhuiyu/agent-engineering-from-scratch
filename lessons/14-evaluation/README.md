@@ -14,7 +14,11 @@ Evaluate the task, not the eloquence of the response. Define success before comp
 
 Figure: evaluation runs fixed tasks through the system and a judge, then reports scores per category — never a single aggregate alone.
 
-```mermaid
+![Evaluation and regression testing — diagram](../../docs/diagrams/mermaid/14-evaluation.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Golden tasks"] --> B["Run system"]
     B --> C["Collect outputs"]
@@ -23,10 +27,33 @@ graph LR
     E --> F["Regression report"]
     F --> G["Pass or fail gate"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Evaluate a deterministic classifier over labeled cases. Keep per-intent counts so a majority-class baseline cannot hide failure on rare intents. The model runner is injected; exceptions count as failures. This is an offline classification eval, not proof of overall agent quality.
+
+Figure: exceptions count as incorrect, per-label totals go in by_label, accuracy is correct over total and None on an empty set; a majority-class baseline hides failure on rare intents.
+
+![evaluate: per-label counts and accuracy — diagram](../../docs/diagrams/mermaid/14-evaluation-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["evaluate predict, cases"] --> B["For each input, expected_label"]
+    B --> C["predict raises?"]
+    C -->|"yes"| D["Counts as incorrect"]
+    C -->|"no"| E["Match expected?"]
+    E -->|"yes"| F["correct plus 1"]
+    E -->|"no"| D
+    F --> G["Per-label totals in by_label"]
+    D --> G
+    G --> H["accuracy = correct over total"]
+    H --> I["Empty set: accuracy None"]
+    J["Majority-class baseline"] --> K["Hides failure on rare intents"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -53,6 +80,26 @@ python scripts/check.py 14-evaluation --exercise
 ## 5. Stretch assignment
 
 Add tool sequence and side-effect checks; calculate paired success differences on the same tasks and record dataset version.
+
+Figure: task success, tool correctness, safety, latency and cost are separate numbers; an LLM judge is useful but biased and needs human calibration, and reports carry the denominator and failure categories.
+
+![Measure five things separately — diagram](../../docs/diagrams/mermaid/14-evaluation-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["One eval run"] --> B["Task success"]
+    A --> C["Tool correctness"]
+    A --> D["Safety"]
+    A --> E["Latency"]
+    A --> F["Cost"]
+    G["LLM judge"] --> H["Useful but biased"]
+    H --> I["Calibrate against humans"]
+    J["Report"] --> K["Denominator and failure categories"]
+    K --> L["Never a single aggregate alone"]
+```
+</details>
 
 ## 6. Check your understanding
 

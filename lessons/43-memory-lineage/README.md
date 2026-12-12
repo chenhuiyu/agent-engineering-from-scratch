@@ -8,9 +8,44 @@
 
 A memory may appear in raw messages, extracted facts, summaries, retrieval indexes and cached prompts. Deleting one row cannot guarantee removal from derived artifacts. Represent derivation as a directed graph from source to dependent. The transitive closure of a deletion target identifies affected artifacts in O(V+E) time; shared summaries may require regeneration from retained sources instead of blanket erasure. Production systems also need access checks, retention policy, tombstones, cache invalidation, backup expiration and audit evidence. This lab computes an impact set, not physical deletion or legal compliance.
 
+Figure: derivation is a directed graph from source to dependent; the transitive closure of a deletion target is the impact set, in O(V+E).
+
+![Derivation graph and the transitive impact set](../../docs/diagrams/mermaid/43-memory-lineage-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Sources"] --> B["Derived artifacts"]
+    B --> C["Derivation DAG"]
+    C --> D["affected(edges, targets)"]
+    D --> E["Transitive closure"]
+    E --> F["Impact set in O(V+E)"]
+    F --> G["Delete target + all dependents"]
+```
+</details>
+
 ## 2. Worked example
 
 message1 feeds fact1 and summary1; fact1 feeds vector1; summary1 and vector1 feed cached_context. Deleting message1 affects all five nodes, but unrelated message2 survives.
+
+Figure: message1 feeds fact1, summary1, vector1 and cached_context; unrelated message2 survives.
+
+![Worked example: deleting message1 affects five nodes](../../docs/diagrams/mermaid/43-memory-lineage-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["message1"] --> B["fact1"]
+    A --> C["summary1"]
+    B --> D["vector1"]
+    C --> E["cached_context"]
+    D --> E
+    F["Delete message1"] --> G["Affects: message1, fact1, summary1, vector1, cached_context"]
+    H["message2"] --> I["Unrelated: survives"]
+```
+</details>
 
 ## 3. Implementation lab
 
@@ -26,6 +61,23 @@ python scripts/check.py 43-memory-lineage
 ## 4. Failure-driven advanced assignment
 
 Add a regeneration planner that separates exclusive derived data from mixed-source summaries. Simulate stale replicas and out-of-order deletion events. Specify a verification query that checks every online index without treating eventual backup expiration as immediate erasure.
+
+Figure: a summary mixing sources must be regenerated from retained sources; backup expiration is not immediate erasure.
+
+![Shared summaries: regenerate, do not blanket-erase](../../docs/diagrams/mermaid/43-memory-lineage-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Shared summary mixes sources"] --> B["Blanket erasure destroys retained data"]
+    B --> C["Regenerate from retained sources"]
+    C --> D["Exclusive derived data: erase"]
+    D --> E["Mixed summaries: rebuild, not just delete"]
+    F["Backups and caches"] --> G["Expiration is not immediate erasure"]
+    G --> E
+```
+</details>
 
 ## 5. Mastery check
 

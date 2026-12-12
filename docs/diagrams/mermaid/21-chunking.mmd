@@ -1,0 +1,6 @@
+graph LR
+    A["Document"] --> B["Split into chunks"]
+    B --> C["Overlap edges"]
+    C --> D["Attach source ref"]
+    D --> E["Embed chunk"]
+    E --> F["Store in index"]

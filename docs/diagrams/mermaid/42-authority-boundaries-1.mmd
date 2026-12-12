@@ -1,0 +1,8 @@
+graph TD
+    A["Model proposal: data, not authorization"] --> B["Runtime reference monitor"]
+    C["Trusted identity, tenant, intent, approval"] --> B
+    B --> D["Closed set of typed actions"]
+    D --> E["Exact resource + value check"]
+    E --> F["Allow or deny"]
+    G["Prompt instructions alone"] --> H["Cannot enforce authority"]
+    H --> F

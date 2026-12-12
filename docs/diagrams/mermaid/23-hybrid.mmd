@@ -1,0 +1,7 @@
+graph LR
+    A["Query"] --> B["BM25 search"]
+    A --> C["Dense search"]
+    B --> D["RRF fusion"]
+    C --> D
+    D --> E["Rerank top k"]
+    E --> F["Final ranked list"]

@@ -14,6 +14,14 @@
 ## 不同背景的路径
 零基础：全部学习并补官方 Python 练习；MLE：可通过诊断测试跳过概率与 embedding 基础，重点 backend 与 runtime；FDE：重视 API、排障、企业安全、发现需求与架构沟通；研究：增加后训练、评估科学与可复现消融。
 
+
+![完整路径：从 L0 系统到 L5 架构。](diagrams/mermaid/readme-overview.svg)
+
+![Agent 循环——每一层都建立在其上的核心运行时。](diagrams/mermaid/06-agent-loop.svg)
+
+![评测：怎么知道一个 agent 是不是真的有效。](diagrams/mermaid/14-evaluation.svg)
+
+
 ## 可选四周高级工程冲刺（v0.3）
 
 完成 24 周主线后，每周安排 8–12 小时复盘。若不熟悉 SQL 事务，可提前学习第 39 课。

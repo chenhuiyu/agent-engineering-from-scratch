@@ -1,0 +1,10 @@
+graph LR
+    A["Relevant: {b, c}"] --> B["Retrieved: [a, b]"]
+    B --> C["Recall = 1/2 = 0.5"]
+    B --> D["RR = 1/2 = 0.5"]
+    E["Retrieved: [b, a]"] --> F["Recall still 0.5"]
+    E --> G["RR = 1/1 = 1.0"]
+    C --> H["Rank matters: RR improves"]
+    D --> H
+    F --> H
+    G --> H

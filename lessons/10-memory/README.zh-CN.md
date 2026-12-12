@@ -11,7 +11,11 @@
 
 图：写入与读取走不同路径——会话历史快速本地，持久事实带作用域、来源且可删除。
 
-```mermaid
+![短期、长期记忆与 SQLite — 图表](../../docs/diagrams/mermaid/10-memory.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["New fact"] --> B["Write path"]
     B --> C["Session store"]
@@ -22,10 +26,31 @@ graph TD
     D --> G["Scope by tenant"]
     G --> H["Return with source"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 用户 A 的语言偏好不能被用户 B 读取；同一用户更新偏好后返回最新值。
+
+图：put 按复合键 (user, key) 做 UPSERT，get 对不存在的事实返回 None，delete 只删该用户的事实，SQL 用参数化查询且租户写在查询里。
+
+![记忆生命周期：put、get、delete — 图表](../../docs/diagrams/mermaid/10-memory-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant U as User code
+    participant M as Memory SQLite
+    U->>M: put user, key, value
+    M-->>U: UPSERT, composite key user plus key
+    U->>M: get user, key
+    M-->>U: value, or None if absent
+    U->>M: delete user, key
+    M-->>U: fact removed, other users untouched
+    Note over U,M: parameterized SQL, tenant in the query
+```
+</details>
 
 ## 3. 动手实验
 

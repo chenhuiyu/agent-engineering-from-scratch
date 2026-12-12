@@ -1,0 +1,8 @@
+graph TD
+    A["apply db, op_id, delta"] --> B["op_id seen before?"]
+    B -->|"no"| C["Apply in one SQLite transaction"]
+    C --> D["Store op_id and delta, update balance"]
+    D --> E["Return current points"]
+    B -->|"yes"| F["Same delta?"]
+    F -->|"yes"| G["Return stored points, no double apply"]
+    F -->|"no"| H["ValueError: conflicting delta"]

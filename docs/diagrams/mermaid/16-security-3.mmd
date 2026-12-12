@@ -1,0 +1,11 @@
+graph TD
+    A["allowed actor, action, args, approval"] --> B["Action known? read_order, change_address"]
+    B -->|"no"| C["Fail closed"]
+    B -->|"yes"| D["args.owner equals actor?"]
+    D -->|"no"| C
+    D -->|"yes"| E["change_address?"]
+    E -->|"no"| F["Allowed"]
+    E -->|"yes"| G["Approval matches actor, action, exact args?"]
+    G -->|"no"| C
+    G -->|"yes"| F
+    H["Model-supplied approval claim"] --> I["Never evidence"]

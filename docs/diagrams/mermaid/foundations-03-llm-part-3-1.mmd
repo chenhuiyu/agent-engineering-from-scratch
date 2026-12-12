@@ -1,0 +1,10 @@
+flowchart TD
+    A["32k context window<br/>one turn's budget"] --> B["System instructions: 2k"]
+    A --> C["Tool schemas: 4k"]
+    A --> D["Retrieved evidence: 8k"]
+    A --> E["Conversation history: 8k"]
+    A --> F["Working notes: 2k"]
+    A --> G["Reserved for output: 8k"]
+    E --> H["Every item competes<br/>with every other"]
+    G --> H
+    H --> I["History grows each turn:<br/>truncate, summarize,<br/>or checkpoint and restart"]

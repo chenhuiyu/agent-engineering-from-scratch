@@ -13,6 +13,20 @@ python3 hello.py
 ```
 
 如果计算机打印出你预期的内容，指令就是对的。如果打印错误，先读错误的最后一行——那通常是真正的抱怨。
+![程序的积木：变量、函数、列表与字典、JSON、错误与测试](../diagrams/mermaid/basics-python-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Program<br/>hello.py"] --> B["Variables<br/>name, count"]
+    B --> C["Functions<br/>double(n)"]
+    C --> D["Lists and dicts<br/>messages, order"]
+    D --> E["JSON<br/>text in, dict out"]
+    E --> F["Errors and tests<br/>catch, assert"]
+```
+</details>
+
 
 ## 变量是什么
 
@@ -26,6 +40,22 @@ print(name, count)  # 打印：Yvette 4
 ```
 
 新手常栽在两点上。第一，`=` 的意思是“把这个名字绑定到那个值”，不是“这两样东西相等”——相等是 `==`。第二，一个名字同一时间只能指代一个值；重新赋值会替换旧的绑定。
+![`=` 把名字绑定到值；`==` 问两样东西是否相等](../diagrams/mermaid/basics-python-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong reading"]
+        W["count = count + 1<br/>means 3 equals 4?"]
+    end
+    subgraph Right["Right reading"]
+        R["count = count + 1<br/>rebind count to 4"]
+    end
+    Wrong -.-> Right
+```
+</details>
+
 
 ## 函数调用是什么
 
@@ -40,6 +70,21 @@ print(result)        # 打印：42
 ```
 
 `def` 定义函数；括号里的名字（`n`）是到达的参数的占位符；`return` 把值交还给调用方。没有返回值的函数返回特殊值 `None`。本课程里 agent 调用的“工具”就是这样的函数，只不过是通过 HTTP 而不是直接调用。
+![一次函数调用：调用方递入 21，double 返回 42](../diagrams/mermaid/basics-python-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant Caller
+    participant F as double(n)
+    Caller->>F: call with 21
+    F->>F: compute n * 2
+    F->>Caller: return 42
+    Caller->>Caller: result = 42
+```
+</details>
+
 
 ## 列表与字典是什么
 

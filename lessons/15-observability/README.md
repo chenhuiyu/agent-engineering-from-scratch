@@ -14,7 +14,11 @@ Logs are events, metrics aggregate numeric measurements and traces connect spans
 
 Figure: spans join into a trace, and latency is read from the distribution — p50 for typical, p95 for the tail.
 
-```mermaid
+![Tracing, metrics and debugging — diagram](../../docs/diagrams/mermaid/15-observability.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Request"] --> B["Span model call"]
     A --> C["Span tool call"]
@@ -24,10 +28,32 @@ graph TD
     E --> F["p50 typical"]
     E --> G["p95 tail"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Summarize completed spans in milliseconds: count, error count, nearest-rank p95. This is not a distributed tracing backend; the exercise shows how to read a trace summary and avoids storing content. Percentile estimates on very small samples are unstable.
+
+Figure: a trace id joins spans that carry a parent span id, tool name, duration, status and token usage; wall clocks say when, monotonic clocks measure elapsed time, and sensitive args are never logged by default.
+
+![Trace anatomy: spans, ids, clocks — diagram](../../docs/diagrams/mermaid/15-observability-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["One request"] --> B["Trace id"]
+    B --> C["Span: tool name"]
+    C --> D["Span: parent span id"]
+    C --> E["Span: duration"]
+    C --> F["Span: status"]
+    C --> G["Span: token usage"]
+    D --> H["Spans join into a trace"]
+    I["Clocks"] --> J["Wall clock: when"]
+    I --> K["Monotonic clock: elapsed time"]
+    L["Never log by default"] --> M["Sensitive prompts and tool args"]
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -54,6 +80,26 @@ python scripts/check.py 15-observability --exercise
 ## 5. Stretch assignment
 
 Add a structured trace to the agent loop, distinguish end-to-end latency from sum of concurrent spans, and redact identifiers.
+
+Figure: p95 uses nearest rank ceil(0.95*n); p50 is typical, p95 is the tail; a slow agent may mean sequential tool calls, a slow provider, retries or oversized context.
+
+![Reading latency: p50, p95, and slow-agent causes — diagram](../../docs/diagrams/mermaid/15-observability-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["summarize spans"] --> B["count, errors"]
+    B --> C["p95 nearest rank: ceil 0.95 n"]
+    C --> D["p50 typical, p95 tail"]
+    D --> E["Slow agent? Check:"]
+    E --> F["Many sequential tool calls"]
+    E --> G["Slow provider"]
+    E --> H["Retries"]
+    E --> I["Oversized context"]
+    J["Small samples"] --> K["Percentile estimates unstable"]
+```
+</details>
 
 ## 6. Check your understanding
 

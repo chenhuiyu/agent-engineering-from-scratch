@@ -7,6 +7,20 @@ This page is the on-ramp to [LLM foundations](../foundations/03-llm.md). No back
 ## What is a large language model?
 
 A program that reads text and predicts the next piece of text, one piece at a time. You give it "The capital of France is", it predicts " Paris". Then it reads "The capital of France is Paris" and predicts the next piece, and so on. It does not look up facts in a database; it predicts from patterns learned during training. That is why it can be fluent and wrong at the same time.
+![How a language model writes: predict one token, append it, repeat](../diagrams/mermaid/basics-llm-basics-1.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Text in<br/>The capital of France is"] --> B["Split into tokens"]
+    B --> C["Model predicts<br/>the next token"]
+    C --> D["Pick one token<br/>Paris"]
+    D --> E["Append it<br/>and repeat"]
+    E --> B
+```
+</details>
+
 
 ## What is a token?
 
@@ -45,6 +59,18 @@ A number measuring how spread out a distribution is. Low entropy means the model
 ## What is top-p (nucleus) sampling?
 
 A second control: keep only the smallest set of tokens whose probabilities sum to at least p, then sample within that set. With probabilities `[0.665, 0.245, 0.090]` and p = 0.9, the kept set is the first two tokens (0.665 + 0.245 = 0.910); the third is never sampled. Top-p cuts off the long tail of unlikely tokens that high temperature would otherwise reach.
+![From a probability distribution to one sampled token: temperature, then top-p](../diagrams/mermaid/basics-llm-basics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart LR
+    A["Distribution<br/>Paris 0.90, Lyon 0.05<br/>Marseille 0.03"] --> B["Temperature<br/>sharpens or flattens"]
+    B --> C["Top-p 0.9<br/>keep 0.665 + 0.245"]
+    C --> D["Sample<br/>one token"]
+```
+</details>
+
 
 ## What is the context window?
 
@@ -61,6 +87,21 @@ The model does not execute actions; it *proposes* one in a structured format, e.
 ## What is a hallucination?
 
 A confident, fluent output that is false or unsupported: an invented citation, a made-up order ID, a plausible but wrong fact. It happens because the model predicts likely text, not verified text. The fix is grounding — giving the model evidence to quote and checking the answer against it — not turning the temperature down.
+![Fixing a hallucination: turning the temperature down does not help; grounding does](../diagrams/mermaid/basics-llm-basics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TB
+    subgraph Wrong["Wrong fix for hallucination"]
+        W["Turn temperature down<br/>still predicts, still wrong"]
+    end
+    subgraph Right["Right fix"]
+        R["Ground it: give evidence<br/>and check the answer"]
+    end
+```
+</details>
+
 
 ## Where to go next
 

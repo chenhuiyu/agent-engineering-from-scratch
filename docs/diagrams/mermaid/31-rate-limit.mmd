@@ -1,0 +1,7 @@
+graph TD
+    A["Request arrives"] --> B["Tokens available?"]
+    B -->|"yes"| C["Spend token"]
+    B -->|"no"| D["Deny"]
+    C --> E["Allow request"]
+    F["Refill over time"] --> B
+    D --> G["Retry after delay"]

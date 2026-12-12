@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Good["Strong answer"]
+        G1["Invariant first"]
+        G2["Mechanism and why it works"]
+        G3["Trade-off named"]
+        G4["Edge case and a test"]
+    end
+    subgraph Weak["Weak answer"]
+        W1["Restates the question"]
+        W2["Vague: handle it carefully"]
+        W3["No trade-off"]
+        W4["No test or lab"]
+    end
+    G1 --> G2 --> G3 --> G4
+    W1 --> W2 --> W3 --> W4

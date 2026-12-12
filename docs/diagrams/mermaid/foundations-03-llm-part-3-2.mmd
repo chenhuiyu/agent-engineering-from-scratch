@@ -1,0 +1,6 @@
+flowchart TD
+    A["Each turn appends a tool result<br/>history grows linearly"] --> B["Output reservation stays fixed"]
+    B --> C["Usage crosses 70% of the window<br/>alert and compact"]
+    C --> D["Compact: summarize history<br/>checkpoint progress"]
+    D --> E["Restart resumes from the checkpoint<br/>instead of redoing work"]
+    A --> F["No compaction policy:<br/>the agent dies on turn six<br/>truncation or context-length error"]

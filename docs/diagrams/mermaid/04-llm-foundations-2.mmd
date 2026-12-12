@@ -1,0 +1,11 @@
+graph LR
+    A["Context budget"] --> B["System instructions"]
+    A --> C["Conversation history"]
+    A --> D["Retrieved facts"]
+    A --> E["Tool schemas"]
+    A --> F["Reserved output space"]
+    B --> G["One model call"]
+    C --> G
+    D --> G
+    E --> G
+    F --> G

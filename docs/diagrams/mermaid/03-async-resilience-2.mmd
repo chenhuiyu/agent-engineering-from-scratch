@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant C as Caller
+    participant S as Semaphore limit 3
+    participant F as fetch
+    C->>S: acquire per call
+    S->>F: run up to 3 at once
+    F-->>C: results in input order
+    Note over C,F: wait_for timeout 1s cancels a slow call
+    C->>C: reconcile before retrying a write

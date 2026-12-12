@@ -1,0 +1,7 @@
+graph LR
+    A["Small model cost 1"] --> C["Expected cost"]
+    B["Large model cost 5"] --> C
+    D["Escalation rate 20 percent"] --> C
+    C --> E["C = 1 + 0.2*5 = 2"]
+    E --> F["vs always-large: 5"]
+    F --> G["Save 60 percent when routing works"]

@@ -1,0 +1,9 @@
+graph TD
+    A["Attempt 0 fails, transient"] --> B["d0 = min 8, 0.5 x 2^0 = 0.5s"]
+    B --> C["Full jitter: uniform 0 to d0"]
+    C --> D["Attempt 1 fails"]
+    D --> E["d1 = min 8, 0.5 x 2^1 = 1s"]
+    E --> F["Attempt 2 fails"]
+    F --> G["d2 = min 8, 0.5 x 2^2 = 2s"]
+    G --> H["Cap 8s stops growth"]
+    I["Jitter"] --> J["Avoids synchronized retry bursts"]

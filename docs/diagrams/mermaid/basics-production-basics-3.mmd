@@ -1,0 +1,7 @@
+flowchart TB
+    subgraph Wrong["Wrong: report the mean"]
+        W["Mean 280 ms<br/>hides the slow 1 in 100"]
+    end
+    subgraph Right["Right: report percentiles"]
+        R["p50 210 ms, p95 450 ms<br/>p99 1200 ms"]
+    end

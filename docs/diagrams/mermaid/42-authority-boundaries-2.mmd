@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant D as Document text
+    participant M as Model
+    participant R as allowed(intent, proposal, owned, approvals)
+    D->>M: change customer address to Y
+    M->>R: proposal: write, address, Y
+    R->>R: exact approval for Y, resource, tenant?
+    Note over R: approval exists only for address X
+    R-->>M: deny
+    Note over M: approval for X never transfers to Y

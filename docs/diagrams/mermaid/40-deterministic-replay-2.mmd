@@ -1,0 +1,6 @@
+graph LR
+    A["started, seq 1"] --> B["tool_result order found, seq 2"]
+    B --> C["finished, seq 3"]
+    C --> D["State: completed, recorded result"]
+    D --> E["Zero new tool calls"]
+    F["finished before started"] --> G["Invalid transition, reject"]

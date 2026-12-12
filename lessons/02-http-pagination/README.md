@@ -14,7 +14,11 @@ HTTP separates a method, URL, headers, body and response status. GET generally r
 
 Figure: follow the cursor page by page — an empty page is not the end, and a repeated cursor stops the walk.
 
-```mermaid
+![HTTP, APIs and cursor pagination — diagram](../../docs/diagrams/mermaid/02-http-pagination.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Fetch page"] --> B["Cursor present?"]
     B -->|"no"| C["Done"]
@@ -24,10 +28,30 @@ graph TD
     F --> G["Fetch next page"]
     G --> B
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Imagine a ticket-search tool with three pages. Starting with cursor None, fetch a page, append its items, and stop only when next_cursor is None. Record visited cursors so a faulty API cannot loop forever. A page cap prevents unbounded work even if the API keeps issuing unique cursors. In real HTTP, a client also needs timeout, authentication, error mapping and a policy for Retry-After.
+
+Figure: 401 means authenticate, 403 means do not retry, 429 means honor Retry-After, and 5xx means retry within a bounded budget.
+
+![HTTP status codes: what each one means — diagram](../../docs/diagrams/mermaid/02-http-pagination-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["HTTP response"] --> B["Status code"]
+    B -->|"401"| C["Auth required: add credentials"]
+    B -->|"403"| D["Forbidden: do not retry"]
+    B -->|"429"| E["Rate limited: honor Retry-After"]
+    B -->|"5xx"| F["Server failure: bounded retry"]
+    B -->|"2xx"| G["Success: read body"]
+    E --> H["Backoff with a bounded budget"]
+    F --> H
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -54,6 +78,25 @@ python scripts/check.py 02-http-pagination --exercise
 ## 5. Stretch assignment
 
 Build a mock transport that returns 429 twice, then succeeds; inject a sleep function so retry tests do not wait. Explain stable ordering and duplicate records under concurrent writes.
+
+Figure: offset pagination can jump to any page but is unstable under concurrent writes; cursor pagination is stable and opaque but strictly sequential.
+
+![Offset vs cursor pagination — diagram](../../docs/diagrams/mermaid/02-http-pagination-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Offset pagination"] --> B["Jump to any page"]
+    A --> C["Unstable under concurrent writes"]
+    A --> D["Duplicates or gaps possible"]
+    E["Cursor pagination"] --> F["Opaque server token"]
+    E --> G["Stable order"]
+    E --> H["Sequential only"]
+    I["Lesson rule"] --> J["Treat cursor as opaque"]
+    I --> K["Empty page is not the end"]
+```
+</details>
 
 ## 6. Check your understanding
 

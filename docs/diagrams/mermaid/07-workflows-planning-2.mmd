@@ -1,0 +1,10 @@
+graph TD
+    A["Plan graph: task to dependencies"] --> B["Validate: all deps exist?"]
+    B -->|"missing"| C["ValueError"]
+    B -->|"ok"| D["Ready set: deps complete"]
+    D --> E["Pick alphabetically first"]
+    E --> F["Emit task, remove its edges"]
+    F --> G["Any tasks left?"]
+    G -->|"yes"| D
+    G -->|"no"| H["Deterministic order done"]
+    D -->|"ready set empty, tasks remain"| I["Cycle: ValueError"]

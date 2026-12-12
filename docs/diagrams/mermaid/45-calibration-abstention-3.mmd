@@ -1,0 +1,7 @@
+graph TD
+    A["Raise threshold"] --> B["Coverage falls"]
+    B --> C["Risk falls only if confidence ranks well"]
+    C --> D["Poorly ranked confidence: risk stays high"]
+    E["Tune threshold on test set"] --> F["Overfit threshold, optimistic risk"]
+    F --> G["Fit on validation, test once"]
+    D --> G

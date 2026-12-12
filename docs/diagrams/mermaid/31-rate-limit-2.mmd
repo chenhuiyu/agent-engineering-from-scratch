@@ -1,0 +1,7 @@
+graph LR
+    A["Capacity 3, rate 2/s"] --> B["t=0: take 1, take 1, take 1"]
+    B --> C["Bucket empty"]
+    C --> D["t=0: take 1, reject"]
+    D --> E["t=0.5: refill +1 token"]
+    E --> F["t=0.5: take 1, allow"]
+    F --> G["b(t) = min(C, b(t0) + r*(t-t0))"]

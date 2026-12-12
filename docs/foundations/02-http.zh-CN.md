@@ -2,6 +2,12 @@
 
 [English](02-http.md) · [基础导航](README.zh-CN.md)
 
+## 本讲义分篇
+
+- [第 1 部分：这是什么，为什么重要; 请求与响应; Offset 分页与游标分页](02-http.zh-CN.md)
+- [第 2 部分：重试与截止时间; 异步与并发](02-http-part-2.zh-CN.md)
+- [第 3 部分：数据库基础; 常见故障模式; 实践](02-http-part-3.zh-CN.md)
+
 本文配合第 2–3 课。假设你会写基础 Python，但不假设你调用过 Web API 或写过并发代码。内容对应 [第 02 课](../../lessons/02-http-pagination/README.md)、[第 03 课](../../lessons/03-async-resilience/README.md) 和 [第 20 课](../../lessons/20-retry/README.md)；幂等与租户隔离部分会在 [第 28 课](../../lessons/28-outbox/README.md) 和 [第 30 课](../../lessons/30-tenant-isolation/README.md) 再次出现。
 
 对这些前置知识不熟？先读配套页面 [HTTP 基础](../basics/http-basics.zh-CN.md)，它用大白话加小例子讲清请求、URL 和状态码，再回到本文。
@@ -30,6 +36,25 @@ Accept: application/json
 
 状态码按类别划分：2xx 成功（200 OK、201 Created、204 No Content）、3xx 重定向、4xx 客户端错误（400 请求错误、401 未认证、403 禁止、404 未找到、429 限流）、5xx 服务端错误（500 内部错误、502/503/504 网关与可用性故障）。类别决定重试策略：永远不要重试 400 或 403——请求本身错了，再试还是错；429 只在等完 `Retry-After` 延迟后重试；5xx 或网络错误用退避重试。401 是“我不知道你是谁”，403 是“我知道你是谁，答案是不行”——用同一凭证重试 403 毫无意义，而把它放进重试循环是账号被锁的常见方式。
 
+![状态码类别决定重试策略：400/403 绝不重试，429 只在 Retry-After 之后重试，5xx 用退避重试。](../diagrams/mermaid/foundations-02-http-1.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    A["Request: method + URL<br/>+ headers + body"] --> B["Response: status<br/>+ headers + body"]
+    B --> C{"Status class?"}
+    C -- "2xx success" --> D["200 OK, 201 Created<br/>204 No Content"]
+    C -- "4xx client error" --> E["400 / 403: never retry<br/>the request itself is wrong"]
+    C -- "429 rate-limited" --> F["Retry only after<br/>the Retry-After delay"]
+    C -- "5xx server error" --> G["Retry with<br/>exponential backoff"]
+    E --> H["401 = identity unknown<br/>403 = known, answer is no<br/>retrying 403 can lock the account"]
+```
+</details>
+
+*图 1：状态码类别决定重试策略：400/403 绝不重试，429 只在 Retry-After 之后重试，5xx 用退避重试。*
+
 ### 承载契约的请求头
 
 三个请求头承担大部分协调工作。`Authorization: Bearer <token>` 承载身份；`Idempotency-Key: <uuid>` 让写操作可安全重试；`Retry-After: 120` 精确告诉被限流的客户端要等多久，无视它的客户端等于选择再被限流一次。另外两个对 agent 很重要：`Content-Type: application/json` 说明如何解析请求体；客户端生成并发送的 `request-id` 让双方能在日志里关联同一次逻辑调用。记 request ID，绝不记 token。
@@ -52,6 +77,26 @@ Offset：`GET /orders?offset=20&limit=10`。实现简单，但翻页之间插入
 取 100 个订单，每页 10 条。读完第 2 页（已读 1–20 号）后，3 个新订单插到列表最前面。下一条请求 `offset=20` 返回的其实是原来排在 18–27 位的条目：18、19、20 号被读了第二遍。客户端最终仍拿到全部 100 条，但其中 3 条重复——如果客户端在累加订单金额，就有 3 笔被重复计算。再看反面：不是插入，而是翻第 3 页之前从最前面删掉 3 个订单。`offset=20` 返回的变成原来排在 24–33 位的条目，于是 21、22、23 号永远不会被返回。客户端以为自己拿到了 97 个订单（共 100 个），全程没有任何错误。这就是要记住的不对称性：插入导致重复，删除导致悄悄遗漏，只有删除会丢数据。固定在稳定排序键上的游标（例如“创建时间早于 T 的所有记录，按 ID 排序”）不会漂移，因为位置由数据本身定义，而不是由一个会在底下移位的计数定义。
 
 收集器的防御手段既便宜又机械：维护一个 ID 的 `seen` 集合并统计重复数；维护一个游标的 `visited` 集合，重复即硬失败而非警告；限制总页数（100 条、每页 10 条，诚实页数是 10，50 页的预算给空页留了余地，同时仍能 bound 住失控循环）；限制总耗时。[第 02 课](../../lessons/02-http-pagination/README.md) 会练习这四项。
+![100 个订单上的 offset 漂移：插入让 18–20 号重复，删除让 21–23 号悄悄丢失，客户端只看到 97/100 且无任何错误。](../diagrams/mermaid/foundations-02-http-2.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+flowchart TD
+    A["100 orders, 10 per page<br/>pages 1-2 read: items 1-20"] --> B["3 new orders inserted<br/>at the top"]
+    B --> C["offset=20 now returns<br/>old positions 18-27"]
+    C --> D["Items 18, 19, 20 read twice<br/>order totals double-counted"]
+    A --> E["3 orders deleted<br/>from the top"]
+    E --> F["offset=20 now returns<br/>old positions 24-33"]
+    F --> G["Items 21, 22, 23 never returned<br/>client believes it has 97 of 100<br/>no error anywhere"]
+    D --> H["Inserts cause duplicates<br/>Deletes cause silent omissions<br/>only deletes lose data"]
+    G --> H
+```
+</details>
+
+*图 2：100 个订单上的 offset 漂移：插入让 18–20 号重复，删除让 21–23 号悄悄丢失，客户端只看到 97/100 且无任何错误。*
+
 
 ```python
 def collect_pages(fetch, first_cursor=None, max_pages=50):
@@ -71,146 +116,31 @@ def collect_pages(fetch, first_cursor=None, max_pages=50):
             return out
     raise TimeoutError(f"pagination exceeded {max_pages} pages")
 ```
+![收集器的四道防线：ID 的 seen 集合、游标的 visited 集合、50 页预算和时间上限。](../diagrams/mermaid/foundations-02-http-3.svg)
 
-## 重试与截止时间
+<details>
+<summary>Diagram source (Mermaid)</summary>
 
-只重试瞬时故障，不是所有异常。请求超时只是本地观察；服务端可能已经完成了写操作。安全重试写操作需要服务端去重契约或对账。带抖动的指数退避能减少同步重试风暴。限制尝试次数与总耗时。
-
-```python
-# 仅作延迟计划示例，不是完整的 HTTP 客户端。
-import random
-rng = random.Random(42)
-delays = [rng.uniform(0, min(8, 0.25 * 2**i)) for i in range(5)]
 ```
-
-### 算例：一次重试计划实际要等多久
-
-上面那段是全抖动指数退避：第 `i` 次尝试等待 0 到 `min(8, 0.25 × 2^i)` 秒之间的均匀随机值。上限依次是 0.25、0.5、1、2、4 秒，5 次重试的最坏等待总和是 7.75 秒；种子为 42 时实际抽到的值是 0.16、0.01、0.28、0.45、2.95 秒，总计 3.84 秒。由此得出两个数字。第一，*最坏情况*比平均值更重要：每次请求超时 2 秒，5 次尝试最多花 5 × 2 秒请求时间加 7.75 秒退避，端到端约 17.75 秒——没有总截止时间的重试策略能把一个 2 秒的操作变成 18 秒，而截止时间正是 bound 住它的东西。第二，抖动让平均情况可以承受：如果 100 个客户端都在 0.25、0.5、1、2、4 秒整点重试，它们的重试会以 5 波、每波 100 请求的同步波形到达；全抖动后同样的 500 次重试分散在同一窗口内，恢复中的服务端峰值负载大约降低波次数的倍数。[第 20 课](../../lessons/20-retry/README.md) 会练习调这些数字。
-
-### 超时没有告诉你发生了什么
-
-超时不是失败——它是信息的缺失。考虑 `POST /refunds`，超时 2 秒。请求在 t = 0.1 秒到达服务端，退款在 t = 0.5 秒写入，响应在回程丢了；t = 2 秒时客户端看到超时，一无所知。盲目重试会产生第二笔退款；不重试则用户不知道退款到底有没有发生。事后只有三条出路，其中只有一条是事前可用的：
-
-1. **幂等键（事前）：** 第一次尝试就带上 `Idempotency-Key: <uuid>`，重试时复用同一个键。服务端把键与结果一起存下来，重复请求返回存好的结果。这是标准答案；[第 28 课](../../lessons/28-outbox/README.md) 展示服务端模式。
-2. **对账（事后）：** 按客户端生成的引用查询退款状态，按服务端实际发生的情况行动。
-3. **接受不确定性（绝不能用于钱）：** 把结果记为未知，交给人处理。对日志行可以，对扣费不行。
-
-规则：结果未知的写操作，没有键绝不能重试，也绝不能报告为失败。它是*未知*。
-
-```python
-import uuid
-
-def refund(client, order_id, amount_cents):
-    key = str(uuid.uuid4())  # 每个逻辑退款一个键，重试时复用
-    return client.post("/refunds",
-                       json={"order_id": order_id, "amount_cents": amount_cents},
-                       headers={"Idempotency-Key": key})
-```
-
-## 异步与并发
-
-协程在 await 点挂起。信号量限制在途请求数；有界队列限制待处理工作量。`asyncio.gather` 按输入顺序返回结果，而非完成顺序。用单调时钟计量耗时。超时应包含端到端预算，而不只是各自独立的请求上限。服务允许 10 QPS 时，只靠并发限制并不能保证 QPS。
-
-示例：10 个独立请求各耗时 100 毫秒。顺序延迟约 1000 毫秒；并发 5 时分两波，约 200 毫秒，忽略调度、排队与服务商限制。这些是示意计算，不是实测值。
-
-```mermaid
 flowchart TD
-    A["Start request"] --> B["Send HTTP request"]
-    B --> C{"Response received?"}
-    C -- "Yes, 2xx" --> D["Return result"]
-    C -- "Yes, 429 / 5xx" --> E{"Retries left and\nwithin deadline?"}
-    E -- Yes --> F["Wait backoff + jitter"]
-    F --> B
-    E -- No --> G["Fail with last status"]
-    C -- "Timeout" --> H["Outcome unknown:\ndo NOT retry blindly"]
-    H --> I["Reconcile by idempotency key\nor reference lookup"]
+    A["collect_pages(fetch, max_pages=50)"] --> B{"Cursor in visited set?"}
+    B -- Yes --> C["Fail loudly<br/>ValueError: cursor repeated"]
+    B -- No --> D["Add cursor to visited"]
+    D --> E["For each item:<br/>id in seen set?"]
+    E -- Yes --> F["Skip the duplicate"]
+    E -- No --> G["Add id to seen, append item"]
+    F --> H{"next_cursor is None?"}
+    G --> H
+    H -- Yes --> I["Return all items"]
+    H -- No --> J{"Pages used up?"}
+    J -- Yes --> K["TimeoutError:<br/>pagination exceeded 50 pages"]
+    J -- No --> B
 ```
+</details>
 
-*图 1：一次请求的生命周期——成功、可重试失败，以及超时分支：超时必须对账，而不是重试。*
+*图 3：收集器的四道防线：ID 的 seen 集合、游标的 visited 集合、50 页预算和时间上限。*
 
-### 算例：Little's Law，以及信号量真正限制的是什么
 
-Little's Law 说，平均在途请求数等于到达速率 × 平均延迟：L = λW。服务允许每秒 10 请求、每次请求耗时 0.2 秒时，系统平均持有 10 × 0.2 = 2 个在途请求。100 QPS、延迟 0.5 秒时是 50 个在途——信号量为 10 会把你限流到 10 / 0.5 = 20 QPS，远低于配额；信号量为 50 刚好够。信号量限制的是*并发*，不是*速率*：信号量为 5、延迟 200 毫秒时，最大吞吐是 5 / 0.2 = 每秒 25 请求，无论服务商允许多高；延迟 20 毫秒时同一信号量允许 250 QPS，轻松冲破 10 QPS 的限制十倍还多。所以并发限制和速率限制是两种不同的工具：信号量保护你自己的资源（socket、内存），令牌桶或固定的请求间隔执行服务商的 QPS。两者都要用，选之前先算数字。[第 03 课](../../lessons/03-async-resilience/README.md) 练习的是测量真实在途数，而不是假设它。
+---
 
-```python
-import asyncio, time
-
-async def fetch_all(urls, limit=5):
-    sem = asyncio.Semaphore(limit)
-    async def one(url):
-        async with sem:
-            await asyncio.sleep(0.1)  # 代替真实请求
-            return url
-    start = time.monotonic()
-    results = await asyncio.gather(*(one(u) for u in urls))
-    elapsed = time.monotonic() - start
-    return results, elapsed
-
-# 10 个请求，各 100 毫秒，并发 5 -> 约 0.2 秒，不是约 1.0 秒。
-```
-
-两个实践中会咬人的 `asyncio` 细节：`asyncio.gather` 按*输入*顺序返回结果，所以第一个请求再慢也不会拖住其他请求，但结果列表仍与输入列表对齐——想按完成顺序处理结果时用 `asyncio.as_completed`；超时必须用 `time.monotonic()` 计量，因为墙钟会往回跳（NTP 校正、夏令时），用 `time.time()` 算的截止时间可能永远等下去或瞬间过期。
-
-## 数据库基础
-
-一行是一条记录；主键唯一标识它。索引加速合适的查询，代价是存储与更新工作。事务把必须同成功或同失败的操作编组。不要拼接不受信任的字符串，改用参数化查询。按用户过滤的查询里，操作者身份来自认证，而不是模型生成的参数。
-
-```python
-import sqlite3
-with sqlite3.connect(":memory:") as db:
-    db.execute("CREATE TABLE orders(owner TEXT, id TEXT, PRIMARY KEY(owner,id))")
-    db.execute("INSERT INTO orders VALUES (?,?)", ("alice", "A100"))
-    assert db.execute("SELECT id FROM orders WHERE owner=?", ("bob",)).fetchall() == []
-db.close()
-```
-
-### 索引、事务及其背后的数字
-
-索引是某一列的第二份副本，按排序存放以便查找。1,000,000 个订单的表，没有索引按 ID 找一个订单平均扫描 500,000 行；有 B 树索引约 log2(1,000,000) ≈ 20 次比较。代价在每次写入时支付：每次插入要更新表加每个索引，5 个索引的表每次插入约做 6 次写；每个索引还占存储——16 字节的 ID 在百万行上建索引约 16 MB 加开销。只给过滤或连接用的列建索引，其他不要。
-
-事务让多次写原子化：要么全部提交，要么全部不提交。对 agent 的规则是作用域：数据库事务只覆盖数据库，不覆盖世界。先在 SQLite 里记“已发起退款”再调支付 API 不是原子的——进程死在两者之间，数据库与支付服务商就不一致，任何事务都修不好。能修好它的是 outbox 模式：把意图（“给 A100 退款”）和记录写在同一个事务里，再由独立 worker 投递意图并标记已投递——正是 [第 28 课](../../lessons/28-outbox/README.md) 实现的模式。上面查询里的租户规则是绝对的：`WHERE` 子句里的 `owner` 来自已认证会话，绝不能来自模型生成的字符串。模型能设定 `owner` 就能读任何人的订单；[第 30 课](../../lessons/30-tenant-isolation/README.md) 就是围绕这个 bug 建的。
-
-### 连接池与背压
-
-连接池是数据库的信号量：池里 10 个连接、50 个并发请求时，40 个请求在等连接。每次查询 200 毫秒，池每秒服务 10 / 0.2 = 50 次查询，排在 40 深队列末尾的请求在查询开始前要等约 40 / 10 × 0.2 = 0.8 秒——这段延迟查询本身永远看不到。池耗尽时正确的做法是短暂等待、快速失败并给出清晰错误，或 shedding load——绝不能无限制地开新连接，因为每个连接都要数据库的内存与文件描述符，无界的池会把一个变慢的数据库变成一个崩溃的数据库。按 Little's Law（速率 × 延迟）定池大小，给 checkout 设等待超时，把池等待时间作为独立指标记录。
-
-## 常见故障模式
-
-每条遵循同一格式：症状 → 根本原因 → 如何发现 → 如何修复或预防。
-
-1. **重试风暴。**
-   症状：服务商从 30 秒故障中恢复后立刻再次倒下，请求量是平时的 5–10 倍。根本原因：每个客户端都按固定计划重试且无抖动，重试同步成波。发现：画出故障期间与恢复后的请求速率图；固定间隔的同步尖峰就是特征。修复：带全抖动的指数退避、限制尝试次数、设总截止时间；再加熔断器，让失败的依赖在冷却期内完全停止调用。见 [第 20 课](../../lessons/20-retry/README.md)。
-
-2. **把写操作超时当成失败。**
-   症状：响应变慢后出现重复扣费或重复退款；客户端日志写“失败”，服务端日志写“成功”。根本原因：超时写操作无幂等键就重试，或把未知结果报告为失败。发现：对账——按订单统计退款数；一个请求对应两笔退款就是这个 bug。修复：每个逻辑操作一个幂等键，重试时复用；先按引用对账，再判定结果是否为失败。
-
-3. **游标循环：永远跑不完的收集器。**
-   症状：分页任务跑几小时，反复取同一批页面，返回列表里重复越来越多。根本原因：服务端重复返回某个游标（bug，或游标过期后重置到更早的页），客户端无限跟进。发现：用 `visited` 游标集合——重复是硬失败，不是警告——再加页数预算。修复：重复游标显式失败，限制总页数与总时间，入库时按 ID 去重。
-
-4. **Offset 分页悄悄跳过记录。**
-   症状：报表合计 97 个订单，数据库里有 100 个，没有任何错误。根本原因：翻页之间删除行导致之后每个 offset 移位，3 条记录永远不会被返回（见上文算例）。发现：服务端提供总数时与收集数比对；用第二来源对 ID 做 reconciling。修复：用稳定排序键的游标分页，或对查询做快照；没有总数时要对账，而不是信任计数。
-
-5. **把信号量当速率限制器。**
-   症状：明明“并发只有 5”，10 QPS 的服务商还是限流了客户端。根本原因：延迟 20 毫秒时信号量 5 允许 250 QPS——并发不是速率。发现：测量实际每秒请求数，而不是在途数。修复：在信号量之外加令牌桶或最小请求间隔（10 QPS 即每 100 毫秒一请求）；信号量保护你的 socket，令牌桶保护服务商。
-
-6. **连接池耗尽。**
-   症状：CPU 大量空闲时请求却超时，延迟随负载线性增长。根本原因：池小于 Little's Law 对当前负载的要求，请求在排队等连接。发现：把池 checkout 等待时间与查询时间分开记录；checkout 占主导时瓶颈就是池。修复：按速率 × 延迟定池大小，设 checkout 超时，快速失败而不是无界排队。
-
-7. **幂等键冲突。**
-   症状：两笔不同的退款返回第一笔退款的结果，第二笔退款从未发生。根本原因：键按*每次尝试*生成而非按*逻辑操作*生成——更糟的是所有操作复用 `"refund"` 这样的固定键。发现：把键、载荷哈希与结果一起记日志；一个键对应两个不同载荷就是冲突。修复：每个逻辑操作生成一个 UUID，重试时复用；服务端对携带不同载荷的复用键应拒绝，而不是悄悄返回存好的结果。
-
-8. **把空页误认为结束。**
-   症状：大数据集上收集提前停止，只返回一小部分记录。根本原因：客户端把“本页没有条目”当成“没有更多页”，但 API 返回了带 next 游标的空页（过滤后或最终一致的页面）。发现：记录每页大小；以带游标的空页结束的运行值得怀疑。修复：只在契约规定的结束信号出现时停止——即 next 游标缺失——并在页数预算内跟随游标穿过空页。
-
-## 实践
-
-1. 实现一个假分页端点与客户端。加入瞬时 429、重复游标、空页与慢响应。测量最大活跃调用数。
-2. 设计一个带幂等键的 POST 退款请求，解释为什么服务端必须强制执行它。
-3. 用 100 条的列表复现 offset 漂移算例：在页面之间从最前面插入 3 条，数重复数；删除 3 条，数跳过数。
-4. 算一次重试预算：每次请求超时 2 秒、5 次尝试、上限 0.25/0.5/1/2/4 秒——最坏总时间是多少，你会设怎样的端到端截止时间？
-5. 用 Little's Law 定池大小：50 QPS、延迟 200 毫秒——在途请求多少、信号量选多大？延迟翻倍到 400 毫秒时有何变化？
-6. 写一个允许 10 QPS 的令牌桶限流器，用计数器证明：信号量 5 在 20 毫秒延迟下本可允许约 250 QPS。
-7. 模拟一次超时写操作：假服务端执行退款但丢了响应。证明盲目重试会重复扣费，而复用同一个幂等键不会。
-8. 写一个收集器：重复游标时大声失败、到页数预算时停止；用第 3 页后循环游标的假端点测试它。
-
-阅读 [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)、[Python asyncio](https://docs.python.org/zh-cn/3/library/asyncio.html) 与 [sqlite3](https://docs.python.org/zh-cn/3/library/sqlite3.html)。
+[基础导航](README.zh-CN.md) · [下一部分：第 2 部分](02-http-part-2.zh-CN.md) →

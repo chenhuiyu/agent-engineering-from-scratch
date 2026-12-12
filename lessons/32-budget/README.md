@@ -10,7 +10,11 @@ Agent cost accumulates across model calls, retries and tools. Reserve a worst-ca
 
 Figure: spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
 
-```mermaid
+![Cost budgets and reservations — diagram](../../docs/diagrams/mermaid/32-budget.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Start task"] --> B["Track spend"]
     B --> C["Near cap?"]
@@ -21,10 +25,32 @@ graph TD
     F -->|"no"| E
     E --> B
 ```
+</details>
 
 ## 2. Worked engineering example
 
 Budget 100 units: reserve 60, reject another 60, settle first at 30 and free 30 units.
+
+Figure: settling the first reservation at 30 frees 30 units, so the second reservation then succeeds.
+
+![Worked example: reserve 60, reject, settle, retry](../../docs/diagrams/mermaid/32-budget-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant B as Budget limit 100
+    participant A as Agent
+    A->>B: reserve(key1, max 60)
+    B-->>A: true, reserved 60
+    A->>B: reserve(key2, max 60)
+    B-->>A: false, only 40 left
+    A->>B: settle(key1, actual 30)
+    B-->>A: freed 30, spent 30
+    A->>B: reserve(key2, max 60)
+    B-->>A: true, 70 available
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -39,6 +65,26 @@ python scripts/check.py 32-budget --exercise
 ## 4. Advanced assignment
 
 Add atomic distributed reservations and an explicit uncertain state for timed-out billable calls; compare budget per task versus per user.
+
+Figure: duplicate keys, over-reservation actuals and invalid costs are rejected; money uses integer minor units or Decimal.
+
+![Budget rejections and the float-money trap](../../docs/diagrams/mermaid/32-budget-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Budget rules"] --> B["Duplicate reserve key"]
+    A --> C["Actual above reservation"]
+    A --> D["Nonpositive or invalid cost"]
+    A --> E["Float money rounding"]
+    B --> F["Reject"]
+    C --> F
+    D --> F
+    E --> G["Use integer minor units or Decimal"]
+    F --> H["Completed keys preserved"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

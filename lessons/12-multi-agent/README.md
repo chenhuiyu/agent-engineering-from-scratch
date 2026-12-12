@@ -12,7 +12,11 @@ A multi-agent system separates tasks across specialized roles. A router assigns 
 
 Figure: a router sends each task to one specialist, handoffs carry explicit state, and one agent owns each side effect.
 
-```mermaid
+![Multi-agent routing and handoffs — diagram](../../docs/diagrams/mermaid/12-multi-agent.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["User request"] --> B["Router"]
     B --> C["Billing agent"]
@@ -23,10 +27,30 @@ graph TD
     E --> F
     F --> G["Single owner acts"]
 ```
+</details>
 
 ## 2. Walk through a concrete example
 
 Route a support intent to a named specialist. The specialist can finish or hand off to another specialist. A visited set detects simple cycles; a hop budget bounds work. The lab models handoffs as names rather than nested model calls.
+
+Figure: the router sends a billing intent to the billing agent, which hands off with state to shipping; a visited set detects cycles and max_hops=4 bounds the work.
+
+![Handoff sequence: router to specialists — diagram](../../docs/diagrams/mermaid/12-multi-agent-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant R as Router
+    participant B as Billing agent
+    participant S as Shipping agent
+    R->>B: route billing intent
+    B-->>R: next shipping
+    R->>S: handoff with state
+    S-->>R: answer
+    Note over R,S: visited set detects cycles, max_hops 4 bounds work
+```
+</details>
 
 ## 3. Read and run the example
 
@@ -53,6 +77,23 @@ python scripts/check.py 12-multi-agent --exercise
 ## 5. Stretch assignment
 
 Compare a single-agent baseline with routed specialists using task success, number of model calls and latency.
+
+Figure: an unknown name, a repeated name or an exhausted hop budget all raise RuntimeError; compare single-agent and routed setups on success, model calls and latency.
+
+![Handoff failure modes — diagram](../../docs/diagrams/mermaid/12-multi-agent-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["handoff start, handlers, max_hops 4"] --> B["Handler returns answer or next"]
+    B -->|"next unknown"| C["RuntimeError"]
+    B -->|"next visited before"| D["Cycle: RuntimeError"]
+    B -->|"hops exhausted"| E["Budget spent: RuntimeError"]
+    B -->|"answer"| F["Return answer"]
+    G["Single agent vs routed"] --> H["Compare success, model calls, latency"]
+```
+</details>
 
 ## 6. Check your understanding
 

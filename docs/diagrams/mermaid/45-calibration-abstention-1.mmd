@@ -1,0 +1,8 @@
+graph TD
+    A["Rows: (p, correct)"] --> B["Brier = mean((p - y)^2)"]
+    B --> C["Calibration quality"]
+    A --> D["Threshold tau"]
+    D --> E["Coverage = accepted / N"]
+    E --> F["Selective risk = errors / accepted"]
+    F --> G["Fit threshold on validation"]
+    G --> H["Evaluate once on held-out"]

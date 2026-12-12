@@ -26,3 +26,11 @@
 | [WebArena](https://webarena.dev/) | 网页任务与最终状态检查 |
 | [AgentBench](https://arxiv.org/abs/2308.03688) | 跨环境 Agent 评估 |
 | [τ-bench](https://arxiv.org/abs/2406.12045) | 工具、Agent、用户交互和可靠性 |
+
+## 图解总览
+
+![课程地图：从 L0 系统到 L5 架构。](diagrams/mermaid/readme-overview.svg)
+
+![Python 基础：其他一切建立其上的积木。](diagrams/mermaid/basics-python-basics-1.svg)
+
+![检索：RAG 如何把文档变成答案。](diagrams/mermaid/09-rag-retrieval.svg)

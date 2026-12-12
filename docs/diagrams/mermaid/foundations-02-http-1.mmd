@@ -1,0 +1,8 @@
+flowchart TD
+    A["Request: method + URL<br/>+ headers + body"] --> B["Response: status<br/>+ headers + body"]
+    B --> C{"Status class?"}
+    C -- "2xx success" --> D["200 OK, 201 Created<br/>204 No Content"]
+    C -- "4xx client error" --> E["400 / 403: never retry<br/>the request itself is wrong"]
+    C -- "429 rate-limited" --> F["Retry only after<br/>the Retry-After delay"]
+    C -- "5xx server error" --> G["Retry with<br/>exponential backoff"]
+    E --> H["401 = identity unknown<br/>403 = known, answer is no<br/>retrying 403 can lock the account"]

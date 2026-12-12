@@ -1,0 +1,13 @@
+flowchart TD
+    A["Six LLM failure modes"] --> B["Temperature confusion:<br/>T = 0 still hallucinates"]
+    A --> C["JSON valid, factually wrong:<br/>wrong tenant's order ID"]
+    A --> D["Prompt-cache staleness:<br/>old instructions still apply"]
+    A --> E["Context overflow mid-loop:<br/>dies on turn six"]
+    A --> F["Tool-schema drift:<br/>model calls a tool that<br/>no longer exists"]
+    A --> G["Sampling non-determinism:<br/>evals flap with no code change"]
+    B --> H["Common thread: the fix lives<br/>in the runtime, not in the prompt"]
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H

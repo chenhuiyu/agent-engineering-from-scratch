@@ -2,6 +2,14 @@
 
 [English](EXPERT.md) · [中文](EXPERT.zh-CN.md)
 
+
+![Durable execution: checkpoints that survive crashes.](diagrams/mermaid/27-checkpoint.svg)
+
+![Fencing tokens: rejecting stale workers in distributed execution.](diagrams/mermaid/41-fencing-tokens-1.svg)
+
+![Security: trust boundaries, least privilege and approval binding.](diagrams/mermaid/16-security.svg)
+
+
 These are research and design assignments, not implemented production systems. Submit an RFC, implementation/experiment, baseline, tests, results, limitations and reproduction commands.
 
 ## 1. Long-running harness

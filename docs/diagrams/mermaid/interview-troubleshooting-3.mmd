@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Good["Strong answer"]
+        G1["Contain first if leak"]
+        G2["Trace evidence: span and slice"]
+        G3["Root cause by layer"]
+        G4["Regression test and audit"]
+    end
+    subgraph Weak["Weak answer"]
+        W1["Guesses a cause"]
+        W2["No trace or slice"]
+        W3["Fixes the symptom only"]
+        W4["No test to prevent recurrence"]
+    end
+    G1 --> G2 --> G3 --> G4
+    W1 --> W2 --> W3 --> W4

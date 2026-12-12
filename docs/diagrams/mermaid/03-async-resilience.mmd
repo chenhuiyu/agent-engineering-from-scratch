@@ -1,0 +1,8 @@
+graph LR
+    A["Requests"] --> B["Semaphore"]
+    B --> C["Run up to N"]
+    C --> D["Timeout?"]
+    D -->|"no"| E["Collect result"]
+    D -->|"yes"| F["Cancel task"]
+    F --> G["Reconcile before retry"]
+    E --> H["Ordered results"]

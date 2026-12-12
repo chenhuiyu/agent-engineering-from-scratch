@@ -1,0 +1,9 @@
+graph TD
+    A["Attempt"] --> B["Success?"]
+    B -->|"yes"| C["Return"]
+    B -->|"no"| D["Transient?"]
+    D -->|"no"| E["Fail fast"]
+    D -->|"yes"| F["Deadline left?"]
+    F -->|"no"| G["Give up"]
+    F -->|"yes"| H["Backoff with jitter"]
+    H --> A

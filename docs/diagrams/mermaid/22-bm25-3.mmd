@@ -1,0 +1,7 @@
+graph LR
+    A["BM25 lexical"] --> B["Exact IDs and rare terms win"]
+    A --> C["No paraphrase matching"]
+    D["Dense embeddings"] --> E["Paraphrase and meaning win"]
+    D --> F["Exact codes can be missed"]
+    G["Lab"] --> H["Scan all documents"]
+    I["Production"] --> J["Inverted index avoids full scan"]

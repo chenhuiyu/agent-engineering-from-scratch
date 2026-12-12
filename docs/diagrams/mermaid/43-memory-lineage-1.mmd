@@ -1,0 +1,7 @@
+graph TD
+    A["Sources"] --> B["Derived artifacts"]
+    B --> C["Derivation DAG"]
+    C --> D["affected(edges, targets)"]
+    D --> E["Transitive closure"]
+    E --> F["Impact set in O(V+E)"]
+    F --> G["Delete target + all dependents"]

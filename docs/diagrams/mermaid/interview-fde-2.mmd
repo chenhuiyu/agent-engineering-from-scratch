@@ -1,0 +1,8 @@
+flowchart TD
+    L["Listen: what does the client actually want?"] --> R["Restate the constraint in writing"]
+    R --> F["Reframe: a measured target, not a guarantee"]
+    F --> D["Propose design: guardrails, approval, evals"]
+    D --> S["Get written sign-off on scope and SLO"]
+    S --> P["Pilot narrow: one workflow, one group, metrics from day one"]
+    P --> V["Decide go or no-go from data"]
+    F -->|client accepts no error| H["Scope is a human-in-the-loop tool"]

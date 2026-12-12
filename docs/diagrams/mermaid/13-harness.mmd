@@ -1,0 +1,7 @@
+graph LR
+    A["Step with op id"] --> B["Checkpoint state"]
+    B --> C["Execute once"]
+    C --> D["Persist result"]
+    D --> E["Acknowledge"]
+    F["Retry same op id"] --> G["Return stored result"]
+    G --> E

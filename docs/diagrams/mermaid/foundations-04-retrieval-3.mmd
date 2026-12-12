@@ -1,0 +1,6 @@
+flowchart TD
+    A["Embeddings from different models<br/>live in different spaces"] --> B["Same dimension does NOT mean<br/>compatible: never mix versions<br/>in one index"]
+    B --> C["Model upgrade:<br/>re-embed the whole corpus"]
+    D["An embedding is not a reversible<br/>copy of the text"] --> E["But it can still leak information"]
+    E --> F["Treat stored embeddings<br/>as sensitive data"]
+    A --> G["Similar meanings land near<br/>each other: reset my password<br/>near forgot my login credentials"]

@@ -10,7 +10,11 @@
 
 图：路由器为每个任务匹配模型——简单任务用便宜快速的小模型，困难任务用大模型。
 
-```mermaid
+![模型级联与质量成本前沿 — 图表](../../docs/diagrams/mermaid/36-model-routing.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Task arrives"] --> B["Router scores task"]
     B --> C["Easy task?"]
@@ -20,10 +24,28 @@ graph TD
     E --> F
     F --> G["Log cost and quality"]
 ```
+</details>
 
 ## 2. 工程案例
 
 小模型成本 1、大模型 5、升级率 20%，期望成本 2，全部大模型为 5；仅示例。
+
+图：小模型成本 1、大模型成本 5、升级率 20% 时，期望成本为 2。
+
+![级联算术：期望成本 2，对比全用大模型 5](../../docs/diagrams/mermaid/36-model-routing-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Small model cost 1"] --> C["Expected cost"]
+    B["Large model cost 5"] --> C
+    D["Escalation rate 20 percent"] --> C
+    C --> E["C = 1 + 0.2*5 = 2"]
+    E --> F["vs always-large: 5"]
+    F --> G["Save 60 percent when routing works"]
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -38,6 +60,25 @@ python scripts/check.py 36-model-routing --exercise
 ## 4. 进阶研究作业
 
 在开发轨迹扫描阈值，在质量和安全约束下选择，报告独立集质量与真实成本。
+
+图：在质量、成本与延迟三项上同时被击败的选项是被支配的；其余构成前沿。
+
+![帕累托前沿：被支配的选项出局](../../docs/diagrams/mermaid/36-model-routing-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Options: quality, cost, latency"] --> B["Option X dominated?"]
+    B -->|yes: another option is better on all three| C["Drop X"]
+    B -->|no| D["Keep X on frontier"]
+    C --> E["frontier(options)"]
+    D --> E
+    E --> F["Return sorted non-dominated IDs"]
+    G["Cheap model confidently wrong"] --> H["Confidence thresholds need calibration"]
+    H --> F
+```
+</details>
 
 ## 5. 验收与阅读
 

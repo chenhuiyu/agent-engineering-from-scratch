@@ -1,0 +1,13 @@
+flowchart TD
+    A["collect_pages(fetch, max_pages=50)"] --> B{"Cursor in visited set?"}
+    B -- Yes --> C["Fail loudly<br/>ValueError: cursor repeated"]
+    B -- No --> D["Add cursor to visited"]
+    D --> E["For each item:<br/>id in seen set?"]
+    E -- Yes --> F["Skip the duplicate"]
+    E -- No --> G["Add id to seen, append item"]
+    F --> H{"next_cursor is None?"}
+    G --> H
+    H -- Yes --> I["Return all items"]
+    H -- No --> J{"Pages used up?"}
+    J -- Yes --> K["TimeoutError:<br/>pagination exceeded 50 pages"]
+    J -- No --> B

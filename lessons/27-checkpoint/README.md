@@ -10,7 +10,11 @@ A checkpoint records completed work and enough state to resume. Persist after su
 
 Figure: each step persists its state before moving on, so a crash resumes from the last checkpoint instead of restarting.
 
-```mermaid
+![Durable workflow checkpoints — diagram](../../docs/diagrams/mermaid/27-checkpoint.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Run step"] --> B["Persist checkpoint"]
     B --> C["Advance"]
@@ -20,10 +24,33 @@ graph TD
     E --> F["Verify state"]
     F --> G["Resume next step"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 A three-stage pipeline fails on step 2. Resume reuses step 1 result and executes step 2 again.
+
+Figure: the checkpoint after step 1 is reused; only step 2 is re-executed.
+
+![Three-stage pipeline: crash on step 2, resume](../../docs/diagrams/mermaid/27-checkpoint-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant R as Runner
+    participant S as State store
+    R->>R: step 1 ok
+    R->>S: checkpoint after step 1
+    R->>R: step 2 fails
+    Note over R: crash
+    R->>S: load checkpoint
+    S-->>R: step 1 result
+    R->>R: skip step 1, rerun step 2
+    R->>S: checkpoint after step 2
+    R->>R: step 3 ok
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -38,6 +65,24 @@ python scripts/check.py 27-checkpoint --exercise
 ## 4. Advanced assignment
 
 Persist state atomically in SQLite, inject crashes at every transition, and document why non-idempotent external tools need reconciliation.
+
+Figure: a crash after the external effect but before the checkpoint leaves the resume unsure whether the step ran.
+
+![The ambiguity window: crash between effect and checkpoint](../../docs/diagrams/mermaid/27-checkpoint-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Execute step"] --> B["External effect happens"]
+    B --> C["Crash before checkpoint"]
+    C --> D["Resume sees step as not done"]
+    D --> E["Re-run duplicates the effect"]
+    F["Rule: update state only after success"] --> G["Gap remains: effect vs checkpoint"]
+    E --> G
+    G --> H["Needs idempotent tools + reconciliation"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

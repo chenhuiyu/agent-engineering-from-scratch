@@ -1,0 +1,8 @@
+graph TD
+    A["Task arrives"] --> B["Router scores task"]
+    B --> C["Easy task?"]
+    C -->|"yes"| D["Small model"]
+    C -->|"no"| E["Large model"]
+    D --> F["Answer"]
+    E --> F
+    F --> G["Log cost and quality"]

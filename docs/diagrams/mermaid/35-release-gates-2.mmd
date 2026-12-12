@@ -1,0 +1,10 @@
+graph TD
+    A["gate(n, quality, baseline, p95, violations)"] --> B["violations > 0?"]
+    B -->|yes| C["Rollback"]
+    B -->|no| D["quality drop > 0.02?"]
+    D -->|yes| C
+    D -->|no| E["p95 > 2000ms?"]
+    E -->|yes| C
+    E -->|no| F["n < 100?"]
+    F -->|yes| G["Hold"]
+    F -->|no| H["Promote"]

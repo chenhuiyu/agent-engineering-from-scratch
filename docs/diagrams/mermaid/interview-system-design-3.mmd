@@ -1,0 +1,7 @@
+flowchart TD
+    S["Requirements and support taxonomy"] --> T["Tools: reads vs writes, approval, audit log"]
+    T --> D["Data: grounding, memory, tenancy"]
+    D --> G["Guardrails: input, tool calls, output"]
+    G --> E["Evals: fixed tasks, trace scoring, slices"]
+    E --> R["Rollout: canary, kill switch, rollback"]
+    R --> O["Observability: success rate, p95, cost per task"]

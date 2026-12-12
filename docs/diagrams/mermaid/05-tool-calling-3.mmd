@@ -1,0 +1,9 @@
+graph TD
+    A["Model requests a tool"] --> B["In registry?"]
+    B -->|"no"| C["unknown_tool error"]
+    B -->|"yes"| D["Read-only or mutating?"]
+    D -->|"read-only"| E["Execute: lookup_stock"]
+    D -->|"mutating"| F["Needs auth and approval"]
+    F -->|"not registered"| C
+    G["Stretch rule"] --> H["Unregistered mutation is impossible"]
+    H --> I["Even if the model asks for it"]

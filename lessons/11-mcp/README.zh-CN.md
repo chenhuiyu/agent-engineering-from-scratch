@@ -8,7 +8,11 @@ MCP 将模型应用与外部能力连接；JSON-RPC 是消息层，包含请求 
 
 图：宿主通过 JSON-RPC 与服务器通信——请求带 ID，响应按 ID 匹配，发现的工具不等于可信。
 
-```mermaid
+![MCP 与 JSON-RPC 基础 — 图表](../../docs/diagrams/mermaid/11-mcp.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 sequenceDiagram
     participant H as Host
     participant S as MCP Server
@@ -22,10 +26,31 @@ sequenceDiagram
     T-->>S: result
     S-->>H: result id 42
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 构造工具列表请求；检查响应协议版本、ID 及 result。错误响应或不匹配 ID 拒绝。
+
+图：2.0 请求带 id、method 和可选 params；响应 id 必须匹配，result 和 error 二选一，id 或版本错误、缺失 result 都会抛 ValueError。
+
+![JSON-RPC 请求与响应信封 — 图表](../../docs/diagrams/mermaid/11-mcp-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["JSON-RPC 2.0 request"] --> B["jsonrpc: 2.0"]
+    A --> C["id: request id"]
+    A --> D["method: tools/list"]
+    A --> E["params: optional"]
+    F["Response"] --> G["id must match request id"]
+    F --> H["result OR error, never both"]
+    G --> I["Wrong id or version?"]
+    I -->|"yes"| J["ValueError"]
+    H --> K["Missing result? ValueError"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -48,6 +73,24 @@ python scripts/check.py 11-mcp --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：initialize 协商能力，tools/list 发现工具，tools/call 执行调用；发现的工具不等于可信或已授权，服务器输出都是不可信数据。
+
+![MCP 生命周期：初始化、协商、发现、调用 — 图表](../../docs/diagrams/mermaid/11-mcp-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["initialize"] --> B["Capability negotiation"]
+    B --> C["tools/list"]
+    C --> D["tools/call"]
+    D --> E["Result matched by id"]
+    F["Discovered tool"] --> G["Not automatically trusted"]
+    G --> H["Not automatically authorized"]
+    I["Server descriptions and outputs"] --> J["Untrusted data"]
+```
+</details>
 
 ## 6. 延伸学习
 

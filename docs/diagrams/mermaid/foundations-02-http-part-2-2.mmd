@@ -1,0 +1,8 @@
+flowchart TD
+    A["Attempt 1, timeout 2 s"] --> B["Backoff cap 0.25 s<br/>seed 42 drew 0.16 s"]
+    B --> C["Attempt 2, timeout 2 s"] --> D["Backoff cap 0.5 s<br/>drew 0.01 s"]
+    D --> E["Attempt 3, timeout 2 s"] --> F["Backoff cap 1 s<br/>drew 0.28 s"]
+    F --> G["Attempt 4, timeout 2 s"] --> H["Backoff cap 2 s<br/>drew 0.45 s"]
+    H --> I["Attempt 5, timeout 2 s"] --> J["Backoff cap 4 s<br/>drew 2.95 s"]
+    J --> K["Worst case: 5 x 2 s + 7.75 s<br/>= 17.75 s end to end<br/>actual draws total 3.84 s"]
+    K --> L["A retry policy without<br/>an overall deadline turns<br/>a 2 s operation into 18 s"]

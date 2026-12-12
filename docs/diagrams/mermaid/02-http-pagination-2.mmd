@@ -1,0 +1,9 @@
+graph TD
+    A["HTTP response"] --> B["Status code"]
+    B -->|"401"| C["Auth required: add credentials"]
+    B -->|"403"| D["Forbidden: do not retry"]
+    B -->|"429"| E["Rate limited: honor Retry-After"]
+    B -->|"5xx"| F["Server failure: bounded retry"]
+    B -->|"2xx"| G["Success: read body"]
+    E --> H["Backoff with a bounded budget"]
+    F --> H

@@ -1,0 +1,7 @@
+flowchart LR
+    A["Input text"] --> B["Tokenizer: text → token IDs"]
+    B --> C["Transformer: IDs → hidden states"]
+    C --> D["LM head: logits over vocabulary"]
+    D --> E["Softmax ÷ temperature → probabilities"]
+    E --> F["Sample / greedy-pick one token"]
+    F --> G["Append token, repeat until stop"]

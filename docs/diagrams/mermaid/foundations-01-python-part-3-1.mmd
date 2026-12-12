@@ -1,0 +1,9 @@
+flowchart TD
+    A["Validator test matrix"] --> B["3 argument shapes<br/>valid, missing field, wrong type"]
+    A --> C["2 roles<br/>owner, stranger"]
+    A --> D["2 transports<br/>well-formed JSON, malformed JSON"]
+    B --> E["3 x 2 x 2 = 12 cases<br/>small enough to enumerate"]
+    C --> E
+    D --> E
+    E --> F["The case people forget:<br/>stranger + valid shape<br/>must raise PermissionError"]
+    F --> G["Past about 30 cases:<br/>stop hand-enumerating,<br/>switch to property checks"]

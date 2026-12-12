@@ -1,0 +1,9 @@
+graph LR
+    A["New version"] --> B["Canary: small cohort"]
+    B --> C["Compare vs stable baseline"]
+    C --> D["Monitor quality + latency"]
+    D --> E["Regression?"]
+    E -->|yes| F["Rollback"]
+    E -->|no| G["Promote wider"]
+    H["Shadow execution"] --> I["No side effects"]
+    I --> C

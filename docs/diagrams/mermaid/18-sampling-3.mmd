@@ -1,0 +1,8 @@
+graph LR
+    A["Greedy decoding"] --> B["Most likely token each step"]
+    A --> C["Reproducible"]
+    D["Nucleus top-p sampling"] --> E["Sample from smallest set over p"]
+    D --> F["Diverse, less reproducible"]
+    G["Temperature"] --> H["Low: sharper, near greedy"]
+    G --> I["High: flatter, more diverse"]
+    J["Entropy H"] --> K["Measures uncertainty, not truth"]

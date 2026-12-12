@@ -10,7 +10,11 @@ A citation should point to an accessible source and support a claim. Existence c
 
 Figure: every claim needs evidence — supported claims cite it, unsupported ones abstain instead of inventing a source.
 
-```mermaid
+![Evidence grounding and citation validation — diagram](../../docs/diagrams/mermaid/37-grounding.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Claim"] --> B["Find evidence"]
     B --> C["Evidence supports?"]
@@ -20,10 +24,31 @@ graph TD
     B --> F["No evidence found"]
     F --> E
 ```
+</details>
 
 ## 2. Worked engineering example
 
 An answer cites document A with a quote that exists only in B. Reject rather than guess a replacement.
+
+Figure: a claim citing doc A with a quote that exists only in B is rejected, not repaired by guessing.
+
+![Worked example: a quote that lives only in doc B](../../docs/diagrams/mermaid/37-grounding-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+sequenceDiagram
+    participant A as Agent
+    participant V as verify(claims, evidence)
+    A->>V: claim cites doc A, quote Q
+    V->>V: Q in evidence[A]?
+    Note over V: Q exists only in doc B
+    V-->>A: false, reject
+    Note over A: do not guess a replacement
+    A->>V: claim cites doc B, quote Q
+    V-->>A: true
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -38,6 +63,24 @@ python scripts/check.py 37-grounding --exercise
 ## 4. Advanced assignment
 
 Create an entailment rubric and assess hallucinated citations, conflicting versions and abstention; separate retrieval and generation errors.
+
+Figure: an existing source may still not support the claim; paraphrases and multi-hop claims need more than exact-quote checks.
+
+![Existence is not entailment](../../docs/diagrams/mermaid/37-grounding-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Evidence exists"] --> B["Does it entail the claim?"]
+    B -->|no| C["Unsupported: abstain"]
+    B -->|yes| D["Answer with citation"]
+    E["Exact quote match"] --> F["Useful but insufficient"]
+    F --> G["Paraphrases and multi-hop claims need more"]
+    G --> C
+    H["Empty claims"] --> I["Fail"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

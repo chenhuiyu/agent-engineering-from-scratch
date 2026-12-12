@@ -1,0 +1,10 @@
+graph TD
+    A["Model JSON: intent, confidence"] --> B["Parse"]
+    B --> C["intent in billing, shipping, other?"]
+    C -->|"no"| D["Reject"]
+    C -->|"yes"| E["confidence finite in 0 to 1, not bool?"]
+    E -->|"no"| D
+    E -->|"yes"| F["Valid output"]
+    F --> G["Authorization is separate"]
+    G --> H["High confidence is NOT permission"]
+    F --> I["Refund needs business approval"]

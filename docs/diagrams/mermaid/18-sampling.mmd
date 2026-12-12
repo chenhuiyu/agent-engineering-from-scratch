@@ -1,0 +1,8 @@
+graph TD
+    A["Logits"] --> B["Subtract max"]
+    B --> C["Stable softmax"]
+    C --> D["Temperature"]
+    D --> E["Low T, near greedy"]
+    D --> F["High T, diverse"]
+    E --> G["Sample token"]
+    F --> G

@@ -10,7 +10,11 @@ Recall@k=|retrieved∩relevant|/|relevant|; reciprocal rank is 1/rank of first r
 
 Figure: a labeled set turns retrieval into numbers — recall, MRR and nDCG each catch a different failure.
 
-```mermaid
+![Recall, MRR and nDCG — diagram](../../docs/diagrams/mermaid/24-retrieval-metrics.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Labeled queries"] --> B["Run retrieval"]
     B --> C["Compare to labels"]
@@ -21,10 +25,31 @@ graph LR
     E --> G
     F --> G
 ```
+</details>
 
 ## 2. Worked engineering example
 
 Relevant {b,c}, retrieved [a,b] gives recall=.5 and RR=.5; a system returning b at rank 1 improves RR without necessarily improving recall.
+
+Figure: moving the relevant document to rank 1 lifts reciprocal rank without changing recall.
+
+![Worked example: recall and reciprocal rank](../../docs/diagrams/mermaid/24-retrieval-metrics-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Relevant: {b, c}"] --> B["Retrieved: [a, b]"]
+    B --> C["Recall = 1/2 = 0.5"]
+    B --> D["RR = 1/2 = 0.5"]
+    E["Retrieved: [b, a]"] --> F["Recall still 0.5"]
+    E --> G["RR = 1/1 = 1.0"]
+    C --> H["Rank matters: RR improves"]
+    D --> H
+    F --> H
+    G --> H
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -39,6 +64,28 @@ python scripts/check.py 24-retrieval-metrics --exercise
 ## 4. Advanced assignment
 
 Build labeled queries with hard negatives, compare quality by query slice and bootstrap paired differences.
+
+Figure: recall, MRR and nDCG each catch a different failure — report all three, and declare the empty-ground-truth policy.
+
+![What each metric catches](../../docs/diagrams/mermaid/24-retrieval-metrics-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Retrieval failure"] --> B["Misses relevant docs"]
+    A --> C["Relevant doc ranked low"]
+    A --> D["Top doc only partly relevant"]
+    B --> E["Recall@k drops"]
+    C --> F["MRR drops"]
+    D --> G["nDCG drops"]
+    E --> H["Report all three, per query, by slice"]
+    F --> H
+    G --> H
+    I["Empty ground truth"] --> J["Declared policy: lab rejects it"]
+    H --> J
+```
+</details>
 
 ## 5. Mastery and further reading
 

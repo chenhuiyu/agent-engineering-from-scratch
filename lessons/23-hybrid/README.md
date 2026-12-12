@@ -10,7 +10,11 @@ Lexical and dense scores are not directly comparable. Reciprocal Rank Fusion com
 
 Figure: sparse and dense retrieval run in parallel, reciprocal rank fusion merges them, and a reranker orders the final list.
 
-```mermaid
+![Hybrid search and reciprocal rank fusion — diagram](../../docs/diagrams/mermaid/23-hybrid.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph LR
     A["Query"] --> B["BM25 search"]
     A --> C["Dense search"]
@@ -19,10 +23,29 @@ graph LR
     D --> E["Rerank top k"]
     E --> F["Final ranked list"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 A document ranked second by both retrievers may beat one ranked first by just one.
+
+Figure: doc X ranked 2nd by both retrievers scores 1/(60+2) + 1/(60+2) = 0.0323, beating doc Y ranked 1st by one at 1/(60+1) = 0.0164; ranks start at 1 and c = 60.
+
+![RRF worked example: second place twice beats first place once — diagram](../../docs/diagrams/mermaid/23-hybrid-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Doc X: rank 2 by BM25, rank 2 by dense"] --> B["1/(60+2) + 1/(60+2) = 0.0323"]
+    C["Doc Y: rank 1 by BM25 only"] --> D["1/(60+1) = 0.0164"]
+    B --> E["X beats Y"]
+    D --> E
+    F["Rule"] --> G["Ranks start at 1, c = 60"]
+    G --> H["Deduplicate each list first"]
+    H --> I["Deterministic tie-break"]
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -37,6 +60,23 @@ python scripts/check.py 23-hybrid --exercise
 ## 4. Advanced assignment
 
 Compare RRF and learned reranking on recall@20, nDCG@10 and latency; calibrate on dev data only.
+
+Figure: RRF is robust to score scaling but ignores magnitude; score fusion needs normalization first; a reranker buys precision at extra latency and cost.
+
+![RRF vs score fusion vs reranker — diagram](../../docs/diagrams/mermaid/23-hybrid-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["RRF"] --> B["Robust to score scaling"]
+    A --> C["Ignores score magnitude"]
+    D["Score fusion"] --> E["Needs normalization first"]
+    F["Reranker"] --> G["Better precision"]
+    F --> H["Extra latency and cost"]
+    I["Rule"] --> J["Lexical and dense scores are not comparable"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

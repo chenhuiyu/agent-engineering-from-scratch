@@ -1,0 +1,8 @@
+graph LR
+    A["Words: a b c d e"] --> B["size 3, overlap 1"]
+    B --> C["Window 1: a b c"]
+    C --> D["Slide by size minus overlap = 2"]
+    D --> E["Window 2: c d e"]
+    E --> F["Stop: no infinite final window"]
+    G["Each chunk"] --> H["doc_id, start, end, text"]
+    H --> I["Word offsets, exclusive end"]

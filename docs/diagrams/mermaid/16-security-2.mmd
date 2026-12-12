@@ -1,0 +1,9 @@
+graph TD
+    A["Untrusted data: web page, tool output, memory"] --> B["Text resembles an instruction"]
+    B --> C["Model proposes an action"]
+    C --> D["Policy check OUTSIDE the model"]
+    D -->|"denied"| E["Blocked: data is not authorization"]
+    D -->|"allowed"| F["Execute with least privilege"]
+    G["Enforce"] --> H["Tenant scoping"]
+    G --> I["Egress restrictions"]
+    G --> J["Approval for sensitive writes"]

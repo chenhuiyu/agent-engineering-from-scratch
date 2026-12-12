@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as User
+    participant R as Runtime
+    participant M as Decision function
+    participant T as Order tool
+    U->>R: Where is A100?
+    R->>M: Question and history
+    M->>R: lookup_order(A100)
+    R->>T: Actor + validated arguments
+    T->>R: Authorized status or generic error
+    R->>M: Tool result
+    M->>R: Final answer
+    R->>U: Answer and trace

@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant R as Runner
+    participant S as State store
+    R->>R: step 1 ok
+    R->>S: checkpoint after step 1
+    R->>R: step 2 fails
+    Note over R: crash
+    R->>S: load checkpoint
+    S-->>R: step 1 result
+    R->>R: skip step 1, rerun step 2
+    R->>S: checkpoint after step 2
+    R->>R: step 3 ok

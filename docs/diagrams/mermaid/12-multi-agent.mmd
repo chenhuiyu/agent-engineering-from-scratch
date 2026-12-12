@@ -1,0 +1,9 @@
+graph TD
+    A["User request"] --> B["Router"]
+    B --> C["Billing agent"]
+    B --> D["Shipping agent"]
+    B --> E["Support agent"]
+    C --> F["Handoff with state"]
+    D --> F
+    E --> F
+    F --> G["Single owner acts"]

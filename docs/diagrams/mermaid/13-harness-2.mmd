@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as Client
+    participant R as Remote system
+    participant L as Local checkpoint
+    C->>R: execute op id 7, delta 10
+    R-->>C: success, but response lost
+    Note over C: crash before persist
+    C->>R: retry same op id 7
+    R-->>C: stored result, no double apply
+    C->>L: persist, then acknowledge

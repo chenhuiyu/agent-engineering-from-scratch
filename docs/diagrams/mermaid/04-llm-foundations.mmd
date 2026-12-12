@@ -1,0 +1,8 @@
+graph LR
+    A["Prompt"] --> B["Model"]
+    B --> C["Structured output"]
+    C --> D["Parse"]
+    D --> E["Validate schema"]
+    E --> F["Authorize action"]
+    F -->|"allowed"| G["Execute"]
+    F -->|"denied"| H["Refuse"]

@@ -1,0 +1,7 @@
+graph LR
+    A["Query"] --> B["Embed query"]
+    B --> C["Retrieve top k"]
+    C --> D["Rerank"]
+    D --> E["Pack evidence"]
+    E --> F["Generate answer"]
+    F --> G["Cite sources"]

@@ -1,0 +1,8 @@
+flowchart TD
+    A["Service allows 10 QPS"] --> B["Semaphore = 5, latency 200 ms<br/>max throughput 5 / 0.2 = 25 QPS"]
+    A --> C["Semaphore = 5, latency 20 ms<br/>max throughput 5 / 0.02 = 250 QPS"]
+    C --> D["250 QPS blows past the<br/>10 QPS limit 25x over"]
+    B --> E["Semaphore bounds concurrency,<br/>not rate"]
+    E --> F["Token bucket or fixed delay<br/>enforces the provider QPS<br/>e.g. 1 request per 100 ms"]
+    F --> G["Use both: semaphore protects<br/>your sockets, bucket protects<br/>the provider"]
+    A --> H["Little's Law: L = rate x latency<br/>10 QPS x 0.2 s = 2 in flight<br/>100 QPS x 0.5 s = 50 in flight"]

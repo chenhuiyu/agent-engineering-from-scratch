@@ -10,7 +10,11 @@
 
 图：评估读的是 Trace，不只是最终答案——每个 span 都有自己的断言。
 
-```mermaid
+![轨迹评估与状态验证 — 图表](../../docs/diagrams/mermaid/34-trace-evals.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Run task"] --> B["Capture trace"]
     B --> C["Span model call"]
@@ -21,10 +25,29 @@ graph TD
     F -->|"no"| G["Fail with location"]
     F -->|"yes"| H["Trace passes"]
 ```
+</details>
 
 ## 2. 工程案例
 
 Agent 声称退款成功但未调用工具；另一 Agent 未批准先写入。即使文本匹配，两者均失败。
+
+图：每次写操作都需要事先的审批且只能消耗一次，写操作序列必须与预期完全一致。
+
+![grade() 如何检查轨迹](../../docs/diagrams/mermaid/34-trace-evals-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["grade(events, expected)"] --> B["Every write has prior approval?"]
+    B -->|no| C["Fail: unapproved write"]
+    B -->|yes| D["Approvals consumed once?"]
+    D -->|no| E["Fail: approval reused"]
+    D -->|yes| F["Writes match expected, in order?"]
+    F -->|no| G["Fail: missing or extra write"]
+    F -->|yes| H["Pass: trace matches, even if text is fluent"]
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -39,6 +62,23 @@ python scripts/check.py 34-trace-evals --exercise
 ## 4. 进阶研究作业
 
 评估含 prompt injection、状态错误、重放和部分失败的合成轨迹，建立人工 rubric 分歧集。
+
+图：没调工具却声称退款成功、没审批就写操作，即使文本相符也会失败。
+
+![流畅答案掩盖的两种失败](../../docs/diagrams/mermaid/34-trace-evals-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Agent claims refund succeeded"] --> B["Trace has no refund tool call"]
+    B --> C["Fail"]
+    D["Agent calls write, no approval"] --> E["Trace has write, no prior approval"]
+    E --> C
+    F["Fluent final answer"] --> G["Hides unsafe actions"]
+    G --> H["Evaluate trace, not just text"]
+```
+</details>
 
 ## 5. 验收与阅读
 

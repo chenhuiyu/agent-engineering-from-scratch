@@ -1,0 +1,10 @@
+graph TD
+    A["replay(events)"] --> B["seq 1-based and contiguous?"]
+    B -->|no| C["Reject: sequence gap"]
+    B -->|yes| D["Start once?"]
+    D -->|no| E["Reject: duplicate start"]
+    D -->|yes| F["tool_result only while running?"]
+    F -->|no| G["Reject"]
+    F -->|yes| H["Finish once?"]
+    H -->|no| I["Reject"]
+    H -->|yes| J["Empty history: new state"]

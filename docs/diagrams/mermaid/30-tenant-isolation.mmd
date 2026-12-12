@@ -1,0 +1,7 @@
+graph LR
+    A["Request"] --> B["Resolve tenant"]
+    B --> C["Scope tools"]
+    B --> D["Scope data query"]
+    C --> E["Execute"]
+    D --> E
+    E --> F["Tenant scoped result"]

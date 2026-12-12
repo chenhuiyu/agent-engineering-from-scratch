@@ -10,7 +10,11 @@ Token bucket refills at r tokens per second up to capacity C: b(t)=min(C,b(t0)+r
 
 Figure: a token bucket admits requests while tokens remain — when empty, excess requests are denied instead of queuing forever.
 
-```mermaid
+![Token bucket and admission control — diagram](../../docs/diagrams/mermaid/31-rate-limit.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Request arrives"] --> B["Tokens available?"]
     B -->|"yes"| C["Spend token"]
@@ -19,10 +23,28 @@ graph TD
     F["Refill over time"] --> B
     D --> G["Retry after delay"]
 ```
+</details>
 
 ## 2. Worked engineering example
 
 Capacity 3, rate 2/s: consume 3 at t=0, reject at t=0, consume 1 at t=.5.
+
+Figure: three takes at t=0 empty the bucket; the next take is rejected until the refill at t=0.5.
+
+![Worked example: capacity 3, rate 2 per second](../../docs/diagrams/mermaid/31-rate-limit-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Capacity 3, rate 2/s"] --> B["t=0: take 1, take 1, take 1"]
+    B --> C["Bucket empty"]
+    C --> D["t=0: take 1, reject"]
+    D --> E["t=0.5: refill +1 token"]
+    E --> F["t=0.5: take 1, allow"]
+    F --> G["b(t) = min(C, b(t0) + r*(t-t0))"]
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -37,6 +59,25 @@ python scripts/check.py 31-rate-limit --exercise
 ## 4. Advanced assignment
 
 Compare per-user and global quotas, add bounded waiting queue, test overload and fairness.
+
+Figure: a token bucket allows bursts up to capacity; a fixed gate does not. Distributed quota needs coordination or partitioning.
+
+![Token bucket vs fixed-rate gate](../../docs/diagrams/mermaid/31-rate-limit-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Token bucket"] --> B["Bursts allowed up to C"]
+    A --> C["Refills at rate r"]
+    D["Fixed constant-rate gate"] --> E["No bursts"]
+    D --> F["Steady rate only"]
+    B --> G["Choose bucket for bursty agents"]
+    E --> G
+    C --> H["Distributed: coordinate or partition quota"]
+    F --> H
+```
+</details>
 
 ## 5. Mastery and further reading
 

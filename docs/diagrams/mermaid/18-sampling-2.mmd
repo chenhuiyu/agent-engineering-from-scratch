@@ -1,0 +1,9 @@
+graph TD
+    A["Logits 1000, 1001"] --> B["Naive exp"]
+    B --> C["Overflow: inf"]
+    A --> D["Subtract max first"]
+    D --> E["exp 0, exp 1"]
+    E --> F["Stable softmax"]
+    F --> G["About 0.269, 0.731"]
+    H["Same math"] --> I["No overflow"]
+    J["Rules"] --> K["Temperature positive, logits finite"]

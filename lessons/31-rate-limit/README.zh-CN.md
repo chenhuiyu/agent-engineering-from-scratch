@@ -10,7 +10,11 @@
 
 图：令牌桶有令牌就放行——桶空时超额请求被拒绝，而不是无限排队。
 
-```mermaid
+![Token Bucket 限流与准入 — 图表](../../docs/diagrams/mermaid/31-rate-limit.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Request arrives"] --> B["Tokens available?"]
     B -->|"yes"| C["Spend token"]
@@ -19,10 +23,28 @@ graph TD
     F["Refill over time"] --> B
     D --> G["Retry after delay"]
 ```
+</details>
 
 ## 2. 工程案例
 
 容量 3、速率 2/s：t=0 消耗 3，立即请求拒绝，t=.5 可消耗 1。
+
+图：t=0 时三次取用耗尽桶；下一次取用被拒，直到 t=0.5 补充一个令牌。
+
+![工程案例：容量 3、速率每秒 2](../../docs/diagrams/mermaid/31-rate-limit-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Capacity 3, rate 2/s"] --> B["t=0: take 1, take 1, take 1"]
+    B --> C["Bucket empty"]
+    C --> D["t=0: take 1, reject"]
+    D --> E["t=0.5: refill +1 token"]
+    E --> F["t=0.5: take 1, allow"]
+    F --> G["b(t) = min(C, b(t0) + r*(t-t0))"]
+```
+</details>
 
 ## 3. 动手实验与契约
 
@@ -37,6 +59,25 @@ python scripts/check.py 31-rate-limit --exercise
 ## 4. 进阶研究作业
 
 比较用户级与全局配额，加入有界队列，测试过载和公平性。
+
+图：Token Bucket 允许容量内的突发；固定速率门不允许。分布式配额需要协调或分区。
+
+![Token Bucket 与固定速率门对比](../../docs/diagrams/mermaid/31-rate-limit-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Token bucket"] --> B["Bursts allowed up to C"]
+    A --> C["Refills at rate r"]
+    D["Fixed constant-rate gate"] --> E["No bursts"]
+    D --> F["Steady rate only"]
+    B --> G["Choose bucket for bursty agents"]
+    E --> G
+    C --> H["Distributed: coordinate or partition quota"]
+    F --> H
+```
+</details>
 
 ## 5. 验收与阅读
 

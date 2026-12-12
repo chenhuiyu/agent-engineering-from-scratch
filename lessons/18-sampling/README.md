@@ -10,7 +10,11 @@ Softmax converts logits to a categorical distribution. Subtract max(logits) befo
 
 Figure: temperature reshapes the distribution after a numerically stable softmax — greedy is reproducible, sampling is diverse.
 
-```mermaid
+![Numerical stability and sampling — diagram](../../docs/diagrams/mermaid/18-sampling.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Logits"] --> B["Subtract max"]
     B --> C["Stable softmax"]
@@ -20,10 +24,30 @@ graph TD
     E --> G["Sample token"]
     F --> G
 ```
+</details>
 
 ## 2. Worked engineering example
 
 For logits [1000,1001], direct exp overflows; stable softmax yields roughly [.269,.731]. O(V) time and space for vocabulary size V.
+
+Figure: direct exp overflows to inf; subtracting the max first gives the same math with exp(0) and exp(1), about 0.269 and 0.731.
+
+![Naive vs stable softmax on logits 1000, 1001 — diagram](../../docs/diagrams/mermaid/18-sampling-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["Logits 1000, 1001"] --> B["Naive exp"]
+    B --> C["Overflow: inf"]
+    A --> D["Subtract max first"]
+    D --> E["exp 0, exp 1"]
+    E --> F["Stable softmax"]
+    F --> G["About 0.269, 0.731"]
+    H["Same math"] --> I["No overflow"]
+    J["Rules"] --> K["Temperature positive, logits finite"]
+```
+</details>
 
 ## 3. Hands-on implementation contract
 
@@ -38,6 +62,24 @@ python scripts/check.py 18-sampling --exercise
 ## 4. Advanced assignment
 
 Implement top-p using sorted probabilities and test deterministic seeded draws; compare entropy versus temperature.
+
+Figure: greedy decoding takes the most likely token each step and is reproducible; nucleus sampling draws from the smallest set over p for diversity; entropy measures uncertainty, not truth.
+
+![Greedy vs nucleus sampling — diagram](../../docs/diagrams/mermaid/18-sampling-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Greedy decoding"] --> B["Most likely token each step"]
+    A --> C["Reproducible"]
+    D["Nucleus top-p sampling"] --> E["Sample from smallest set over p"]
+    D --> F["Diverse, less reproducible"]
+    G["Temperature"] --> H["Low: sharper, near greedy"]
+    G --> I["High: flatter, more diverse"]
+    J["Entropy H"] --> K["Measures uncertainty, not truth"]
+```
+</details>
 
 ## 5. Mastery and further reading
 

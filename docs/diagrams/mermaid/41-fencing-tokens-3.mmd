@@ -1,0 +1,7 @@
+graph TD
+    A["B holds token 2"] --> B["B has not written yet"]
+    B --> C["Sink has seen only token 1"]
+    C --> D["Sink cannot infer A expired"]
+    D --> E["Fencing alone cannot order unseen tokens"]
+    E --> F["Needs atomic token check with write"]
+    G["Fencing is not idempotency"] --> F

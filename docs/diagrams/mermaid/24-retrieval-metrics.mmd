@@ -1,0 +1,9 @@
+graph LR
+    A["Labeled queries"] --> B["Run retrieval"]
+    B --> C["Compare to labels"]
+    C --> D["Recall at k"]
+    C --> E["MRR"]
+    C --> F["nDCG"]
+    D --> G["Report per query"]
+    E --> G
+    F --> G

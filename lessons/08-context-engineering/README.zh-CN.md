@@ -8,7 +8,11 @@
 
 图：上下文预算是固定的——必选内容先入选，可选内容竞争剩余空间，并预留输出空间。
 
-```mermaid
+![Context Engineering 与预算分配 — 图表](../../docs/diagrams/mermaid/08-context-engineering.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
 graph TD
     A["Total budget"] --> B["Mandatory items first"]
     B --> C["Optional items by value"]
@@ -19,10 +23,32 @@ graph TD
     F --> G
     G --> H["Assemble prompt"]
 ```
+</details>
 
 ## 2. 工程案例与运行机制
 
 预算 10，必选成本 4，剩余 6；优先放入有价值的文档，不能裁掉权限策略。
+
+图：必选内容先进，候选内容按优先级降序排列（并列保持稳定），装不下的跳过，最后预留输出空间。
+
+![贪心打包上下文，一步一步来 — 图表](../../docs/diagrams/mermaid/08-context-engineering-2.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph TD
+    A["pack required, optional, budget, cost"] --> B["Add all required items"]
+    B --> C["Required over budget?"]
+    C -->|"yes"| D["Reject: mandatory overflow"]
+    C -->|"no"| E["Sort optional by priority desc, stable ties"]
+    E --> F["Next optional item fits?"]
+    F -->|"yes"| G["Include it"]
+    F -->|"no"| H["Skip it"]
+    G --> F
+    H --> F
+    F -->|"list done"| I["Reserve output space, assemble prompt"]
+```
+</details>
 
 ## 3. 动手实验
 
@@ -45,6 +71,23 @@ python scripts/check.py 08-context-engineering --exercise
 - 给出正常、边界、失败各一个例子并新增测试。
 - 解释这个实现的时间与空间复杂度、适用范围与生产缺口。
 - 写一份简短设计决策记录：方案、替代方案、代价、监控指标。
+
+图：贪心打包简单快速但可能留出空闲容量；背包求解装得更满但计算更贵——特权指令绝不能被静默截断。
+
+![贪心打包 vs 背包求解 — 图表](../../docs/diagrams/mermaid/08-context-engineering-3.svg)
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```
+graph LR
+    A["Greedy priority pack"] --> B["Simple, fast"]
+    A --> C["Can leave capacity unused"]
+    D["Knapsack solver"] --> E["Closer to optimal fit"]
+    D --> F["More compute, more complexity"]
+    G["Lesson rule"] --> H["Mandatory first, optional by value"]
+    G --> I["Never silently truncate privileged instructions"]
+```
+</details>
 
 ## 6. 延伸学习
 

@@ -1,0 +1,8 @@
+flowchart TD
+    A["def run(history=[])<br/>one list shared by every call"] --> B["Call 1: fresh conversation<br/>history = [hi]"]
+    B --> C["Call 2: a different conversation<br/>history already holds hi"]
+    C --> D["Turn 2 inherits turn 1 history<br/>silently, no error raised"]
+    A --> E["Same trap, second form:<br/>live history handed to a worker<br/>that appends or trims in place"]
+    E --> D
+    D --> F["Fix: history=None<br/>copy inside the function"]
+    F --> G["h1 and h2 each have length 1<br/>no shared state"]

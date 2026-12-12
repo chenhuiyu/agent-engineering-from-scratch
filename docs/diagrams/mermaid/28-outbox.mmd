@@ -1,0 +1,8 @@
+graph LR
+    A["Intent"] --> B["Write outbox row"]
+    B --> C["Commit transaction"]
+    C --> D["Deliver message"]
+    D --> E["Ack received?"]
+    E -->|"yes"| F["Mark delivered"]
+    E -->|"no"| G["Retry delivery"]
+    G --> D

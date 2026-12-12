@@ -1,0 +1,12 @@
+graph TD
+    A["evaluate predict, cases"] --> B["For each input, expected_label"]
+    B --> C["predict raises?"]
+    C -->|"yes"| D["Counts as incorrect"]
+    C -->|"no"| E["Match expected?"]
+    E -->|"yes"| F["correct plus 1"]
+    E -->|"no"| D
+    F --> G["Per-label totals in by_label"]
+    D --> G
+    G --> H["accuracy = correct over total"]
+    H --> I["Empty set: accuracy None"]
+    J["Majority-class baseline"] --> K["Hides failure on rare intents"]

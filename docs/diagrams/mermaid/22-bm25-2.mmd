@@ -1,0 +1,9 @@
+graph TD
+    A["Query: SKU123"] --> B["Doc 1: short, exact SKU123"]
+    A --> C["Doc 2: long generic description"]
+    B --> D["High IDF: rare term"]
+    C --> E["Low IDF: common terms"]
+    D --> F["Length norm favors short doc"]
+    E --> G["Long doc penalized"]
+    F --> H["Doc 1 ranks first"]
+    I["Repeated matches"] --> J["Saturate, not linear growth"]

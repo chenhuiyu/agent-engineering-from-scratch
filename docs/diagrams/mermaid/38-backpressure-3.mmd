@@ -1,0 +1,7 @@
+graph LR
+    A["Littles Law: L = lambda * W"] --> B["In-flight work grows with arrival rate"]
+    C["Unbounded queue"] --> D["Memory growth"]
+    C --> E["Latency explosion"]
+    D --> F["Bounded admission + fixed workers"]
+    E --> F
+    F --> G["Explicit rejection, cancellation"]

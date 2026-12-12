@@ -1,0 +1,9 @@
+graph LR
+    A["Request"] --> B["Gateway"]
+    B --> C["Worker"]
+    C --> D["Dependency"]
+    D -->|"repeated failures"| E["Circuit breaker opens"]
+    E --> F["Fallback response"]
+    D -->|"healthy"| G["Response"]
+    E --> H["Probe after cooldown"]
+    H --> D

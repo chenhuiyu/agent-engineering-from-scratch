@@ -1,0 +1,7 @@
+flowchart LR
+    A["Documents"] --> B["Chunk + embed + index"]
+    C["User query"] --> D["Retrieve candidates: BM25 + dense"]
+    D --> E["Filter by tenant / ACL"]
+    E --> F["Rerank top candidates"]
+    F --> G["Pack evidence into prompt"]
+    G --> H["Model answers with citations"]

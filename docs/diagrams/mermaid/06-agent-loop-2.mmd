@@ -1,0 +1,12 @@
+graph TD
+    A["run model, tool, max_steps 5"] --> B["Model returns final?"]
+    B -->|"yes"| C["Return answer, events"]
+    B -->|"no"| D["Malformed action?"]
+    D -->|"yes"| E["RuntimeError"]
+    D -->|"no"| F["Steps left?"]
+    F -->|"no"| E
+    F -->|"yes"| G["Call tool, record event"]
+    G --> H["Same action repeated?"]
+    H -->|"yes"| I["Stuck loop: repeated-action detector"]
+    H -->|"no"| B
+    J["Tool exception"] --> K["Propagates to caller"]
