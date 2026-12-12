@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>59-qualified-tree — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 59-qualified-tree: nesting as a tree — A contains run contains helper, with qualified names and line spans.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('59-qualified-tree:' + locale);
+  const b = [];
+  const W = 900, H = 800;
+  const zh = locale === 'zh-CN';
+  const GREEN = '#177245', GREEN_FILL = '#E1F4E6';
+
+  b.push(D.T(60, 82, zh ? '嵌套是一棵树，不是清单。' : 'Nesting is a tree, not a list.', 34, { weight: 700, fatten: true }));
+
+  const rows = [
+    { box: 'A', q: 'A', span: '(1, 4)', y: 140 },
+    { box: 'run', q: 'A.run', span: '(2, 4)', y: 390 },
+    { box: 'helper', q: 'A.run.helper', span: '(3, 4)', y: 640 },
+  ];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const cy = r.y + 55;
+    // Connector from the box above.
+    if (i > 0) {
+      b.push(D.path(D.wline(R, 240, rows[i - 1].y + 110, 240, r.y, 2.0), { stroke: D.INK, sw: 7 }));
+      b.push(D.path(D.wline(R, 240, r.y, 240, r.y + 12, 1.5), { stroke: D.INK, sw: 7 }));
+    }
+    b.push(D.path(D.wrect(R, 60, r.y, 360, 110, 14, 2.0), { fill: GREEN_FILL, stroke: D.INK, sw: 8 }));
+    b.push(D.T(240, cy + 13, r.box, 40, { weight: 700, anchor: 'middle' }));
+    // Qualified name in green beside the box.
+    b.push(D.T(500, cy + 4, r.q, 44, { weight: 700, fill: GREEN }));
+    // Line span underneath the qualified name.
+    b.push(D.T(500, r.y + 128, zh ? '行跨度 ' + r.span : 'lines ' + r.span, 27, { fill: D.MUTED }));
+  }
+
+  const title = zh ? '嵌套是一棵树' : 'Nesting is a tree';
+  const desc = zh
+    ? '一棵小树：A 包含 run，run 包含 helper；每个方框旁用绿色写着限定名 A、A.run、A.run.helper，下面是行跨度 (1, 4)、(2, 4)、(3, 4)。'
+    : 'A small tree: A contains run, run contains helper. Each box has its qualified name in green beside it — A, A.run, A.run.helper — and its line span (1, 4), (2, 4), (3, 4) underneath.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

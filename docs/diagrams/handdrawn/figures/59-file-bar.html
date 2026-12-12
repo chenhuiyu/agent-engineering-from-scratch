@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>59-file-bar — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 59-file-bar: a 4,000-line file against a 2-line definition — 0.05 percent.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('59-file-bar:' + locale);
+  const b = [];
+  const W = 900, H = 860;
+  const zh = locale === 'zh-CN';
+  const PURPLE = '#7043B8', PURPLE_FILL = '#F2EAFE';
+
+  b.push(D.T(70, 82, zh ? '整份文件 4,000 行，一个定义 2 行。' : 'A 4,000-line file, a 2-line definition.', 34, { weight: 700, fatten: true }));
+
+  // The long bar: the whole file.
+  b.push(D.T(70, 200, zh ? '整个文件：4,000 行' : 'whole file: 4,000 lines', 32, { weight: 700 }));
+  b.push(D.path(D.wrect(R, 60, 230, 780, 64, 14, 2.0), { stroke: D.INK, sw: 9 }));
+  // Tick marks to suggest many lines inside the bar.
+  for (let i = 0; i < 12; i++) {
+    const x = 100 + i * 62;
+    b.push(D.path(D.wline(R, x, 252, x, 272, 1.0), { stroke: D.MUTED, sw: 5 }));
+  }
+
+  // Arrow from the long bar down to the tiny segment.
+  b.push(D.arrow(R, 130, 310, 130, 420, { color: PURPLE, sw: 7, head: 24 }));
+  b.push(D.T(160, 392, zh ? '索引找到跨度' : 'the index finds the span', 30, { weight: 700, fill: PURPLE }));
+
+  // The tiny segment: one definition, 2 lines.
+  b.push(D.path(D.wrect(R, 60, 440, 46, 64, 10, 2.0), { fill: PURPLE_FILL, stroke: PURPLE, sw: 9 }));
+  b.push(D.T(140, 484, zh ? '一个定义：2 行' : 'one definition: 2 lines', 32, { weight: 700, fill: PURPLE }));
+
+  // The big number.
+  b.push(D.T(70, 640, '0.05%', 72, { weight: 700, fill: PURPLE, fatten: true }));
+  b.push(D.T(70, 700, zh ? '只读这 2 行，就是整份文件的 0.05%。' : 'Reading just those 2 lines is 0.05% of the file.', 28, { fill: D.MUTED }));
+  b.push(D.T(70, 760, zh ? '2 ÷ 4,000 = 0.0005' : '2 ÷ 4,000 = 0.0005', 28, { fill: D.MUTED }));
+
+  const title = zh ? '整份文件 4,000 行，一个定义 2 行' : 'A 4,000-line file, a 2-line definition';
+  const desc = zh
+    ? '一条很长的横条是整份文件 4,000 行，下面一小段紫色是一个定义 2 行，箭头标着“索引找到跨度”，下面一个大大的 0.05%。'
+    : 'A long bar is the whole file at 4,000 lines; a tiny purple segment below is one definition at 2 lines, with an arrow labelled "the index finds the span" and a big 0.05% underneath.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

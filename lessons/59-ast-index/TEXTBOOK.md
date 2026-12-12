@@ -78,7 +78,8 @@ class B:
 
 A name-only index stores one entry per short name, so the second `f` overwrites the first, and the index can no longer find `A.f` at all. The qualified index stores four entries — `A`, `A.f`, `B`, `B.f` — and both definitions survive. Run the code and check: `symbols` returns `[("A", 1, 2), ("A.f", 2, 2), ("B", 3, 4), ("B.f", 4, 4)]`. Here $1$ and $2$ are the start and end lines of `A`, $2$ and $2$ are the start and end lines of `A.f`, and so on. The qualification is not decoration. It is the difference between an index that loses definitions and one that keeps them.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained green accent and big bold labels. Draw a small tree: a box labeled "A" at the top, a box labeled "run" hanging below it, a box labeled "helper" hanging below that, with the qualified names "A", "A.run", "A.run.helper" written beside each box in green and the line spans "(1, 4)", "(2, 4)", "(3, 4)" underneath. The picture should show nesting as a tree, not a chart.]
+![Qualified-name tree](../../docs/diagrams/textbook/59-qualified-tree.svg)
+**Figure 59.1.** Nesting is a tree: A contains run, run contains helper, and each qualified name carries its line span.
 
 ## 4. Building the index
 
@@ -169,7 +170,8 @@ Consider the agent's real query. It does not ask "show me every `f` in the codeb
 
 The qualified name is the answer to a different, better question: "which definition, in which scope?" The scope stack is the mechanism that makes the answer cheap. Each push and pop costs one list operation, and the qualified name is built by joining the stack — a handful of string operations per definition. There is no second pass, no post-processing, no resolution step. The qualification is free at index time and it removes an entire class of wrong edits at query time.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained orange accent and big bold labels. Draw two boxes labeled "class A" and "class B", each containing a small box labeled "f"; a single arrow labeled "name-only: f" points at both small boxes with a big orange question mark over it, while two separate arrows labeled "A.f" and "B.f" each point at exactly one small box with a green check each. The picture should show one name pointing at two places versus two names pointing at one place each.]
+![Name-only versus qualified names](../../docs/diagrams/textbook/59-name-only.svg)
+**Figure 59.2.** One name, f, points at two places; A.f and B.f each point at exactly one.
 
 There is a second reason, quieter than the first. A nested definition can shadow a global name without replacing it. A module defines a top-level `helper`, and a method defines its own local `helper`. A name-only index sees one `helper` and cannot say which one the code at a given call site means. A qualified index sees `helper` and `A.run.helper` as two entries, and the call site's scope decides which one applies. Shadowing is not an edge case. It is the normal way large codebases reuse short, readable names, and an index that cannot represent it will mislead exactly the agent that needs it most.
 
@@ -205,7 +207,8 @@ Write it generally. Let $N$ be the number of lines in the file, let $D$ be the n
 
 The index itself has a cost, and it is linear. Parsing is roughly linear in the size of the source: doubling the file roughly doubles the parse time, because the parser visits each token once. The walk is linear in the number of nodes, and the result list holds one entry per definition, so the index size is $O(D)$, where $D$ is the definition count and $O(D)$ means the size grows in proportion to $D$. Lookup in a dictionary built from the list is $O(1)$ on average — constant time, independent of how many definitions the file has — against $O(N)$ for a linear scan of $N$ lines. That is the whole complexity story: $O(N)$ to build, $O(D)$ to store, $O(1)$ to query.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained purple accent and big bold labels. Draw a long horizontal bar labeled "whole file: 4,000 lines" and below it a tiny purple segment labeled "one definition: 2 lines", with a big "0.05 percent" written under the tiny segment and an arrow from the long bar to the tiny segment labeled "the index finds the span". The picture should show a huge bar against a tiny one, not a chart.]
+![Whole file versus one definition](../../docs/diagrams/textbook/59-file-bar.svg)
+**Figure 59.3.** A 4,000-line file against a 2-line definition: reading the span is 0.05% of the file.
 
 There is a second cost, quieter than the first: staleness. An index built from yesterday's file points at yesterday's lines. If the file changed since, the span may cover the wrong code, or a definition the index lists may no longer exist. The fix is to bind the index to the content it was built from — a hash of the file, the mechanism of Lesson 61 — and to rebuild when the hash changes. Rebuilding costs the parse time measured above, 0.2842 seconds for 4,000 lines, so rebuilding on every change is cheap; serving a stale index is expensive, because the agent acts on wrong locations with full confidence. **A stale index is worse than no index**, because no index makes the agent search, while a stale index makes it certain about the wrong answer.
 

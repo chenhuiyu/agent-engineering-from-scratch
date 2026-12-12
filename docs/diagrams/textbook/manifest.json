@@ -398,5 +398,10 @@
     "58-static-vs-continuous",
     "58-same-schedule",
     "58-aging"
+  ],
+  "59-ast-index": [
+    "59-qualified-tree",
+    "59-name-only",
+    "59-file-bar"
   ]
 }

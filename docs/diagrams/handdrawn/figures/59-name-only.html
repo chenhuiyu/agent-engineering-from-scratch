@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>59-name-only — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 59-name-only: one name "f" points at two places; "A.f" and "B.f" each point at exactly one.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('59-name-only:' + locale);
+  const b = [];
+  const W = 900, H = 920;
+  const zh = locale === 'zh-CN';
+  const AMBER = '#9A5707', AMBER_FILL = '#FFF0D6';
+  const GREEN = '#177245', GREEN_FILL = '#E1F4E6';
+
+  b.push(D.T(70, 82, zh ? '一个名字，两个地方。' : 'One name, two places.', 34, { weight: 700, fatten: true }));
+
+  // Name-only arrow from the top, splitting to both f boxes.
+  b.push(D.T(450, 150, zh ? '只按短名：f' : 'name-only: f', 32, { weight: 700, anchor: 'middle', fill: AMBER }));
+  b.push(D.arrow(R, 450, 168, 450, 196, { color: AMBER, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 450, 200, 240, 268, { color: AMBER, sw: 6, head: 20 }));
+  b.push(D.arrow(R, 450, 200, 660, 268, { color: AMBER, sw: 6, head: 20 }));
+  b.push(D.T(450, 288, '?', 84, { weight: 700, anchor: 'middle', fill: AMBER }));
+
+  // Class boxes with an f inside each.
+  b.push(D.path(D.wrect(R, 60, 300, 360, 240, 16, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(240, 352, 'class A', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 150, 400, 180, 100, 12, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(240, 466, 'f', 40, { weight: 700, anchor: 'middle' }));
+
+  b.push(D.path(D.wrect(R, 480, 300, 360, 240, 16, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(660, 352, 'class B', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 570, 400, 180, 100, 12, 2.0), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(660, 466, 'f', 40, { weight: 700, anchor: 'middle' }));
+
+  // Qualified arrows from below, each to exactly one box, with a green check.
+  b.push(D.arrow(R, 240, 780, 240, 556, { color: GREEN, sw: 7, head: 22 }));
+  b.push(D.T(240, 832, 'A.f', 32, { weight: 700, anchor: 'middle', fill: GREEN }));
+  b.push(D.checkMark(R, 330, 800, 56, GREEN));
+  b.push(D.arrow(R, 660, 780, 660, 556, { color: GREEN, sw: 7, head: 22 }));
+  b.push(D.T(660, 832, 'B.f', 32, { weight: 700, anchor: 'middle', fill: GREEN }));
+  b.push(D.checkMark(R, 750, 800, 56, GREEN));
+
+  b.push(D.T(450, 892, zh ? '两个名字，各指一个地方。' : 'Two names, one place each.', 28, { anchor: 'middle', fill: D.MUTED }));
+
+  const title = zh ? '一个名字，两个地方' : 'One name, two places';
+  const desc = zh
+    ? '只按短名 f 的箭头同时指向 class A 和 class B 里的两个 f，上面一个大大的橙色问号；A.f 和 B.f 各指向一个 f，旁边各有一个绿色对勾。'
+    : 'A single name-only arrow for f points at both the f in class A and the f in class B, under a big orange question mark; A.f and B.f each point at exactly one f, each with a green check.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
