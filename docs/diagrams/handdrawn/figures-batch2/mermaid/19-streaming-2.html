@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-streaming-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 19-streaming-2 — generated from docs/diagrams/mermaid/19-streaming-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "T", "label": "Transport"}, {"id": "B", "label": "Byte buffer"}, {"id": "D", "label": "Decoder"}], "messages": [{"a": "T", "b": "B", "label": "chunk 1: first byte of UTF-8 char", "reply": false, "self": false}, {"a": "B", "b": "B", "label": "hold, line incomplete", "reply": false, "self": true}, {"a": "T", "b": "B", "label": "chunk 2: rest of char plus newline", "reply": false, "self": false}, {"a": "B", "b": "D", "label": "complete line only", "reply": false, "self": false}, {"a": "D", "b": "B", "label": "event delta", "reply": true, "self": false}, {"a": "T", "b": "B", "label": "done true frame", "reply": false, "self": false}, {"a": "B", "b": "D", "label": "final output", "reply": false, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "T", "b": "B", "label": "chunk 1: first byte of UTF-8 char", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "B", "label": "hold, line incomplete", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "T", "b": "B", "label": "chunk 2: rest of char plus newline", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "D", "label": "complete line only", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "D", "b": "B", "label": "event delta", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "T", "b": "B", "label": "done true frame", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "D", "label": "final output", "reply": false, "self": false}}], "id": "19-streaming-2", "title": {"en": "A UTF-8 character split across chunks — diagram"}, "desc": {"en": "Sequence diagram: Transport, Byte buffer, Decoder exchange 7 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-streaming-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

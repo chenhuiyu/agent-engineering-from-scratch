@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-streaming — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 19-streaming — generated from docs/diagrams/mermaid/19-streaming.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Token chunks", "label_zh": "Token chunks"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Buffer bytes", "label_zh": "Buffer bytes"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Complete line?", "label_zh": "Complete line?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Decode event", "label_zh": "Decode event"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Partial render", "label_zh": "Partial render"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Done signal?", "label_zh": "Done signal?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Final output", "label_zh": "Final output"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}], "subgraphs": [], "id": "19-streaming", "title": {"en": "Streaming responses and event assembly — diagram"}, "desc": {"en": "Flowchart: Token chunks to Final output (7 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-streaming');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>19-streaming-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 19-streaming-3 — generated from docs/diagrams/mermaid/19-streaming-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "assemble chunks, max_line 4096", "label_zh": "assemble chunks, max_line 4096"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Buffer bytes, split on newline", "label_zh": "Buffer bytes, split on newline"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Line over max_line?", "label_zh": "Line over max_line?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Reject", "label_zh": "Reject"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Parse NDJSON event", "label_zh": "Parse NDJSON event"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "done true seen?", "label_zh": "done true seen?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Events after done?", "label_zh": "Events after done?"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Return assembled text", "label_zh": "Return assembled text"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "More chunks?", "label_zh": "More chunks?"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Reject: missing done", "label_zh": "Reject: missing done"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Rule", "label_zh": "Rule"}, {"id": "L", "shape": "rect", "sub": null, "label_en": "Never execute partial tool arguments", "label_zh": "Never execute partial tool arguments"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "F", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "K", "b": "L", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "19-streaming-3", "title": {"en": "Streaming failure modes \u2014 diagram"}, "desc": {"en": "Flowchart: assemble chunks, max_line 4096 to Never execute partial tool arguments (12 steps, 12 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('19-streaming-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
