@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-grounding-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 37-grounding-2 — generated from docs/diagrams/mermaid/37-grounding-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "A", "label": "Agent"}, {"id": "V", "label": "verify(claims, evidence)"}], "messages": [{"a": "A", "b": "V", "label": "claim cites doc A, quote Q", "reply": false, "self": false}, {"a": "V", "b": "V", "label": "Q in evidence[A]?", "reply": false, "self": true}, {"a": "V", "b": "A", "label": "false, reject", "reply": true, "self": false}, {"a": "A", "b": "V", "label": "claim cites doc B, quote Q", "reply": false, "self": false}, {"a": "V", "b": "A", "label": "true", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["V"], "text": "Q exists only in doc B"}, {"place": "over", "over": ["A"], "text": "do not guess a replacement"}], "rows": [{"t": "msg", "m": {"a": "A", "b": "V", "label": "claim cites doc A, quote Q", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "V", "b": "V", "label": "Q in evidence[A]?", "reply": false, "self": true}}, {"t": "note", "n": {"place": "over", "over": ["V"], "text": "Q exists only in doc B"}}, {"t": "msg", "m": {"a": "V", "b": "A", "label": "false, reject", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["A"], "text": "do not guess a replacement"}}, {"t": "msg", "m": {"a": "A", "b": "V", "label": "claim cites doc B, quote Q", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "V", "b": "A", "label": "true", "reply": true, "self": false}}], "id": "37-grounding-2", "title": {"en": "Worked example: a quote that lives only in doc B"}, "desc": {"en": "Sequence diagram: Agent, verify(claims, evidence) exchange 5 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-grounding-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

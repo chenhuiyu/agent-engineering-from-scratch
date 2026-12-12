@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-grounding-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 37-grounding-3 — generated from docs/diagrams/mermaid/37-grounding-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Evidence exists", "label_zh": "Evidence exists"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Does it entail the claim?", "label_zh": "Does it entail the claim?"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Unsupported: abstain", "label_zh": "Unsupported: abstain"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Answer with citation", "label_zh": "Answer with citation"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Exact quote match", "label_zh": "Exact quote match"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Useful but insufficient", "label_zh": "Useful but insufficient"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Paraphrases and multi-hop claims need more", "label_zh": "Paraphrases and multi-hop claims need more"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Empty claims", "label_zh": "Empty claims"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Fail", "label_zh": "Fail"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "37-grounding-3", "title": {"en": "Existence is not entailment"}, "desc": {"en": "Flowchart: Evidence exists to Fail (9 steps, 7 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-grounding-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

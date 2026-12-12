@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37-grounding — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 37-grounding — generated from docs/diagrams/mermaid/37-grounding.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Claim", "label_zh": "Claim"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Find evidence", "label_zh": "Find evidence"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Evidence supports?", "label_zh": "Evidence supports?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Answer with citation", "label_zh": "Answer with citation"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Abstain", "label_zh": "Abstain"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "No evidence found", "label_zh": "No evidence found"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no / unclear", "label_zh": "no / unclear"}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "37-grounding", "title": {"en": "Evidence grounding and citation validation — diagram"}, "desc": {"en": "Flowchart: Claim to Abstain (6 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('37-grounding');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
