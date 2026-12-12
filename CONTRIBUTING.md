@@ -17,3 +17,7 @@ Every expanded chapter should have:
 6. Bilingual textbook pages, a self-contained research notebook, testable reference experiment, and clear links to the original lab and primary reading.
 
 Do not claim research assignments are implemented before code and checks exist. Do not invent benchmark results or equate simulated ticks with real latency. Keep English and Chinese concepts equivalent rather than mechanically matching character counts. Preserve existing assets and user contributions. Run the original labs, depth checks and textbook runner in CI; optional plotting must not break offline execution.
+
+## Homepage navigation standard (v0.9)
+
+Both root READMEs must be complete learning indexes. Every lesson, exercise, solution, test, deep dive, available textbook, research code and notebook must be directly reachable in its topic table. List each paper, project and foundation reading. Each part explains its learning objectives, prerequisites, skip conditions and mastery check. Keep lesson IDs stable and both language orders synchronized. Update both homepages when adding learning materials; secondary catalogs are optional alternative views. Run `python scripts/check_homepage.py` after navigation changes.
