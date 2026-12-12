@@ -15,7 +15,7 @@ Working memory is the active context; session history records a conversation; du
 
 Figure: writes and reads take different paths — session history is fast and local, durable facts are scoped, sourced and deletable.
 
-![Session and long-term memory — diagram](../../docs/diagrams/mermaid/10-memory.svg)
+![Session and long-term memory — diagram](../../docs/diagrams/localized/10-memory.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -38,7 +38,7 @@ Store a fact per user and key in SQLite. Use a composite primary key and paramet
 
 Figure: put upserts on the composite key (user, key), get returns None for absent facts, delete removes only that user's fact, and SQL is parameterized with the tenant in the query.
 
-![Memory lifecycle: put, get, delete — diagram](../../docs/diagrams/mermaid/10-memory-2.svg)
+![Memory lifecycle: put, get, delete — diagram](../../docs/diagrams/localized/10-memory-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

@@ -143,7 +143,7 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 **Exit check:** Build a paginated client with cycle detection and bounded retries.
 
-![Programming and systems foundations](docs/diagrams/mermaid/01-python-data.svg)
+![Programming and systems foundations](docs/diagrams/localized/01-python-data.svg)
 
 | Lesson | What you learn | Practice and deeper study |
 |---|---|---|
@@ -166,7 +166,7 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 **Exit check:** Explain why valid JSON is not necessarily correct; assemble split events safely.
 
-![LLM foundations and application engineering](docs/diagrams/mermaid/04-llm-foundations.svg)
+![LLM foundations and application engineering](docs/diagrams/localized/04-llm-foundations.svg)
 
 | Lesson | What you learn | Practice and deeper study |
 |---|---|---|
@@ -581,7 +581,7 @@ Future unrun protocols: SWE-bench, AgentBench, AgentDojo (see benchmark protocol
 
 60 questions with answer outlines, plus mock-interview plans. Start at the [landing page](docs/INTERVIEW.md).
 
-![Coding drills map: correctness under failure (6 questions)](docs/diagrams/mermaid/interview-coding-map-correctness.svg)
+![Coding drills map: correctness under failure (6 questions)](docs/diagrams/localized/interview-coding-map-correctness.svg)
 
 ![Coding drills map: retrieval and ranking (3 questions)](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
 

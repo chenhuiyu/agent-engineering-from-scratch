@@ -10,7 +10,7 @@
 
 图：模型只提出结构化输出，解析、校验与授权是应用自己负责的独立步骤。
 
-![LLM 基础与结构化输出 — 图表](../../docs/diagrams/mermaid/04-llm-foundations.svg)
+![LLM 基础与结构化输出 — 图表](../../docs/diagrams/localized/04-llm-foundations.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -32,7 +32,7 @@ graph LR
 
 图：指令、历史、检索事实和工具 schema 共用一份预算，输出空间要提前预留。
 
-![上下文预算里都算什么 — 图表](../../docs/diagrams/mermaid/04-llm-foundations-2.svg)
+![上下文预算里都算什么 — 图表](../../docs/diagrams/localized/04-llm-foundations-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -75,7 +75,7 @@ python scripts/check.py 04-llm-foundations --exercise
 
 图：intent 只能是 billing、shipping 或 other，confidence 须是 [0,1] 内的有限数且不是布尔值；即使是有效的高置信度输出，也不等于退款许可。
 
-![先校验分诊输出，再单独授权 — 图表](../../docs/diagrams/mermaid/04-llm-foundations-3.svg)
+![先校验分诊输出，再单独授权 — 图表](../../docs/diagrams/localized/04-llm-foundations-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

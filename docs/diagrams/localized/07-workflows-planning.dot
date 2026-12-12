@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Plan graph",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Validate dependencies",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  Reject cycle",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Fetch order",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  Fetch profile",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Check policy",fillcolor="#FFF0D6",color="#9A5707"];
+G [label="07  Decide refund",fillcolor="#F2EAFE",color="#7043B8"];
+H [label="08  Notify customer",fillcolor="#E1F4E6",color="#177245"];
+A -> B;
+B -> C [label="cycle"];
+B -> D [label="valid"];
+B -> E [label="valid"];
+D -> F;
+E -> F;
+F -> G;
+G -> H;
+}

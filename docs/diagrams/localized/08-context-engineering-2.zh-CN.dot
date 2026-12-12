@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  必选、可选及成本",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  检查必选与输出预留",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  必要项超限",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  优先级稳定排序",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  下一项能装下？",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  纳入",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  跳过",fillcolor="#DDF5F1",color="#087C78"];
+H [label="08  组装并计数",fillcolor="#E5F0FE",color="#245FBB"];
+A -> B;
+B -> C [label="超限"];
+B -> D [label="通过"];
+D -> E;
+E -> F [label="是"];
+E -> G [label="否"];
+F -> E [label="还有"];
+G -> E [label="还有"];
+E -> H [label="遍历完"];
+}

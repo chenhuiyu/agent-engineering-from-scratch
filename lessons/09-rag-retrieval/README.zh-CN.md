@@ -150,7 +150,7 @@ Embedding 将对象映射到向量空间。余弦相似度是点积除以两个�
 
 图：检索服务于生成——查询先向量化，候选经重排后，只有打包好的证据才交给模型。
 
-![Embedding、向量检索与 RAG — 图表](../../docs/diagrams/mermaid/09-rag-retrieval.svg)
+![Embedding、向量检索与 RAG — 图表](../../docs/diagrams/localized/09-rag-retrieval.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -171,7 +171,7 @@ graph LR
 
 图：先嵌入查询，再对每篇文档算余弦相似度，零向量和维度不匹配直接拒绝，按分数降序排列（并列按 id），文档 id 保留下来供引用。
 
-![search：余弦排序的每一步 — 图表](../../docs/diagrams/mermaid/09-rag-retrieval-2.svg)
+![search：余弦排序的每一步 — 图表](../../docs/diagrams/localized/09-rag-retrieval-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  HTTP response",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Status code",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  401: authenticate",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  403: forbidden",fillcolor="#FCE9EB",color="#B4233A"];
+E [label="05  429: retry hint",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  5xx: transient policy",fillcolor="#FFF0D6",color="#9A5707"];
+G [label="07  2xx: read body",fillcolor="#E1F4E6",color="#177245"];
+H [label="08  Bounded backoff",fillcolor="#E5F0FE",color="#245FBB"];
+A -> B;
+B -> C;
+B -> D;
+B -> E;
+B -> F;
+B -> G;
+E -> H;
+F -> H;
+}

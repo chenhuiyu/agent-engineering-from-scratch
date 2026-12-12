@@ -148,7 +148,7 @@ Context engineering decides what information enters each model call. Separate st
 
 Figure: the context budget is fixed — mandatory items go in first, optional items compete for what is left, and output space is reserved.
 
-![Context engineering and budgeting — diagram](../../docs/diagrams/mermaid/08-context-engineering.svg)
+![Context engineering and budgeting — diagram](../../docs/diagrams/localized/08-context-engineering.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -171,7 +171,7 @@ Pack a prompt from mandatory instructions and optional prioritized documents. Co
 
 Figure: mandatory items go in first, optional items are sorted by descending priority with stable ties, items that do not fit are skipped, and output space is reserved.
 
-![Greedy context packing, step by step — diagram](../../docs/diagrams/mermaid/08-context-engineering-2.svg)
+![Greedy context packing, step by step — diagram](../../docs/diagrams/localized/08-context-engineering-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -218,7 +218,7 @@ Compare greedy priority with a knapsack solver; measure task accuracy at fixed t
 
 Figure: greedy packing is simple and fast but can leave capacity unused; a knapsack solver fits better at higher compute cost — and privileged instructions are never silently truncated.
 
-![Greedy pack vs knapsack solver — diagram](../../docs/diagrams/mermaid/08-context-engineering-3.svg)
+![Greedy pack vs knapsack solver — diagram](../../docs/diagrams/localized/08-context-engineering-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

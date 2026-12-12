@@ -10,7 +10,7 @@ HTTP 请求由方法、URL、headers 和 body 组成。401 代表缺少有效认
 
 图：按游标逐页拉取——空页不是终点，重复游标才停止。
 
-![HTTP、REST API 与游标分页 — 图表](../../docs/diagrams/mermaid/02-http-pagination.svg)
+![HTTP、REST API 与游标分页 — 图表](../../docs/diagrams/localized/02-http-pagination.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -32,7 +32,7 @@ graph TD
 
 图：401 需要认证，403 不要重试，429 遵守 Retry-After，5xx 在有界预算内重试。
 
-![HTTP 状态码：各自的含义 — 图表](../../docs/diagrams/mermaid/02-http-pagination-2.svg)
+![HTTP 状态码：各自的含义 — 图表](../../docs/diagrams/localized/02-http-pagination-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -73,7 +73,7 @@ python scripts/check.py 02-http-pagination --exercise
 
 图：偏移分页能跳到任意页，但在并发写入下不稳定；游标分页稳定且不透明，但只能顺序走。
 
-![偏移分页 vs 游标分页 — 图表](../../docs/diagrams/mermaid/02-http-pagination-3.svg)
+![偏移分页 vs 游标分页 — 图表](../../docs/diagrams/localized/02-http-pagination-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

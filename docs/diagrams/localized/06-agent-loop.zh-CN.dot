@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  读取观察",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  模型决策",fillcolor="#F2EAFE",color="#7043B8"];
+C [label="03  最终答案？",fillcolor="#FFF0D6",color="#9A5707"];
+D [label="04  结束",fillcolor="#E1F4E6",color="#177245"];
+E [label="05  预算剩余？",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  预算耗尽",fillcolor="#FCE9EB",color="#B4233A"];
+G [label="07  通过网关执行",fillcolor="#E5F0FE",color="#245FBB"];
+H [label="08  新观察",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+B -> C;
+C -> D [label="是"];
+C -> E [label="否"];
+E -> F [label="否"];
+E -> G [label="是"];
+G -> H;
+H -> B;
+}

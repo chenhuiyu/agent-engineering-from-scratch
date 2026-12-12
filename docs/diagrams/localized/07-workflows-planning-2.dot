@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Plan dependencies",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  All dependencies exist?",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  ValueError",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Ready set",fillcolor="#DDF5F1",color="#087C78"];
+E [label="05  Pick smallest task ID",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Emit and remove edges",fillcolor="#E5F0FE",color="#245FBB"];
+G [label="07  Any tasks left?",fillcolor="#FFF0D6",color="#9A5707"];
+H [label="08  Order complete",fillcolor="#E1F4E6",color="#177245"];
+I [label="09  Cycle detected",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C [label="no"];
+B -> D [label="yes"];
+D -> E [label="nonempty"];
+D -> I [label="empty with tasks"];
+E -> F;
+F -> G;
+G -> D [label="yes"];
+G -> H [label="no"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  输入 Prompt",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  模型",fillcolor="#F2EAFE",color="#7043B8"];
+C [label="03  结构化输出",fillcolor="#DDF5F1",color="#087C78"];
+D [label="04  解析并校验",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  独立授权",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  执行",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  拒绝",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C;
+C -> D;
+D -> E;
+E -> F [label="允许"];
+E -> G [label="拒绝"];
+}

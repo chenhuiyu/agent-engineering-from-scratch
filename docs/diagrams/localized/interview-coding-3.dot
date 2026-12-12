@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Strong answer",fillcolor="#E1F4E6",color="#177245"];
+B [label="02  Invariant first",fillcolor="#DDF5F1",color="#087C78"];
+C [label="03  Explain mechanism",fillcolor="#E5F0FE",color="#245FBB"];
+D [label="04  Name trade-offs",fillcolor="#FFF0D6",color="#9A5707"];
+E [label="05  Edge case and test",fillcolor="#E1F4E6",color="#177245"];
+F [label="06  Weak answer",fillcolor="#FCE9EB",color="#B4233A"];
+G [label="07  Restate question",fillcolor="#DDF5F1",color="#087C78"];
+H [label="08  Vague implementation",fillcolor="#FCE9EB",color="#B4233A"];
+I [label="09  No trade-off",fillcolor="#FCE9EB",color="#B4233A"];
+J [label="10  No verification",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C;
+C -> D;
+D -> E;
+F -> G;
+G -> H;
+H -> I;
+I -> J;
+}

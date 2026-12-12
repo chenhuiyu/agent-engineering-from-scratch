@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Offset pagination",fillcolor="#E5F0FE",color="#245FBB"];
+B [label="02  Jump to a page",fillcolor="#DDF5F1",color="#087C78"];
+C [label="03  Writes shift positions",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Duplicates or gaps",fillcolor="#FCE9EB",color="#B4233A"];
+E [label="05  Cursor pagination",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Opaque token",fillcolor="#DDF5F1",color="#087C78"];
+G [label="07  Order contract, not snapshot",fillcolor="#FFF0D6",color="#9A5707"];
+H [label="08  Follow continuation",fillcolor="#FFF0D6",color="#9A5707"];
+I [label="09  Client rule",fillcolor="#DDF5F1",color="#087C78"];
+J [label="10  Empty page may continue",fillcolor="#E1F4E6",color="#177245"];
+A -> B;
+A -> C;
+A -> D;
+E -> F;
+E -> G;
+E -> H;
+I -> J;
+}

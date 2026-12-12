@@ -4,8 +4,8 @@ The core labs are offline. `live_model.py` uses the OpenAI Responses API for one
 
 ## What the example does
 
-![One LLM call: prompt in, structured output out.](../docs/diagrams/mermaid/04-llm-foundations.svg)
+![One LLM call: prompt in, structured output out.](../docs/diagrams/localized/04-llm-foundations.svg)
 
-![Tool calling: the model asks, the tool executes, the result returns.](../docs/diagrams/mermaid/05-tool-calling.svg)
+![Tool calling: the model asks, the tool executes, the result returns.](../docs/diagrams/localized/05-tool-calling.svg)
 
-![The agent loop around the call: decide, act, observe, repeat.](../docs/diagrams/mermaid/06-agent-loop.svg)
+![The agent loop around the call: decide, act, observe, repeat.](../docs/diagrams/localized/06-agent-loop.svg)

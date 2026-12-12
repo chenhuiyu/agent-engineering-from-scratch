@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  新事实",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  写入路径",fillcolor="#E5F0FE",color="#245FBB"];
+C [label="03  会话存储",fillcolor="#DDF5F1",color="#087C78"];
+D [label="04  长期存储",fillcolor="#DDF5F1",color="#087C78"];
+E [label="05  召回请求",fillcolor="#DDF5F1",color="#087C78"];
+F [label="06  检查范围及版本",fillcolor="#FFF0D6",color="#9A5707"];
+G [label="07  读取有效事实",fillcolor="#E5F0FE",color="#245FBB"];
+H [label="08  返回带来源事实",fillcolor="#E1F4E6",color="#177245"];
+A -> B;
+B -> C;
+B -> D;
+E -> F;
+C -> G;
+D -> G;
+F -> G;
+G -> H;
+}

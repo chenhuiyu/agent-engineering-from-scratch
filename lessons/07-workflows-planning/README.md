@@ -12,7 +12,7 @@ Common workflow patterns are chaining, routing, parallel fan-out, evaluator-revi
 
 Figure: a plan is a DAG — tasks run only after their dependencies finish, and cycles are rejected before execution.
 
-![Workflows, routing and planning — diagram](../../docs/diagrams/mermaid/07-workflows-planning.svg)
+![Workflows, routing and planning — diagram](../../docs/diagrams/localized/07-workflows-planning.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -34,7 +34,7 @@ For a support request, fetch_order precedes policy_check, which precedes answer.
 
 Figure: repeatedly pick the alphabetically first ready node, emit it, and remove its edges; a missing dependency or an empty ready set with tasks left means ValueError.
 
-![Kahn-style topological order — diagram](../../docs/diagrams/mermaid/07-workflows-planning-2.svg)
+![Kahn-style topological order — diagram](../../docs/diagrams/localized/07-workflows-planning-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -80,7 +80,7 @@ Add parallel execution of independent tasks and persist completed node IDs for c
 
 Figure: chaining, routing, parallel fan-out, evaluator-reviser and orchestrator-worker; prefer simple workflows when the task structure is predictable.
 
-![Five workflow patterns — diagram](../../docs/diagrams/mermaid/07-workflows-planning-3.svg)
+![Five workflow patterns — diagram](../../docs/diagrams/localized/07-workflows-planning-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

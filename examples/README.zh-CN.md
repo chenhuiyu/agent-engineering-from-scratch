@@ -6,8 +6,8 @@
 
 ## 这个例子做了什么
 
-![一次 LLM 调用：prompt 进，结构化输出出。](../docs/diagrams/mermaid/04-llm-foundations.svg)
+![一次 LLM 调用：prompt 进，结构化输出出。](../docs/diagrams/localized/04-llm-foundations.zh-CN.svg)
 
-![工具调用：模型提问、工具执行、结果返回。](../docs/diagrams/mermaid/05-tool-calling.svg)
+![工具调用：模型提问、工具执行、结果返回。](../docs/diagrams/localized/05-tool-calling.zh-CN.svg)
 
-![调用之外的 agent 循环：决策、行动、观察、重复。](../docs/diagrams/mermaid/06-agent-loop.svg)
+![调用之外的 agent 循环：决策、行动、观察、重复。](../docs/diagrams/localized/06-agent-loop.zh-CN.svg)

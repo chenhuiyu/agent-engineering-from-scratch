@@ -144,7 +144,7 @@ else:
 
 图：上下文预算是固定的——必选内容先入选，可选内容竞争剩余空间，并预留输出空间。
 
-![Context Engineering 与预算分配 — 图表](../../docs/diagrams/mermaid/08-context-engineering.svg)
+![Context Engineering 与预算分配 — 图表](../../docs/diagrams/localized/08-context-engineering.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -167,7 +167,7 @@ graph TD
 
 图：必选内容先进，候选内容按优先级降序排列（并列保持稳定），装不下的跳过，最后预留输出空间。
 
-![贪心打包上下文，一步一步来 — 图表](../../docs/diagrams/mermaid/08-context-engineering-2.svg)
+![贪心打包上下文，一步一步来 — 图表](../../docs/diagrams/localized/08-context-engineering-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -210,7 +210,7 @@ python scripts/check.py 08-context-engineering --exercise
 
 图：贪心打包简单快速但可能留出空闲容量；背包求解装得更满但计算更贵——特权指令绝不能被静默截断。
 
-![贪心打包 vs 背包求解 — 图表](../../docs/diagrams/mermaid/08-context-engineering-3.svg)
+![贪心打包 vs 背包求解 — 图表](../../docs/diagrams/localized/08-context-engineering-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

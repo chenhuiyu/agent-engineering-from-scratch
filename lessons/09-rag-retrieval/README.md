@@ -154,7 +154,7 @@ Retrieval-augmented generation finds relevant external evidence and presents it 
 
 Figure: retrieval feeds generation — the query is embedded, candidates are reranked, and only packed evidence reaches the model.
 
-![Embeddings, retrieval and RAG — diagram](../../docs/diagrams/mermaid/09-rag-retrieval.svg)
+![Embeddings, retrieval and RAG — diagram](../../docs/diagrams/localized/09-rag-retrieval.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -175,7 +175,7 @@ Implement exact cosine ranking over tiny fixed vectors, avoiding vector-database
 
 Figure: embed the query, score each document by cosine similarity, reject zero vectors and dimension mismatches, rank by score with ties broken by id, and keep the doc id attached for citations.
 
-![search: cosine ranking step by step — diagram](../../docs/diagrams/mermaid/09-rag-retrieval-2.svg)
+![search: cosine ranking step by step — diagram](../../docs/diagrams/localized/09-rag-retrieval-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

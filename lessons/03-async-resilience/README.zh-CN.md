@@ -10,7 +10,7 @@
 
 图：并发请求经信号量限流并带超时——慢请求会被取消，不会无限挂起。
 
-![异步 I/O、超时与并发 — 图表](../../docs/diagrams/mermaid/03-async-resilience.svg)
+![异步 I/O、超时与并发 — 图表](../../docs/diagrams/localized/03-async-resilience.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -32,7 +32,7 @@ graph LR
 
 图：每次调用先拿信号量，最多 3 个同时跑，结果按输入顺序返回，慢调用会被 wait_for 取消。
 
-![fetch_all：信号量与超时 — 图表](../../docs/diagrams/mermaid/03-async-resilience-2.svg)
+![fetch_all：信号量与超时 — 图表](../../docs/diagrams/localized/03-async-resilience-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -73,7 +73,7 @@ python scripts/check.py 03-async-resilience --exercise
 
 图：一次 spawn 全部 n 个任务会让内存随 n 增长并冲垮远端配额；信号量限定在途 I/O，其余排队等待。
 
-![无界并发 vs 有界并发 — 图表](../../docs/diagrams/mermaid/03-async-resilience-3.svg)
+![无界并发 vs 有界并发 — 图表](../../docs/diagrams/localized/03-async-resilience-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

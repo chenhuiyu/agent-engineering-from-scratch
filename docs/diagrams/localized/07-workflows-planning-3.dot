@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Chaining",fillcolor="#E5F0FE",color="#245FBB"];
+B [label="02  A then B then C",fillcolor="#DDF5F1",color="#087C78"];
+C [label="03  Routing",fillcolor="#E5F0FE",color="#245FBB"];
+D [label="04  Select one branch",fillcolor="#DDF5F1",color="#087C78"];
+E [label="05  Parallel fan-out",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Independent tasks together",fillcolor="#DDF5F1",color="#087C78"];
+G [label="07  Evaluator and reviser",fillcolor="#F2EAFE",color="#7043B8"];
+H [label="08  Draft, critique, revise",fillcolor="#DDF5F1",color="#087C78"];
+I [label="09  Orchestrator and workers",fillcolor="#F2EAFE",color="#7043B8"];
+J [label="10  Split work, run subtasks",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+C -> D;
+E -> F;
+G -> H;
+I -> J;
+}

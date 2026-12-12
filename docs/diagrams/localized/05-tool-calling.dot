@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Model proposal",fillcolor="#F2EAFE",color="#7043B8"];
+B [label="02  Registry lookup",fillcolor="#E5F0FE",color="#245FBB"];
+C [label="03  Unknown tool error",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Validate arguments",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  Check trusted authority",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  Execute permitted tool",fillcolor="#E5F0FE",color="#245FBB"];
+G [label="07  Observation",fillcolor="#DDF5F1",color="#087C78"];
+H [label="08  Denied, no effect",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C [label="unknown"];
+B -> D [label="known"];
+D -> E [label="valid"];
+D -> H [label="invalid"];
+E -> F [label="allowed"];
+E -> H [label="denied"];
+F -> G;
+G -> A;
+}

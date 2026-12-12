@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  模型请求工具",fillcolor="#F2EAFE",color="#7043B8"];
+B [label="02  已注册？",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  未知工具",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  读或写？",fillcolor="#FFF0D6",color="#9A5707"];
+E [label="05  授权范围内读取",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  修改审批",fillcolor="#FFF0D6",color="#9A5707"];
+G [label="07  允许后执行",fillcolor="#E1F4E6",color="#177245"];
+H [label="08  无权限，无副作用",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C [label="否"];
+B -> D [label="是"];
+D -> E [label="读"];
+D -> F [label="写"];
+E -> G;
+F -> G [label="已审批"];
+F -> H [label="拒绝"];
+}

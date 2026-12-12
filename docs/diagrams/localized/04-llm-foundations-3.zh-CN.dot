@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  模型 JSON 提议",fillcolor="#F2EAFE",color="#7043B8"];
+B [label="02  解析",fillcolor="#E5F0FE",color="#245FBB"];
+C [label="03  意图合法？",fillcolor="#FFF0D6",color="#9A5707"];
+D [label="04  拒绝",fillcolor="#FCE9EB",color="#B4233A"];
+E [label="05  置信度有限且在[0,1]？",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  结构合法",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  独立授权",fillcolor="#FFF0D6",color="#9A5707"];
+H [label="08  高置信度不是权限",fillcolor="#FCE9EB",color="#B4233A"];
+I [label="09  退款需要审批",fillcolor="#FFF0D6",color="#9A5707"];
+A -> B;
+B -> C;
+C -> D [label="否"];
+C -> E [label="是"];
+E -> D [label="否"];
+E -> F [label="是"];
+F -> G;
+G -> H;
+G -> I;
+}

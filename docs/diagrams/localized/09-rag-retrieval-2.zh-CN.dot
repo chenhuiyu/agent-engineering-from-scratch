@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  查询向量与文档",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  检查维度与范数",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  拒绝无效向量",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  计算余弦分数",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  按分数及 ID 排序",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  返回 top k ID",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  保留来源血缘",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+B -> C [label="非法"];
+B -> D [label="合法"];
+D -> E;
+E -> F;
+F -> G;
+}

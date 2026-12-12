@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  模型提议",fillcolor="#F2EAFE",color="#7043B8"];
+B [label="02  查工具注册表",fillcolor="#E5F0FE",color="#245FBB"];
+C [label="03  未知工具错误",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  校验参数",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  校验可信权限",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  执行允许工具",fillcolor="#E5F0FE",color="#245FBB"];
+G [label="07  观察结果",fillcolor="#DDF5F1",color="#087C78"];
+H [label="08  拒绝，无副作用",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C [label="未知"];
+B -> D [label="已知"];
+D -> E [label="合法"];
+D -> H [label="非法"];
+E -> F [label="允许"];
+E -> H [label="拒绝"];
+F -> G;
+G -> A;
+}

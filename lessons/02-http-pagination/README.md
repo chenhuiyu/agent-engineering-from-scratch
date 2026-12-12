@@ -14,7 +14,7 @@ HTTP separates a method, URL, headers, body and response status. GET generally r
 
 Figure: follow the cursor page by page — an empty page is not the end, and a repeated cursor stops the walk.
 
-![HTTP, APIs and cursor pagination — diagram](../../docs/diagrams/mermaid/02-http-pagination.svg)
+![HTTP, APIs and cursor pagination — diagram](../../docs/diagrams/localized/02-http-pagination.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -36,7 +36,7 @@ Imagine a ticket-search tool with three pages. Starting with cursor None, fetch 
 
 Figure: 401 means authenticate, 403 means do not retry, 429 means honor Retry-After, and 5xx means retry within a bounded budget.
 
-![HTTP status codes: what each one means — diagram](../../docs/diagrams/mermaid/02-http-pagination-2.svg)
+![HTTP status codes: what each one means — diagram](../../docs/diagrams/localized/02-http-pagination-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -81,7 +81,7 @@ Build a mock transport that returns 429 twice, then succeeds; inject a sleep fun
 
 Figure: offset pagination can jump to any page but is unstable under concurrent writes; cursor pagination is stable and opaque but strictly sequential.
 
-![Offset vs cursor pagination — diagram](../../docs/diagrams/mermaid/02-http-pagination-3.svg)
+![Offset vs cursor pagination — diagram](../../docs/diagrams/localized/02-http-pagination-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

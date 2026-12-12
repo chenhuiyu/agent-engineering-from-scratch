@@ -157,7 +157,7 @@ assert dispatch("lookup_stock", {"sku": "missing"}, catalog)["error"] == "not_fo
 
 图：模型只提出调用，注册表与分发器决定实际执行什么，观察结果再反馈给模型。
 
-![Tool Calling 与工具契约 — 图表](../../docs/diagrams/mermaid/05-tool-calling.svg)
+![Tool Calling 与工具契约 — 图表](../../docs/diagrams/localized/05-tool-calling.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -179,7 +179,7 @@ graph LR
 
 图：模型只提议调用 lookup_stock 并给出 sku；分发器在注册表里查名、校验参数、执行，并把观测结果返回。
 
-![dispatch：模型提议，注册表说了算 — 图表](../../docs/diagrams/mermaid/05-tool-calling-2.svg)
+![dispatch：模型提议，注册表说了算 — 图表](../../docs/diagrams/localized/05-tool-calling-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -222,7 +222,7 @@ python scripts/check.py 05-tool-calling --exercise
 
 图：即使模型要求，未注册的变更操作也不可能执行；只读工具直接执行，变更工具需要认证和审批。
 
-![只读工具 vs 变更工具 — 图表](../../docs/diagrams/mermaid/05-tool-calling-3.svg)
+![只读工具 vs 变更工具 — 图表](../../docs/diagrams/localized/05-tool-calling-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

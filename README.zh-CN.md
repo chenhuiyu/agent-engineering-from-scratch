@@ -143,7 +143,7 @@ python -m textbook.run_research
 
 **学完应能做到：** 实现识别游标环、处理瞬态故障并有界终止的客户端。
 
-![编程与计算机系统基础](docs/diagrams/mermaid/01-python-data.svg)
+![编程与计算机系统基础](docs/diagrams/localized/01-python-data.zh-CN.svg)
 
 | 课程 | 内容要点 | 实践与进阶资料 |
 |---|---|---|
@@ -166,7 +166,7 @@ python -m textbook.run_research
 
 **学完应能做到：** 解释合法 JSON 不保证正确；安全组装分裂事件，不执行半截参数。
 
-![大模型原理与应用工程](docs/diagrams/mermaid/04-llm-foundations.svg)
+![大模型原理与应用工程](docs/diagrams/localized/04-llm-foundations.zh-CN.svg)
 
 | 课程 | 内容要点 | 实践与进阶资料 |
 |---|---|---|
@@ -581,7 +581,7 @@ python -m textbook.run_research
 
 60 道题，附答案提纲，另有模拟面试方案。先看[总览页](docs/INTERVIEW.zh-CN.md)。
 
-![Coding 题库地图：正确性与失败（6 道）](docs/diagrams/mermaid/interview-coding-map-correctness.svg)
+![Coding 题库地图：正确性与失败（6 道）](docs/diagrams/localized/interview-coding-map-correctness.zh-CN.svg)
 
 ![Coding 题库地图：检索与排序（3 道）](docs/diagrams/mermaid/interview-coding-map-retrieval.svg)
 

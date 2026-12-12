@@ -14,7 +14,7 @@ Concurrency overlaps waiting, while parallelism executes work simultaneously. Py
 
 Figure: concurrent requests pass through a semaphore with a timeout — a slow request is cancelled, never left hanging.
 
-![Async I/O and bounded concurrency — diagram](../../docs/diagrams/mermaid/03-async-resilience.svg)
+![Async I/O and bounded concurrency — diagram](../../docs/diagrams/localized/03-async-resilience.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -36,7 +36,7 @@ A retrieval agent must fetch independent records. Launch coroutines but guard ea
 
 Figure: each call acquires the semaphore, at most 3 run at once, results return in input order, and a slow call is cancelled by wait_for.
 
-![fetch_all with a semaphore and timeout — diagram](../../docs/diagrams/mermaid/03-async-resilience-2.svg)
+![fetch_all with a semaphore and timeout — diagram](../../docs/diagrams/localized/03-async-resilience-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -81,7 +81,7 @@ Implement bounded retries with exponential backoff and jitter for an injected tr
 
 Figure: spawning all n tasks grows memory with n and blows remote quotas; a semaphore bounds active I/O and turns the rest into a queue.
 
-![Unbounded vs bounded concurrency — diagram](../../docs/diagrams/mermaid/03-async-resilience-3.svg)
+![Unbounded vs bounded concurrency — diagram](../../docs/diagrams/localized/03-async-resilience-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

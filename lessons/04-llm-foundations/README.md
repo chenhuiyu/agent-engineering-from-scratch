@@ -14,7 +14,7 @@ An autoregressive language model predicts a distribution for the next token give
 
 Figure: the model proposes structured output, but parsing, validation and authorization are separate steps the app owns.
 
-![LLMs, tokens and structured outputs — diagram](../../docs/diagrams/mermaid/04-llm-foundations.svg)
+![LLMs, tokens and structured outputs — diagram](../../docs/diagrams/localized/04-llm-foundations.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -36,7 +36,7 @@ A triage model returns JSON with intent and confidence. The runtime must validat
 
 Figure: instructions, history, retrieved facts and tool schemas all share one budget, and output space must be reserved up front.
 
-![What counts toward the context budget — diagram](../../docs/diagrams/mermaid/04-llm-foundations-2.svg)
+![What counts toward the context budget — diagram](../../docs/diagrams/localized/04-llm-foundations-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -83,7 +83,7 @@ Compare three temperatures and track schema-valid rate and classification accura
 
 Figure: intent must be billing, shipping or other and confidence a finite number in [0,1], not a bool; even valid high-confidence output is not permission to refund.
 
-![Validating triage output, then authorizing separately — diagram](../../docs/diagrams/mermaid/04-llm-foundations-3.svg)
+![Validating triage output, then authorizing separately — diagram](../../docs/diagrams/localized/04-llm-foundations-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

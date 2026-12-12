@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Query vector and documents",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Check dimensions and norms",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  Reject invalid vector",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Compute cosine score",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  Sort by score then ID",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Return top k IDs",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  Keep source provenance",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+B -> C [label="invalid"];
+B -> D [label="valid"];
+D -> E;
+E -> F;
+F -> G;
+}

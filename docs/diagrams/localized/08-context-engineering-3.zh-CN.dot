@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  优先级贪心",fillcolor="#E5F0FE",color="#245FBB"];
+B [label="02  快速简单",fillcolor="#E1F4E6",color="#177245"];
+C [label="03  可能浪费容量",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  假设下精确背包",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  可加效用最优",fillcolor="#E1F4E6",color="#177245"];
+F [label="06  O(nB) 计算成本",fillcolor="#FFF0D6",color="#9A5707"];
+G [label="07  必要约束",fillcolor="#FFF0D6",color="#9A5707"];
+H [label="08  不静默删除策略",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+A -> C;
+D -> E;
+D -> F;
+G -> H;
+}

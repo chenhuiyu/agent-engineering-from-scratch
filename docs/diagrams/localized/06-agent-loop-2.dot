@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Start run",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Model decision",fillcolor="#F2EAFE",color="#7043B8"];
+C [label="03  Valid final?",fillcolor="#FFF0D6",color="#9A5707"];
+D [label="04  Return answer and events",fillcolor="#E1F4E6",color="#177245"];
+E [label="05  Valid action and budget?",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  RuntimeError",fillcolor="#FCE9EB",color="#B4233A"];
+G [label="07  Call tool",fillcolor="#E5F0FE",color="#245FBB"];
+H [label="08  Record result",fillcolor="#DDF5F1",color="#087C78"];
+I [label="09  Progress heuristic?",fillcolor="#FFF0D6",color="#9A5707"];
+J [label="10  Stop or escalate",fillcolor="#FCE9EB",color="#B4233A"];
+A -> B;
+B -> C;
+C -> D [label="yes"];
+C -> E [label="no"];
+E -> F [label="no"];
+E -> G [label="yes"];
+G -> H;
+H -> I;
+I -> J [label="stuck"];
+I -> B [label="continue"];
+G -> F [label="exception"];
+}

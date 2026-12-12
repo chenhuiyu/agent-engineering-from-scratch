@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Observe",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Decide",fillcolor="#F2EAFE",color="#7043B8"];
+C [label="03  Final answer?",fillcolor="#FFF0D6",color="#9A5707"];
+D [label="04  Stop",fillcolor="#E1F4E6",color="#177245"];
+E [label="05  Budget left?",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  Budget exhausted",fillcolor="#FCE9EB",color="#B4233A"];
+G [label="07  Act through gateway",fillcolor="#E5F0FE",color="#245FBB"];
+H [label="08  New observation",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+B -> C;
+C -> D [label="yes"];
+C -> E [label="no"];
+E -> F [label="no"];
+E -> G [label="yes"];
+G -> H;
+H -> B;
+}

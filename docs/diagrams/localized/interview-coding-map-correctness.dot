@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Correctness under failure",fillcolor="#FFF0D6",color="#9A5707"];
+B [label="02  Cursor pagination",fillcolor="#E5F0FE",color="#245FBB"];
+C [label="03  Write timeout",fillcolor="#E5F0FE",color="#245FBB"];
+D [label="04  Exactly-once effects",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  Retry policy",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  Idempotent tools",fillcolor="#E5F0FE",color="#245FBB"];
+G [label="07  Checkpoint recovery",fillcolor="#E5F0FE",color="#245FBB"];
+A -> B;
+A -> C;
+A -> D;
+A -> E;
+A -> F;
+A -> G;
+}

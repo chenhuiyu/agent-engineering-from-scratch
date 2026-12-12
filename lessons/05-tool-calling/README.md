@@ -161,7 +161,7 @@ A tool is a named capability with a description, input contract and observable o
 
 Figure: the model only proposes a call — the registry and dispatcher decide what actually runs, and the observation feeds back.
 
-![Tool calling and typed contracts — diagram](../../docs/diagrams/mermaid/05-tool-calling.svg)
+![Tool calling and typed contracts — diagram](../../docs/diagrams/localized/05-tool-calling.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -183,7 +183,7 @@ Use a tiny inventory tool with one string argument sku. The executor rejects unk
 
 Figure: the model only proposes lookup_stock with a sku; the dispatcher looks the name up in the registry, validates arguments, executes, and returns the observation.
 
-![dispatch: the model proposes, the registry decides — diagram](../../docs/diagrams/mermaid/05-tool-calling-2.svg)
+![dispatch: the model proposes, the registry decides — diagram](../../docs/diagrams/localized/05-tool-calling-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -230,7 +230,7 @@ Add a read-only order tool and demonstrate that an unregistered mutation is impo
 
 Figure: an unregistered mutation is impossible even if the model requests it; read-only tools execute, mutating tools need auth and approval.
 
-![Read-only vs mutating tools — diagram](../../docs/diagrams/mermaid/05-tool-calling-3.svg)
+![Read-only vs mutating tools — diagram](../../docs/diagrams/localized/05-tool-calling-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

@@ -8,7 +8,7 @@ JSON 只有对象、数组、数字、字符串、布尔值和 null。Python 类
 
 图：JSON 消息经解析与校验后成为可信字典——不可信输入永远不能设置特权角色。
 
-![Python 数据与消息协议 — 图表](../../docs/diagrams/mermaid/01-python-data.svg)
+![Python 数据与消息协议 — 图表](../../docs/diagrams/localized/01-python-data.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -29,7 +29,7 @@ graph LR
 
 图：parse_message 按顺序校验：JSON 损坏、角色未知、多余字段或内容为空都会抛 ValueError，且输入从不被修改。
 
-![parse_message：解析、校验、返回新字典 — 图表](../../docs/diagrams/mermaid/01-python-data-2.svg)
+![parse_message：解析、校验、返回新字典 — 图表](../../docs/diagrams/localized/01-python-data-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -71,7 +71,7 @@ python scripts/check.py 01-python-data --exercise
 
 图：不可信输入只有经过校验才能越过信任边界；类型提示只是文档，运行时不做检查。
 
-![信任边界：先校验，类型提示不是校验 — 图表](../../docs/diagrams/mermaid/01-python-data-3.svg)
+![信任边界：先校验，类型提示不是校验 — 图表](../../docs/diagrams/localized/01-python-data-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

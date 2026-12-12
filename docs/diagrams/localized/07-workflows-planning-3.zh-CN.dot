@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="Noto Sans CJK SC",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  串行链",fillcolor="#E5F0FE",color="#245FBB"];
+B [label="02  A 后 B 后 C",fillcolor="#DDF5F1",color="#087C78"];
+C [label="03  条件路由",fillcolor="#E5F0FE",color="#245FBB"];
+D [label="04  选择一个分支",fillcolor="#DDF5F1",color="#087C78"];
+E [label="05  并行分发",fillcolor="#E5F0FE",color="#245FBB"];
+F [label="06  独立任务并行",fillcolor="#DDF5F1",color="#087C78"];
+G [label="07  评价与修订",fillcolor="#F2EAFE",color="#7043B8"];
+H [label="08  草稿、批评、修订",fillcolor="#DDF5F1",color="#087C78"];
+I [label="09  规划器与执行器",fillcolor="#F2EAFE",color="#7043B8"];
+J [label="10  拆任务、执行子任务",fillcolor="#DDF5F1",color="#087C78"];
+A -> B;
+C -> D;
+E -> F;
+G -> H;
+I -> J;
+}

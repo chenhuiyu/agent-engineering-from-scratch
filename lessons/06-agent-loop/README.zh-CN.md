@@ -192,7 +192,7 @@ Workflow 的路径主要由代码指定；Agent 根据观察动态选择动作�
 
 图：Agent 循环——每次迭代消耗预算，以明确的停止条件结束。
 
-![Agent Loop 与终止条件 — 图表](../../docs/diagrams/mermaid/06-agent-loop.svg)
+![Agent Loop 与终止条件 — 图表](../../docs/diagrams/localized/06-agent-loop.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -215,7 +215,7 @@ graph TD
 
 图：每个出口都是显式的：最终答案返回，动作畸形或预算耗尽抛 RuntimeError，重复动作触发卡死检测。
 
-![Agent Loop 的失败出口 — 图表](../../docs/diagrams/mermaid/06-agent-loop-2.svg)
+![Agent Loop 的失败出口 — 图表](../../docs/diagrams/localized/06-agent-loop-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

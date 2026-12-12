@@ -14,7 +14,7 @@ An agent exchanges structured messages, not arbitrary strings. Learn dictionarie
 
 Figure: a JSON message is parsed, validated, then becomes a trusted dict — untrusted input never sets a privileged role.
 
-![Python for agent engineers — diagram](../../docs/diagrams/mermaid/01-python-data.svg)
+![Python for agent engineers — diagram](../../docs/diagrams/localized/01-python-data.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -35,7 +35,7 @@ A support request comes in as a JSON string. Parse it, check its shape, then nor
 
 Figure: parse_message validates in order — malformed JSON, an unknown role, an extra field or empty content all raise ValueError, and the input is never mutated.
 
-![parse_message: parse, validate, return a new dict — diagram](../../docs/diagrams/mermaid/01-python-data-2.svg)
+![parse_message: parse, validate, return a new dict — diagram](../../docs/diagrams/localized/01-python-data-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -81,7 +81,7 @@ Extend the parser with a maximum UTF-8 byte length. Explain why a type hint does
 
 Figure: untrusted input crosses a trust boundary only after validation; type hints document, they do not check at runtime.
 
-![Trust boundary: validate first, type hints are not validation — diagram](../../docs/diagrams/mermaid/01-python-data-3.svg)
+![Trust boundary: validate first, type hints are not validation — diagram](../../docs/diagrams/localized/01-python-data-3.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

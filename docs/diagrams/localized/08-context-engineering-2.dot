@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", margin=0, pad=.12, nodesep=.22, ranksep=.38, splines=polyline, outputorder=edgesfirst];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=16,margin=".15,.10",penwidth=1.6,fontcolor="#18283D"];
+edge [fontname="DejaVu Sans",fontsize=12,color="#8292A6",fontcolor="#536579",penwidth=1.5,arrowsize=.7];
+A [label="01  Required, optional, cost",fillcolor="#DDF5F1",color="#087C78"];
+B [label="02  Check mandatory + reserve",fillcolor="#FFF0D6",color="#9A5707"];
+C [label="03  Mandatory overflow",fillcolor="#FCE9EB",color="#B4233A"];
+D [label="04  Stable priority sort",fillcolor="#E5F0FE",color="#245FBB"];
+E [label="05  Next item fits?",fillcolor="#FFF0D6",color="#9A5707"];
+F [label="06  Include",fillcolor="#E1F4E6",color="#177245"];
+G [label="07  Skip",fillcolor="#DDF5F1",color="#087C78"];
+H [label="08  Assemble and count",fillcolor="#E5F0FE",color="#245FBB"];
+A -> B;
+B -> C [label="overflow"];
+B -> D [label="ok"];
+D -> E;
+E -> F [label="yes"];
+E -> G [label="no"];
+F -> E [label="more"];
+G -> E [label="more"];
+E -> H [label="done"];
+}

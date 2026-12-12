@@ -196,7 +196,7 @@ A workflow follows code-defined paths; an agent uses model outputs to choose act
 
 Figure: the agent loop — every iteration consumes budget and ends at an explicit stop.
 
-![The agent loop: observe, act, stop — diagram](../../docs/diagrams/mermaid/06-agent-loop.svg)
+![The agent loop: observe, act, stop — diagram](../../docs/diagrams/localized/06-agent-loop.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -219,7 +219,7 @@ The fake model sees a list of events and returns either a final answer or a tool
 
 Figure: every exit is explicit: a final answer returns, a malformed action or exhausted budget raises RuntimeError, and a repeated action trips the stuck-loop detector.
 
-![Agent loop failure exits — diagram](../../docs/diagrams/mermaid/06-agent-loop-2.svg)
+![Agent loop failure exits — diagram](../../docs/diagrams/localized/06-agent-loop-2.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

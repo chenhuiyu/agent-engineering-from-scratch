@@ -11,7 +11,7 @@
 
 图：写入与读取走不同路径——会话历史快速本地，持久事实带作用域、来源且可删除。
 
-![短期、长期记忆与 SQLite — 图表](../../docs/diagrams/mermaid/10-memory.svg)
+![短期、长期记忆与 SQLite — 图表](../../docs/diagrams/localized/10-memory.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -34,7 +34,7 @@ graph TD
 
 图：put 按复合键 (user, key) 做 UPSERT，get 对不存在的事实返回 None，delete 只删该用户的事实，SQL 用参数化查询且租户写在查询里。
 
-![记忆生命周期：put、get、delete — 图表](../../docs/diagrams/mermaid/10-memory-2.svg)
+![记忆生命周期：put、get、delete — 图表](../../docs/diagrams/localized/10-memory-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 

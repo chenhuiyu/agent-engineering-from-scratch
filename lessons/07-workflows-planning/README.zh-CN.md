@@ -8,7 +8,7 @@
 
 图：计划是一个 DAG——任务只有在依赖完成后才能运行，有环的计划在执行前被拒绝。
 
-![Workflow、规划与 DAG — 图表](../../docs/diagrams/mermaid/07-workflows-planning.svg)
+![Workflow、规划与 DAG — 图表](../../docs/diagrams/localized/07-workflows-planning.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -30,7 +30,7 @@ graph TD
 
 图：反复取字典序最小的就绪节点、输出它并去掉它的边；缺失依赖或仍有任务但就绪集为空，都是 ValueError。
 
-![Kahn 式拓扑排序 — 图表](../../docs/diagrams/mermaid/07-workflows-planning-2.svg)
+![Kahn 式拓扑排序 — 图表](../../docs/diagrams/localized/07-workflows-planning-2.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
@@ -72,7 +72,7 @@ python scripts/check.py 07-workflows-planning --exercise
 
 图：链式、路由、并行扇出、评估-修订、编排-工作者；任务结构可预测时优先用简单工作流。
 
-![五种工作流模式 — 图表](../../docs/diagrams/mermaid/07-workflows-planning-3.svg)
+![五种工作流模式 — 图表](../../docs/diagrams/localized/07-workflows-planning-3.zh-CN.svg)
 <details>
 <summary>Diagram source (Mermaid)</summary>
 
