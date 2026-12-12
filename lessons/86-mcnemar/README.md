@@ -1,106 +1,67 @@
+<!-- landing-page -->
 # Paired binary testing: exact McNemar
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../33-paired-evals/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+## What you will learn
 
-For two systems on identical tasks, McNemar uses discordant counts b=old success/new failure and c=old failure/new success. Under equal marginal success and independent task pairs, the number of wins among b+c discordant pairs follows Binomial(n,.5). A two-sided exact p-value is twice the smaller tail, capped at 1. It does not measure effect size or handle correlated task clusters.
+- Why only the disagreements carry evidence when two systems are judged on the same cases.
+- The paired table: cells a, b, c, d, and why the test reads only b and c.
+- The marginal difference (new-only minus old-only, over N) as the effect, and the exact p-value as the evidence.
+- How the binomial tail gives the exact two-sided p-value, and why the chi-square approximation is too optimistic when discordant pairs are few.
+- Why an unpaired test on paired data is the wrong test, not the safe one.
 
-![Paired binary testing: exact McNemar](../../docs/diagrams/mermaid/86-mcnemar-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Same task outcomes"] -->
-    B["Discordant pairs"] -->
-    C["Binomial exact tail"] -->
-    D["p-value"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 33, paired evals](../33-paired-evals/README.md), and [Lesson 85, ECE](../85-ece/README.md), which scores one system where this chapter compares two.
+- Leads to: [Lesson 87, error budgets](../87-error-budget/README.md), where a p-value stops being the question and a burn rate becomes it.
+- In the textbook arc, this is the chapter on deciding between two systems with the same cases: the delta, the disagreements, and the exact test that conditions on them.
 
-b=0,c=4 gives two-sided p=.125; no discordance p=1.
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can build the paired table for a hundred cases by hand and compute the delta and the exact p-value.
+- You can explain, in your own words, why the concordant cells never enter the computation.
+- You can state when the paired test is the right test and what to do when the pairs are clustered.
 
-mcnemar(old,new) for equal nonempty bool lists returns b,c,p. Teaching exact integer calculation for up to 10000 discordances.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `mcnemar(old, new)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 86-mcnemar --exercise
-python scripts/check.py 86-mcnemar
 ```
 
-## 4. Ablation and research assignment
-
-Compare paired and unpaired significance tests on identical marginal success rates but different discordance; report paired delta and intervals.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-For paired binary outcomes, only discordant pairs distinguish marginal success rates. Under null equal marginal success and independent pairs, conditional number of new-only successes among discordances is Binomial(n,.5). McNemar exact test uses both tails; statistical significance and practical importance differ.
-
-### Predict before revealing the answer
-
-**Question:** N100, old-only2, new-only8. Delta and exact two-sided p-value?
-
-<details><summary>Worked answer</summary>
-
-Delta=(8−2)/100=.06. Discordances10, p=2*(1+10+45)/1024≈.1094. No discordance gives p=1, not equivalence. Clustered pairs need group-aware inference.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def mcnemar(old,new):
-    import math
-    if not old or len(old)!=len(new) or any(type(x) is not bool for x in [*old,*new]):raise ValueError("invalid paired outcomes")
-    b=sum(x and not y for x,y in zip(old,new));c=sum(y and not x for x,y in zip(old,new));n=b+c
-    if n>10000:raise ValueError("teaching limit")
-    if not n:return b,c,1.
-    tail=sum(math.comb(n,i) for i in range(min(b,c)+1))
-    return b,c,min(1.,(2*tail)/(2**n))
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 86-mcnemar
-python scripts/check.py 86-mcnemar --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 87, error budgets](../87-error-budget/README.md).
 
-Enumerate exact binomial tails for small tables and compare implementation; simulate matched pairs with same marginal delta but different discordance, report effect and interval. Add clustered users and contrast naive vs cluster-aware uncertainty. Predefine minimum useful effect.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the exact McNemar test.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: paired intervals, clustered pairs, and a layered experiment.

@@ -1,103 +1,67 @@
-# SLO 错误预算与燃烧率
+<!-- landing-page -->
+# SLO 错误预算与 burn rate
 
 [English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../15-observability/README.zh-CN.md)
 
+> **读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**——完整的教材式讲解，包括故事、定义、worked example、逐行代码讲解、失败模式、推导，以及带完整解答的练习题 Q1–Q5。
+
 **L4 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+## 你会学到什么
 
-请求型 SLO s 允许失败比例 1−s。Burn Rate=观察错误率/允许错误率。固定窗口剩余错误预算基于实际请求数；短窗燃烧率是告警信号而非未来流量预测。空观察的燃烧率未定义。
+- 为什么 SLO 是一个预算，不是一个阈值：每个窗口里允许确定数量的失败。
+- burn rate 作为速度表：观测错误率除以允许错误率。
+- 为什么单独的 burn rate 不是倒计时，持续时间和窗口如何把它变成损害。
+- 多窗口告警：一个快窗口做检测，一个慢窗口做确认，再加一个最小请求数下限。
+- 为什么可用性、正确性和延迟需要各自独立的预算和写下来的分母。
 
-![SLO error budgets and burn rates](../../docs/diagrams/mermaid/87-error-budget-1.svg)
+## 需要准备什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 或更新版本，只用标准库。
+- 不需要 GPU、API 密钥、账号，也不需要联网。
+- 一个终端和一个文本编辑器。
+- 大约 90–180 分钟，包括练习题。
 
-```
-graph LR
-    A["SLO target"] -->
-    B["Allowed failure ratio"] -->
-    C["Observed failures"] -->
-    D["Budget and burn"]
-```
-</details>
+## 本课的位置
 
-## 2. 手算或故障案例
+- 前置：[第 15 课可观测性](../15-observability/README.zh-CN.md)，以及[第 86 课 McNemar](../86-mcnemar/README.zh-CN.md)，在那里 p 值是问题，在这里 burn rate 才是。
+- 后续：[第 88 课公平队列](../88-fair-queue/README.zh-CN.md)，在那里一个预算变成了多方共享的队列。
+- 在教材主线里，本章讲对照预算观察一个系统：允许多少、还剩多少、烧得有多快。
 
-SLO .99、1000 请求、20 失败，预算 10、剩余 -10、燃烧率 2。
+## 完成标准
 
-## 3. 动手实验
+- 所有实验测试通过（见下文）。
+- 能手算一个窗口的允许失败数、剩余预算和 burn rate。
+- 能用自己的话解释，为什么零请求时的 burn rate 是未定义而不是零。
+- 能说清一个 burn rate 什么时候值得寻呼，什么时候值得耸耸肩。
 
-budget 返回允许、剩余、燃烧率（总数零时 None），校验计数和 0<slo<1。
+## 跑实验
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+1. 先读 [test_lab.py](test_lab.py)：每个测试都点名了它所保护的契约。
+2. 在 [exercise.py](exercise.py) 里实现 `budget(total, failures, slo)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 87-error-budget --exercise
-python scripts/check.py 87-error-budget
 ```
 
-## 4. 消融与研究作业
-
-在流量轨迹设计多窗口告警，比较不同请求量下事件发现与误报。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://sre.google/workbook/alerting-on-slos/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-SLO 指可接受质量；请求型错误预算=(1−SLO)×合格请求。Burn=观测错误比例/允许比例。时间窗取舍检测速度与噪声；质量/延迟/可用有各 SLI。
-
-### 先预测，再看答案
-
-**问题：** SLO .999、10000请求100败，预算及 Burn？
-
-<details><summary>完整参考解析</summary>
-
-允许10、实100、剩−90，Burn10倍。请求型非变流量下耗尽时间必十倍；低计数窗噪。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def budget(total,failures,slo):
-    if type(total) is not int or type(failures) is not int or not 0<=failures<=total or not 0<slo<1:
-        raise ValueError("invalid SLO observation")
-    allowed=(1-slo)*total
-    return allowed,allowed-failures,failures/allowed if total else None
-```
-
-</details>
+4. 和参考实现对照：
 
 ```bash
 python scripts/check.py 87-error-budget
-python scripts/check.py 87-error-budget --exercise
 ```
 
-### 进阶作业：从反例到验证
+第二条命令用同一套测试跑 [solution.py](solution.py)。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 实验之后
 
-<details><summary>参考设计、实验方案及验收</summary>
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，它是本章的进阶 companion。
+- 继续[第 88 课公平队列](../88-fair-queue/README.zh-CN.md)。
 
-重放短尖峰持续退化零流量，比单多窗，报检测延迟误报消耗。定义分母含拒/取消口径、独立正确 SLI，冻结灰度回滚阈。
+## 文件
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，从这里开始。
+- [exercise.py](exercise.py)——实验：实现错误预算。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——进阶阅读：多窗口告警、窗口设计和分层研究实验。

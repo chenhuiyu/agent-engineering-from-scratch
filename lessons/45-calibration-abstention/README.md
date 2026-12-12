@@ -1,150 +1,67 @@
+<!-- landing-page -->
 # Calibrated confidence and selective prediction
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../36-model-routing/README.md)
 
-**L5 · 90–150 minutes · standard-library Python**
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
 
-## 1. Why this matters and how it works
+**L5 · 90–150 min · Python 3.11+ standard library**
 
-Confidence is not accuracy. For binary correctness labels y and predicted probabilities p, the Brier score is mean((p-y)^2). For an abstaining agent, coverage is accepted/N and selective risk is errors/accepted. Higher thresholds may reduce coverage but do not guarantee lower empirical risk if the confidence is poorly ranked. Fit or choose thresholds on validation data, then evaluate once on held-out cases; avoid tuning on the final test set. A confidence signal can come from an independent verifier, not necessarily the model's self-reported score.
+## What you will learn
 
-Figure: Brier measures calibration; a threshold sets coverage and selective risk — fit it on validation, evaluate once on held-out data.
+- How one number scores a whole set of confidences: the Brier score.
+- Calibration versus discrimination: whether the numbers mean what they say, and whether they order right above wrong.
+- Coverage and selective risk: what a threshold accepts, and what it costs to refuse the rest.
+- Why raising the threshold can raise the risk when the ranking is wrong.
+- Why honesty is the optimal strategy for a proper scoring rule, and how to price an exaggeration.
 
-![Brier score, coverage and selective risk](../../docs/diagrams/mermaid/45-calibration-abstention-1.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+## What you need
 
-```
-graph TD
-    A["Rows: (p, correct)"] --> B["Brier = mean((p - y)^2)"]
-    B --> C["Calibration quality"]
-    A --> D["Threshold tau"]
-    D --> E["Coverage = accepted / N"]
-    E --> F["Selective risk = errors / accepted"]
-    F --> G["Fit threshold on validation"]
-    G --> H["Evaluate once on held-out"]
-```
-</details>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–150 minutes, including the exercises.
 
-## 2. Worked example
+## Where this lesson sits
 
-Scores [.9,.8,.6,.2], labels [1,0,1,0], threshold .8: coverage .5, risk .5; threshold .95: coverage 0, risk undefined rather than zero.
+- Builds on: [Lesson 36, model routing](../36-model-routing/README.md), where a confidence number first steers a decision.
+- Leads to: [Lesson 46, grouped eval splits](../46-grouped-eval-splits/README.md), which keeps the evaluation itself honest.
+- In the textbook arc, this is the first of two chapters on trusting a number: scoring confidences here (45), then splitting data so the score means something (46).
 
-Figure: at 0.8 coverage is 0.5 and risk is 0.5; at 0.95 nothing is accepted, so risk is undefined — not zero.
+## Done means
 
-![Worked example: threshold 0.8 vs 0.95](../../docs/diagrams/mermaid/45-calibration-abstention-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- All lab tests pass (see below).
+- You can compute the Brier score, coverage, and selective risk of four rows by hand, without looking at the table.
+- You can explain, in your own words, why the risk of an empty accepted set is undefined rather than zero.
+- You can state when a threshold helps and when it only harvests a ranking that is already broken.
 
-```
-graph LR
-    A["Scores .9, .8, .6, .2"] --> B["Labels 1, 0, 1, 0"]
-    B --> C["Threshold 0.8: accept .9, .8"]
-    C --> D["Coverage 0.5, risk 0.5"]
-    B --> E["Threshold 0.95: accept none"]
-    E --> F["Coverage 0, risk undefined, not zero"]
-    F --> G["Empty accepted set: risk is None"]
-```
-</details>
+## Run the lab
 
-## 3. Implementation lab
-
-Implement metrics(rows, threshold) for (p, correct: bool) rows. Return (brier, coverage, risk), where risk is None if no rows are accepted. Reject invalid probabilities, threshold or empty data.
-
-Read the [tests](test_lab.py) and implement [exercise.py](exercise.py) before inspecting [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `metrics(rows, threshold)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 45-calibration-abstention --exercise
-python scripts/check.py 45-calibration-abstention
 ```
 
-## 4. Failure-driven advanced assignment
-
-Plot a risk-coverage curve and choose a validation threshold subject to a minimum coverage constraint. Report group-level metrics, confidence intervals and calibration drift after a model or prompt change.
-
-Figure: raising the threshold only lowers risk if confidence ranks correctness well; tuning on the test set overfits the threshold.
-
-![Higher threshold, same risk: when confidence misranks](../../docs/diagrams/mermaid/45-calibration-abstention-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Raise threshold"] --> B["Coverage falls"]
-    B --> C["Risk falls only if confidence ranks well"]
-    C --> D["Poorly ranked confidence: risk stays high"]
-    E["Tune threshold on test set"] --> F["Overfit threshold, optimistic risk"]
-    F --> G["Fit on validation, test once"]
-    D --> G
-```
-</details>
-
-## 5. Mastery check
-
-Submit the passing tests, at least one original counterexample, an experiment or failure trace, and a short design review explaining assumptions, trade-offs and limitations. Distinguish what the code proves from production guarantees it does not provide.
-
-## 6. Primary reading
-
-- https://scikit-learn.org/stable/modules/calibration.html
-
-Read the primary source and compare its production contract with the teaching implementation; record the version or access date.
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Calibration means among cases predicted probability p, observed success is near p under the relevant distribution. Confidence and ranking quality differ; a model can rank well yet be overconfident. Abstention trades coverage for risk. Choose thresholds on validation and monitor distribution shift.
-
-### Predict before revealing the answer
-
-**Question:** Four predictions confidence [.9,.8,.6,.4], outcomes [1,0,1,0]. Threshold .8. Coverage and risk among accepted?
-
-<details><summary>Worked answer</summary>
-
-Accept first two, coverage2/4=.5, risk1/2=.5. High confidence did not guarantee correctness. If accept none, coverage0 and conditional risk undefined, not automatically safe utility. Use costs and mandatory escalation rules.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def metrics(rows, threshold):
-    import math
-    rows=list(rows)
-    if not rows or not math.isfinite(threshold) or not 0 <= threshold <= 1:
-        raise ValueError("invalid data or threshold")
-    squared, accepted, errors = 0.0,0,0
-    for p,y in rows:
-        if type(y) is not bool or not math.isfinite(p) or not 0 <= p <= 1:
-            raise ValueError("invalid observation")
-        squared += (p-int(y))**2
-        if p >= threshold:
-            accepted += 1
-            errors += int(not y)
-    return squared/len(rows), accepted/len(rows), errors/accepted if accepted else None
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 45-calibration-abstention
-python scripts/check.py 45-calibration-abstention --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 46, grouped eval splits](../46-grouped-eval-splits/README.md).
 
-Sweep threshold on validation, plot risk-coverage and calibration curves; compare raw and recalibrated probabilities on heldout. Report class/task strata and intervals, accept-all/abstain-all baselines, hard safety rules. Calibrate the specific correctness event, not generic model confidence.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the confidence metrics.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: risk–coverage curves, recalibration, and a layered experiment.
