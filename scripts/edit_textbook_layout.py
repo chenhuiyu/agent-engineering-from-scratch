@@ -207,6 +207,11 @@ def main():
             source=original
             if lesson in {"52-reinforce-bandit","53-beam-search","55-kv-memory","58-continuous-batching"} and not (path.parent/"research.py").exists():
                 source=source.replace("[research.py](research.py)","[组件实验](../../benchmarks/components.py)" if zh else "[component benchmark](../../benchmarks/components.py)")
+            if lesson in {"64-constrained-decoding","72-rloo"} and not (path.parent/"research.py").exists():
+                # No separate executable research module: use the real design guide.
+                source=source.replace("run the research experiment in [research.py](research.py)", "follow the research protocol in [the deep dive](DEEP_DIVE.md)")
+                source=source.replace("运行 [research.py](research.py) 里的研究实验","按[进阶研读](DEEP_DIVE.zh-CN.md)中的研究方案设计实验")
+                source=source.replace("跑 [research.py](research.py) 里的研究实验","按[进阶研读](DEEP_DIVE.zh-CN.md)中的研究方案设计实验")
             updated=edit(source,zh)
             assert semantic_text(localize_links(source,zh))==semantic_text(updated),(path,"content loss")
             assert fenced_blocks(original)==fenced_blocks(updated),(path,"changed code")
