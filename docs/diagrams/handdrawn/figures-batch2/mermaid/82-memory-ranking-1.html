@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>82-memory-ranking-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 82-memory-ranking-1 — generated from docs/diagrams/mermaid/82-memory-ranking-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Authorized candidates", "label_zh": "Authorized candidates"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Time decay", "label_zh": "Time decay"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Weighted signals", "label_zh": "Weighted signals"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Rank memories", "label_zh": "Rank memories"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "82-memory-ranking-1", "title": {"en": "Recency, relevance and importance scoring"}, "desc": {"en": "Flowchart: Authorized candidates to Rank memories (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('82-memory-ranking-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
