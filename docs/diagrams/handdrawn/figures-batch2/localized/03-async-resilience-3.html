@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03-async-resilience-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 03-async-resilience-3 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "03-async-resilience-3", "kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "label_en": "01  Spawn all n tasks", "label_zh": "01  一次创建 n 个任务", "shape": "rect", "role": "t", "sub": null}, {"id": "B", "label_en": "02  Memory grows with n", "label_zh": "02  内存随 n 增长", "shape": "rect", "role": "r", "sub": null}, {"id": "C", "label_en": "03  Quota exceeded", "label_zh": "03  超出远程配额", "shape": "rect", "role": "r", "sub": null}, {"id": "D", "label_en": "04  Semaphore limit 3", "label_zh": "04  信号量上限3", "shape": "rect", "role": "b", "sub": null}, {"id": "E", "label_en": "05  At most 3 active calls", "label_zh": "05  最多3个活跃调用", "shape": "rect", "role": "g", "sub": null}, {"id": "F", "label_en": "06  Other tasks may still queue", "label_zh": "06  其他任务仍可能排队", "shape": "rect", "role": "s", "sub": null}, {"id": "G", "label_en": "07  Bounded admission queue", "label_zh": "07  有界准入队列", "shape": "rect", "role": "t", "sub": null}, {"id": "H", "label_en": "08  Backpressure", "label_zh": "08  反压而非堆积", "shape": "rect", "role": "g", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "A", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "E", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "D", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "G", "b": "H", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "Active I/O versus bounded admission", "zh-CN": "活跃 I/O 限制与有界准入队列"}, "desc": {"en": "Redesigned diagram: Spawn all n tasks → Memory grows with n → Quota exceeded → Semaphore limit 3 → At most 3 active calls → Other tasks may still queue → Bounded admission queue → Backpressure.", "zh-CN": "重绘示意图：一次创建 n 个任务 → 内存随 n 增长 → 超出远程配额 → 信号量上限3 → 最多3个活跃调用 → 其他任务仍可能排队 → 有界准入队列 → 反压而非堆积。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('03-async-resilience-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

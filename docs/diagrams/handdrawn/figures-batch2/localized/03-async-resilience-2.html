@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03-async-resilience-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 03-async-resilience-2 — generated from docs/diagrams/localized-spec.json by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"id": "03-async-resilience-2", "kind": "flowchart", "direction": "TB", "nodes": [{"id": "A", "label_en": "01  Caller submits requests", "label_zh": "01  调用方提交请求", "shape": "rect", "role": "s", "sub": null}, {"id": "B", "label_en": "02  Acquire semaphore, limit 3", "label_zh": "02  获取信号量，上限3", "shape": "rect", "role": "b", "sub": null}, {"id": "C", "label_en": "03  Fetch in parallel", "label_zh": "03  并发读取", "shape": "rect", "role": "t", "sub": null}, {"id": "D", "label_en": "04  Return in input order", "label_zh": "04  按输入顺序返回", "shape": "rect", "role": "g", "sub": null}, {"id": "E", "label_en": "05  Slow call times out", "label_zh": "05  慢调用超时", "shape": "rect", "role": "r", "sub": null}, {"id": "F", "label_en": "06  Reconcile before write retry", "label_zh": "06  写重试前对账", "shape": "rect", "role": "b", "sub": null}], "edges": [{"a": "A", "b": "B", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "B", "b": "C", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "D", "label_en": "completed", "label_zh": "完成", "style": "solid", "aSub": false, "bSub": false}, {"a": "C", "b": "E", "label_en": "timeout", "label_zh": "超时", "style": "solid", "aSub": false, "bSub": false}, {"a": "E", "b": "F", "label_en": "", "label_zh": "", "style": "solid", "aSub": false, "bSub": false}], "subgraphs": [], "title": {"en": "One fetch_all execution and cleanup", "zh-CN": "一次 fetch_all 的执行和清理轨迹"}, "desc": {"en": "Redesigned diagram: Caller submits requests → Acquire semaphore, limit 3 → Fetch in parallel → Return in input order → Slow call times out → Reconcile before write retry.", "zh-CN": "重绘示意图：调用方提交请求 → 获取信号量，上限3 → 并发读取 → 按输入顺序返回 → 慢调用超时 → 写重试前对账。"}, "locales": ["en", "zh-CN"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('03-async-resilience-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
