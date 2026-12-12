@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>63-two-towers — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 63-two-towers: late interaction keeps the token towers apart
+// until scoring time; pooling crushes each side into one vector first.
+// From lessons/63-maxsim/TEXTBOOK.md section 2 (late interaction).
+// One restrained accent: purple (MODEL).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('63-two-towers:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '先别压，等打分时再见面。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '晚交互：每个词都留着；池化：先压成一个向量。', 26));
+  } else {
+    b.push(D.T(70, 78, 'Keep them apart until scoring.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Late interaction keeps every token; pooling crushes first.', 26));
+  }
+  // Left panel — late interaction: two towers, arrows cross at scoring.
+  b.push(D.path(D.wrect(R, 60, 180, 460, 520, 16, 2.0), { fill: '#F2EAFE', stroke: D.INK, sw: 6 }));
+  b.push(D.T(290, 232, zh ? '晚交互' : 'late interaction', 30, { weight: 700, anchor: 'middle' }));
+  const qys = [300, 400, 500], dys = [300, 400, 500];
+  const qlabels = ['q1', 'q2', 'q3'], dlabels = ['d1', 'd2', 'd3'];
+  qys.forEach((y, i) => {
+    b.push(D.path(D.wrect(R, 95, y, 110, 64, 10, 1.5), { fill: '#FFFFFF', stroke: D.MODEL, sw: 5 }));
+    b.push(D.T(150, y + 42, qlabels[i], 26, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  });
+  dys.forEach((y, i) => {
+    b.push(D.path(D.wrect(R, 375, y, 110, 64, 10, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+    b.push(D.T(430, y + 42, dlabels[i], 26, { weight: 700, anchor: 'middle' }));
+  });
+  b.push(D.T(150, 280, zh ? '查询词' : 'query tokens', 22, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(420, 280, zh ? '文档词' : 'document tokens', 22, { weight: 700, anchor: 'middle' }));
+  // Scoring-time arrows: q1->d2, q2->d1, q3->d3.
+  b.push(D.arrow(R, 205, 332, 372, 432, { color: D.MODEL, sw: 6, head: 20 }));
+  b.push(D.arrow(R, 205, 432, 372, 332, { color: D.MODEL, sw: 6, head: 20 }));
+  b.push(D.arrow(R, 205, 532, 372, 532, { color: D.MODEL, sw: 6, head: 20 }));
+  b.push(D.T(290, 620, zh ? '只在打分时相遇' : 'they meet only at scoring time', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(290, 662, zh ? '每个词都留着' : 'every token kept', 22, { fill: D.MUTED, anchor: 'middle' }));
+  // Right panel — pooling: funnel crushes each side into one vector.
+  b.push(D.path(D.wrect(R, 560, 180, 280, 520, 16, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+  b.push(D.T(700, 232, zh ? '池化' : 'pooling', 30, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 3; i++) {
+    b.push(D.path(D.wrect(R, 600, 280 + i * 56, 70, 40, 8, 1.5), { fill: '#FFFFFF', stroke: D.MODEL, sw: 5 }));
+    b.push(D.path(D.wrect(R, 730, 280 + i * 56, 70, 40, 8, 1.5), { fill: '#FFFFFF', stroke: D.INK, sw: 5 }));
+  }
+  b.push(D.path('M 590 460 L 810 460 L 730 540 L 730 580 L 670 580 L 670 540 Z', { fill: '#DCE9FF', stroke: D.INK, sw: 6 }));
+  b.push(D.path(D.wrect(R, 640, 585, 120, 56, 10, 1.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 5 }));
+  b.push(D.T(700, 623, zh ? '1 个向量' : '1 vector', 22, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  b.push(D.T(700, 678, zh ? '每边先压成一个' : 'each side crushed first', 20, { fill: D.MUTED, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 800, '压完再比，线索就混在一起了。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 800, 'Crush first, and the clues blend together.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '先别压，等打分时再见面' : 'Keep them apart until scoring';
+  const desc = zh
+    ? '晚交互：查询词塔和文档词塔分开站着，箭头只在打分时才交叉；池化：漏斗先把每边压成一个向量，再做一次点积。'
+    : 'Late interaction: the query-token tower and the document-token tower stand apart, arrows crossing only at scoring time; pooling: a funnel crushes each side into a single vector first, then one dot product.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

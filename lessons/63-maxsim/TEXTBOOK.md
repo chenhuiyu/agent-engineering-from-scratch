@@ -32,7 +32,8 @@ Before any formula, there are five ideas. Learn them properly and the rest of th
 
 > **Definition — late interaction.** Late interaction is the design that keeps token vectors separate until scoring time, and only then lets query tokens and document tokens interact. Here "late" means the interaction happens at scoring time, not at encoding time. The opposite design is pooling, which compresses each side into one vector before any comparison happens. MaxSim is one scoring rule for late interaction; pooling uses a single dot product instead.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two towers of token vectors kept apart, query tokens on the left and document tokens on the right, with arrows crossing only at scoring time, next to a pooling funnel that crushes each side into a single vector first. The picture should read like a treasure hunt, not a chart.]
+![Two towers of token vectors kept apart, arrows crossing only at scoring time, next to a pooling funnel crushing each side into one vector first](../../docs/diagrams/textbook/63-two-towers.svg)
+**Figure 63.1.** Two towers of token vectors kept apart, arrows crossing only at scoring time, next to a pooling funnel crushing each side into one vector first.
 
 Notice what is missing from these definitions. There is no mention of how the token vectors are produced — no encoder, no training, no particular model. That is deliberate. MaxSim is a scoring kernel: it takes vectors as given and returns a number. Where the vectors come from is a separate chapter, and the kernel's properties do not depend on the answer.
 
@@ -162,7 +163,8 @@ The pattern across the four is one sentence: the maximum asks "is there a good m
 
 > **Key idea.** The maximum is existential: it asks whether a match exists. The sum is additive: it counts how many clues found one. Together they score a checklist, not a direction. If you remember one paragraph from this chapter, remember that one.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw two query tokens as two small magnifying glasses, each with an arrow to its own best-matching document token among a scattered pile of tokens; a third document token sits alone with a big red cross over it, ignored by both arrows. The picture should read like a treasure hunt, not a chart.]
+![Two query tokens as magnifying glasses pointing to their best-matching document tokens, with a third token crossed out](../../docs/diagrams/textbook/63-maxsim-hunt.svg)
+**Figure 63.2.** Each query token finds its own best-matching document token; the third document token is ignored by both. The maximum asks whether a match exists; the sum counts how many clues found one.
 
 ## 7. From code to geometry
 
@@ -204,7 +206,8 @@ Here $m$ is the number of query tokens, and dividing by $m$ turns the sum into a
 
 **Document length.** The score grows with the document length too, but for a different reason: each row maximum is taken over $n$ candidates, and a larger $n$ means more chances for a large dot product. A document with $1{,}000$ tokens has $1{,}000$ chances per query token; a document with $10$ tokens has $10$. Even if the extra tokens are random, the maximum over more candidates is larger on average. This is the document-length bias: MaxSim favors long documents, all else equal. The bias is not a bug in the implementation — it is a property of the maximum — and the defenses are to cap the document length, to penalize length explicitly, or to compare documents of similar length. State which defense you use, because the raw score will not tell you it was needed.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained accent color and big bold labels. Draw a short document with 10 tokens and a long document with 1000 tokens, each query token's arrow picking its best match, with the long document's best-match bar drawn taller and labelled more chances, higher maximum, to show the document-length bias of the maximum. The picture should read like a treasure hunt, not a chart.]
+![A short document with 10 tokens and a long one with 1000 tokens; each query token's arrow picks its best match, and the long document's best-match bar is taller](../../docs/diagrams/textbook/63-doc-length.svg)
+**Figure 63.3.** A short document with 10 tokens and a long one with 1000: each query token's arrow picks its best match, and the long document's best-match bar is taller — more chances, higher maximum.
 
 **Scale.** Without normalization, the dot product $\mathbf{q}_i \cdot \mathbf{d}_j$ grows with the lengths of both vectors. Take the unnormalized query tokens $[2, 0]$ and $[0, 3]$ against the identical document tokens: the dot products are $2 \times 2 + 0 \times 0 = 4$ and $0 \times 0 + 3 \times 3 = 9$, and the score is $4 + 9 = 13$. The same directions with unit vectors would score $1 + 1 = 2$. The factor of $6.5$ between the two scores is pure length: the vectors point the same way, but the unnormalized ones are longer. If the encoder's vector lengths carry meaning — if a confident token gets a longer vector — then the unnormalized score uses that information, and normalizing would throw it away. If the lengths are noise, then the unnormalized score is noise-amplified. Which case you are in depends on the encoder, and the kernel cannot tell you. Report whether the vectors were normalized before scoring, next to every number.
 

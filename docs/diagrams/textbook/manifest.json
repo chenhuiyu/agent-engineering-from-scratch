@@ -222,5 +222,10 @@
     "50-dpo-preference",
     "50-dpo-dominoes",
     "50-dpo-beta"
+  ],
+  "63-maxsim": [
+    "63-two-towers",
+    "63-maxsim-hunt",
+    "63-doc-length"
   ]
 }

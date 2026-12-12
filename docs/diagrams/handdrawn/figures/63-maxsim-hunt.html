@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>63-maxsim-hunt — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 63.1: treasure hunt. Two query tokens as magnifying glasses,
+// each with an arrow to its own best-matching document token in a
+// scattered pile; a third document token sits alone with a big red cross.
+function magnifier(R, D, cx, cy, r, color) {
+  return D.path(D.wcircle(R, cx, cy, r, 2.0), { stroke: color, sw: 9 }) +
+    D.path(D.wline(R, cx + r * 0.7, cy + r * 0.7, cx + r * 1.25, cy + r * 1.25, 1.5), { stroke: color, sw: 9 });
+}
+function token(R, D, cx, cy, w, label, color, fill) {
+  return D.path(D.wrect(R, cx - w / 2, cy - 30, w, 60, 12, 2.0), { fill, stroke: color, sw: 7 }) +
+    D.T(cx, cy + 10, label, 28, { weight: 700, fill: color, anchor: 'middle' });
+}
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('63-maxsim-hunt:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 80, '每条线索找到自己的最佳匹配。', 40, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Each clue finds its own', 40, { weight: 700, fatten: true }));
+    b.push(D.T(70, 132, 'best match.', 40, { weight: 700, fatten: true }));
+  }
+  b.push(D.path(D.wline(R, 70, 168, 855, 168, 2.0), { stroke: D.INK, sw: 6 }));
+
+  // Query tokens: two magnifying glasses on the left.
+  b.push(magnifier(R, D, 170, 300, 52, D.TOOL));
+  b.push(D.T(170, 316, 'q1', 34, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(170, 400, zh ? '查询词 1' : 'query token 1', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(magnifier(R, D, 170, 560, 52, D.TOOL));
+  b.push(D.T(170, 576, 'q2', 34, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.T(170, 660, zh ? '查询词 2' : 'query token 2', 26, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  // Scattered pile of document tokens on the right.
+  b.push(token(R, D, 560, 280, 120, 'd1', D.SUCCESS, '#E1F4E6'));
+  b.push(token(R, D, 740, 360, 120, 'd2', D.SUCCESS, '#E1F4E6'));
+  b.push(token(R, D, 620, 540, 120, 'd3', D.FAILURE, '#FCE9EB'));
+  b.push(token(R, D, 780, 560, 120, 'd4', D.MUTED, '#FFFFFF'));
+  b.push(token(R, D, 480, 620, 120, 'd5', D.MUTED, '#FFFFFF'));
+  b.push(D.T(640, 240, zh ? '文档词堆' : 'document tokens', 26, { weight: 700, fill: D.MUTED, anchor: 'middle' }));
+
+  // Each query token's arrow to its own best match.
+  b.push(D.arrow(R, 240, 280, 490, 280, { color: D.TOOL, sw: 8, head: 24 }));
+  b.push(D.T(365, 256, zh ? '最佳匹配' : 'best match', 25, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+  b.push(D.arrow(R, 240, 580, 660, 400, { color: D.TOOL, sw: 8, head: 24 }));
+  b.push(D.T(420, 468, zh ? '最佳匹配' : 'best match', 25, { weight: 700, fill: D.TOOL, anchor: 'middle' }));
+
+  // The third document token sits alone, ignored, big red cross.
+  b.push(D.crossMark(R, 620, 540, 110, D.FAILURE, 12));
+  b.push(D.T(640, 620, zh ? '没人理它' : 'ignored by both', 26, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+
+  if (zh) {
+    b.push(D.T(70, 780, '最大值问的是：有没有好匹配？', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 832, '被忽略的词一分不得。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 780, 'The maximum asks: is there a good match?', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 832, 'The ignored token scores nothing.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '寻宝：每个查询词找最佳匹配' : 'Treasure hunt: each query token finds its best match';
+  const desc = zh
+    ? '两个查询词画成放大镜，各自伸出一支箭头指向文档词堆里自己的最佳匹配；第三个文档词独自待在一边，画着大红叉，被两支箭头同时忽略。'
+    : 'Two query tokens drawn as magnifying glasses, each with an arrow to its own best-matching document token in a scattered pile; a third document token sits alone with a big red cross, ignored by both arrows.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -22,7 +22,6 @@
   "60-file-windows",
   "61-guarded-edits",
   "62-pass-at-k",
-  "63-maxsim",
   "64-constrained-decoding",
   "65-bpe",
   "66-masked-nll",

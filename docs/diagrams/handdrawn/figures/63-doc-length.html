@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>63-doc-length — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 63-doc-length: the document-length bias of the maximum.
+// From lessons/63-maxsim/TEXTBOOK.md section 8: a document with 1000
+// tokens has 1000 chances per query token, a document with 10 tokens
+// has 10 — the maximum over more candidates is larger on average, so
+// MaxSim favours long documents. No numbers are invented: the bars
+// show only that the long document's best match is taller.
+// One restrained accent: purple (MODEL).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('63-doc-length:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  if (zh) {
+    b.push(D.T(70, 78, '词越多，运气越好。', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, '同一个查询，两篇文档。', 26));
+  } else {
+    b.push(D.T(70, 78, 'More tokens, more luck.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 126, 'Same query, two documents.', 26));
+  }
+  // Query tokens at the top, below the document labels.
+  for (const [x, lab] of [[330, 'q1'], [520, 'q2']]) {
+    b.push(D.path(D.wrect(R, x, 195, 70, 56, 10, 1.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 5 }));
+    b.push(D.T(x + 35, 233, lab, 26, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  }
+  // Left: short document, 10 tokens.
+  b.push(D.T(230, 160, zh ? '短文档 · 10 个词' : 'short doc · 10 tokens', 26, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 10; i++) {
+    const x = 80 + i * 31;
+    const best = i === 6;
+    b.push(D.path(D.wrect(R, x, 310, 26, 40, 6, 1.0),
+      { fill: best ? '#F2EAFE' : '#FFFFFF', stroke: best ? D.MODEL : D.INK, sw: best ? 6 : 4 }));
+  }
+  b.push(D.arrow(R, 365, 251, 266, 306, { color: D.MODEL, sw: 6, head: 18 }));
+  // Right: long document, 1000 tokens as a dense strip.
+  b.push(D.T(670, 160, zh ? '长文档 · 1000 个词' : 'long doc · 1000 tokens', 26, { weight: 700, anchor: 'middle' }));
+  for (let i = 0; i < 40; i++) {
+    const x = 500 + i * 9;
+    const best = i === 27;
+    b.push(`<rect x="${x}" y="312" width="7" height="36" fill="${best ? '#F2EAFE' : '#FFFFFF'}" stroke="${best ? D.MODEL : D.INK}" stroke-width="${best ? 4 : 2}"/>`);
+  }
+  b.push(D.arrow(R, 555, 251, 743, 306, { color: D.MODEL, sw: 6, head: 18 }));
+  // Best-match bars below each document.
+  b.push(D.T(230, 420, zh ? '最佳匹配' : 'best match', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 190, 440, 80, 120, 8, 1.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 6 }));
+  b.push(D.T(670, 368, zh ? '最佳匹配' : 'best match', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 630, 380, 80, 180, 8, 1.5), { fill: '#F2EAFE', stroke: D.MODEL, sw: 6 }));
+  b.push(D.T(670, 590, zh ? '更高' : 'taller', 24, { weight: 700, fill: D.MODEL, anchor: 'middle' }));
+  b.push(D.T(230, 590, zh ? '10 次机会' : '10 chances', 24, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(670, 630, zh ? '1000 次机会' : '1000 chances', 24, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 720, '机会更多，最大值更高——长文档光靠长度就赢了。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(70, 770, '这不是实现的 bug，是最大值的性质。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 720, 'More chances, higher maximum. Length alone wins.', 28, { weight: 700, fatten: true }));
+    b.push(D.T(70, 770, 'Not a bug in the code. A property of the maximum.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '词越多，运气越好' : 'More tokens, more luck';
+  const desc = zh
+    ? '短文档 10 个词、长文档 1000 个词：每个查询词的箭头各挑一个最佳匹配；长文档的最佳匹配条画得更高，标注机会更多、最大值更高，说明最大值偏爱长文档。'
+    : 'A short document with 10 tokens and a long one with 1000: each query token’s arrow picks its best match; the long document’s best-match bar is drawn taller, labelled more chances, higher maximum — the maximum favours long documents.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
