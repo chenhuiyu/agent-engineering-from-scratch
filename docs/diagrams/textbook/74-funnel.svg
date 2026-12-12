@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" role="img" aria-labelledby="title desc"><title id="title">Confidence funnel: more samples, narrower interval</title><desc id="desc">The wobbly red line is the empirical mean; the funnel narrows from a wide mouth at one sample to a narrow neck at a hundred samples, with samples piling up at the bottom.</desc><rect width="900" height="1020" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">More samples, narrower doubt.</text><text x="450" y="252" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1 sample</text><path d="M 120 300 Q 230 520 400 760" fill="none" stroke="#111111" stroke-width="9"/><path d="M 780 300 Q 670 520 500 760" fill="none" stroke="#111111" stroke-width="9"/><path d="M 120 300 Q 450 322 780 300" fill="none" stroke="#111111" stroke-width="8"/><path d="M400.0 760.0 L416.7 761.0 L433.3 758.1 L450.0 761.5 L466.7 758.5 L483.3 761.0 L500.0 760.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M450.0 320.0 L449.4 350.4 L444.9 380.7 L452.4 411.1 L449.5 441.4 L455.6 471.8 L448.2 502.1 L449.0 532.5 L448.9 562.9 L449.7 593.2 L450.1 623.6 L455.1 653.9 L450.1 684.3 L449.4 714.6 L450.0 745.0" fill="none" stroke="#B4233A" stroke-width="8"/><circle cx="425" cy="728" r="6" fill="#111111"/><circle cx="450" cy="734" r="6" fill="#111111"/><circle cx="472" cy="726" r="6" fill="#111111"/><circle cx="438" cy="750" r="6" fill="#111111"/><circle cx="462" cy="748" r="6" fill="#111111"/><text x="530" y="772" font-size="28" font-weight="700" fill="#111111">100 samples</text><text x="70" y="566" font-size="28" font-weight="700" fill="#B4233A">empirical mean</text><path d="M278.0 556.0 L304.4 554.8 L330.6 551.2 L357.1 551.1 L383.3 548.0 L409.7 546.7 L436.0 544.0" fill="none" stroke="#B4233A" stroke-width="5"/><text x="70" y="950" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">The interval shrinks like 1/√n.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" role="img" aria-labelledby="title desc">
+<title id="title">Confidence funnel: more samples, narrower interval</title>
+<desc id="desc">The wobbly red line is the empirical mean; the funnel narrows from a wide mouth at one sample to a narrow neck at a hundred samples, with samples piling up at the bottom.</desc>
+<rect width="1200" height="1300" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 160 382.4 Q 306.7 662.7 533.3 968.6" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 1040 382.4 Q 893.3 662.7 666.7 968.6" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 160 382.4 Q 600 410.4 1040 382.4" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 533.3 968.6 L 666.7 968.6" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 600 407.8 Q 614.9 524 600 949.5" fill="none" stroke="#B4233A" stroke-width="8"/>
+<ellipse cx="566.7" cy="927.8" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="600" cy="935.5" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="629.3" cy="925.3" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="584" cy="955.9" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="616" cy="953.3" rx="8" ry="7.6" fill="#111111"/>
+<path d="M 370.7 708.6 L 581.3 693.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<text x="70" y="102" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">More samples, narrower doubt.</text>
+<text x="600" y="321.2" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">1 sample</text>
+<text x="706.7" y="983.9" font-size="28" fill="#111111" font-weight="700">100 samples</text>
+<text x="70" y="721.4" font-size="28" fill="#B4233A" font-weight="700">empirical mean</text>
+<text x="70" y="1210.8" font-size="34" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">The interval shrinks like 1/√n.</text>
+</g>
+</svg>

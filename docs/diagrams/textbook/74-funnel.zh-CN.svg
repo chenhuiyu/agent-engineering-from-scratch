@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1020" role="img" aria-labelledby="title desc"><title id="title">置信区间漏斗：样本越多越窄</title><desc id="desc">红色摇摆线是经验均值，漏斗从顶部一个样本的宽口收窄到底部一百个样本的细颈，样本在底部堆起来。</desc><rect width="900" height="1020" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="80" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">样本越多，怀疑越窄。</text><text x="450" y="252" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">1 个样本</text><path d="M 120 300 Q 230 520 400 760" fill="none" stroke="#111111" stroke-width="9"/><path d="M 780 300 Q 670 520 500 760" fill="none" stroke="#111111" stroke-width="9"/><path d="M 120 300 Q 450 322 780 300" fill="none" stroke="#111111" stroke-width="8"/><path d="M400.0 760.0 L416.7 761.4 L433.3 758.5 L450.0 761.8 L466.7 759.0 L483.3 761.8 L500.0 760.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M450.0 320.0 L449.2 350.4 L452.6 380.7 L446.2 411.1 L449.4 441.4 L448.1 471.8 L452.8 502.1 L452.2 532.5 L454.4 562.9 L446.9 593.2 L449.8 623.6 L451.7 653.9 L446.9 684.3 L445.0 714.6 L450.0 745.0" fill="none" stroke="#B4233A" stroke-width="8"/><circle cx="425" cy="728" r="6" fill="#111111"/><circle cx="450" cy="734" r="6" fill="#111111"/><circle cx="472" cy="726" r="6" fill="#111111"/><circle cx="438" cy="750" r="6" fill="#111111"/><circle cx="462" cy="748" r="6" fill="#111111"/><text x="530" y="772" font-size="28" font-weight="700" fill="#111111">100 个样本</text><text x="70" y="566" font-size="28" font-weight="700" fill="#B4233A">经验均值</text><path d="M278.0 556.0 L304.4 555.2 L330.7 552.1 L356.9 548.6 L383.4 548.8 L409.7 546.7 L436.0 544.0" fill="none" stroke="#B4233A" stroke-width="5"/><text x="70" y="950" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">区间按 1/√n 收缩。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" role="img" aria-labelledby="title desc">
+<title id="title">置信区间漏斗：样本越多越窄</title>
+<desc id="desc">红色摇摆线是经验均值，漏斗从顶部一个样本的宽口收窄到底部一百个样本的细颈，样本在底部堆起来。</desc>
+<rect width="1200" height="1300" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 160 382.4 Q 306.7 662.7 533.3 968.6" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 1040 382.4 Q 893.3 662.7 666.7 968.6" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 160 382.4 Q 600 410.4 1040 382.4" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 533.3 968.6 L 666.7 968.6" fill="none" stroke="#111111" stroke-width="8"/>
+<path d="M 600 407.8 Q 586.7 1142.9 600 949.5" fill="none" stroke="#B4233A" stroke-width="8"/>
+<ellipse cx="566.7" cy="927.8" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="600" cy="935.5" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="629.3" cy="925.3" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="584" cy="955.9" rx="8" ry="7.6" fill="#111111"/>
+<ellipse cx="616" cy="953.3" rx="8" ry="7.6" fill="#111111"/>
+<path d="M 370.7 708.6 L 581.3 693.3" fill="none" stroke="#B4233A" stroke-width="5"/>
+<text x="70" y="102" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">样本越多，怀疑越窄。</text>
+<text x="600" y="321.2" font-size="30" fill="#111111" font-weight="700" text-anchor="middle">1 个样本</text>
+<text x="706.7" y="983.9" font-size="28" fill="#111111" font-weight="700">100 个样本</text>
+<text x="70" y="721.4" font-size="28" fill="#B4233A" font-weight="700">经验均值</text>
+<text x="70" y="1210.8" font-size="34" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">区间按 1/√n 收缩。</text>
+</g>
+</svg>
