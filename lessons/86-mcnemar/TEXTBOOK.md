@@ -68,7 +68,9 @@ Second, **the test is symmetric in the wrong way to be fooled by direction**. If
 
 Third, **zero disagreements is p-value 1.0, and it means nothing**. The test in [test_lab.py](test_lab.py) asserts `mcnemar([True], [True]) == (0, 0, 1.0)`: one case, both right, no disagreements, p-value exactly 1.0. That 1.0 does not prove the systems are equal. It says the data contain no disagreements to judge by. If your dashboard reports "p = 1.0, systems equivalent," it is lying to its operators. Section 5 returns to why that distinction matters in production.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw a two-by-two grid with four boxes: top-left big box labeled "both right: 88" with two small smiling faces, top-right small box labeled "old only: 2", bottom-left box labeled "new only: 8", bottom-right small box labeled "both wrong: 2". A big circle is drawn around only the two off-diagonal boxes, labeled "the test reads ONLY these". The picture should show a table with the diagonal crossed out, not a chart.]
+![2x2 paired table: the test reads only the off-diagonal cells](../../docs/diagrams/textbook/86-paired-table.svg)
+
+**Figure 86.1.** Only the disagreements count: the test reads the off-diagonal cells (b = 2, c = 8) and ignores the diagonal (88 both right, 2 both wrong).
 
 ## 4. Building the test
 
@@ -164,7 +166,9 @@ About 0.041 — significant at 0.05. Now run the unpaired two-proportion z-test 
 
 This is why the chapter insists on reporting $b$, $c$, and $N$ alongside the p-value. A reader who sees "p = 0.041" without the discordant counts cannot tell whether the evidence came from 20 disagreements or 200, and cannot tell whether the delta was 0.10 or 0.01. The counts are the diagnosis; the p-value is only the summary.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two balance scales side by side: the left scale holds 2 small weights against 8 small weights and is labeled "10 disagreements: p = 0.109", the right scale holds 20 weights against 26 weights and is labeled "46 disagreements: p = 0.461, same delta 0.06". Both scales tip the same way by the same proportion, but the right one has a big question mark over it. The picture should show equal effect with unequal evidence, not a chart.]
+![Two balance scales: 2 vs 8 and 20 vs 26](../../docs/diagrams/textbook/86-equal-delta.svg)
+
+**Figure 86.2.** Both scales tip by the same proportion — delta 0.06 in each — but 10 disagreements give p = 0.109 while 46 give p = 0.461: equal effect, unequal evidence.
 
 ## 7. From a p-value to a decision
 
@@ -202,7 +206,9 @@ Here $m = \min(b, c)$ is the smaller discordant count, $n = b + c$ is the total,
 
 Work it out for the chapter's numbers. For $b = 2$, $c = 8$: $n = 10$, $m = 2$, and the tail is $\binom{10}{0} + \binom{10}{1} + \binom{10}{2} = 1 + 10 + 45 = 56$. The p-value is $2 \times 56 / 2^{10} = 112/1024 = 0.109375$. For the contrast table, $b = 5$, $c = 15$: $n = 20$, $m = 5$, and the tail is $1 + 20 + 190 + 1140 + 4845 + 15504 = 21700$. The p-value is $2 \times 21700 / 2^{20} = 43400/1048576 \approx 0.0414$. For the test case $b = 0$, $c = 4$: $n = 4$, $m = 0$, the tail is $\binom{4}{0} = 1$, and the p-value is $2/16 = 0.125$. Three tables, one formula, and every number in this chapter comes out of it.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw a row of ten coins, two showing heads on the left and eight showing tails on the right, with a bracket underneath labeled "2 vs 8: how often does a fair coin do this? 10.9% of the time". A small stick figure flips one more coin with a shrug. The picture should show a coin split being judged, not a chart.]
+![Ten coins: two heads, eight tails](../../docs/diagrams/textbook/86-coin-split.svg)
+
+**Figure 86.3.** A fair coin lands 2 vs 8 (or more lopsided) 10.9% of the time: p = 0.109, not significant at 0.05.
 
 The word "exact" deserves a precise meaning, because it is often misread. The test is exact in the sense that its p-value is computed from the binomial distribution itself, with no normal approximation and no continuity correction. It is not exact in the sense of being assumption-free: it assumes the pairs are independent and the null coin is fair, and if either assumption fails, the exactness is exactness about the wrong model. The classical large-sample alternative, the chi-square approximation $(c - b)^2/(b + c)$, makes the same assumptions and adds an approximation on top. For the worked example it gives $36/10 = 3.6$ on one degree of freedom, about $p \approx 0.058$ — noticeably smaller than the exact 0.109, and anti-conservative precisely where the discordant count is small. That gap is the reason this chapter computes the exact value: with $n = 10$, the approximation is not good enough to trust.
 
@@ -220,7 +226,9 @@ There is also a cost that has nothing to do with arithmetic. The exact test's po
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-pair quantity, aggregated over a table, becomes a structural decision. The response is also the same in both cases: do not just try harder. Change the structure — condition on the disagreements, report the delta with an interval, design for disagreements, and check the clustering. That is what paired evaluation engineering is.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a huge pile of coins labeled "1,000 cases" with a tiny handful being lifted out and labeled "only 4 disagreements: all the evidence lives here", and a stick figure holding a magnifying glass over the tiny handful. The picture should show most of the data not counting, not a chart.]
+![A huge pile of coins with a tiny handful lifted out](../../docs/diagrams/textbook/86-tiny-evidence.svg)
+
+**Figure 86.4.** A thousand cases hold only 4 disagreements, and all the evidence lives in those four: the concordant pile contributes nothing.
 
 ## 10. Paired, unpaired, bootstrap
 

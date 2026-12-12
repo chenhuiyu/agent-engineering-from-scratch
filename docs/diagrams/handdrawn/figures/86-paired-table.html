@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>86-paired-table — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 86.1: the 2x2 table. The test reads ONLY the off-diagonal cells
+// (b = 2 old-only, c = 8 new-only); the diagonal (88 both right, 2 both
+// wrong) is crossed out. Numbers match TEXTBOOK.md §3 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('86-paired-table:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1080;
+  if (zh) {
+    b.push(D.T(70, 72, '100 个情况，旧系统对新系统。', 30));
+    b.push(D.T(70, 134, '只有不一致', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '才算数。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, '100 cases, old vs new.', 30));
+    b.push(D.T(70, 134, 'Only the disagreements', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'count.', 44, { weight: 700, fatten: true }));
+  }
+  // 2x2 grid: x 120..780, y 230..580. Left column wider (big top-left box).
+  const x0 = 120, x1 = 480, x2 = 780, y0 = 230, y1 = 405, y2 = 580;
+  b.push(D.path(D.wrect(R, x0, y0, x2 - x0, y2 - y0, 14, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.path(D.wline(R, x1, y0, x1, y2, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, x0, y1, x2, y1, 2.0), { stroke: D.INK, sw: 8 }));
+  // Cell labels. Diagonal cells get a white halo so the cross-out and the
+  // circle pass behind the text instead of striking through it.
+  const tl = zh ? '都对：88' : 'both right: 88';
+  const tr = zh ? '只有旧系统对：2' : 'old only: 2';
+  const bl = zh ? '只有新系统对：8' : 'new only: 8';
+  const br = zh ? '都错：2' : 'both wrong: 2';
+  // Cross out the diagonal cells (top-left, bottom-right) in red.
+  const cross = (xa, ya, xb, yb) => {
+    b.push(D.path(D.wline(R, xa + 18, ya + 18, xb - 18, yb - 18, 2.0), { stroke: D.FAILURE, sw: 8 }));
+    b.push(D.path(D.wline(R, xb - 18, ya + 18, xa + 18, yb - 18, 2.0), { stroke: D.FAILURE, sw: 8 }));
+  };
+  cross(x0, y0, x1, y1);
+  cross(x1, y1, x2, y2);
+  // One big tilted ellipse around the two off-diagonal boxes only.
+  const cx = (x0 + x2) / 2, cy = (y0 + y2) / 2;
+  const a = 335, bb = 128, rot = (-27 * Math.PI) / 180;
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = (2 * Math.PI * i) / 40;
+    const px = a * Math.cos(t), py = bb * Math.sin(t);
+    const rx = px * Math.cos(rot) - py * Math.sin(rot);
+    const ry = px * Math.sin(rot) + py * Math.cos(rot);
+    pts.push([cx + rx + R.uniform(-2, 2), cy + ry + R.uniform(-2, 2)]);
+  }
+  const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') + ' Z';
+  b.push(D.path(d, { stroke: D.TOOL, sw: 9 }));
+  // Labels on top, with white halos on the crossed-out diagonal cells.
+  b.push(`<rect x="168" y="266" width="264" height="46" fill="#FFFFFF"/>`);
+  b.push(D.T(300, 292, tl, 33, { weight: 700, anchor: 'middle', fatten: true }));
+  b.push(D.T(630, 292, tr, 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(300, 467, bl, 28, { weight: 700, anchor: 'middle' }));
+  b.push(`<rect x="538" y="441" width="184" height="46" fill="#FFFFFF"/>`);
+  b.push(D.T(630, 467, br, 28, { weight: 700, anchor: 'middle' }));
+  // Two small smiling faces in the top-left box.
+  for (const cx of [240, 360]) {
+    b.push(D.path(D.wcircle(R, cx, 345, 30, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(`<circle cx="${cx - 11}" cy="338" r="4" fill="${D.INK}"/>`);
+    b.push(`<circle cx="${cx + 11}" cy="338" r="4" fill="${D.INK}"/>`);
+    b.push(`<path d="M ${cx - 13} ${348} Q ${cx} ${360} ${cx + 13} ${348}" fill="none" stroke="${D.INK}" stroke-width="5"/>`);
+  }
+  // Label for the circle, below the grid, in deep blue.
+  if (zh) {
+    b.push(D.T(450, 668, '检验只读这些', 36, { weight: 700, fill: D.TOOL, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 668, 'the test reads ONLY these', 36, { weight: 700, fill: D.TOOL, anchor: 'middle', fatten: true }));
+  }
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 730, 790, 150, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 792, '把 88 改成 8：', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 842, 'p 还是 0.109。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 792, 'Change 88 to 8:', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 842, 'p stays 0.109.', 32, { weight: 700, fatten: true }));
+  }
+  // Facts line.
+  b.push(D.T(70, 950, zh ? 'b = 2，c = 8，n = 10：检验只看 n 以内的分配。' : 'b = 2, c = 8, n = 10: the test sees only the split inside n.', 27));
+  const title = zh ? '配对表：检验只读非对角格' : 'Paired table: the test reads only the off-diagonal cells';
+  const desc = zh
+    ? '都对 88 与都错 2 被划掉；只有旧系统对 2 与只有新系统对 8 进入检验。'
+    : 'Both right 88 and both wrong 2 are crossed out; only old-only 2 and new-only 8 enter the test.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

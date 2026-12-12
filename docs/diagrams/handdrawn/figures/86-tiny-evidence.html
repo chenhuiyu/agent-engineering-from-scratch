@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>86-tiny-evidence — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 86.4: 1,000 cases, only 4 disagreements. All the evidence lives
+// in the tiny handful; the concordant pile contributes nothing.
+// Numbers match TEXTBOOK.md §9 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('86-tiny-evidence:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, 'N = 1,000。', 30));
+    b.push(D.T(70, 134, '只有 4 个', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '不一致。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'N = 1,000.', 30));
+    b.push(D.T(70, 134, 'Only 4', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'disagreements.', 44, { weight: 700, fatten: true }));
+  }
+  // Huge pile of coins, left: rows of overlapping circles forming a mound.
+  const pr = 20, gap = 38;
+  const rows = [11, 10, 9, 8, 7, 6, 5];
+  const pileTop = 300, pileBottom = 300 + rows.length * gap;
+  rows.forEach((count, ri) => {
+    const y = pileTop + ri * gap;
+    const x0 = 90 + ((11 - count) * gap) / 2;
+    for (let i = 0; i < count; i++) {
+      b.push(D.path(D.wcircle(R, x0 + i * gap, y, pr, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 6 }));
+    }
+  });
+  b.push(D.T(280, pileBottom + 55, zh ? '1,000 个情况' : '1,000 cases', 32, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(280, pileBottom + 95, zh ? '（大多都一致）' : '(mostly concordant)', 24, { fill: D.MUTED, anchor: 'middle' }));
+  // Tiny handful lifted out, right: 4 small coins in a cupped hand.
+  const hx = 690, hy = 330;
+  b.push(D.path(D.wline(R, hx - 90, hy + 90, hx - 40, hy + 60, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, hx + 90, hy + 90, hx + 40, hy + 60, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, hx - 90, hy + 90, hx + 90, hy + 90, 2.0), { stroke: D.INK, sw: 8 }));
+  const handCoins = [[hx - 34, hy + 22], [hx + 6, hy + 8], [hx + 40, hy + 26], [hx + 4, hy + 40]];
+  for (const [cx, cy] of handCoins) {
+    b.push(D.path(D.wcircle(R, cx, cy, 22, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  }
+  b.push(D.T(hx, hy + 140, zh ? '只有 4 个不一致' : 'only 4 disagreements', 30, { weight: 700, fill: D.BUDGET, anchor: 'middle', fatten: true }));
+  b.push(D.T(hx, hy + 180, zh ? '全部证据都在这里' : 'all the evidence lives here', 28, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  // Stick figure with a magnifying glass over the handful.
+  b.push(D.stick(R, 690, 640, 40, { expr: 'surprised' }));
+  // Magnifying glass: circle over the coins, handle reaching down to the hand.
+  b.push(D.path(D.wcircle(R, 575, 345, 45, 2.5), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wline(R, 608, 380, 648, 418, 2.0), { stroke: D.INK, sw: 8 }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 830, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 892, '要设计出不一致，', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 942, '不然检验无法裁决。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 892, 'Design for disagreements,', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 942, 'or the test cannot decide.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(450, 1085, zh ? '一千个两边都答对的问题，对比较毫无贡献。' : 'A thousand concordant pairs contribute nothing.', 24, { anchor: 'middle' }));
+  const title = zh ? '一千个情况，只有 4 个不一致' : 'A thousand cases, only 4 disagreements';
+  const desc = zh
+    ? '一大堆硬币代表 1,000 个情况；被拿起的一小把只有 4 枚不一致，全部证据都在那里。'
+    : 'A huge pile stands for 1,000 cases; the tiny handful lifted out holds only 4 disagreements, where all the evidence lives.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

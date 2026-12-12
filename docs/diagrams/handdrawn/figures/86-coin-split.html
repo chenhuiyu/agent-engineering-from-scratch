@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>86-coin-split — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 86.3: ten coins, 2 heads vs 8 tails. A fair coin produces a
+// split this lopsided (or worse) 10.9% of the time: p = 0.109375.
+// Numbers match TEXTBOOK.md §8 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('86-coin-split:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  if (zh) {
+    b.push(D.T(70, 72, 'b = 2，c = 8，n = 10。', 30));
+    b.push(D.T(70, 134, '公平硬币', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '多久出现一次？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'b = 2, c = 8, n = 10.', 30));
+    b.push(D.T(70, 134, 'How often does', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'a fair coin do this?', 44, { weight: 700, fatten: true }));
+  }
+  // Row of ten coins, y center 330, radius 33, x from 85 to 805.
+  const cy = 330, r = 33;
+  for (let i = 0; i < 10; i++) {
+    const cx = 85 + i * 80;
+    const heads = i < 2;
+    const fill = heads ? '#E1F4E6' : '#FFFFFF';
+    const stroke = heads ? D.SUCCESS : D.INK;
+    b.push(D.path(D.wcircle(R, cx, cy, r, 2.5), { fill, stroke, sw: 8 }));
+    b.push(D.T(cx, cy + 11, heads ? 'H' : 'T', 30, { weight: 700, fill: stroke, anchor: 'middle' }));
+  }
+  b.push(D.T(125, 420, zh ? '正面 × 2' : 'heads × 2', 26, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(565, 420, zh ? '反面 × 8' : 'tails × 8', 26, { weight: 700, anchor: 'middle' }));
+  // Bracket underneath the whole row.
+  const bx0 = 85, bx1 = 805, by = 470;
+  b.push(D.path(D.wline(R, bx0, by - 18, bx0, by + 6, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, bx1, by - 18, bx1, by + 6, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, bx0, by + 6, bx1, by + 6, 1.5), { stroke: D.INK, sw: 7 }));
+  if (zh) {
+    b.push(D.T(450, 540, '2 对 8：公平硬币多久出现', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 584, '一次这样的分配？10.9% 的时间。', 30, { weight: 700, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 540, '2 vs 8: how often does a fair coin', 30, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(450, 584, 'do this? 10.9% of the time.', 30, { weight: 700, anchor: 'middle' }));
+  }
+  // Stick figure flipping one more coin, with a shrug.
+  b.push(D.stick(R, 700, 700, 42, { expr: 'surprised' }));
+  b.push(D.path(D.wcircle(R, 790, 640, 26, 2.0), { fill: '#E1F4E6', stroke: D.SUCCESS, sw: 7 }));
+  b.push(D.T(790, 649, '?', 28, { weight: 700, fill: D.SUCCESS, anchor: 'middle' }));
+  b.push(D.T(700, 850, zh ? '再抛一枚？' : 'one more flip?', 26, { anchor: 'middle' }));
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 900, 790, 110, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 962, 'p = 0.109：在 0.05 水平上不显著。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 962, 'p = 0.109: not significant at 0.05.', 32, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '抛硬币：2 对 8' : 'Coin split: 2 vs 8';
+  const desc = zh
+    ? '十枚硬币两正八反；公平硬币出现这么偏（或更偏）的分配的概率是 10.9%。'
+    : 'Ten coins, two heads and eight tails; a fair coin lands this lopsided (or worse) 10.9% of the time.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

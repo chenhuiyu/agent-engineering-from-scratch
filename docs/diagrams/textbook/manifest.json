@@ -232,5 +232,11 @@
     "68-dot-vs-cosine",
     "68-scale-flip",
     "68-three-pairs"
+  ],
+  "86-mcnemar": [
+    "86-paired-table",
+    "86-equal-delta",
+    "86-coin-split",
+    "86-tiny-evidence"
   ]
 }

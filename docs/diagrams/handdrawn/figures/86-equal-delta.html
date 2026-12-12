@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>86-equal-delta — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 86.2: same delta 0.06, unequal evidence. Left scale: 2 vs 8
+// weights, 10 disagreements, p = 0.109. Right scale: 20 vs 26 weights,
+// 46 disagreements, p = 0.461. Both beams tip the same way by the same
+// proportion; the right scale carries a big question mark. Numbers match
+// TEXTBOOK.md §6 exactly.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('86-equal-delta:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1130;
+  if (zh) {
+    b.push(D.T(70, 72, '同样的 delta，不同的证据。', 30));
+    b.push(D.T(70, 134, '倾斜一样，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '证据不等。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'Same delta, different evidence.', 30));
+    b.push(D.T(70, 134, 'Same tilt,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'unequal evidence.', 44, { weight: 700, fatten: true }));
+  }
+
+  // One balance scale. (cx, topY): post top; beam tilted by `tilt` degrees
+  // (right side down, same for both). `leftN`/`rightN`: weight counts.
+  function scale(cx, topY, tilt, leftN, rightN) {
+    const beamLen = 300, half = beamLen / 2;
+    const rad = (tilt * Math.PI) / 180;
+    const lx = cx - half * Math.cos(rad), ly = topY - half * Math.sin(rad);
+    const rx = cx + half * Math.cos(rad), ry = topY + half * Math.sin(rad);
+    // Post and base.
+    b.push(D.path(D.wline(R, cx, topY - 10, cx, topY + 190, 2.0), { stroke: D.INK, sw: 9 }));
+    b.push(D.path(D.wline(R, cx - 70, topY + 190, cx + 70, topY + 190, 2.0), { stroke: D.INK, sw: 9 }));
+    // Beam.
+    b.push(D.path(D.wline(R, lx, ly, rx, ry, 2.0), { stroke: D.INK, sw: 9 }));
+    b.push(D.path(D.wcircle(R, cx, topY, 12, 1.5), { stroke: D.INK, sw: 7 }));
+    // Pans hang from the beam ends.
+    for (const [px, py, n] of [[lx, ly, leftN], [rx, ry, rightN]]) {
+      b.push(D.path(D.wline(R, px, py, px - 52, py + 78, 1.5), { stroke: D.INK, sw: 6 }));
+      b.push(D.path(D.wline(R, px, py, px + 52, py + 78, 1.5), { stroke: D.INK, sw: 6 }));
+      b.push(D.path(D.wline(R, px - 52, py + 78, px + 52, py + 78, 1.5), { stroke: D.INK, sw: 6 }));
+      // Weights: small squares stacked in rows of 7 on the pan.
+      const cols = 7, s = 14, gap = 3;
+      const rows = Math.ceil(n / cols);
+      const w0 = px - ((Math.min(n, cols) * (s + gap)) / 2);
+      for (let i = 0; i < n; i++) {
+        const c = i % cols, r = Math.floor(i / cols);
+        const wx = w0 + c * (s + gap), wy = py + 78 - (r + 1) * (s + gap) + 6;
+        b.push(`<rect x="${wx}" y="${wy}" width="${s}" height="${s}" fill="#FCE9EB" stroke="${D.FAILURE}" stroke-width="3"/>`);
+      }
+      b.push(D.T(px, py + 118, String(n), 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+    }
+  }
+  scale(225, 300, 12, 2, 8);
+  scale(675, 300, 12, 20, 26);
+
+  // Big red question mark over the right scale.
+  b.push(D.T(675, 262, '?', 96, { weight: 700, fill: D.FAILURE, anchor: 'middle', fatten: true }));
+
+  // Labels under each scale.
+  const l1 = zh ? ['10 个不一致', 'p = 0.109'] : ['10 disagreements', 'p = 0.109'];
+  const l2 = zh ? ['46 个不一致', 'p = 0.461，delta 同样是 0.06'] : ['46 disagreements', 'p = 0.461, same delta 0.06'];
+  b.push(D.T(225, 640, l1[0], 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(225, 682, l1[1], 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(675, 640, l2[0], 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(675, 682, l2[1], 24, { weight: 700, anchor: 'middle' }));
+
+  // Delta arrows: both tip the same way.
+  b.push(D.T(450, 560, '→', 54, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(450, 610, zh ? 'delta 都是 0.06' : 'delta 0.06 both', 24, { fill: D.MUTED, anchor: 'middle' }));
+
+  // Takeaway panel.
+  b.push(D.path(D.wrect(R, 55, 740, 790, 190, 20, 3.0), { fill: D.PANEL }));
+  if (zh) {
+    b.push(D.T(80, 802, '报 p 值时，同时报 b、c 和 N。', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 852, '没有不一致个数，p 值无法诊断。', 32, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(80, 802, 'Report b, c and N', 32, { weight: 700, fatten: true }));
+    b.push(D.T(80, 852, 'with the p-value.', 32, { weight: 700, fatten: true }));
+  }
+  b.push(D.T(450, 1000, zh ? '2 对 8 与 20 对 26：同样的比例，不同的证据量。' : '2 vs 8 and 20 vs 26: same proportion, different evidence.', 24, { anchor: 'middle' }));
+  const title = zh ? '同样的 delta，不等的证据' : 'Equal effect, unequal evidence';
+  const desc = zh
+    ? '两个天平都以同样比例倾斜：10 个不一致时 p = 0.109，46 个不一致时 p = 0.461，delta 都是 0.06。'
+    : 'Both scales tip by the same proportion: p = 0.109 with 10 disagreements, p = 0.461 with 46, delta 0.06 in both.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
