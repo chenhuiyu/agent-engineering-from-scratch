@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 830" role="img" aria-labelledby="title desc"><title id="title">Scope and deletion are eligibility rules, not ranking scores</title><desc id="desc">Three steps: record an event, filter eligibility, retrieve a fact. A fact is retrieved only if it is in scope, unexpired, and not deleted.</desc><rect width="900" height="830" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="72" font-size="30" font-weight="400" fill="#111111">Memory is not recall. It is deciding what counts.</text><text x="70" y="140" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Filter first.</text><text x="70" y="192" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Rank later.</text><path d="M25.4 289.1 L47.5 288.3 L47.6 282.7 L65.6 297.0 L47.4 312.5 L46.1 304.4 L24.9 305.3 Z" fill="#087C78"/><path d="M 100.0 258.5 L 172.0 257.8 Q 182.0 259.0 182.0 269.0 L 181.4 345.6 Q 182.0 355.6 172.0 355.6 L 100.0 356.6 Q 90.0 355.6 90.0 345.6 L 88.6 269.0 Q 90.0 259.0 100.0 259.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 283.0 L116.0 283.8 L126.0 281.9 L136.0 283.5 L146.0 282.1 L156.0 284.3 L166.0 283.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 307.0 L116.0 308.5 L126.0 305.8 L136.0 305.7 L146.0 306.0 L156.0 306.7 L166.0 307.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 331.0 L116.0 330.7 L126.0 332.0 L136.0 331.8 L146.0 331.8 L156.0 331.8 L166.0 331.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. Record event</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">a fact, with its scope</text><path d="M26.2 418.2 L47.3 417.5 L45.6 412.5 L65.2 426.3 L47.8 441.3 L47.7 434.9 L27.0 435.7 Z" fill="#245FBB"/><path d="M 89.3 389.0 L 182.8 389.0 L 152.2 442.4 L 151.5 481.0 L 120.3 481.0 L 119.4 442.4 Z" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="428" font-size="33" font-weight="700" fill="#245FBB">2. Filter eligibility</text><text x="225" y="472" font-size="27" font-weight="400" fill="#111111">in scope? not deleted? not expired?</text><path d="M25.1 549.9 L47.3 547.1 L47.6 543.1 L66.2 558.1 L45.1 573.6 L46.2 566.4 L26.2 565.9 Z" fill="#7043B8"/><path d="M 106.0 517.3 L 166.0 518.4 Q 184.0 517.0 184.0 535.0 L 183.8 595.0 Q 184.0 613.0 166.0 613.0 L 106.0 614.2 Q 88.0 613.0 88.0 595.0 L 89.8 535.0 Q 88.0 517.0 106.0 517.0 Z" fill="none" stroke="#111111" stroke-width="10"/><circle cx="114" cy="555" r="7" fill="#111111"/><circle cx="158" cy="555" r="7" fill="#111111"/><path d="M 118 581 Q 136 603 154 581" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="558" font-size="33" font-weight="700" fill="#7043B8">3. Retrieve fact</text><text x="225" y="602" font-size="27" font-weight="400" fill="#111111">only survivors are candidates</text><path d="M 66.0 670.8 L 834.0 671.4 Q 850.0 670.0 850.0 686.0 L 850.4 784.0 Q 850.0 800.0 834.0 800.0 L 66.0 800.3 Q 50.0 800.0 50.0 784.0 L 51.5 686.0 Q 50.0 670.0 66.0 670.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="725" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Out of scope is not</text><text x="80" y="775" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">a candidate at all.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" role="img" aria-labelledby="title desc">
+<title id="title">Scope and deletion are eligibility rules, not ranking scores</title>
+<desc id="desc">Three steps: record an event, filter eligibility, retrieve a fact. A fact is retrieved only if it is in scope, unexpired, and not deleted.</desc>
+<rect width="1200" height="1010" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Memory is not recall. It is deciding what counts.</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">Filter first.</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">Rank later.</text>
+<rect x="70" y="240" width="830" height="140" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="310" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="323" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<text x="200" y="298" font-size="33" font-weight="700" fill="#087C78">1. Record event</text>
+<text x="200" y="345" font-size="27" fill="#111111">a fact, with its scope</text>
+<rect x="70" y="405" width="830" height="140" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="475" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="488" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+<text x="200" y="463" font-size="33" font-weight="700" fill="#245FBB">2. Filter eligibility</text>
+<text x="200" y="510" font-size="27" fill="#111111">in scope? not deleted? not expired?</text>
+<rect x="70" y="570" width="830" height="140" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="640" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="653" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<text x="200" y="628" font-size="33" font-weight="700" fill="#7043B8">3. Retrieve fact</text>
+<text x="200" y="675" font-size="27" fill="#111111">only survivors are candidates</text>
+<path d="M 1014.7 607.8 L 1012.9 625.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1045.3 607.8 L 1047.1 625.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="1012.9" cy="627.6" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<ellipse cx="1047.1" cy="627.6" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<path d="M 993.1 559.2 Q 973.3 532.2 980.5 508.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1066.9 559.2 Q 1086.7 532.2 1079.5 508.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1030" cy="565.5" rx="43.2" ry="46.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1030" cy="480" r="37.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1016.5" cy="475.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1043.5" cy="475.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1005.7" cy="489.9" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1054.3" cy="489.9" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1016.5 491.7 Q 1030 504.3 1043.5 491.7" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="880" font-size="34" font-weight="700" fill="#111111">Out of scope is not</text>
+<text x="70" y="932" font-size="34" font-weight="700" fill="#111111">a candidate at all.</text>
+</g>
+</svg>

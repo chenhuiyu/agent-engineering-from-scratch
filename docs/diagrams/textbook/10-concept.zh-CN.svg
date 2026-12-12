@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 830" role="img" aria-labelledby="title desc"><title id="title">范围与删除是准入规则，不是排序分数</title><desc id="desc">三步：记录事件，过滤有效范围，读取事实。事实只有在范围内、未过期、未被删除时才会被检索到。</desc><rect width="900" height="830" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="72" font-size="30" font-weight="400" fill="#111111">记忆不是回忆，是决定什么算数。</text><text x="70" y="140" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">先过滤，</text><text x="70" y="192" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">再排序。</text><path d="M24.5 288.9 L46.5 288.9 L47.3 282.1 L66.3 296.8 L46.0 310.9 L47.3 306.7 L27.1 306.0 Z" fill="#087C78"/><path d="M 100.0 260.9 L 172.0 258.1 Q 182.0 259.0 182.0 269.0 L 183.6 345.6 Q 182.0 355.6 172.0 355.6 L 100.0 355.1 Q 90.0 355.6 90.0 345.6 L 88.0 269.0 Q 90.0 259.0 100.0 259.0 Z" fill="none" stroke="#111111" stroke-width="8"/><path d="M106.0 283.0 L116.0 282.2 L126.0 283.0 L136.0 284.4 L146.0 283.8 L156.0 284.1 L166.0 283.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 307.0 L116.0 306.8 L126.0 306.0 L136.0 307.6 L146.0 306.7 L156.0 307.5 L166.0 307.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M106.0 331.0 L116.0 331.2 L126.0 329.7 L136.0 329.6 L146.0 331.7 L156.0 330.6 L166.0 331.0" fill="none" stroke="#111111" stroke-width="6"/><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. 记录事件</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">事实，连同它的范围</text><path d="M24.7 418.3 L45.7 417.1 L46.0 412.5 L66.0 425.9 L47.8 441.9 L45.2 434.4 L25.0 434.6 Z" fill="#245FBB"/><path d="M 88.3 389.0 L 182.0 389.0 L 149.8 442.4 L 151.0 481.0 L 119.9 481.0 L 121.0 442.4 Z" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="428" font-size="33" font-weight="700" fill="#245FBB">2. 过滤有效范围</text><text x="225" y="472" font-size="27" font-weight="400" fill="#111111">在范围内？没被删除？没过期？</text><path d="M26.8 547.8 L46.0 548.3 L47.4 541.7 L64.7 555.9 L45.6 573.2 L47.0 564.4 L25.1 565.4 Z" fill="#7043B8"/><path d="M 106.0 517.1 L 166.0 515.4 Q 184.0 517.0 184.0 535.0 L 182.9 595.0 Q 184.0 613.0 166.0 613.0 L 106.0 613.4 Q 88.0 613.0 88.0 595.0 L 86.2 535.0 Q 88.0 517.0 106.0 517.0 Z" fill="none" stroke="#111111" stroke-width="10"/><circle cx="114" cy="555" r="7" fill="#111111"/><circle cx="158" cy="555" r="7" fill="#111111"/><path d="M 118 581 Q 136 603 154 581" fill="none" stroke="#111111" stroke-width="7"/><text x="225" y="558" font-size="33" font-weight="700" fill="#7043B8">3. 读取事实</text><text x="225" y="602" font-size="27" font-weight="400" fill="#111111">只有幸存者才是候选</text><path d="M 66.0 671.7 L 834.0 671.4 Q 850.0 670.0 850.0 686.0 L 849.9 784.0 Q 850.0 800.0 834.0 800.0 L 66.0 798.2 Q 50.0 800.0 50.0 784.0 L 51.7 686.0 Q 50.0 670.0 66.0 670.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="80" y="725" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">超出范围的，</text><text x="80" y="775" font-size="34" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">连候选都不是。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" role="img" aria-labelledby="title desc">
+<title id="title">范围与删除是准入规则，不是排序分数</title>
+<desc id="desc">三步：记录事件，过滤有效范围，读取事实。事实只有在范围内、未过期、未被删除时才会被检索到。</desc>
+<rect width="1200" height="1010" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">记忆不是回忆，是决定什么算数。</text>
+<text x="70" y="122" font-size="46" font-weight="700" fill="#111111">先过滤，</text>
+<text x="70" y="178" font-size="46" font-weight="700" fill="#111111">再排序。</text>
+<rect x="70" y="240" width="830" height="140" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="310" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="323" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+<text x="200" y="298" font-size="33" font-weight="700" fill="#087C78">1. 记录事件</text>
+<text x="200" y="345" font-size="27" fill="#111111">事实，连同它的范围</text>
+<rect x="70" y="405" width="830" height="140" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="475" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="488" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+<text x="200" y="463" font-size="33" font-weight="700" fill="#245FBB">2. 过滤有效范围</text>
+<text x="200" y="510" font-size="27" fill="#111111">在范围内？没被删除？没过期？</text>
+<rect x="70" y="570" width="830" height="140" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="5"/>
+<circle cx="130" cy="640" r="38" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+<text x="130" y="653" font-size="33" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+<text x="200" y="628" font-size="33" font-weight="700" fill="#7043B8">3. 读取事实</text>
+<text x="200" y="675" font-size="27" fill="#111111">只有幸存者才是候选</text>
+<path d="M 1014.7 607.8 L 1012.9 625.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1045.3 607.8 L 1047.1 625.8" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="1012.9" cy="627.6" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<ellipse cx="1047.1" cy="627.6" rx="11.7" ry="5.4" fill="#2E2E2E"/>
+<path d="M 993.1 559.2 Q 973.3 532.2 980.5 508.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1066.9 559.2 Q 1086.7 532.2 1079.5 508.8" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1030" cy="565.5" rx="43.2" ry="46.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1030" cy="480" r="37.8" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1016.5" cy="475.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1043.5" cy="475.5" r="5.5" fill="#2E2E2E"/>
+<circle cx="1005.7" cy="489.9" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1054.3" cy="489.9" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1016.5 491.7 Q 1030 504.3 1043.5 491.7" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="880" font-size="34" font-weight="700" fill="#111111">超出范围的，</text>
+<text x="70" y="932" font-size="34" font-weight="700" fill="#111111">连候选都不是。</text>
+</g>
+</svg>
