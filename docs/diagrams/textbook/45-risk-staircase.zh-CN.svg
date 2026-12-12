@@ -1,1 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1180" role="img" aria-labelledby="title desc"><title id="title">排序好坏：两段相反的楼梯</title><desc id="desc">排序好时风险随覆盖率下降而陡降；排序差时风险先平后跳升，因为阈值筛掉了答对的、留下了答错的。</desc><rect width="900" height="1180" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">同一个旋钮，相反的坡。</text><path d="M 68.0 149.0 L 422.0 149.4 Q 440.0 150.0 440.0 168.0 L 438.3 772.0 Q 440.0 790.0 422.0 790.0 L 68.0 788.4 Q 50.0 790.0 50.0 772.0 L 48.4 168.0 Q 50.0 150.0 68.0 150.0 Z" fill="#E1F4E6" stroke="#111111" stroke-width="7"/><path d="M 488.0 148.5 L 842.0 148.7 Q 860.0 150.0 860.0 168.0 L 860.0 772.0 Q 860.0 790.0 842.0 790.0 L 488.0 791.0 Q 470.0 790.0 470.0 772.0 L 471.2 168.0 Q 470.0 150.0 488.0 150.0 Z" fill="#FCE9EB" stroke="#111111" stroke-width="7"/><text x="245" y="210" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">排序好</text><text x="245" y="258" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">覆盖率下降，风险下降</text><text x="675" y="210" font-size="34" font-weight="700" fill="#111111" text-anchor="middle">排序差</text><text x="675" y="258" font-size="27" font-weight="400" fill="#111111" text-anchor="middle">阈值提高，风险上升</text><path d="M90.0 330.0 L170.0 330.0 L170.0 420.0 L240.0 420.0 L240.0 510.0 L310.0 510.0 L310.0 600.0 L380.0 600.0 L380.0 690.0 L400.0 690.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M510.0 690.0 L610.0 690.0 L610.0 660.0 L700.0 660.0 L700.0 480.0 L790.0 480.0 L790.0 360.0 L820.0 360.0" fill="none" stroke="#111111" stroke-width="9"/><text x="90" y="740" font-size="24" font-weight="400" fill="#536579">覆盖率 →</text><text x="510" y="740" font-size="24" font-weight="400" fill="#536579">阈值 →</text><text x="75" y="300" font-size="24" font-weight="400" fill="#536579">风险</text><text x="800" y="330" font-size="24" font-weight="400" fill="#536579" text-anchor="end">风险</text><path d="M232.7 330.0 L231.1 345.1 L220.0 356.0 L205.0 360.1 L188.8 358.1 L180.3 344.3 L177.5 330.0 L180.5 315.8 L189.6 303.4 L205.0 297.7 L221.2 301.9 L231.6 314.6 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M213.0 296.0 L218.3 293.5 L222.2 289.3 L226.8 285.9 L229.6 280.5 L234.9 277.9 L239.0 274.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="179" cy="328" r="8" fill="#111111"/><path d="M163.0 308.0 L168.4 308.2 L173.7 306.7 L179.0 305.8 L184.3 305.2 L189.8 305.3 L195.0 304.0" fill="none" stroke="#111111" stroke-width="6"/><circle cx="231" cy="328" r="8" fill="#111111"/><path d="M215.0 308.0 L220.4 308.1 L225.6 306.3 L231.0 305.9 L236.3 305.0 L241.7 305.0 L247.0 304.0" fill="none" stroke="#111111" stroke-width="6"/><path d="M189.0 364.0 L194.3 364.7 L199.7 363.6 L205.0 364.3 L210.3 364.0 L215.7 364.6 L221.0 364.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M205.0 360.0 L204.5 370.3 L204.3 380.7 L205.7 391.0 L203.5 401.3 L205.9 411.7 L205.0 422.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M205.0 378.0 L195.0 382.7 L183.7 383.6 L173.7 388.2 L163.8 393.0 L153.9 397.9 L143.0 400.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="139" cy="402" r="9" fill="#111111"/><path d="M205.0 378.0 L215.7 380.6 L225.5 385.8 L236.2 388.4 L245.9 394.0 L256.4 397.1 L267.0 400.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="271" cy="402" r="9" fill="#111111"/><path d="M 194 368 L 216 368 L 210 406 L 205 416 L 200 406 Z" fill="#111111"/><path d="M680.1 560.0 L679.0 575.6 L667.9 587.6 L652.0 590.4 L638.1 584.0 L627.5 574.1 L621.8 560.0 L624.0 543.8 L637.6 535.0 L652.0 528.3 L666.4 535.1 L676.1 546.1 Z" fill="none" stroke="#111111" stroke-width="9"/><path d="M616.0 528.0 L618.8 524.8 L620.2 520.4 L624.5 518.4 L626.4 514.4 L629.0 511.0 L632.0 508.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M644.0 528.0 L646.8 524.8 L648.7 520.8 L651.9 517.9 L655.7 515.5 L656.6 510.7 L660.0 508.0" fill="none" stroke="#111111" stroke-width="8"/><path d="M672.0 528.0 L675.4 525.3 L678.3 522.1 L680.4 518.3 L681.9 514.0 L685.5 511.4 L688.0 508.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="626" cy="552" r="7" fill="#111111"/><circle cx="678" cy="552" r="7" fill="#111111"/><ellipse cx="652" cy="594" rx="13" ry="17" fill="none" stroke="#111111" stroke-width="7"/><path d="M652.0 590.0 L651.4 600.3 L651.4 610.7 L652.8 621.0 L651.6 631.3 L653.8 641.7 L652.0 652.0" fill="none" stroke="#111111" stroke-width="9"/><path d="M652.0 608.0 L642.0 612.7 L631.9 617.0 L621.4 620.2 L610.1 621.1 L600.9 627.9 L590.0 630.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="586" cy="632" r="9" fill="#111111"/><path d="M652.0 608.0 L661.9 612.8 L673.3 613.6 L683.7 617.1 L693.8 621.3 L703.6 626.6 L714.0 630.0" fill="none" stroke="#111111" stroke-width="8"/><circle cx="718" cy="632" r="9" fill="#111111"/><path d="M 641 598 L 663 598 L 657 636 L 652 646 L 647 636 Z" fill="#111111"/><text x="652" y="470" font-size="44" font-weight="700" fill="#B4233A" text-anchor="middle">!</text><text x="70" y="880" font-size="30" font-weight="400" fill="#536579">左：每抬高阈值，错的先被筛掉。</text><text x="70" y="925" font-size="30" font-weight="400" fill="#536579">右：对的先被筛掉，错的留下了。</text><text x="70" y="1060" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">曲线是诊断，阈值只是治疗。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" role="img" aria-labelledby="title desc">
+<title id="title">排序好坏：两段相反的楼梯</title>
+<desc id="desc">排序好时风险随覆盖率下降而陡降；排序差时风险先平后跳升，因为阈值筛掉了答对的、留下了答错的。</desc>
+<rect width="1200" height="1300" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="64.5" y="163.9" width="522.1" height="705.1" fill="#E1F4E6" rx="18" stroke="#111111" stroke-width="7"/>
+<rect x="626.7" y="163.4" width="520" height="706.8" fill="#FCE9EB" rx="18" stroke="#111111" stroke-width="7"/>
+<path d="M 120 363 L 226.7 363 L 226.7 462 L 320 462 L 320 561 L 413.3 561 L 413.3 660 L 506.7 660 L 506.7 759 L 533.3 759" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 680 759 L 813.3 759 L 813.3 726 L 933.3 726 L 933.3 528 L 1053.3 528 L 1053.3 396 L 1093.3 396" fill="none" stroke="#111111" stroke-width="9"/>
+<path d="M 265.4 452.1 L 264.4 461.1" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<path d="M 280.6 452.1 L 281.6 461.1" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<ellipse cx="264.4" cy="461.1" rx="5.9" ry="2.7" fill="#2E2E2E"/>
+<ellipse cx="281.6" cy="461.1" rx="5.9" ry="2.7" fill="#2E2E2E"/>
+<path d="M 254.6 427.8 Q 244.7 414.3 248.2 402.6" fill="none" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 291.4 427.8 Q 301.4 414.3 297.8 402.6" fill="none" stroke="#2E2E2E" stroke-width="5"/>
+<ellipse cx="273" cy="431.4" rx="21.6" ry="23.4" fill="#FFD66B" stroke="#2E2E2E" stroke-width="2.2"/>
+<circle cx="273" cy="388.6" r="18.9" fill="#FFD66B" stroke="#2E2E2E" stroke-width="2.2"/>
+<circle cx="266.2" cy="386.4" r="2.5" fill="#2E2E2E"/>
+<circle cx="279.8" cy="386.4" r="2.5" fill="#2E2E2E"/>
+<ellipse cx="260.9" cy="395.8" rx="3.1" ry="3.1" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="285.1" cy="395.8" rx="3.1" ry="3.1" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 266.2 396.8 Q 273 403 279.8 396.8" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+<path d="M 861.4 716.1 L 860.5 725.1" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<path d="M 876.6 716.1 L 877.5 725.1" fill="none" stroke="#2E2E2E" stroke-width="5.4"/>
+<ellipse cx="860.5" cy="725.1" rx="5.9" ry="2.7" fill="#2E2E2E"/>
+<ellipse cx="877.5" cy="725.1" rx="5.9" ry="2.7" fill="#2E2E2E"/>
+<path d="M 850.5 691.8 Q 840.6 678.3 844.2 666.6" fill="none" stroke="#2E2E2E" stroke-width="5"/>
+<path d="M 887.5 691.8 Q 897.4 678.3 893.8 666.6" fill="none" stroke="#2E2E2E" stroke-width="5"/>
+<ellipse cx="869" cy="695.4" rx="21.6" ry="23.4" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="2.2"/>
+<circle cx="869" cy="652.6" r="18.9" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="2.2"/>
+<circle cx="862.2" cy="650.4" r="2.5" fill="#2E2E2E"/>
+<circle cx="875.8" cy="650.4" r="2.5" fill="#2E2E2E"/>
+<ellipse cx="856.9" cy="659.9" rx="3.1" ry="3.1" fill="#FF9E9E" opacity="0.55"/>
+<ellipse cx="881.1" cy="659.9" rx="3.1" ry="3.1" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 859.5 644.1 Q 863.1 641.4 866.8 643.6" fill="none" stroke="#2E2E2E" stroke-width="1.8"/>
+<path d="M 871.2 643.6 Q 874.9 641.4 878.5 644.1" fill="none" stroke="#2E2E2E" stroke-width="1.8"/>
+<ellipse cx="869" cy="662.5" rx="3.6" ry="4.5" fill="#2E2E2E"/>
+<path d="M 845.6 631.5 Q 841.6 637.3 845.6 639.6 Q 849.6 637.3 845.6 631.5 Z" fill="#6FA8DC"/>
+<path d="M 892.4 646.8 Q 889.2 651.3 892.4 653.1 Q 895.5 651.3 892.4 646.8 Z" fill="#6FA8DC"/>
+<text x="70" y="85.8" font-size="46" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">同一个旋钮，相反的坡。</text>
+<text x="326.7" y="231" font-size="34" fill="#111111" font-weight="700" text-anchor="middle">排序好</text>
+<text x="326.7" y="283.8" font-size="27" fill="#111111" font-weight="400" text-anchor="middle">覆盖率下降，风险下降</text>
+<text x="900" y="231" font-size="34" fill="#111111" font-weight="700" text-anchor="middle">排序差</text>
+<text x="900" y="283.8" font-size="27" fill="#111111" font-weight="400" text-anchor="middle">阈值提高，风险上升</text>
+<text x="120" y="814" font-size="24" fill="#536579" font-weight="400">覆盖率 →</text>
+<text x="680" y="814" font-size="24" fill="#536579" font-weight="400">阈值 →</text>
+<text x="100" y="330" font-size="24" fill="#536579" font-weight="400">风险</text>
+<text x="1066.7" y="363" font-size="24" fill="#536579" font-weight="400" text-anchor="end">风险</text>
+<text x="869.3" y="517" font-size="46" fill="#B4233A" font-weight="700" text-anchor="middle">!</text>
+<text x="70" y="968" font-size="30" fill="#536579" font-weight="400">左：每抬高阈值，错的先被筛掉。</text>
+<text x="70" y="1017.5" font-size="30" fill="#536579" font-weight="400">右：对的先被筛掉，错的留下了。</text>
+<text x="70" y="1166" font-size="38" fill="#111111" font-weight="700" stroke="#111111" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">曲线是诊断，阈值只是治疗。</text>
+</g>
+</svg>
