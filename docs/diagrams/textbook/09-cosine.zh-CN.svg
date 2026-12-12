@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1140" role="img" aria-labelledby="title desc"><title id="title">余弦相似度：方向，而非长度</title><desc id="desc">二维例子让 embedding 几何看得见。||q||=1；cos(q,a)=cos(q,b)=0.707；cos(q,c)=0。</desc><rect width="900" height="1140" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">q = (1, 0)，a = (1, 1)，b = (2, 2)，c = (0, 1)</text><text x="70" y="150" font-size="46" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">方向相同，余弦相同。</text><text x="70" y="310" font-size="27" font-weight="400" fill="#536579">四支箭头，都从同一个点出发。</text><path d="M230.0 780.0 L263.3 778.3 L296.7 778.7 L330.0 780.0 L363.3 779.1 L396.7 779.5 L430.0 780.0" fill="none" stroke="#111111" stroke-width="10"/><path d="M 430.0 780.0 L 400.0 792.6 L 400.0 767.4 Z" fill="#111111"/><path d="M230.0 780.0 L263.0 746.3 L295.3 711.9 L330.6 680.6 L362.3 645.6 L398.1 614.7 L430.0 580.0" fill="none" stroke="#111111" stroke-width="10"/><path d="M 430.0 580.0 L 417.7 610.1 L 399.9 592.3 Z" fill="#111111"/><path d="M230.0 780.0 L296.1 712.8 L362.3 645.6 L429.0 579.0 L497.7 514.4 L564.5 447.9 L630.0 380.0" fill="none" stroke="#111111" stroke-width="10"/><path d="M 630.0 380.0 L 617.7 410.1 L 599.9 392.3 Z" fill="#111111"/><path d="M230.0 780.0 L229.1 746.7 L230.5 713.3 L229.0 680.0 L229.1 646.7 L228.7 613.3 L230.0 580.0" fill="none" stroke="#111111" stroke-width="10"/><path d="M 230.0 580.0 L 242.6 610.0 L 217.4 610.0 Z" fill="#111111"/><circle cx="230" cy="780" r="12" fill="#111111"/><text x="445" y="795" font-size="34" font-weight="700" fill="#111111">q</text><text x="398" y="556" font-size="34" font-weight="700" fill="#111111" text-anchor="end">a</text><text x="645" y="370" font-size="34" font-weight="700" fill="#111111">b</text><text x="205" y="570" font-size="34" font-weight="700" fill="#111111" text-anchor="end">c</text><text x="445" y="660" font-size="30" font-weight="700" fill="#245FBB">0.707</text><text x="645" y="412" font-size="30" font-weight="700" fill="#245FBB">0.707</text><text x="258" y="572" font-size="30" font-weight="700" fill="#245FBB">0</text><text x="230" y="840" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">||q|| = 1</text><text x="70" y="920" font-size="27" font-weight="400" fill="#111111">点积：b 胜出，2 比 1。</text><text x="70" y="965" font-size="27" font-weight="400" fill="#111111">余弦：a 和 b 并列 0.707，c 是 0。</text><text x="70" y="1060" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">余弦量方向，不量长度。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">余弦相似度：方向，而非长度</title>
+<desc id="desc">二维例子让 embedding 几何看得见。||q||=1；cos(q,a)=cos(q,b)=0.707；cos(q,c)=0。</desc>
+<rect width="1200" height="1200" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">q = (1, 0)，a = (1, 1)，b = (2, 2)，c = (0, 1)</text>
+<text x="70" y="122" font-size="44" font-weight="700" fill="#111111">方向相同，余弦相同。</text>
+<text x="70" y="200" font-size="27" fill="#536579">四支箭头，都从同一个点出发。</text>
+<circle cx="330" cy="820" r="12" fill="#111111"/>
+<line x1="330" y1="820" x2="530" y2="820" stroke="#111111" stroke-width="6"/>
+<polyline points="530,820 515.4,826.5 515.4,813.5" fill="#111111"/>
+<line x1="330" y1="820" x2="530" y2="620" stroke="#111111" stroke-width="6"/>
+<polyline points="530,620 524.3,634.9 515.1,625.7" fill="#111111"/>
+<line x1="330" y1="820" x2="730" y2="420" stroke="#111111" stroke-width="6"/>
+<polyline points="730,420 724.3,434.9 715.1,425.7" fill="#111111"/>
+<line x1="330" y1="820" x2="330" y2="620" stroke="#111111" stroke-width="6"/>
+<polyline points="330,620 336.5,634.6 323.5,634.6" fill="#111111"/>
+<text x="552" y="832" font-size="34" font-weight="700" fill="#111111">q</text>
+<text x="512" y="606" font-size="34" font-weight="700" fill="#111111" text-anchor="end">a</text>
+<text x="748" y="412" font-size="34" font-weight="700" fill="#111111">b</text>
+<text x="312" y="632" font-size="34" font-weight="700" fill="#111111" text-anchor="end">c</text>
+<text x="544" y="682" font-size="30" font-weight="700" fill="#245FBB">0.707</text>
+<text x="744" y="482" font-size="30" font-weight="700" fill="#245FBB">0.707</text>
+<text x="316" y="682" font-size="30" font-weight="700" fill="#245FBB" text-anchor="end">0</text>
+<text x="330" y="905" font-size="24" fill="#536579" text-anchor="middle">||q|| = 1</text>
+<path d="M 996.4 753.6 L 994.8 769.6" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1023.6 753.6 L 1025.2 769.6" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="994.8" cy="771.2" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<ellipse cx="1025.2" cy="771.2" rx="10.4" ry="4.8" fill="#2E2E2E"/>
+<path d="M 977.2 710.4 Q 959.6 686.4 966 665.6" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1042.8 710.4 Q 1060.4 686.4 1054 665.6" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1010" cy="716" rx="38.4" ry="41.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1010" cy="640" r="33.6" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="998" cy="636" r="5.5" fill="#2E2E2E"/>
+<circle cx="1022" cy="636" r="5.5" fill="#2E2E2E"/>
+<circle cx="988.4" cy="648.8" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1031.6" cy="648.8" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 998 650.4 Q 1010 661.6 1022 650.4" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="990" font-size="27" fill="#111111">点积：b 胜出，2 比 1。</text>
+<text x="70" y="1038" font-size="27" fill="#111111">余弦：a 和 b 并列 0.707，c 是 0。</text>
+<text x="70" y="1130" font-size="38" font-weight="700" fill="#111111">余弦量方向，不量长度。</text>
+</g>
+</svg>

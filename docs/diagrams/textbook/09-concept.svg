@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1030" role="img" aria-labelledby="title desc"><title id="title">Retrieve, pack, verify</title><desc id="desc">Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.</desc><rect width="900" height="1030" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">“How long is the return window?”</text><text x="70" y="150" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Find it first. Then answer from it.</text><path d="M25.9 289.3 L46.7 288.4 L47.3 281.9 L64.7 296.2 L45.4 311.6 L47.5 304.4 L27.1 306.9 Z" fill="#087C78"/><path d="M 102.0 253.1 L 170.0 255.4 Q 184.0 255.0 184.0 269.0 L 181.8 341.0 Q 184.0 355.0 170.0 355.0 L 102.0 357.3 Q 88.0 355.0 88.0 341.0 L 90.2 269.0 Q 88.0 255.0 102.0 255.0 Z" fill="none" stroke="#111111" stroke-width="10"/><text x="136" y="323" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. Retrieve evidence</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">top 2 docs: A + B</text><path d="M25.5 437.6 L46.8 437.6 L45.2 431.8 L65.6 446.7 L47.5 462.4 L47.3 454.4 L24.6 455.6 Z" fill="#245FBB"/><path d="M136.0 398.0 L186.6 429.2 L186.6 490.0 L136.0 521.2 L85.4 490.0 L85.4 429.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 429.2 L93.9 434.1 L102.9 438.3 L109.7 446.1 L119.8 448.3 L127.9 454.0 L136.0 459.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 429.2 L178.8 435.4 L169.1 438.3 L160.5 443.1 L152.8 449.4 L143.7 453.4 L136.0 459.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 459.6 L134.4 469.9 L136.1 480.1 L137.4 490.4 L134.1 500.7 L134.3 511.0 L136.0 521.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="448" font-size="33" font-weight="700" fill="#245FBB">2. Pack source spans</text><text x="225" y="492" font-size="27" font-weight="400" fill="#111111">span + source ID</text><path d="M27.0 588.3 L47.3 589.7 L46.3 582.2 L63.7 597.9 L45.2 611.2 L45.0 606.3 L27.0 605.4 Z" fill="#177245"/><path d="M 92.8 605.0 L 128.3 638.6 L 184.0 566.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M197.1 605.0 L189.1 635.6 L165.8 656.5 L136.0 662.1 L107.3 654.7 L83.9 635.1 L76.8 605.0 L85.0 575.6 L106.8 554.4 L136.0 546.5 L165.5 554.0 L185.9 576.2 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="598" font-size="33" font-weight="700" fill="#177245">3. Verify claims</text><text x="225" y="642" font-size="27" font-weight="400" fill="#111111">“30 days” is in doc A</text><path d="M 75.0 887.6 L 825.0 886.4 Q 845.0 888.0 845.0 908.0 L 845.1 978.0 Q 845.0 998.0 825.0 998.0 L 75.0 998.4 Q 55.0 998.0 55.0 978.0 L 52.7 908.0 Q 55.0 888.0 75.0 888.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="70" y="800" font-size="27" font-weight="400" fill="#111111">Doc IDs travel the whole way:</text><text x="70" y="845" font-size="27" font-weight="400" fill="#111111">score → span → citation.</text><text x="70" y="950" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Two jobs, two separate failures.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">Retrieve, pack, verify</title>
+<desc id="desc">Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">“How long is the return window?”</text>
+<text x="70" y="122" font-size="44" font-weight="700" fill="#111111">Find it first. Then answer from it.</text>
+<circle cx="150" cy="380" r="70" fill="#FFF0D6" stroke="#111111" stroke-width="5"/>
+<text x="150" y="402" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text>
+<path d="M 137.2 746.5 L 135.8 761.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 162.8 746.5 L 164.2 761.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="135.8" cy="763" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<ellipse cx="164.2" cy="763" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<path d="M 119.2 706 Q 102.8 683.5 108.8 664" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 180.8 706 Q 197.2 683.5 191.2 664" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="150" cy="711.2" rx="36" ry="39" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="150" cy="640" r="31.5" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="138.8" cy="636.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="161.2" cy="636.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="129.8" cy="648.2" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="170.2" cy="648.2" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 138.8 649.8 Q 150 660.2 161.2 649.8" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<rect x="300" y="250" width="830" height="140" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<text x="340" y="308" font-size="33" font-weight="700" fill="#087C78">1. Retrieve evidence</text>
+<text x="340" y="355" font-size="27" fill="#111111">top 2 docs: A + B</text>
+<rect x="300" y="415" width="830" height="140" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="340" y="473" font-size="33" font-weight="700" fill="#245FBB">2. Pack source spans</text>
+<text x="340" y="520" font-size="27" fill="#111111">span + source ID</text>
+<rect x="300" y="580" width="830" height="140" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="5"/>
+<text x="340" y="638" font-size="33" font-weight="700" fill="#177245">3. Verify claims</text>
+<text x="340" y="685" font-size="27" fill="#111111">“30 days” is in doc A</text>
+<text x="70" y="830" font-size="27" fill="#111111">Doc IDs travel the whole way:</text>
+<text x="70" y="878" font-size="27" fill="#111111">score → span → citation.</text>
+<text x="70" y="1010" font-size="38" font-weight="700" fill="#111111">Two jobs, two separate failures.</text>
+</g>
+</svg>

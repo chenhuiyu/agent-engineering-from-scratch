@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1030" role="img" aria-labelledby="title desc"><title id="title">检索、打包、核验</title><desc id="desc">检索和生成可以各自失败。先检索证据、打包并标注来源，再用证据生成答案。</desc><rect width="900" height="1030" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">“退货期限是多久？”</text><text x="70" y="150" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">先找到证据，再凭证据回答。</text><path d="M27.1 289.2 L45.0 288.4 L46.2 281.6 L65.5 298.0 L46.2 311.0 L46.9 304.8 L26.4 304.1 Z" fill="#087C78"/><path d="M 102.0 256.8 L 170.0 254.5 Q 184.0 255.0 184.0 269.0 L 183.6 341.0 Q 184.0 355.0 170.0 355.0 L 102.0 354.7 Q 88.0 355.0 88.0 341.0 L 85.7 269.0 Q 88.0 255.0 102.0 255.0 Z" fill="none" stroke="#111111" stroke-width="10"/><text x="136" y="323" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text><text x="225" y="298" font-size="33" font-weight="700" fill="#087C78">1. 检索证据</text><text x="225" y="342" font-size="27" font-weight="400" fill="#111111">取前 2 篇：A 和 B</text><path d="M25.9 438.0 L45.0 438.2 L46.4 430.9 L64.0 445.6 L46.0 463.5 L45.5 454.5 L26.2 456.9 Z" fill="#245FBB"/><path d="M136.0 398.0 L186.6 429.2 L186.6 490.0 L136.0 521.2 L85.4 490.0 L85.4 429.2 Z" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M85.4 429.2 L93.6 434.7 L101.9 440.0 L110.4 445.0 L118.5 450.5 L127.2 455.1 L136.0 459.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M186.6 429.2 L178.6 434.9 L170.4 440.5 L160.6 443.2 L153.7 450.9 L143.9 453.7 L136.0 459.6" fill="none" stroke="#245FBB" stroke-width="8"/><path d="M136.0 459.6 L134.8 469.9 L134.2 480.1 L135.4 490.4 L136.2 500.7 L137.9 511.0 L136.0 521.2" fill="none" stroke="#245FBB" stroke-width="8"/><text x="225" y="448" font-size="33" font-weight="700" fill="#245FBB">2. 打包原文片段</text><text x="225" y="492" font-size="27" font-weight="400" fill="#111111">片段 + 来源编号</text><path d="M25.4 589.1 L45.1 589.2 L47.1 581.2 L65.4 596.0 L46.7 612.5 L47.0 604.3 L26.0 605.8 Z" fill="#177245"/><path d="M 92.8 605.0 L 128.3 638.6 L 184.0 566.6" fill="none" stroke="#177245" stroke-width="10"/><path d="M194.9 605.0 L188.4 635.2 L166.8 658.4 L136.0 663.1 L105.9 657.1 L84.4 634.8 L77.6 605.0 L82.8 574.3 L105.3 551.7 L136.0 547.1 L166.5 552.2 L187.1 575.5 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="598" font-size="33" font-weight="700" fill="#177245">3. 核验每条说法</text><text x="225" y="642" font-size="27" font-weight="400" fill="#111111">“30 天”在文档 A 里</text><path d="M 75.0 889.7 L 825.0 885.8 Q 845.0 888.0 845.0 908.0 L 845.8 978.0 Q 845.0 998.0 825.0 998.0 L 75.0 997.5 Q 55.0 998.0 55.0 978.0 L 53.0 908.0 Q 55.0 888.0 75.0 888.0 Z" fill="#DCE9FF" stroke="#111111" stroke-width="7"/><text x="70" y="800" font-size="27" font-weight="400" fill="#111111">文档编号全程跟着：分数 → 片段 → 引用。</text><text x="70" y="950" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">检索和生成，各自都可能出错。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+<title id="title">检索、打包、核验</title>
+<desc id="desc">检索和生成可以各自失败。先检索证据、打包并标注来源，再用证据生成答案。</desc>
+<rect width="1200" height="1080" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">“退货期限是多久？”</text>
+<text x="70" y="122" font-size="44" font-weight="700" fill="#111111">先找到证据，再凭证据回答。</text>
+<circle cx="150" cy="380" r="70" fill="#FFF0D6" stroke="#111111" stroke-width="5"/>
+<text x="150" y="402" font-size="52" font-weight="700" fill="#111111" text-anchor="middle">?</text>
+<path d="M 137.2 746.5 L 135.8 761.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 162.8 746.5 L 164.2 761.5" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="135.8" cy="763" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<ellipse cx="164.2" cy="763" rx="9.8" ry="4.5" fill="#2E2E2E"/>
+<path d="M 119.2 706 Q 102.8 683.5 108.8 664" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 180.8 706 Q 197.2 683.5 191.2 664" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="150" cy="711.2" rx="36" ry="39" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="150" cy="640" r="31.5" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="138.8" cy="636.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="161.2" cy="636.2" r="5.5" fill="#2E2E2E"/>
+<circle cx="129.8" cy="648.2" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="170.2" cy="648.2" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 138.8 649.8 Q 150 660.2 161.2 649.8" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<rect x="300" y="250" width="830" height="140" rx="20" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+<text x="340" y="308" font-size="33" font-weight="700" fill="#087C78">1. 检索证据</text>
+<text x="340" y="355" font-size="27" fill="#111111">取前 2 篇：A 和 B</text>
+<rect x="300" y="415" width="830" height="140" rx="20" fill="#F7FBFF" stroke="#111111" stroke-width="5"/>
+<text x="340" y="473" font-size="33" font-weight="700" fill="#245FBB">2. 打包原文片段</text>
+<text x="340" y="520" font-size="27" fill="#111111">片段 + 来源编号</text>
+<rect x="300" y="580" width="830" height="140" rx="20" fill="#F7FCF7" stroke="#111111" stroke-width="5"/>
+<text x="340" y="638" font-size="33" font-weight="700" fill="#177245">3. 核验每条说法</text>
+<text x="340" y="685" font-size="27" fill="#111111">“30 天”在文档 A 里</text>
+<text x="70" y="830" font-size="27" fill="#111111">文档编号全程跟着：</text>
+<text x="70" y="878" font-size="27" fill="#111111">分数 → 片段 → 引用。</text>
+<text x="70" y="1010" font-size="38" font-weight="700" fill="#111111">检索和生成，各自都可能出错。</text>
+</g>
+</svg>

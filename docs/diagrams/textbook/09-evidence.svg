@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1010" role="img" aria-labelledby="title desc"><title id="title">RAG: retrieval quality is not answer quality</title><desc id="desc">The same query can fail at candidate retrieval or at evidence use.</desc><rect width="900" height="1010" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="30" font-weight="400" fill="#111111">Question: “How long is the return window?”</text><text x="70" y="150" font-size="42" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Same question, two different failures.</text><path d="M 84.0 278.1 L 426.0 279.3 Q 440.0 280.0 440.0 294.0 L 439.6 586.0 Q 440.0 600.0 426.0 600.0 L 84.0 600.7 Q 70.0 600.0 70.0 586.0 L 71.5 294.0 Q 70.0 280.0 84.0 280.0 Z" fill="#FCE9EB" stroke="#111111" stroke-width="8"/><text x="100" y="350" font-size="33" font-weight="700" fill="#B4233A">Retrieval fails</text><path d="M372.6 315.6 L379.1 324.1 L387.8 330.2 L395.7 337.3 L402.2 345.7 L410.3 352.6 L417.4 360.4" fill="none" stroke="#B4233A" stroke-width="10"/><path d="M417.4 315.6 L409.8 323.0 L401.7 329.7 L394.0 337.0 L387.5 345.4 L380.5 353.3 L372.6 360.4" fill="none" stroke="#B4233A" stroke-width="10"/><text x="100" y="420" font-size="27" font-weight="400" fill="#111111">only shipping found</text><text x="100" y="465" font-size="27" font-weight="400" fill="#111111">no return rule at all</text><text x="100" y="525" font-size="27" font-weight="700" fill="#111111">honest answer: abstain</text><path d="M 474.0 281.8 L 816.0 281.2 Q 830.0 280.0 830.0 294.0 L 830.1 586.0 Q 830.0 600.0 816.0 600.0 L 474.0 598.7 Q 460.0 600.0 460.0 586.0 L 459.9 294.0 Q 460.0 280.0 474.0 280.0 Z" fill="#FCE9EB" stroke="#111111" stroke-width="8"/><text x="490" y="350" font-size="33" font-weight="700" fill="#B4233A">Generation fails</text><path d="M762.6 315.6 L770.4 322.7 L778.6 329.5 L784.7 338.3 L791.6 346.3 L799.2 353.7 L807.4 360.4" fill="none" stroke="#B4233A" stroke-width="10"/><path d="M807.4 315.6 L800.0 323.1 L793.5 331.6 L784.8 337.8 L778.1 346.0 L770.8 353.6 L762.6 360.4" fill="none" stroke="#B4233A" stroke-width="10"/><text x="490" y="420" font-size="27" font-weight="400" fill="#111111">found 30 days</text><text x="490" y="465" font-size="27" font-weight="400" fill="#111111">still says 60 days</text><text x="490" y="525" font-size="27" font-weight="700" fill="#111111">unsupported claim</text><path d="M 84.0 649.3 L 816.0 650.5 Q 830.0 650.0 830.0 664.0 L 830.8 826.0 Q 830.0 840.0 816.0 840.0 L 84.0 839.5 Q 70.0 840.0 70.0 826.0 L 70.3 664.0 Q 70.0 650.0 84.0 650.0 Z" fill="#E1F4E6" stroke="#111111" stroke-width="8"/><path d="M 109.5 745.0 L 142.8 776.5 L 195.0 709.0" fill="none" stroke="#177245" stroke-width="10"/><path d="M207.1 745.0 L199.0 773.3 L177.0 791.8 L150.0 798.3 L123.1 791.6 L100.4 773.7 L94.0 745.0 L101.1 716.8 L122.9 698.1 L150.0 688.3 L177.7 696.9 L199.2 716.6 Z" fill="none" stroke="#111111" stroke-width="8"/><text x="225" y="725" font-size="33" font-weight="700" fill="#177245">Grounded answer</text><text x="225" y="775" font-size="30" font-weight="400" fill="#111111">30 days [source A]</text><text x="225" y="818" font-size="27" font-weight="400" fill="#111111">evidence supports the answer</text><text x="70" y="930" font-size="36" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Judge retrieval and generation separately.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+<title id="title">RAG: retrieval quality is not answer quality</title>
+<desc id="desc">The same query can fail at candidate retrieval or at evidence use.</desc>
+<rect width="1200" height="1100" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="70" y="64" font-size="30" fill="#111111">Question: “How long is the return window?”</text>
+<text x="70" y="122" font-size="42" font-weight="700" fill="#111111">Same question, two different failures.</text>
+<rect x="70" y="220" width="490" height="440" rx="20" fill="#FFFFFF" stroke="#B4233A" stroke-width="5"/>
+<text x="110" y="300" font-size="33" font-weight="700" fill="#B4233A">Retrieval fails</text>
+<text x="110" y="380" font-size="27" fill="#111111">only shipping found</text>
+<text x="110" y="428" font-size="27" fill="#111111">no return rule at all</text>
+<text x="110" y="500" font-size="27" font-weight="700" fill="#111111">honest answer: abstain</text>
+<path d="M 304.8 625.2 L 303.6 637.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 325.2 625.2 L 326.4 637.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="303.6" cy="638.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<ellipse cx="326.4" cy="638.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<path d="M 290.4 592.8 Q 277.2 574.8 282 559.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 339.6 592.8 Q 352.8 574.8 348 559.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="315" cy="597" rx="28.8" ry="31.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="315" cy="540" r="25.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="306" cy="537" r="5.5" fill="#2E2E2E"/>
+<circle cx="324" cy="537" r="5.5" fill="#2E2E2E"/>
+<path d="M 300.6 529.2 Q 306 525.6 311.4 528.6" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 318.6 528.6 Q 324 525.6 329.4 529.2" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<ellipse cx="315" cy="550.2" rx="4.8" ry="6" fill="#2E2E2E"/>
+<path d="M 343.8 522 Q 338.4 529.8 343.8 532.8 Q 349.2 529.8 343.8 522 Z" fill="#6FA8DC" stroke="#6FA8DC" stroke-width="1"/>
+<path d="M 348.6 536.4 Q 344.4 542.4 348.6 544.8 Q 352.8 542.4 348.6 536.4 Z" fill="#6FA8DC" stroke="#6FA8DC" stroke-width="1"/>
+<rect x="640" y="220" width="490" height="440" rx="20" fill="#FFFFFF" stroke="#B4233A" stroke-width="5"/>
+<text x="680" y="300" font-size="33" font-weight="700" fill="#B4233A">Generation fails</text>
+<text x="680" y="380" font-size="27" fill="#111111">found 30 days</text>
+<text x="680" y="428" font-size="27" fill="#111111">still says 60 days</text>
+<text x="680" y="500" font-size="27" font-weight="700" fill="#111111">unsupported claim</text>
+<path d="M 874.8 625.2 L 873.6 637.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 895.2 625.2 L 896.4 637.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="873.6" cy="638.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<ellipse cx="896.4" cy="638.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<path d="M 860.4 592.8 Q 847.2 574.8 852 559.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 909.6 592.8 Q 922.8 574.8 918 559.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="885" cy="597" rx="28.8" ry="31.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="885" cy="540" r="25.2" fill="#A8D8EA" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="876" cy="537" r="5.5" fill="#2E2E2E"/>
+<circle cx="894" cy="537" r="5.5" fill="#2E2E2E"/>
+<path d="M 870.6 529.2 Q 876 525.6 881.4 528.6" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<path d="M 888.6 528.6 Q 894 525.6 899.4 529.2" fill="none" stroke="#2E2E2E" stroke-width="4"/>
+<ellipse cx="885" cy="550.2" rx="4.8" ry="6" fill="#2E2E2E"/>
+<path d="M 913.8 522 Q 908.4 529.8 913.8 532.8 Q 919.2 529.8 913.8 522 Z" fill="#6FA8DC" stroke="#6FA8DC" stroke-width="1"/>
+<path d="M 918.6 536.4 Q 914.4 542.4 918.6 544.8 Q 922.8 542.4 918.6 536.4 Z" fill="#6FA8DC" stroke="#6FA8DC" stroke-width="1"/>
+<rect x="70" y="700" width="1060" height="220" rx="20" fill="#F7FCF7" stroke="#177245" stroke-width="5"/>
+<text x="110" y="780" font-size="33" font-weight="700" fill="#177245">Grounded answer</text>
+<text x="110" y="838" font-size="30" fill="#111111">30 days [source A]</text>
+<text x="110" y="888" font-size="27" fill="#111111">evidence supports the answer</text>
+<path d="M 999.8 875.2 L 998.6 887.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<path d="M 1020.2 875.2 L 1021.4 887.2" fill="none" stroke="#2E2E2E" stroke-width="12"/>
+<ellipse cx="998.6" cy="888.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<ellipse cx="1021.4" cy="888.4" rx="7.8" ry="3.6" fill="#2E2E2E"/>
+<path d="M 985.4 842.8 Q 972.2 824.8 977 809.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<path d="M 1034.6 842.8 Q 1047.8 824.8 1043 809.2" fill="none" stroke="#2E2E2E" stroke-width="11"/>
+<ellipse cx="1010" cy="847" rx="28.8" ry="31.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1010" cy="790" r="25.2" fill="#FFD66B" stroke="#2E2E2E" stroke-width="5"/>
+<circle cx="1001" cy="787" r="5.5" fill="#2E2E2E"/>
+<circle cx="1019" cy="787" r="5.5" fill="#2E2E2E"/>
+<circle cx="993.8" cy="796.6" r="7" fill="#FF9E9E" opacity="0.55"/>
+<circle cx="1026.2" cy="796.6" r="7" fill="#FF9E9E" opacity="0.55"/>
+<path d="M 1001 797.8 Q 1010 806.2 1019 797.8" fill="none" stroke="#2E2E2E" stroke-width="4.5"/>
+<text x="70" y="1030" font-size="36" font-weight="700" fill="#111111">Judge retrieval and generation separately.</text>
+</g>
+</svg>
