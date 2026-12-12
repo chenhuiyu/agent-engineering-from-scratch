@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>52-reinforce-bandit-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 52-reinforce-bandit-1 — generated from docs/diagrams/mermaid/52-reinforce-bandit-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Bernoulli policy", "label_zh": "Bernoulli policy"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Sample action", "label_zh": "Sample action"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Verifiable reward", "label_zh": "Verifiable reward"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Score gradient", "label_zh": "Score gradient"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "52-reinforce-bandit-1", "title": {"en": "REINFORCE on a verifiable bandit"}, "desc": {"en": "Flowchart: Bernoulli policy to Score gradient (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('52-reinforce-bandit-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
