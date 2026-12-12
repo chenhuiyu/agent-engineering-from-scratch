@@ -19,7 +19,7 @@ def read_rows(prefix):
     return rows
 
 def lang(text, zh):
-    pair = text.split("|")
+    pair = text if isinstance(text, list) else text.split("|")
     assert len(pair)==2 and all(p.strip() for p in pair), text
     return pair[int(zh)].strip()
 

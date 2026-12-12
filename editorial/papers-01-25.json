@@ -179,7 +179,10 @@
     "id": "25",
     "lesson": "49-ppo-objective",
     "concept": "TRPO formulates policy improvement with a trust-region constraint on policy divergence. Practical approximations use a local surrogate, curvature and line search; an empirical mean-KL constraint is not the same as a uniform maximum constraint in a theoretical bound.|TRPO 用策略散度信赖域约束改进策略。实际近似用局部替代目标、曲率及线搜索；经验平均 KL 约束不等于理论界的统一最大约束。",
-    "question": "Old Bernoulli p=.5, new p=.9. Compute KL(old||new). Why is ratio clipping not equivalent?|旧 Bernoulli p=.5、新 p=.9，算 KL(old||new)。为何比率裁剪不等价？",
+    "question": [
+      "Old Bernoulli p=.5, new p=.9. Compute KL(old||new). Why is ratio clipping not equivalent?",
+      "旧 Bernoulli p=.5、新 p=.9，算 KL(old||new)。为何比率裁剪不等价？"
+    ],
     "answer": ".5ln(.5/.9)+.5ln(.5/.1)=.5108 nats. KL covers both actions; a clipped per-sample objective only changes incentives for sampled actions. It cannot enforce this global divergence by itself.|约 .5108 nat。KL 覆盖两动作；单样本裁剪只改采样动作激励，不能独立保证整体散度。",
     "experiment": "For Bernoulli policies enumerate exact surrogate and KL, compare constrained grid search, gradient updates and clipped surrogate. Measure return and constraint violations; full TRPO requires Fisher-vector products, conjugate gradient and line search under original task settings.|Bernoulli 枚举精确目标和 KL，比受限网格、梯度、裁剪；报回报和违反约束。完整 TRPO 需原任务的 Fisher 向量积、共轭梯度、线搜索。"
   }

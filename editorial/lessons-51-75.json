@@ -113,7 +113,10 @@
   },
   {
     "id": "67-information-theory",
-    "concept": "Entropy H(P)=−Σp log p measures uncertainty; cross entropy H(P,Q)=−Σp log q measures coding cost using Q for P. KL(P||Q)=H(P,Q)−H(P)≥0, asymmetric and infinite if P has positive mass where Q is zero. Zero times log zero contributes zero by limit.|熵 H(P)=−Σp log p 衡不确定；交叉熵 H(P,Q)=−Σp log q 衡用 Q 编 P 成本；KL=交叉熵−熵≥0、非对称，P 正 Q 零则无穷；0log0 极限零。",
+    "concept": [
+      "Entropy H(P)=−Σp log p measures uncertainty; cross entropy H(P,Q)=−Σp log q measures coding cost using Q for P. KL(P||Q)=H(P,Q)−H(P)≥0, asymmetric and infinite if P has positive mass where Q is zero. Zero times log zero contributes zero by limit.",
+      "熵 H(P)=−Σp log p 衡不确定；交叉熵 H(P,Q)=−Σp log q 衡用 Q 编 P 成本；KL=交叉熵−熵≥0、非对称，P 正 Q 零则无穷；0log0 极限零。"
+    ],
     "question": "P=[.5,.5], Q=[.9,.1]. Compute entropy and KL in nats.|P=[.5,.5]、Q=[.9,.1]，算自然单位熵与 KL。",
     "answer": "H=ln2≈.6931; cross entropy=−.5 ln(.09)≈1.2040; KL≈.5108. Reverse KL is different. A zero q for positive p yields infinity, not a finite penalty unless smoothing changes the distributions.|H=.6931；交叉熵=−.5ln(.09)≈1.2040；KL≈.5108，反向不同。q0 p正无穷，平滑改变分布才有限。",
     "extension": "Check entropy maximum for uniform finite distribution and KL identity on random normalized inputs; test zeros, invalid sums and log base. Plot temperature vs entropy on fixed logits. Explain entropy measures uncertainty, not answer correctness, and monitor calibrated outcomes separately.|随机归一验均匀熵最大及 KL 恒等，测零、非法和、底。固定 logits 画温度/熵。熵为不确定非正确，校准结果独立。"
@@ -134,7 +137,10 @@
   },
   {
     "id": "70-value-iteration",
-    "concept": "Value iteration computes optimal discounted state values with Bellman max updates. V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 and bounded rewards the Bellman operator is a contraction in sup norm; synchronous updates converge to unique fixed point. The model must know transitions/rewards.|价值迭代 Bellman max 算最优折扣状态价值。V=max_a ΣP[r+γVnext]；γ<1有界奖时 sup 范数压缩收敛唯一点。需知转移/奖。",
+    "concept": [
+      "Value iteration computes optimal discounted state values with Bellman max updates. V(s)=max_a ΣP(s'|s,a)[r+γV(s')]. With γ<1 and bounded rewards the Bellman operator is a contraction in sup norm; synchronous updates converge to unique fixed point. The model must know transitions/rewards.",
+      "价值迭代 Bellman max 算最优折扣状态价值。V=max_a ΣP[r+γVnext]；γ<1有界奖时 sup 范数压缩收敛唯一点。需知转移/奖。"
+    ],
     "question": "One state, stay reward1 forever, γ=.9. Value? First three updates from0?|单状态 stay 每步奖1、γ=.9，值？从0前三更新？",
     "answer": "V=1+.9V=10; updates1,1.9,2.71. With two actions compare full immediate+future value, not immediate reward alone. γ=1 continuing positive reward has no finite value.|V=10；更新1、1.9、2.71。两动作比即时+未来非仅即时；γ1持续正奖无有限值。",
     "extension": "Build finite MDP with known analytic optimum; compare synchronous and asynchronous updates, residual and iterations for γ sweep. Validate transition probabilities, terminal and unreachable states; extract greedy policy from final V. Report convergence error vs oracle, not model training reward.|有限 MDP 真解析最优，比同步/异步、扫γ残差/迭代；验概率终态不可达，V取贪心策略。报收敛误差非模型训练收益。"
