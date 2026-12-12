@@ -1,0 +1,20 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Arial, Noto Sans CJK SC, sans-serif",
+    "fontSize": "18px",
+    "primaryColor": "#E5F0FE",
+    "primaryTextColor": "#18283D",
+    "primaryBorderColor": "#245FBB",
+    "lineColor": "#8292A6",
+    "secondaryColor": "#DDF5F1",
+    "tertiaryColor": "#FFF0D6",
+    "background": "#FFFFFF"
+  },
+  "flowchart": {
+    "curve": "linear",
+    "nodeSpacing": 34,
+    "rankSpacing": 42,
+    "padding": 12
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 328" role="img" aria-labelledby="title desc"><title id="title">Detector results</title><desc id="desc">Actual deterministic toy experiment outputs; bar lengths are tool-call counts.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="328" fill="#FFFFFF"/><g font-family="Inter, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"><text x="220" y="22" text-anchor="start" font-size="20" font-weight="700" fill="#18283D">Tool calls (count)</text>
+<line x1="220" y1="40" x2="220" y2="272" stroke="#DDE4EC" stroke-width="1"  />
+<text x="220" y="298" text-anchor="middle" font-size="17" font-weight="500" fill="#536579">0</text>
+<line x1="380" y1="40" x2="380" y2="272" stroke="#DDE4EC" stroke-width="1"  />
+<text x="380" y="298" text-anchor="middle" font-size="17" font-weight="500" fill="#536579">2</text>
+<line x1="540" y1="40" x2="540" y2="272" stroke="#DDE4EC" stroke-width="1"  />
+<text x="540" y="298" text-anchor="middle" font-size="17" font-weight="500" fill="#536579">4</text>
+<line x1="700" y1="40" x2="700" y2="272" stroke="#DDE4EC" stroke-width="1"  />
+<text x="700" y="298" text-anchor="middle" font-size="17" font-weight="500" fill="#536579">6</text>
+<line x1="860" y1="40" x2="860" y2="272" stroke="#DDE4EC" stroke-width="1"  />
+<text x="860" y="298" text-anchor="middle" font-size="17" font-weight="500" fill="#536579">8</text>
+<text x="204" y="76" text-anchor="end" font-size="19" font-weight="600" fill="#18283D">Budget only</text>
+<rect x="220" y="48" width="240" height="21" rx="4" fill="#177245" stroke="none"/>
+<text x="228" y="64" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">A · 3 · success</text>
+<rect x="220" y="74" width="640" height="21" rx="4" fill="#9A5707" stroke="none"/>
+<text x="228" y="90" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">B · 8 · budget</text>
+<text x="204" y="151" text-anchor="end" font-size="19" font-weight="600" fill="#18283D">Action only</text>
+<rect x="220" y="123" width="160" height="21" rx="4" fill="#B4233A" stroke="none"/>
+<text x="228" y="139" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">A · 2 · stuck</text>
+<rect x="220" y="149" width="160" height="21" rx="4" fill="#B4233A" stroke="none"/>
+<text x="228" y="165" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">B · 2 · stuck</text>
+<text x="204" y="226" text-anchor="end" font-size="19" font-weight="600" fill="#18283D">Action + result</text>
+<rect x="220" y="198" width="240" height="21" rx="4" fill="#177245" stroke="none"/>
+<text x="228" y="214" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">A · 3 · success</text>
+<rect x="220" y="224" width="240" height="21" rx="4" fill="#B4233A" stroke="none"/>
+<text x="228" y="240" text-anchor="start" font-size="15" font-weight="700" fill="#FFFFFF">B · 3 · stuck</text>
+<text x="220" y="322" text-anchor="start" font-size="17" font-weight="500" fill="#536579">A = eventually ready     B = never ready</text></g></svg>

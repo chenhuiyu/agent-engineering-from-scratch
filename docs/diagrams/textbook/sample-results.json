@@ -1,0 +1,38 @@
+{
+  "loop": {
+    "none": {
+      "eventually_ready": {
+        "status": "success",
+        "calls": 3
+      },
+      "never_ready": {
+        "status": "budget",
+        "calls": 8
+      }
+    },
+    "action": {
+      "eventually_ready": {
+        "status": "stuck",
+        "calls": 2
+      },
+      "never_ready": {
+        "status": "stuck",
+        "calls": 2
+      }
+    },
+    "progress": {
+      "eventually_ready": {
+        "status": "success",
+        "calls": 3
+      },
+      "never_ready": {
+        "status": "stuck",
+        "calls": 3
+      }
+    }
+  },
+  "tool": {
+    "schema_only": 1,
+    "scoped": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "05-tool-calling": [
+    "05-authority",
+    "05-gates",
+    "05-results"
+  ],
+  "06-agent-loop": [
+    "06-loop-trace",
+    "06-failure",
+    "06-detectors",
+    "06-reliability",
+    "06-copy-cost"
+  ]
+}

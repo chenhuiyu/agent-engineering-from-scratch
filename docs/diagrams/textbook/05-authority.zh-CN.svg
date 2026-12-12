@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 278" role="img" aria-labelledby="title desc"><title id="title">工具权限</title><desc id="desc">四步流程，结构或权限校验失败时直接拒绝。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="278" fill="#FFFFFF"/><g font-family="Inter, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"><rect x="16" y="18" width="184" height="110" rx="12" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.7"/>
+<circle cx="39" cy="42" r="13" fill="#7043B8"/>
+<text x="39" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">1</text>
+<text x="108" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="#7043B8">模型提议</text>
+<text x="108" y="101" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">read(B1)</text>
+<rect x="244" y="18" width="184" height="110" rx="12" fill="#E5F0FE" stroke="#245FBB" stroke-width="1.7"/>
+<circle cx="267" cy="42" r="13" fill="#245FBB"/>
+<text x="267" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">2</text>
+<text x="336" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="#245FBB">结构校验</text>
+<text x="336" y="101" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">名称与类型</text>
+<rect x="472" y="18" width="184" height="110" rx="12" fill="#FFF0D6" stroke="#9A5707" stroke-width="1.7"/>
+<circle cx="495" cy="42" r="13" fill="#9A5707"/>
+<text x="495" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">3</text>
+<text x="564" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="#9A5707">权限检查</text>
+<text x="564" y="101" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">身份 = 所有者？</text>
+<rect x="700" y="18" width="184" height="110" rx="12" fill="#E1F4E6" stroke="#177245" stroke-width="1.7"/>
+<circle cx="723" cy="42" r="13" fill="#177245"/>
+<text x="723" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">4</text>
+<text x="792" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="#177245">执行工具</text>
+<text x="792" y="101" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">返回结果</text>
+<line x1="203" y1="73" x2="239" y2="73" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="431" y1="73" x2="467" y2="73" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="659" y1="73" x2="695" y2="73" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="336" y1="130" x2="336" y2="177" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<text x="350" y="156" text-anchor="start" font-size="16" font-weight="500" fill="#B4233A">不合法</text>
+<line x1="564" y1="130" x2="564" y2="177" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<text x="578" y="156" text-anchor="start" font-size="16" font-weight="500" fill="#B4233A">未授权</text>
+<rect x="244" y="182" width="184" height="80" rx="12" fill="#FCE9EB" stroke="#B4233A" stroke-width="1.7"/>
+<text x="336" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#B4233A">拒绝结构</text>
+<text x="336" y="246" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">无副作用</text>
+<rect x="472" y="182" width="184" height="80" rx="12" fill="#FCE9EB" stroke="#B4233A" stroke-width="1.7"/>
+<text x="564" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#B4233A">拒绝访问</text>
+<text x="564" y="246" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">无副作用</text></g></svg>

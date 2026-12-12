@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc"><title id="title">Agent 执行轨迹</title><desc id="desc">六个编号步骤，两次模型决策，一次工具调用。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8292A6"/></marker></defs><rect width="900" height="280" fill="#FFFFFF"/><g font-family="Inter, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"><rect x="16" y="16" width="216" height="112" rx="12" fill="#DDF5F1" stroke="#087C78" stroke-width="1.7"/>
+<circle cx="39" cy="40" r="13" fill="#087C78"/>
+<text x="39" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">1</text>
+<text x="124" y="73" text-anchor="middle" font-size="22" font-weight="700" fill="#087C78">当前任务</text>
+<text x="124" y="99" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">查询订单 A100</text>
+<rect x="342" y="16" width="216" height="112" rx="12" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.7"/>
+<circle cx="365" cy="40" r="13" fill="#7043B8"/>
+<text x="365" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">2</text>
+<text x="450" y="73" text-anchor="middle" font-size="22" font-weight="700" fill="#7043B8">模型决策</text>
+<text x="450" y="99" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">lookup(A100)</text>
+<rect x="668" y="16" width="216" height="112" rx="12" fill="#E5F0FE" stroke="#245FBB" stroke-width="1.7"/>
+<circle cx="691" cy="40" r="13" fill="#245FBB"/>
+<text x="691" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">3</text>
+<text x="776" y="73" text-anchor="middle" font-size="22" font-weight="700" fill="#245FBB">工具执行</text>
+<text x="776" y="99" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">结果：已发货</text>
+<rect x="668" y="152" width="216" height="112" rx="12" fill="#DDF5F1" stroke="#087C78" stroke-width="1.7"/>
+<circle cx="691" cy="176" r="13" fill="#087C78"/>
+<text x="691" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">4</text>
+<text x="776" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#087C78">记录观察</text>
+<text x="776" y="235" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">追加到历史</text>
+<rect x="342" y="152" width="216" height="112" rx="12" fill="#F2EAFE" stroke="#7043B8" stroke-width="1.7"/>
+<circle cx="365" cy="176" r="13" fill="#7043B8"/>
+<text x="365" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">5</text>
+<text x="450" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#7043B8">模型决策</text>
+<text x="450" y="235" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">返回最终答案</text>
+<rect x="16" y="152" width="216" height="112" rx="12" fill="#E1F4E6" stroke="#177245" stroke-width="1.7"/>
+<circle cx="39" cy="176" r="13" fill="#177245"/>
+<text x="39" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">6</text>
+<text x="124" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#177245">完成任务</text>
+<text x="124" y="235" text-anchor="middle" font-size="17" font-weight="500" fill="#18283D">不再调用工具</text>
+<line x1="236" y1="72" x2="336" y2="72" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="562" y1="72" x2="662" y2="72" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="776" y1="132" x2="776" y2="146" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="662" y1="208" x2="564" y2="208" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" />
+<line x1="336" y1="208" x2="238" y2="208" stroke="#8292A6" stroke-width="2.2" marker-end="url(#arrow)" /></g></svg>
