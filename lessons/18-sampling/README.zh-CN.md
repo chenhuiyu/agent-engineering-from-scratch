@@ -1,140 +1,62 @@
+<!-- landing-page -->
 # 数值稳定性与采样
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L1 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-Softmax 将 logit 转为离散分布。先减最大值再取指数：p_i=exp((z_i-max(z))/T)/sum_j exp((z_j-max(z))/T)，数学等价但避免上溢。温度必须为正，logit 必须有限。熵 H=-sum p log p 度量分布不确定性，不代表事实正确性。贪心解码与 nucleus sampling 在多样性和可复现性间取舍。
+**级别：** 核心 · **建议用时：** 3–5 小时（含练习） · **前置知识：** 第 4–5 课，尤其是模型输出与工具调用
 
-图：温度在数值稳定的 softmax 之后重塑分布——贪心可复现，采样更多样。
+## 本课学什么
 
-![数值稳定性与采样 — 图表](../../docs/diagrams/mermaid/18-sampling.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- logit、softmax 分布、温度和熵分别是什么，以及它们之间怎么配合。
+- 怎么在取指数之前减去最大值，算出数值稳定的 softmax。
+- 温度怎样通过除 logit 之间的差距来重塑分布，且不给它们重新排序。
+- 怎样用熵度量分布的分散程度，以及熵能说明什么、不能说明什么。
+- 贪心解码、温度采样、top-k 和 nucleus（top-p）采样有什么区别，各自适合什么时候。
+- 为什么错误 token 上的尖锐分布仍然是错的，以及为什么温度是一种策略、不是一种度量。
+- 实验里的关卡怎样拒绝空 logit、非有限值和不为正的温度。
+- 生产在教学分布之上还要加什么：带种子的采样、top-p，以及留出的生成评估。
+- 本课不讲什么：从分布里抽取 token——教材把这列为下一步。
+- 怎么在没有任何模型的情况下测试分布：溢出的例子只用数字就能检验。
 
-```
-graph TD
-    A["Logits"] --> B["Subtract max"]
-    B --> C["Stable softmax"]
-    C --> D["Temperature"]
-    D --> E["Low T, near greedy"]
-    D --> F["High T, diverse"]
-    E --> G["Sample token"]
-    F --> G
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算稳定的 softmax 和熵。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-对 [1000,1001] 直接 exp 会溢出，稳定版本约为 [.269,.731]。词表大小 V，时间和空间均 O(V)。
+## 跑实验
 
-图：直接算 exp 会溢出成 inf；先减最大值再算，数学等价，得到 exp(0) 与 exp(1)，约 0.269 与 0.731。
-
-![朴素 vs 稳定 softmax：logits 1000、1001 — 图表](../../docs/diagrams/mermaid/18-sampling-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Logits 1000, 1001"] --> B["Naive exp"]
-    B --> C["Overflow: inf"]
-    A --> D["Subtract max first"]
-    D --> E["exp 0, exp 1"]
-    E --> F["Stable softmax"]
-    F --> G["About 0.269, 0.731"]
-    H["Same math"] --> I["No overflow"]
-    J["Rules"] --> K["Temperature positive, logits finite"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 distribution(logits, temperature=1)，输出归一化概率，非法输入抛 ValueError。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `distribution(logits, temperature=1)`：它返回归一化的概率，取指数之前减去最大值，非法的输入报 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 18-sampling --exercise
-```
-
-## 4. 进阶研究作业
-
-实现 top-p 与固定随机种子采样，比较温度与熵。
-
-图：贪心解码每步取最可能 token，可复现；核采样从累计概率超过 p 的最小集合里抽样，更多样；熵衡量不确定性，不是真实性。
-
-![贪心解码 vs 核采样 — 图表](../../docs/diagrams/mermaid/18-sampling-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A["Greedy decoding"] --> B["Most likely token each step"]
-    A --> C["Reproducible"]
-    D["Nucleus top-p sampling"] --> E["Sample from smallest set over p"]
-    D --> F["Diverse, less reproducible"]
-    G["Temperature"] --> H["Low: sharper, near greedy"]
-    G --> I["High: flatter, more diverse"]
-    J["Entropy H"] --> K["Measures uncertainty, not truth"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://stanford-cs336.github.io/spring2025/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Logits 是未归一 log 分数。Softmax 减最大保稳定，温度缩放差。贪心取最大、top-k 限数量、nucleus 保累计概率达 p 的最短前缀。改变分布不改变知识或正确性。
-
-### 先预测，再看答案
-
-**问题：** 概率 [.6,.3,.1]，top-p=.8 保留哪些？如何归一？
-
-<details><summary>完整参考解析</summary>
-
-保前两项，.6<.8、.9≥.8；除 .9 得 [2/3,1/3]。阈值平局确定排序，非法温度或全 Mask 显式处理。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-import math
-def distribution(logits, temperature=1):
-    if not logits or not math.isfinite(temperature) or temperature <= 0 or not all(map(math.isfinite, logits)):
-        raise ValueError('invalid distribution')
-    m=max(logits); w=[math.exp((x-m)/temperature) for x in logits]; s=sum(w)
-    return [x/s for x in w]
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 18-sampling
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 18-sampling --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：用排好序的概率和确定性的带种子抽取实现 top-p 采样，并把经验频率跟解析分布对照。
+参考设计在教材第 12 节 Q4–Q5。
 
-冻结 logits 扫温度/k/p，比解析分布、经验频率、熵。稳定 Softmax 固定种子，测极大 logits、非法范围、平局空候选。任务质量另做留出生成评估。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

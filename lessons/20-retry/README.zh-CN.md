@@ -1,144 +1,62 @@
+<!-- landing-page -->
 # Deadline、重试与抖动
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
-**L1 · 60–120 min**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理、数学与取舍
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-超时限制等待而非副作用。只重试可恢复错误及可安全重放的操作。退避 d_i=min(cap,base*2^i)，full jitter 在 [0,d_i] 均匀采样，避免同步重试风暴。单调时钟的 deadline 覆盖全流程。本实验只规划延迟，不取消远程调用。
+**级别：** 核心 · **建议用时：** 3–5 小时（含练习） · **前置知识：** 第 3 课和第 6 课，尤其是异步容错与 Agent 循环
 
-图：每次尝试都受 deadline 约束——带抖动的退避拉开重试间隔，deadline 到即结束。
+## 本课学什么
 
-![Deadline、重试与抖动 — 图表](../../docs/diagrams/mermaid/20-retry.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 尝试、瞬态失败、退避、抖动、deadline 和幂等键分别是什么，以及它们之间怎么配合。
+- 怎样用指数退避、全抖动和一个共享的 deadline 规划重试延迟。
+- 怎样区分瞬态、永久和歧义失败，以及每种失败应得什么处理。
+- 为什么写操作之后超时意味着效果未知，以及为什么必须对账而不是盲目重试。
+- 为什么计划的等待排不进剩下的时间时，延迟函数返回 `None`。
+- 上限阈值是怎样算出来的，以及为什么任何尝试编号都不会产生超过上限的等待。
+- 为什么抖动把重试铺到客户端之间，以及为什么没有抖动的退避仍然会踩踏。
+- 生产在教学延迟之上还要加什么：真实时钟上的重试循环、分类和对账。
+- 本课不讲什么：睡觉、调用服务或取消远程请求——教材把这些列为下一步。
+- 怎么在没有任何时钟或网络的情况下测试延迟：等待只用数字就能检验。
 
-```
-graph TD
-    A["Attempt"] --> B["Success?"]
-    B -->|"yes"| C["Return"]
-    B -->|"no"| D["Transient?"]
-    D -->|"no"| E["Fail fast"]
-    D -->|"yes"| F["Deadline left?"]
-    F -->|"no"| G["Give up"]
-    F -->|"yes"| H["Backoff with jitter"]
-    H --> A
-```
-</details>
+## 学完标准
 
-## 2. 工程案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算重试延迟和上限阈值。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-仅剩 0.4 秒时不能计划等待 0.5 秒。Retry-After 也可能超过预算。
+## 跑实验
 
-图：d_i = min(上限 8, 基数 0.5 x 2^i)，再在 [0, d_i] 内均匀抽样；抖动防止重试同步成突发。
-
-![带全抖动的指数退避 — 图表](../../docs/diagrams/mermaid/20-retry-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Attempt 0 fails, transient"] --> B["d0 = min 8, 0.5 x 2^0 = 0.5s"]
-    B --> C["Full jitter: uniform 0 to d0"]
-    C --> D["Attempt 1 fails"]
-    D --> E["d1 = min 8, 0.5 x 2^1 = 1s"]
-    E --> F["Attempt 2 fails"]
-    F --> G["d2 = min 8, 0.5 x 2^2 = 2s"]
-    G --> H["Cap 8s stops growth"]
-    I["Jitter"] --> J["Avoids synchronized retry bursts"]
-```
-</details>
-
-## 3. 动手实验与契约
-
-实现 delay(attempt,remaining,random01,base=.5,cap=8)，返回等待时间，耗尽预算则 None，校验参数。
-
-先写正常、边界、失败测试，再实现练习；通过后比较参考答案。 [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `delay(attempt, remaining, random01, base=0.5, cap=8)`：它返回计划等待的秒数，等待会耗尽剩余时间时返回 `None`，非法的输入报 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
-python scripts/check.py 20-retry --exercise
-```
-
-## 4. 进阶研究作业
-
-用假时钟实现 HTTP client 重试，测量重试放大率。
-
-图：非瞬时失败立即失败；带副作用的写入先对账再重试；会超出剩余期限的等待返回 None——剩 0.4 秒、要等 0.5 秒就不安排等待。
-
-![哪些失败不该重试 — 图表](../../docs/diagrams/mermaid/20-retry-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Failure"] --> B["Transient?"]
-    B -->|"no"| C["Fail fast, no retry"]
-    B -->|"yes"| D["Safe to repeat?"]
-    D -->|"no, side effect"| E["Reconcile first, do not blind-retry"]
-    D -->|"yes"| F["Deadline left?"]
-    F -->|"no"| G["Give up"]
-    F -->|"yes"| H["Schedule delay"]
-    H --> I["Delay would exceed remaining?"]
-    I -->|"yes"| J["Return None: do not schedule"]
-    K["Example"] --> L["0.4s left, 0.5s wait: None"]
-```
-</details>
-
-## 5. 验收与阅读
-
-交付：测试通过、一个新增反例、一份设计决策记录（假设、复杂度、失败模式、生产缺口及验证指标）。阅读一手资料并记录版本。
-
-- https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-重试用额外时间负载换恢复概率。指数退避拉开尝试，Jitter 去同步。所有尝试共享端到端 deadline。仅分类瞬态失败重试；歧义写需幂等/对账。
-
-### 先预测，再看答案
-
-**问题：** 基延迟 .1s，上限 .5s，指数倍增。前四上限？.4s 等待前剩 .15s？
-
-<details><summary>完整参考解析</summary>
-
-.1、.2、.4、.5秒。剩 .15s 不够 .4s；仅下一尝试可有效执行才截短，否则超时。Full Jitter 在0到上限均匀抽。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-import math
-def delay(attempt,remaining,random01,base=.5,cap=8):
-    if type(attempt) is not int or attempt<0 or not all(map(math.isfinite,[remaining,random01,base,cap])) or not 0<=random01<=1 or base<=0 or cap<=0: raise ValueError('policy')
-    upper=cap if attempt>=max(0, math.log2(cap)-math.log2(base)) else min(cap,math.ldexp(base,attempt))
-    wait=upper*random01
-    return wait if remaining>wait else None
-```
-
-</details>
-
-```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 20-retry
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 20-retry --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：在假时钟上搭一个重试引擎，配瞬态失败，度量重试放大，并给歧义的写操作加上带幂等键的对账。
+参考设计在教材第 12 节 Q4–Q5。
 
-种子 RNG 假时钟同步故障比固定、指数、Jitter。报尝试、总等待、成功、重试峰。服务提示受共享 deadline，限尝试，永久错不重试，写同幂等键。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

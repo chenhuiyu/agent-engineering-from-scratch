@@ -1,144 +1,62 @@
+<!-- landing-page -->
 # Deadlines, retries and jitter
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md)
 
-**L1 · 60–120 min**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory, mathematics and trade-offs
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-A timeout bounds waiting, not side effects. Retry only classified transient failures and operations safe to repeat. Backoff d_i=min(cap,base*2^i) with full jitter uniform(0,d_i) avoids synchronized retry bursts. A monotonic deadline spans the entire operation. This lab plans delays; it does not cancel remote requests.
+**Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 03 and 06, especially async resilience and the agent loop
 
-Figure: each attempt is bounded by the deadline — backoff with jitter spaces retries, and the deadline ends the sequence.
+## What you will learn
 
-![Deadlines, retries and jitter — diagram](../../docs/diagrams/mermaid/20-retry.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What an attempt, a transient failure, backoff, jitter, a deadline, and an idempotency key are, and how they fit together.
+- How to plan a retry delay with exponential backoff, full jitter, and one shared deadline.
+- How to tell transient, permanent, and ambiguous failures apart, and what each one deserves.
+- Why a timeout after a write means the effect is unknown, and why it must be reconciled rather than blindly retried.
+- Why the delay function returns `None` when the planned wait does not fit in the time that remains.
+- How the cap threshold is computed, and why no attempt number can produce a wait above the cap.
+- Why jitter spreads retries across clients, and why backoff without jitter still stampedes.
+- What production adds on top of the teaching delay: a retry loop on a real clock, classification, and reconciliation.
+- What this lesson does not cover: sleeping, calling a service, or cancelling a remote request — the textbook names those as the next steps.
+- How to test a delay without any clock or network: the wait is checkable from the numbers alone.
 
-```
-graph TD
-    A["Attempt"] --> B["Success?"]
-    B -->|"yes"| C["Return"]
-    B -->|"no"| D["Transient?"]
-    D -->|"no"| E["Fail fast"]
-    D -->|"yes"| F["Deadline left?"]
-    F -->|"no"| G["Give up"]
-    F -->|"yes"| H["Backoff with jitter"]
-    H --> A
-```
-</details>
+## Done when
 
-## 2. Worked engineering example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute a retry delay and a cap threshold by hand.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-With 0.4 seconds left, a proposed 0.5s wait must not be scheduled. Retry-After may exceed the remaining budget.
+## Run the lab
 
-Figure: d_i = min(cap 8, base 0.5 x 2^i), then a uniform draw in [0, d_i]; jitter keeps retries from synchronizing into bursts.
-
-![Exponential backoff with full jitter — diagram](../../docs/diagrams/mermaid/20-retry-2.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Attempt 0 fails, transient"] --> B["d0 = min 8, 0.5 x 2^0 = 0.5s"]
-    B --> C["Full jitter: uniform 0 to d0"]
-    C --> D["Attempt 1 fails"]
-    D --> E["d1 = min 8, 0.5 x 2^1 = 1s"]
-    E --> F["Attempt 2 fails"]
-    F --> G["d2 = min 8, 0.5 x 2^2 = 2s"]
-    G --> H["Cap 8s stops growth"]
-    I["Jitter"] --> J["Avoids synchronized retry bursts"]
-```
-</details>
-
-## 3. Hands-on implementation contract
-
-Implement delay(attempt, remaining, random01, base=.5, cap=8): return delay or None if it would consume remaining time; validate parameters.
-
-Write a happy path, boundary case and failure test before implementing the exercise; compare the reference only after attempting it. [exercise.py](exercise.py) · [test_lab.py](test_lab.py) · [solution.py](solution.py)
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `delay(attempt, remaining, random01, base=0.5, cap=8)` in [exercise.py](exercise.py): it returns the planned wait in seconds, or `None` when the wait would consume the remaining time, and rejects invalid inputs with `ValueError`.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
-python scripts/check.py 20-retry --exercise
-```
-
-## 4. Advanced assignment
-
-Inject fake clock and transient failures in an HTTP client; measure retry amplification.
-
-Figure: non-transient failures fail fast; writes with side effects are reconciled before any retry; a delay that would exceed the remaining deadline returns None — 0.4s left and a 0.5s wait means no wait is scheduled.
-
-![What not to retry — diagram](../../docs/diagrams/mermaid/20-retry-3.svg)
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph TD
-    A["Failure"] --> B["Transient?"]
-    B -->|"no"| C["Fail fast, no retry"]
-    B -->|"yes"| D["Safe to repeat?"]
-    D -->|"no, side effect"| E["Reconcile first, do not blind-retry"]
-    D -->|"yes"| F["Deadline left?"]
-    F -->|"no"| G["Give up"]
-    F -->|"yes"| H["Schedule delay"]
-    H --> I["Delay would exceed remaining?"]
-    I -->|"yes"| J["Return None: do not schedule"]
-    K["Example"] --> L["0.4s left, 0.5s wait: None"]
-```
-</details>
-
-## 5. Mastery and further reading
-
-Deliver passing tests, one new counterexample and a design decision record (assumptions, complexity, failure modes, production gaps and validation metrics). Record the version of the primary reading.
-
-- https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Retries trade recovery probability for extra time and load. Exponential backoff spaces attempts; jitter desynchronizes clients. The same end-to-end deadline bounds all attempts. Only retry classified transient failures; an ambiguous mutation needs idempotency/reconciliation rather than blind repetition.
-
-### Predict before revealing the answer
-
-**Question:** Base delay .1s, cap .5s, exponential doubling. What are first four caps? If remaining deadline=.15s before a .4s wait?
-
-<details><summary>Worked answer</summary>
-
-.1,.2,.4,.5 seconds. A .4s sleep cannot fit .15s remaining; cap by residual only if a meaningful next attempt can still fit, otherwise return timeout. Full jitter samples uniformly from zero to each cap.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-import math
-def delay(attempt,remaining,random01,base=.5,cap=8):
-    if type(attempt) is not int or attempt<0 or not all(map(math.isfinite,[remaining,random01,base,cap])) or not 0<=random01<=1 or base<=0 or cap<=0: raise ValueError('policy')
-    upper=cap if attempt>=max(0, math.log2(cap)-math.log2(base)) else min(cap,math.ldexp(base,attempt))
-    wait=upper*random01
-    return wait if remaining>wait else None
-```
-
-</details>
-
-```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 20-retry
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 20-retry --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: build a retry engine on a fake clock with transient failures, measure retry amplification, and add ambiguous-write reconciliation with idempotency keys.
+The reference design is in the textbook, §12, Q4–Q5.
 
-Use seeded RNG and fake clock to compare fixed, exponential and jitter delays under synchronized failures. Track attempts, total wait, success and peak retry arrivals. Honor server retry hints within shared deadline; cap attempts, avoid retries on permanent errors and verify same idempotency key for writes.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)
