@@ -8,6 +8,19 @@
 
 A cascade routes easy tasks to a cheap model and escalates uncertain tasks to a stronger model. Expected cost C=c_small+P(escalate)c_large, while latency includes serial escalation. Confidence thresholds need calibration on representative data; a cheap model may be confidently wrong. Pareto-optimal options are not dominated simultaneously in quality, latency and cost.
 
+Figure: a router matches each task to a model — cheap and fast for easy tasks, large and careful for hard ones.
+
+```mermaid
+graph TD
+    A["Task arrives"] --> B["Router scores task"]
+    B --> C["Easy task?"]
+    C -->|"yes"| D["Small model"]
+    C -->|"no"| E["Large model"]
+    D --> F["Answer"]
+    E --> F
+    F --> G["Log cost and quality"]
+```
+
 ## 2. Worked engineering example
 
 A small model costs 1, large 5, escalation rate 20%; expected cost is 2, versus 5 for always-large. This is illustrative, not measured.

@@ -1,10 +1,24 @@
 # Evaluation 与回归测试
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 评估应把任务目标转换为可复现的检查。准确率为正确数除以总数，异常也进入分母。按类别拆分可暴露总体均值掩盖的弱点。开发集与独立测试集必须分离。
+
+图：评估用固定任务跑系统并打分，按类别报告分数——绝不只看一个总平均分。
+
+```mermaid
+graph LR
+    A["Golden tasks"] --> B["Run system"]
+    B --> C["Collect outputs"]
+    C --> D["Judge scores"]
+    D --> E["Scores by category"]
+    E --> F["Regression report"]
+    F --> G["Pass or fail gate"]
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +52,7 @@ python scripts/check.py 14-evaluation --exercise
 - [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
 - [Agent evaluation example: SWE-bench](https://www.swebench.com/)
 - [Python unittest](https://docs.python.org/3/library/unittest.html)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 14-evaluation` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示 30 次重复试验的评测分数直方图，以及按标签分组的 A/B 配对对比。

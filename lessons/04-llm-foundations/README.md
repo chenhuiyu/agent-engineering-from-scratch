@@ -1,5 +1,7 @@
 # LLMs, tokens and structured outputs
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../03-async-resilience/) · [Course home](../../README.md) · [Next lesson](../05-tool-calling/)
 
 **Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,19 @@
 ## 1. Learn the foundations
 
 An autoregressive language model predicts a distribution for the next token given preceding tokens. Sampling selects a token; generation repeats until a stop condition. Tokens are not words. Context length includes instructions, history, tools and generated output. Temperature changes the sampling distribution but does not guarantee factuality. A chat interface encodes roles and content; structured generation can constrain shape but cannot guarantee semantics. Separate parsing, validation and business authorization.
+
+Figure: the model proposes structured output, but parsing, validation and authorization are separate steps the app owns.
+
+```mermaid
+graph LR
+    A["Prompt"] --> B["Model"]
+    B --> C["Structured output"]
+    C --> D["Parse"]
+    D --> E["Validate schema"]
+    E --> F["Authorize action"]
+    F -->|"allowed"| G["Execute"]
+    F -->|"denied"| H["Refuse"]
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +77,7 @@ Compare three temperatures and track schema-valid rate and classification accura
 ## Advanced engineering analysis
 
 Separate syntactic validity, task correctness, and authorization. If 98% of outputs are valid and 80% of valid outputs are correct, the unconditional correct rate is at most 78.4% under that simplified accounting. Invalid cases belong in the denominator.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 04-llm-foundations` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook plots softmax probabilities at temperatures 0.7, 1.0 and 1.5 for one logit set, and the cost of 1,000 triage calls per model tier.

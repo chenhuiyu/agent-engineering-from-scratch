@@ -10,6 +10,19 @@
 
 A tool is a named capability with a description, input contract and observable output. The model proposes a name and arguments; application code decides whether to execute. A registry maps names to trusted functions. Validate inputs and never eval model-provided code. Separate read-only and mutating tools. Return explicit errors that allow recovery without exposing secrets. A tool definition is guidance, not a permission check.
 
+Figure: the model only proposes a call — the registry and dispatcher decide what actually runs, and the observation feeds back.
+
+```mermaid
+graph LR
+    A["Model"] --> B["Propose tool call"]
+    B --> C["Registry lookup"]
+    C -->|"unknown tool"| D["Return error"]
+    C -->|"known tool"| E["Validate arguments"]
+    E --> F["Dispatcher executes"]
+    F --> G["Observation"]
+    G --> A
+```
+
 ## 2. Walk through a concrete example
 
 Use a tiny inventory tool with one string argument sku. The executor rejects unknown names and malformed arguments before reading the catalog. Results are structured data with success or error. A real registry should validate every tool against its own schema, enforce identity and record latency.

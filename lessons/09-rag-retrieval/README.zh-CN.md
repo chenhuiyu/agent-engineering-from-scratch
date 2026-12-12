@@ -1,10 +1,27 @@
 # Embedding、向量检索与 RAG
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
+
+![RAG 流水线](../../docs/diagrams/rag-pipeline.svg)
+*图：RAG 流水线——离线索引一次，每次查询都检索；过滤在模型看到内容之前生效。*
 
 ## 1. 原理与基础知识
 
 Embedding 将对象映射到向量空间。余弦相似度是点积除以两个向量的 L2 范数；零向量没有定义。RAG 将检索证据供给生成模型，检索正确与答案正确需要分别衡量。
+
+图：检索服务于生成——查询先向量化，候选经重排后，只有打包好的证据才交给模型。
+
+```mermaid
+graph LR
+    A["Query"] --> B["Embed query"]
+    B --> C["Retrieve top k"]
+    C --> D["Rerank"]
+    D --> E["Pack evidence"]
+    E --> F["Generate answer"]
+    F --> G["Cite sources"]
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +55,7 @@ python scripts/check.py 09-rag-retrieval --exercise
 - [RAG paper](https://arxiv.org/abs/2005.11401)
 - [Sentence Transformers semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
 - [Faiss](https://github.com/facebookresearch/faiss)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 09-rag-retrieval` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本并排对比 BM25、稠密检索与 RRF 融合在前 5 篇文档上的检索分数。

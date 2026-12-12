@@ -8,6 +8,19 @@
 
 Softmax converts logits to a categorical distribution. Subtract max(logits) before exponentiation: p_i=exp((z_i-max(z))/T)/sum_j exp((z_j-max(z))/T). This is mathematically equivalent and avoids overflow. Temperature must be positive; logits must be finite. Entropy H=-sum p log p measures distribution uncertainty, not truth. Greedy decoding and nucleus sampling trade diversity against reproducibility.
 
+Figure: temperature reshapes the distribution after a numerically stable softmax — greedy is reproducible, sampling is diverse.
+
+```mermaid
+graph TD
+    A["Logits"] --> B["Subtract max"]
+    B --> C["Stable softmax"]
+    C --> D["Temperature"]
+    D --> E["Low T, near greedy"]
+    D --> F["High T, diverse"]
+    E --> G["Sample token"]
+    F --> G
+```
+
 ## 2. Worked engineering example
 
 For logits [1000,1001], direct exp overflows; stable softmax yields roughly [.269,.731]. O(V) time and space for vocabulary size V.

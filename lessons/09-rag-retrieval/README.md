@@ -1,14 +1,31 @@
 # Embeddings, retrieval and RAG
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/09-rag-retrieval/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../08-context-engineering/) · [Course home](../../README.md) · [Next lesson](../10-memory/)
 
 **Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
 
 **Foundation reading:** [Extended notes](../../docs/foundations/04-retrieval.md)
 
+![RAG pipeline](../../docs/diagrams/rag-pipeline.svg)
+*Figure: the RAG pipeline — ingest once, retrieve every query; filters apply before the model sees anything.*
+
 ## 1. Learn the foundations
 
 Retrieval-augmented generation finds relevant external evidence and presents it to the model. Sparse search matches terms; dense search compares vector embeddings; hybrid search combines both. Cosine similarity is dot(a,b)/(||a|| ||b||), undefined for a zero vector. Retrieval has its own metrics: recall@k, precision@k, MRR. Generation correctness and citation grounding are separate. Chunking, filtering and reranking can matter more than changing the embedding model.
+
+Figure: retrieval feeds generation — the query is embedded, candidates are reranked, and only packed evidence reaches the model.
+
+```mermaid
+graph LR
+    A["Query"] --> B["Embed query"]
+    B --> C["Retrieve top k"]
+    C --> D["Rerank"]
+    D --> E["Pack evidence"]
+    E --> F["Generate answer"]
+    F --> G["Cite sources"]
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +79,7 @@ Implement recall@k for ten labeled queries; compare sparse keyword ranking with 
 ## Advanced engineering analysis
 
 Exact dense search over N d-dimensional vectors costs O(Nd) for scoring plus O(N log N) for full sorting; top-k heaps reduce ranking cost to O(N log k). ANN reduces typical query work at a recall and index-maintenance cost.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 09-rag-retrieval` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares BM25, dense and RRF retrieval scores for the top-5 documents side by side.

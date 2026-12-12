@@ -8,6 +8,19 @@
 
 Dual writes to a database and message broker can diverge. Store business change and outbox event in one local transaction; relay retries pending messages. Delivery is at least once unless stronger guarantees are proven. A consumer deduplicates stable event IDs; remote systems need their own idempotency support.
 
+Figure: side effects go through an outbox — the intent and the delivery are one transaction, and the ack marks it done.
+
+```mermaid
+graph LR
+    A["Intent"] --> B["Write outbox row"]
+    B --> C["Commit transaction"]
+    C --> D["Deliver message"]
+    D --> E["Ack received?"]
+    E -->|"yes"| F["Mark delivered"]
+    E -->|"no"| G["Retry delivery"]
+    G --> D
+```
+
 ## 2. Worked engineering example
 
 A relay sends an event then crashes before marking sent. The retry must not apply the same credit twice.

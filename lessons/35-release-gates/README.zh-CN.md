@@ -8,6 +8,20 @@
 
 发布需同时满足产品与安全约束。Canary 用小流量与稳定基线比较，配监控与回滚。Shadow 执行不得产生副作用。预定义样本量、质量容忍度与时延预算减少挑选结果。本实验用确定性门槛，不做显著性检验。
 
+图：发布要经过评估套件与门禁——绿灯上线，红灯回滚，没有未度量的发布。
+
+```mermaid
+graph LR
+    A["New version"] --> B["Eval suite"]
+    B --> C["Gate checks"]
+    C -->|"pass"| D["Promote"]
+    C -->|"fail"| E["Rollback"]
+    D --> F["Monitor live"]
+    F --> G["Regression?"]
+    G -->|"yes"| E
+    G -->|"no"| H["Stay live"]
+```
+
 ## 2. 工程案例
 
 候选更快但出现一次禁止写入，直接否决；样本极小即使全对也不足以放量。

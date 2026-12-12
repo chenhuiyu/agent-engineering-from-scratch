@@ -8,6 +8,18 @@
 
 Lexical and dense scores are not directly comparable. Reciprocal Rank Fusion combines ranked lists with score(d)=sum_i 1/(c+rank_i(d)), ranks start at 1. This is robust to score scaling but ignores score magnitude and may amplify duplicates unless deduplicated. Rerankers can improve precision at additional cost.
 
+Figure: sparse and dense retrieval run in parallel, reciprocal rank fusion merges them, and a reranker orders the final list.
+
+```mermaid
+graph LR
+    A["Query"] --> B["BM25 search"]
+    A --> C["Dense search"]
+    B --> D["RRF fusion"]
+    C --> D
+    D --> E["Rerank top k"]
+    E --> F["Final ranked list"]
+```
+
 ## 2. Worked engineering example
 
 A document ranked second by both retrievers may beat one ranked first by just one.

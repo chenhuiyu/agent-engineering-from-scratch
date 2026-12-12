@@ -8,6 +8,19 @@
 
 Little 定律 L=λW 描述稳定系统中平均在途量、吞吐与停留时间。无界队列将过载转化为内存增长和延迟。采用有界准入、固定 worker、取消和显式拒绝。本实验用有界 asyncio 队列处理有限 iterable，不是消息中间件。
 
+图：队列超过上限时系统开始减载——新工作被拒绝，而不是无限制堆积。
+
+```mermaid
+graph TD
+    A["Work arrives"] --> B["Queue depth"]
+    B --> C["Over limit?"]
+    C -->|"no"| D["Accept work"]
+    C -->|"yes"| E["Shed load"]
+    E --> F["Reject or delay"]
+    D --> G["Worker processes"]
+    G --> B
+```
+
 ## 2. 工程案例
 
 3 个 worker、队列容量 2，活跃任务不超过 3，排队不超过 2。

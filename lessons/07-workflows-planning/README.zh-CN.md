@@ -6,6 +6,19 @@
 
 常见模式包括顺序链、路由、并行 fan-out、评估-修订和 orchestrator-worker。DAG 的有向边表示依赖；拓扑排序只能保证依赖顺序，不能保证计划在权限、资源上可执行。
 
+图：计划是一个 DAG——任务只有在依赖完成后才能运行，有环的计划在执行前被拒绝。
+
+```mermaid
+graph TD
+    A["Validate plan"] --> B["Cycle?"]
+    B -->|"yes"| C["Reject plan"]
+    B -->|"no"| D["Fetch order"]
+    D --> F["Check policy"]
+    E["Fetch profile"] --> F
+    F --> G["Decide refund"]
+    G --> H["Notify customer"]
+```
+
 ## 2. 工程案例与运行机制
 
 先查订单，才能检查政策；独立任务可并行。未知依赖和环必须在执行前拒绝。

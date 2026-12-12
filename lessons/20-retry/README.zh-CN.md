@@ -8,6 +8,20 @@
 
 超时限制等待而非副作用。只重试可恢复错误及可安全重放的操作。退避 d_i=min(cap,base*2^i)，full jitter 在 [0,d_i] 均匀采样，避免同步重试风暴。单调时钟的 deadline 覆盖全流程。本实验只规划延迟，不取消远程调用。
 
+图：每次尝试都受 deadline 约束——带抖动的退避拉开重试间隔，deadline 到即结束。
+
+```mermaid
+graph TD
+    A["Attempt"] --> B["Success?"]
+    B -->|"yes"| C["Return"]
+    B -->|"no"| D["Transient?"]
+    D -->|"no"| E["Fail fast"]
+    D -->|"yes"| F["Deadline left?"]
+    F -->|"no"| G["Give up"]
+    F -->|"yes"| H["Backoff with jitter"]
+    H --> A
+```
+
 ## 2. 工程案例
 
 仅剩 0.4 秒时不能计划等待 0.5 秒。Retry-After 也可能超过预算。

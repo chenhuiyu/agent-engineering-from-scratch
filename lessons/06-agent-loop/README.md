@@ -1,14 +1,33 @@
 # The agent loop: observe, act, stop
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../05-tool-calling/) · [Course home](../../README.md) · [Next lesson](../07-workflows-planning/)
 
 **Level:** Core · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
 
 **Foundation reading:** [Extended notes](../../docs/foundations/03-llm.md)
 
+![Agent loop](../../docs/diagrams/agent-loop.svg)
+*Figure: the agent loop — every iteration consumes budget and ends at an explicit stop.*
+
 ## 1. Learn the foundations
 
 A workflow follows code-defined paths; an agent uses model outputs to choose actions within a runtime. Model calls, tool calls and observations form a feedback loop. The environment returns ground truth. Termination must be explicit: final response, step budget, deadline, approval or failure. A deterministic state machine is often easier to debug than an unrestricted loop. Avoid conflating text about actions with actual executed actions.
+
+Figure: the agent loop — every iteration consumes budget and ends at an explicit stop.
+
+```mermaid
+graph TD
+    A["Observe"] --> B["Decide"]
+    B --> C["Final answer?"]
+    C -->|"yes"| D["Stop"]
+    C -->|"no"| E["Budget left?"]
+    E -->|"no"| F["Stop, budget spent"]
+    E -->|"yes"| G["Act"]
+    G --> H["New observation"]
+    H --> B
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +81,7 @@ Add a repeated-action detector and distinguish legitimate polling from a stuck l
 ## Advanced engineering analysis
 
 For a horizon H with independent per-step success p, success of all steps is p^H. At p=.95 and H=20 this is about .36. Real errors are correlated; the calculation motivates shorter horizons, verification and recovery rather than a literal reliability prediction.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 06-agent-loop` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook draws the agent-loop step timeline and the token-budget consumption per step.

@@ -8,6 +8,18 @@
 
 压缩应保留任务目标、决策、约束、未完成事项与原始证据引用。摘要有损且可能产生幻觉，不应升级为策略。保留持久事件日志与派生视图。本实验仅压缩显式事件，不使用模型生成摘要。
 
+图：历史超出预算时，用摘要替换原始对话——关键事实保留，原文不保留。
+
+```mermaid
+graph LR
+    A["Long history"] --> B["Budget exceeded?"]
+    B -->|"no"| C["Keep as is"]
+    B -->|"yes"| D["Summarize old turns"]
+    D --> E["Keep key facts"]
+    E --> F["Compacted context"]
+    F --> G["Continue task"]
+```
+
 ## 2. 工程案例
 
 保留固定策略与最新订单状态；相同 key 的旧状态被新事件替代，无 key 的观察保留。

@@ -1,5 +1,7 @@
 # Evaluation and regression testing
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/14-evaluation/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../13-harness/) · [Course home](../../README.md) · [Next lesson](../15-observability/)
 
 **Level:** Advanced · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,18 @@
 ## 1. Learn the foundations
 
 Evaluate the task, not the eloquence of the response. Define success before comparing prompts or models. A golden dataset contains inputs, expected outcomes and constraints; hold out cases used for tuning. Measure task success, tool correctness, safety, latency and cost separately. An LLM judge may be useful but can have bias and requires calibration against humans. Report denominator and failure categories, not only an aggregate score.
+
+Figure: evaluation runs fixed tasks through the system and a judge, then reports scores per category — never a single aggregate alone.
+
+```mermaid
+graph LR
+    A["Golden tasks"] --> B["Run system"]
+    B --> C["Collect outputs"]
+    C --> D["Judge scores"]
+    D --> E["Scores by category"]
+    E --> F["Regression report"]
+    F --> G["Pass or fail gate"]
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +76,7 @@ Add tool sequence and side-effect checks; calculate paired success differences o
 ## Advanced engineering analysis
 
 Accuracy can improve while a critical subgroup regresses. Report denominators, paired changes and confidence intervals; do not tune on the release test set. For stochastic systems, repeat trials with fixed configuration and document variance.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 14-evaluation` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook shows the histogram of eval scores over 30 repeated trials and a paired A/B comparison by label.

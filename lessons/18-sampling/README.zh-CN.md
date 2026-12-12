@@ -8,6 +8,19 @@
 
 Softmax 将 logit 转为离散分布。先减最大值再取指数：p_i=exp((z_i-max(z))/T)/sum_j exp((z_j-max(z))/T)，数学等价但避免上溢。温度必须为正，logit 必须有限。熵 H=-sum p log p 度量分布不确定性，不代表事实正确性。贪心解码与 nucleus sampling 在多样性和可复现性间取舍。
 
+图：温度在数值稳定的 softmax 之后重塑分布——贪心可复现，采样更多样。
+
+```mermaid
+graph TD
+    A["Logits"] --> B["Subtract max"]
+    B --> C["Stable softmax"]
+    C --> D["Temperature"]
+    D --> E["Low T, near greedy"]
+    D --> F["High T, diverse"]
+    E --> G["Sample token"]
+    F --> G
+```
+
 ## 2. 工程案例
 
 对 [1000,1001] 直接 exp 会溢出，稳定版本约为 [.269,.731]。词表大小 V，时间和空间均 O(V)。

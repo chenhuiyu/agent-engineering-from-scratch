@@ -8,6 +8,17 @@
 
 切片大小在检索粒度与上下文完整性间取舍。Overlap 改善边界召回，但增加索引与 token 成本。保留来源、偏移和文档版本；生产需用目标 tokenizer，本实验按空白分词。
 
+图：文档被切成带重叠的块，边界处不丢句子，每块保留来源。
+
+```mermaid
+graph LR
+    A["Document"] --> B["Split into chunks"]
+    B --> C["Overlap edges"]
+    C --> D["Attach source ref"]
+    D --> E["Embed chunk"]
+    E --> F["Store in index"]
+```
+
 ## 2. 工程案例
 
 size=3、overlap=1 时，a b c d e 切成 [a b c] 与 [c d e]，末尾不得无限重复。

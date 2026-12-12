@@ -1,10 +1,25 @@
 # LLM 基础与结构化输出
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 自回归模型按 p(x_t|x_<t) 生成 token。温度 T 改变 softmax 分布而非事实正确率。上下文包括指令、历史、工具定义及输出。Schema 只能保证结构，不能保证语义正确或授权合法。
+
+图：模型只提出结构化输出，解析、校验与授权是应用自己负责的独立步骤。
+
+```mermaid
+graph LR
+    A["Prompt"] --> B["Model"]
+    B --> C["Structured output"]
+    C --> D["Parse"]
+    D --> E["Validate schema"]
+    E --> F["Authorize action"]
+    F -->|"allowed"| G["Execute"]
+    F -->|"denied"| H["Refuse"]
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +53,7 @@ python scripts/check.py 04-llm-foundations --exercise
 - [OpenAI building agents](https://developers.openai.com/tracks/building-agents)
 - [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step)
 - [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 04-llm-foundations` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出同一组 logits 在温度 0.7、1.0、1.5 下的 softmax 概率，以及每 1,000 次分诊调用在不同模型档位的成本。

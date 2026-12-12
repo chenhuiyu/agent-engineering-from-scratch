@@ -6,6 +6,18 @@
 
 模型、检索文档、工具结果都是不可信输入。授权由 runtime 依据真实用户身份和策略决定。高风险写入必须审批具体 action 和参数，不能把用户的一次同意扩展到所有未来动作。
 
+图：任何动作都不能只凭模型文本执行——提案先过策略检查，再经绑定的审批才能执行。
+
+```mermaid
+graph LR
+    A["Proposed action"] --> B["Policy check"]
+    B -->|"deny"| C["Block"]
+    B -->|"allow"| D["Approval request"]
+    D -->|"deny"| C
+    D -->|"approve"| E["Execute exact action"]
+    E --> F["Audit log"]
+```
+
 ## 2. 工程案例与运行机制
 
 用户 A 可读自己的订单，但不可读 B 的；修改地址要求批准具体订单及地址，参数变化则失效。

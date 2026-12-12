@@ -1,5 +1,7 @@
 # Tracing, metrics and debugging
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../14-evaluation/) · [Course home](../../README.md) · [Next lesson](../16-security/)
 
 **Level:** Advanced · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,19 @@
 ## 1. Learn the foundations
 
 Logs are events, metrics aggregate numeric measurements and traces connect spans within a request. Record trace ID, parent span ID, tool name, duration, status and token usage where available. Wall-clock timestamps identify when; monotonic clocks measure elapsed time. Sensitive prompts and tool arguments should not be logged by default. A slow agent may have many sequential tool calls, a slow provider, retries or oversized context.
+
+Figure: spans join into a trace, and latency is read from the distribution — p50 for typical, p95 for the tail.
+
+```mermaid
+graph TD
+    A["Request"] --> B["Span model call"]
+    A --> C["Span tool call"]
+    B --> D["Trace"]
+    C --> D
+    D --> E["Collect durations"]
+    E --> F["p50 typical"]
+    E --> G["p95 tail"]
+```
 
 ## 2. Walk through a concrete example
 
@@ -61,3 +76,7 @@ Add a structured trace to the agent loop, distinguish end-to-end latency from su
 ## Advanced engineering analysis
 
 Percentiles are not additive: p95(A+B) generally differs from p95(A)+p95(B). Measure end-to-end latency and critical paths. Small sample quantiles are unstable; record sample count and distinguish request versus span latency.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 15-observability` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook shows the latency distribution with p50/p95 marked and a trace span waterfall for one request.

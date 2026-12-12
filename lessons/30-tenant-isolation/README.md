@@ -8,6 +8,18 @@
 
 Tenant isolation is a data-plane invariant. Enforce authorization before retrieval ranking, not only after generation. Post-filtering top-k can underfill results and create leakage through caches or scores. Cache keys need identity and policy version. Deny by default; public data must be explicitly marked.
 
+Figure: every request carries its tenant scope, and tools and data are filtered by that scope before anything runs.
+
+```mermaid
+graph LR
+    A["Request"] --> B["Resolve tenant"]
+    B --> C["Scope tools"]
+    B --> D["Scope data query"]
+    C --> E["Execute"]
+    D --> E
+    E --> F["Tenant scoped result"]
+```
+
 ## 2. Worked engineering example
 
 A private document belonging to tenant B matches tenant A query more closely. It must not appear among candidates.

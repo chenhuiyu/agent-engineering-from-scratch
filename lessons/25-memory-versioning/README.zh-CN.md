@@ -8,6 +8,19 @@
 
 记忆写入是事件处理，不是盲目追加模型推断。乐观并发控制在更新前验证 expected version，冲突时重新读取合并或拒绝。来源、同意、保留期限和删除属于元数据。本实验仅展示 CAS，不提供事务级并发保证。
 
+图：每次写入产生一个新版本——并发编辑显式冲突，不会悄悄覆盖。
+
+```mermaid
+graph TD
+    A["Write fact"] --> B["New version"]
+    B --> C["Store with version"]
+    D["Concurrent write"] --> E["Version conflict?"]
+    E -->|"yes"| F["Resolve explicitly"]
+    E -->|"no"| B
+    F --> B
+    C --> G["Read latest version"]
+```
+
 ## 2. 工程案例
 
 两个 worker 同时读版本 2；一个更新为 3，另一个不得用旧版本静默覆盖。

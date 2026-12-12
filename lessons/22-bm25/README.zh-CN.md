@@ -8,6 +8,18 @@
 
 BM25 使用逆文档频率 IDF=log(1+(N-df+0.5)/(df+0.5)) 与词频饱和 tf*(k1+1)/(tf+k1*(1-b+b*dl/avgdl))。相比 dense embedding，精确 ID 和罕见词是强信号。生产倒排索引避免扫描全部文档，本实验全扫描。
 
+图：BM25 按词项匹配给每篇文档打分——稀有词权重更高，长文档做归一化，然后排序。
+
+```mermaid
+graph LR
+    A["Query terms"] --> B["Term frequency"]
+    A --> C["Document frequency"]
+    B --> D["BM25 score"]
+    C --> D
+    D --> E["Length normalization"]
+    E --> F["Rank documents"]
+```
+
 ## 2. 工程案例
 
 SKU123 查询优先短的精确匹配文档，重复出现的词频收益逐渐饱和。

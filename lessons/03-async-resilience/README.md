@@ -1,5 +1,7 @@
 # Async I/O and bounded concurrency
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../02-http-pagination/) · [Course home](../../README.md) · [Next lesson](../04-llm-foundations/)
 
 **Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,19 @@
 ## 1. Learn the foundations
 
 Concurrency overlaps waiting, while parallelism executes work simultaneously. Python asyncio schedules coroutines cooperatively; blocking calls can stall the event loop. A semaphore bounds simultaneous operations; wait_for sets a deadline on an awaitable. A timeout is not proof that a remote write failed. Use idempotency keys and reconcile ambiguous outcomes before retrying writes. Backpressure limits queued work rather than letting demand grow without bound.
+
+Figure: concurrent requests pass through a semaphore with a timeout — a slow request is cancelled, never left hanging.
+
+```mermaid
+graph LR
+    A["Requests"] --> B["Semaphore"]
+    B --> C["Run up to N"]
+    C --> D["Timeout?"]
+    D -->|"no"| E["Collect result"]
+    D -->|"yes"| F["Cancel task"]
+    F --> G["Reconcile before retry"]
+    E --> H["Ordered results"]
+```
 
 ## 2. Walk through a concrete example
 
@@ -61,3 +76,7 @@ Implement bounded retries with exponential backoff and jitter for an injected tr
 ## Advanced engineering analysis
 
 If n independent calls each take t, ideal bounded-concurrency makespan is ceil(n/c)*t, not a guarantee under tail latency or quotas. Task allocation here is O(n); for a streaming workload, use a queue with capacity B and c workers.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 03-async-resilience` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook compares sequential vs concurrent latency and plots in-flight requests over time.

@@ -6,6 +6,20 @@
 
 上下文是有限资源，不是无限记忆。将系统策略、当前任务与关键状态设为必选；检索文档、历史摘要等按优先级加入。预留输出预算并计算工具 schema 的开销。
 
+图：上下文预算是固定的——必选内容先入选，可选内容竞争剩余空间，并预留输出空间。
+
+```mermaid
+graph TD
+    A["Total budget"] --> B["Mandatory items first"]
+    B --> C["Optional items by value"]
+    C --> D["Fits in budget?"]
+    D -->|"yes"| E["Include"]
+    D -->|"no"| F["Drop or summarize"]
+    E --> G["Reserve output space"]
+    F --> G
+    G --> H["Assemble prompt"]
+```
+
 ## 2. 工程案例与运行机制
 
 预算 10，必选成本 4，剩余 6；优先放入有价值的文档，不能裁掉权限策略。

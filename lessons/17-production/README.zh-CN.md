@@ -2,9 +2,26 @@
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
+![生产架构](../../docs/diagrams/production-topology.svg)
+*图：生产架构——每个不可逆副作用只有一个负责人；遥测和评估在模型之外。*
+
 ## 1. 原理与基础知识
 
 生产服务需要超时、取消、限流、健康检查、隔离与观测。熔断器连续失败到阈值后打开，冷却后允许探测。liveness 表示进程存活，readiness 表示可接收流量。
+
+图：网关在熔断器后接工作节点——反复失败会打开熔断器，流量走降级路径。
+
+```mermaid
+graph LR
+    A["Request"] --> B["Gateway"]
+    B --> C["Worker"]
+    C --> D["Dependency"]
+    D -->|"repeated failures"| E["Circuit breaker opens"]
+    E --> F["Fallback response"]
+    D -->|"healthy"| G["Response"]
+    E --> H["Probe after cooldown"]
+    H --> D
+```
 
 ## 2. 工程案例与运行机制
 

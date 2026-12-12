@@ -8,6 +8,20 @@
 
 A fluent final answer may hide unsafe actions. Evaluate end state, tool arguments, authorization, and forbidden transitions independently. Deterministic checks are preferable for exact invariants; rubric-based judges require calibration against humans and can be manipulated by untrusted outputs.
 
+Figure: evaluation reads the trace, not just the final answer — each span carries its own assertions.
+
+```mermaid
+graph TD
+    A["Run task"] --> B["Capture trace"]
+    B --> C["Span model call"]
+    B --> D["Span tool call"]
+    C --> E["Assert per span"]
+    D --> E
+    E --> F["Span passed?"]
+    F -->|"no"| G["Fail with location"]
+    F -->|"yes"| H["Trace passes"]
+```
+
 ## 2. Worked engineering example
 
 An agent claims a refund succeeded but never invoked the tool; another calls a write without approval. Both fail even if text matches.

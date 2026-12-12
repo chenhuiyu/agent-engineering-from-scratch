@@ -6,6 +6,23 @@
 
 MCP 将模型应用与外部能力连接；JSON-RPC 是消息层，包含请求 ID、method、params、result/error。协议还包含初始化、能力协商、传输与授权，不能把 JSON-RPC 消息构造器当作完整 MCP 客户端。
 
+图：宿主通过 JSON-RPC 与服务器通信——请求带 ID，响应按 ID 匹配，发现的工具不等于可信。
+
+```mermaid
+sequenceDiagram
+    participant H as Host
+    participant S as MCP Server
+    participant T as Tool
+    H->>S: initialize
+    S-->>H: capabilities
+    H->>S: tools/list
+    S-->>H: tool list
+    H->>S: tools/call id 42
+    S->>T: execute
+    T-->>S: result
+    S-->>H: result id 42
+```
+
 ## 2. 工程案例与运行机制
 
 构造工具列表请求；检查响应协议版本、ID 及 result。错误响应或不匹配 ID 拒绝。

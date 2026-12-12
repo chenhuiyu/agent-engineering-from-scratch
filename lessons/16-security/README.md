@@ -10,6 +10,18 @@
 
 Prompt injection exploits the fact that untrusted data can resemble instructions. Retrieved pages, tool output and memory are data, not authorization. Enforce permissions outside the model with least privilege, tenant scoping, egress restrictions and approval for sensitive writes. An approval must bind to the exact operation, arguments and actor, not a generic yes. A production approval needs expiry, replay protection and trusted authentication. Content filters alone do not guarantee safety.
 
+Figure: no action runs on model text alone — the proposal passes a policy check and a bound approval before it executes.
+
+```mermaid
+graph LR
+    A["Proposed action"] --> B["Policy check"]
+    B -->|"deny"| C["Block"]
+    B -->|"allow"| D["Approval request"]
+    D -->|"deny"| C
+    D -->|"approve"| E["Execute exact action"]
+    E --> F["Audit log"]
+```
+
 ## 2. Walk through a concrete example
 
 A toy policy lets an authenticated user read their own order, but changing a shipping address requires a trusted approval that matches the user, action and exact arguments. Model-supplied approval claims must never be used as evidence. In this exercise, the runtime injects a trusted approval object; real systems must verify it server-side.

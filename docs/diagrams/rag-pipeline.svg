@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6C5CE7"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5A5670"/></marker></defs>
+<rect width="960" height="460" fill="#FFFFFF"/>
+<text x="30" y="34" font-size="26" font-weight="bold" fill="#131129">RAG pipeline: ingest once, retrieve every query</text>
+<text x="30" y="58" font-size="15" fill="#5A5670">Source IDs and tenant filters travel with every chunk — the model never sees unfiltered data.</text>
+<text x="30" y="96" font-size="13" font-weight="bold" letter-spacing="2" fill="#6C5CE7">INGEST (OFFLINE)</text>
+<rect x="30" y="110" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="95.0" y="132.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Documents</text>
+<text x="95.0" y="154.0" font-size="13.5" fill="#5A5670" text-anchor="middle">with source_id</text>
+<line x1="160" y1="142" x2="188" y2="142" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="188" y="110" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="253.0" y="132.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Chunk</text>
+<text x="253.0" y="154.0" font-size="13.5" fill="#5A5670" text-anchor="middle">overlap windows</text>
+<line x1="318" y1="142" x2="346" y2="142" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="346" y="110" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="411.0" y="132.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Embed</text>
+<text x="411.0" y="154.0" font-size="13.5" fill="#5A5670" text-anchor="middle">dense vectors</text>
+<line x1="476" y1="142" x2="504" y2="142" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="504" y="110" width="150" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="579.0" y="132.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Index</text>
+<text x="579.0" y="154.0" font-size="13.5" fill="#5A5670" text-anchor="middle">vector + BM25</text>
+<rect x="684" y="110" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#FFB454" stroke-width="2"/>
+<text x="759.0" y="132.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Filter</text>
+<text x="759.0" y="154.0" font-size="13.5" fill="#5A5670" text-anchor="middle">tenant · ACL · expiry</text>
+<text x="30" y="238" font-size="13" font-weight="bold" letter-spacing="2" fill="#6C5CE7">QUERY (ONLINE)</text>
+<rect x="30" y="252" width="120" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="90.0" y="291.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Question</text>
+<line x1="150" y1="284" x2="176" y2="284" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="176" y="252" width="120" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="236.0" y="274.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Embed</text>
+<text x="236.0" y="296.0" font-size="13.5" fill="#5A5670" text-anchor="middle">query vector</text>
+<line x1="296" y1="284" x2="322" y2="284" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="322" y="252" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="387.0" y="274.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Retrieve</text>
+<text x="387.0" y="296.0" font-size="13.5" fill="#5A5670" text-anchor="middle">top-k candidates</text>
+<line x1="452" y1="284" x2="478" y2="284" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="478" y="252" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="543.0" y="274.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Rerank</text>
+<text x="543.0" y="296.0" font-size="13.5" fill="#5A5670" text-anchor="middle">RRF / cross-encoder</text>
+<line x1="608" y1="284" x2="634" y2="284" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="634" y="252" width="130" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="699.0" y="274.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Pack prompt</text>
+<text x="699.0" y="296.0" font-size="13.5" fill="#5A5670" text-anchor="middle">budgeted context</text>
+<line x1="764" y1="284" x2="790" y2="284" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="790" y="252" width="140" height="64" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="860.0" y="274.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Answer</text>
+<text x="860.0" y="296.0" font-size="13.5" fill="#5A5670" text-anchor="middle">cited or abstain</text>
+<path d="M 579 174 L 579 214 L 387 214 L 387 252" fill="none" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="420" y="206" font-size="13.5" fill="#6C5CE7" text-anchor="middle">index feeds retrieval</text>
+<path d="M 759 174 L 759 214 L 543 214 L 543 252" fill="none" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="730" y="206" font-size="13.5" fill="#FFB454" text-anchor="middle">filters apply before the model</text>
+<rect x="30" y="360" width="560" height="64" rx="10" fill="#FFFFFF" stroke="#9A97AE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="44" y="397.0" font-size="14.5" fill="#5A5670">Measure retrieval (recall@k, MRR) and answers (grounded, cited) separately</text>
+<rect x="620" y="360" width="310" height="64" rx="10" fill="#FFFFFF" stroke="#9A97AE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="634" y="397.0" font-size="14.5" fill="#5A5670">No source → abstain, never invent</text>
+</svg>

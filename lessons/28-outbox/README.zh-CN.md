@@ -8,6 +8,19 @@
 
 数据库与消息系统双写可能不一致。在一个本地事务中保存业务变更与 outbox 事件，relay 重试未发送消息。除非证明更强保证，否则至少一次投递。消费者按稳定 ID 去重，远程服务需支持自身幂等。
 
+图：副作用走 outbox——意图与投递在同一事务里，收到 ack 才算完成。
+
+```mermaid
+graph LR
+    A["Intent"] --> B["Write outbox row"]
+    B --> C["Commit transaction"]
+    C --> D["Deliver message"]
+    D --> E["Ack received?"]
+    E -->|"yes"| F["Mark delivered"]
+    E -->|"no"| G["Retry delivery"]
+    G --> D
+```
+
 ## 2. 工程案例
 
 relay 发送后未标记即崩溃，重试不得重复增加积分。

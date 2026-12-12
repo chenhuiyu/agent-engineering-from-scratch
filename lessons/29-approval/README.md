@@ -8,6 +8,19 @@
 
 An approval is not a boolean. Bind it to actor, action, canonical arguments, expiry, and unique nonce. Enforce it outside the model. Canonical serialization avoids ordering ambiguity. This lab assumes a trusted server-side record; an in-memory consumed set is not a concurrent or durable authorization store.
 
+Figure: a sensitive action waits for a bound approval — approve runs exactly that action, deny stops it, expiry voids it.
+
+```mermaid
+graph TD
+    A["Sensitive action"] --> B["Approval request"]
+    B --> C["Human decides"]
+    C -->|"approve"| D["Execute exact action"]
+    C -->|"deny"| E["Blocked"]
+    B --> F["Expired?"]
+    F -->|"yes"| G["Void request"]
+    D --> H["Audit record"]
+```
+
 ## 2. Worked engineering example
 
 An approval for changing order A to address X must not authorize order B, address Y, an expired request or a second use.

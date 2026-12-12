@@ -10,6 +10,19 @@
 
 Common workflow patterns are chaining, routing, parallel fan-out, evaluator-reviser and orchestrator-worker. A planner can propose a directed acyclic graph (DAG) of tasks. Execution order must respect dependencies; cycles are invalid. Planning is not proof of feasibility. Validate dependencies and tool access before running a plan. Prefer simple workflows when task structure is predictable.
 
+Figure: a plan is a DAG — tasks run only after their dependencies finish, and cycles are rejected before execution.
+
+```mermaid
+graph TD
+    A["Validate plan"] --> B["Cycle?"]
+    B -->|"yes"| C["Reject plan"]
+    B -->|"no"| D["Fetch order"]
+    D --> F["Check policy"]
+    E["Fetch profile"] --> F
+    F --> G["Decide refund"]
+    G --> H["Notify customer"]
+```
+
 ## 2. Walk through a concrete example
 
 For a support request, fetch_order precedes policy_check, which precedes answer. Independent tasks can run concurrently, but this lab starts with deterministic topological order. Kahn-style scheduling repeatedly picks a node whose dependencies are complete. A stalled graph has a cycle once unknown dependencies have been excluded.

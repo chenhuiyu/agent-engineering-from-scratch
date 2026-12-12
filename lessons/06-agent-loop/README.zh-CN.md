@@ -1,10 +1,29 @@
 # Agent Loop 与终止条件
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/06-agent-loop/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
+
+![Agent 循环](../../docs/diagrams/agent-loop.svg)
+*图：Agent 循环——每次迭代消耗预算，以明确的停止条件结束。*
 
 ## 1. 原理与基础知识
 
 Workflow 的路径主要由代码指定；Agent 根据观察动态选择动作。Agent Loop 是一个状态机：模型提出动作、runtime 校验、工具执行、观察加入历史、再次决策。每一步消耗预算，终止条件必须明确。
+
+图：Agent 循环——每次迭代消耗预算，以明确的停止条件结束。
+
+```mermaid
+graph TD
+    A["Observe"] --> B["Decide"]
+    B --> C["Final answer?"]
+    C -->|"yes"| D["Stop"]
+    C -->|"no"| E["Budget left?"]
+    E -->|"no"| F["Stop, budget spent"]
+    E -->|"yes"| G["Act"]
+    G --> H["New observation"]
+    H --> B
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +57,7 @@ python scripts/check.py 06-agent-loop --exercise
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [ReAct paper](https://arxiv.org/abs/2210.03629)
 - [A practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 06-agent-loop` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出智能体循环的步骤时间线，以及每步的 token 预算消耗。

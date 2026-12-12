@@ -2,9 +2,26 @@
 
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
+![记忆系统](../../docs/diagrams/memory-system.svg)
+*图：三层记忆——工作上下文是临时的，会话状态可重放，长期记忆带版本、有作用域。*
+
 ## 1. 原理与基础知识
 
 工作记忆用于当前任务，情景记忆记录事件，语义记忆保存事实。持久化记忆需要用户隔离、来源、更新与删除机制。SQL 参数绑定防止将数据解释为 SQL。
+
+图：写入与读取走不同路径——会话历史快速本地，持久事实带作用域、来源且可删除。
+
+```mermaid
+graph TD
+    A["New fact"] --> B["Write path"]
+    B --> C["Session store"]
+    B --> D["Long term store"]
+    E["Recall"] --> F["Read path"]
+    F --> C
+    F --> D
+    D --> G["Scope by tenant"]
+    G --> H["Return with source"]
+```
 
 ## 2. 工程案例与运行机制
 

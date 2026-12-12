@@ -8,6 +8,19 @@
 
 审批不是布尔值。将 actor、action、规范化参数、有效期与唯一 nonce 绑定，在模型之外执行。规范化序列化避免字段顺序歧义。本实验假设受信任服务端记录，内存 consumed set 不具备并发或持久授权保证。
 
+图：敏感动作等待绑定的审批——批准只执行那个确切动作，拒绝即停止，过期即作废。
+
+```mermaid
+graph TD
+    A["Sensitive action"] --> B["Approval request"]
+    B --> C["Human decides"]
+    C -->|"approve"| D["Execute exact action"]
+    C -->|"deny"| E["Blocked"]
+    B --> F["Expired?"]
+    F -->|"yes"| G["Void request"]
+    D --> H["Audit record"]
+```
+
 ## 2. 工程案例
 
 批准订单 A 改为地址 X 不得授权订单 B、地址 Y、过期请求或二次使用。

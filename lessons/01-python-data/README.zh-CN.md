@@ -6,6 +6,18 @@
 
 JSON 只有对象、数组、数字、字符串、布尔值和 null。Python 类型注解不会在运行时阻挡非法输入。用户输入不能选择 system 等特权角色。解析与校验应分离，返回新对象，避免修改调用者的状态。
 
+图：JSON 消息经解析与校验后成为可信字典——不可信输入永远不能设置特权角色。
+
+```mermaid
+graph LR
+    A["JSON text"] --> B["Parse JSON"]
+    B --> C["Validate schema"]
+    C --> D["Check role"]
+    D -->|"role valid"| E["Clean dict"]
+    D -->|"privileged role"| F["Reject"]
+    C -->|"invalid"| F
+```
+
 ## 2. 工程案例与运行机制
 
 接收 {"role":"user","content":"  hello  "}，输出清理后的消息。空字符串、数组、额外字段、非法角色均拒绝。

@@ -12,6 +12,18 @@
 
 An agent exchanges structured messages, not arbitrary strings. Learn dictionaries (named fields), lists (ordered events), functions (reusable transformations), type hints (documentation, not runtime enforcement), exceptions (explicit failure), and immutability at boundaries. JSON is a portable serialization format; Python objects can contain things JSON cannot, such as sets or callables. A message has a role and content. Never trust a caller to set privileged roles.
 
+Figure: a JSON message is parsed, validated, then becomes a trusted dict — untrusted input never sets a privileged role.
+
+```mermaid
+graph LR
+    A["JSON text"] --> B["Parse JSON"]
+    B --> C["Validate schema"]
+    C --> D["Check role"]
+    D -->|"role valid"| E["Clean dict"]
+    D -->|"privileged role"| F["Reject"]
+    C -->|"invalid"| F
+```
+
 ## 2. Walk through a concrete example
 
 A support request comes in as a JSON string. Parse it, check its shape, then normalize whitespace. Keep system instructions outside this user-input parser. The result is a new dictionary, rather than a mutation of the input. A malformed request must fail explicitly instead of silently becoming an empty message.

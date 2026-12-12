@@ -6,6 +6,19 @@
 
 工具由名称、描述、输入 Schema、输出契约组成。模型仅提出调用，受信任的 runtime 校验和执行。使用注册表白名单，而不是 eval 或动态执行任意代码。读取与写入应有不同权限。
 
+图：模型只提出调用，注册表与分发器决定实际执行什么，观察结果再反馈给模型。
+
+```mermaid
+graph LR
+    A["Model"] --> B["Propose tool call"]
+    B --> C["Registry lookup"]
+    C -->|"unknown tool"| D["Return error"]
+    C -->|"known tool"| E["Validate arguments"]
+    E --> F["Dispatcher executes"]
+    F --> G["Observation"]
+    G --> A
+```
+
 ## 2. 工程案例与运行机制
 
 库存查询只接受 sku；未知工具、非法参数、找不到商品分别返回稳定错误码，避免暴露底层异常。

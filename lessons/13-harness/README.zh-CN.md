@@ -1,10 +1,24 @@
 # Harness、事务与幂等
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 Harness 管理模型之外的状态、工具、检查点和执行环境。幂等键确保重复请求不会重复改变状态；键相同而参数不同是冲突。单数据库事务可以原子提交操作记录与业务状态。
+
+图：每一步都幂等——相同 key 重放得到相同结果，检查点在确认进度前持久化。
+
+```mermaid
+graph LR
+    A["Step with op id"] --> B["Checkpoint state"]
+    B --> C["Execute once"]
+    C --> D["Persist result"]
+    D --> E["Acknowledge"]
+    F["Retry same op id"] --> G["Return stored result"]
+    G --> E
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +52,7 @@ python scripts/check.py 13-harness --exercise
 - [SQLite transactions](https://docs.python.org/3/library/sqlite3.html)
 - [AWS idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 - [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 13-harness` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本画出每步的重试次数，以及一次模拟崩溃前后的检查点/恢复时间线。

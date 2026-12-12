@@ -10,6 +10,20 @@
 
 A multi-agent system separates tasks across specialized roles. A router assigns work, a handoff transfers responsibility, and an orchestrator coordinates workers. More agents mean more model calls, larger attack surfaces and harder debugging. Keep shared state explicit, bound handoff count and establish a single owner for side effects. Independent parallel work can be useful; multiple personas alone are not a benefit.
 
+Figure: a router sends each task to one specialist, handoffs carry explicit state, and one agent owns each side effect.
+
+```mermaid
+graph TD
+    A["User request"] --> B["Router"]
+    B --> C["Billing agent"]
+    B --> D["Shipping agent"]
+    B --> E["Support agent"]
+    C --> F["Handoff with state"]
+    D --> F
+    E --> F
+    F --> G["Single owner acts"]
+```
+
 ## 2. Walk through a concrete example
 
 Route a support intent to a named specialist. The specialist can finish or hand off to another specialist. A visited set detects simple cycles; a hop budget bounds work. The lab models handoffs as names rather than nested model calls.

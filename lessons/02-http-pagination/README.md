@@ -1,5 +1,7 @@
 # HTTP, APIs and cursor pagination
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../01-python-data/) · [Course home](../../README.md) · [Next lesson](../03-async-resilience/)
 
 **Level:** Foundation · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,19 @@
 ## 1. Learn the foundations
 
 HTTP separates a method, URL, headers, body and response status. GET generally retrieves data; a write may have side effects. 401 means authentication is required, 403 means forbidden, 429 means rate-limited, and 5xx means a server-side failure. APIs often paginate: offset pagination asks for a position; cursor pagination follows an opaque continuation token issued by the server. Treat a cursor as opaque. An empty page need not mean the end if a next cursor exists. Retries need a bounded budget and writes need explicit idempotency.
+
+Figure: follow the cursor page by page — an empty page is not the end, and a repeated cursor stops the walk.
+
+```mermaid
+graph TD
+    A["Fetch page"] --> B["Cursor present?"]
+    B -->|"no"| C["Done"]
+    B -->|"yes"| D["Cursor seen before?"]
+    D -->|"yes"| E["Stop, repeated cursor"]
+    D -->|"no"| F["Dedupe records"]
+    F --> G["Fetch next page"]
+    G --> B
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +77,7 @@ Build a mock transport that returns 429 twice, then succeeds; inject a sleep fun
 ## Advanced engineering analysis
 
 Cursor traversal is sequential because the next cursor depends on the last response. O(p+n) time and O(p+n) memory for p pages and n results. Offset pagination is easier to jump to arbitrary pages; stable cursor ordering requires server-side semantics, not merely encoding an offset.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 02-http-pagination` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook charts pages fetched vs records collected over time and the exponential-backoff retry schedule.

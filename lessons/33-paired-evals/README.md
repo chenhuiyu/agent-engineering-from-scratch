@@ -8,6 +8,18 @@
 
 Compare candidates on identical task IDs to remove between-task variation. For paired binary outcomes, estimate Δ=mean(candidate-baseline). Bootstrap task pairs with replacement; percentile intervals approximate uncertainty under independent representative tasks. Correlated tasks require cluster resampling. Small samples and repeated tuning invalidate naive certainty.
 
+Figure: both variants run on the same tasks, so the comparison is paired — differences are counted per task, not averaged away.
+
+```mermaid
+graph LR
+    A["Same task set"] --> B["Run variant A"]
+    A --> C["Run variant B"]
+    B --> D["Pair results"]
+    C --> D
+    D --> E["Count wins and losses"]
+    E --> F["Paired comparison"]
+```
+
 ## 2. Worked engineering example
 
 Baseline [0,1,0], candidate [1,1,0] gives Δ=1/3; this does not establish a statistically reliable lift.

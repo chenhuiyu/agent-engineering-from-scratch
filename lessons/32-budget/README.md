@@ -8,6 +8,20 @@
 
 Agent cost accumulates across model calls, retries and tools. Reserve a worst-case cost before executing a call; settle with actual usage afterwards. Money should use integer minor units or Decimal rather than floating point. A budget is not a provider billing guarantee; unobserved costs require reconciliation.
 
+Figure: spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
+
+```mermaid
+graph TD
+    A["Start task"] --> B["Track spend"]
+    B --> C["Near cap?"]
+    C -->|"yes"| D["Degrade quality"]
+    C -->|"no"| E["Continue"]
+    B --> F["Cap reached?"]
+    F -->|"yes"| G["Stop task"]
+    F -->|"no"| E
+    E --> B
+```
+
 ## 2. Worked engineering example
 
 Budget 100 units: reserve 60, reject another 60, settle first at 30 and free 30 units.

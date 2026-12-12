@@ -8,6 +8,20 @@
 
 A release must satisfy both product and safety constraints. A canary compares a small exposed cohort against a stable baseline with monitoring and rollback. Shadow execution should avoid side effects. Predefined sample sizes, quality margins and latency budgets reduce cherry-picking. This lab uses deterministic gates, not significance tests.
 
+Figure: a release passes the eval suite through gates — green promotes, red rolls back, and nothing ships unmeasured.
+
+```mermaid
+graph LR
+    A["New version"] --> B["Eval suite"]
+    B --> C["Gate checks"]
+    C -->|"pass"| D["Promote"]
+    C -->|"fail"| E["Rollback"]
+    D --> F["Monitor live"]
+    F --> G["Regression?"]
+    G -->|"yes"| E
+    G -->|"no"| H["Stay live"]
+```
+
 ## 2. Worked engineering example
 
 A candidate is faster but introduces one forbidden write: hard veto. A tiny perfect sample is insufficient for promotion.

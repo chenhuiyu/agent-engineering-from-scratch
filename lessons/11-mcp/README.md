@@ -10,6 +10,23 @@
 
 Model Context Protocol (MCP) standardizes how a host interacts with servers exposing tools, resources and prompts. JSON-RPC messages have methods, parameters and request IDs; responses match IDs. MCP also specifies lifecycle, capability negotiation and transports. A discovered tool is not automatically trusted or authorized. This lab is a JSON-RPC envelope exercise, not an MCP-compliant client or server.
 
+Figure: the host speaks JSON-RPC to the server — requests carry an ID, responses match it, and a discovered tool is not yet trusted.
+
+```mermaid
+sequenceDiagram
+    participant H as Host
+    participant S as MCP Server
+    participant T as Tool
+    H->>S: initialize
+    S-->>H: capabilities
+    H->>S: tools/list
+    S-->>H: tool list
+    H->>S: tools/call id 42
+    S->>T: execute
+    T-->>S: result
+    S-->>H: result id 42
+```
+
 ## 2. Walk through a concrete example
 
 Construct a tools/list request and parse a response whose ID matches the request. Reject mismatches and errors; the next step in a real client is initialization and capability negotiation according to the official specification. Treat descriptions and outputs from servers as untrusted data.

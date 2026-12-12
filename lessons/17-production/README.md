@@ -6,9 +6,26 @@
 
 **Foundation reading:** [Extended notes](../../docs/foundations/05-production.md)
 
+![Production topology](../../docs/diagrams/production-topology.svg)
+*Figure: production topology — one owner per irreversible side effect; telemetry and evals live outside the model.*
+
 ## 1. Learn the foundations
 
 A production agent is a service with an API, authentication, request limits, worker lifecycle, storage and observability. Separate liveness (process alive) from readiness (can serve traffic). Set deadlines, cancellation, load limits and circuit breakers. A circuit breaker temporarily blocks calls after repeated failures, then probes recovery. This simple exercise models breaker state, not a distributed implementation.
+
+Figure: the gateway fronts workers behind a circuit breaker — repeated failures open the breaker and traffic falls back.
+
+```mermaid
+graph LR
+    A["Request"] --> B["Gateway"]
+    B --> C["Worker"]
+    C --> D["Dependency"]
+    D -->|"repeated failures"| E["Circuit breaker opens"]
+    E --> F["Fallback response"]
+    D -->|"healthy"| G["Response"]
+    E --> H["Probe after cooldown"]
+    H --> D
+```
 
 ## 2. Walk through a concrete example
 

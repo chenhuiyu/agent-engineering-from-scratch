@@ -10,6 +10,20 @@
 
 Context engineering decides what information enters each model call. Separate stable instructions, recent turns, retrieved facts and tool results. More context is not automatically better: redundant content increases latency and cost and can obscure relevant facts. A budget must account for output reservation and tool schemas. Summaries are lossy; keep original references for important facts. Never silently truncate privileged instructions.
 
+Figure: the context budget is fixed — mandatory items go in first, optional items compete for what is left, and output space is reserved.
+
+```mermaid
+graph TD
+    A["Total budget"] --> B["Mandatory items first"]
+    B --> C["Optional items by value"]
+    C --> D["Fits in budget?"]
+    D -->|"yes"| E["Include"]
+    D -->|"no"| F["Drop or summarize"]
+    E --> G["Reserve output space"]
+    F --> G
+    G --> H["Assemble prompt"]
+```
+
 ## 2. Walk through a concrete example
 
 Pack a prompt from mandatory instructions and optional prioritized documents. Costs are supplied by an injected tokenizer so the algorithm does not pretend that characters are tokens. A greedy priority policy is simple but not globally optimal; it can leave unused capacity. Count serialization overhead conservatively in production.

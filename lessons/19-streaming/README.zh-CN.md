@@ -8,6 +8,20 @@
 
 网络分块不等于逻辑事件；UTF-8 字符与 JSON 可跨分块。流式输出改善首 token 延迟，不一定降低总时延。缓存未完成记录、限制缓冲区、要求结束信号，禁止执行不完整工具参数。SSE 有自己的格式，本实验使用更简单的 NDJSON。
 
+图：传输分块不是事件——缓存不完整的行，只解码完整的行，并等待明确的结束信号。
+
+```mermaid
+graph LR
+    A["Token chunks"] --> B["Buffer bytes"]
+    B --> C["Complete line?"]
+    C -->|"no"| B
+    C -->|"yes"| D["Decode event"]
+    D --> E["Partial render"]
+    E --> F["Done signal?"]
+    F -->|"no"| B
+    F -->|"yes"| G["Final output"]
+```
+
 ## 2. 工程案例
 
 汉字被拆在两个 bytes 分块，完成事件和最后一个 delta 在同一包，必须等完整行才解码。

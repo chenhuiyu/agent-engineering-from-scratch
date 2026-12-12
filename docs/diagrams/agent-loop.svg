@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6C5CE7"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5A5670"/></marker></defs>
+<rect width="960" height="540" fill="#FFFFFF"/>
+<text x="30" y="34" font-size="26" font-weight="bold" fill="#131129">The agent loop</text>
+<text x="30" y="58" font-size="15" fill="#5A5670">Each iteration consumes budget. Termination is explicit — never implicit.</text>
+<rect x="30" y="80" width="160" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="110.0" y="106.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">User request</text>
+<text x="110.0" y="128.0" font-size="13.5" fill="#5A5670" text-anchor="middle">task + identity</text>
+<line x1="190" y1="116" x2="222" y2="116" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="222" y="80" width="160" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="302.0" y="106.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Build context</text>
+<text x="302.0" y="128.0" font-size="13.5" fill="#5A5670" text-anchor="middle">system + history + tools</text>
+<line x1="382" y1="116" x2="414" y2="116" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="414" y="80" width="160" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="494.0" y="106.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Model call</text>
+<text x="494.0" y="128.0" font-size="13.5" fill="#5A5670" text-anchor="middle">logits → action</text>
+<line x1="574" y1="116" x2="606" y2="116" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="606" y="68" width="220" height="96" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="716.0" y="106.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Decide</text>
+<text x="716.0" y="128.0" font-size="13.5" fill="#5A5670" text-anchor="middle">final answer or tool call?</text>
+<line x1="716" y1="164" x2="716" y2="196" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="754" y="186" font-size="13.5" fill="#6C5CE7" text-anchor="middle">tool</text>
+<rect x="606" y="196" width="220" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="716.0" y="222.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Tool call</text>
+<text x="716.0" y="244.0" font-size="13.5" fill="#5A5670" text-anchor="middle">registry validates + executes</text>
+<line x1="716" y1="268" x2="716" y2="300" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="606" y="300" width="220" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="716.0" y="326.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Observation</text>
+<text x="716.0" y="348.0" font-size="13.5" fill="#5A5670" text-anchor="middle">result or error, as data</text>
+<path d="M 716 372 L 716 420 L 360 420 L 360 152" fill="none" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="530" y="412" font-size="13.5" fill="#6C5CE7" text-anchor="middle">loop back</text>
+<path d="M 826 116 L 892 116 L 892 470 L 826 470" fill="none" stroke="#6C5CE7" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="898" y="300" font-size="13.5" fill="#6C5CE7" text-anchor="middle">final</text>
+<rect x="606" y="434" width="220" height="72" rx="10" fill="#F1EFFC" stroke="#6C5CE7" stroke-width="2"/>
+<text x="716.0" y="460.0" font-size="19" font-weight="bold" fill="#131129" text-anchor="middle">Return answer</text>
+<text x="716.0" y="482.0" font-size="13.5" fill="#5A5670" text-anchor="middle">with evidence + next steps</text>
+<rect x="30" y="196" width="300" height="72" rx="10" fill="#FFFFFF" stroke="#9A97AE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="44" y="237.0" font-size="14.5" fill="#5A5670">Stop: max steps · deadline · cost cap</text>
+<rect x="30" y="300" width="300" height="72" rx="10" fill="#FFFFFF" stroke="#9A97AE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="44" y="341.0" font-size="14.5" fill="#5A5670">State: every step appends an event</text>
+<rect x="30" y="434" width="300" height="72" rx="10" fill="#FFFFFF" stroke="#9A97AE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="44" y="475.0" font-size="14.5" fill="#5A5670">Tools never trust model text as policy</text>
+</svg>

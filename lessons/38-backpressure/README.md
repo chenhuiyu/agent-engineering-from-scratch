@@ -8,6 +8,19 @@
 
 Little’s Law L=λW relates average in-flight work to throughput and residence time in a stable system. An unbounded queue turns overload into memory growth and latency. Use bounded admission, fixed workers, cancellation and explicit rejection. This lab runs a finite iterable with a bounded asyncio queue; it is not a broker.
 
+Figure: when the queue grows past its limit, the system sheds load — new work is refused rather than piling up without bound.
+
+```mermaid
+graph TD
+    A["Work arrives"] --> B["Queue depth"]
+    B --> C["Over limit?"]
+    C -->|"no"| D["Accept work"]
+    C -->|"yes"| E["Shed load"]
+    E --> F["Reject or delay"]
+    D --> G["Worker processes"]
+    G --> B
+```
+
 ## 2. Worked engineering example
 
 With 3 workers and queue capacity 2, active jobs never exceed 3 and waiting jobs never exceed 2.

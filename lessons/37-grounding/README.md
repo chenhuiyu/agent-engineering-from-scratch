@@ -8,6 +8,19 @@
 
 A citation should point to an accessible source and support a claim. Existence checks cannot establish entailment. Store evidence IDs and versions; separate source authorization from factual verification. The lab checks exact quoted spans, which is useful but insufficient for paraphrases or multi-hop claims.
 
+Figure: every claim needs evidence — supported claims cite it, unsupported ones abstain instead of inventing a source.
+
+```mermaid
+graph TD
+    A["Claim"] --> B["Find evidence"]
+    B --> C["Evidence supports?"]
+    C -->|"yes"| D["Answer with citation"]
+    C -->|"no"| E["Abstain"]
+    C -->|"unclear"| E
+    B --> F["No evidence found"]
+    F --> E
+```
+
 ## 2. Worked engineering example
 
 An answer cites document A with a quote that exists only in B. Reject rather than guess a replacement.

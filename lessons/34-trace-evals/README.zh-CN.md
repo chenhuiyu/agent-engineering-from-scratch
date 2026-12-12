@@ -8,6 +8,20 @@
 
 流畅答案可能隐藏违规动作。独立评估最终状态、工具参数、授权和禁止转换。确定性检查适合精确不变量；rubric judge 需人工校准且可能被不可信内容操纵。
 
+图：评估读的是 Trace，不只是最终答案——每个 span 都有自己的断言。
+
+```mermaid
+graph TD
+    A["Run task"] --> B["Capture trace"]
+    B --> C["Span model call"]
+    B --> D["Span tool call"]
+    C --> E["Assert per span"]
+    D --> E
+    E --> F["Span passed?"]
+    F -->|"no"| G["Fail with location"]
+    F -->|"yes"| H["Trace passes"]
+```
+
 ## 2. 工程案例
 
 Agent 声称退款成功但未调用工具；另一 Agent 未批准先写入。即使文本匹配，两者均失败。

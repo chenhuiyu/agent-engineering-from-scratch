@@ -8,6 +8,19 @@
 
 级联把简单任务给低成本模型，不确定任务升级更强模型。期望成本 C=c_small+P(escalate)c_large，延迟包含串行升级。置信阈值需在代表性数据校准；小模型可能自信地错。Pareto 最优方案不会在质量、时延、成本三个维度同时被支配。
 
+图：路由器为每个任务匹配模型——简单任务用便宜快速的小模型，困难任务用大模型。
+
+```mermaid
+graph TD
+    A["Task arrives"] --> B["Router scores task"]
+    B --> C["Easy task?"]
+    C -->|"yes"| D["Small model"]
+    C -->|"no"| E["Large model"]
+    D --> F["Answer"]
+    E --> F
+    F --> G["Log cost and quality"]
+```
+
 ## 2. 工程案例
 
 小模型成本 1、大模型 5、升级率 20%，期望成本 2，全部大模型为 5；仅示例。

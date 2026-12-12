@@ -8,6 +8,18 @@
 
 Compaction should preserve task goals, decisions, constraints, unresolved work, and references to original evidence. Summaries are lossy and can invent facts; do not elevate them to policy. Prefer durable event logs with derived views. This lab compacts only explicitly designated events, not model-written summaries.
 
+Figure: when history outgrows the budget, a summary replaces the raw turns — key facts survive, verbatim text does not.
+
+```mermaid
+graph LR
+    A["Long history"] --> B["Budget exceeded?"]
+    B -->|"no"| C["Keep as is"]
+    B -->|"yes"| D["Summarize old turns"]
+    D --> E["Keep key facts"]
+    E --> F["Compacted context"]
+    F --> G["Continue task"]
+```
+
 ## 2. Worked engineering example
 
 Keep pinned policy and latest order state; older status events are replaced by the newer event with the same key. Unkeyed observations remain.

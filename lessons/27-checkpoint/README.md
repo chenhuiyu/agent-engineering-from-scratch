@@ -8,6 +8,19 @@
 
 A checkpoint records completed work and enough state to resume. Persist after successful steps, not before; a crash between external execution and checkpoint still creates ambiguity. This lab assumes pure deterministic functions. Real workflows need a durable store, versioned state and reconciliation.
 
+Figure: each step persists its state before moving on, so a crash resumes from the last checkpoint instead of restarting.
+
+```mermaid
+graph TD
+    A["Run step"] --> B["Persist checkpoint"]
+    B --> C["Advance"]
+    C --> D["Crash?"]
+    D -->|"no"| A
+    D -->|"yes"| E["Load checkpoint"]
+    E --> F["Verify state"]
+    F --> G["Resume next step"]
+```
+
 ## 2. Worked engineering example
 
 A three-stage pipeline fails on step 2. Resume reuses step 1 result and executes step 2 again.

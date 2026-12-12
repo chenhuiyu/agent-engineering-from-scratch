@@ -8,6 +8,18 @@
 
 令牌桶每秒补充 r 个令牌，上限 C：b(t)=min(C,b(t0)+r*(t-t0))。余额足够才接受请求。相比固定速率，允许突发流量。分布式需协调或划分配额；本实现单线程。
 
+图：令牌桶有令牌就放行——桶空时超额请求被拒绝，而不是无限排队。
+
+```mermaid
+graph TD
+    A["Request arrives"] --> B["Tokens available?"]
+    B -->|"yes"| C["Spend token"]
+    B -->|"no"| D["Deny"]
+    C --> E["Allow request"]
+    F["Refill over time"] --> B
+    D --> G["Retry after delay"]
+```
+
 ## 2. 工程案例
 
 容量 3、速率 2/s：t=0 消耗 3，立即请求拒绝，t=.5 可消耗 1。

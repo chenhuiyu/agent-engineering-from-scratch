@@ -8,6 +8,20 @@
 
 Agent 成本跨模型调用、重试和工具累积。执行前预留最坏成本，结束按真实用量结算。金额采用整数最小单位或 Decimal。预算不等于供应商账单保证，未知费用需对账。
 
+图：任务执行中持续跟踪花费对照上限——接近上限降级，到达上限停止。
+
+```mermaid
+graph TD
+    A["Start task"] --> B["Track spend"]
+    B --> C["Near cap?"]
+    C -->|"yes"| D["Degrade quality"]
+    C -->|"no"| E["Continue"]
+    B --> F["Cap reached?"]
+    F -->|"yes"| G["Stop task"]
+    F -->|"no"| E
+    E --> B
+```
+
 ## 2. 工程案例
 
 预算 100：预留 60，拒绝另一笔 60，第一笔实际 30，释放 30。

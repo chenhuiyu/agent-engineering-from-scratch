@@ -1,5 +1,7 @@
 # Harnesses, checkpoints and idempotency
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/13-harness/notebook.ipynb)
+
 [中文讲义](README.zh-CN.md) · [Previous lesson](../12-multi-agent/) · [Course home](../../README.md) · [Next lesson](../14-evaluation/)
 
 **Level:** Advanced · **Suggested time:** 60–120 minutes · **Prerequisites:** earlier lessons, especially the immediately preceding lab
@@ -9,6 +11,18 @@
 ## 1. Learn the foundations
 
 A harness is the runtime around the model: tool execution, permissions, budgets, context, state, logging and recovery. Durable execution persists state before acknowledging progress. An idempotency key identifies an intended operation, not a random retry. A local checkpoint cannot make a remote side effect exactly once; the remote system must deduplicate or reconcile. Avoid executing side effects during replay.
+
+Figure: every step is idempotent — the same key replays the same result, and checkpoints persist before progress is acknowledged.
+
+```mermaid
+graph LR
+    A["Step with op id"] --> B["Checkpoint state"]
+    B --> C["Execute once"]
+    C --> D["Persist result"]
+    D --> E["Acknowledge"]
+    F["Retry same op id"] --> G["Return stored result"]
+    G --> E
+```
 
 ## 2. Walk through a concrete example
 
@@ -62,3 +76,7 @@ Inject a crash after a remote operation succeeds but before its response is stor
 ## Advanced engineering analysis
 
 A transaction gives atomicity only within its boundary. A remote payment or email cannot be rolled back by local SQLite. Persist an intent, use a provider idempotency key where supported, and reconcile ambiguous outcomes; do not claim generic exactly-once execution.
+
+## Run it
+
+Two ways to run this lesson: locally with `python scripts/check.py 13-harness` from the repository root, or click the **Open in Colab** badge at the top to run the interactive notebook in your browser — no setup needed. The notebook charts retry attempts per step and the checkpoint/resume timeline around a simulated crash.

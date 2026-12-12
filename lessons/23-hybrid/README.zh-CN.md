@@ -8,6 +8,18 @@
 
 Lexical 与 dense 分数不能直接比较。RRF 用 score(d)=sum_i 1/(c+rank_i(d)) 融合排序，rank 从 1 开始。不依赖分数量纲，但忽略分数差距，重复结果需去重。Reranker 可提升精度，但增加计算成本。
 
+图：稀疏检索与稠密检索并行运行，RRF 融合结果，重排器排出最终顺序。
+
+```mermaid
+graph LR
+    A["Query"] --> B["BM25 search"]
+    A --> C["Dense search"]
+    B --> D["RRF fusion"]
+    C --> D
+    D --> E["Rerank top k"]
+    E --> F["Final ranked list"]
+```
+
 ## 2. 工程案例
 
 两路检索都排第二的文档，可能超过只在一路排第一的文档。

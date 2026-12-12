@@ -1,10 +1,25 @@
 # HTTP、REST API 与游标分页
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 HTTP 请求由方法、URL、headers 和 body 组成。401 代表缺少有效认证，403 是拒绝授权，429 是限流，5xx 是服务端错误。Offset 在数据插入时可能漏读或重复，Cursor 是服务端生成的不透明继续标记。
+
+图：按游标逐页拉取——空页不是终点，重复游标才停止。
+
+```mermaid
+graph TD
+    A["Fetch page"] --> B["Cursor present?"]
+    B -->|"no"| C["Done"]
+    B -->|"yes"| D["Cursor seen before?"]
+    D -->|"yes"| E["Stop, repeated cursor"]
+    D -->|"no"| F["Dedupe records"]
+    F --> G["Fetch next page"]
+    G --> B
+```
 
 ## 2. 工程案例与运行机制
 
@@ -38,3 +53,7 @@ python scripts/check.py 02-http-pagination --exercise
 - [MDN HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
 - [GitHub API pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api)
 - [HTTP semantics RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 02-http-pagination` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本会画出随时间变化的已抓取页数与已收集记录数，以及指数退避重试时间表。

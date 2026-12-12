@@ -8,6 +8,18 @@
 
 租户隔离是数据平面不变量。检索排序前执行授权，不只是生成后过滤。top-k 后过滤可能结果不足，并经缓存或分数泄露。缓存键需含身份与策略版本。默认拒绝，公开数据显式标记。
 
+图：每个请求携带租户作用域，工具与数据在执行前按作用域过滤。
+
+```mermaid
+graph LR
+    A["Request"] --> B["Resolve tenant"]
+    B --> C["Scope tools"]
+    B --> D["Scope data query"]
+    C --> E["Execute"]
+    D --> E
+    E --> F["Tenant scoped result"]
+```
+
 ## 2. 工程案例
 
 租户 B 的私密文档更符合租户 A 查询，也不能成为候选。

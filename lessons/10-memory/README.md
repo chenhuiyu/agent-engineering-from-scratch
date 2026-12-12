@@ -6,9 +6,26 @@
 
 **Foundation reading:** [Extended notes](../../docs/foundations/04-retrieval.md)
 
+![Memory system](../../docs/diagrams/memory-system.svg)
+*Figure: three memory layers — working context is temporary, session state replays, long-term facts are versioned and scoped.*
+
 ## 1. Learn the foundations
 
 Working memory is the active context; session history records a conversation; durable memory stores selected facts across sessions. Episodic memory records events, semantic memory records facts, procedural memory describes how to perform tasks. A memory store needs provenance, scope, timestamp, updates and deletion. Do not automatically promote untrusted text to durable instructions. Tenant isolation belongs in storage queries, not prompts.
+
+Figure: writes and reads take different paths — session history is fast and local, durable facts are scoped, sourced and deletable.
+
+```mermaid
+graph TD
+    A["New fact"] --> B["Write path"]
+    B --> C["Session store"]
+    B --> D["Long term store"]
+    E["Recall"] --> F["Read path"]
+    F --> C
+    F --> D
+    D --> G["Scope by tenant"]
+    G --> H["Return with source"]
+```
 
 ## 2. Walk through a concrete example
 

@@ -1,10 +1,25 @@
 # Tracing、Metrics 与 Debugging
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/15-observability/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 Trace 表示一次请求的因果执行链，span 表示模型或工具调用。p95 是尾部延迟指标；nearest-rank 定义为排序后第 ceil(0.95n) 个值。错误率、Token、成本和延迟应按阶段归因。
+
+图：Span 组成 Trace，延迟从分布中读取——p50 看典型情况，p95 看尾部。
+
+```mermaid
+graph TD
+    A["Request"] --> B["Span model call"]
+    A --> C["Span tool call"]
+    B --> D["Trace"]
+    C --> D
+    D --> E["Collect durations"]
+    E --> F["p50 typical"]
+    E --> G["p95 tail"]
+```
 
 ## 2. 工程案例与运行机制
 
@@ -37,3 +52,7 @@ python scripts/check.py 15-observability --exercise
 
 - [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 - [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 15-observability` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本展示标注了 p50/p95 的延迟分布直方图，以及一次请求的追踪 span 瀑布图。

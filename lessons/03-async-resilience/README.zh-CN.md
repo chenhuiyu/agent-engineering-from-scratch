@@ -1,10 +1,25 @@
 # 异步 I/O、超时与并发
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb)
+
 [English](README.md) · [课程主页](../../README.zh-CN.md)
 
 ## 1. 原理与基础知识
 
 并发是交错推进任务，并行是同时执行。asyncio 协程主动让出事件循环，阻塞 I/O 会拖慢其他协程。信号量限制活跃请求数，但不限制排队任务数；超时并不证明远端写入失败。
+
+图：并发请求经信号量限流并带超时——慢请求会被取消，不会无限挂起。
+
+```mermaid
+graph LR
+    A["Requests"] --> B["Semaphore"]
+    B --> C["Run up to N"]
+    C --> D["Timeout?"]
+    D -->|"no"| E["Collect result"]
+    D -->|"yes"| F["Cancel task"]
+    F --> G["Reconcile before retry"]
+    E --> H["Ordered results"]
+```
 
 ## 2. 工程案例与运行机制
 
@@ -37,3 +52,7 @@ python scripts/check.py 03-async-resilience --exercise
 
 - [asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
 - [Synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
+
+## 运行
+
+两种运行方式：在仓库根目录用 `python scripts/check.py 03-async-resilience` 本地运行，或点击顶部的 **Open in Colab** 徽章直接在浏览器里运行交互式笔记本，无需配置。笔记本对比串行与并发的总延迟，并画出随时间变化的在途请求数。

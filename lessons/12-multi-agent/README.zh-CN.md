@@ -6,6 +6,20 @@
 
 多 Agent 可以分离专业能力和上下文，但增加协调、延迟、权限边界与故障复杂度。交接需要明确状态契约、任务所有者和终止条件。
 
+图：路由器把每个任务交给一位专家，交接携带明确状态，每个副作用只有一位负责人。
+
+```mermaid
+graph TD
+    A["User request"] --> B["Router"]
+    B --> C["Billing agent"]
+    B --> D["Shipping agent"]
+    B --> E["Support agent"]
+    C --> F["Handoff with state"]
+    D --> F
+    E --> F
+    F --> G["Single owner acts"]
+```
+
 ## 2. 工程案例与运行机制
 
 入口 Agent 交给 shipping 专家，专家返回答案；未知目标、重复交接与超限应失败。

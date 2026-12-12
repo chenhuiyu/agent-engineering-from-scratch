@@ -8,6 +8,19 @@
 
 检查点记录已完成任务与恢复所需状态。成功后持久化，不可提前标记；外部执行与检查点间崩溃仍有歧义。本实验假设函数纯且确定；实际需要持久存储、版本与对账。
 
+图：每步在继续前持久化状态，崩溃后从最近的检查点恢复，而不是重头开始。
+
+```mermaid
+graph TD
+    A["Run step"] --> B["Persist checkpoint"]
+    B --> C["Advance"]
+    C --> D["Crash?"]
+    D -->|"no"| A
+    D -->|"yes"| E["Load checkpoint"]
+    E --> F["Verify state"]
+    F --> G["Resume next step"]
+```
+
 ## 2. 工程案例
 
 三阶段流水线第二步失败，恢复时复用第一步并重新执行第二步。
