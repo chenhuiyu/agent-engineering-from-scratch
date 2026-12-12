@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-calibration-abstention-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 45-calibration-abstention-2 — generated from docs/diagrams/mermaid/45-calibration-abstention-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Scores .9, .8, .6, .2", "label_zh": "Scores .9, .8, .6, .2"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Labels 1, 0, 1, 0", "label_zh": "Labels 1, 0, 1, 0"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Threshold 0.8: accept .9, .8", "label_zh": "Threshold 0.8: accept .9, .8"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Coverage 0.5, risk 0.5", "label_zh": "Coverage 0.5, risk 0.5"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Threshold 0.95: accept none", "label_zh": "Threshold 0.95: accept none"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Coverage 0, risk undefined, not zero", "label_zh": "Coverage 0, risk undefined, not zero"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Empty accepted set: risk is None", "label_zh": "Empty accepted set: risk is None"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "45-calibration-abstention-2", "title": {"en": "Worked example: threshold 0.8 vs 0.95"}, "desc": {"en": "Flowchart: Scores .9, .8, .6, .2 to Empty accepted set: risk is None (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-calibration-abstention-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

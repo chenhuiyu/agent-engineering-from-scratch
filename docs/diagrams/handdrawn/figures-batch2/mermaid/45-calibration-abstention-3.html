@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>45-calibration-abstention-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 45-calibration-abstention-3 — generated from docs/diagrams/mermaid/45-calibration-abstention-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Raise threshold", "label_zh": "Raise threshold"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Coverage falls", "label_zh": "Coverage falls"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Risk falls only if confidence ranks well", "label_zh": "Risk falls only if confidence ranks well"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Poorly ranked confidence: risk stays high", "label_zh": "Poorly ranked confidence: risk stays high"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Tune threshold on test set", "label_zh": "Tune threshold on test set"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Overfit threshold, optimistic risk", "label_zh": "Overfit threshold, optimistic risk"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Fit on validation, test once", "label_zh": "Fit on validation, test once"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "45-calibration-abstention-3", "title": {"en": "Higher threshold, same risk: when confidence misranks"}, "desc": {"en": "Flowchart: Raise threshold to Fit on validation, test once (7 steps, 6 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('45-calibration-abstention-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
