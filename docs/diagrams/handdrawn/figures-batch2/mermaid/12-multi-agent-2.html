@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12-multi-agent-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 12-multi-agent-2 — generated from docs/diagrams/mermaid/12-multi-agent-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "R", "label": "Router"}, {"id": "B", "label": "Billing agent"}, {"id": "S", "label": "Shipping agent"}], "messages": [{"a": "R", "b": "B", "label": "route billing intent", "reply": false, "self": false}, {"a": "B", "b": "R", "label": "next shipping", "reply": true, "self": false}, {"a": "R", "b": "S", "label": "handoff with state", "reply": false, "self": false}, {"a": "S", "b": "R", "label": "answer", "reply": true, "self": false}], "notes": [{"place": "over", "over": ["R", "S"], "text": "visited set detects cycles, max_hops 4 bounds work"}], "rows": [{"t": "msg", "m": {"a": "R", "b": "B", "label": "route billing intent", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "R", "label": "next shipping", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "R", "b": "S", "label": "handoff with state", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "R", "label": "answer", "reply": true, "self": false}}, {"t": "note", "n": {"place": "over", "over": ["R", "S"], "text": "visited set detects cycles, max_hops 4 bounds work"}}], "id": "12-multi-agent-2", "title": {"en": "Handoff sequence: router to specialists — diagram"}, "desc": {"en": "Sequence diagram: Router, Billing agent, Shipping agent exchange 4 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('12-multi-agent-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

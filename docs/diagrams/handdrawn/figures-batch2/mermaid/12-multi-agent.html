@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12-multi-agent — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 12-multi-agent — generated from docs/diagrams/mermaid/12-multi-agent.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "User request", "label_zh": "User request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Router", "label_zh": "Router"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Billing agent", "label_zh": "Billing agent"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Shipping agent", "label_zh": "Shipping agent"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Support agent", "label_zh": "Support agent"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Handoff with state", "label_zh": "Handoff with state"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Single owner acts", "label_zh": "Single owner acts"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "12-multi-agent", "title": {"en": "Multi-agent routing and handoffs — diagram"}, "desc": {"en": "Flowchart: User request to Single owner acts (7 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('12-multi-agent');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
