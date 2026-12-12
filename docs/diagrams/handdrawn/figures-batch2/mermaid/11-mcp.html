@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-mcp — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 11-mcp — generated from docs/diagrams/mermaid/11-mcp.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "H", "label": "Host"}, {"id": "S", "label": "MCP Server"}, {"id": "T", "label": "Tool"}], "messages": [{"a": "H", "b": "S", "label": "initialize", "reply": false, "self": false}, {"a": "S", "b": "H", "label": "capabilities", "reply": true, "self": false}, {"a": "H", "b": "S", "label": "tools/list", "reply": false, "self": false}, {"a": "S", "b": "H", "label": "tool list", "reply": true, "self": false}, {"a": "H", "b": "S", "label": "tools/call id 42", "reply": false, "self": false}, {"a": "S", "b": "T", "label": "execute", "reply": false, "self": false}, {"a": "T", "b": "S", "label": "result", "reply": true, "self": false}, {"a": "S", "b": "H", "label": "result id 42", "reply": true, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "H", "b": "S", "label": "initialize", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "H", "label": "capabilities", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "H", "b": "S", "label": "tools/list", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "H", "label": "tool list", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "H", "b": "S", "label": "tools/call id 42", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "T", "label": "execute", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "T", "b": "S", "label": "result", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "S", "b": "H", "label": "result id 42", "reply": true, "self": false}}], "id": "11-mcp", "title": {"en": "MCP and interoperability — diagram"}, "desc": {"en": "Sequence diagram: Host, MCP Server, Tool exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-mcp');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

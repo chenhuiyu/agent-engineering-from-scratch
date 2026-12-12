@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-mcp-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 11-mcp-3 — generated from docs/diagrams/mermaid/11-mcp-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "initialize", "label_zh": "initialize"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Capability negotiation", "label_zh": "Capability negotiation"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "tools/list", "label_zh": "tools/list"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "tools/call", "label_zh": "tools/call"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Result matched by id", "label_zh": "Result matched by id"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Discovered tool", "label_zh": "Discovered tool"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Not automatically trusted", "label_zh": "Not automatically trusted"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Not automatically authorized", "label_zh": "Not automatically authorized"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Server descriptions and outputs", "label_zh": "Server descriptions and outputs"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "Untrusted data", "label_zh": "Untrusted data"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "H", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "11-mcp-3", "title": {"en": "MCP lifecycle: initialize, negotiate, discover, call \u2014 diagram"}, "desc": {"en": "Flowchart: initialize to Untrusted data (10 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-mcp-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

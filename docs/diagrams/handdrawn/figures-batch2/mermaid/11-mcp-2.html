@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>11-mcp-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 11-mcp-2 — generated from docs/diagrams/mermaid/11-mcp-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "F", "shape": "rect", "sub": null, "label_en": "Response", "label_zh": "Response"}, {"id": "A", "shape": "rect", "sub": null, "label_en": "JSON-RPC 2.0 request", "label_zh": "JSON-RPC 2.0 request"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "jsonrpc:<br/>2.0", "label_zh": "jsonrpc:<br/>2.0"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "id:<br/>request id", "label_zh": "id:<br/>request id"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "method:<br/>tools/list", "label_zh": "method:<br/>tools/list"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "params:<br/>optional", "label_zh": "params:<br/>optional"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "result OR error,<br/>never both", "label_zh": "result OR error,<br/>never both"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "id must match<br/>request id", "label_zh": "id must match<br/>request id"}, {"id": "K", "shape": "rect", "sub": null, "label_en": "Missing result?<br/>ValueError", "label_zh": "Missing result?<br/>ValueError"}, {"id": "I", "shape": "rect", "sub": null, "label_en": "Wrong id or version?", "label_zh": "Wrong id or version?"}, {"id": "J", "shape": "rect", "sub": null, "label_en": "ValueError", "label_zh": "ValueError"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "I", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "I", "b": "J", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "H", "b": "K", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "G", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "11-mcp-2", "title": {"en": "JSON-RPC request and response envelopes \u2014 diagram"}, "desc": {"en": "Flowchart: JSON-RPC 2.0 request to Missing result? ValueError (11 steps, 11 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('11-mcp-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
