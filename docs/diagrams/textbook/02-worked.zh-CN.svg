@@ -1,51 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1050" role="img" aria-labelledby="title desc">
-<title id="title">插入 5 之后，三种策略各读到了什么</title>
-<desc id="desc">取完 [10,20] 后插入 5：偏移读到 [10,20,20,30,40]，重复 1 条；键集和快照读到 [10,20,30,40]，都漏了 5。</desc>
-<rect width="1200" height="1050" fill="#FFFFFF"/>
-<g font-family="Noto Sans CJK SC, Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<text x="70" y="70" font-size="30" font-weight="400" fill="#111111">列表是 [10, 20, 30, 40]，然后 5 插了进来。</text>
-<text x="70" y="128" font-size="46" font-weight="700" fill="#111111">一次插入，</text>
-<text x="70" y="182" font-size="46" font-weight="700" fill="#111111">三种结局。</text>
-<text x="70" y="246" font-size="27" font-weight="400" fill="#536579">取完第一页 [10, 20] 后，5 插到最前面。</text>
-<text x="70" y="342" font-size="33" font-weight="700" fill="#B4233A">1. 偏移</text>
-<text x="512" y="288" font-size="24" font-weight="700" fill="#B4233A" text-anchor="middle">x2</text>
-<rect x="300" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="300" width="72" height="64" rx="10" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
-<text x="512" y="342" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">20</text>
-<rect x="564" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="652" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="688" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<text x="750" y="342" font-size="27" font-weight="700" fill="#B4233A">20 读了两次，重复 1 条</text>
-<text x="70" y="522" font-size="33" font-weight="700" fill="#9A5707">2. 键集</text>
-<rect x="300" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="512" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="564" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<line x1="750" y1="480" x2="750" y2="544" stroke="#B4233A" stroke-width="4" stroke-dasharray="7 7"/>
-<rect x="770" y="480" width="72" height="64" rx="10" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
-<line x1="777" y1="487" x2="835" y2="537" stroke="#B4233A" stroke-width="4"/>
-<line x1="835" y1="487" x2="777" y2="537" stroke="#B4233A" stroke-width="4"/>
-<text x="806" y="522" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">5</text>
-<text x="855" y="522" font-size="26" font-weight="700" fill="#B4233A">5 在边界后面，漏了</text>
-<text x="70" y="702" font-size="33" font-weight="700" fill="#177245">3. 快照</text>
-<rect x="300" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="512" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="564" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<text x="750" y="702" font-size="27" font-weight="700" fill="#177245">原来的四条，一条不少</text>
-<text x="70" y="950" font-size="34" font-weight="700" fill="#111111">偏移会重复，</text>
-<text x="70" y="998" font-size="34" font-weight="700" fill="#111111">键集看不见边界后面。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+<title id="title">一次插入，三种分页结果</title>
+<desc id="desc">取完订单 10 和 20 后，订单 5 插到最前面。</desc>
+<rect width="1200" height="735" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect x="35" y="15" width="1130" height="215" rx="30" fill="#FCE9EB" stroke="#B4233A" stroke-width="4"/>
+<text x="74" y="72" font-size="44" font-weight="700" fill="#B4233A">01  偏移：继续数位置</text>
+<text x="74" y="140" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 20 · 30 ｜ 40</text>
+<text x="74" y="199" font-size="43" fill="#111111">20 读了两次，5 没读到。</text>
+<rect x="35" y="255" width="1130" height="215" rx="30" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<text x="74" y="312" font-size="44" font-weight="700" fill="#245FBB">02  键集：记住最后的键</text>
+<text x="74" y="380" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 30 · 40</text>
+<text x="74" y="439" font-size="43" fill="#111111">跳到 20 之后，读不到新来的 5。</text>
+<rect x="35" y="495" width="1130" height="215" rx="30" fill="#E1F4E6" stroke="#177245" stroke-width="4"/>
+<text x="74" y="552" font-size="44" font-weight="700" fill="#177245">03  快照：固定读取视图</text>
+<text x="74" y="620" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 30 · 40</text>
+<text x="74" y="679" font-size="43" fill="#111111">完整读完旧清单；当时还没有 5。</text>
 </g>
 </svg>

@@ -40,8 +40,8 @@ One more distinction, because it prevents a common confusion later: a **bounded 
 
 Let us watch a single pipeline process ten items. There are $W = 3$ workers and a queue of capacity $C = 2$, and each item takes 10 milliseconds to process. Here is the whole run, measured from the reference implementation in [solution.py](solution.py):
 
-![Bounded queues and backpressure](../../docs/diagrams/textbook/38-bounded-queue.svg)
-**Figure 38.1.** When the queue grows past its limit, the system sheds load — new work is refused rather than piling up without bound.
+![When the capacity-two queue is full, the producer waits for a worker to free a slot](../../docs/diagrams/textbook/38-blocking-trace.svg)
+**Figure 38.1.** Three workers are busy and both waiting slots are full. Job 5 waits outside the queue until a worker takes job 3, freeing a slot.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -162,11 +162,14 @@ Consider a producer that cannot wait. It is a request handler with a deadline, o
 
 Now consider a producer that must not lose work. It is a payment processor, or a log shipper. Rejecting means losing a payment or a log line. For that producer, the right answer is to block — to wait until there is room — because waiting is cheaper than losing the work. But blocking has its own price: the producer's memory grows with the work it holds while waiting, which is the silent danger from Section 5.
 
+![Reject policy: a full queue refuses new work or asks the caller to retry later](../../docs/diagrams/textbook/38-bounded-queue.svg)
+**Figure 38.2.** An alternative to blocking: the queue can refuse new work and let the caller retry later. This is not the policy used in the reference pipeline.
+
 ![Three workers, capacity 2: the bounds hold](../../docs/diagrams/textbook/38-three-workers.svg)
-**Figure 38.2.** Active jobs never exceed 3, waiting jobs never exceed 2, and results return in input order. On failure, the error propagates and remaining work is canceled.
+**Figure 38.3.** Active jobs never exceed 3, waiting jobs never exceed 2, and results return in input order. On failure, the error propagates and remaining work is canceled.
 
 ![Three choices at the door: wait, come back later, shed](../../docs/diagrams/textbook/38-three-choices.svg)
-**Figure 38.3.** A narrow doorway with a queue waiting outside: a bouncer holds up a hand saying "wait", a second figure turns away holding a sign saying "come back later", and a third drops its parcel into a bin labelled "shed".
+**Figure 38.4.** A narrow doorway with a queue waiting outside: a bouncer holds up a hand saying "wait", a second figure turns away holding a sign saying "come back later", and a third drops its parcel into a bin labelled "shed".
 
 ### Three policies, one experiment
 
@@ -181,7 +184,7 @@ The comparison above is a single measurement, not a proof. But it is enough to r
 Blocking is the simplest and the most dangerous at scale: the pressure moves upstream, and if every stage blocks, the whole system stalls. Rejecting is the most honest: the refusal is visible, the caller decides, and memory stays bounded — but the work must be safe to refuse. Shedding is rejecting without telling anyone, and it should be used only for work whose loss is acceptable and measured, such as sampled telemetry. The pipeline in this chapter blocks, because its producer is a finite iterable that can afford to wait. A production pipeline chooses per workload, and records which policy it chose.
 
 ![Three pipes: clogged, valve shut, leak](../../docs/diagrams/textbook/38-three-pipes.svg)
-**Figure 38.4.** Three pipes: the first is clogged and bulging with water backing up, the second has a valve snapping shut with a drop bouncing off, the third has a small hole in the side with drops leaking out onto the floor.
+**Figure 38.5.** Three pipes: the first is clogged and bulging with water backing up, the second has a valve snapping shut with a drop bouncing off, the third has a small hole in the side with drops leaking out onto the floor.
 
 Blocking is not always the answer. If the producer is a request handler with a deadline, blocking means missed deadlines and cascading timeouts. If the producer is a batch job with a finite list, blocking is free, because the list already exists. Match the policy to the producer: block when the work must not be lost and the producer can wait, reject when the caller must stay responsive, shed only when the loss is acceptable and measured. And whichever policy you choose, measure it: a queue that blocks forever is a deadlock, a queue that rejects everything is an outage, and a queue that sheds silently is data loss nobody notices.
 
@@ -215,7 +218,7 @@ A state machine describes categories of state and the transitions allowed betwee
 Here $q$ is the waiting count, $C$ is the queue capacity, $W$ is the worker count, and $W + C$ is the in-flight bound. Read the invariant column as a list of promises. Each one is a property you can write a test for. "In-flight stays $\leq W + C$" is a test: instrument the queue and the workers, then check the sum never exceeds the bound. "Producer waits" is a test: fill the queue, then check the producer has not placed the next item. "Results reassembled in input order" is a test: run ten items and compare against the expected list. The state machine turns good intentions into checkable facts.
 
 ![A kitchen with a conveyor belt: waiting, active, finished](../../docs/diagrams/textbook/38-kitchen.svg)
-**Figure 38.5.** A small kitchen with a conveyor belt: plates pile up at the left end labelled "waiting, max 2", three cooks each hold one plate labelled "active, max 3", and finished plates stack neatly on the right in numbered order.
+**Figure 38.6.** A small kitchen with a conveyor belt: plates pile up at the left end labelled "waiting, max 2", three cooks each hold one plate labelled "active, max 3", and finished plates stack neatly on the right in numbered order.
 
 A pipeline is a small automaton with a conserved bound. The in-flight total $q + |A|$ never exceeds $W + C$, because the queue refuses to hold more than $C$ and the workers number at most $W$. That is why the pipeline is cheap to reason about: its state is one count and two sets, and its transitions are checked before they happen.
 
@@ -240,7 +243,7 @@ Now the stability condition. Suppose $W$ workers each process $\mu$ items per se
 Work it out for numbers you can feel. Take $W = 4$ workers, each at $\mu = 5$ items per second, so the capacity is $4 \times 5 = 20$ items per second. Arrivals at $\lambda = 25$ per second give $\rho = 25/20 = 1.25$, which is above 1, so the queue grows at $25 - 20 = 5$ items per second. A queue of capacity $C = 10$ fills after $10/5 = 2$ seconds from empty, under the fluid approximation — and after that, every new arrival must block, reject, or shed. Measured against the Section 3 pipeline: with 3 workers at 100 items per second each, the capacity is 300 per second, so arrivals at 250 per second give $\rho = 250/300 \approx 0.83$, and the system is stable.
 
 ![Little's Law and the unbounded-queue failure](../../docs/diagrams/textbook/38-littles-law.svg)
-**Figure 38.6.** With $L = \lambda W$, an unbounded queue turns overload into memory growth and latency explosion. A bounded queue makes the response explicit instead.
+**Figure 38.7.** With $L = \lambda W$, an unbounded queue turns overload into memory growth and latency explosion. A bounded queue makes the response explicit instead.
 
 Now the assumptions, because they matter as much as the formula. Little's law assumes a stable system in steady state — arrivals and service in balance, averaged over a long run. It says nothing about a burst: a burst of 100 items arriving at once fills any queue, however stable the long-run average. The stability condition assumes each worker's service rate $\mu$ is constant, but real service times vary, and a slow item can stall a worker while the queue grows behind it. And the fluid approximation — 5 items per second, 2 seconds to fill — ignores the randomness that makes real queues fill faster than the average predicts.
 

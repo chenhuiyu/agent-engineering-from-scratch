@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+<title id="title">Three workers and two waiting slots: what if the queue fills?</title>
+<desc id="desc">Job IDs start at zero. Job 5 waits outside the queue until a worker picks up job 3.</desc>
+<rect width="1200" height="735" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif">
+<rect x="35" y="15" width="1130" height="215" rx="30" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<text x="74" y="72" font-size="44" font-weight="700" fill="#9A5707">01  Both waiting slots are full</text>
+<text x="74" y="140" font-size="53" font-weight="700" fill="#111111">Running: 0, 1, 2   |   Queue: 3, 4</text>
+<text x="74" y="199" font-size="43" fill="#111111">Job 5 waits outside the queue.</text>
+<rect x="35" y="255" width="1130" height="215" rx="30" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<text x="74" y="312" font-size="44" font-weight="700" fill="#245FBB">02  A worker takes job 3</text>
+<text x="74" y="380" font-size="53" font-weight="700" fill="#111111">Running: 1, 2, 3   |   Queue: 4</text>
+<text x="74" y="439" font-size="43" fill="#111111">Job 0 finishes and a queue slot opens.</text>
+<rect x="35" y="495" width="1130" height="215" rx="30" fill="#E1F4E6" stroke="#177245" stroke-width="4"/>
+<text x="74" y="552" font-size="44" font-weight="700" fill="#177245">03  The producer resumes</text>
+<text x="74" y="620" font-size="53" font-weight="700" fill="#111111">Running: 1, 2, 3   |   Queue: 4, 5</text>
+<text x="74" y="679" font-size="43" fill="#111111">Job 5 joins the queue. It wasn&#x27;t rejected.</text>
+</g>
+</svg>

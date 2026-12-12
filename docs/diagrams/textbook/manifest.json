@@ -15,8 +15,8 @@
     "06-copy-cost"
   ],
   "02-http-pagination": [
-    "02-concept",
     "02-worked",
+    "02-concept",
     "02-retry-same-cursor",
     "02-quantitative",
     "02-snapshot-photo"
@@ -539,6 +539,7 @@
     "23-threshold"
   ],
   "38-backpressure": [
+    "38-blocking-trace",
     "38-bounded-queue",
     "38-three-workers",
     "38-three-choices",
