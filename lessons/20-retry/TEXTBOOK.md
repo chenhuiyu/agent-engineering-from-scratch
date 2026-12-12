@@ -34,7 +34,9 @@ Before any formula, there are six ideas. Learn them properly and the rest of the
 
 > **Definition — jitter.** Jitter is randomization of the wait. Full jitter draws the actual wait uniformly from $0$ to $d_i$, so the wait is equally likely to be any value in that interval. Here $d_i$ is the cap for attempt $i$ from the backoff rule. Jitter is what stops a thousand clients from retrying at the same instant: each one draws a different wait, so the retries spread out over time.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a crowd of clients all retrying at the same instant, a stampede crashing into one small server, next to the same clients with dice-drawn waits spread out over time so their retries no longer land together.]
+![A crowd of clients retrying at once crashes into one small server, while the same clients with dice-drawn waits spread out over time](../../docs/diagrams/textbook/20-stampede-jitter.svg)
+
+**Figure 20.1.** A crowd of clients retrying at once crashes into one small server, while the same clients with dice-drawn waits spread out over time.
 
 > **Definition — deadline.** A deadline is a single end-to-end time budget for the whole operation, measured on a monotonic clock. Here "monotonic" means the clock never goes backwards, even if the system clock is adjusted. Every attempt and every wait consumes the same deadline. The lab expresses the deadline as `remaining`, the seconds left, and returns `None` when the planned wait would consume more than what remains.
 
@@ -161,7 +163,9 @@ The operation has a deadline, a sequence of attempts, and waits between them. Ea
 
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Wait is $d_i \cdot \text{random01}$" is a test the lab already contains. "Do not schedule a wait that overruns" is a test the lab already contains too. "No retry, whatever the deadline says" is a test for the performing layer: feed it a permanent failure with a generous deadline and check that it attempts exactly once. "Reconcile; never blind-retry" is a test for the extension: feed it a timeout after a write and check that it queries the receipt instead of repeating the write. The timeline turns good intentions into checkable facts.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a horizontal timeline with a big hourglass at the end labelled DEADLINE, three attempts spaced further and further apart with dice showing different jitter draws between them, and a fourth attempt crossed out because it falls past the hourglass.]
+![Retry timeline ending in a DEADLINE hourglass, with a fourth attempt crossed out](../../docs/diagrams/textbook/20-deadline-timeline.svg)
+
+**Figure 20.2.** Three attempts fit before the DEADLINE hourglass, spaced further apart with different jitter draws (×0.3, ×0.8); the fourth attempt falls past the hourglass and is crossed out.
 
 Now the arithmetic of the timeline, because it is the second piece in the chapter and it is what the deadline must survive. Under full jitter, the wait before attempt $i$ is uniform on the interval from $0$ to $d_i$. Its expected value is $d_i / 2$, and its variance is $d_i^2 / 12$. Here $d_i$ is the maximum wait for attempt $i$, the expected value is the average over many draws, and the variance measures how spread out the draws are. For the defaults, the maxima are $0.5$, $1$, $2$, $4$, and $8$ seconds, so the expected waits are $0.25$, $0.5$, $1$, $2$, and $4$ seconds, and the variances are about $0.0208$, $0.0833$, $0.3333$, $1.3333$, and $5.3333$ square seconds. The standard deviations — the square roots of those variances — are about $0.1443$, $0.2887$, $0.5774$, $1.1547$, and $2.3094$ seconds. The spread grows with the maximum, which is exactly what jitter is for: later attempts spread out more, because later attempts are the ones that would otherwise stampede together.
 
@@ -209,7 +213,9 @@ Four retry policies sit on the same spectrum, and choosing between them is easie
 
 **Exponential backoff with full jitter** doubles the maximum each time, up to a cap, and draws the actual wait uniformly from zero to the maximum. It spaces the attempts for one client and spreads the retries across clients. Its weakness is variance: a draw near zero retries almost immediately, and a draw near the maximum waits the full cap. The expected wait is half the maximum, so on average it waits less than the unjittered version, and that is a trade-off, not a free lunch.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw four timelines side by side: no retry with a single X, fixed delay with evenly spaced dots, exponential backoff with widening gaps, and full jitter with widening gaps plus dice, all ending at the same shared deadline hourglass.]
+![Four retry policies on one timeline ending at a shared DEADLINE hourglass: no retry, fixed delay, exponential backoff, full jitter](../../docs/diagrams/textbook/20-four-policies.svg)
+
+**Figure 20.3.** Four retry policies on one timeline: no retry stops after one dot, fixed delay spaces evenly, exponential backoff widens the gaps, and full jitter widens them with dice-drawn draws; all four end at the shared DEADLINE hourglass.
 
 These four compose in practice: classify first, then choose a policy for the transient cases. The rule for choosing is simple, and it is worth memorizing:
 

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-deadline-timeline — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 20.1: the retry timeline. A horizontal timeline ends in a big
+// hourglass labelled DEADLINE. Three attempts sit further and further
+// apart, dice between them show different jitter draws, and a fourth
+// attempt is crossed out because it falls past the hourglass.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-deadline-timeline:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1100;
+  if (zh) {
+    b.push(D.T(70, 78, '三次能赶上，第四次赶不上。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Three tries fit. The fourth does not.', 44, { weight: 700, fatten: true }));
+  }
+  // Timeline.
+  const TY = 480;
+  b.push(D.path(D.wline(R, 70, TY, 800, TY, 2.0), { stroke: D.INK, sw: 8 }));
+  // Hourglass at the end (x ~ 740), DEADLINE label above.
+  const hx = 740;
+  const hg = `M ${hx - 42} ${TY - 150} L ${hx + 42} ${TY - 150} L ${hx} ${TY - 78} L ${hx + 42} ${TY - 6} L ${hx - 42} ${TY - 6} L ${hx} ${TY - 78} Z`;
+  b.push(D.path(hg, { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, hx - 42, TY - 150, hx + 42, TY - 150, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.path(D.wline(R, hx - 42, TY - 6, hx + 42, TY - 6, 1.5), { stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(hx, TY - 178, 'DEADLINE', 30, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(D.T(hx, TY + 44, zh ? '截止时间' : 'deadline', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Attempts: 1 at x=150, 2 at x=330, 3 at x=560 (gaps grow: 180, 230).
+  const attempts = [150, 330, 560];
+  for (let i = 0; i < 3; i++) {
+    const x = attempts[i];
+    b.push(`<circle cx="${x}" cy="${TY}" r="16" fill="${D.INK}"/>`);
+    b.push(D.T(x, TY - 42, zh ? `第 ${i + 1} 次` : `try ${i + 1}`, 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.T(x, TY + 78, '✗', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+  // Dice between attempts showing different jitter draws.
+  const die = (cx, cy, pips, label) => {
+    b.push(D.path(D.wrect(R, cx - 34, cy - 34, 68, 68, 10, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+    const pos = { 1: [[0, 0]], 2: [[-14, -14], [14, 14]], 3: [[-14, -14], [0, 0], [14, 14]], 5: [[-14, -14], [14, -14], [0, 0], [-14, 14], [14, 14]] };
+    for (const [dx, dy] of pos[pips]) b.push(`<circle cx="${cx + dx}" cy="${cy + dy}" r="7" fill="${D.INK}"/>`);
+    b.push(D.T(cx, cy + 78, label, 26, { weight: 700, anchor: 'middle' }));
+  };
+  die(240, TY - 130, 2, '×0.3');
+  die(445, TY - 130, 5, '×0.8');
+  b.push(D.T(240, TY - 210, zh ? '抖动' : 'jitter', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(445, TY - 210, zh ? '抖动' : 'jitter', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Gap labels: waits grow.
+  b.push(D.T(240, TY + 130, zh ? '等一会儿' : 'short wait', 24, { anchor: 'middle', fill: D.MUTED }));
+  b.push(D.T(445, TY + 130, zh ? '等更久' : 'longer wait', 24, { anchor: 'middle', fill: D.MUTED }));
+  // Fourth attempt past the hourglass, crossed out.
+  b.push(`<circle cx="840" cy="${TY}" r="16" fill="none" stroke="${D.FAILURE}" stroke-width="7"/>`);
+  b.push(D.T(840, TY - 42, zh ? '第 4 次' : 'try 4', 28, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  b.push(D.crossMark(R, 840, TY, 52, D.FAILURE, 9));
+  b.push(D.T(840, TY + 78, zh ? '太迟了' : 'too late', 24, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 745, '每次失败后等得更久，抖动让每次等待都不一样长。', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, '等待在变长，截止时间不动。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 745, 'Each failure waits longer,', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 790, 'and jitter makes every wait different.', 30, { fill: D.MUTED }));
+    b.push(D.T(70, 1010, 'Waits grow; the deadline does not move.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '重试时间线：截止时间不动' : 'Retry timeline: the deadline does not move';
+  const desc = zh
+    ? '时间线尽头是一个标着 DEADLINE 的大沙漏；三次尝试越隔越远，中间的骰子显示不同的抖动抽取，第四次尝试落在沙漏之后、被划掉。'
+    : 'A timeline ends in a big hourglass labelled DEADLINE; three attempts sit further apart, dice between them show different jitter draws, and a fourth attempt past the hourglass is crossed out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

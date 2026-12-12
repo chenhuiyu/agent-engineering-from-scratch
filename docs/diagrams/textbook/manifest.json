@@ -111,5 +111,10 @@
     "19-chunks-to-lines",
     "19-conveyor-lines",
     "19-line-limit"
+  ],
+  "20-retry": [
+    "20-stampede-jitter",
+    "20-deadline-timeline",
+    "20-four-policies"
   ]
 }

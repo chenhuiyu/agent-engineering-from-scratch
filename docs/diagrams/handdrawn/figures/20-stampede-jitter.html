@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-stampede-jitter — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 20.1: the stampede vs jitter. Left: four clients retry at the
+// same instant, their arrows converging on one dot, and the small server
+// goes down. Right: the same four clients draw dice for their waits, so
+// their retries land spread out over time and the server stays up.
+// Marker: crowd retrying at once crashing into one small server, next to
+// the same clients with dice-drawn waits spread out over time.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-stampede-jitter:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  if (zh) {
+    b.push(D.T(70, 72, '一千个客户端，同一个坏掉的瞬间。', 30));
+    b.push(D.T(70, 134, '同一批客户端，等待不同，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, '踩踏就不会发生。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'A thousand clients, one bad second.', 30));
+    b.push(D.T(70, 134, 'Same clients. Different waits.', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 186, 'No stampede.', 44, { weight: 700, fatten: true }));
+  }
+  // Dice helper (small wobbly square + pips).
+  const die = (cx, cy, pips, s) => {
+    const h = s / 2;
+    b.push(D.path(D.wrect(R, cx - h, cy - h, s, s, 8, 1.5), { fill: '#FFFFFF', stroke: D.BUDGET, sw: 6 }));
+    const pos = { 1: [[0, 0]], 2: [[-9, -9], [9, 9]], 3: [[-9, -9], [0, 0], [9, 9]], 5: [[-9, -9], [9, -9], [0, 0], [-9, 9], [9, 9]] };
+    for (const [dx, dy] of pos[pips]) b.push(`<circle cx="${cx + dx}" cy="${cy + dy}" r="5" fill="${D.BUDGET}"/>`);
+  };
+  // Small client pictogram: round head, dot eyes, shoulder body.
+  const client = (cx, cy) => {
+    b.push(D.path(D.wcircle(R, cx, cy, 24, 2.5), { stroke: D.INK, sw: 8 }));
+    b.push(`<circle cx="${cx - 9}" cy="${cy - 2}" r="4" fill="${D.INK}"/>`);
+    b.push(`<circle cx="${cx + 9}" cy="${cy - 2}" r="4" fill="${D.INK}"/>`);
+    b.push(D.path(D.wline(R, cx - 7, cy + 10, cx + 7, cy + 10, 1.0), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(`M ${cx - 20} ${cy + 66} L ${cx - 13} ${cy + 30} L ${cx + 13} ${cy + 30} L ${cx + 20} ${cy + 66} Z`, { stroke: D.INK, sw: 7 }));
+  };
+  // ---- Left panel: no jitter, all at once. ----
+  b.push(D.path(D.wrect(R, 55, 225, 380, 590, 20, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(245, 275, zh ? '没有抖动' : 'NO JITTER', 30, { weight: 700, anchor: 'middle' }));
+  const leftX = [125, 205, 285, 365];
+  for (const x of leftX) b.push(client(x, 330));
+  // All four arrows converge on one dot.
+  for (const x of leftX) b.push(D.arrow(R, x, 440, 245, 545, { color: D.INK, sw: 6, head: 20 }));
+  b.push(`<circle cx="245" cy="552" r="13" fill="${D.INK}"/>`);
+  b.push(D.T(245, 600, zh ? '同一瞬间' : 'same instant', 24, { weight: 700, anchor: 'middle' }));
+  // Small server, knocked down.
+  b.push(D.path(D.wrect(R, 140, 630, 210, 80, 12, 2.0), { fill: '#FFF0D6', stroke: D.BUDGET, sw: 8 }));
+  b.push(D.T(228, 682, 'SERVER', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 322, 670, 30, D.INK, 8));
+  b.push(D.T(245, 770, zh ? '服务器倒下了' : 'the server goes down', 24, { anchor: 'middle', fill: D.MUTED }));
+  // ---- Right panel: full jitter, spread out. ----
+  b.push(D.path(D.wrect(R, 465, 225, 380, 590, 20, 2.5), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(655, 275, zh ? '全抖动' : 'FULL JITTER', 30, { weight: 700, anchor: 'middle' }));
+  const rightX = [535, 615, 695, 775];
+  const pips = [2, 5, 1, 3];
+  const dots = [525, 605, 700, 790];
+  for (let i = 0; i < 4; i++) {
+    b.push(client(rightX[i], 330));
+    die(rightX[i], 495, pips[i], 46);
+    b.push(D.arrow(R, rightX[i], 525, dots[i], 585, { color: D.BUDGET, sw: 6, head: 18 }));
+  }
+  // Shared timeline with spread-out arrival dots.
+  b.push(D.path(D.wline(R, 500, 600, 810, 600, 2.0), { stroke: D.INK, sw: 7 }));
+  for (const x of dots) b.push(`<circle cx="${x}" cy="600" r="11" fill="${D.BUDGET}"/>`);
+  b.push(D.T(655, 650, zh ? '重试铺开了' : 'retries spread out', 24, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Small server, still standing.
+  b.push(D.path(D.wrect(R, 550, 675, 210, 80, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(640, 727, 'SERVER', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.checkMark(R, 722, 715, 28, D.INK, 8));
+  b.push(D.T(655, 795, zh ? '服务器还站着' : 'the server stays up', 24, { anchor: 'middle', fill: D.MUTED }));
+  // ---- Takeaway. ----
+  if (zh) {
+    b.push(D.T(70, 920, '骰子决定等待，服务器活下来了。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1000, '全抖动：等待 = 上限 × 均匀抽取。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 920, 'Dice decide the wait. The server survives.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1000, 'Full jitter: wait = maximum × uniform draw.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '没有抖动是踩踏，全抖动是铺开' : 'No jitter is a stampede; full jitter spreads out';
+  const desc = zh
+    ? '左边四个客户端在同一瞬间一起重试，箭头汇到一个点上，小服务器倒下了；右边同样的四个客户端掷骰子决定等待，重试沿时间铺开，服务器还站着。'
+    : 'Left: four clients retry at the same instant, arrows converging on one dot, and the small server goes down. Right: the same four clients draw dice for their waits, retries spread out over time, and the server stays up.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

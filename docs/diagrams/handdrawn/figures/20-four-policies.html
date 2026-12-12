@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>20-four-policies — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 20.3: four retry policies on four lanes, all ending at the same
+// shared DEADLINE hourglass. No retry: one dot, then a big X. Fixed delay:
+// evenly spaced dots. Exponential backoff: gaps widen. Full jitter:
+// widening gaps plus dice between attempts.
+// Marker: four timelines side by side, all ending at the same shared
+// deadline hourglass.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('20-four-policies:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(70, 72, '四条线都结束在同一个沙漏。', 30));
+    b.push(D.T(70, 134, '同一条 deadline，四种花法。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 72, 'All four lanes end at the same hourglass.', 30));
+    b.push(D.T(70, 134, 'Four ways to spend one deadline.', 44, { weight: 700, fatten: true }));
+  }
+  const die = (cx, cy, pips, s) => {
+    const h = s / 2;
+    b.push(D.path(D.wrect(R, cx - h, cy - h, s, s, 8, 1.5), { fill: '#FFFFFF', stroke: D.BUDGET, sw: 6 }));
+    const pos = { 1: [[0, 0]], 2: [[-8, -8], [8, 8]], 3: [[-8, -8], [0, 0], [8, 8]], 5: [[-8, -8], [8, -8], [0, 0], [-8, 8], [8, 8]] };
+    for (const [dx, dy] of pos[pips]) b.push(`<circle cx="${cx + dx}" cy="${cy + dy}" r="4.5" fill="${D.BUDGET}"/>`);
+  };
+  // Shared deadline: hourglass at the top right, dashed line down.
+  const hx = 800;
+  const hgTop = 250, hgBot = 330;
+  const hg = `M ${hx - 34} ${hgTop} L ${hx + 34} ${hgTop} L ${hx} ${hgTop + 40} L ${hx + 34} ${hgBot} L ${hx - 34} ${hgBot} L ${hx} ${hgTop + 40} Z`;
+  b.push(D.path(hg, { fill: '#FFF0D6', stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, hx - 34, hgTop, hx + 34, hgTop, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.path(D.wline(R, hx - 34, hgBot, hx + 34, hgBot, 1.5), { stroke: D.BUDGET, sw: 7 }));
+  b.push(D.T(hx, 232, 'DEADLINE', 26, { weight: 700, fill: D.BUDGET, anchor: 'middle' }));
+  b.push(`<path d="M ${hx} ${hgBot + 12} L ${hx} 900" fill="none" stroke="${D.BUDGET}" stroke-width="5" stroke-dasharray="12 10"/>`);
+  b.push(D.T(hx, 940, zh ? '截止时间' : 'deadline', 22, { anchor: 'middle', fill: D.MUTED }));
+  // Lanes.
+  const lanes = [
+    { y: 360, label: zh ? '不重试' : 'no retry', dots: [270], x: true },
+    { y: 500, label: zh ? '固定延迟' : 'fixed delay', dots: [270, 390, 510, 630], x: false },
+    { y: 640, label: zh ? '指数退避' : 'exp backoff', dots: [270, 370, 500, 660], x: false },
+    { y: 780, label: zh ? '全抖动' : 'full jitter', dots: [270, 370, 500, 660], x: false },
+  ];
+  for (const lane of lanes) {
+    b.push(D.T(70, lane.y + 9, lane.label, 26, { weight: 700 }));
+    b.push(D.path(D.wline(R, 235, lane.y, 750, lane.y, 2.0), { stroke: D.INK, sw: 6 }));
+    for (const x of lane.dots) b.push(`<circle cx="${x}" cy="${lane.y}" r="12" fill="${D.INK}"/>`);
+  }
+  // Lane 1: the single attempt fails — big X after the dot.
+  b.push(D.crossMark(R, 340, 360, 40, D.INK, 8));
+  b.push(D.T(430, 352, zh ? '失败一次，就结束了' : 'one failure, done', 24, { fill: D.MUTED }));
+  // Lane 2: even gaps (label below the lane, clear of the dots).
+  b.push(D.T(450, 548, zh ? '间隔都一样' : 'even gaps', 24, { fill: D.MUTED }));
+  // Lane 3: widening gaps.
+  b.push(D.T(560, 688, zh ? '间隔越拉越宽' : 'gaps widen', 24, { fill: D.MUTED }));
+  // Lane 4: dice between attempts.
+  die(320, 780, 2, 42);
+  die(435, 780, 5, 42);
+  die(580, 780, 3, 42);
+  b.push(D.T(320, 740, '×0.3', 22, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(435, 740, '×0.8', 22, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  b.push(D.T(580, 740, '×0.5', 22, { weight: 700, anchor: 'middle', fill: D.BUDGET }));
+  // Takeaway.
+  if (zh) {
+    b.push(D.T(70, 1030, 'Deadline 相同，花法不同。', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1100, '很多客户端同时失败时，全抖动赢。', 26, { fill: D.MUTED }));
+  } else {
+    b.push(D.T(70, 1030, 'Same deadline. Four ways to spend it.', 38, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1100, 'Full jitter wins when many clients fail together.', 26, { fill: D.MUTED }));
+  }
+  const title = zh ? '四种重试策略，同一个截止时间' : 'Four retry policies, one shared deadline';
+  const desc = zh
+    ? '四条时间线：不重试只有一个点加一个叉，固定延迟是均匀的点，指数退避的间隔越拉越宽，全抖动在加宽的间隔之间加了骰子；四条线都结束在同一个 DEADLINE 沙漏。'
+    : 'Four lanes: no retry is one dot plus a cross, fixed delay is evenly spaced dots, exponential backoff has widening gaps, full jitter adds dice between widening gaps; all four end at the same DEADLINE hourglass.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
