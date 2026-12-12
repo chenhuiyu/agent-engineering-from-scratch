@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>92-path-boundary-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 92-path-boundary-1 — generated from docs/diagrams/mermaid/92-path-boundary-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Trusted root", "label_zh": "Trusted root"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Resolve candidate", "label_zh": "Resolve candidate"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Containment check", "label_zh": "Containment check"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Authorized path", "label_zh": "Authorized path"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "92-path-boundary-1", "title": {"en": "Repository path containment and symlinks"}, "desc": {"en": "Flowchart: Trusted root to Authorized path (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('92-path-boundary-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
