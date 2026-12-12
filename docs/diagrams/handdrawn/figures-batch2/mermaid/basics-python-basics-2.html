@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-python-basics-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-python-basics-2 — generated from docs/diagrams/mermaid/basics-python-basics-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "Caller", "label": "Caller"}, {"id": "F", "label": "double(n)"}], "messages": [{"a": "Caller", "b": "F", "label": "call with 21", "reply": false, "self": false}, {"a": "F", "b": "F", "label": "n * 2", "reply": false, "self": true}, {"a": "F", "b": "Caller", "label": "return 42", "reply": false, "self": false}, {"a": "Caller", "b": "Caller", "label": "result = 42", "reply": false, "self": true}], "notes": [], "rows": [{"t": "msg", "m": {"a": "Caller", "b": "F", "label": "call with 21", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "F", "b": "F", "label": "n * 2", "reply": false, "self": true}}, {"t": "msg", "m": {"a": "F", "b": "Caller", "label": "return 42", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "Caller", "b": "Caller", "label": "result = 42", "reply": false, "self": true}}], "id": "basics-python-basics-2", "title": {"en": "A function call: the caller hands over 21, double returns 42"}, "desc": {"en": "Sequence diagram: Caller, double(n) exchange 4 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-python-basics-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

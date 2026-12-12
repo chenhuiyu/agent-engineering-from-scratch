@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-production-basics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-production-basics-3 — generated from docs/diagrams/mermaid/basics-production-basics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "W", "shape": "rect", "sub": "Wrong", "label_en": "Mean 280 ms<br/>hides the slow 1 in 100", "label_zh": "Mean 280 ms<br/>hides the slow 1 in 100"}, {"id": "R", "shape": "rect", "sub": "Right", "label_en": "p50 210 ms, p95 450 ms<br/>p99 1200 ms", "label_zh": "p50 210 ms, p95 450 ms<br/>p99 1200 ms"}], "edges": [], "subgraphs": [{"id": "Wrong", "label": "Wrong: report the mean", "nodes": ["W"]}, {"id": "Right", "label": "Right: report percentiles", "nodes": ["R"]}], "id": "basics-production-basics-3", "title": {"en": "The mean hides the slow requests; percentiles show them"}, "desc": {"en": "Flowchart: Mean 280 ms to p50 210 ms, p95 450 ms (2 steps, 0 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-production-basics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

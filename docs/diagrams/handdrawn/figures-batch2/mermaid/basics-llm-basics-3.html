@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-llm-basics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-llm-basics-3 — generated from docs/diagrams/mermaid/basics-llm-basics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "W", "shape": "rect", "sub": "Wrong", "label_en": "Turn temperature down<br/>still predicts, still wrong", "label_zh": "Turn temperature down<br/>still predicts, still wrong"}, {"id": "R", "shape": "rect", "sub": "Right", "label_en": "Ground it: give evidence<br/>and check the answer", "label_zh": "Ground it: give evidence<br/>and check the answer"}], "edges": [], "subgraphs": [{"id": "Wrong", "label": "Wrong fix for hallucination", "nodes": ["W"]}, {"id": "Right", "label": "Right fix", "nodes": ["R"]}], "id": "basics-llm-basics-3", "title": {"en": "Fixing a hallucination: turning the temperature down does not help; grounding does"}, "desc": {"en": "Flowchart: Turn temperature down to Ground it: give evidence (2 steps, 0 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-llm-basics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-http-basics-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-http-basics-2 — generated from docs/diagrams/mermaid/basics-http-basics-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Request<br/>GET /orders/A100<br/>Accept: application/json", "label_zh": "Request<br/>GET /orders/A100<br/>Accept: application/json"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Server<br/>finds order A100", "label_zh": "Server<br/>finds order A100"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Response<br/>200 OK<br/>body: order A100, shipped", "label_zh": "Response<br/>200 OK<br/>body: order A100, shipped"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-http-basics-2", "title": {"en": "A request and its response, step by step, for order A100"}, "desc": {"en": "Flowchart: Request to Response (3 steps, 2 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-http-basics-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

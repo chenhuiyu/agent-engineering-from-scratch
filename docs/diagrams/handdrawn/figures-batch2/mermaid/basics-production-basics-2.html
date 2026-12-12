@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-production-basics-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-production-basics-2 — generated from docs/diagrams/mermaid/basics-production-basics-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Arrival rate<br/>50 requests per second", "label_zh": "Arrival rate<br/>50 requests per second"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Time in system<br/>0.8 seconds", "label_zh": "Time in system<br/>0.8 seconds"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "In flight<br/>50 x 0.8 = 40", "label_zh": "In flight<br/>50 x 0.8 = 40"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Need at least<br/>40 workers", "label_zh": "Need at least<br/>40 workers"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Add headroom<br/>for spikes", "label_zh": "Add headroom<br/>for spikes"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-production-basics-2", "title": {"en": "Little's Law: arrival rate times time in system tells you how many workers you need"}, "desc": {"en": "Flowchart: Arrival rate to Add headroom (5 steps, 4 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-production-basics-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

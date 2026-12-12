@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-http-basics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-http-basics-3 — generated from docs/diagrams/mermaid/basics-http-basics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "X", "shape": "rect", "sub": "A401", "label_en": "Server does not know<br/>who you are", "label_zh": "Server does not know<br/>who you are"}, {"id": "Y", "shape": "rect", "sub": "A403", "label_en": "Server knows who you are<br/>and the answer is no", "label_zh": "Server knows who you are<br/>and the answer is no"}], "edges": [], "subgraphs": [{"id": "A401", "label": "401 Unauthorized", "nodes": ["X"]}, {"id": "A403", "label": "403 Forbidden", "nodes": ["Y"]}], "id": "basics-http-basics-3", "title": {"en": "401 vs 403: unknown identity vs a known identity that is refused"}, "desc": {"en": "Flowchart: Server does not know to Server knows who you are (2 steps, 0 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-http-basics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

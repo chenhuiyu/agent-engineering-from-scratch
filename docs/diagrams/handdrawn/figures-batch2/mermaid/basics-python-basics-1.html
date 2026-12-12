@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-python-basics-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-python-basics-1 — generated from docs/diagrams/mermaid/basics-python-basics-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Program<br/>hello.py", "label_zh": "Program<br/>hello.py"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Variables<br/>name, count", "label_zh": "Variables<br/>name, count"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Functions<br/>double(n)", "label_zh": "Functions<br/>double(n)"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Lists and dicts<br/>messages, order", "label_zh": "Lists and dicts<br/>messages, order"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "JSON<br/>text in, dict out", "label_zh": "JSON<br/>text in, dict out"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Errors and tests<br/>catch, assert", "label_zh": "Errors and tests<br/>catch, assert"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-python-basics-1", "title": {"en": "The building blocks of a program: variables, functions, lists and dicts, JSON, errors and tests"}, "desc": {"en": "Flowchart: Program to Errors and tests (6 steps, 5 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-python-basics-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-http-basics-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-http-basics-1 — generated from docs/diagrams/mermaid/basics-http-basics-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "Client", "shape": "rect", "sub": null, "label_en": "Client<br/>your program", "label_zh": "Client<br/>your program"}, {"id": "Server", "shape": "rect", "sub": null, "label_en": "Server<br/>api.example.com", "label_zh": "Server<br/>api.example.com"}], "edges": [{"a": "Client", "b": "Server", "style": "solid", "aSub": false, "bSub": false, "label_en": "1. request<br/>GET /orders/A100", "label_zh": "1. request<br/>GET /orders/A100"}, {"a": "Server", "b": "Client", "style": "solid", "aSub": false, "bSub": false, "label_en": "2. response: 200 OK + JSON", "label_zh": "2. response: 200 OK + JSON"}], "subgraphs": [], "id": "basics-http-basics-1", "title": {"en": "One HTTP exchange: the client sends a request, the server sends a response"}, "desc": {"en": "Flowchart: Client to Server (2 steps, 2 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-http-basics-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

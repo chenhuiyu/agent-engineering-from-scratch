@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-python-basics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-python-basics-3 — generated from docs/diagrams/mermaid/basics-python-basics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "W", "shape": "rect", "sub": "Wrong", "label_en": "count = count + 1<br/>means 3 equals 4?", "label_zh": "count = count + 1<br/>means 3 equals 4?"}, {"id": "R", "shape": "rect", "sub": "Right", "label_en": "count = count + 1<br/>rebind count to 4", "label_zh": "count = count + 1<br/>rebind count to 4"}], "edges": [{"a": "Wrong", "b": "Right", "style": "dotted", "aSub": true, "bSub": true, "label_en": "", "label_zh": ""}], "subgraphs": [{"id": "Wrong", "label": "Wrong reading", "nodes": ["W"]}, {"id": "Right", "label": "Right reading", "nodes": ["R"]}], "id": "basics-python-basics-3", "title": {"en": "`=` binds a name to a value; `==` asks whether two things are equal"}, "desc": {"en": "Flowchart: count = count + 1 to count = count + 1 (2 steps, 1 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-python-basics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

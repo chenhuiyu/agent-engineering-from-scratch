@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-retrieval-basics-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-retrieval-basics-3 — generated from docs/diagrams/mermaid/basics-retrieval-basics-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TB", "nodes": [{"id": "B1", "role": "g", "shape": "rect", "sub": "BM25", "label_en": "Great for exact terms<br/>order IDs, error codes", "label_zh": "Great for exact terms<br/>order IDs, error codes"}, {"id": "B2", "shape": "rect", "sub": "BM25", "label_en": "Blind to paraphrases", "label_zh": "Blind to paraphrases"}, {"id": "D1", "shape": "rect", "sub": "Dense", "label_en": "Catches paraphrases<br/>forgot login = reset password", "label_zh": "Catches paraphrases<br/>forgot login = reset password"}, {"id": "D2", "shape": "rect", "sub": "Dense", "label_en": "Can miss rare exact terms", "label_zh": "Can miss rare exact terms"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Most systems use both<br/>that is hybrid retrieval", "label_zh": "Most systems use both<br/>that is hybrid retrieval"}], "edges": [], "subgraphs": [{"id": "BM25", "label": "BM25: keywords", "nodes": ["B1", "B2"]}, {"id": "Dense", "label": "Dense: embeddings", "nodes": ["D1", "D2"]}], "id": "basics-retrieval-basics-3", "title": {"en": "BM25 vs dense retrieval: exact terms vs paraphrases"}, "desc": {"en": "Flowchart: Great for exact terms to Most systems use both (5 steps, 0 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-retrieval-basics-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

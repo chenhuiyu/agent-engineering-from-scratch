@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-retrieval-basics-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-retrieval-basics-1 — generated from docs/diagrams/mermaid/basics-retrieval-basics-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Question", "label_zh": "Question"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Search documents", "label_zh": "Search documents"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Relevant passages", "label_zh": "Relevant passages"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Model answers<br/>from the passages", "label_zh": "Model answers<br/>from the passages"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "No answer in docs?<br/>say I don't know", "label_zh": "No answer in docs?<br/>say I don't know"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-retrieval-basics-1", "title": {"en": "Retrieval in one picture: search first, then answer from the passages"}, "desc": {"en": "Flowchart: Question to No answer in docs? (5 steps, 4 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-retrieval-basics-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

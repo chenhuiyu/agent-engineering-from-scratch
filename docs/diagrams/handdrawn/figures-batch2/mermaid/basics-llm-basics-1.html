@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-llm-basics-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-llm-basics-1 — generated from docs/diagrams/mermaid/basics-llm-basics-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Text in<br/>The capital of France is", "label_zh": "Text in<br/>The capital of France is"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Split into tokens", "label_zh": "Split into tokens"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Model predicts<br/>the next token", "label_zh": "Model predicts<br/>the next token"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Pick one token<br/>Paris", "label_zh": "Pick one token<br/>Paris"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Append it<br/>and repeat", "label_zh": "Append it<br/>and repeat"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-llm-basics-1", "title": {"en": "How a language model writes: predict one token, append it, repeat"}, "desc": {"en": "Flowchart: Text in to Append it (5 steps, 5 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-llm-basics-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

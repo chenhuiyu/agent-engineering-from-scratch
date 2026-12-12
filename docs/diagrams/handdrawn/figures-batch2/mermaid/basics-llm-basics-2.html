@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>basics-llm-basics-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// basics-llm-basics-2 — generated from docs/diagrams/mermaid/basics-llm-basics-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Distribution<br/>Paris 0.90, Lyon 0.05<br/>Marseille 0.03", "label_zh": "Distribution<br/>Paris 0.90, Lyon 0.05<br/>Marseille 0.03"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Temperature<br/>sharpens or flattens", "label_zh": "Temperature<br/>sharpens or flattens"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Top-p 0.9<br/>keep 0.665 + 0.245", "label_zh": "Top-p 0.9<br/>keep 0.665 + 0.245"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Sample<br/>one token", "label_zh": "Sample<br/>one token"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "basics-llm-basics-2", "title": {"en": "From a probability distribution to one sampled token: temperature, then top-p"}, "desc": {"en": "Flowchart: Distribution to Sample (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('basics-llm-basics-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
