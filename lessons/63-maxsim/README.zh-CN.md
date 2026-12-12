@@ -1,106 +1,61 @@
-# 后交互 Token 检索 MaxSim
+<!-- landing-page -->
+# MaxSim：晚期交互词检索
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../09-rag-retrieval/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md) · [前置知识](../09-rag-retrieval/README.zh-CN.md)
 
-**L3 · 90–180 分钟 · Python 3.11+ 标准库**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-ColBERT 风格 MaxSim 对每个 query token 取与文档 token 最大点积再求和。即使无关 token 稀释平均 Embedding，也保留 token 级匹配。无索引时复杂度 O(QDdim)，归一化、学习编码器和压缩是独立组件。
+**级别：** L3 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 9 课，尤其是检索
 
-![Late-interaction token retrieval](../../docs/diagrams/mermaid/63-maxsim-1.svg)
+## 本课学什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 词向量、点积、相似矩阵、MaxSim、晚期交互各是什么，以及它们之间怎么配合。
+- 怎么从相似矩阵手算 MaxSim 分数，以及最大值和求和各自在做什么。
+- 为什么 MaxSim 把不同的线索分开保留，而池化余弦把它们平均掉。
+- 为什么分数随查询长度增长、偏爱长文档，以及均值版怎么解决第一个问题。
+- 单位向量对分数意味着什么：余弦的和，以查询长度为界。
+- 空输入、维度不匹配、非有限值、填充词各自对分数做了什么。
+- 保留每个词要花什么代价：每篇文档的存储、每对的评分代价。
+- 晚期交互什么时候值得付出代价，池化什么时候才是正确答案。
+- 本课不讲什么：训练编码器、搭建索引、生产检索器——教材把这些列为下一步。
 
-```
-graph LR
-    A["Query token vectors"] -->
-    B["Document token vectors"] -->
-    C["Max per query token"] -->
-    D["Sum maxima"]
-```
-</details>
+## 学完标准
 
-## 2. 手算案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能从相似矩阵手算 MaxSim 分数。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-q=[[1,0],[0,1]], d=[[1,0],[0,1],[-1,0]] 得 MaxSim=2。
+## 跑实验
 
-## 3. 动手实验
-
-实现点积 MaxSim，拒绝空向量或维度不匹配。
-
-先阅读[测试](test_lab.py)，独立完成[练习代码](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 63-maxsim --exercise
-python scripts/check.py 63-maxsim
-```
-
-## 4. 消融与进阶研究
-
-控制干扰 token 比较均值池化和 MaxSim，除排序外报告延迟和内存。
-
-固定种子、输入及预算，先定义基线和成功指标；记录失败样本与所有版本。明确教学组件与真实生产系统或完整论文复现的差别。
-
-## 5. 验收
-
-通过测试、补充一个边界反例、提交手算推导及可复现实验报告。解释时间/空间复杂度、假设与生产缺口。
-
-## 6. 一手阅读
-
-- https://arxiv.org/abs/2004.12832
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Late Interaction 为文档/查询保多向量非单压缩。MaxSim 对每 query token 取文档 token 最大相似再和。保局部匹配却可多 query 共用 doc token，存算成本高。
-
-### 先预测，再看答案
-
-**问题：** 相似矩阵行 query [[.9,.2],[.3,.8]]，MaxSim？删第二 doc token 呢？
-
-<details><summary>完整参考解析</summary>
-
-.9+.8=1.7；删后 .9+.3=1.2。和受 Query 长度影响，Padding Mask；m/n 个 d 维朴素 O(mnd)。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def maxsim(query,doc):
-    import math
-    if not query or not doc or not query[0]:
-        raise ValueError("empty vectors")
-    dim=len(query[0])
-    if any(len(v)!=dim or not all(math.isfinite(x) for x in v) for v in [*query,*doc]):
-        raise ValueError("invalid dimensions")
-    return sum(max(sum(a*b for a,b in zip(q,d)) for d in doc) for q in query)
-```
-
-</details>
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `maxsim(query, doc)`：它接受词向量列表，返回查询词上最大点积之和，空输入或不兼容的向量抛出 `ValueError`。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 63-maxsim
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 63-maxsim --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：构造两篇在池化余弦下打平、在 MaxSim 下不同的文档，把两种分数和存储代价并排报告。
+参考设计在教材第 12 节 Q4。
 
-需不同局部事实查询，比 pooled cosine/MaxSim，固定向量候选。测空、padding、维度、平局；报相关指标索引延迟，Late Interaction 非逻辑蕴含证明。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)

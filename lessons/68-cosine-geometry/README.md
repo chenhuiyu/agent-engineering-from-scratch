@@ -1,106 +1,62 @@
+<!-- landing-page -->
 # Cosine geometry and normalization
 
-[中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../09-rag-retrieval/README.md)
+[中文版](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../09-rag-retrieval/README.md)
 
-**L1 · 90–180 min · Python 3.11+ standard library**
+**Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)**
 
-## 1. Theory and mathematical or engineering contract
+The textbook chapter is the complete treatment of this lesson: the story, the definitions, the worked examples, the failure modes, the mathematics, and exercises Q1–Q5 with full solutions. This page is only a landing page; all teaching lives in the textbook. Start with the textbook chapter; use this page to run the lab.
 
-Cosine similarity is dot(u,v)/(||u||₂||v||₂). Unit-normalized Euclidean squared distance equals 2−2cos, so rankings agree for nonzero vectors. Raw dot product also depends on vector magnitude. Zero vectors have undefined cosine. Robust norm computation avoids avoidable overflow or underflow.
+**Level:** L1 · **Suggested time:** 90–180 minutes with the exercises · **Prerequisites:** Lesson 09, especially retrieval
 
-![Cosine geometry and normalization](../../docs/diagrams/mermaid/68-cosine-geometry-1.svg)
+## What you will learn
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- What a vector, a dot product, an L2 norm, a unit vector, and cosine similarity are, and how they fit together.
+- How to compute cosine similarity by hand, and what the division by the norms removes.
+- Why positive scaling leaves the cosine unchanged while negative scaling flips its sign.
+- Why the squared distance between unit vectors is $2 - 2\cos$, and when cosine, dot product, and Euclidean distance rank the same way.
+- Why the cosine always lies between $-1$ and $1$, and when it equals exactly $1$, $0$, or $-1$.
+- What a zero vector, a length mismatch, and non-finite values each do to the computation.
+- Why the naive norm overflows and underflows, and how scaling by the largest entry fixes both.
+- Why the result is clamped into $[-1, 1]$, and what breaks if it is not.
+- How to choose between cosine, dot product, and Euclidean distance for a given encoder.
+- What this lesson does not cover: training the encoder, or a production vector index — the textbook names those as the next steps.
 
-```
-graph LR
-    A["Vector pair"] -->
-    B["Stable L2 norm"] -->
-    C["Normalize"] -->
-    D["Dot product"]
-```
-</details>
+## Done when
 
-## 2. Worked example
+- [ ] I can explain the key ideas and their trade-offs.
+- [ ] I can compute a cosine by hand and state the angle in degrees.
+- [ ] My exercise passes the provided tests.
+- [ ] I added edge cases and attempted the stretch assignment.
+- [ ] I can describe what is missing for production deployment.
 
-[3,4] and [6,8] have cosine 1; [1,0] and [0,1] have 0.
+## Run the lab
 
-## 3. Hands-on lab
-
-cosine(u,v) returns normalized dot; reject incompatible, nonfinite or zero vectors.
-
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
-
-```bash
-python scripts/check.py 68-cosine-geometry --exercise
-python scripts/check.py 68-cosine-geometry
-```
-
-## 4. Ablation and research assignment
-
-Create documents with equal direction but varying norm; compare raw-dot and cosine retrieval with explicit normalization policy.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Dot products combine direction and length; cosine divides by both norms. Unit-normalized embeddings give dot=cos and squared Euclidean distance=2−2cos. Cosine is undefined for zero vectors. Choice must match the embedding training and indexing contract.
-
-### Predict before revealing the answer
-
-**Question:** a=(3,4), b=(6,8), q=(1,0). Compute cosines and dot ranking.
-
-<details><summary>Worked answer</summary>
-
-Both cosines=.6; dots3 and6 favor b. Normalized a and b coincide, distance0. Magnitude might encode useful signal for some models; do not normalize blindly if training expects dot product.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def cosine(u,v):
-    import math
-    if not u or len(u)!=len(v) or not all(math.isfinite(x) for x in (*u,*v)):
-        raise ValueError("invalid vectors")
-    a=max(map(abs,u));b=max(map(abs,v))
-    if not a or not b:raise ValueError("zero vector")
-    x=[z/a for z in u];y=[z/b for z in v]
-    return max(-1.,min(1.,sum(i*j for i,j in zip(x,y))/(math.hypot(*x)*math.hypot(*y))))
-```
-
-</details>
+1. Read [exercise.py](exercise.py) and [test_lab.py](test_lab.py), and predict each test result before running anything.
+2. Implement `cosine(u, v)` in [exercise.py](exercise.py): it returns the normalized dot product, rejects incompatible, non-finite, or zero vectors with `ValueError`, and stays inside $[-1, 1]$.
+3. Run the acceptance tests against your implementation with the `--exercise` command below.
+4. Add at least two negative or boundary cases to the tests.
+5. Compare your approach with the reference only after attempting the lab.
 
 ```bash
+# From the repository root: run the acceptance tests against the reference solution
 python scripts/check.py 68-cosine-geometry
+
+# Run the same tests against your own implementation in exercise.py
 python scripts/check.py 68-cosine-geometry --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The first command runs the tests against the reference solution; the second runs the same tests against your implementation. Both must pass.
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+If a test fails, read the failure message first: it names the contract that broke.
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+Stretch assignment: rank one query against several documents with cosine and with raw dot product, and report the queries where the two rankings disagree.
+The reference design is in the textbook, §12, Q4.
 
-Test unit normalization, scale invariance, opposite/perpendicular vectors, zero and extreme values with stable norms. Compare rankings of dot and cosine on a frozen labeled corpus, report retrieval and numerical errors. Avoid interpreting similarity as probability without calibration.
+## Links
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- Full textbook chapter: [TEXTBOOK.md](TEXTBOOK.md) · [完整教材](TEXTBOOK.zh-CN.md)
+- Hands-on lab: [exercise.py](exercise.py)
+- Reference solution: [solution.py](solution.py)
+- Acceptance tests: [test_lab.py](test_lab.py)
+- Advanced reading: [DEEP_DIVE.md](DEEP_DIVE.md) · [进阶研读](DEEP_DIVE.zh-CN.md)

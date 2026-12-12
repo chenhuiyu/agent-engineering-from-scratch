@@ -1,106 +1,62 @@
-# 余弦几何与向量归一化
+<!-- landing-page -->
+# 余弦几何与归一化
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../09-rag-retrieval/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.zh-CN.md) · [前置知识](../09-rag-retrieval/README.zh-CN.md)
 
-**L1 · 90–180 分钟 · Python 3.11+ 标准库**
+**先读完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**
 
-## 1. 原理与数学或工程契约
+教材是本课完整的讲授：故事引入、定义、手算例子、失败模式、数学推导和带完整解答的练习 Q1–Q5。本页只是着陆页，教学内容全在教材里。先读教材，再用本页跑实验。
 
-余弦相似度为 dot(u,v)/(||u||₂||v||₂)。非零单位向量的欧氏平方距离=2−2cos，排序一致；原始点积还依赖模长。零向量余弦未定义。稳健范数计算避免不必要的溢出与下溢。
+**级别：** L1 · **建议用时：** 含练习 90–180 分钟 · **前置知识：** 第 9 课，尤其是检索
 
-![Cosine geometry and normalization](../../docs/diagrams/mermaid/68-cosine-geometry-1.svg)
+## 本课学什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- 向量、点积、L2 范数、单位向量、余弦相似度各是什么，以及它们之间怎么配合。
+- 怎么手算余弦相似度，以及除以范数去掉了什么。
+- 为什么正数缩放不改变余弦，而负数缩放让余弦变号。
+- 为什么单位向量之间的平方距离是 $2 - 2\cos$，以及余弦、点积、欧氏距离什么时候排出相同的顺序。
+- 为什么余弦永远落在 $-1$ 和 $1$ 之间，以及它什么时候正好等于 $1$、$0$ 或 $-1$。
+- 零向量、长度不匹配、非有限值各自对计算做了什么。
+- 为什么朴素的范数会溢出和下溢，以及按最大分量缩放怎么同时解决两者。
+- 为什么结果要截断到 $[-1, 1]$，不截断会坏在哪里。
+- 怎么为给定的编码器在余弦、点积、欧氏距离之间选择。
+- 本课不讲什么：训练编码器、生产向量索引——教材把这些列为下一步。
 
-```
-graph LR
-    A["Vector pair"] -->
-    B["Stable L2 norm"] -->
-    C["Normalize"] -->
-    D["Dot product"]
-```
-</details>
+## 学完标准
 
-## 2. 手算或故障案例
+- [ ] 我能讲清关键思想和它们的 trade-off。
+- [ ] 我能手算余弦，并用度数说出夹角。
+- [ ] 我的练习通过了给定的测试。
+- [ ] 我加了边界例子，并尝试了进阶作业。
+- [ ] 我能说清部署到生产还缺什么。
 
-[3,4] 与 [6,8] 余弦 1，[1,0] 与 [0,1] 为 0。
+## 跑实验
 
-## 3. 动手实验
-
-cosine(u,v) 返回归一化点积，拒绝不兼容、非有限、零向量。
-
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
-
-```bash
-python scripts/check.py 68-cosine-geometry --exercise
-python scripts/check.py 68-cosine-geometry
-```
-
-## 4. 消融与研究作业
-
-构造方向相同模长不同的文档，比较原始点积与余弦检索，并写明归一化策略。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-点积含方向长度，余弦除范数；单位向量 dot=cos、平方欧距=2−2cos。零向量余弦未定义；指标匹配训练索引契约。
-
-### 先预测，再看答案
-
-**问题：** a=(3,4)、b=(6,8)、q=(1,0)，算余弦点积排序。
-
-<details><summary>完整参考解析</summary>
-
-余弦均.6，点积3/6偏 b；归一 a/b 同、距离0。某模型长度有信息，训练期望点积不盲归一。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def cosine(u,v):
-    import math
-    if not u or len(u)!=len(v) or not all(math.isfinite(x) for x in (*u,*v)):
-        raise ValueError("invalid vectors")
-    a=max(map(abs,u));b=max(map(abs,v))
-    if not a or not b:raise ValueError("zero vector")
-    x=[z/a for z in u];y=[z/b for z in v]
-    return max(-1.,min(1.,sum(i*j for i,j in zip(x,y))/(math.hypot(*x)*math.hypot(*y))))
-```
-
-</details>
+1. 读 [exercise.py](exercise.py) 和 [test_lab.py](test_lab.py)，运行之前预测每个测试结果。
+2. 在 [exercise.py](exercise.py) 里实现 `cosine(u, v)`：它返回归一化的点积，遇到不兼容、非有限或零向量时抛出 `ValueError`，结果保持在 $[-1, 1]$ 内。
+3. 用下面的 `--exercise` 命令，对自己的实现跑验收测试。
+4. 给测试至少加两个否定或边界例子。
+5. 完成实验后再对照参考实现比较你的做法。
 
 ```bash
+# 从仓库根目录运行：用参考实现跑验收测试
 python scripts/check.py 68-cosine-geometry
+
+# 用 exercise.py 里自己的实现跑同样的测试
 python scripts/check.py 68-cosine-geometry --exercise
 ```
 
-### 进阶作业：从反例到验证
+第一条命令用参考实现跑测试，第二条用你的实现跑同样的测试。两条都必须通过。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+测试失败时先读失败信息：它会点名是哪条契约断了。
 
-<details><summary>参考设计、实验方案及验收</summary>
+进阶作业：用余弦和原始点积分别给一个查询的几篇文档排序，报告两种排序意见不一致的查询。
+参考设计在教材第 12 节 Q4。
 
-测单位归一、尺度不变、反向/正交、零极值稳定范数。冻结标注语料比点/余弦排名，报检索及数误。相似非概率除非校准。
+## 链接
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- 完整教材：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md) · [Full textbook](TEXTBOOK.md)
+- 动手实验：[exercise.py](exercise.py)
+- 参考实现：[solution.py](solution.py)
+- 验收测试：[test_lab.py](test_lab.py)
+- 进阶研读：[DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) · [Deep dive](DEEP_DIVE.md)
