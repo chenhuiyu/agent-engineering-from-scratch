@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>89-import-graph-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 89-import-graph-1 — generated from docs/diagrams/mermaid/89-import-graph-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Parse source", "label_zh": "Parse source"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Walk import nodes", "label_zh": "Walk import nodes"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Preserve relative levels", "label_zh": "Preserve relative levels"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Dependency names", "label_zh": "Dependency names"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "89-import-graph-1", "title": {"en": "Static import dependency extraction"}, "desc": {"en": "Flowchart: Parse source to Dependency names (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('89-import-graph-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
