@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>80-weighted-lru-1 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 80-weighted-lru-1 — generated from docs/diagrams/mermaid/80-weighted-lru-1.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "LR", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Incoming value bytes", "label_zh": "Incoming value bytes"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Check byte budget", "label_zh": "Check byte budget"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Evict oldest", "label_zh": "Evict oldest"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Store and update weight", "label_zh": "Store and update weight"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "80-weighted-lru-1", "title": {"en": "Byte-budgeted LRU cache"}, "desc": {"en": "Flowchart: Incoming value bytes to Store and update weight (4 steps, 3 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('80-weighted-lru-1');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
