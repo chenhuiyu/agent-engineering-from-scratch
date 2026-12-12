@@ -1,111 +1,68 @@
-# Self-Consistency 与答案聚合
+<!-- landing-page -->
+# Self-consistency 与答案聚合
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../18-sampling/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.md) · [前置知识](../18-sampling/README.zh-CN.md)
+
+> **读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**——完整的教材式讲解，包括故事引入、定义、worked example、逐行代码讲解、失败模式、推导，以及带完整解答的习题 Q1–Q5。
 
 **L5 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+## 你会学到什么
 
-Self-Consistency 采样多条推理路径并聚合归一化最终答案。投票可降低部分独立错误，但相关错误可能主导；评估前固定答案归一化。报告总覆盖率时不能静默丢弃拒答。
+- 如何用归一化后的相对多数投票聚合几个采样答案。
+- 为什么支持度要除以全部样本，包括拒答。
+- 多数什么时候有帮助、什么时候有害，以及相关性为什么吃掉收益。
+- 平局如何被确定性地打破，支持度为什么必须和胜出者一起走。
+- 归一化器能合并什么、不能合并什么，以及它为什么就是选票。
 
-![Self-consistency and answer aggregation](../../docs/diagrams/mermaid/75-self-consistency-1.svg)
+## 需要准备什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 或更新版本，只用标准库。
+- 不需要 GPU、API key、账号和联网。
+- 一个终端和一个文本编辑器。
+- 大约 90–180 分钟，含习题。
 
-```
-graph LR
-    A["Sample answers"] -->
-    B["Normalize"] -->
-    C["Count votes"] -->
-    D["Report coverage"]
-```
-</details>
+## 这节课的位置
 
-## 2. 手算或故障案例
+- 前置：[第 18 课，数值稳定性与采样](../18-sampling/README.zh-CN.md)，采样第一次出现的地方；以及[第 62 课，pass@k](../62-pass-at-k/README.zh-CN.md)，它度量池里有什么。
+- 后续：[第 76 课，best-of-N](../76-best-of-n/README.zh-CN.md)，它用验证器给候选打分，而不是对它们投票。
+- 在教材主线里，这是采样与选择三章的第二章：第 62 课度量池子，本章对池子投票（75），第 76 课用验证器从池子里挑。
 
-['2',' 2 ','3',None] 得胜者 '2'，支持 2/4，一次拒答。
+## 学完的标准
 
-## 3. 动手实验
+- 全部实验测试通过（见下）。
+- 你能手数四个样本的投票，并解释支持度为什么是 0.5。
+- 你能从二项式尾巴算出 p = 0.6、n = 5 时多数答对的概率。
+- 你能解释 n = 4 时的平局为什么说明样本数应该取奇数。
+- 你能说清全票通过什么时候是证据，什么时候只是一致。
 
-vote 对非空字符串 strip/casefold，返回赢家或 None、总样本支持率及拒答数；平局字典序。
+## 跑实验
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+1. 先读 [test_lab.py](test_lab.py)：每个测试都点名了它保护的契约。
+2. 在 [exercise.py](exercise.py) 里实现 `vote(answers)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 75-self-consistency --exercise
-python scripts/check.py 75-self-consistency
 ```
 
-## 4. 消融与研究作业
-
-固定候选数比较独立与共享错误采样，纳入拒答与输出 token 成本。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/2203.11171
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Self-consistency 采多个推理回答聚合规范最终答案，常多数投票。正确稳定出现时利用分歧，但相关错及归一错误减益；增加生成，不验证证据。
-
-### 先预测，再看答案
-
-**问题：** 五独立二元答正确 p=.6，多数正确概率？
-
-<details><summary>完整参考解析</summary>
-
-Σ j3..5 二项=.68256。若完全相关错，多数仍.6。多类时相对多数不同二元绝对多数。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def vote(answers):
-    from collections import Counter
-    answers=list(answers)
-    if not answers:raise ValueError("no samples")
-    counts=Counter()
-    abstain=0
-    for a in answers:
-        if a is None or isinstance(a,str) and not a.strip():abstain+=1
-        elif isinstance(a,str):counts[a.strip().casefold()]+=1
-        else:raise ValueError("invalid answer")
-    if not counts:return None,0.,abstain
-    winner=min(counts,key=lambda a:(-counts[a],a))
-    return winner,counts[winner]/len(answers),abstain
-```
-
-</details>
+4. 和参考实现对比：
 
 ```bash
 python scripts/check.py 75-self-consistency
-python scripts/check.py 75-self-consistency --exercise
 ```
 
-### 进阶作业：从反例到验证
+第二条命令用 [solution.py](solution.py) 跑同一套测试。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 实验之后
 
-<details><summary>参考设计、实验方案及验收</summary>
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，它是本章的进阶 companion。
+- 继续[第 76 课，best-of-N](../76-best-of-n/README.zh-CN.md)。
 
-冻结候选及答案规范，比首选/相对多数/验证/Oracle 等样。潜错扫样本相关，报准确平局 token 不确定。不要求暴露私推理，评价最终答案及证据。
+## 文件
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，从这里开始。
+- [exercise.py](exercise.py)——实验：实现相对多数投票。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——进阶阅读：投票、相关性、答案归一化和分层实验。

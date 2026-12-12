@@ -1,106 +1,68 @@
+<!-- landing-page -->
 # 独立验证器驱动 Best-of-N
 
-[English](README.md) · [课程首页](../../README.zh-CN.md) · [前置课](../75-self-consistency/README.zh-CN.md)
+[English](README.md) · [课程主页](../../README.md) · [前置知识](../75-self-consistency/README.zh-CN.md)
+
+> **读完整章节：[TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)**——完整的教材式讲解，包括故事引入、定义、worked example、逐行代码讲解、失败模式、推导，以及带完整解答的习题 Q1–Q5。
 
 **L5 · 90–180 分钟 · Python 3.11+ 标准库**
 
-## 1. 原理与数学或工程契约
+## 你会学到什么
 
-Best-of-N 生成候选后选验证器分数最大者；Oracle 选择仅为上界而非可部署方法。验证器偏差可能随 N 放大错误。使用显式预算，Oracle 标签仅用于离线报告选择 Regret。
+- 如何在硬预算下，从候选流里选出验证器分数最高的那个。
+- 为什么预算限制了选择器能看到的东西，预算之外的分数为什么永远不被检查。
+- oracle 上限是什么，它和选择器之间的差距如何定义验证器 regret，什么时候问题出在池子。
+- 为什么带噪声分数的最大值随 N 增长，哪怕真实质量并没有增长。
+- 如何诚实地报告选择：选中准确率、oracle、regret 和成本。
 
-![Best-of-N with an independent verifier](../../docs/diagrams/mermaid/76-best-of-n-1.svg)
+## 需要准备什么
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 或更新版本，只用标准库。
+- 不需要 GPU、API key、账号和联网。
+- 一个终端和一个文本编辑器。
+- 大约 90–180 分钟，含习题。
 
-```
-graph LR
-    A["Candidate stream"] -->
-    B["Budget"] -->
-    C["Verifier scores"] -->
-    D["Select best"]
-```
-</details>
+## 这节课的位置
 
-## 2. 手算或故障案例
+- 前置：[第 62 课，pass@k](../62-pass-at-k/README.zh-CN.md)，它度量 oracle 上限；以及[第 75 课，self-consistency](../75-self-consistency/README.zh-CN.md)，它投票而不是打分。
+- 后续：[第 77 课，A\* 图搜索](../77-a-star/README.zh-CN.md)，选择在那里变成图里的一条路径。
+- 在教材主线里，这是采样与选择三章的第三章：第 62 课度量池子，第 75 课对池子投票，本章用验证器从池子里挑（76）。
 
-候选 [(A,.9),(B,.8)]、预算 1 选 A；平局取首个。
+## 学完的标准
 
-## 3. 动手实验
+- 全部实验测试通过（见下）。
+- 你能追踪两个候选在预算为 1 和 2 时的选择，并解释答案为什么不一样。
+- 你能算出 p = 0.3、N = 4 时 oracle 的成功率和首选验证器的 regret。
+- 你能解释预算之外的 NaN 为什么永远不报错。
+- 你能说清上升的选中分数什么时候有意义，什么时候只说明 N 变大了。
 
-select 仅考虑前 budget 项，每项为 (答案,分数)；返回选中项，无候选返回 None。
+## 跑实验
 
-阅读[测试](test_lab.py)，独立实现[练习](exercise.py)，再对照[参考实现](solution.py)。
+1. 先读 [test_lab.py](test_lab.py)：每个测试都点名了它保护的契约。
+2. 在 [exercise.py](exercise.py) 里实现 `select(candidates, budget)`。
+3. 用你的实现跑测试：
 
 ```bash
 python scripts/check.py 76-best-of-n --exercise
-python scripts/check.py 76-best-of-n
 ```
 
-## 4. 消融与研究作业
-
-噪声验证器扫描 N，绘制 Oracle 与实际准确率和计算成本；测试前冻结验证器。
-
-比较前固定数据/负载、种子、版本、评价协议与预算。记录全部失败与不确定性，不将离线模拟器冒充生产或真实模型结果。
-
-## 5. 验收
-
-通过测试，推导核心公式或不变量，补一个原创边界反例，说明时间/空间复杂度及生产局限。
-
-## 6. 延伸阅读
-
-- https://arxiv.org/abs/2203.02155
-
-<!-- editorial-v1:start -->
-## 概念、手算与解题
-
-### 为什么需要这个机制？
-
-Best-of-N 生成多个候选按验证器选。Oracle pass@N 衡正确候选存在；噪声验证器可选错。N 增可放大选择偏差，极端噪声高分；比较验证器固定候选。
-
-### 先预测，再看答案
-
-**问题：** 独立候选正确.3,N4，Oracle 成功？验证器总首选？
-
-<details><summary>完整参考解析</summary>
-
-Oracle=.7599；首选=.3，差.4599非学习验证器自动可回收。相关回答破独立公式。
-
-</details>
-
-### 原始编程练习的完整参考实现
-
-先独立完成 [exercise.py](exercise.py)，再读以下代码。用 [test_lab.py](test_lab.py) 中的正常和失败输入追踪执行路径：每个分支保护什么契约？哪些假设在真实系统中不成立？
-
-<details><summary>展开参考实现（来自 solution.py）</summary>
-
-```python
-def select(candidates,budget):
-    import math,itertools
-    if type(budget) is not int or budget<1:raise ValueError("invalid budget")
-    best=None
-    for a,s in itertools.islice(candidates,budget):
-        if not math.isfinite(s):raise ValueError("invalid score")
-        if best is None or s>best[1]:best=(a,s)
-    return best
-```
-
-</details>
+4. 和参考实现对比：
 
 ```bash
 python scripts/check.py 76-best-of-n
-python scripts/check.py 76-best-of-n --exercise
 ```
 
-### 进阶作业：从反例到验证
+第二条命令用 [solution.py](solution.py) 跑同一套测试。
 
-**问题：** 如何将这个机制扩展到更复杂的任务，并判断它是否真的有效？
+## 实验之后
 
-<details><summary>参考设计、实验方案及验收</summary>
+- 读 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)，它是本章的进阶 companion。
+- 继续[第 77 课，A\* 图搜索](../77-a-star/README.zh-CN.md)。
 
-模拟标签与分=质量+噪声，扫 N/噪声，等生成比首/随机/最佳/多数/Oracle。报选择准确、Regret、token 和评分开销；Dev 冻验证器，审计高分错。
+## 文件
 
-扩展题为开放研究题，上述是参考解题方案而非声称全部扩展代码已实现。提交新增测试、实际结果、反例和局限，区分机制验证与生产性能。
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.zh-CN.md](TEXTBOOK.zh-CN.md)——完整章节，从这里开始。
+- [exercise.py](exercise.py)——实验：实现带预算的选择器。
+- [solution.py](solution.py)——参考实现。
+- [test_lab.py](test_lab.py)——你的实现必须通过的测试。
+- [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md)——进阶阅读：次序统计量、验证器选择偏差和分层实验。

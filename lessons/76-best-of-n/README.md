@@ -1,106 +1,68 @@
+<!-- landing-page -->
 # Best-of-N with an independent verifier
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../75-self-consistency/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+## What you will learn
 
-Best-of-N generates candidates then selects the largest verifier score; oracle selection is an upper bound, not a deployable method. A biased verifier can amplify errors as N grows. Use an explicit budget and report selection regret against oracle labels only during offline evaluation.
+- How to select the highest verifier score from a candidate stream under a hard budget.
+- Why the budget caps what the selector ever sees, and why a score beyond the budget is never checked.
+- What the oracle ceiling is, how the gap to it defines verifier regret, and when the pool is the problem.
+- Why the maximum of noisy scores grows with N even when true quality does not.
+- How to report selection honestly: selected accuracy, oracle, regret, and cost.
 
-![Best-of-N with an independent verifier](../../docs/diagrams/mermaid/76-best-of-n-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Candidate stream"] -->
-    B["Budget"] -->
-    C["Verifier scores"] -->
-    D["Select best"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 62, pass@k](../62-pass-at-k/README.md), which measures the oracle ceiling, and [Lesson 75, self-consistency](../75-self-consistency/README.md), which votes instead of scoring.
+- Leads to: [Lesson 77, A\* graph search](../77-a-star/README.md), where selection becomes a path through a graph.
+- In the textbook arc, this is the third of three chapters on sampling and selection: measuring the pool in Lesson 62, voting over it in Lesson 75, and picking from it with a verifier here (76).
 
-Candidates [(A,.9),(B,.8)], budget 1 selects A; ties use first position.
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can trace selection on two candidates with budgets 1 and 2 and explain why the answers differ.
+- You can compute the oracle success rate for p = 0.3 and N = 4, and the regret of a first-candidate selector.
+- You can explain why a NaN beyond the budget never raises.
+- You can state when a rising selected score means something and when it only means N grew.
 
-select(candidates,budget) considers the first budget items, each (answer,score); returns the chosen pair or None for no candidates.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `select(candidates, budget)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 76-best-of-n --exercise
-python scripts/check.py 76-best-of-n
 ```
 
-## 4. Ablation and research assignment
-
-Sweep N with noisy verifier scores, plot oracle vs actual accuracy and compute cost; freeze verifier before test evaluation.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2203.02155
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Best-of-N generates several candidates and selects by a verifier. Oracle pass@N measures existence of a correct candidate; a noisy verifier may choose an incorrect one. Increasing N can amplify selection bias, because extreme noise receives high scores. Fix candidates when comparing verifiers.
-
-### Predict before revealing the answer
-
-**Question:** Independent candidate success .3, N=4. Oracle success? If verifier always chooses first?
-
-<details><summary>Worked answer</summary>
-
-Oracle 1−.7⁴=.7599; first selection=.3. The gap .4599 is not automatically recoverable by a learned verifier. Correlated completions invalidate independent formula.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def select(candidates,budget):
-    import math,itertools
-    if type(budget) is not int or budget<1:raise ValueError("invalid budget")
-    best=None
-    for a,s in itertools.islice(candidates,budget):
-        if not math.isfinite(s):raise ValueError("invalid score")
-        if best is None or s>best[1]:best=(a,s)
-    return best
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 76-best-of-n
-python scripts/check.py 76-best-of-n --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 77, A\* graph search](../77-a-star/README.md).
 
-Simulate labels and verifier score=quality+noise; sweep N/noise and compare first/random/best/majority/oracle under equal generation. Report selected accuracy, oracle regret, tokens and scoring overhead; freeze verifier on dev. Audit high-score false positives.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the budgeted selector.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: order statistics, verifier selection bias, and a layered experiment.

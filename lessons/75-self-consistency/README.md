@@ -1,111 +1,68 @@
+<!-- landing-page -->
 # Self-consistency and answer aggregation
 
 [中文讲义](README.zh-CN.md) · [Course home](../../README.md) · [Prerequisite](../18-sampling/README.md)
 
+> **Read the full chapter: [TEXTBOOK.md](TEXTBOOK.md)** — the complete textbook treatment, with the story, the definitions, worked examples, the code explained line by line, the failure modes, the derivations, and exercises Q1–Q5 with full solutions.
+
 **L5 · 90–180 min · Python 3.11+ standard library**
 
-## 1. Theory and mathematical or engineering contract
+## What you will learn
 
-Self-consistency samples several candidate reasoning paths and aggregates normalized final answers. Majority voting reduces some independent errors, but correlated failure can dominate; answer normalization must be fixed before evaluation. An abstention should not be silently dropped when reporting total coverage.
+- How to aggregate several sampled answers by normalized plurality vote.
+- Why support is divided by all samples, abstentions included.
+- When the majority helps, when it hurts, and why correlation eats the gain.
+- How ties are broken deterministically, and why the support must travel with the winner.
+- What a normalizer can and cannot merge, and why it is the ballot.
 
-![Self-consistency and answer aggregation](../../docs/diagrams/mermaid/75-self-consistency-1.svg)
+## What you need
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
+- Python 3.11 or newer, standard library only.
+- No GPU, no API key, no account, no network access.
+- A terminal and a text editor.
+- About 90–180 minutes, including the exercises.
 
-```
-graph LR
-    A["Sample answers"] -->
-    B["Normalize"] -->
-    C["Count votes"] -->
-    D["Report coverage"]
-```
-</details>
+## Where this lesson sits
 
-## 2. Worked example
+- Builds on: [Lesson 18, numerical stability and sampling](../18-sampling/README.md), where sampling first appears, and [Lesson 62, pass@k](../62-pass-at-k/README.md), which measures what is in the pool.
+- Leads to: [Lesson 76, best-of-N](../76-best-of-n/README.md), which scores candidates with a verifier instead of voting over them.
+- In the textbook arc, this is the second of three chapters on sampling and selection: measuring the pool in Lesson 62, voting over it here (75), and picking from it with a verifier in Lesson 76.
 
-Answers ['2',' 2 ','3',None] give winner '2', support 2/4, one abstention.
+## Done means
 
-## 3. Hands-on lab
+- All lab tests pass (see below).
+- You can count the vote for four samples by hand and explain why the support is 0.5.
+- You can compute the majority probability for p = 0.6 and n = 5 from the binomial tail.
+- You can explain why a tie at n = 4 argues for odd sample counts.
+- You can state when a unanimous vote is evidence and when it is only agreement.
 
-vote(answers) strips and casefolds nonempty strings; returns winner or None, support over all samples, and abstention count. Ties lexicographic.
+## Run the lab
 
-Read [tests](test_lab.py), implement [exercise.py](exercise.py), then compare [solution.py](solution.py).
+1. Read [test_lab.py](test_lab.py): each test names the contract it protects.
+2. Implement `vote(answers)` in [exercise.py](exercise.py).
+3. Run the tests against your implementation:
 
 ```bash
 python scripts/check.py 75-self-consistency --exercise
-python scripts/check.py 75-self-consistency
 ```
 
-## 4. Ablation and research assignment
-
-Compare independent and shared-error sampling at fixed candidate count, including abstention and output-token cost.
-
-Fix the dataset or workload, seed, version, evaluation protocol and budgets before comparing. Record every failure and uncertainty; do not present an offline simulator as a production or real model result.
-
-## 5. Mastery check
-
-Pass the tests, derive the core formula or invariant, add one original boundary case and document time/space complexity and production limitations.
-
-## 6. Further reading
-
-- https://arxiv.org/abs/2203.11171
-
-<!-- editorial-v1:start -->
-## Concepts, worked examples and solutions
-
-### Why does this mechanism matter?
-
-Self-consistency samples several reasoning outputs and aggregates normalized final answers, often by majority vote. It exploits disagreement when correct solutions appear consistently, but correlated mistakes or answer-normalization errors reduce benefit. It consumes additional generation and does not verify evidence.
-
-### Predict before revealing the answer
-
-**Question:** Five independent binary answers each correct with p=.6. Probability majority correct?
-
-<details><summary>Worked answer</summary>
-
-Σ_{j=3..5} C(5,j).6^j.4^(5−j)=.68256. If all answers share a perfectly correlated error, majority correct remains .6. With multiclass answers, plurality differs from binary majority.
-
-</details>
-
-### Complete reference implementation for the original coding exercise
-
-Implement [exercise.py](exercise.py) independently first. Then trace the normal and failure cases in [test_lab.py](test_lab.py): which contract does each branch protect, and which assumptions would fail in production?
-
-<details><summary>Reveal reference implementation (from solution.py)</summary>
-
-```python
-def vote(answers):
-    from collections import Counter
-    answers=list(answers)
-    if not answers:raise ValueError("no samples")
-    counts=Counter()
-    abstain=0
-    for a in answers:
-        if a is None or isinstance(a,str) and not a.strip():abstain+=1
-        elif isinstance(a,str):counts[a.strip().casefold()]+=1
-        else:raise ValueError("invalid answer")
-    if not counts:return None,0.,abstain
-    winner=min(counts,key=lambda a:(-counts[a],a))
-    return winner,counts[winner]/len(answers),abstain
-```
-
-</details>
+4. Compare with the reference implementation:
 
 ```bash
 python scripts/check.py 75-self-consistency
-python scripts/check.py 75-self-consistency --exercise
 ```
 
-### Advanced exercise: from counterexamples to validation
+The second command runs the same tests against [solution.py](solution.py).
 
-**Question:** How would you extend the mechanism to a more complex task and determine whether it actually helps?
+## After the lab
 
-<details><summary>Reference design, experiment and acceptance criteria</summary>
+- Read [DEEP_DIVE.md](DEEP_DIVE.md) for the advanced companion to this chapter.
+- Continue to [Lesson 76, best-of-N](../76-best-of-n/README.md).
 
-Freeze candidate pools and answer normalizer; compare first, plurality, verifier and oracle at matched samples. Sweep sample count and correlation using latent error model, report accuracy, ties, tokens and uncertainty. Do not expose private reasoning as a requirement; evaluate final answers and evidence.
+## Files
 
-This is an open research question with a reference design, not a claim that every extension was implemented. Submit new tests, actual results, counterexamples and limitations; distinguish mechanism validation from production performance.
-
-</details>
-<!-- editorial-v1:end -->
+- [TEXTBOOK.md](TEXTBOOK.md) — the full chapter. Start here.
+- [exercise.py](exercise.py) — the lab: implement the plurality vote.
+- [solution.py](solution.py) — the reference implementation.
+- [test_lab.py](test_lab.py) — the tests your implementation must pass.
+- [DEEP_DIVE.md](DEEP_DIVE.md) — advanced reading: voting, correlation, answer normalization, and a layered experiment.
