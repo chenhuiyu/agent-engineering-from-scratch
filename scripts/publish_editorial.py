@@ -245,12 +245,15 @@ def main():
     args = p.parse_args()
     lessons=read_rows("lessons")
     papers=read_rows("papers")
+    longform=set(json.loads((ROOT/"editorial/longform-lessons.json").read_text(encoding="utf-8")))
+    assert longform <= {r["id"] for r in lessons}
     assert {r["id"] for r in lessons}=={p.parent.name for p in (ROOT/"lessons").glob("*/test_lab.py")}
     assert {r["id"] for r in papers}=={f"{i:02d}" for i in range(1,51)}-{"06","16"}
     for zh in (False,True):
         suffix=".zh-CN" if zh else ""
         for r in lessons:
-            publish(ROOT/"lessons"/r["id"]/f"README{suffix}.md",block(r,zh),args.check)
+            if r["id"] not in longform:
+                publish(ROOT/"lessons"/r["id"]/f"README{suffix}.md",block(r,zh),args.check)
             publish(ROOT/"lessons"/r["id"]/f"DEEP_DIVE{suffix}.md",advanced_block(r,zh),args.check)
         for r in papers:
             publish(ROOT/"papers"/f'{r["id"]}{suffix}.md',block(r,zh,paper=True),args.check)
