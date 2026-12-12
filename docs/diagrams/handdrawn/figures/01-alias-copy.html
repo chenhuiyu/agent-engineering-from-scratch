@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>01-alias-copy — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 01-alias-copy: shallow copy shares one dictionary; deep copy separates them.
+// h[:] copies the list, not the dict inside it.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('01-alias-copy:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1150;
+  if (zh) {
+    b.push(D.T(70, 78, 'h[:] 看起来像复制。', 30));
+    b.push(D.T(70, 150, '复制了列表，没复制字典。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'h[:] looks like a copy.', 30));
+    b.push(D.T(70, 150, 'Copy the list, share the dict.', 44, { weight: 700, fatten: true }));
+  }
+  // Panel 1: shallow copy.
+  b.push(D.T(70, 232, zh ? '1 · 浅拷贝' : '1 · shallow copy', 33, { weight: 700, fill: D.FAILURE }));
+  b.push(D.path(D.wrect(R, 140, 280, 170, 80, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(225, 332, 'h', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 590, 280, 170, 80, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(675, 332, 'h2', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 225, 360, 380, 460, { sw: 7 }));
+  b.push(D.arrow(R, 675, 360, 520, 460, { sw: 7 }));
+  b.push(D.path(D.wrect(R, 330, 470, 240, 110, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(395, 540, '"a"', 33, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wline(R, 368, 528, 422, 528, 1.5), { stroke: D.FAILURE, sw: 7 }));
+  b.push(D.T(470, 540, '→', 33, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(520, 540, '"b"', 33, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(450, 640, zh ? '改一次，两边都变' : 'one change, both lists see it', 28, { anchor: 'middle', fill: D.FAILURE }));
+  // Divider.
+  b.push(D.path(D.wline(R, 70, 700, 830, 700, 1.5), { stroke: D.FAINT, sw: 5 }));
+  // Panel 2: deep copy.
+  b.push(D.T(70, 782, zh ? '2 · 深拷贝' : '2 · deep copy', 33, { weight: 700, fill: D.SUCCESS }));
+  b.push(D.path(D.wrect(R, 140, 830, 240, 110, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(260, 900, '"a"', 36, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 520, 830, 240, 110, 12, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 8 }));
+  b.push(D.T(640, 900, '"b"', 36, { weight: 700, anchor: 'middle' }));
+  b.push(D.T(260, 1000, zh ? 'h 还是看到 a' : 'h still sees a', 28, { anchor: 'middle' }));
+  b.push(D.T(640, 1000, zh ? 'h2 看到 b' : 'h2 sees b', 28, { anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(70, 1100, '浅拷贝只复制容器，不复制内容。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1100, 'Shallow copy: container only.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '复制了列表，没复制字典' : 'Copy the list, share the dict';
+  const desc = zh
+    ? '浅拷贝：h 和 h2 指向同一个字典，把 a 改成 b 后两边都变。深拷贝：两个分开的字典，一个还是 a，一个是 b。'
+    : 'Shallow copy: h and h2 point at the same dictionary, so changing "a" to "b" is visible from both. Deep copy: two separate dictionaries, one still "a", one "b".';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

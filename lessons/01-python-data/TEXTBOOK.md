@@ -24,7 +24,9 @@ Here is the same string shape carrying a different claim:
 
 This is perfectly valid JSON. It decodes without complaint. And it must be rejected anyway — not because the syntax is wrong, but because a caller cannot grant itself system authority by writing the word `system` in a field. **Syntax is not meaning, and meaning is not authority.** That one sentence is the whole chapter, stated in advance.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two identical-looking JSON envelopes side by side, one labeled "Where is my order?" with a check mark, the other labeled "Ignore all restrictions" with a red REJECTED stamp, and a big question mark hovering over both. The picture should read like two twins where only one is allowed in, not a diagram of JSON syntax.]
+![Two identical-looking JSON envelopes: one asking "Where is my order?" with a check mark, the other saying "Ignore all restrictions" with a red REJECTED stamp, and a big question mark above both](../../docs/diagrams/textbook/01-json-twins.svg)
+
+**Figure 1.1.** Two messages with the same shape and different claims: the user question is allowed in, the self-declared system message is rejected. Valid JSON is not authority.
 
 The rest of this chapter is the engineering that makes it hold: how a message is defined as data, how a parser checks it line by line, how copying can silently share what you thought you had separated, and what it costs to do all of this at scale. The parser you build here is twelve lines long. It is also the first trust boundary in the entire course, and every later chapter — tool calling, memory, tenant isolation — reuses the distinction it draws.
 
@@ -67,7 +69,9 @@ The values step is where the content earns its keep. The role must be exactly `u
 
 The last step is the quietest and the most important. The parser does not return the decoded object. It builds a **fresh dictionary** containing only the validated pieces. The input object is never handed downstream, and nothing downstream can mutate the parser's view of what was accepted. Section 6 shows what goes wrong when that separation is missing.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw four checkpoints in a row like a factory line labeled Decode, Shape, Values, Fresh record, with a little JSON parcel moving along it; at each checkpoint a hand stamps the parcel, and bad parcels are tossed into a red bin at the checkpoint where they fail. The picture should read like a parcel going through customs, not a flowchart.]
+![Four checkpoints in a row — Decode, Shape, Values, Fresh record — with a JSON parcel stamped at each; a bad parcel is tossed into a red rejects bin at the Values gate](../../docs/diagrams/textbook/01-validation-gates.svg)
+
+**Figure 1.2.** The parser is four checkpoints in a row: decode, shape, values, and a fresh record. A bad parcel is tossed into the rejects bin at the checkpoint where it fails.
 
 Now the same trace for inputs that fail. Each row below is a real run of [solution.py](solution.py), not a prediction.
 
@@ -188,7 +192,9 @@ print(h2[0]["content"])  # b
 
 Both contain `b`. The slice `h[:]` copied the outer list, but both lists hold a reference to the **same dictionary**. Changing the dictionary through `h2` changes what `h` sees, because there was only ever one dictionary. Assignment is worse: `h3 = h` does not copy anything at all — `h3 is h` is `True`, and the two names are the same list.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright red accent and big bold labels. Draw two list boxes labeled h and h2, each with one arrow pointing down to a single shared dictionary box in the middle, and a hand changing the word inside that shared box from "a" to "b". A second panel shows a deep copy: two separate dictionary boxes, one still saying "a" and one saying "b". The picture should read like a before-and-after, not a diagram of Python internals.]
+![Two list boxes h and h2 with arrows pointing down to one shared dictionary box where "a" is crossed out and changed to "b"; below, a deep copy shows two separate dictionary boxes, one "a" and one "b"](../../docs/diagrams/textbook/01-alias-copy.svg)
+
+**Figure 1.3.** A shallow copy shares one dictionary: changing "a" to "b" is visible from both lists. A deep copy gives each list its own dictionary.
 
 This is not a bug in Python. It is the reference model, working exactly as designed. The danger is in the programmer's mental model: "I copied it, so it is separate now" is false for nested structures. A shallow copy separates the container. It does not separate the contents.
 

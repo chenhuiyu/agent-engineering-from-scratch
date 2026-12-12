@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>01-validation-gates — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 01-validation-gates: a JSON parcel goes through four checkpoints like customs.
+// Decode, Shape, Values, Fresh record; bad parcels are tossed into a red bin where they fail.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('01-validation-gates:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  if (zh) {
+    b.push(D.T(70, 78, '一个包裹过海关。', 30));
+    b.push(D.T(70, 150, '四道章，出来一个新记录。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'A parcel goes through customs.', 30));
+    b.push(D.T(70, 150, 'Four stamps, one fresh record.', 44, { weight: 700, fatten: true }));
+  }
+  const gates = zh
+    ? [['1', '解码'], ['2', '形状'], ['3', '取值'], ['4', '新记录']]
+    : [['1', 'Decode'], ['2', 'Shape'], ['3', 'Values'], ['4', 'Fresh record']];
+  const xs = [70, 265, 460, 655];
+  for (let i = 0; i < 4; i++) {
+    const x = xs[i];
+    b.push(D.path(D.wcircle(R, x + 87, 232, 30, 2.5), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + 87, 243, gates[i][0], 28, { weight: 700, anchor: 'middle' }));
+    b.push(D.path(D.wrect(R, x, 280, 175, 120, 12, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 8 }));
+    if (i === 3 && !zh) {
+      b.push(D.T(x + 87, 338, 'Fresh', 26, { weight: 700, anchor: 'middle' }));
+      b.push(D.T(x + 87, 372, 'record', 26, { weight: 700, anchor: 'middle' }));
+    } else {
+      b.push(D.T(x + 87, 350, gates[i][1], 28, { weight: 700, anchor: 'middle' }));
+    }
+    if (i < 3) b.push(D.miniArrow(R, x + 183, 335, D.INK, 0.9));
+  }
+  // Stamps under each gate: checks pass, Values catches a bad parcel.
+  b.push(D.checkMark(R, 157, 470, 44, D.SUCCESS, 9));
+  b.push(D.checkMark(R, 352, 470, 44, D.SUCCESS, 9));
+  b.push(D.crossMark(R, 547, 470, 44, D.FAILURE, 9));
+  b.push(D.checkMark(R, 742, 470, 44, D.SUCCESS, 9));
+  // A bad parcel drops from the Values gate into the red bin.
+  b.push(D.arrow(R, 560, 500, 660, 590, { color: D.FAILURE, sw: 7 }));
+  b.push(D.path(D.wrect(R, 610, 540, 70, 60, 8, 2.0), { fill: '#FFFFFF', stroke: D.INK, sw: 7 }));
+  b.push(D.T(645, 580, '{}', 26, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 620, 620, 200, 140, 12, 2.0), { fill: '#FCE9EB', stroke: D.FAILURE, sw: 8 }));
+  b.push(D.T(720, 682, zh ? '废品箱' : 'rejects', 30, { weight: 700, anchor: 'middle', fill: D.FAILURE }));
+  b.push(D.T(720, 724, zh ? '坏包裹' : 'bad parcels', 24, { anchor: 'middle', fill: D.MUTED }));
+  // The good parcel continues out of the last gate.
+  b.push(D.path(D.wrect(R, 120, 560, 90, 70, 8, 2.0), { fill: '#DDF5F1', stroke: D.STATE, sw: 7 }));
+  b.push(D.T(165, 607, '{}', 28, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 210, 595, 320, 595, { color: D.STATE, sw: 7 }));
+  b.push(D.T(330, 607, zh ? '新记录出去了' : 'fresh record goes on', 27, { fill: D.STATE }));
+  if (zh) {
+    b.push(D.T(70, 950, '坏包裹在哪站失败，就在哪站被扔掉。', 38, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 950, 'Bad parcels stop where they fail.', 38, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '四道章，一个新记录' : 'Four stamps, one fresh record';
+  const desc = zh
+    ? 'JSON 包裹依次经过解码、形状、取值、新记录四站；取值站发现坏包裹，把它扔进红色废品箱，好包裹以新记录继续往前。'
+    : 'A JSON parcel passes Decode, Shape, Values, and Fresh record; the Values gate tosses a bad parcel into the red rejects bin while the good one continues as a fresh record.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -63,5 +63,10 @@
     "57-concept",
     "57-worked",
     "57-quantitative"
+  ],
+  "01-python-data": [
+    "01-json-twins",
+    "01-validation-gates",
+    "01-alias-copy"
   ]
 }
