@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc"><title id="title">Same direction, different dot</title><desc id="desc">A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45 degrees.</desc><rect width="900" height="980" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Same direction, different dot.</text><text x="70" y="126" font-size="26" font-weight="400" fill="#111111">q = [1, 0], a = [1, 1], b = [2, 2]: b is a stretched 2x.</text><text x="70" y="210" font-size="30" font-weight="700" fill="#245FBB">dot product</text><path d="M200.0 330.0 L212.5 329.6 L225.0 329.5 L237.5 329.8 L250.0 329.0 L262.5 328.2 L275.0 330.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 275.0 330.0 L 253.0 339.2 L 253.0 320.8 Z" fill="#111111"/><text x="291" y="338" font-size="28" font-weight="700" fill="#111111">q</text><path d="M200.0 330.0 L212.4 317.4 L226.4 306.4 L237.8 292.8 L250.2 280.2 L261.1 266.1 L275.0 255.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 275.0 255.0 L 266.0 277.1 L 252.9 264.0 Z" fill="#245FBB"/><text x="225" y="240" font-size="28" font-weight="700" fill="#245FBB">a</text><path d="M200.0 330.0 L225.6 305.6 L248.6 278.6 L275.9 255.9 L300.4 230.4 L325.3 205.3 L350.0 180.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 350.0 180.0 L 341.0 202.1 L 327.9 189.0 Z" fill="#245FBB"/><text x="358" y="172" font-size="28" font-weight="700" fill="#245FBB">b</text><circle cx="200" cy="330" r="8" fill="#111111"/><text x="560" y="300" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">q · a = 1</text><text x="560" y="348" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">q · b = 2</text><text x="560" y="396" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">different!</text><path d="M70.0 460.0 L196.7 458.6 L323.3 460.8 L450.0 460.8 L576.7 458.9 L703.3 459.7 L830.0 460.0" fill="none" stroke="#8A94A6" stroke-width="3"/><text x="70" y="530" font-size="30" font-weight="700" fill="#245FBB">cosine: divide by the lengths</text><path d="M200.0 700.0 L212.5 700.4 L225.0 698.0 L237.5 701.2 L250.0 698.1 L262.5 700.3 L275.0 700.0" fill="none" stroke="#111111" stroke-width="7"/><path d="M 275.0 700.0 L 253.0 709.2 L 253.0 690.8 Z" fill="#111111"/><text x="291" y="708" font-size="28" font-weight="700" fill="#111111">q</text><path d="M200.0 700.0 L208.8 691.1 L216.8 681.5 L227.2 674.2 L235.5 664.8 L245.5 657.2 L253.0 647.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 253.0 647.0 L 244.0 669.1 L 230.9 656.0 Z" fill="#245FBB"/><path d="M212.0 698.0 L220.1 689.4 L229.6 682.2 L236.3 672.3 L244.9 664.2 L252.7 655.3 L262.0 648.0" fill="none" stroke="#245FBB" stroke-width="5"/><text x="262" y="638" font-size="28" font-weight="700" fill="#245FBB">â = b̂</text><circle cx="200" cy="700" r="8" fill="#111111"/><text x="560" y="660" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">cos(q, a) = 0.7071</text><text x="560" y="708" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">cos(q, b) = 0.7071</text><text x="560" y="756" font-size="28" font-weight="700" fill="#177245" text-anchor="middle">same! angle 45° both</text><text x="70" y="880" font-size="28" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Dot product mixes length in. Cosine keeps direction alone.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc">
+<title id="title">Same direction, different dot</title>
+<desc id="desc">A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45 degrees.</desc>
+<rect width="1200" height="1060" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="93.3" y="89.7" font-size="44" font-weight="700" fill="#111111">Same direction, different dot.</text>
+<text x="93.3" y="144.9" font-size="26" fill="#111111">q = [1, 0], a = [1, 1], b = [2, 2]: b is a stretched 2x.</text>
+<text x="93.3" y="241.5" font-size="30" font-weight="700" fill="#245FBB">dot product</text>
+<line x1="266.7" y1="379.5" x2="366.7" y2="379.5" stroke="#111111" stroke-width="7"/>
+<path d="M 366.7 379.5 L 346.6 388.5 L 346.6 370.5 Z" fill="#111111"/>
+<line x1="266.7" y1="379.5" x2="366.7" y2="293.2" stroke="#245FBB" stroke-width="7"/>
+<path d="M 366.7 293.2 L 357.4 313.1 L 345.6 299.5 Z" fill="#245FBB"/>
+<line x1="266.7" y1="379.5" x2="466.7" y2="207.0" stroke="#245FBB" stroke-width="7"/>
+<path d="M 466.7 207.0 L 457.3 226.9 L 445.6 213.3 Z" fill="#245FBB"/>
+<circle cx="266.7" cy="379.5" r="9.6" fill="#111111"/>
+<text x="388.0" y="388.7" font-size="28" font-weight="700" fill="#111111">q</text>
+<text x="300.0" y="276.0" font-size="28" font-weight="700" fill="#245FBB">a</text>
+<text x="477.3" y="197.8" font-size="28" font-weight="700" fill="#245FBB">b</text>
+<text x="746.7" y="345.0" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">q · a = 1</text>
+<text x="746.7" y="400.2" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">q · b = 2</text>
+<text x="746.7" y="455.4" font-size="28" font-weight="700" fill="#B4233A" text-anchor="middle">different!</text>
+<line x1="93.3" y1="529.0" x2="1106.7" y2="529.0" stroke="#8A94A6" stroke-width="3"/>
+<text x="93.3" y="609.5" font-size="30" font-weight="700" fill="#245FBB">cosine: divide by the lengths</text>
+<line x1="266.7" y1="805.0" x2="366.7" y2="805.0" stroke="#111111" stroke-width="7"/>
+<path d="M 366.7 805.0 L 346.6 814.0 L 346.6 796.0 Z" fill="#111111"/>
+<line x1="266.7" y1="805.0" x2="337.3" y2="744.0" stroke="#245FBB" stroke-width="7"/>
+<path d="M 337.3 744.0 L 328.0 763.9 L 316.2 750.3 Z" fill="#245FBB"/>
+<line x1="282.7" y1="802.7" x2="349.3" y2="745.2" stroke="#245FBB" stroke-width="5"/>
+<circle cx="266.7" cy="805.0" r="9.6" fill="#111111"/>
+<text x="388.0" y="814.2" font-size="28" font-weight="700" fill="#111111">q</text>
+<text x="349.3" y="733.7" font-size="28" font-weight="700" fill="#245FBB">â = b̂</text>
+<text x="746.7" y="759.0" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">cos(q, a) = 0.7071</text>
+<text x="746.7" y="814.2" font-size="30" font-weight="700" fill="#245FBB" text-anchor="middle">cos(q, b) = 0.7071</text>
+<text x="746.7" y="869.4" font-size="28" font-weight="700" fill="#177245" text-anchor="middle">same! angle 45° both</text>
+<text x="93.3" y="1012.0" font-size="28" font-weight="700" fill="#111111">Dot product mixes length in. Cosine keeps direction alone.</text>
+</g>
+</svg>

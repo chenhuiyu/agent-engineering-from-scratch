@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc"><title id="title">Stretch vs flip: cosine sees direction only</title><desc id="desc">Two arrows from the same dot, one short (u) and one three times longer (3u), pointing the same way, with a big equals sign between their angle labels; a third arrow (-u) points the opposite way with a minus sign over it.</desc><rect width="900" height="1120" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Stretch it: same cosine.</text><text x="70" y="132" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Flip it: minus cosine.</text><path d="M330.0 560.0 L347.5 542.2 L364.7 524.0 L383.9 507.8 L402.1 490.7 L418.8 472.0 L436.1 453.9" fill="none" stroke="#111111" stroke-width="10"/><path d="M 436.1 453.9 L 423.8 484.1 L 405.9 466.2 Z" fill="#111111"/><path d="M330.0 560.0 L381.8 505.7 L435.4 453.3 L488.8 400.6 L540.7 346.5 L594.6 294.3 L648.2 241.8" fill="none" stroke="#245FBB" stroke-width="10"/><path d="M 648.2 241.8 L 635.9 271.9 L 618.1 254.1 Z" fill="#245FBB"/><circle cx="330" cy="560" r="12" fill="#111111"/><line x1="330" y1="560" x2="580" y2="560" stroke="#8A94A6" stroke-width="5" stroke-dasharray="10 10"/><path d="M 390 560 A 60 60 0 0 0 372 518" fill="none" stroke="#111111" stroke-width="6"/><path d="M 425 560 A 95 95 0 0 0 397 493" fill="none" stroke="#245FBB" stroke-width="6"/><text x="388" y="540" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">θ</text><text x="420" y="526" font-size="24" font-weight="700" fill="#245FBB" text-anchor="middle">θ</text><text x="454.06601717798213" y="445.93398282201787" font-size="36" font-weight="700" fill="#111111">u</text><text x="660.1980515339465" y="227.8019484660536" font-size="36" font-weight="700" fill="#245FBB">3u</text><text x="560" y="700" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">θ</text><text x="660" y="700" font-size="64" font-weight="700" fill="#245FBB" text-anchor="middle">=</text><text x="760" y="700" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">θ</text><text x="560" y="750" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">angle of u</text><text x="760" y="750" font-size="24" font-weight="400" fill="#536579" text-anchor="middle">angle of 3u</text><text x="660" y="800" font-size="28" font-weight="700" fill="#245FBB" text-anchor="middle">same cosine</text><path d="M330.0 560.0 L305.5 582.6 L282.0 606.3 L260.1 631.5 L236.3 654.9 L211.3 677.0 L188.6 701.4" fill="none" stroke="#B4233A" stroke-width="10"/><path d="M 188.6 701.4 L 200.9 671.3 L 218.7 689.1 Z" fill="#B4233A"/><text x="165" y="720" font-size="36" font-weight="700" fill="#B4233A" text-anchor="end">−u</text><text x="255" y="585" font-size="64" font-weight="700" fill="#B4233A" text-anchor="middle">−</text><text x="70" y="800" font-size="28" font-weight="700" fill="#B4233A">flipped: cosine flips sign</text><text x="70" y="905" font-size="30" font-weight="400" fill="#536579">The lengths divide out; the direction stays.</text><text x="70" y="950" font-size="30" font-weight="400" fill="#536579">Flip it, and the sign flips.</text><text x="70" y="1050" font-size="38" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Cosine sees direction, not length.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1015" role="img" aria-labelledby="title desc">
+<title id="title">Stretch vs flip: cosine sees direction only</title>
+<desc id="desc">Two arrows from the same dot, one short (u) and one three times longer (3u), pointing the same way, with a big equals sign between their angle labels; a third arrow (-u) points the opposite way with a minus sign over it.</desc>
+<rect width="1200" height="1015" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="93.3" y="44.1" font-size="44" font-weight="700" fill="#111111">Stretch it: same cosine.</text>
+<text x="93.3" y="95.4" font-size="44" font-weight="700" fill="#111111">Flip it: minus cosine.</text>
+<line x1="440.0" y1="502.0" x2="581.3" y2="401.3" stroke="#111111" stroke-width="10"/>
+<path d="M 581.3 401.3 L 570.1 420.3 L 559.7 405.7 Z" fill="#111111"/>
+<line x1="440.0" y1="502.0" x2="864.0" y2="199.9" stroke="#245FBB" stroke-width="10"/>
+<path d="M 864.0 199.9 L 852.8 218.9 L 842.4 204.3 Z" fill="#245FBB"/>
+<circle cx="440.0" cy="502.0" r="15.6" fill="#111111"/>
+<line x1="440.0" y1="502.0" x2="773.3" y2="502.0" stroke="#8A94A6" stroke-width="5" stroke-dasharray="10 10"/>
+<path d="M 500.0 502.0 L 499.7 495.8 L 498.7 489.7 L 497.1 483.7 L 494.9 477.9 L 492.1 472.3 L 488.8 467.1" fill="none" stroke="#111111" stroke-width="6"/>
+<path d="M 535.0 502.0 L 534.5 492.2 L 533.0 482.5 L 530.5 473.0 L 527.0 463.8 L 522.5 455.0 L 517.2 446.7" fill="none" stroke="#245FBB" stroke-width="6"/>
+<text x="517.3" y="483.0" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">θ</text>
+<text x="560.0" y="469.7" font-size="24" font-weight="700" fill="#245FBB" text-anchor="middle">θ</text>
+<text x="605.3" y="393.7" font-size="36" font-weight="700" fill="#111111">u</text>
+<text x="880.0" y="186.6" font-size="36" font-weight="700" fill="#245FBB">3u</text>
+<text x="746.7" y="635.0" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">θ</text>
+<text x="880.0" y="635.0" font-size="64" font-weight="700" fill="#245FBB" text-anchor="middle">=</text>
+<text x="1013.3" y="635.0" font-size="40" font-weight="700" fill="#111111" text-anchor="middle">θ</text>
+<text x="746.7" y="682.5" font-size="24" fill="#536579" text-anchor="middle">angle of u</text>
+<text x="1013.3" y="682.5" font-size="24" fill="#536579" text-anchor="middle">angle of 3u</text>
+<text x="880.0" y="730.0" font-size="28" font-weight="700" fill="#245FBB" text-anchor="middle">same cosine</text>
+<line x1="440.0" y1="502.0" x2="252.0" y2="635.9" stroke="#B4233A" stroke-width="10"/>
+<path d="M 252.0 635.9 L 263.2 616.9 L 273.6 631.6 Z" fill="#B4233A"/>
+<text x="340.0" y="525.8" font-size="64" font-weight="700" fill="#B4233A" text-anchor="middle">−</text>
+<text x="220.0" y="654.0" font-size="36" font-weight="700" fill="#B4233A" text-anchor="end">−u</text>
+<text x="93.3" y="730.0" font-size="28" font-weight="700" fill="#B4233A">flipped: cosine flips sign</text>
+<text x="93.3" y="829.8" font-size="30" fill="#536579">The lengths divide out; the direction stays.</text>
+<text x="93.3" y="872.5" font-size="30" fill="#536579">Flip it, and the sign flips.</text>
+<text x="93.3" y="967.5" font-size="38" font-weight="700" fill="#111111">Cosine sees direction, not length.</text>
+</g>
+</svg>

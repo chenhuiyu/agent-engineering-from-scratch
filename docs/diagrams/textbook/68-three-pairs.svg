@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 880" role="img" aria-labelledby="title desc"><title id="title">Three angles, three cosines</title><desc id="desc">Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.</desc><rect width="900" height="880" fill="#FFFFFF"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="70" y="78" font-size="44" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">Three angles, three cosines.</text><text x="70" y="126" font-size="26" font-weight="400" fill="#111111">Three equality cases, from one dot.</text><path d="M 76.0 181.6 L 304.0 181.0 Q 320.0 180.0 320.0 196.0 L 320.1 564.0 Q 320.0 580.0 304.0 580.0 L 76.0 580.9 Q 60.0 580.0 60.0 564.0 L 58.6 196.0 Q 60.0 180.0 76.0 180.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M190.0 400.0 L209.2 389.8 L227.7 378.2 L247.3 368.6 L266.6 358.5 L284.9 346.6 L305.0 338.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 305.0 338.0 L 290.0 356.6 L 281.3 340.3 Z" fill="#245FBB"/><path d="M190.0 400.0 L201.0 392.4 L213.4 387.4 L225.8 382.5 L237.6 376.3 L248.7 369.1 L260.0 362.0" fill="none" stroke="#245FBB" stroke-width="7"/><path d="M 260.0 362.0 L 245.1 380.6 L 236.3 364.4 Z" fill="#245FBB"/><circle cx="190" cy="400" r="8" fill="#111111"/><text x="190" y="520" font-size="34" font-weight="700" fill="#245FBB" text-anchor="middle">cos = 1</text><text x="190" y="560" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">same direction</text><path d="M 336.0 179.7 L 564.0 180.3 Q 580.0 180.0 580.0 196.0 L 579.1 564.0 Q 580.0 580.0 564.0 580.0 L 336.0 580.6 Q 320.0 580.0 320.0 564.0 L 319.2 196.0 Q 320.0 180.0 336.0 180.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M450.0 400.0 L469.9 391.0 L488.0 378.7 L507.2 368.4 L526.1 357.7 L546.5 349.5 L565.0 338.0" fill="none" stroke="#B4233A" stroke-width="7"/><path d="M 565.0 338.0 L 550.0 356.6 L 541.3 340.3 Z" fill="#B4233A"/><path d="M450.0 400.0 L432.4 411.3 L412.6 418.4 L395.8 431.0 L376.5 439.0 L357.4 447.5 L340.0 459.0" fill="none" stroke="#B4233A" stroke-width="7"/><path d="M 340.0 459.0 L 355.0 440.5 L 363.8 456.7 Z" fill="#B4233A"/><circle cx="450" cy="400" r="8" fill="#111111"/><text x="450" y="520" font-size="34" font-weight="700" fill="#B4233A" text-anchor="middle">cos = −1</text><text x="450" y="560" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">opposite ways</text><path d="M 596.0 180.4 L 824.0 179.7 Q 840.0 180.0 840.0 196.0 L 839.3 564.0 Q 840.0 580.0 824.0 580.0 L 596.0 581.2 Q 580.0 580.0 580.0 564.0 L 578.8 196.0 Q 580.0 180.0 596.0 180.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="6"/><path d="M710.0 400.0 L729.2 399.4 L748.3 400.7 L767.5 400.0 L786.7 398.5 L805.8 400.2 L825.0 400.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M 825.0 400.0 L 803.0 409.2 L 803.0 390.8 Z" fill="#177245"/><path d="M710.0 400.0 L711.9 376.7 L711.7 353.3 L709.2 330.0 L708.8 306.7 L709.3 283.3 L710.0 260.0" fill="none" stroke="#177245" stroke-width="7"/><path d="M 710.0 260.0 L 719.2 282.0 L 700.8 282.0 Z" fill="#177245"/><circle cx="710" cy="400" r="8" fill="#111111"/><text x="710" y="520" font-size="34" font-weight="700" fill="#177245" text-anchor="middle">cos = 0</text><text x="710" y="560" font-size="24" font-weight="400" fill="#111111" text-anchor="middle">right angle</text><text x="70" y="700" font-size="26" font-weight="700" fill="#111111" paint-order="stroke" stroke="#111111" stroke-width="1.1" stroke-linejoin="round">1 for positive multiples, −1 for negative, 0 for perpendicular.</text><text x="70" y="750" font-size="26" font-weight="400" fill="#536579">Angles: 0°, 180°, 90°.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc">
+<title id="title">Three angles, three cosines</title>
+<desc id="desc">Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.</desc>
+<rect width="1200" height="950" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="93.3" y="93.6" font-size="44" font-weight="700" fill="#111111">Three angles, three cosines.</text>
+<text x="93.3" y="151.2" font-size="26" fill="#111111">Three equality cases, from one dot.</text>
+<rect x="78.7" y="216.0" width="348.0" height="480.0" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="425.3" y="216.0" width="348.0" height="480.0" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<rect x="772.0" y="216.0" width="348.0" height="480.0" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+<line x1="253.3" y1="480.0" x2="406.7" y2="405.6" stroke="#245FBB" stroke-width="7"/>
+<path d="M 406.7 405.6 L 392.5 422.4 L 384.7 406.3 Z" fill="#245FBB"/>
+<line x1="253.3" y1="480.0" x2="346.7" y2="434.4" stroke="#245FBB" stroke-width="7"/>
+<path d="M 346.7 434.4 L 332.6 451.3 L 324.7 435.2 Z" fill="#245FBB"/>
+<circle cx="253.3" cy="480.0" r="9.6" fill="#111111"/>
+<line x1="600.0" y1="480.0" x2="753.3" y2="405.6" stroke="#B4233A" stroke-width="7"/>
+<path d="M 753.3 405.6 L 739.1 422.4 L 731.3 406.3 Z" fill="#B4233A"/>
+<line x1="600.0" y1="480.0" x2="453.3" y2="550.8" stroke="#B4233A" stroke-width="7"/>
+<path d="M 453.3 550.8 L 467.5 534.0 L 475.3 550.1 Z" fill="#B4233A"/>
+<circle cx="600.0" cy="480.0" r="9.6" fill="#111111"/>
+<line x1="946.7" y1="480.0" x2="1100.0" y2="480.0" stroke="#177245" stroke-width="7"/>
+<path d="M 1100.0 480.0 L 1079.9 489.0 L 1079.9 471.0 Z" fill="#177245"/>
+<line x1="946.7" y1="480.0" x2="946.7" y2="312.0" stroke="#177245" stroke-width="7"/>
+<path d="M 946.7 312.0 L 955.7 332.1 L 937.7 332.1 Z" fill="#177245"/>
+<circle cx="946.7" cy="480.0" r="9.6" fill="#111111"/>
+<text x="253.3" y="624.0" font-size="34" font-weight="700" fill="#245FBB" text-anchor="middle">cos = 1</text>
+<text x="253.3" y="672.0" font-size="24" fill="#111111" text-anchor="middle">same direction</text>
+<text x="600.0" y="624.0" font-size="34" font-weight="700" fill="#B4233A" text-anchor="middle">cos = −1</text>
+<text x="600.0" y="672.0" font-size="24" fill="#111111" text-anchor="middle">opposite ways</text>
+<text x="946.7" y="624.0" font-size="34" font-weight="700" fill="#177245" text-anchor="middle">cos = 0</text>
+<text x="946.7" y="672.0" font-size="24" fill="#111111" text-anchor="middle">right angle</text>
+<text x="93.3" y="840.0" font-size="26" font-weight="700" fill="#111111">1 for positive multiples, −1 for negative, 0 for perpendicular.</text>
+<text x="93.3" y="900.0" font-size="26" fill="#536579">Angles: 0°, 180°, 90°.</text>
+</g>
+</svg>
