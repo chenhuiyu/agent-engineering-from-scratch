@@ -46,7 +46,8 @@ Let us compute an impact set by hand for a small graph, then check the answer ag
 
 Read it as edges: $A \to B$, $B \to C$, $C \to B$, and $D$ imports nothing. Here $D$ is the independent module: it neither imports nor is imported by anything in this graph. The change is $S = \{C\}$: module $C$ changed, and nothing else did.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained teal accent and big bold labels. Draw four boxes A, B, C, D; draw arrows A to B, B to C, C back to B forming a loop, and D alone in a corner; shade C in the accent color and draw reverse arrows climbing from C up to B and then to A.]
+![Four boxes A, B, C, D with forward edges and teal reverse arrows climbing from C up to B and A](../../docs/diagrams/textbook/90-reverse-arrows.svg)
+**Figure 90.1.** Forward edges run A → B → C → B, with D alone. Changing C (shaded teal) sends reverse arrows up to B and then to A, so the impact set is {A, B, C}.
 
 Walk through the traversal slowly, because every later section refers back to this example.
 
@@ -177,7 +178,8 @@ Consider a five-module service with a shared utility at the bottom. The dependen
 
 Read it as edges: $app \to api$, $app \to db$, $api \to db$, $api \to util$, $db \to util$, $cli \to app$. Here `util` is the shared bottom: two modules import it directly, and the rest reach it through them. The direct dependents of `util` are $api$ and $db$ — two modules. But the impact set of changing `util` is all five modules: `util` itself, then $api$ and $db$, then $app$ (which imports both), then $cli$ (which imports $app$). Two direct dependents, five affected modules. The direct count understates the impact by more than half, and that gap is the whole reason the traversal exists: "who imports this directly?" is the wrong question, and "who can reach this?" is the right one.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained amber accent and big bold labels. Draw five boxes with util at the bottom in the accent color, db and api above it, app above them, cli at the top; draw forward import arrows pointing down and big reverse arrows climbing up from util to every box, with the direct dependents circled and the transitive ones marked with a second ring.]
+![Five boxes stacked from util at the bottom to cli at the top, with reverse arrows climbing from util to every box](../../docs/diagrams/textbook/90-layer-stack.svg)
+**Figure 90.2.** util sits at the bottom (amber); forward import arrows point down, reverse arrows climb up from util to every box. db and api are direct dependents (one ring); app and cli are transitive (two rings). Two direct dependents, five affected modules.
 
 Now scale the same shape up. In a layered service, a utility at the bottom is imported, directly or indirectly, by almost everything above it. Change it, and the impact set is nearly the whole repository — and an impact set that is the whole repository saves no test time at all. That is the technique's real limit, and it is not a bug in the traversal: the traversal is correctly reporting that the change really can reach everywhere. The problem is the architecture: a change to a widely-shared bottom module genuinely risks everything above it, and no amount of clever graph work can make that risk smaller. The fixes are architectural, not algorithmic — split the utility, stabilize its interface, version it, or test it so thoroughly that its dependents need less re-testing. Section 9 measures how fast the set grows, and Section 10 compares the techniques that cope with it.
 
@@ -211,7 +213,8 @@ Start with the SCC from Section 2. Two modules $u$ and $v$ are in the same SCC w
 
 Now condense the graph: replace each SCC with a single node, and draw an edge between two condensed nodes whenever any module of one imports any module of the other. The result is the **condensation**, and it has one crucial property: it is a directed acyclic graph, a DAG, with no cycles at all. Here a DAG is a directed graph with no directed cycle, and the condensation is acyclic because any cycle in it would merge its nodes into a single SCC by definition. The condensation of the Section 3 graph has three nodes — $\{A\}$, $\{B, C\}$, $\{D\}$ — with one edge from $\{A\}$ to $\{B, C\}$, because $A$ imports $B$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one restrained violet accent and big bold labels. Draw B and C inside one big circled blob labeled SCC, A in a box above with an arrow into the blob, D alone off to the side; then draw a second small picture where the blob has become a single dot, showing the condensed graph as a straight line with no loops.]
+![B and C inside an SCC blob with A above and D aside, and below the condensed graph as a straight line of three dots](../../docs/diagrams/textbook/90-scc-condense.svg)
+**Figure 90.3.** B and C form one SCC (they reach each other), A points into it, D stands alone. Condensing turns the SCC into a single dot, and the graph becomes a straight line with no loops.
 
 The impact set respects the condensation exactly. If a changed module sits in an SCC, the whole SCC is affected, because every module in the SCC can reach the changed one. And the impact set of a condensed node is the set of condensed nodes that can reach it in the DAG — which is the same reachability problem, but on a smaller graph with no cycles. That is why SCC condensation is the standard first step in production impact tools: it shrinks the graph before the traversal runs, and it makes the "affected together" structure visible instead of leaving it hidden inside cycles.
 

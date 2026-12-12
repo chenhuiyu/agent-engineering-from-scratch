@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>90-scc-condense — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 90-scc-condense: B and C form one SCC; condensing turns the cycle
+// into a single dot, and the graph becomes a straight line.
+// Accent: violet (model role: the SCC is the structure being modeled).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('90-scc-condense:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  const VIO = D.MODEL, VIOF = '#F2EAFE';
+  if (zh) {
+    b.push(D.T(70, 80, '一个环，缩成一个点。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'A cycle collapses into one dot.', 44, { weight: 700, fatten: true }));
+  }
+  // --- Top picture: the original graph. ---
+  // A box above the blob.
+  b.push(D.path(D.wrect(R, 230, 170, 120, 70, 12, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(290, 218, 'A', 40, { weight: 700, anchor: 'middle' }));
+  // SCC blob: big wobbly circle.
+  b.push(D.path(D.wcircle(R, 290, 450, 165, 3.0), { fill: VIOF, stroke: VIO, sw: 9 }));
+  b.push(D.T(290, 348, 'SCC', 34, { weight: 700, fill: VIO, anchor: 'middle' }));
+  // B and C boxes inside the blob, with a cycle between them.
+  b.push(D.path(D.wrect(R, 230, 370, 120, 70, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(290, 418, 'B', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.path(D.wrect(R, 230, 500, 120, 70, 12, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.T(290, 548, 'C', 40, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 372, 420, 372, 492, { color: D.INK, sw: 7, head: 20 }));
+  b.push(D.arrow(R, 208, 500, 208, 448, { color: D.INK, sw: 7, head: 20 }));
+  // A -> blob.
+  b.push(D.arrow(R, 290, 246, 290, 292, { color: D.INK, sw: 8, head: 24 }));
+  // D alone off to the side.
+  b.push(D.path(D.wrect(R, 660, 415, 120, 70, 12, 2.0), { stroke: D.INK, sw: 9 }));
+  b.push(D.T(720, 463, 'D', 40, { weight: 700, anchor: 'middle' }));
+  // --- Bottom picture: the condensed graph, a straight line. ---
+  if (zh) {
+    b.push(D.T(70, 700, '压缩后：一条直线，没有环', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 700, 'Condensed: a straight line, no loops', 34, { weight: 700, fatten: true }));
+  }
+  // Dots: {A}, {B, C}, {D}.
+  b.push(`<circle cx="180" cy="800" r="34" fill="${VIOF}" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.T(180, 814, 'A', 34, { weight: 700, anchor: 'middle' }));
+  b.push(`<circle cx="450" cy="800" r="46" fill="${VIOF}" stroke="${VIO}" stroke-width="9"/>`);
+  b.push(D.T(450, 810, '{B, C}', 26, { weight: 700, fill: VIO, anchor: 'middle' }));
+  b.push(`<circle cx="720" cy="800" r="34" fill="none" stroke="${D.INK}" stroke-width="8"/>`);
+  b.push(D.T(720, 814, 'D', 34, { weight: 700, anchor: 'middle' }));
+  b.push(D.arrow(R, 222, 800, 396, 800, { color: D.INK, sw: 8, head: 24 }));
+  if (zh) {
+    b.push(D.T(70, 920, '先压缩：环变成单个节点，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, '图变成 DAG。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Condense first: cycles become single nodes,', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, 'and the graph becomes a DAG.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '强连通分量压缩：环变成一个点' : 'SCC condensation: the cycle becomes one dot';
+  const desc = zh
+    ? '上图：B 和 C 在标着 SCC 的大圈里，互相指着对方成环，A 在上面指进圈里，D 独自在旁边。下图：圈缩成一个点，压缩图是一条直线，没有环。'
+    : 'Top: B and C sit inside a big blob labeled SCC, pointing at each other in a cycle; A above points into the blob; D sits alone. Bottom: the blob has become a single dot, and the condensed graph is a straight line with no loops.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>90-layer-stack — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 90-layer-stack: changing util at the bottom affects all five.
+// Accent: amber/budget (a bottom change spends the whole test budget).
+// Forward import arrows point down; reverse impact arrows climb up the sides.
+// Direct dependents get one ring, transitive ones a second ring.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('90-layer-stack:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1040;
+  const AMB = D.BUDGET, AMBF = '#FFF0D6';
+  function box(x, y, w, label, fill, stroke) {
+    b.push(D.path(D.wrect(R, x, y, w, 72, 14, 2.0), { fill: fill || 'none', stroke: stroke || D.INK, sw: 9 }));
+    b.push(D.T(x + w / 2, y + 48, label, 34, { weight: 700, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 80, '改了 util——上面全都抖。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Change util — everything shakes.', 44, { weight: 700, fatten: true }));
+  }
+  // Boxes: cli top, app, db + api, util bottom (amber).
+  box(360, 180, 180, 'cli');
+  box(360, 320, 180, 'app');
+  box(200, 460, 150, 'db');
+  box(550, 460, 150, 'api');
+  box(360, 600, 180, 'util', AMBF, AMB);
+  // Forward import arrows, pointing down.
+  b.push(D.arrow(R, 450, 256, 450, 312, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 400, 396, 320, 452, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 500, 396, 580, 452, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 300, 536, 380, 592, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 600, 536, 520, 592, { color: D.INK, sw: 7, head: 22 }));
+  // Reverse impact arrows climbing up the sides from util.
+  b.push(D.arrow(R, 352, 636, 138, 636, { color: AMB, sw: 8, head: 22 }));
+  b.push(D.arrow(R, 548, 636, 762, 636, { color: AMB, sw: 8, head: 22 }));
+  b.push(D.arrow(R, 130, 636, 130, 216, { color: AMB, sw: 10, head: 28 }));
+  b.push(D.arrow(R, 130, 496, 192, 496, { color: AMB, sw: 8, head: 22 }));
+  b.push(D.arrow(R, 130, 356, 352, 356, { color: AMB, sw: 8, head: 22 }));
+  b.push(D.arrow(R, 130, 216, 352, 216, { color: AMB, sw: 8, head: 22 }));
+  b.push(D.arrow(R, 770, 636, 770, 496, { color: AMB, sw: 10, head: 28 }));
+  b.push(D.arrow(R, 770, 496, 708, 496, { color: AMB, sw: 8, head: 22 }));
+  // Rings: one ring around direct dependents (db, api), two around
+  // transitive ones (app, cli).
+  function ring(cx, cy, rx, ry, double) {
+    b.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${AMB}" stroke-width="7"/>`);
+    if (double) {
+      b.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx + 14}" ry="${ry + 14}" fill="none" stroke="${AMB}" stroke-width="7"/>`);
+    }
+  }
+  ring(275, 496, 96, 62, false);
+  ring(625, 496, 96, 62, false);
+  ring(450, 356, 116, 62, true);
+  ring(450, 216, 116, 62, true);
+  // Legend.
+  b.push(`<ellipse cx="120" cy="732" rx="34" ry="24" fill="none" stroke="${AMB}" stroke-width="6"/>`);
+  if (zh) {
+    b.push(D.T(185, 741, '直接依赖', 26, { fill: AMB }));
+    b.push(D.T(185, 819, '传递依赖', 26, { fill: AMB }));
+  } else {
+    b.push(D.T(185, 741, 'direct dependent', 26, { fill: AMB }));
+    b.push(D.T(185, 819, 'transitive dependent', 26, { fill: AMB }));
+  }
+  b.push(`<ellipse cx="120" cy="810" rx="34" ry="24" fill="none" stroke="${AMB}" stroke-width="6"/>`);
+  b.push(`<ellipse cx="120" cy="810" rx="46" ry="34" fill="none" stroke="${AMB}" stroke-width="6"/>`);
+  if (zh) {
+    b.push(D.T(70, 920, '直接依赖只有 2 个，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, '受影响的有 5 个。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Two direct dependents,', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, 'five affected modules.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '改 util：直接依赖 2 个，受影响 5 个' : 'Change util: 2 direct dependents, 5 affected';
+  const desc = zh
+    ? 'util 在底部涂成琥珀色，db 和 api 在它上面，app 再上面，cli 在最上面；正向 import 箭头朝下，琥珀色反向箭头从 util 沿两侧往上爬到每个方框；直接依赖者一个圈，传递依赖者两个圈。'
+    : 'util sits at the bottom in amber, db and api above it, app above them, cli at the top; forward import arrows point down, amber reverse arrows climb up the sides from util to every box; direct dependents get one ring, transitive ones two.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

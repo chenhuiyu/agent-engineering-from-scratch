@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>90-reverse-arrows — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 90-reverse-arrows: changing C affects {A, B, C}; D is untouched.
+// Accent: teal (state role: the impact set is the reached state).
+// Forward edges in black; reverse (impact) arrows in teal.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('90-reverse-arrows:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 920;
+  const TEAL = D.STATE, TEALF = '#DDF5F1';
+  if (zh) {
+    b.push(D.T(70, 80, '改了 C——谁会受影响？', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Change C — who feels it?', 44, { weight: 700, fatten: true }));
+  }
+  // Boxes: A top-left, B top-right, C bottom-right (shaded, changed),
+  // D bottom-left, alone.
+  function box(x, y, label, fill) {
+    b.push(D.path(D.wrect(R, x, y, 170, 100, 14, 2.0), { fill: fill || 'none', stroke: fill === TEALF ? TEAL : D.INK, sw: 9 }));
+    b.push(D.T(x + 85, y + 65, label, 40, { weight: 700, anchor: 'middle' }));
+  }
+  box(80, 180, 'A');
+  box(590, 180, 'B');
+  box(590, 560, 'C', TEALF);
+  box(80, 560, 'D');
+  // Forward edges: A -> B, B -> C, C -> B (loop).
+  b.push(D.arrow(R, 258, 230, 582, 230, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 675, 288, 675, 552, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.arrow(R, 625, 552, 625, 288, { color: D.INK, sw: 7, head: 24 }));
+  // Reverse (impact) arrows, teal: C -> B, then B -> A, climbing up.
+  b.push(D.arrow(R, 745, 552, 745, 288, { color: TEAL, sw: 10, head: 28 }));
+  b.push(D.arrow(R, 680, 160, 170, 160, { color: TEAL, sw: 10, head: 28 }));
+  if (zh) {
+    b.push(D.T(425, 148, '反向', 28, { weight: 700, fill: TEAL, anchor: 'middle' }));
+    b.push(D.T(675, 710, '改了 C', 28, { weight: 700, fill: TEAL, anchor: 'middle' }));
+    b.push(D.T(165, 710, '谁也不依赖', 24, { fill: D.MUTED, anchor: 'middle' }));
+  } else {
+    b.push(D.T(425, 148, 'reverse', 28, { weight: 700, fill: TEAL, anchor: 'middle' }));
+    b.push(D.T(675, 710, 'changed', 28, { weight: 700, fill: TEAL, anchor: 'middle' }));
+    b.push(D.T(165, 710, 'imports nothing', 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 830, '改 C 的影响集：{A, B, C}，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, 'D 不受影响。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 830, 'Impact of changing C: {A, B, C}.', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 880, 'D is untouched.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '改 C 的影响：反向箭头爬到 A' : 'Impact of changing C: reverse arrows climb to A';
+  const desc = zh
+    ? '正向边 A 到 B、B 到 C、C 回到 B 成环，D 独自在角落；C 涂成青色，反向箭头从 C 往上爬到 B 再到 A。'
+    : 'Forward edges A to B, B to C, C back to B form a loop; D sits alone. C is shaded teal and reverse arrows climb from C up to B and then to A.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>
