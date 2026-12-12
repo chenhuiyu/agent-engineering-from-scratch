@@ -1,0 +1,28 @@
+# SRE 故障诊断 Agent
+
+[English](README.md) · [项目目录](../README.zh-CN.md) · [代码](../incident.py) · [测试](../test_incident.py)
+
+## 场景与边界
+
+观察模拟服务指标，检索匹配 Runbook，提出响应方案而不执行基础设施修改。实际修复必须由其他可信流程审批。
+
+## 架构
+
+```
+metrics → classify → runbook → recommendation
+```
+
+共用[有界运行时](../runtime.py)，包含工具字段类型校验、步数预算、错误状态及可审计轨迹；策略与工具均为可信的确定性教学代码。外部模型、真实数据、生产部署尚未实现。
+
+## 运行与验收
+
+```bash
+python -m projects.demo incident
+python -m unittest projects.test_incident -v
+```
+
+未知信号不得捏造修复方案；系统只读。
+
+## 进阶
+
+用真实模型替换策略但保留工具白名单及可信授权；增加 held-out 任务、异常注入和回归评估。若涉及真实副作用，先在隔离环境测试并绑定审批。报告轨迹、失败分类、实测延迟和版本，不用模拟结果冒充真实模型指标。

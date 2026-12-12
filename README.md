@@ -44,6 +44,10 @@ Each lesson has `exercise.py` (stubs to implement), `solution.py` (reference imp
 
 [Agent RL, inference optimization, coding agents, search and constrained decoding](docs/ADVANCED.md).
 
+## 12 end-to-end projects
+
+[Runnable offline project catalog](projects/README.md) (teaching baselines, not live-model or production services).
+
 ## Catalog
 
 Study in the order below; numeric IDs are stable. [Study plan](docs/STUDY_GUIDE.md) · [Resources](docs/RESOURCES.md) · [Foundations](docs/foundations/README.md) · [Expert studies](docs/EXPERT.md) · [Capstones](capstone/README.md)

@@ -44,6 +44,10 @@ python capstone/demo.py
 
 [Agent RL、推理优化、Coding Agent、搜索和约束解码](docs/ADVANCED.zh-CN.md)。
 
+## 12 个端到端项目
+
+[离线可运行项目目录](projects/README.zh-CN.md)（教学基线，尚非真实模型或生产服务）。
+
 ## 课程目录
 
 按以下顺序学习，编号为稳定 ID。[完整学习计划](docs/STUDY_GUIDE.zh-CN.md) · [参考资料](docs/RESOURCES.zh-CN.md) · [基础知识](docs/foundations/README.zh-CN.md) · [专家课题](docs/EXPERT.zh-CN.md) · [毕业项目](capstone/README.zh-CN.md)
