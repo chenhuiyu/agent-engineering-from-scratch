@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget-3 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 32-budget-3 — generated from docs/diagrams/mermaid/32-budget-3.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Budget rules", "label_zh": "Budget rules"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Duplicate<br>reserve key", "label_zh": "Duplicate<br>reserve key"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Actual above reservation", "label_zh": "Actual above reservation"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Nonpositive or<br>invalid cost", "label_zh": "Nonpositive or<br>invalid cost"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Float money<br>rounding", "label_zh": "Float money<br>rounding"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Reject", "label_zh": "Reject"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Use integer minor units or Decimal", "label_zh": "Use integer minor units or Decimal"}, {"id": "H", "shape": "rect", "sub": null, "label_en": "Completed keys preserved", "label_zh": "Completed keys preserved"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "A", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "D", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "E", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "H", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "32-budget-3", "title": {"en": "Budget rejections and the float-money trap"}, "desc": {"en": "Flowchart: Budget rules to Completed keys preserved (8 steps, 9 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget-3');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

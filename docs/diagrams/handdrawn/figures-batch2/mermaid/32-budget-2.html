@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget-2 — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 32-budget-2 — generated from docs/diagrams/mermaid/32-budget-2.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "sequence", "participants": [{"id": "B", "label": "Budget limit 100"}, {"id": "A", "label": "Agent"}], "messages": [{"a": "A", "b": "B", "label": "reserve(key1, max 60)", "reply": false, "self": false}, {"a": "B", "b": "A", "label": "true, reserved 60", "reply": true, "self": false}, {"a": "A", "b": "B", "label": "reserve(key2, max 60)", "reply": false, "self": false}, {"a": "B", "b": "A", "label": "false, only 40 left", "reply": true, "self": false}, {"a": "A", "b": "B", "label": "settle(key1, actual 30)", "reply": false, "self": false}, {"a": "B", "b": "A", "label": "freed 30, spent 30", "reply": true, "self": false}, {"a": "A", "b": "B", "label": "reserve(key2, max 60)", "reply": false, "self": false}, {"a": "B", "b": "A", "label": "true, 70 available", "reply": true, "self": false}], "notes": [], "rows": [{"t": "msg", "m": {"a": "A", "b": "B", "label": "reserve(key1, max 60)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "A", "label": "true, reserved 60", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "B", "label": "reserve(key2, max 60)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "A", "label": "false, only 40 left", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "B", "label": "settle(key1, actual 30)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "A", "label": "freed 30, spent 30", "reply": true, "self": false}}, {"t": "msg", "m": {"a": "A", "b": "B", "label": "reserve(key2, max 60)", "reply": false, "self": false}}, {"t": "msg", "m": {"a": "B", "b": "A", "label": "true, 70 available", "reply": true, "self": false}}], "id": "32-budget-2", "title": {"en": "Worked example: reserve 60, reject, settle, retry"}, "desc": {"en": "Sequence diagram: Budget limit 100, Agent exchange 8 messages."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget-2');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>

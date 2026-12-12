@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>32-budget — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../../doodle.js"></script>
+<script src="../../flow-layout.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// 32-budget — generated from docs/diagrams/mermaid/32-budget.mmd by scripts/gen_batch2_figures.py.
+// Do not hand-edit: regenerate after changing the parser or layout engine.
+const GRAPH = {"kind": "flowchart", "direction": "TD", "nodes": [{"id": "A", "shape": "rect", "sub": null, "label_en": "Start task", "label_zh": "Start task"}, {"id": "B", "shape": "rect", "sub": null, "label_en": "Track spend", "label_zh": "Track spend"}, {"id": "C", "shape": "rect", "sub": null, "label_en": "Near cap?", "label_zh": "Near cap?"}, {"id": "D", "shape": "rect", "sub": null, "label_en": "Degrade quality", "label_zh": "Degrade quality"}, {"id": "E", "shape": "rect", "sub": null, "label_en": "Continue", "label_zh": "Continue"}, {"id": "F", "shape": "rect", "sub": null, "label_en": "Cap reached?", "label_zh": "Cap reached?"}, {"id": "G", "shape": "rect", "sub": null, "label_en": "Stop task", "label_zh": "Stop task"}], "edges": [{"a": "A", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "B", "b": "C", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "C", "b": "D", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "C", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "B", "b": "F", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}, {"a": "F", "b": "G", "style": "solid", "aSub": false, "bSub": false, "label_en": "yes", "label_zh": "yes"}, {"a": "F", "b": "E", "style": "solid", "aSub": false, "bSub": false, "label_en": "no", "label_zh": "no"}, {"a": "E", "b": "B", "style": "solid", "aSub": false, "bSub": false, "label_en": "", "label_zh": ""}], "subgraphs": [], "id": "32-budget", "title": {"en": "Cost budgets and reservations — diagram"}, "desc": {"en": "Flowchart: Start task to Stop task (7 steps, 8 connections)."}, "locales": ["en"]};
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('32-budget');
+  return window.FlowLayout.renderFigure(D, R, GRAPH, locale);
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('en').svg;
+</script>
+</body>
+</html>
