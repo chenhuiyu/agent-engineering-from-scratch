@@ -19,6 +19,8 @@ jobs:
 
       - run: python scripts/check_deep_dives.py
       - run: python scripts/check_homepage.py
+      - run: node scripts/build_textbook_figures.mjs --check
+      - run: python scripts/check_visuals.py
 
       - run: python -m unittest textbook.test_zero -v
       - run: python -m textbook.run_research

@@ -38,6 +38,8 @@ A valid JSON object does not make an operation appropriate. An extra admin field
 
 ![Color-coded trust boundary from model proposal to execution](../../docs/diagrams/textbook/05-authority.svg)
 
+**Figure 5.1.** Mechanism illustration with shared semantic colors; see the corresponding textbook for the full interpretation.
+
 Read the colors as roles: purple is model output, blue is application validation, amber is policy, green is an authorized execution, and rose is rejection. No rejection path may perform the protected operation. The original lab uses a single synthetic catalog; the full authority stage in the diagram is a target architecture, not a claim that the original exercise implements tenant isolation.
 
 ### 2. Trace a concrete call

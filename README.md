@@ -28,6 +28,8 @@ graph LR
 
 ## Contents and learning routes
 
+[Visual standard](docs/VISUAL_STYLE.md) · First migrated textbook chapters: 05 and 06 (3 + 5 bilingual figures). Other textbooks and Mermaid figures are still in the migration backlog.
+
 Every learning resource is directly linked here. Read the lesson, then open the exercise, solution, tests, deeper reading, textbook and notebooks as available. Full texts remain in their dedicated files so the homepage stays navigable.
 
 | Part | Topic | Scope |

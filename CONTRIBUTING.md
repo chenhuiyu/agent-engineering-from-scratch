@@ -21,3 +21,7 @@ Do not claim research assignments are implemented before code and checks exist. 
 ## Homepage navigation standard (v0.9)
 
 Both root READMEs must be complete learning indexes. Every lesson, exercise, solution, test, deep dive, available textbook, research code and notebook must be directly reachable in its topic table. List each paper, project and foundation reading. Each part explains its learning objectives, prerequisites, skip conditions and mastery check. Keep lesson IDs stable and both language orders synchronized. Update both homepages when adding learning materials; secondary catalogs are optional alternative views. Run `python scripts/check_homepage.py` after navigation changes.
+
+## Visual standard (mandatory for new and migrated textbook chapters)
+
+Read [Visual standard / 图表视觉规范](docs/VISUAL_STYLE.md). Each migrated textbook must contain at least three distinct localized pedagogical figures with numbered adjacent captions. Reproduce experimental data, preserve SVG sources, review rendered previews and run `node scripts/build_textbook_figures.mjs --check` and `python scripts/check_visuals.py`. Legacy chapters remain in the migration backlog until they meet these requirements.

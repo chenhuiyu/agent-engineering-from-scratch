@@ -22,6 +22,8 @@ A **loop** repeats a block of logic. **State** is the known task, observations a
 
 ![A colored trace of two decisions and one tool invocation](../../docs/diagrams/textbook/06-loop-trace.svg)
 
+**Figure 6.1.** Mechanism illustration with shared semantic colors; see the corresponding textbook for the full interpretation.
+
 Set a maximum of three model decisions. The first decision sees empty history and requests lookup(A100). The runtime validates and calls the tool, obtaining shipped, then appends the observation. The second decision sees shipped and returns final. One decision remains unused. Model decisions and tool invocations are different counts: here there are two decisions and one tool call. If the budget is exhausted before a valid final, the runtime must not pretend that execution succeeded.
 
 | Step | History before decision | Proposal | Result | Decisions left |
@@ -101,6 +103,8 @@ Under the simplifying assumption of independent per-step success p, H successful
 ### 5. Repeated actions are not necessarily stuck
 
 ![Contrast legitimate polling with unchanged observations](../../docs/diagrams/textbook/06-failure.svg)
+
+**Figure 6.2.** Mechanism illustration with shared semantic colors; see the corresponding textbook for the full interpretation.
 
 Consider poll on an asynchronous job: pending, pending, ready. A detector based on repeated action names stops too early. A detector on consecutive identical (action, observation) pairs with threshold three tolerates two pending results, but stops a permanently pending job after three. A legitimate slow job could also return three pending results before ready. This detector is a heuristic, not a mathematical proof of infinite looping.
 
