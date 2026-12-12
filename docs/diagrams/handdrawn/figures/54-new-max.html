@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>54-new-max — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 54.4: a new maximum arrives. A row of score bars, then a new
+// tallest bar labelled 1001 strides in; a big arrow squashes the old bars
+// down and a fresh block drops on top. Repair, don't restart.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('54-new-max:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 900;
+  if (zh) {
+    b.push(D.T(70, 78, '分数 1000、999……然后 1001。', 30));
+    b.push(D.T(70, 140, '新来的最高个', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '大步走进来。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Scores 1000, 999… then 1001.', 30));
+    b.push(D.T(70, 140, 'A new tallest', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'walks in.', 44, { weight: 700, fatten: true }));
+  }
+  // Baseline.
+  b.push(D.path(D.wline(R, 80, 600, 800, 600, 2.0), { stroke: D.INK, sw: 6 }));
+  // Old bars: heights 60, 90, 120, 150 at x 90, 220, 350, 480 (w 70).
+  const old = [[90, 60, '1000'], [220, 90, '999'], [350, 120, '998'], [480, 150, '997']];
+  for (const [x, h, label] of old) {
+    b.push(D.path(D.wrect(R, x, 600 - h, 70, h, 8, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.T(x + 35, 640, label, 24, { fill: D.MUTED, anchor: 'middle' }));
+  }
+  // Big arrow squashing the old bars down.
+  b.push(D.arrow(R, 320, 330, 320, 420, { color: D.TOOL, sw: 12, head: 42 }));
+  // New tallest bar, striding in: height 260 at x 640, with legs.
+  b.push(D.path(D.wrect(R, 640, 340, 70, 260, 8, 2.0), { fill: '#DCE9FF', stroke: D.INK, sw: 8 }));
+  b.push(D.T(720, 320, '1001', 30, { weight: 700, fill: D.TOOL }));
+  b.push(D.path(D.wline(R, 655, 600, 640, 645, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path(D.wline(R, 675, 600, 692, 645, 1.5), { stroke: D.INK, sw: 7 }));
+  // Fresh block dropping on top of the new bar.
+  b.push(D.path(D.wrect(R, 645, 210, 50, 46, 8, 2.0), { fill: '#DDF5F1', stroke: D.INK, sw: 7 }));
+  for (const x of [655, 670, 685]) {
+    b.push(D.path(D.wline(R, x, 180, x, 198, 1.0), { stroke: D.MUTED, sw: 5 }));
+  }
+  b.push(D.arrow(R, 670, 262, 670, 325, { color: D.INK, sw: 7, head: 22 }));
+  if (zh) {
+    b.push(D.T(450, 780, '新最大值来了，', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+    b.push(D.T(450, 832, '旧的和缩小，不用重算。', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 780, 'new max arrives,', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+    b.push(D.T(450, 832, "old sums shrink, don't restart.", 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  }
+  const title = zh ? '新最大值来了，旧的和缩小' : 'New max arrives, old sums shrink';
+  const desc = zh
+    ? '一排分数条，然后一根标着 1001 的最高条像新来的最高个子一样大步走进来；一个大号箭头把旧条子压扁，再掉下来一块新的叠在上面。'
+    : 'A row of score bars, then a new tallest bar labelled 1001 striding in like the new tallest kid in line; a big arrow squashes the old bars down, and a fresh block drops on top.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

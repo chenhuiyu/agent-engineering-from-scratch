@@ -74,6 +74,8 @@
   "54-online-attention": [
     "54-concept",
     "54-worked",
+    "54-new-max",
+    "54-any-order",
     "54-quantitative"
   ],
   "57-speculative-sampling": [

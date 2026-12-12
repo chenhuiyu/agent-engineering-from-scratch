@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>54-any-order — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 54.5: merge order does not matter. Two roads into the same pot
+// (m, z, u): one is A -> B -> C in a straight line, the other joins A and
+// B first, then merges with C. Both pour into the same pot.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('54-any-order:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 950;
+  if (zh) {
+    b.push(D.T(70, 78, '合并 A、B、C——两种走法。', 30));
+    b.push(D.T(70, 140, '顺序随便，', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, '同一口锅。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 78, 'Merge A, B, C — two ways.', 30));
+    b.push(D.T(70, 140, 'Any order,', 44, { weight: 700, fatten: true }));
+    b.push(D.T(70, 192, 'same pot.', 44, { weight: 700, fatten: true }));
+  }
+  const box = (x, y, label, fill) => {
+    b.push(D.path(D.wrect(R, x, y, 90, 90, 12, 2.0), { fill, stroke: D.INK, sw: 8 }));
+    b.push(D.T(x + 45, y + 58, label, 36, { weight: 700, anchor: 'middle' }));
+  };
+  // Road 1 (left): A -> B -> C in a straight vertical line.
+  box(140, 280, 'A', '#DCE9FF');
+  box(140, 420, 'B', '#DDF5F1');
+  box(140, 560, 'C', '#F2EAFE');
+  b.push(D.arrow(R, 185, 375, 185, 410, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 185, 515, 185, 550, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 235, 650, 340, 690, { color: D.INK, sw: 7, head: 24 }));
+  // Road 2 (right): A and B join hands first, then merge with C.
+  box(600, 280, 'A', '#DCE9FF');
+  box(740, 280, 'B', '#DDF5F1');
+  box(670, 470, 'C', '#F2EAFE');
+  // Joining hands: horizontal link between A and B.
+  b.push(D.path(D.wline(R, 690, 325, 740, 325, 2.0), { stroke: D.STATE, sw: 8 }));
+  b.push(D.arrow(R, 645, 375, 680, 440, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 785, 375, 745, 440, { color: D.INK, sw: 7, head: 22 }));
+  b.push(D.arrow(R, 715, 565, 590, 660, { color: D.INK, sw: 7, head: 24 }));
+  b.push(D.T(715, 268, zh ? '先牵手' : 'join hands', 24, { fill: D.STATE, anchor: 'middle' }));
+  // Pot (m, z, u).
+  b.push('<path d="M 350 700 L 550 700 L 520 820 L 380 820 Z" fill="#DDF5F1" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>');
+  b.push(D.T(450, 768, '(m, z, u)', 34, { weight: 700, anchor: 'middle' }));
+  if (zh) {
+    b.push(D.T(450, 900, '数学不在乎顺序。', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  } else {
+    b.push(D.T(450, 900, 'The maths does not care about the order.', 32, { weight: 700, fatten: true, anchor: 'middle' }));
+  }
+  const title = zh ? '顺序随便，同一口锅' : 'Any order, same pot';
+  const desc = zh
+    ? '两条路通向同一个标着 (m, z, u) 的锅：一条路是三个盒子排成直线 A → B → C，另一条路是 A 和 B 先牵手，再与 C 汇合；两条路都倒进同一口锅。'
+    : 'Two roads leading into the same pot labelled (m, z, u): one road is three boxes in a straight line A → B → C, the other road joins A and B first and then merges with C; both pour into the same pot.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

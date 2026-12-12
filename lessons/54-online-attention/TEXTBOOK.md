@@ -55,6 +55,7 @@ But the computation is now safe. Since $m$ is the maximum, every $s_j - m$ is le
 There is one catch, and it is the reason this chapter exists. The trick needs $m$, the maximum over *all* scores, before you can compute *any* weight. If the scores arrive one at a time — streaming from disk, or in blocks from GPU memory — you do not know the maximum until the last score arrives. Waiting for all of them means storing all of them, which is exactly the memory cost the trick was supposed to avoid. The next section solves that: keep a running maximum, and repair the sums every time it changes.
 
 ![Three steps: find block maximum, rescale sums, merge and divide](../../docs/diagrams/textbook/54-concept.svg)
+
 **Figure 54.1.** Find the block maximum, rescale the old sums onto the new scale, then merge and divide. Each step keeps every exponential argument at most zero.
 
 ## 3. One complete example, by hand
@@ -82,11 +83,14 @@ $$o = w_1 v_1 + w_2 v_2 = 0.7311 \times 2 + 0.2689 \times 4 \approx 2.5379$$
 Here $o$ is the output (the attention result), $w_1$ and $w_2$ are the weights from Step 3, and $v_1 = 2$ and $v_2 = 4$ are the values. The exact value, computed by [research.py](research.py), is $2.5378828427399904$. Notice the answer is closer to 2 than to 4, because the first item has the higher score and therefore the larger weight. That is the whole meaning of attention in one number.
 
 ![Three steps: scores 1000 and 999, shifted to 0 and -1, output about 2.538](../../docs/diagrams/textbook/54-worked.svg)
+
 **Figure 54.2.** Scores 1000 and 999, shifted to 0 and $-1$, with weights 1 and $\exp(-1)$, produce output $2.538$.
 
 Now the twist that motivates the rest of the chapter. Suppose a third score arrives, $s_3 = 1001$, with value $v_3 = 3$. The maximum changes from 1000 to 1001. Every shifted exponential computed so far is now on the wrong scale: they were shifted by 1000, but the correct shift is 1001. Do you throw them away and start over? No. You rescale them, and rescaling is cheap. That is Section 4.
 
-[FIGURE NEEDED: doodle style — draw a row of score bars, then a new tallest bar labeled 1001 striding in like the new tallest kid in line; a big blue arrow squashes the old bars down, and a fresh block drops on top. Big bold label: "new max arrives, old sums shrink, don't restart."]
+![Score bars with a new tallest bar 1001 striding in, a big arrow squashing the old bars, and a fresh block dropping on top](../../docs/diagrams/textbook/54-new-max.svg)
+
+**Figure 54.3.** A new tallest score, 1001, arrives: the old sums are rescaled down instead of recomputed, and a fresh block drops on top.
 
 ## 4. The online recurrence: repair, don't restart
 
@@ -209,7 +213,9 @@ Floating point is the caveat. In exact arithmetic the order is irrelevant; in 64
 
 > **Common mistake.** Concluding from a $10^{-16}$ difference between two merge orders that one of them is wrong. Both are right. Floating-point addition rounds after every operation, so the order of additions changes which roundings happen. A difference at the sixteenth decimal place is the expected signature of roundoff, not a bug. What would be a bug is a difference at the third decimal place.
 
-[FIGURE NEEDED: doodle style — draw two roads leading into the same pot labeled (m, z, u): one road is three boxes in a straight line A → B → C, the other road is two pairs joining hands first and then merging; both pour into the same pot. Big bold label: "any order, same pot."]
+![Two roads into one pot labelled (m, z, u): A to B to C in a line, and A and B joined first then merged with C](../../docs/diagrams/textbook/54-any-order.svg)
+
+**Figure 54.4.** Two merge orders, one pot (m, z, u): A → B → C in a line, or A and B joined first and then merged with C.
 
 ## 6. The experiment: block size changes nothing (and that is the point)
 
@@ -235,7 +241,8 @@ The output reports the absolute error of each tiled computation against the refe
 The largest error anywhere is $1.11 \times 10^{-16}$, which is one unit in the last place of a 64-bit float near 1 — pure roundoff. The verification in `verify()` requires every error to be below $10^{-10}$, and the experiment passes with six orders of magnitude to spare. Block size 1 is the pure streaming recurrence from Section 4; block size 1024 is a single block holding everything. They agree, which is the empirical version of the associativity proof in Section 5.
 
 ![Normalized softmax weights for the two-token example: 0.731 and 0.269](../../docs/diagrams/textbook/54-quantitative.svg)
-**Figure 54.3.** Normalized weights for the worked example: $0.731$ and $0.269$. Analytic two-token weights, not GPU speed or memory measurements.
+
+**Figure 54.5.** Normalized weights for the worked example: $0.731$ and $0.269$. Analytic two-token weights, not GPU speed or memory measurements.
 
 Read the figure carefully: it shows the *weights*, not a speedup. The two bars are $w_1 \approx 0.731$ and $w_2 \approx 0.269$, the normalized weights from Section 3. The experiment's claim is about correctness — tiled attention equals dense attention — and nothing in this chapter measures GPU speed. A bar chart of weights is not a benchmark, and the caption says so explicitly.
 
