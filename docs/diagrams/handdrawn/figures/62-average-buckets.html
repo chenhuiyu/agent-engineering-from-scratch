@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>62-average-buckets — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 62-average-buckets: macro average — one number per problem,
+// then average. Pooling everything together is crossed out.
+// Accent: amber/budget (the number is the budget of the story); the red X
+// marks the wrong pooling.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('62-average-buckets:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1120;
+  const AMB = D.BUDGET, AMBF = '#FFF0D6';
+  function poly(pts) {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], c = pts[(i + 1) % pts.length];
+      const seg = D.wline(R, a[0], a[1], c[0], c[1], 2.0);
+      d += (i === 0 ? seg : seg.replace(/^M[^L]+/, ''));
+    }
+    return d + ' Z';
+  }
+  if (zh) {
+    b.push(D.T(70, 80, '按题平均——绝不混池。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Average per problem — never pool.', 44, { weight: 700, fatten: true }));
+  }
+  // Five small buckets, each with slips and its own pass@k tag.
+  const vals = ['0.4', '0.7', '0.9', '1.0', '0.5'];
+  const bcx = [130, 290, 450, 610, 770];
+  for (let i = 0; i < 5; i++) {
+    const cx = bcx[i];
+    // Slips sticking out of the bucket.
+    b.push(D.path(D.wrect(R, cx - 38, 296, 34, 52, 6, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(D.wrect(R, cx + 4, 288, 34, 60, 6, 1.5), { stroke: D.INK, sw: 6 }));
+    b.push(D.path(poly([[cx - 60, 340], [cx + 60, 340], [cx + 50, 520], [cx - 50, 520]]), { stroke: D.INK, sw: 8 }));
+    // pass@k tag on the bucket front.
+    b.push(D.path(D.wrect(R, cx - 34, 420, 68, 50, 10, 1.5), { fill: AMBF, stroke: AMB, sw: 6 }));
+    b.push(D.T(cx, 456, vals[i], 30, { weight: 700, fill: AMB, anchor: 'middle' }));
+    if (zh) {
+      b.push(D.T(cx, 566, '第 ' + (i + 1) + ' 题', 22, { anchor: 'middle' }));
+    } else {
+      b.push(D.T(cx, 566, 'problem ' + (i + 1), 22, { anchor: 'middle' }));
+    }
+  }
+  // Bracket under the five tags, one big arrow down to the average circle.
+  b.push(D.path(D.wline(R, 130, 610, 770, 610, 2.0), { stroke: D.INK, sw: 7 }));
+  for (const cx of bcx) b.push(D.path(D.wline(R, cx, 610, cx, 626, 1.0), { stroke: D.INK, sw: 6 }));
+  b.push(D.arrow(R, 280, 626, 280, 700, { color: AMB, sw: 9, head: 26 }));
+  if (zh) {
+    b.push(D.T(248, 668, '平均值', 28, { weight: 700, fill: AMB, anchor: 'end' }));
+  } else {
+    b.push(D.T(248, 668, 'average', 28, { weight: 700, fill: AMB, anchor: 'end' }));
+  }
+  b.push(D.path(D.wcircle(R, 280, 790, 85, 3.0), { fill: AMBF, stroke: AMB, sw: 9 }));
+  b.push(D.T(280, 810, '0.7', 52, { weight: 700, fill: AMB, anchor: 'middle' }));
+  // Giant pooled bucket, crossed out.
+  for (const [sx, sy] of [[596, 656], [640, 646], [684, 654], [712, 664]]) {
+    b.push(D.path(D.wrect(R, sx, sy, 34, 52, 6, 1.5), { stroke: D.INK, sw: 6 }));
+  }
+  b.push(D.path(poly([[570, 700], [750, 700], [720, 940], [600, 940]]), { stroke: D.INK, sw: 9 }));
+  b.push(D.crossMark(R, 660, 820, 150, D.FAILURE, 12));
+  if (zh) {
+    b.push(D.T(660, 1000, '混池：错的', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  } else {
+    b.push(D.T(660, 1000, 'pooled: wrong', 30, { weight: 700, fill: D.FAILURE, anchor: 'middle' }));
+  }
+  if (zh) {
+    b.push(D.T(70, 1040, '每道题先算一个数，再平均。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 1040, 'One number per problem, then average.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '按题平均 0.7，混池是错的' : 'Macro average 0.7; pooling is wrong';
+  const desc = zh
+    ? '五个小桶是第 1 到第 5 题，各自的 pass@k 是 0.4、0.7、0.9、1.0、0.5，箭头指向平均值 0.7；旁边的大桶把所有纸条混在一起，被打上红叉。'
+    : 'Five small buckets are problems 1 to 5 with pass@k 0.4, 0.7, 0.9, 1.0, 0.5; an arrow points to the average 0.7. Beside it, a giant bucket with all slips pooled together is crossed out in red.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

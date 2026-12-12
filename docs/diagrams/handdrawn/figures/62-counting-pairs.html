@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>62-counting-pairs — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 62-counting-pairs: five slips, ten pairs, seven good.
+// Accent: green (success role: a pair counts when it holds a correct slip).
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('62-counting-pairs:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1060;
+  const GRN = D.SUCCESS, GRNF = '#E1F4E6';
+  if (zh) {
+    b.push(D.T(70, 80, '数对子，别数纸条。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Count the pairs, not the slips.', 44, { weight: 700, fatten: true }));
+  }
+  // Five slips A-E in a row.
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const cx = [175, 315, 455, 595, 735];
+  for (let i = 0; i < 5; i++) {
+    const fill = i < 2 ? GRNF : 'none';
+    b.push(D.path(D.wrect(R, cx[i] - 55, 250, 110, 140, 10, 2.0), { fill, stroke: D.INK, sw: 8 }));
+    b.push(D.T(cx[i], 342, letters[i], 52, { weight: 700, anchor: 'middle' }));
+  }
+  // A and B circled green; C, D, E get small X marks.
+  for (const i of [0, 1]) {
+    b.push(D.path(D.wcircle(R, cx[i], 320, 84, 3.0), { stroke: GRN, sw: 8 }));
+    b.push(D.T(cx[i], 440, zh ? '答对' : 'correct', 24, { weight: 700, fill: GRN, anchor: 'middle' }));
+  }
+  for (const i of [2, 3, 4]) {
+    b.push(D.crossMark(R, cx[i], 372, 26, D.INK, 8));
+  }
+  // Ten pairs: AB AC AD AE BC / BD BE CD CE DE.
+  const pairs = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['A', 'E'], ['B', 'C'],
+                 ['B', 'D'], ['B', 'E'], ['C', 'D'], ['C', 'E'], ['D', 'E']];
+  const px = [55, 225, 395, 565, 735];
+  for (let r = 0; r < 2; r++) {
+    const y = r === 0 ? 540 : 680;
+    for (let c = 0; c < 5; c++) {
+      const pr = pairs[r * 5 + c];
+      const x = px[c];
+      const goodIdx = pr[0] === 'A' || pr[0] === 'B' ? 0 : (pr[1] === 'B' ? 1 : -1);
+      for (let s = 0; s < 2; s++) {
+        const sx = x + s * 54;
+        const isGood = s === goodIdx;
+        b.push(D.path(D.wrect(R, sx, y, 48, 62, 8, 1.5), { fill: isGood ? GRNF : 'none', stroke: D.INK, sw: 6 }));
+        b.push(D.T(sx + 24, y + 42, pr[s], 24, { weight: 700, anchor: 'middle' }));
+        if (isGood) {
+          b.push(D.path(D.wcircle(R, sx + 24, y + 31, 40, 2.5), { stroke: GRN, sw: 7 }));
+        } else if (goodIdx === -1) {
+          b.push(D.crossMark(R, sx + 38, y + 12, 11, D.INK, 6));
+        }
+      }
+    }
+  }
+  if (zh) {
+    b.push(D.T(450, 862, '10 个里有 7 个 = 0.7', 46, { weight: 700, fill: GRN, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 862, '7 out of 10 = 0.7', 46, { weight: 700, fill: GRN, anchor: 'middle', fatten: true }));
+  }
+  if (zh) {
+    b.push(D.T(70, 970, '十对里七对有答对的，', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1020, '这就是 pass@2。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 970, 'Seven good pairs out of ten —', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 1020, 'that is pass@2.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '数十个对子：七对里有答对的' : 'Counting ten pairs: seven hold a correct slip';
+  const desc = zh
+    ? '上排五张纸条，A 和 B 答对并用绿圈圈起，C、D、E 打叉；下排十个对子，七对至少含一张答对的纸条，三对是两个叉，7/10 = 0.7。'
+    : 'Top row: slips A and B are correct and circled green; C, D, E are crossed. Below, ten pairs: seven hold at least one correct slip, three hold two crosses, 7/10 = 0.7.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

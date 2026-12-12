@@ -16,7 +16,6 @@
   "56-prefix-cache",
   "58-continuous-batching",
   "59-ast-index",
-  "62-pass-at-k",
   "64-constrained-decoding",
   "65-bpe",
   "66-masked-nll",

@@ -53,7 +53,8 @@ Now compute the same answer with the formula. The number of all-wrong pairs is $
 
 The product form gives the same answer a third way, and it is the form the code uses. The probability that the first draw is incorrect is $3/5$, because 3 of the 5 samples are wrong. After drawing one wrong sample, 2 wrong samples remain out of 4, so the probability that the second draw is also incorrect is $2/4$. Multiply: $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20} = 0.3$. So the probability of no correct sample is $0.3$, and $\text{pass@2} = 1 - 0.3 = 0.7$.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright green accent and big bold labels. Draw five slips of paper in a row labeled A, B, C, D, E, with A and B circled in green and marked "correct" and C, D, E marked with small X marks; below them draw ten small pairs of slips, seven with at least one green circle and three with two X marks, with a big "7 out of 10 = 0.7" underneath. The picture should show counting pairs, not a chart.]
+![Five slips A to E with A and B correct, and ten pairs of which seven hold a correct slip](../../docs/diagrams/textbook/62-counting-pairs.svg)
+**Figure 62.1.** A and B are correct, C, D, E are not. Of the ten pairs, seven hold at least one correct slip and three hold two crosses: pass@2 = 7/10 = 0.7.
 
 Now vary $k$ and watch the estimate grow. Same pool, $n = 5$, $c = 2$:
 
@@ -168,7 +169,8 @@ $$\prod_{j=0}^{k-1} \frac{n - c - j}{n - j} = \frac{\binom{n-c}{k}}{\binom{n}{k}
 
 Here $\binom{n-c}{k}$ counts the all-wrong $k$-subsets and $\binom{n}{k}$ counts all $k$-subsets. The left side is a sequential story about drawing one sample at a time. The right side is a static story about counting subsets. They are the same number, and the code computes the left side because it avoids the huge integers in the binomial coefficients. For $n = 100$, $c = 30$, $k = 5$, the binomials are $12{,}103{,}014$ and $75{,}287{,}520$ — manageable, but for $n = 10{,}000$ they have dozens of digits, and the product form never needs them.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright blue accent and big bold labels. Draw two hats side by side: the left hat is labeled "with replacement" and a hand keeps pulling out the same wrong slip and putting it back, with a looping arrow; the right hat is labeled "without replacement" and the hand pulls slips out one by one into a neat row, each slip staying out, with the row getting shorter in the hat. A big "0.64 vs 0.7" sits between them. The picture should show the two experiments, not a chart.]
+![Two hats: with replacement the same wrong slip is drawn and put back; without replacement slips stay out in a row](../../docs/diagrams/textbook/62-two-hats.svg)
+**Figure 62.2.** With replacement, the same wrong slip can be drawn again, so pass@2 is only 0.64; without replacement each slip stays out, and pass@2 is 0.7.
 
 Now the comparison that makes the difference concrete. Fix the pool at $n = 5$, $c = 2$ and compute both formulas as $k$ grows. The table in Section 3 already showed this: the unbiased estimate reaches $1.0$ at $k = 4$, while the naive formula is still at $0.8704$ and only reaches $0.92224$ at $k = 5$. The gap is the probability of drawing the same wrong sample twice, which the naive formula counts as a real possibility and the pool makes impossible. As $n$ grows with $k$ fixed, the gap shrinks: at $n = 100$, $c = 30$, $k = 5$, the gap is $0.83924 - 0.83193 = 0.00731$. As $k$ grows toward $n$, the gap grows: the pool runs out of wrong samples, and the naive formula does not know that.
 
@@ -220,7 +222,8 @@ Second, the proof assumes independence, and real samples are not independent. A 
 
 The second mathematical question is aggregation: how do you combine pass@k across problems? The answer is the **macro average**: compute pass@k separately for each problem, using that problem's own $n$ and $c$, and then average the per-problem estimates. Here each problem contributes one number, regardless of how many samples it had. The alternative — pooling all completions across problems into one $n$ and one $c$ — is wrong, because it weights easy problems with many correct samples more heavily than hard ones, and it produces a number that is not an unbiased estimate of anything in particular. A benchmark that reports "pass@k $= 0.62$" without saying macro average is hiding the aggregation choice, and the choice changes the number.
 
-[FIGURE NEEDED: hand-drawn doodle, thick black marker lines with one bright orange accent and big bold labels. Draw a row of five small buckets labeled "problem 1" through "problem 5", each holding a few slips with its own pass@k number on a tag (0.4, 0.7, 0.9, 1.0, 0.5), and a big arrow from the five tags to a single average "0.7" in an orange circle; beside it draw a crossed-out giant bucket where all the slips are dumped together with a red X and the label "pooled: wrong". The picture should show averaging per problem, not a chart.]
+![Five buckets, one per problem, averaging to 0.7; a giant pooled bucket crossed out](../../docs/diagrams/textbook/62-average-buckets.svg)
+**Figure 62.3.** Each problem contributes one pass@k number (0.4, 0.7, 0.9, 1.0, 0.5); the macro average is 0.7. Pooling all slips into one bucket is wrong.
 
 ## 9. The cost of more tries
 

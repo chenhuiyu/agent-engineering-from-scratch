@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>62-two-hats — hand-drawn figure</title>
+<style>body { margin: 0; background: #fff; }</style>
+<script src="../doodle.js"></script>
+</head>
+<body>
+<div id="fig"></div>
+<script>
+// Figure 62-two-hats: drawing with replacement vs without replacement.
+// Accent: deep blue (tool role). Same pool, two experiments, 0.64 vs 0.7.
+function draw(locale) {
+  const D = window.Doodle;
+  const R = D.Rng('62-two-hats:' + locale);
+  const b = [];
+  const W = 900;
+  const zh = locale === 'zh-CN';
+  const H = 1020;
+  const BLUE = D.TOOL, BLUEF = '#E5F0FE';
+  function hat(x0, slips) {
+    // Slips peeking out of the top, drawn first so the hat covers them.
+    for (const [sx, sy] of slips) {
+      b.push(D.path(D.wrect(R, sx, sy, 38, 52, 6, 1.5), { stroke: D.INK, sw: 6 }));
+    }
+    b.push(D.path(D.wrect(R, x0, 330, 160, 230, 18, 2.0), { stroke: D.INK, sw: 9 }));
+    b.push(D.path(D.wline(R, x0 + 8, 470, x0 + 152, 470, 2.0), { stroke: D.INK, sw: 7 }));
+    b.push(D.path(D.wrect(R, x0 - 40, 552, 240, 30, 10, 2.0), { stroke: D.INK, sw: 8 }));
+  }
+  if (zh) {
+    b.push(D.T(70, 80, '同一个池子，两种抽法。', 44, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 80, 'Same pool, two ways to draw.', 44, { weight: 700, fatten: true }));
+  }
+  // Labels.
+  if (zh) {
+    b.push(D.T(250, 200, '有放回', 30, { anchor: 'middle' }));
+    b.push(D.T(650, 200, '不放回', 30, { anchor: 'middle' }));
+  } else {
+    b.push(D.T(250, 200, 'with replacement', 30, { anchor: 'middle' }));
+    b.push(D.T(650, 200, 'without replacement', 30, { anchor: 'middle' }));
+  }
+  // Left hat: hand holds the same wrong slip above it, loop arrow puts it back.
+  hat(170, [[196, 292], [232, 284], [268, 292]]);
+  b.push(D.path(D.wrect(R, 296, 222, 50, 66, 8, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.T(321, 266, 'C', 30, { weight: 700, anchor: 'middle' }));
+  b.push(D.crossMark(R, 336, 238, 12, D.INK, 6));
+  b.push(D.path(D.wline(R, 470, 250, 360, 228, 2.0), { stroke: D.INK, sw: 8 }));
+  b.push(D.path(D.wcircle(R, 344, 222, 17, 1.5), { stroke: D.INK, sw: 7 }));
+  b.push(D.path('M 330 292 Q 420 320 402 396 Q 388 448 322 420', { stroke: BLUE, sw: 8 }));
+  b.push(`<path d="M 322 420 L 300 402 L 332 398 Z" fill="${BLUE}"/>`);
+  // Right hat: fewer slips inside, three pulled out into a neat row.
+  hat(570, [[636, 292]]);
+  const rowY = 650;
+  for (let i = 0; i < 3; i++) {
+    const sx = 566 + i * 66;
+    b.push(D.path(D.wrect(R, sx, rowY, 54, 72, 8, 1.5), { fill: BLUEF, stroke: D.INK, sw: 7 }));
+    b.push(D.T(sx + 27, rowY + 48, ['C', 'D', 'E'][i], 28, { weight: 700, anchor: 'middle' }));
+  }
+  b.push(D.arrow(R, 650, 596, 650, 636, { color: D.INK, sw: 7, head: 20 }));
+  if (zh) {
+    b.push(D.T(450, 812, '0.64 对 0.7', 46, { weight: 700, fill: BLUE, anchor: 'middle', fatten: true }));
+  } else {
+    b.push(D.T(450, 812, '0.64 vs 0.7', 46, { weight: 700, fill: BLUE, anchor: 'middle', fatten: true }));
+  }
+  if (zh) {
+    b.push(D.T(70, 920, '放回去，同一张错纸条', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, '能错两次。', 34, { weight: 700, fatten: true }));
+  } else {
+    b.push(D.T(70, 920, 'Putting it back lets the same', 34, { weight: 700, fatten: true }));
+    b.push(D.T(70, 970, 'wrong slip strike twice.', 34, { weight: 700, fatten: true }));
+  }
+  const title = zh ? '有放回与不放回：0.64 对 0.7' : 'With vs without replacement: 0.64 vs 0.7';
+  const desc = zh
+    ? '左帽有放回：手抽出同一张错纸条又放回去，带循环箭头；右帽不放回：纸条一张一张抽出来排成一行留在外面，帽子里的纸条越来越少。'
+    : 'Left hat, with replacement: the hand pulls out the same wrong slip and puts it back, with a looping arrow. Right hat, without replacement: slips come out one by one into a neat row and stay out.';
+  return { svg: D.svgDoc(W, H, title, desc, b.join('')), width: W, height: H };
+}
+window.__draw = draw;
+document.getElementById('fig').innerHTML = draw('zh-CN').svg;
+</script>
+</body>
+</html>

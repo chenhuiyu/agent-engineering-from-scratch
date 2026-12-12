@@ -269,5 +269,10 @@
     "61-fingerprint-digest",
     "61-line-vs-file-hash",
     "61-retry-curve"
+  ],
+  "62-pass-at-k": [
+    "62-counting-pairs",
+    "62-two-hats",
+    "62-average-buckets"
   ]
 }
