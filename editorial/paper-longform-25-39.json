@@ -1,0 +1,422 @@
+[
+  {
+    "id": "25",
+    "code": "from math import sqrt; d=sqrt(2*.02/4); assert abs(d-.1)<1e-12; assert abs(.5*4*d*d-.02)<1e-12",
+    "motivation": [
+      "Policy gradients can improve a policy using sampled experience, yet an overly large step can destroy its performance. TRPO motivates restricting updates to a neighborhood of the old policy. Unlike PPO's clipped surrogate, it formulates a constrained optimization problem and approximates its solution.",
+      "策略梯度利用采样经验改善策略，但过大的步长可能破坏性能。TRPO 提出将更新限制在旧策略附近。不同于 PPO 的裁剪代理目标，它建立约束优化问题并近似求解。"
+    ],
+    "mechanism": [
+      "Collect trajectories with the old policy, estimate advantages, maximize an importance-weighted surrogate while constraining mean KL on old-policy states. Approximate the objective linearly and the KL quadratically; use conjugate gradient to solve a curvature system without explicitly inverting a large Hessian. A line search checks the actual surrogate and empirical constraint.",
+      "用旧策略收集轨迹、估计优势，在旧策略状态上的平均 KL 约束下最大化重要性加权代理目标。对目标线性近似、KL 二次近似；用共轭梯度求曲率系统，避免显式求逆大 Hessian。线搜索检查实际代理目标和经验约束。"
+    ],
+    "math": [
+      "For gradient $g$, positive definite local curvature $F$ and KL budget $\\delta$, solve $\\max_d g^\\top d$ subject to $\\frac12d^\\top Fd\\le\\delta$. The optimum for nonzero $g$ is $d=\\sqrt{2\\delta/(g^\\top F^{-1}g)}F^{-1}g$. This derivation is local; it does not assert that an arbitrary finite nonlinear step preserves the true performance guarantee.",
+      "梯度 $g$、正定局部曲率 $F$、KL 预算 $\\delta$ 下，求 $\\max_d g^\\top d$，约束 $\\frac12d^\\top Fd\\le\\delta$。非零 $g$ 的最优解为 $d=\\sqrt{2\\delta/(g^\\top F^{-1}g)}F^{-1}g$。该推导是局部近似，不保证任意有限非线性步都满足真实性能界。"
+    ],
+    "limits": [
+      "The theoretical improvement analysis and practical mean-KL approximation are not identical. Sampling error and imperfect advantages affect the line search. Compare vanilla gradient, TRPO and PPO using the same environment interaction budget, seeds and return estimator; report wall-clock optimization overhead and empirical KL.",
+      "理论改善分析与实践平均 KL 近似并不完全相同。采样误差及不完美优势影响线搜索。相同环境交互预算、种子和回报估计比较普通梯度、TRPO、PPO，报告优化墙钟开销及经验 KL。"
+    ],
+    "question": [
+      "In one dimension, $g=2,F=4,\\delta=.02$. Compute the largest feasible positive step and predicted improvement.",
+      "一维 $g=2,F=4,\\delta=.02$，求最大可行正步长和预测改善。"
+    ],
+    "answer": [
+      "The constraint is $2d^2\\le .02$, so $d=.1$ and linear improvement=.2. Doubling the step quadruples the quadratic KL to .08.",
+      "约束 $2d^2\\le .02$，故 $d=.1$、线性改善 .2。步长翻倍使二次 KL 变为 .08，即四倍。"
+    ]
+  },
+  {
+    "id": "26",
+    "code": "p=.25; assert 4*p*(1-p)==.75; assert p*4*(1-p)+(1-p)*0==.75",
+    "motivation": [
+      "When actions are sampled from a policy, rewards may not be differentiable with respect to the action. Policy gradient methods show how to optimize expected return through derivatives of the policy's probability instead of derivatives through the environment. This enables learning from discrete actions and black-box feedback.",
+      "策略采样动作时，奖励可能不能对动作求导。策略梯度方法展示如何通过策略概率的导数优化期望回报，而非对环境求导。这让离散动作与黑盒反馈也可用于学习。"
+    ],
+    "mechanism": [
+      "Represent an episode by states, actions and rewards. The probability of the trajectory factors into policy probabilities and environment transitions; if the environment does not depend on policy parameters, differentiating its log probability leaves the sum of policy log gradients. Weight each action by a suitable return or action-value estimate. A state-dependent baseline can reduce variance without changing the expected gradient under the appropriate sampling assumptions.",
+      "轨迹包含状态、动作和奖励。轨迹概率分解为策略概率与环境转移；若环境不依赖策略参数，其对数概率求导只留下策略对数梯度之和。每个动作乘适当回报或动作价值估计。合适采样假设下状态基线可降方差而不改变期望梯度。"
+    ],
+    "math": [
+      "For trajectory return $R$, $\\nabla_\\theta J=\\mathbb E[R\\nabla_\\theta\\log p_\\theta(\\tau)]$. The discounted state-occupancy formulation of the policy-gradient theorem weights $\\nabla\\log\\pi_\\theta(a\\mid s)Q^\\pi(s,a)$ by the corresponding occupancy measure. Baseline cancellation follows from $\\sum_a\\pi(a\\mid s)\\nabla\\log\\pi(a\\mid s)=\\nabla 1=0$.",
+      "轨迹回报 $R$ 下，$\\nabla_\\theta J=\\mathbb E[R\\nabla_\\theta\\log p_\\theta(\\tau)]$。策略梯度定理的折扣状态占用形式用相应占用测度加权 $\\nabla\\log\\pi_\\theta(a\\mid s)Q^\\pi(s,a)$。基线抵消来自 $\\sum_a\\pi(a\\mid s)\\nabla\\log\\pi(a\\mid s)=\\nabla 1=0$。"
+    ],
+    "limits": [
+      "Do not confuse an unbiased expectation with low-variance samples. Long horizons, sparse rewards and action-dependent baselines complicate credit assignment. Check gradients against exact enumeration for a tiny bandit before adding a critic, discounting or off-policy reuse; measure bias and variance separately.",
+      "不应将无偏期望与低方差样本混淆。长时程、稀疏奖励、动作相关基线会使信用分配复杂。先在小 Bandit 上与精确枚举对照梯度，再加 Critic、折扣或离策略重用；偏差方差分测。"
+    ],
+    "question": [
+      "A Bernoulli policy has probability $p=.25$ of action 1, reward 4 for action 1 and 0 otherwise. With logit parameter, what is the exact gradient?",
+      "Bernoulli 策略动作1概率 .25，动作1奖励4、另一动作0。以 logit 参数化，精确梯度是多少？"
+    ],
+    "answer": [
+      "$J=4p$, $dp/dz=p(1-p)$, hence gradient=.75. The score-function estimate for action 1 is $4(1-p)=3$, sampled with probability .25, giving the same expectation.",
+      "$J=4p$、$dp/dz=p(1-p)$，梯度 .75。动作1的分数函数估计为 $4(1-p)=3$，采样概率 .25，期望相同。"
+    ]
+  },
+  {
+    "id": "27",
+    "code": "a=0; out=[]; exec(\"for d in [3,2,1]:\\n a=d+.45*a\\n out.append(a)\"); assert abs(out[-1]-2.5075)<1e-12",
+    "motivation": [
+      "An agent that just received a reward needs to assign credit to earlier actions. Pure Monte Carlo returns can be noisy; one-step bootstrapping can be biased if the value model is wrong. GAE provides a tunable family of advantage estimators combining temporal-difference residuals over future steps.",
+      "Agent 获得奖励后需向此前动作分配信用。纯 Monte Carlo 回报噪声大，一步 bootstrap 在价值模型不准时有偏。GAE 将未来 TD 残差组合为可调优势估计族。"
+    ],
+    "mechanism": [
+      "Compute value estimates at each state, then TD residuals using rewards and next-state values. Scan backward with factor gamma times lambda. At terminal transitions remove bootstrap and stop propagation; at time-limit truncations apply the environment's specified bootstrap semantics. The resulting advantage can feed PPO or another policy-gradient update.",
+      "先算各状态价值，再用奖励和下一状态价值计算 TD 残差。以 gamma 乘 lambda 反向扫描。真正终止时去 bootstrap 并停止传播；时间截断按环境约定处理。优势可输入 PPO 或其他策略梯度。"
+    ],
+    "math": [
+      "Define $\\delta_t=r_t+\\gamma(1-d_t)V_{t+1}-V_t$, and $\\hat A_t=\\delta_t+\\gamma\\lambda(1-d_t)\\hat A_{t+1}$. For fixed residuals, lambda=0 uses one step; lambda=1 sums discounted residuals until termination or bootstrap boundary. With correct boundary treatment the latter telescopes to discounted return minus current value.",
+      "定义 $\\delta_t=r_t+\\gamma(1-d_t)V_{t+1}-V_t$，$\\hat A_t=\\delta_t+\\gamma\\lambda(1-d_t)\\hat A_{t+1}$。固定残差下 lambda=0 为一步；lambda=1 汇总折扣残差至终止或 bootstrap 边界。正确处理边界时后者望远镜化为折扣回报减当前价值。"
+    ],
+    "limits": [
+      "Lambda is a bias-variance knob, not a universal optimal constant. Value error, horizon and reward sparsity determine behavior. Compare against exact returns for deterministic short trajectories, then use repeated trajectories to measure estimator variance. Never propagate rewards across independent episodes packed into one batch.",
+      "Lambda 是偏差方差调节钮，不是普适最优常数。价值误差、时程及奖励稀疏性决定表现。先对照确定性短轨迹的精确回报，再用重复轨迹测方差。不能让奖励跨 batch 中独立 episode 传播。"
+    ],
+    "question": [
+      "Residuals [1,2,3], gamma=.9, lambda=.5, with only the last step terminal. Compute advantages backwards.",
+      "残差 [1,2,3]、gamma=.9、lambda=.5，仅最后一步终止。反向计算优势。"
+    ],
+    "answer": [
+      "Last=3, middle=2+.45×3=3.35, first=1+.45×3.35=2.5075. Each earlier residual gets geometric weighting.",
+      "最后3，中间3.35，最早2.5075。较早位置看到按几何权重衰减的未来残差。"
+    ]
+  },
+  {
+    "id": "28",
+    "code": "from math import log1p,exp; assert abs(log1p(exp(-.5))-.474076984)<1e-8",
+    "motivation": [
+      "RLHF often trains a reward model and then optimizes a policy using sampled responses. DPO asks whether preferences can directly train the policy while retaining the reference policy regularization implied by a KL-constrained reward objective. Its distinctive step is rewriting the reward in terms of policy log ratios and fitting pairwise comparisons.",
+      "RLHF 常先训练奖励模型，再采样回答优化策略。DPO 研究能否直接用偏好训练策略，同时保留 KL 约束奖励目标隐含的参考策略正则。核心是将奖励改写为策略对数比，再拟合成对比较。"
+    ],
+    "mechanism": [
+      "For each prompt collect a preferred and rejected response. Compute sequence log probabilities under the trainable policy and fixed reference. Take the policy's preferred-minus-rejected log-probability margin minus the reference's margin. Apply a logistic loss with temperature beta. Gradients update only the trainable policy; reference scores can be precomputed for fixed data.",
+      "对每个 Prompt 收集偏好和拒绝回答。分别用可训练策略及固定参考算序列对数概率。策略的偏好减拒绝 margin 再减参考 margin，乘 beta 后用 logistic 损失。只更新可训练策略；固定数据可预计算参考分。"
+    ],
+    "math": [
+      "For KL-regularized reward maximization, the ideal policy has $\\pi^*(y\\mid x)\\propto\\pi_{ref}(y\\mid x)e^{r(x,y)/\\beta}$. Substituting the implied reward difference in Bradley–Terry gives $L=-\\log\\sigma(\\beta[\\Delta_\\theta-\\Delta_{ref}])$. The prompt-only normalization cancels in a within-prompt comparison.",
+      "KL 正则奖励最大化的理想策略 $\\pi^*(y\\mid x)\\propto\\pi_{ref}(y\\mid x)e^{r(x,y)/\\beta}$。将隐含奖励差代入 Bradley–Terry 得 $L=-\\log\\sigma(\\beta[\\Delta_\\theta-\\Delta_{ref}])$。同 Prompt 比较中只依赖 Prompt 的归一项抵消。"
+    ],
+    "limits": [
+      "DPO is not reward-free in the sense of being preference-free; labels encode a reward ordering. Offline preference data may not cover the current policy distribution, and sequence length affects summed log probabilities. Compare SFT and DPO under fixed training data, reference checkpoint, token masking and evaluation, separating win rate from factuality.",
+      "DPO 并非不需要偏好意义的奖励；标签编码奖励排序。离线数据未必覆盖当前策略分布，序列长度影响对数概率和。固定训练数据、参考 checkpoint、token mask 与评价比较 SFT 和 DPO；胜率与事实性分开。"
+    ],
+    "question": [
+      "Policy log probabilities are -2,-4; reference values -3,-4. With beta=.5, what is the preference logit and loss?",
+      "策略对数概率 -2、-4，参考 -3、-4，beta=.5，偏好 logit 和损失？"
+    ],
+    "answer": [
+      "Policy margin 2, reference margin 1, logit .5. Loss $\\log(1+e^{-.5})\\approx .4741$. Increasing the policy's relative margin reduces this loss, but it does not require every preferred response's absolute probability to rise.",
+      "策略 margin 2、参考1、logit .5。损失约 .4741。提高策略相对 margin 降损失，但不要求每个偏好回答绝对概率都增加。"
+    ]
+  },
+  {
+    "id": "29",
+    "code": "from statistics import mean,pstdev; r=[0,0,1,1]; assert [(x-mean(r))/pstdev(r) for x in r]==[-1,-1,1,1]",
+    "motivation": [
+      "Math reasoning can be trained with rewards on generated solutions. DeepSeekMath introduces GRPO as a PPO-related policy optimization method that removes the separately learned value model by estimating relative advantages from a group of sampled completions for the same problem. The paper also includes math-focused pretraining; its gains are not all attributable to GRPO.",
+      "数学推理可通过生成解的奖励训练。DeepSeekMath 提出与 PPO 相关的 GRPO，用同题多条采样的组内相对优势替代独立学习的价值模型。论文还包含数学领域预训练，不能将所有增益归于 GRPO。"
+    ],
+    "mechanism": [
+      "Sample a group of responses from the old policy, score each response, normalize the rewards within the group, then apply a token-level ratio-based clipped surrogate with reference-policy regularization. Group sampling replaces critic estimation but consumes generation budget. Terminal reward can be broadcast across response tokens; process rewards require a different credit assignment rule.",
+      "从旧策略对同题采样一组回答，逐条评分、组内归一，再用 token 级比率裁剪代理目标和参考策略正则更新。组采样替代 Critic 估计但消耗生成预算。终态奖励可广播到回答 token；过程奖励需不同信用分配规则。"
+    ],
+    "math": [
+      "For rewards $r_1,\\ldots,r_G$, an illustrative group advantage is $A_i=(r_i-\\bar r)/(\\sigma_r+\\epsilon)$ using a specified standard deviation convention. With [0,0,1,1], population mean=.5 and std=.5, so advantages approximately [-1,-1,1,1]. The precise implementation must define zero-variance behavior, masking and per-response versus per-token averaging.",
+      "奖励 $r_1,\\ldots,r_G$ 的组内示例优势 $A_i=(r_i-\\bar r)/(\\sigma_r+\\epsilon)$，需指定标准差约定。[0,0,1,1] 总体均值 .5、标准差 .5，优势约 [-1,-1,1,1]。实现必须定义零方差、mask、按回答或 token 平均。"
+    ],
+    "limits": [
+      "Identical group rewards provide no relative signal. Easy and impossible prompts can both produce zero-variance groups. Reward-model mistakes can invert relative ranking. Compare group size, normalization and sampling temperature at matched rollout tokens; report fraction of zero-signal groups, reward and independent test accuracy.",
+      "组内奖励完全相同不提供相对信号。过易和过难题均可能产生零方差组，奖励模型错误可逆转相对排序。等 rollout token 比组大小、归一方式、采样温度；报告零信号组比例、奖励和独立测试准确率。"
+    ],
+    "question": [
+      "Rewards [1,1,1,1] versus [0,0,0,0]: which group offers a nonzero centered gradient signal?",
+      "[1,1,1,1] 与 [0,0,0,0] 哪组提供非零中心化梯度信号？"
+    ],
+    "answer": [
+      "Neither; all centered rewards are zero. Both require safe denominator handling. They differ in absolute task quality, which must be reported separately.",
+      "均无，中心化奖励全零，两者均需安全分母处理。绝对任务质量不同，必须另报。"
+    ]
+  },
+  {
+    "id": "30",
+    "code": "r=[0,1,3]; a=[x-(sum(r)-x)/(len(r)-1) for x in r]; assert a==[-2,-.5,2.5]",
+    "motivation": [
+      "Training a language model from preference-derived rewards does not necessarily require a learned critic and repeated PPO-style updates. This work revisits REINFORCE and variance reduction, especially the leave-one-out baseline across responses to the same prompt. Its purpose is to investigate simpler policy optimization alternatives under a language-model feedback setup.",
+      "语言模型偏好奖励训练不一定需要学习 Critic 和反复 PPO 更新。该工作重新考察 REINFORCE 与降方差，尤其同 Prompt 多回答的留一基线，研究语言模型反馈设置下更简单的策略优化替代方案。"
+    ],
+    "mechanism": [
+      "Sample K independent responses conditioned on one prompt. Each receives a reward (possibly including regularization). For response i, subtract the mean reward of other responses, not itself, and weight the sampled sequence's log probability by that advantage. The independent other samples estimate a prompt-level baseline without fitting a value network.",
+      "对同一 Prompt 独立采样 K 个回答，各获奖励（可含正则）。第 i 个回答减其他回答奖励均值而非自身，用此优势加权采样序列对数概率。独立其他样本估计 Prompt 级基线，无需拟合价值网络。"
+    ],
+    "math": [
+      "$A_i=r_i-\\frac1{K-1}\\sum_{j\\ne i}r_j=\\frac K{K-1}(r_i-\\bar r)$. If other samples are independent given the prompt, their baseline has zero expected contribution to the score-function gradient. Including the sample itself scales the expected gradient by $(K-1)/K$ under those assumptions.",
+      "$A_i=r_i-\\frac1{K-1}\\sum_{j\\ne i}r_j=\\frac K{K-1}(r_i-\\bar r)$。给定 Prompt 其他样本独立时，其基线对分数函数梯度期望贡献为零。将自身纳入均值在该假设下使梯度期望缩放为 $(K-1)/K$。"
+    ],
+    "limits": [
+      "RLOO is not GRPO's standard-deviation normalization; it uses other samples as a baseline and does not require the same clipped surrogate. Compare sample count and baseline type at fixed token budget; report gradient variance and independent preference evaluation. Correlated responses and adaptive sampling can invalidate the simple independence argument.",
+      "RLOO 不等于 GRPO 标准差归一；它用其他样本作基线，不必使用相同裁剪目标。固定 token 预算比较样本数与基线，报告梯度方差及独立偏好评价。相关回答与自适应采样可破坏简单独立性论证。"
+    ],
+    "question": [
+      "For rewards [0,1,3], compute all three leave-one-out advantages and their sum.",
+      "奖励 [0,1,3]，计算三个留一优势及其和。"
+    ],
+    "answer": [
+      "Advantages -2,-.5,2.5; sum zero. They are centered and scaled relative to the full-group mean, but not divided by group standard deviation.",
+      "优势 -2、-.5、2.5，和零。它们相对全组均值中心化并缩放，但未除组标准差。"
+    ]
+  },
+  {
+    "id": "31",
+    "code": "assert .8>.3; assert (1*.3+0*.8)<(0*.3+1*.8)",
+    "motivation": [
+      "DeepSeek-R1 investigates how reinforcement learning can encourage extended reasoning behavior in language models. The paper distinguishes R1-Zero, which starts RL from a base model without the initial supervised cold-start stage, and R1, which uses a multi-stage pipeline involving cold-start examples, reasoning RL, additional supervised data and further alignment. Distillation is a separate route for smaller models.",
+      "DeepSeek-R1 研究强化学习如何促进语言模型长程推理。论文区分 R1-Zero（从基座直接 RL、无初始监督冷启动）与 R1（冷启动示例、推理 RL、额外监督数据及进一步对齐的多阶段流程）。蒸馏是小模型的另一条路线。"
+    ],
+    "mechanism": [
+      "For tasks with checkable answers, generate multiple candidate solutions, apply rule-based accuracy and format rewards, estimate group-relative advantages and update the policy. R1-Zero shows the potential and readability issues of RL-only training. The full R1 pipeline adds supervised stages and broader alignment signals; avoid conflating the two variants or attributing distillation results to RL on the student.",
+      "可验证任务上生成多条解，用规则准确性及格式奖励、估计组内相对优势并更新。R1-Zero 展示纯 RL 潜力及可读性问题。完整 R1 加监督阶段和更广对齐信号；不能混淆两版本或将蒸馏结果归为学生自身 RL。"
+    ],
+    "math": [
+      "A simplified reward is $r=w_a I(\\mathrm{correct})+w_f I(\\mathrm{format})$. A correct answer with invalid format can be ranked below an incorrect formatted answer if $w_f>w_a$. This is illustrative, not the exact published reward configuration. Group-relative normalization cannot repair an incorrectly specified reward ordering.",
+      "简化奖励 $r=w_a I(\\mathrm{correct})+w_f I(\\mathrm{format})$。若 $w_f>w_a$，正确但格式错的解会低于错误但格式对的解。这是教学例而非原论文精确奖励配置。组内归一无法修复错误的奖励排序。"
+    ],
+    "limits": [
+      "Increasing response length can improve some problems yet increase cost or exploit weak verifiers. Compare accuracy at fixed inference tokens, monitor reward hacking and separate exact-answer tasks from open-ended judgments. Paper-reported training outcomes cannot be reproduced by the local scalar GRPO lab.",
+      "增加回答长度可能改善部分题却提高成本或利用弱验证器。固定推理 token 比准确率、监控奖励投机，精确答案与开放评价任务分开。论文训练结果不能用本地标量 GRPO lab 复现。"
+    ],
+    "question": [
+      "A toy verifier gives .8 for correctness and .3 for format. Score correct+bad format versus wrong+good format; what happens if weights are reversed?",
+      "玩具验证器正确 .8、格式 .3。正确格式错与错误格式对各得多少？权重反转会怎样？"
+    ],
+    "answer": [
+      "Scores .8 and .3; reversed weights produce .3 and .8, incentivizing formatting over correctness. Check reward ranking on adversarial counterexamples before running RL.",
+      "得 .8 与 .3；反转后 .3 与 .8，激励格式胜过正确。RL 前用反例检查奖励排序。"
+    ]
+  },
+  {
+    "id": "32",
+    "code": "from math import log,exp; m=log(2); assert abs((exp(-m)*2+5)/(exp(-m)+1)-4)<1e-12",
+    "motivation": [
+      "Standard attention may materialize an $n\\times n$ matrix of scores and probabilities in high-bandwidth memory. FlashAttention observes that GPU arithmetic alone is not the bottleneck; moving intermediate data between HBM and on-chip SRAM is expensive. It computes exact attention through tiling and online softmax rather than replacing the attention function with an approximation.",
+      "标准 Attention 可能在 HBM 物化 $n\\times n$ 分数及概率矩阵。FlashAttention 指出 GPU 瓶颈不只算术，HBM 与片上 SRAM 搬运中间数据很贵。它通过分块与在线 Softmax 精确计算，而非用近似 Attention 替代。"
+    ],
+    "mechanism": [
+      "Load blocks of queries, keys and values into fast memory. For each query row track running maximum m, normalization sum l and unnormalized weighted output o. When a new block raises the maximum, rescale the old sums into the new reference frame before adding the block's contributions. Divide o by l at the end. Backward can recompute intermediate probabilities instead of storing a full matrix.",
+      "将 Q、K、V 分块载入快存。每行追踪运行最大值 m、归一和 l、未归一加权输出 o。新块提高最大值时，先将旧累计量缩放到新基准，再加新块贡献，最后 o/l。Backward 可重算中间概率而非存整矩阵。"
+    ],
+    "math": [
+      "If block maximum is $m_b$, update $m'=\\max(m,m_b)$, $l'=e^{m-m'}l+\\sum_{j\\in b}e^{s_j-m'}$, $o'=e^{m-m'}o+\\sum_{j\\in b}e^{s_j-m'}v_j$. This is exact in real arithmetic for nonempty valid rows; floating-point order can change rounding. Full attention still requires quadratic pairwise arithmetic.",
+      "块最大值 $m_b$ 时，更新 $m'=\\max(m,m_b)$、$l'=e^{m-m'}l+\\sum_{j\\in b}e^{s_j-m'}$、$o'=e^{m-m'}o+\\sum_{j\\in b}e^{s_j-m'}v_j$。非空合法行上实数运算精确；浮点顺序可改变舍入。全 Attention 仍需平方配对算术。"
+    ],
+    "limits": [
+      "Numerical equivalence and speed are separate experiments. Test masks, all-masked policy, non-divisible tiles and extreme scores against a dense high-precision reference. Real GPU timings require warmup, synchronization, identical shapes and dtype; CPU arithmetic or array counts are not evidence of kernel throughput.",
+      "数值等价与速度是两项实验。对高精度全量参考测试 Mask、全屏蔽策略、不整除 tile、极端分数。GPU 实测需预热、同步、同形状 dtype；CPU 算术或数组计数不是 Kernel 吞吐证据。"
+    ],
+    "question": [
+      "Two blocks each have one score/value: (0,2) and (log 2,5). Compute the final maximum, scaled normalization and output.",
+      "两块各一分数和值：(0,2)、(ln2,5)。求最终最大值、缩放归一和输出。"
+    ],
+    "answer": [
+      "Maximum ln2, normalization .5+1=1.5, numerator .5×2+5=6, output 4. The old numerator and denominator both need rescaling.",
+      "最大 ln2、归一1.5、分子6、输出4。旧分子和分母均需缩放。"
+    ]
+  },
+  {
+    "id": "33",
+    "code": "from math import ceil; assert ceil(4096/128)==4*ceil(1024/128)",
+    "motivation": [
+      "FlashAttention-2 preserves exact attention while improving GPU work partitioning and parallelism. FlashAttention's IO-aware algorithm reduces HBM traffic, but a kernel can still underutilize the GPU because of non-matrix operations, low occupancy or communication among warps. FA2 targets those implementation bottlenecks.",
+      "FlashAttention-2 保持精确 Attention 并改进 GPU 工作划分与并行。FA 的 IO 感知算法降低 HBM 流量，但非矩阵操作、占用率低或 warp 间通信仍可使 GPU 利用不足。FA2 针对这些实现瓶颈。"
+    ],
+    "mechanism": [
+      "Read the algorithm changes as hardware scheduling choices: reduce non-matmul work; parallelize across sequence blocks in addition to batch/head dimensions; partition warps so more output work stays local, reducing shared-memory communication. Forward and backward have different dependency patterns. The exact layout depends on the kernel and device; none changes the mathematical softmax target.",
+      "将算法改进理解为硬件调度：减少非 matmul 工作；除 batch/head 外沿序列块并行；划分 warp 让更多输出计算本地化，降低共享内存通信。前后向依赖不同，具体布局随 Kernel 和设备变，但不改变数学 Softmax 目标。"
+    ],
+    "math": [
+      "For batch B, heads H and Q blocks $T_q=\\lceil n/b_q\\rceil$, an illustrative work-grid size is $BHT_q$. If B=1,H=8,n=4096 and block=128, 256 query blocks can expose more independent work than just eight batch-head units. This is a scheduling illustration, not measured occupancy.",
+      "batch B、头 H、Q 块数 $T_q=\\lceil n/b_q\\rceil$ 时，示例任务网格 $BHT_q$。B=1,H=8,n=4096、块128，256 个查询块相比仅8个 batch-head 单元暴露更多独立工作。这是调度示意而非实测占用率。"
+    ],
+    "limits": [
+      "Do not infer speedup from grid size alone: registers, shared memory, synchronization and memory bandwidth limit resident blocks. Benchmark kernel versions across head dimensions, lengths, batch sizes and causality with matching numerical tolerance. Report actual device and software version; a single headline speedup is not universal.",
+      "不能从网格规模直接推加速：寄存器、共享内存、同步、带宽限制驻留块数。跨头维度、长度、batch、因果模式比较 Kernel，使用相同数值容差。报告设备软件版本，单一加速数字非普适。"
+    ],
+    "question": [
+      "If n grows from 1024 to 4096 with fixed block size 128, how does query-block count change? Does this prove fourfold GPU speedup?",
+      "n 从1024增到4096、块128固定，Q 块数如何变？能否证明 GPU 加速4倍？"
+    ],
+    "answer": [
+      "Eight to 32 per head, fourfold more tasks, but attention arithmetic also grows quadratically with n. More parallel work does not imply proportional speedup.",
+      "每头8到32，任务增4倍，但 Attention 算术随 n 平方增长。更多并行任务不等于同比加速。"
+    ]
+  },
+  {
+    "id": "34",
+    "code": "from math import ceil; assert ceil(33/16)*16-33==15; assert 2*32*8*128*2==131072",
+    "motivation": [
+      "Autoregressive serving keeps previous keys and values so it does not recompute them each decode step. Sequence lengths grow unpredictably and naive contiguous allocation may reserve large unused buffers. PagedAttention borrows virtual-memory ideas: map logical token blocks to physical KV blocks and allocate as needed. The original paper introduces this mechanism in vLLM.",
+      "自回归服务保留历史 K/V 避免逐步重算。序列长度不可预测增长，朴素连续分配可能预留大量未用缓冲。PagedAttention 借鉴虚拟内存，将逻辑 token 块映射物理 KV 块、按需分配。原论文在 vLLM 中引入该机制。"
+    ],
+    "mechanism": [
+      "Maintain a block table for each sequence; append tokens into its last block, allocating another physical block when full. The attention kernel follows the block table instead of assuming contiguous physical layout. Shared prefixes can reference common blocks; divergent writes require copy-on-write or an equivalent ownership policy. Freed blocks return to the allocator.",
+      "每条序列维护块表，token 追加到尾块，满时分配新物理块。Attention Kernel 沿块表读取而不假定物理连续。共享前缀可引用共同块，分歧写入需 copy-on-write 或等价所有权策略。释放块返回分配器。"
+    ],
+    "math": [
+      "For L layers, Hkv KV heads, dimension d and b bytes per element, per-token KV bytes are $2LH_{kv}db$. With block size P, sequence length n reserves $\\lceil n/P\\rceil P$ slots, waste less than P slots. Paging reduces allocation waste, not the underlying KV bytes per actual token.",
+      "L 层、Hkv KV 头、维度 d、元素 b 字节时，每 token KV 为 $2LH_{kv}db$。块 P、长度 n 预留 $\\lceil n/P\\rceil P$ 槽，浪费少于 P 槽。分页降低分配浪费，不改变实际 token 的 KV 字节数。"
+    ],
+    "limits": [
+      "Smaller blocks reduce tail waste but increase metadata and indirection; larger blocks may improve locality while reserving unused space. Compare arrival and length traces, batch throughput, memory utilization and latency together. Shared-prefix reuse must include model/token and authorization boundaries.",
+      "小块降尾部浪费但增加元数据和间接寻址，大块可改善局部性却预留空槽。共同对照到达、长度轨迹、吞吐、内存利用与延迟。共享前缀复用须含模型/token及授权边界。"
+    ],
+    "question": [
+      "A 33-token sequence uses blocks of 16. How many slots are reserved and wasted? For 32 layers, 8 KV heads, d=128 and FP16, how many bytes are used by one token?",
+      "33 token 序列块16，预留及浪费槽数？32层、8 KV头、d=128、FP16，每 token 字节？"
+    ],
+    "answer": [
+      "48 reserved, 15 wasted. Per token 2×32×8×128×2=131072 bytes=128 KiB. Both keys and values count.",
+      "预留48、浪费15。每 token 131072字节=128 KiB，K/V 均计。"
+    ]
+  },
+  {
+    "id": "35",
+    "code": "p=[.8,.2]; q=[.5,.5]; assert abs(sum(map(min,p,q))-.7)<1e-12; assert all(abs(min(a,b)+max(a-b,0)-a)<1e-12 for a,b in zip(p,q))",
+    "motivation": [
+      "Generating a token at a time with a large target model is sequential and often memory-bandwidth limited. Speculative decoding uses a cheaper draft model to propose several tokens, then verifies them together with the target model. The acceptance correction is what makes the algorithm preserve the target sampling distribution rather than merely trusting the draft.",
+      "大目标模型逐 token 生成串行且常受带宽限制。投机解码用便宜 Draft 模型提出多个 token，再由目标模型一起验证。接受修正使算法保持目标采样分布，而非简单相信 Draft。"
+    ],
+    "mechanism": [
+      "Draft a block autoregressively using distribution q; obtain target probabilities p for each proposed position in one target pass. Accept a proposed token x with probability min(1,p(x)/q(x)). At first rejection sample from the normalized positive residual p−q and discard later draft tokens; if all are accepted, sample an additional target token according to the algorithm.",
+      "Draft 用 q 自回归提出一块；目标一次前向获得各提议位置 p。以 min(1,p(x)/q(x)) 接受 token x。首次拒绝从归一化正残差 p−q 采样、丢弃后续 Draft；全部接受则按算法再采一个目标 token。"
+    ],
+    "math": [
+      "The unconditional accepted probability mass for x is $q(x)\\min(1,p(x)/q(x))=\\min(p(x),q(x))$. The total rejection mass is $1-\\sum_x\\min(p(x),q(x))$; the positive residual contributes $\\max(p(x)-q(x),0)$. Summing gives p(x). This one-position proof extends conditionally along autoregressive prefixes when implemented correctly.",
+      "x 无条件接受质量 $q(x)\\min(1,p(x)/q(x))=\\min(p(x),q(x))$。总拒绝质量 $1-\\sum_x\\min(p(x),q(x))$，正残差贡献 $\\max(p(x)-q(x),0)$；相加即 p(x)。正确实现时该单位置证明可沿自回归前缀条件扩展。"
+    ],
+    "limits": [
+      "Acceptance depends on draft-target agreement; a poor draft wastes work and may slow inference. Test distributional correctness independently of latency, including zero-probability support, rounding and sampling settings. Measure accepted tokens per target pass, draft cost, verification cost and batch-level latency.",
+      "接受取决于 Draft 与目标一致，差 Draft 浪费计算甚至减速。独立测试分布正确与延迟，包括零概率支持、舍入及采样设置。度量每目标前向接受 token、Draft 成本、验证成本与 batch 延迟。"
+    ],
+    "question": [
+      "Target p=[.8,.2], draft q=[.5,.5]. What fraction of draft samples is accepted on average and where does the correction sample go?",
+      "目标 p=[.8,.2]、Draft q=[.5,.5]，平均接受率及修正采样位置？"
+    ],
+    "answer": [
+      "Accepted mass .5+.2=.7; rejection .3. Residual [.3,0] normalizes to [1,0]. Final masses [.8,.2].",
+      "接受质量 .7、拒绝 .3。残差 [.3,0] 归一 [1,0]，最终质量 [.8,.2]。"
+    ]
+  },
+  {
+    "id": "36",
+    "code": "assert abs(1+sum(.8**i for i in range(1,4))-2.952)<1e-12",
+    "motivation": [
+      "Speculative sampling and speculative decoding papers independently study lossless acceleration through a draft proposal and target correction. This paper emphasizes sampling from a large model's distribution while reducing expensive serial steps; it is not restricted to greedy matching.",
+      "Speculative sampling 与 speculative decoding 论文独立研究 Draft 提议和目标修正的无损加速。该篇强调保持大模型采样分布并减少昂贵串行步，而不只适用于贪心匹配。"
+    ],
+    "mechanism": [
+      "For each proposed token, compare conditional probabilities under the target and proposal with identical prefix. Stop at first rejection because subsequent draft tokens depend on the rejected prefix. Draw a corrected token from the residual distribution; if all candidates are accepted, extend with a target sample. Cache and batching behavior must follow this accepted prefix.",
+      "各提议 token 在相同前缀下比较目标与提议条件概率。首次拒绝即停止，因为后续 Draft 依赖已拒绝前缀。从残差分布抽修正 token；若全部接受再抽目标 token。Cache 和 batch 行为必须跟随接受前缀。"
+    ],
+    "math": [
+      "For one step, acceptance $a=\\sum_x\\min(p_x,q_x)=1-\\frac12\\sum_x|p_x-q_x|$. Under a simplified independent constant acceptance probability a and draft length K, expected accepted draft tokens are $\\sum_{i=1}^K a^i$. Expected emitted tokens per verification are $1+\\sum_{i=1}^K a^i$ with the extra target/correction token. Real conditional probabilities vary.",
+      "单步接受率 $a=\\sum_x\\min(p_x,q_x)=1-\\frac12\\sum_x|p_x-q_x|$。简化独立固定接受率 a、Draft 长 K 时，期望接受 Draft token 为 $\\sum_{i=1}^K a^i$；含额外目标/修正 token，每验证期望输出 $1+\\sum_{i=1}^K a^i$。真实条件概率会变。"
+    ],
+    "limits": [
+      "A distributional test is stronger than comparing two random output strings. Compare empirical categorical frequencies against known target probabilities over many seeds. Verify numerical stability when q is small. End-to-end acceleration depends on draft length, hardware and target verification efficiency, not solely acceptance.",
+      "分布检验强于比较两条随机输出。多种子将经验类别频率与已知目标概率对照，验证 q 很小时数值稳定。端到端加速取决于 Draft 长度、硬件与目标验证效率，不只接受率。"
+    ],
+    "question": [
+      "With a=.8 and K=3, compute expected emitted tokens under the simplified assumptions. If one verification costs 2.5 times a single target step, is there guaranteed speedup?",
+      "a=.8、K=3，简化假设下期望输出 token？一次验证成本为单目标步2.5倍时，必有加速吗？"
+    ],
+    "answer": [
+      "1+.8+.64+.512=2.952 tokens. Ignoring draft cost the ratio is 1.18, but draft cost, cache and scheduler overhead may eliminate the gain. No guaranteed speedup.",
+      "2.952 token。忽略 Draft 成本比率约1.18，但 Draft、Cache、调度开销可消除收益，不保证加速。"
+    ]
+  },
+  {
+    "id": "37",
+    "code": "from statistics import mean; assert mean([1,5,2])<mean([1,5,6]); assert max([1,5,2])==5",
+    "motivation": [
+      "A static batch of generation requests can waste compute once short sequences finish while longer ones keep running. Orca introduces iteration-level scheduling and selective batching for Transformer generation serving. The scheduler can change active requests between model iterations instead of waiting for an entire batch to complete.",
+      "静态生成 batch 中短序列结束、长序列继续时会浪费计算。Orca 为 Transformer 生成服务引入迭代级调度和选择性 batching。每次模型迭代间可调整活跃请求，不必等整批完成。"
+    ],
+    "mechanism": [
+      "At each iteration choose eligible requests, execute their next model step, update completion state and admit waiting requests into available capacity. Selective batching handles operations whose inputs can be grouped together differently from attention with variable sequence lengths. The precise implementation distinguishes initial processing and incremental generation.",
+      "每次迭代选择合资格请求、执行下一模型步、更新完成状态并向空余容量准入等待请求。选择性 batching 对可组合运算与变长度 Attention 采用不同处理。具体实现区分初始处理与增量生成。"
+    ],
+    "math": [
+      "A simplified two-slot scheduler with lengths [1,5,1] starts the first two. Static batching completes them at ticks 1 and 5 but admits the third only at tick 6; iteration scheduling admits it at tick 2, giving completion ticks [1,5,2]. This toy isolates scheduling, not actual GPU execution time.",
+      "简化双槽调度长度 [1,5,1] 先启前两项。静态在 tick1、5 完成，第三项 tick6 才完成；迭代调度 tick2 准入并完成第三项，完成 [1,5,2]。玩具隔离调度而非 GPU 时间。"
+    ],
+    "limits": [
+      "Continuous admission can improve utilization but may increase scheduling overhead or harm fairness. Enforce KV capacity and maximum queue wait; compare time-to-first-token, end-to-end latency and throughput by request length. Fixed synthetic tick costs do not reproduce kernel behavior.",
+      "连续准入可改善利用率却增加调度开销或损害公平。执行 KV 容量与最长排队等待，按请求长度比较 TTFT、端到端延迟及吞吐。固定 tick 合成成本不复现 Kernel。"
+    ],
+    "question": [
+      "For completion times [1,5,6] versus [1,5,2], compute mean completion and makespan.",
+      "完成时间 [1,5,6] 与 [1,5,2]，算平均完成和 makespan。"
+    ],
+    "answer": [
+      "Static mean=4, makespan=6; iteration mean=8/3, makespan=5. Report both because mean and last completion answer different questions.",
+      "静态均值4、makespan6；迭代均值8/3、makespan5。两者回答不同问题，应同时报告。"
+    ]
+  },
+  {
+    "id": "38",
+    "code": "a=list(range(80)); b=a[:]; b[39]=-1; assert next(i for i,(x,y) in enumerate(zip(a,b)) if x!=y)==39",
+    "motivation": [
+      "Agent programs repeatedly generate text, branch, use structured outputs and share prompt prefixes. SGLang treats these workloads as structured language-model programs and pairs a frontend with an efficient runtime. The original paper highlights RadixAttention for prefix-cache reuse and optimizations for structured generation; later software features should not be attributed automatically to that paper.",
+      "Agent 程序反复生成、分支、结构化输出及共享 Prompt 前缀。SGLang 将其视为结构化语言模型程序并结合前端与高效运行时。原论文强调 RadixAttention 前缀缓存复用及结构化生成优化；后续软件功能不能自动归入原论文。"
+    ],
+    "mechanism": [
+      "Represent shared prefixes as paths in a radix tree, retaining associated KV blocks. When a request arrives, find its longest cached prefix and compute the remaining suffix. Cache eviction must maintain tree/block ownership. Structured generation can constrain next tokens according to a grammar or finite-state representation, reducing invalid output work.",
+      "共享前缀表示为 radix 树路径，保留关联 KV 块。请求到达找最长缓存前缀，只计算剩余后缀。逐出须维护树与块所有权。结构化生成可按语法或有限状态表示约束下一 token，减少非法输出。"
+    ],
+    "math": [
+      "If requests have lengths n_i and reusable cached prefixes c_i, an illustrative count of new prefill tokens is $\\sum_i(n_i-c_i)$. For [100,100,100] with [0,80,80] reuse, new tokens=140 versus 300. Actual compute is not simply linear in this count because attention still reads previous keys.",
+      "请求长度 n_i、可复用前缀 c_i，新增 Prefill token 示例计数 $\\sum_i(n_i-c_i)$。[100,100,100]、复用[0,80,80] 时新增140而非300。真实计算并非简单线性于计数，因为 Attention 仍读旧 K。"
+    ],
+    "limits": [
+      "Prefix similarity is not exact equality: whitespace, tokenizer, model revision and cache context can invalidate reuse. Cache hit rate must be token-weighted and tested with eviction. Grammar validity does not establish semantic correctness or authorization. Compare structured generation with parse-and-retry at equal success criteria.",
+      "前缀相似不等于完全相等：空白、分词器、模型版本、缓存上下文均可使复用失效。命中率应按 token 加权并测试逐出。语法合法不证明语义正确或权限。等成功准则比较约束生成与解析重试。"
+    ],
+    "question": [
+      "Three prompts share first 80 tokens but request 3 changes token 40. What is maximum exact reusable prefix for request 3 against an earlier prompt?",
+      "三 Prompt 原共享前80 token，但请求3修改第40个。相对早先 Prompt 的最长精确可复用前缀？"
+    ],
+    "answer": [
+      "At most 39 tokens (one-indexed). Reuse cannot skip the mismatch and resume at token 41 because downstream KV depends on the prefix.",
+      "至多39（从1计数）。不能跳过不匹配后从41恢复，因为后续 KV 依赖前缀。"
+    ]
+  },
+  {
+    "id": "39",
+    "code": "assert 90*.9>100*.7",
+    "motivation": [
+      "Prefill processes many input tokens at once, while decode generates incremental tokens and often has different resource needs. Mixing the two phases on the same GPU can create interference: long prefills delay decode, and decode scheduling constrains prefill. DistServe separates the phases and optimizes goodput under latency service-level objectives.",
+      "Prefill 一次处理大量输入 token，Decode 增量生成且资源需求不同。混在同 GPU 可能相互干扰：长 Prefill 延迟 Decode，Decode 调度又限制 Prefill。DistServe 分离两阶段并优化延迟 SLO 下的 goodput。"
+    ],
+    "mechanism": [
+      "Route a request to a prefill instance, produce the initial KV cache and transfer it to a decode instance that emits tokens. Choose parallelism, instance counts and placement for each phase, considering transfer bandwidth. The objective is not raw tokens per second alone; it is requests that meet TTFT and per-output-token latency constraints.",
+      "请求路由 Prefill 实例生成初始 KV，再转移到 Decode 实例输出 token。分别选择并行、实例数和放置位置，并计传输带宽。目标不是只看每秒 token，而是满足 TTFT 与每输出 token 延迟约束的请求。"
+    ],
+    "math": [
+      "If throughput is $\\lambda$ requests/s and fraction satisfying both SLOs is f, a teaching goodput measure is $G=\\lambda f$. Transfer of K bytes at effective bandwidth B takes at least K/B seconds, excluding overhead. Separate phases help only if reduced interference and improved provisioning outweigh transfer and idle capacity.",
+      "吞吐 $\\lambda$ 请求/s、同时满足 SLO 比例 f，教学 goodput $G=\\lambda f$。K 字节按有效带宽 B 转移至少 K/B 秒（不计开销）。只有减少干扰与改善配置超过传输和闲置成本时才有益。"
+    ],
+    "limits": [
+      "A disaggregated system may bottleneck on interconnect or an imbalanced stage. Benchmark length distributions, arrival rates, SLO attainment, KV transfer, capacity and total GPU cost. Do not compare raw throughput from one workload with goodput from another.",
+      "分离系统可能受互连或阶段失衡限制。评长度分布、到达率、SLO 达标、KV 传输、容量与总 GPU 成本。不能将一种负载原始吞吐与另一种 goodput 比。"
+    ],
+    "question": [
+      "System A serves 100 req/s with 70% meeting SLO; B serves 90 req/s with 90% meeting SLO. Which has higher goodput?",
+      "A 100 req/s、70%达标；B 90 req/s、90%达标。谁 goodput 高？"
+    ],
+    "answer": [
+      "A=70, B=81 req/s. Lower throughput may deliver more useful requests. Compare under equal SLO definition and resource budget.",
+      "A=70、B=81 req/s。较低吞吐可能交付更多有效请求。需在同 SLO 定义和资源预算下比。"
+    ]
+  }
+]
