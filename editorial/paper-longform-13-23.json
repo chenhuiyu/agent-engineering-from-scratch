@@ -1,0 +1,282 @@
+[
+  {
+    "id": "13",
+    "code": "assert .5**(48/24)==.25; assert .9+.2+.2 < .5+.9+.7",
+    "motivation": [
+      "A simulated town needs residents who remember yesterday's conversation, form plans and react to new events. Generative Agents studies believable interactive behavior by giving a language model an external stream of experiences. The contribution is a memory-reflection-planning architecture, not a claim that the model has human consciousness or perfectly accurate autobiographical memory.",
+      "模拟小镇中的居民需要记住昨天的对话、制定计划并回应新事件。Generative Agents 通过外部经历流研究可信交互行为，贡献是记忆、反思、规划架构，不是证明模型拥有意识或完全准确的自传记忆。"
+    ],
+    "mechanism": [
+      "Record observations as natural-language memories with timestamps. Retrieve memories according to recency, relevance and importance, and periodically produce higher-level reflections based on accumulated experiences. Use these records to condition plans and actions; new observations update the stream. Reflections are derived from memories and may themselves become retrievable, so errors can propagate across levels.",
+      "将观察记录为带时间的自然语言记忆。按近因性、相关性、重要度检索，并定期根据累积经历形成高层反思。以这些记录条件化规划和行动；新观察再进入流。反思是派生记忆，也可能被检索，因此错误可跨层传播。"
+    ],
+    "math": [
+      "An illustrative ranking is $s_i=w_r r_i+w_c c_i+w_m m_i$, with normalized relevance, recency and importance. Recency can decay exponentially, $c_i=e^{-\\lambda\\Delta t_i}$. The exact score depends on normalization and time convention; the weights cannot confer eligibility on a record outside the current task's scope.",
+      "示例排序 $s_i=w_r r_i+w_c c_i+w_m m_i$，三项分别为规范化相关性、近因性和重要度。近因可指数衰减 $c_i=e^{-\\lambda\\Delta t_i}$。具体分数取决于归一化及时间约定；权重不能给超出任务范围的记录授予资格。"
+    ],
+    "limits": [
+      "Believable behavior is not equivalent to fact accuracy. A resident may act coherently on a false reflection. Track source IDs and distinguish observed statements from inferred plans. Ablate reflection and each ranking feature at matched context size; evaluate consistency, relevance and accuracy separately from human ratings of believability.",
+      "行为可信不等于事实正确。居民可能依据错误反思作出连贯行为。记录来源 ID，区分观察与推断计划。在相同上下文长度消融反思及各排序特征；事实准确、相关性、一致性与人类可信度评价分开。"
+    ],
+    "question": [
+      "A memory has recency half-life 24 hours. What is its recency score at 48 hours? If importance is .9, can that prove its content is correct?",
+      "某记忆近因半衰期 24 小时，48 小时后的近因分数是多少？重要度 .9 能证明内容正确吗？"
+    ],
+    "answer": [
+      "The decay is $(1/2)^2=.25$. Importance is a ranking feature, not truth or permission. A high-scoring stale claim still needs provenance, freshness and eligibility checks.",
+      "衰减为 $(1/2)^2=.25$。重要度是排序特征，不是真值或权限。高分陈旧记录仍需核验来源、新鲜度及资格。"
+    ]
+  },
+  {
+    "id": "14",
+    "code": "assert 4096-800-500-2100==696; assert 4096-800-500-1700>=800",
+    "motivation": [
+      "An LLM context is finite, while a long-running assistant accumulates more information than fits in one invocation. MemGPT draws inspiration from operating-system memory hierarchies: keep a limited working context, move information between it and external storage, and use explicit operations to recall it. The analogy is useful, but tokens are not byte-addressable RAM and model recall is not a transparent hardware page fault.",
+      "LLM 上下文有限，长期运行助手积累的信息却不断增长。MemGPT 借鉴操作系统的分层内存：保持有限工作上下文，在上下文与外存之间移动信息，通过显式操作召回。类比有用，但 token 不是字节寻址 RAM，模型召回也不是透明硬件缺页。"
+    ],
+    "mechanism": [
+      "The model receives system instructions, working memory and recent interaction context. It can request memory edits or search external recall/archival storage through functions. When context pressure grows, older information can be summarized or evicted. The runtime maintains the durable data and invokes further model steps when needed; it must enforce limits and preserve necessary instructions.",
+      "模型接收系统指令、工作记忆及近期交互，可通过函数修改记忆或搜索外部召回/归档存储。上下文压力增加时，旧信息可被摘要或逐出。运行时维护持久数据并在需要时继续调用模型，必须执行预算并保护必要指令。"
+    ],
+    "math": [
+      "For window $C$, fixed policy $P$, recent history $H$, retrieved records $R$ and reserved output $O$, require $P+H+R+O\\le C$. Eviction frees space but retrieval consumes new tokens. Summarization is lossy: replacing $H$ by a summary $S$ saves $H-S$ tokens but cannot guarantee preservation of every future-relevant fact.",
+      "窗口 $C$、固定策略 $P$、近期历史 $H$、检索记录 $R$、输出预留 $O$ 应满足 $P+H+R+O\\le C$。逐出释放空间，召回又占 token。摘要有损：用 $S$ 替换 $H$ 节省 $H-S$，但不能保证保留所有未来相关事实。"
+    ],
+    "limits": [
+      "Evaluate exact recall separately from fluent conversation. Compare truncation, summary-only and explicit retrieval with the same window. Include updated and deleted facts, source lineage, and repeated retrieval cost. A memory system must not resurrect deleted content or silently treat a model-written summary as authoritative.",
+      "精确召回与流畅对话分开评价。相同窗口比较截断、仅摘要、显式召回；加入更新/删除事实、来源血缘、重复召回成本。记忆系统不能复活已删除内容，也不能静默把模型摘要当权威。"
+    ],
+    "question": [
+      "A 4096-token window reserves 800 for policy, 500 for output and 2100 for history. Can two 400-token retrieved records fit? What if history is reduced to 1700?",
+      "4096 窗口预留策略800、输出500、历史2100。两条各400的召回能放下吗？历史缩减至1700后呢？"
+    ],
+    "answer": [
+      "Remaining capacity is 696, so only one whole record fits. After reduction, remaining capacity is 1096, enough for both. Count actual serialized tokens, and verify the summary has not removed necessary information.",
+      "剩余696，只能放一条完整记录。缩减后剩余1096，两条均可。应计算真实序列化 token，并检查摘要未删除必要信息。"
+    ]
+  },
+  {
+    "id": "15",
+    "code": "gap=lambda x:max(x)-min(x); assert gap([.92,.55,.89])>gap([.9,.88,.9])",
+    "motivation": [
+      "A long-context model is given ten documents, only one of which contains the answer. If the model performs well when the answer is near the beginning or end but poorly in the middle, nominal context capacity overstates usable context. Lost in the Middle studies this positional dependence using controlled retrieval and question-answering settings.",
+      "长上下文模型接收十份文档，只有一份包含答案。如果证据在开头或结尾时表现好、中部时差，标称上下文容量就高估了实际可用容量。Lost in the Middle 用受控检索和问答设置研究位置依赖。"
+    ],
+    "mechanism": [
+      "Keep the question and document set constant while moving the relevant document to different positions. Compare model accuracy as a function of position and total context length. Multi-document QA introduces distractors; key-value retrieval gives a more controlled test of whether a model can find an explicit association. The paper's finding is empirical, not a theorem about every model.",
+      "保持问题和文档集合不变，将相关文档移至不同位置，比较准确率随位置及总长度的变化。多文档 QA 引入干扰项，键值检索更受控地测试能否找到显式关联。论文发现是经验结果，不是对每个模型的定理。"
+    ],
+    "math": [
+      "For position bucket $j$, measure $a_j=c_j/n_j$. A simple position sensitivity is $\\max_j a_j-\\min_j a_j$. For accuracies [.9,.6,.85], the gap is .30; the mean .783 hides the middle failure. Use equal task sets per bucket to prevent difficulty confounding the position effect.",
+      "位置桶 $j$ 准确率 $a_j=c_j/n_j$。简单位置敏感度为 $\\max_j a_j-\\min_j a_j$。[.9,.6,.85] 的差为 .30，而均值 .783 掩盖中间失败。各桶使用相同题集，避免难度混杂位置效应。"
+    ],
+    "limits": [
+      "Increasing top-k retrieval may add useful evidence and also bury it in distractors. Optimize retrieval precision, ordering and context packing jointly. Do not infer a universal best ordering from one model; run permutation tests and compare across question types, lengths and prompt styles.",
+      "增大检索 top-k 既可增加证据也可使其淹没于干扰项。应联合优化检索精度、顺序、上下文打包。不能从单模型推通用最佳顺序；做置换测试并跨题型、长度和提示方式比较。"
+    ],
+    "question": [
+      "At lengths 2K and 16K, position accuracies are [.9,.88,.9] and [.92,.55,.89]. Which length is more position-sensitive?",
+      "2K 和16K 长度下位置准确率分别 [.9,.88,.9]、[.92,.55,.89]。哪个更位置敏感？"
+    ],
+    "answer": [
+      "The gaps are .02 and .37; 16K is more sensitive in this synthetic example. It may still contain more facts, so distinguish capacity from access reliability and evaluate both.",
+      "差分别 .02、.37；本合成例中16K更敏感。但它仍可能容纳更多事实，应区分容量与访问信度，分别评价。"
+    ]
+  },
+  {
+    "id": "17",
+    "code": "from math import exp,log; assert abs(-log(exp(2)/sum(exp(x) for x in [2,1,0]))-.407606)<1e-6",
+    "motivation": [
+      "An open-domain QA system must find a relevant passage among millions before answering. Exact keyword matching misses paraphrases, while scoring every query-passage pair with a large cross-encoder is expensive. Dense Passage Retrieval learns separate question and passage representations that can be compared cheaply at search time.",
+      "开放域 QA 回答前需在数百万段落中定位证据。精确关键词会错过同义表达，逐查询段落用大交叉编码器打分又很贵。DPR 学习独立的问题和段落表示，搜索时可低成本比较。"
+    ],
+    "mechanism": [
+      "The question encoder maps the question to a vector, the passage encoder maps passages to vectors. Train with positive passages and negatives, including in-batch negatives and harder retrieved negatives. At inference precompute passage vectors, search by inner product and send top candidates to a reader. The encoders are trained jointly but the index is decoupled from per-query encoding.",
+      "问题编码器映射查询向量，段落编码器映射段落向量。训练用正段落及负样本，包括 batch 内负样本和较难的检索负样本。推理预计算段落向量，内积检索后给 Reader。编码器联合训练，但索引与每次查询编码解耦。"
+    ],
+    "math": [
+      "Score $s(q,p)=E_Q(q)^\\top E_P(p)$. For one positive and $k$ negatives, loss $-\\log \\frac{e^{s^+}}{e^{s^+}+\\sum_j e^{s_j^-}}$. Scores [2,1,0] yield positive probability about .665 and loss .408. Inner product is not cosine unless norms are controlled; vector normalization changes the retrieval geometry.",
+      "分数 $s(q,p)=E_Q(q)^\\top E_P(p)$。一个正样本和 $k$ 负样本的损失为 $-\\log \\frac{e^{s^+}}{e^{s^+}+\\sum_j e^{s_j^-}}$。[2,1,0] 得正概率约 .665、损失 .408。未控制范数时内积不等于余弦；归一化会改变检索几何。"
+    ],
+    "limits": [
+      "False negatives are a key risk: a different passage may also answer the question but is labeled negative. Inspect hard-negative quality and compare BM25, dense retrieval and reranking at matched top-k. Report retrieval recall and final QA separately, because the reader can fail despite successful retrieval.",
+      "假负样本是关键风险：另一段落也可能回答问题，却被标负。检查困难负样本质量，等 top-k 比 BM25、稠密、重排。召回与最终 QA 分报，因为检索成功后 Reader 仍可能失败。"
+    ],
+    "question": [
+      "Of 100 questions, retrieval finds evidence for 80; the reader answers 60 correctly among those, plus 5 without evidence. What are recall, conditional reader accuracy and end-to-end accuracy?",
+      "100 题中80题召回证据，Reader 在其中答对60，未召回中答对5。召回率、条件 Reader 准确率及端到端准确率是多少？"
+    ],
+    "answer": [
+      "80%, 60/80=75%, and 65%. The five answers without retrieved evidence may come from parametric memory or chance; their correctness does not establish grounding.",
+      "80%、75%、65%。无召回却答对的五题可能来自参数记忆或偶然，正确不证明证据支撑。"
+    ]
+  },
+  {
+    "id": "18",
+    "code": "from math import log2; dcg=lambda r:sum((2**v-1)/log2(i+2) for i,v in enumerate(r)); assert abs(dcg([0,1,1])/dcg([1,1,0])-.6934264)<1e-6",
+    "motivation": [
+      "A retriever that performs well on its training benchmark may fail on scientific claims, finance questions or duplicate detection. BEIR collects heterogeneous retrieval datasets to evaluate zero-shot generalization and compare retrieval families. It shifts the question from one leaderboard to how models behave across domains and tasks without target-specific tuning.",
+      "在训练 Benchmark 表现好的检索器可能在科学论断、金融问题或重复检测上失败。BEIR 汇集异质检索数据集，评价零样本泛化并比较检索方法。关注从单榜排名转向未针对目标调参时跨领域、任务的行为。"
+    ],
+    "mechanism": [
+      "A dataset contains a corpus, queries and relevance judgments (qrels). Retrieve ranked document IDs for each query, compute per-query metrics, then aggregate. Lexical, dense, sparse neural and reranking approaches use different index and inference costs; freeze preprocessing and relevance mapping before comparing.",
+      "数据集含语料、查询和相关性标注 qrels。逐查询检索有序文档 ID，计算指标再聚合。词法、稠密、神经稀疏和重排索引及推理成本各异；比较前冻结预处理与相关性映射。"
+    ],
+    "math": [
+      "For graded relevance $rel_i$, $DCG@k=\\sum_{i=1}^k (2^{rel_i}-1)/\\log_2(i+1)$ and $nDCG=DCG/IDCG$. The ideal ranking sorts relevance descending. For binary relevance [0,1,1] against ideal [1,1,0], nDCG is $(1/\\log_2 3+1/2)/(1+1/\\log_2 3)\\approx .6934$.",
+      "分级相关性 $rel_i$ 下，$DCG@k=\\sum_{i=1}^k (2^{rel_i}-1)/\\log_2(i+1)$，$nDCG=DCG/IDCG$。理想排序按相关性降序。二元 [0,1,1] 对理想 [1,1,0] 得约 .6934。"
+    ],
+    "limits": [
+      "Macro-average across datasets gives each dataset equal weight; micro-average gives more weight to large query sets. Incomplete relevance judgments can penalize novel relevant results. Keep target test labels out of tuning. This repository has actually run a SciFact subset benchmark; do not extrapolate that result to all BEIR tasks or neural models.",
+      "数据集宏均使各集等权，微均使大型查询集权重更高。不完整相关标注可能惩罚新相关文档。目标测试标签不参与调参。本仓库实际跑过 SciFact 子集实验，不应外推到全部 BEIR 或神经模型。"
+    ],
+    "question": [
+      "Dataset A has 100 queries and mean .8; B has 10 and mean .2. Compare dataset macro and query-weighted mean.",
+      "A 有100查询均值 .8，B 有10查询均值 .2。比较数据集宏均和查询加权均值。"
+    ],
+    "answer": [
+      "Macro=(.8+.2)/2=.5. Weighted=(80+2)/110=.74545. Both are legitimate summaries of different target populations. Predefine the aggregation and show per-dataset scores.",
+      "宏均 .5，加权 .74545。两者对应不同目标群体，均可合理；应预定聚合并展示各集分数。"
+    ]
+  },
+  {
+    "id": "19",
+    "code": "score=lambda m:sum(max(r) for r in m); assert score([[.9,.2],[.1,.8]])>score([[.7,.7],[.7,.7]])",
+    "motivation": [
+      "A single passage vector compresses all words into one representation. ColBERT retains contextual token embeddings so a query can match different pieces of a passage independently, while avoiding a full cross-encoder for every pair. The method trades larger indexes and more scoring work for finer-grained interaction.",
+      "单段落向量把所有词压进一个表示。ColBERT 保留上下文化 token 向量，使查询不同部分可独立匹配段落，同时避免对每对做完整交叉编码。它以更大索引及更多打分计算换细粒度交互。"
+    ],
+    "mechanism": [
+      "Encode query and document independently with contextual encoders and project token representations. For each query token find the most similar document token, then sum these maxima. Passage embeddings can be precomputed; approximate retrieval and efficient scoring help scale the token-level index. This is late interaction rather than cross-attention between both texts.",
+      "独立上下文化编码查询、文档并投影 token 表示。对每个查询 token 找最相似的文档 token，再求最大值之和。段落向量可预计算；近似检索与高效打分帮助扩展 token 级索引。它是后交互，而非两文本之间的交叉注意力。"
+    ],
+    "math": [
+      "For normalized token embeddings $q_i,d_j$, $S(q,d)=\\sum_i\\max_j q_i^\\top d_j$. A two-by-three similarity matrix [[.1,.8,.3],[.9,.2,.4]] produces .8+.9=1.7. Complexity for explicit scoring is $O(mnd)$ for $m$ query tokens, $n$ document tokens and dimension $d$; storage scales with token count.",
+      "归一化 token 向量 $q_i,d_j$ 下，$S(q,d)=\\sum_i\\max_j q_i^\\top d_j$。矩阵 [[.1,.8,.3],[.9,.2,.4]] 得1.7。显式计算复杂度 $O(mnd)$，其中 $m$ 为查询 token、$n$ 文档 token、$d$ 维度；存储随 token 数增长。"
+    ],
+    "limits": [
+      "MaxSim does not enforce a one-to-one token alignment. One document token can satisfy several query tokens, and a long document may offer more accidental maxima. Compare lexical matching, pooled dense and late interaction using the same corpus and candidate budget; measure index bytes and latency in addition to ranking.",
+      "MaxSim 不强制 token 一一对齐。一个文档 token 可满足多个查询 token，长文档也可能有更多偶然最大值。相同语料及候选预算比较词法、池化稠密、后交互；排序之外度量索引字节与延迟。"
+    ],
+    "question": [
+      "Passage A has matrix [[.9,.2],[.1,.8]], B [[.7,.7],[.7,.7]]. Rank by MaxSim; would averaging every matrix element give the same rank?",
+      "A 相似度矩阵 [[.9,.2],[.1,.8]]，B [[.7,.7],[.7,.7]]。MaxSim 排名？全部元素平均排名是否相同？"
+    ],
+    "answer": [
+      "MaxSim A=1.7,B=1.4, A wins. Matrix means A=.5,B=.7, B wins. The reduction operation is the mechanism, not a cosmetic implementation choice.",
+      "MaxSim A=1.7、B=1.4，A 胜。矩阵均值 A=.5、B=.7，B 胜。归约方式是机制核心而非实现装饰。"
+    ]
+  },
+  {
+    "id": "20",
+    "code": "a={'A','B'}|{'C','B'}; assert len(a&{'A','C'})/len(a)==2/3",
+    "motivation": [
+      "A short query may not resemble the style of the documents that answer it. HyDE uses a language model to generate a hypothetical relevant document and encodes that text to retrieve real documents. The generated document is a query representation aid, not a factual source. The original work studies zero-shot dense retrieval without target relevance labels.",
+      "短查询可能与回答它的文档风格不同。HyDE 用语言模型生成假想相关文档，编码该文本来检索真实文档。生成文档是查询表示辅助，不是事实来源。原工作研究无目标相关标注的零样本稠密检索。"
+    ],
+    "mechanism": [
+      "Prompt a generator with the query, obtain a plausible passage, encode it using an unsupervised dense encoder, and compare to corpus passage embeddings. Multiple hypothetical passages can be aggregated as a design extension. Retrieval should always return actual indexed documents with source IDs for downstream grounding.",
+      "用查询提示生成器获得合理段落，用无监督稠密编码器编码，再与语料段落向量比较。多个假想文档聚合可作为扩展设计。检索必须返回真实索引文档和来源 ID，用于后续证据支撑。"
+    ],
+    "math": [
+      "Let $h=G(q)$ and $v=E(h)$. Rank real documents by similarity $s(v,E(d))$. In a toy embedding, raw query (1,0) and hypothetical (0,1) rank documents with vectors (1,0),(0,1) in opposite orders. The generated text changes retrieval geometry; it has not changed the corpus.",
+      "令 $h=G(q)$、$v=E(h)$，按 $s(v,E(d))$ 排真实文档。玩具向量中原查询 (1,0)、假想 (0,1) 对 (1,0),(0,1) 两文档排序相反。生成文本改变检索几何，并未改变语料。"
+    ],
+    "limits": [
+      "A hypothetical answer can hallucinate entities and steer retrieval away from the correct topic. Compare raw queries, query expansion, HyDE and a hybrid with both retrieval lists; control generator cost and candidate budget. Evaluate qrel recall, not whether the hypothetical text sounds convincing.",
+      "假想答案可能虚构实体、使检索偏离正确主题。比较原查询、查询扩展、HyDE 及两列表融合；控制生成成本与候选预算。评价 qrel 召回，而非假想文本是否听起来可信。"
+    ],
+    "question": [
+      "Raw retrieval returns evidence A and distractor B; HyDE returns C and B; correct evidence set is {A,C}. What does a union recover, and what is its precision?",
+      "原查询返回 A、B，HyDE 返回 C、B；正确证据集合 {A,C}。并集召回与精度是多少？"
+    ],
+    "answer": [
+      "Union {A,B,C} covers both correct items: recall 1, precision 2/3. A fixed-size downstream budget may still remove one. Measure retrieval and context selection separately.",
+      "并集 {A,B,C} 覆盖两个正确项，召回1、精度2/3。固定下游预算仍可能删掉一项，应区分检索与上下文选择。"
+    ]
+  },
+  {
+    "id": "21",
+    "code": "assert 8/(8+4)==2/3; assert 8/10==.8",
+    "motivation": [
+      "Retrieving for every question wastes time when a model already has sufficient information; retrieving once may be inadequate for complex answers. Self-RAG trains a generator to decide when to retrieve and to critique retrieved evidence and generated segments through reflection tokens. It is a learned generation mechanism, not merely a prompt that asks an assistant to double-check.",
+      "每题检索在模型已有足够信息时浪费时间，一次检索又可能不足以回答复杂问题。Self-RAG 训练生成器通过反思 token 决定何时检索、评价证据及生成片段。它是学习式生成机制，而非简单提示助手检查。"
+    ],
+    "mechanism": [
+      "The training pipeline obtains critic annotations indicating retrieval necessity, passage relevance, support and utility, then trains a generator to emit ordinary text and special reflection tokens. At inference, retrieval tokens can trigger search, and critique token probabilities help score alternative continuations. A retrieval threshold and critique weights offer control of the quality-cost trade-off.",
+      "训练流程获取 Critic 关于检索必要性、段落相关性、支撑度、效用的标注，再训练生成器产生普通文本及特殊反思 token。推理时检索 token 可触发搜索，评价 token 概率用于候选续写打分。检索阈值和评价权重控制质量成本取舍。"
+    ],
+    "math": [
+      "As a teaching decision rule, retrieve when expected reduction in error cost exceeds retrieval cost: $p_{need}B>C$. This is not the exact training objective. If expected benefit is .3 units and cost .1, retrieve; otherwise skip. In Self-RAG the learned token probabilities and decoding policy determine behavior, so they need calibration against actual outcomes.",
+      "教学决策规则：预期错误成本下降超过检索成本时检索，$p_{need}B>C$。这不是原训练目标。预期收益 .3、成本 .1 时检索。Self-RAG 实际由学习 token 概率及解码策略决定，因此需按真实结果校准。"
+    ],
+    "limits": [
+      "Self-critique is not an independent proof of factual support. A model may assign high support to a passage that contradicts its answer. Evaluate retrieval triggering, relevance, entailment and final accuracy separately. Compare always-retrieve, never-retrieve and adaptive retrieval at matched generation/search budgets.",
+      "自评价不是事实支撑的独立证明。模型可能给与答案矛盾的段落高支撑分。应分别评价触发、相关、蕴含及最终准确。等生成/搜索预算比较总检索、从不检索、自适应检索。"
+    ],
+    "question": [
+      "Ten questions need retrieval, ten do not. The model retrieves for eight needed and four unneeded. What are trigger precision and recall?",
+      "十题需检索、十题不需。模型对八道必要和四道不必要题检索。触发精度和召回？"
+    ],
+    "answer": [
+      "Precision=8/12=2/3; recall=8/10=.8. The two missed retrievals risk unsupported answers; the four unnecessary ones cost time. Threshold choice depends on the relative cost of both errors.",
+      "精度2/3、召回.8。两次漏检索可能导致无支撑答案，四次多检索耗时。阈值由两种错误相对代价决定。"
+    ]
+  },
+  {
+    "id": "22",
+    "code": "assert sum(2**i for i in range(5))==31",
+    "motivation": [
+      "A long report can contain details distributed across distant sections, while a broad question needs a summary spanning the whole document. Flat chunk retrieval often returns local passages but misses high-level connections. RAPTOR builds a hierarchy of clustered text and generated summaries to allow retrieval at different levels of abstraction.",
+      "长报告细节散落在远处章节，宏观问题需要跨整篇的摘要。平坦 Chunk 检索常返回局部段落却遗漏高层联系。RAPTOR 构建聚类文本与生成摘要的层级，使检索可在不同抽象层进行。"
+    ],
+    "mechanism": [
+      "Split documents into leaves, embed them, cluster similar chunks, summarize each cluster, embed the summaries and recursively repeat to build a tree. Query-time retrieval can traverse the hierarchy or search a collapsed set of nodes from multiple levels. The node text and its underlying sources are different: retain source pointers for verifying generated summaries.",
+      "将文档切成叶节点、向量化、聚类相似块、总结各簇、向量化摘要并递归重复建树。查询可遍历层级，或对多层节点的扁平集合搜索。节点文本不同于底层来源，应保留来源指针验证生成摘要。"
+    ],
+    "math": [
+      "For an illustrative balanced branching factor $b$ and $n=b^h$ leaves, total nodes are $(b^{h+1}-1)/(b-1)$. With 16 leaves and binary groups there are 31 nodes. Actual soft clustering may overlap, making the tree less regular and cost higher; measure real nodes and summary tokens.",
+      "示例平衡分支 $b$、$n=b^h$ 叶时，总节点 $(b^{h+1}-1)/(b-1)$。16 叶二叉共31节点。真实软聚类可重叠，树不规则且成本更高，需测真实节点和摘要 token。"
+    ],
+    "limits": [
+      "Summaries can omit rare facts or merge contradictory evidence. A high-level answer should trace to leaves when exact details matter. Compare flat, tree traversal and collapsed retrieval at equal context budgets, separately measuring broad synthesis and narrow lookup, plus offline indexing expense.",
+      "摘要可能漏罕见事实或合并矛盾证据。精确细节重要时高层答案应追溯叶。等上下文预算比较平坦、树遍历、折叠检索，分别评价宏观综合与精确查找，并计离线索引开销。"
+    ],
+    "question": [
+      "A summary covers three leaves but omits a date found in one leaf. A question asks that date. Should the summary count as sufficient evidence?",
+      "摘要覆盖三叶却漏一叶中的日期，题问日期。摘要算充分证据吗？"
+    ],
+    "answer": [
+      "No. It can route retrieval to the relevant subtree but does not contain the required fact. Fetch the leaf and verify source support. Track both subtree routing recall and exact evidence recall.",
+      "不算。它能引导检索至子树却无所需事实。取叶并验证来源支撑；分别测子树路由召回与精确证据召回。"
+    ]
+  },
+  {
+    "id": "23",
+    "code": "assert abs(.8*.9+.2*.2-.76)<1e-12; assert abs(.9*.8+.1*.2-.74)<1e-12",
+    "motivation": [
+      "This survey organizes a rapidly changing design space rather than presenting a single new retrieval algorithm. The useful reading strategy is to distinguish what problem each component solves: acquiring external evidence, selecting and packaging it, and generating an answer that uses it. A survey taxonomy is a map, not experimental proof that one category always wins.",
+      "这篇综述组织快速变化的设计空间，而非提出单个新检索算法。有效读法是区分每组件解决的问题：获取外部证据、选择及打包、生成利用证据的答案。综述分类是地图，不是某类永远胜出的实验依据。"
+    ],
+    "mechanism": [
+      "A naive pipeline retrieves then generates. More advanced designs add pre-retrieval query rewriting, improved indexing or post-retrieval reranking and compression. Modular systems may route between retrievers, iterate with feedback and compose evidence tools. Study retrieval, augmentation and generation as separable choices rather than adopting every module at once.",
+      "朴素流程先检索后生成。高级设计增加检索前查询改写、改良索引、检索后重排或压缩。模块化系统可在检索器间路由、反馈迭代及组合证据工具。应将检索、增强、生成视为可分选择，而非一次引入所有模块。"
+    ],
+    "math": [
+      "Under a simplified sufficient-evidence event $E$, answer accuracy decomposes as $P(Y)=P(Y\\mid E)P(E)+P(Y\\mid\\neg E)P(\\neg E)$. If evidence recall=.8, conditional accuracy=.9 and no-evidence accuracy=.2, total=.76. This shows where improving retrieval helps and where generation remains the bottleneck.",
+      "简化充分证据事件 $E$ 下，准确率分解 $P(Y)=P(Y\\mid E)P(E)+P(Y\\mid\\neg E)P(\\neg E)$。证据召回 .8、条件准确 .9、无证据准确 .2，总 .76。由此判断改善检索何处有效及生成瓶颈。"
+    ],
+    "limits": [
+      "The survey discusses trade-offs, not a universal recipe. Better recall can produce longer distracting contexts; compression can remove important details; an answer may be correct but ungrounded. Choose task-specific metrics and add modules only after tracing failure categories. Compare under fixed model, corpus snapshot and serving budget.",
+      "综述讨论取舍，而非通用配方。高召回可能产生更长干扰上下文，压缩可能删除细节，答案可能正确但无证据。按任务定指标、追踪失败类型后再加模块，固定模型、语料快照和服务预算。"
+    ],
+    "question": [
+      "If retrieval recall rises from .8 to .9 but conditional generation accuracy falls from .9 to .8, with no-evidence accuracy .2 unchanged, does end-to-end accuracy improve?",
+      "证据召回从 .8 到 .9，条件生成准确从 .9 降 .8，无证据准确 .2 不变，端到端改善吗？"
+    ],
+    "answer": [
+      "Old=.76, new=.74, so it falls two percentage points. This is a toy illustration of why component improvements need end-to-end evaluation.",
+      "原 .76，新 .74，下降2个百分点。这是组件改善需端到端评价的教学例。"
+    ]
+  }
+]
