@@ -1,299 +1,49 @@
 # Agent Engineering from Scratch
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**Learn AI agents by building them, not just by importing them.**
+**Build an agent that calls tools, recovers from failures, and proves what it did with tests. No agent framework required.**
 
-v0.9 · 100 bilingual lessons · 50 papers · 12 offline projects · 20 notebooks · Python 3.11+
+![Agent engineering roadmap: call tools, recover, verify](docs/diagrams/home/agent-system.svg)
 
-For readers with zero programming or agent experience, with deeper mathematics and production-system tracks for experienced engineers. Expert outcomes require independent practice. Labs are teaching components, not production services.
+[**Run an agent**](#quickstart) · [**Start with the agent loop**](lessons/06-agent-loop/TEXTBOOK.md) · [**Browse the curriculum**](#contents) · [**Read the papers**](papers/README.md)
 
-## How to read this course
+100 bilingual chapters · 12 offline projects · 50 bilingual paper guides
 
-- **Lesson page** — click the lesson title in the catalog below. It is a short landing page: what you will learn, how to run the lab, and links. The teaching content is not here.
-- **Full textbook chapter** — click **[Textbook]** in the same catalog row. That is the complete book-style chapter: motivation, concepts built step by step, worked examples, math with every symbol explained, and exercises with full solutions. English: `TEXTBOOK.md`. Chinese: `TEXTBOOK.zh-CN.md`.
-- All 100 lessons now have complete bilingual textbook files. The full chapter index:
+<a name="quickstart"></a>
 
-- [1. Python for agent engineers](lessons/01-python-data/TEXTBOOK.md) · [中文](lessons/01-python-data/TEXTBOOK.zh-CN.md)
-- [2. HTTP, APIs and cursor pagination](lessons/02-http-pagination/TEXTBOOK.md) · [中文](lessons/02-http-pagination/TEXTBOOK.zh-CN.md)
-- [3. Async I/O and bounded concurrency](lessons/03-async-resilience/TEXTBOOK.md) · [中文](lessons/03-async-resilience/TEXTBOOK.zh-CN.md)
-- [4. LLMs, tokens and structured outputs](lessons/04-llm-foundations/TEXTBOOK.md) · [中文](lessons/04-llm-foundations/TEXTBOOK.zh-CN.md)
-- [5. Tool calling and typed contracts](lessons/05-tool-calling/TEXTBOOK.md) · [中文](lessons/05-tool-calling/TEXTBOOK.zh-CN.md)
-- [6. The agent loop: observe, act, stop](lessons/06-agent-loop/TEXTBOOK.md) · [中文](lessons/06-agent-loop/TEXTBOOK.zh-CN.md)
-- [7. Workflows, routing and planning](lessons/07-workflows-planning/TEXTBOOK.md) · [中文](lessons/07-workflows-planning/TEXTBOOK.zh-CN.md)
-- [8. Context engineering and budgeting](lessons/08-context-engineering/TEXTBOOK.md) · [中文](lessons/08-context-engineering/TEXTBOOK.zh-CN.md)
-- [9. Embeddings, retrieval and RAG](lessons/09-rag-retrieval/TEXTBOOK.md) · [中文](lessons/09-rag-retrieval/TEXTBOOK.zh-CN.md)
-- [10. Session and long-term memory](lessons/10-memory/TEXTBOOK.md) · [中文](lessons/10-memory/TEXTBOOK.zh-CN.md)
-- [11. MCP and interoperability](lessons/11-mcp/TEXTBOOK.md) · [中文](lessons/11-mcp/TEXTBOOK.zh-CN.md)
-- [12. Multi-agent routing and handoffs](lessons/12-multi-agent/TEXTBOOK.md) · [中文](lessons/12-multi-agent/TEXTBOOK.zh-CN.md)
-- [13. Harnesses, checkpoints and idempotency](lessons/13-harness/TEXTBOOK.md) · [中文](lessons/13-harness/TEXTBOOK.zh-CN.md)
-- [14. Evaluation and regression testing](lessons/14-evaluation/TEXTBOOK.md) · [中文](lessons/14-evaluation/TEXTBOOK.zh-CN.md)
-- [15. Tracing, metrics and debugging](lessons/15-observability/TEXTBOOK.md) · [中文](lessons/15-observability/TEXTBOOK.zh-CN.md)
-- [16. Security, permissions and human approval](lessons/16-security/TEXTBOOK.md) · [中文](lessons/16-security/TEXTBOOK.zh-CN.md)
-- [17. Production serving and reliability](lessons/17-production/TEXTBOOK.md) · [中文](lessons/17-production/TEXTBOOK.zh-CN.md)
-- [18. Numerical stability and sampling](lessons/18-sampling/TEXTBOOK.md) · [中文](lessons/18-sampling/TEXTBOOK.zh-CN.md)
-- [19. Streaming responses and event assembly](lessons/19-streaming/TEXTBOOK.md) · [中文](lessons/19-streaming/TEXTBOOK.zh-CN.md)
-- [20. Deadlines, retries and jitter](lessons/20-retry/TEXTBOOK.md) · [中文](lessons/20-retry/TEXTBOOK.zh-CN.md)
-- [21. Chunking, indexing and provenance](lessons/21-chunking/TEXTBOOK.md) · [中文](lessons/21-chunking/TEXTBOOK.zh-CN.md)
-- [22. Lexical retrieval with BM25](lessons/22-bm25/TEXTBOOK.md) · [中文](lessons/22-bm25/TEXTBOOK.zh-CN.md)
-- [23. Hybrid search and reciprocal rank fusion](lessons/23-hybrid/TEXTBOOK.md) · [中文](lessons/23-hybrid/TEXTBOOK.zh-CN.md)
-- [24. Recall, MRR and nDCG](lessons/24-retrieval-metrics/TEXTBOOK.md) · [中文](lessons/24-retrieval-metrics/TEXTBOOK.zh-CN.md)
-- [25. Versioned memory and conflict resolution](lessons/25-memory-versioning/TEXTBOOK.md) · [中文](lessons/25-memory-versioning/TEXTBOOK.zh-CN.md)
-- [26. Context compaction and evidence preservation](lessons/26-compaction/TEXTBOOK.md) · [中文](lessons/26-compaction/TEXTBOOK.zh-CN.md)
-- [27. Durable workflow checkpoints](lessons/27-checkpoint/TEXTBOOK.md) · [中文](lessons/27-checkpoint/TEXTBOOK.zh-CN.md)
-- [28. Transactional outbox and deduplication](lessons/28-outbox/TEXTBOOK.md) · [中文](lessons/28-outbox/TEXTBOOK.zh-CN.md)
-- [29. Approval binding and replay protection](lessons/29-approval/TEXTBOOK.md) · [中文](lessons/29-approval/TEXTBOOK.zh-CN.md)
-- [30. Tenant isolation and retrieval ACLs](lessons/30-tenant-isolation/TEXTBOOK.md) · [中文](lessons/30-tenant-isolation/TEXTBOOK.zh-CN.md)
-- [31. Token bucket and admission control](lessons/31-rate-limit/TEXTBOOK.md) · [中文](lessons/31-rate-limit/TEXTBOOK.zh-CN.md)
-- [32. Cost budgets and reservations](lessons/32-budget/TEXTBOOK.md) · [中文](lessons/32-budget/TEXTBOOK.zh-CN.md)
-- [33. Paired evaluation and bootstrap intervals](lessons/33-paired-evals/TEXTBOOK.md) · [中文](lessons/33-paired-evals/TEXTBOOK.zh-CN.md)
-- [34. Trajectory evaluation and state-based checks](lessons/34-trace-evals/TEXTBOOK.md) · [中文](lessons/34-trace-evals/TEXTBOOK.zh-CN.md)
-- [35. Canary rollout and release guardrails](lessons/35-release-gates/TEXTBOOK.md) · [中文](lessons/35-release-gates/TEXTBOOK.zh-CN.md)
-- [36. Model cascades and quality-cost frontiers](lessons/36-model-routing/TEXTBOOK.md) · [中文](lessons/36-model-routing/TEXTBOOK.zh-CN.md)
-- [37. Evidence grounding and citation validation](lessons/37-grounding/TEXTBOOK.md) · [中文](lessons/37-grounding/TEXTBOOK.zh-CN.md)
-- [38. Bounded queues and backpressure](lessons/38-backpressure/TEXTBOOK.md) · [中文](lessons/38-backpressure/TEXTBOOK.zh-CN.md)
-- [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/TEXTBOOK.md) · [中文](lessons/39-sql-transactions/TEXTBOOK.zh-CN.md)
-- [40. Deterministic replay and event-sourced execution](lessons/40-deterministic-replay/TEXTBOOK.md) · [中文](lessons/40-deterministic-replay/TEXTBOOK.zh-CN.md)
-- [41. Worker leases and fencing tokens](lessons/41-fencing-tokens/TEXTBOOK.md) · [中文](lessons/41-fencing-tokens/TEXTBOOK.zh-CN.md)
-- [42. Prompt injection and authority boundaries](lessons/42-authority-boundaries/TEXTBOOK.md) · [中文](lessons/42-authority-boundaries/TEXTBOOK.zh-CN.md)
-- [43. Memory lineage, deletion and derived artifacts](lessons/43-memory-lineage/TEXTBOOK.md) · [中文](lessons/43-memory-lineage/TEXTBOOK.zh-CN.md)
-- [44. Trace sampling and unbiased metrics](lessons/44-trace-sampling/TEXTBOOK.md) · [中文](lessons/44-trace-sampling/TEXTBOOK.zh-CN.md)
-- [45. Calibrated confidence and selective prediction](lessons/45-calibration-abstention/TEXTBOOK.md) · [中文](lessons/45-calibration-abstention/TEXTBOOK.zh-CN.md)
-- [46. Evaluation leakage and grouped holdouts](lessons/46-grouped-eval-splits/TEXTBOOK.md) · [中文](lessons/46-grouped-eval-splits/TEXTBOOK.zh-CN.md)
-- [47. Discounted returns and terminal masks](lessons/47-discounted-returns/TEXTBOOK.md) · [中文](lessons/47-discounted-returns/TEXTBOOK.zh-CN.md)
-- [48. Generalized advantage estimation](lessons/48-gae/TEXTBOOK.md) · [中文](lessons/48-gae/TEXTBOOK.zh-CN.md)
-- [49. PPO clipped surrogate](lessons/49-ppo-objective/TEXTBOOK.md) · [中文](lessons/49-ppo-objective/TEXTBOOK.zh-CN.md)
-- [50. Direct preference optimization loss](lessons/50-dpo-loss/TEXTBOOK.md) · [中文](lessons/50-dpo-loss/TEXTBOOK.zh-CN.md)
-- [51. GRPO group-relative advantages](lessons/51-grpo-advantages/TEXTBOOK.md) · [中文](lessons/51-grpo-advantages/TEXTBOOK.zh-CN.md)
-- [52. REINFORCE on a verifiable bandit](lessons/52-reinforce-bandit/TEXTBOOK.md) · [中文](lessons/52-reinforce-bandit/TEXTBOOK.zh-CN.md)
-- [53. Bounded beam search and planning](lessons/53-beam-search/TEXTBOOK.md) · [中文](lessons/53-beam-search/TEXTBOOK.zh-CN.md)
-- [54. Online softmax and tiled attention](lessons/54-online-attention/TEXTBOOK.md) · [中文](lessons/54-online-attention/TEXTBOOK.zh-CN.md)
-- [55. KV cache memory and page fragmentation](lessons/55-kv-memory/TEXTBOOK.md) · [中文](lessons/55-kv-memory/TEXTBOOK.zh-CN.md)
-- [56. Prefix reuse and cache isolation](lessons/56-prefix-cache/TEXTBOOK.md) · [中文](lessons/56-prefix-cache/TEXTBOOK.zh-CN.md)
-- [57. Speculative sampling distribution correction](lessons/57-speculative-sampling/TEXTBOOK.md) · [中文](lessons/57-speculative-sampling/TEXTBOOK.zh-CN.md)
-- [58. Continuous batching scheduling](lessons/58-continuous-batching/TEXTBOOK.md) · [中文](lessons/58-continuous-batching/TEXTBOOK.zh-CN.md)
-- [59. Python AST symbol indexing](lessons/59-ast-index/TEXTBOOK.md) · [中文](lessons/59-ast-index/TEXTBOOK.zh-CN.md)
-- [60. Bounded repository context windows](lessons/60-file-windows/TEXTBOOK.md) · [中文](lessons/60-file-windows/TEXTBOOK.zh-CN.md)
-- [61. Guarded edits and optimistic concurrency](lessons/61-guarded-edits/TEXTBOOK.md) · [中文](lessons/61-guarded-edits/TEXTBOOK.zh-CN.md)
-- [62. Unbiased finite-sample pass@k](lessons/62-pass-at-k/TEXTBOOK.md) · [中文](lessons/62-pass-at-k/TEXTBOOK.zh-CN.md)
-- [63. Late-interaction token retrieval](lessons/63-maxsim/TEXTBOOK.md) · [中文](lessons/63-maxsim/TEXTBOOK.zh-CN.md)
-- [64. Finite-language constrained decoding](lessons/64-constrained-decoding/TEXTBOOK.md) · [中文](lessons/64-constrained-decoding/TEXTBOOK.zh-CN.md)
-- [65. Byte-pair encoding: one merge step](lessons/65-bpe/TEXTBOOK.md) · [中文](lessons/65-bpe/TEXTBOOK.zh-CN.md)
-- [66. Masked sequence negative log-likelihood](lessons/66-masked-nll/TEXTBOOK.md) · [中文](lessons/66-masked-nll/TEXTBOOK.zh-CN.md)
-- [67. Entropy, cross-entropy and KL divergence](lessons/67-information-theory/TEXTBOOK.md) · [中文](lessons/67-information-theory/TEXTBOOK.zh-CN.md)
-- [68. Cosine geometry and normalization](lessons/68-cosine-geometry/TEXTBOOK.md) · [中文](lessons/68-cosine-geometry/TEXTBOOK.zh-CN.md)
-- [69. Streaming stop-sequence detection](lessons/69-stop-sequences/TEXTBOOK.md) · [中文](lessons/69-stop-sequences/TEXTBOOK.zh-CN.md)
-- [70. MDP value iteration and Bellman optimality](lessons/70-value-iteration/TEXTBOOK.md) · [中文](lessons/70-value-iteration/TEXTBOOK.zh-CN.md)
-- [71. Tabular Q-learning update](lessons/71-q-learning/TEXTBOOK.md) · [中文](lessons/71-q-learning/TEXTBOOK.zh-CN.md)
-- [72. Leave-one-out reward baselines](lessons/72-rloo/TEXTBOOK.md) · [中文](lessons/72-rloo/TEXTBOOK.zh-CN.md)
-- [73. Reward hacking and proxy auditing](lessons/73-reward-audit/TEXTBOOK.md) · [中文](lessons/73-reward-audit/TEXTBOOK.zh-CN.md)
-- [74. Upper confidence bound for exploration](lessons/74-ucb/TEXTBOOK.md) · [中文](lessons/74-ucb/TEXTBOOK.zh-CN.md)
-- [75. Self-consistency and answer aggregation](lessons/75-self-consistency/TEXTBOOK.md) · [中文](lessons/75-self-consistency/TEXTBOOK.zh-CN.md)
-- [76. Best-of-N with an independent verifier](lessons/76-best-of-n/TEXTBOOK.md) · [中文](lessons/76-best-of-n/TEXTBOOK.zh-CN.md)
-- [77. A* graph search and admissible heuristics](lessons/77-a-star/TEXTBOOK.md) · [中文](lessons/77-a-star/TEXTBOOK.zh-CN.md)
-- [78. Monte Carlo tree search with UCT](lessons/78-mcts/TEXTBOOK.md) · [中文](lessons/78-mcts/TEXTBOOK.zh-CN.md)
-- [79. Critical-path planning under dependencies](lessons/79-critical-path/TEXTBOOK.md) · [中文](lessons/79-critical-path/TEXTBOOK.zh-CN.md)
-- [80. Byte-budgeted LRU cache](lessons/80-weighted-lru/TEXTBOOK.md) · [中文](lessons/80-weighted-lru/TEXTBOOK.zh-CN.md)
-- [81. TTL and time-aware memory retrieval](lessons/81-memory-ttl/TEXTBOOK.md) · [中文](lessons/81-memory-ttl/TEXTBOOK.zh-CN.md)
-- [82. Recency, relevance and importance scoring](lessons/82-memory-ranking/TEXTBOOK.md) · [中文](lessons/82-memory-ranking/TEXTBOOK.zh-CN.md)
-- [83. Maximal marginal relevance for context diversity](lessons/83-mmr/TEXTBOOK.md) · [中文](lessons/83-mmr/TEXTBOOK.zh-CN.md)
-- [84. Budgeted evidence coverage](lessons/84-evidence-cover/TEXTBOOK.md) · [中文](lessons/84-evidence-cover/TEXTBOOK.zh-CN.md)
-- [85. Expected calibration error and reliability bins](lessons/85-ece/TEXTBOOK.md) · [中文](lessons/85-ece/TEXTBOOK.zh-CN.md)
-- [86. Paired binary testing: exact McNemar](lessons/86-mcnemar/TEXTBOOK.md) · [中文](lessons/86-mcnemar/TEXTBOOK.zh-CN.md)
-- [87. SLO error budgets and burn rates](lessons/87-error-budget/TEXTBOOK.md) · [中文](lessons/87-error-budget/TEXTBOOK.zh-CN.md)
-- [88. Deficit round-robin for variable-cost tools](lessons/88-fair-queue/TEXTBOOK.md) · [中文](lessons/88-fair-queue/TEXTBOOK.zh-CN.md)
-- [89. Static import dependency extraction](lessons/89-import-graph/TEXTBOOK.md) · [中文](lessons/89-import-graph/TEXTBOOK.zh-CN.md)
-- [90. Reverse dependency change-impact analysis](lessons/90-change-impact/TEXTBOOK.md) · [中文](lessons/90-change-impact/TEXTBOOK.zh-CN.md)
-- [91. Exact line-hunk patch application](lessons/91-line-hunks/TEXTBOOK.md) · [中文](lessons/91-line-hunks/TEXTBOOK.zh-CN.md)
-- [92. Repository path containment and symlinks](lessons/92-path-boundary/TEXTBOOK.md) · [中文](lessons/92-path-boundary/TEXTBOOK.zh-CN.md)
-- [93. Regression test selection from coverage](lessons/93-test-selection/TEXTBOOK.md) · [中文](lessons/93-test-selection/TEXTBOOK.zh-CN.md)
-- [94. Dependency-aware context packing](lessons/94-context-dependencies/TEXTBOOK.md) · [中文](lessons/94-context-dependencies/TEXTBOOK.zh-CN.md)
-- [95. Strict network egress policy for tools](lessons/95-egress-policy/TEXTBOOK.md) · [中文](lessons/95-egress-policy/TEXTBOOK.zh-CN.md)
-- [96. Saga compensation for partial workflows](lessons/96-saga/TEXTBOOK.md) · [中文](lessons/96-saga/TEXTBOOK.zh-CN.md)
-- [97. End-to-end deadline propagation](lessons/97-deadline-propagation/TEXTBOOK.md) · [中文](lessons/97-deadline-propagation/TEXTBOOK.zh-CN.md)
-- [98. TTFT, inter-token latency and throughput](lessons/98-stream-latency/TEXTBOOK.md) · [中文](lessons/98-stream-latency/TEXTBOOK.zh-CN.md)
-- [99. Multimodal timestamp alignment](lessons/99-temporal-alignment/TEXTBOOK.md) · [中文](lessons/99-temporal-alignment/TEXTBOOK.zh-CN.md)
-- [100. Voice agent turn segmentation with hysteresis](lessons/100-vad-turns/TEXTBOOK.md) · [中文](lessons/100-vad-turns/TEXTBOOK.zh-CN.md)
+## Run an agent
 
-![Course map: six phases from systems foundations to architecture, feeding four capstones](docs/diagrams/mermaid/readme-overview.svg)
+This offline example runs two steps, stores the results in SQLite, and prints the tool-call trace. Python 3.11+; no API key or GPU.
 
-<details>
-<summary>Diagram source (Mermaid)</summary>
-
-```
-graph LR
-    A[L0 Systems] --> B[L1 LLM apps] --> C[L2 Runtime] --> D[L3 Context and memory] --> E[L4 Production] --> F[L5 Architecture]
-    C --> G[Support capstone]
-    D --> H[Knowledge capstone]
-    E --> I[Durable workflow capstone]
-    F --> J[Research and release capstone]
+```bash
+git clone --depth 1 https://github.com/chenhuiyu/agent-engineering-from-scratch.git
+cd agent-engineering-from-scratch
+python -m projects.demo durable
 ```
 
-</details>
+Look for `"status": "finished"` and inspect each call in `trace`. To verify that **completed local steps do not rerun after a restart**, open the [recovery project and tests](projects/durable/README.md). This is a deterministic teaching demo, not a live-model app or a guarantee of exactly-once calls to external APIs.
+
+## Pick a path. You can skip Chapter 1.
+
+- **Build your first agent:** [Tool calling](lessons/05-tool-calling/TEXTBOOK.md) → [Agent loop](lessons/06-agent-loop/TEXTBOOK.md) → [Offline support agent capstone](capstone/README.md).
+- **Make agents reliable:** [Durable checkpoints](lessons/27-checkpoint/TEXTBOOK.md) → [Trace evaluation](lessons/34-trace-evals/TEXTBOOK.md) → [Failure recovery project](projects/durable/README.md).
+- **Prepare for Agent Engineer / FDE interviews:** [Cursor pagination](lessons/02-http-pagination/TEXTBOOK.md) → [Agent loop](lessons/06-agent-loop/TEXTBOOK.md) → [Evaluation and regression tests](lessons/14-evaluation/TEXTBOOK.md) → [Interview drills](docs/INTERVIEW.md).
+
+New to programming? Use the [Python and systems primers](docs/foundations/README.md) when you need them.
 
 <a name="contents"></a>
 
-## Contents and learning routes
+## Full curriculum
 
-[Editorial and acceptance status](docs/EDITORIAL_STATUS.md): the first bilingual editorial pass for 100 main lessons, 100 deep dives and 50 paper guides is published. Full long-form depth, research replication and visual review are tracked separately.
+Expand a topic to find the original chapter, lab, exercise, and deep-dive links.
 
-[50 bilingual paper study guides](docs/PAPER_LONGFORM_STATUS.md) · All 50 papers have expanded study guides; original-paper replication remains separate.
-
-[Long-form tutorial style](docs/TUTORIAL_STYLE.md) · All 100 textbook chapters are published with tiered navigation and refined concept and exercise presentation.
-
-[Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). 30 high-visibility legacy diagrams have also been individually redesigned in both languages; 231 legacy topics and full manual visual review remain.
-
-Every learning resource is directly linked here. Read the lesson, then open the exercise, solution, tests, deeper reading, textbook and notebooks as available. Full texts remain in their dedicated files so the homepage stays navigable.
-
-| Part | Topic | Scope |
-|---|---|---|
-| [0](#part-0) | Zero experience and prerequisites | Onboarding + 5 primers + 14 readings |
-| [1](#part-1) | Programming and systems foundations | 4 lessons |
-| [2](#part-2) | LLM foundations and application engineering | 9 lessons |
-| [3](#part-3) | Agent runtime, tools and reasoning | 12 lessons |
-| [4](#part-4) | Context engineering, RAG and memory | 19 lessons |
-| [5](#part-5) | Harness, distributed systems and security | 20 lessons |
-| [6](#part-6) | Evaluation science and release engineering | 10 lessons |
-| [7](#part-7) | Agent RL and post-training | 10 lessons |
-| [8](#part-8) | LLM inference optimization | 6 lessons |
-| [9](#part-9) | Coding agents and repository engineering | 8 lessons |
-| [10](#part-10) | Multimodal and voice agents | 2 lessons |
-| [11](#part-11) | Projects and capstones | 12 offline projects |
-| [12](#part-12) | Paper studies | 50 papers |
-| [13](#part-13) | Benchmarks and research experiments | Measured results and reproduction |
-| [14](#part-14) | Interview and further learning | 60 questions + resources |
-
-### Choose your starting point
-
-| Background / goal | Recommended path |
-|---|---|
-| Never programmed | 0 → 1 → 2 → 3 → 4 → 5 → 6, then a project and selected 7–10. |
-| Python/backend/SRE | Test out of 0–1, start at 2–3; study 4–6, especially agent-specific safety and recovery. |
-| MLE/NLP/RecSys | Test out of familiar 0–2 and IR topics; start at 3, prioritize 4–6; choose 7–8 for model depth. |
-| Agent Engineer/FDE | Prioritize 1–6, projects (11) and interviews (14); 7–10 are specialization tracks. |
-| RL / inference researcher | Review 2–3 and 6, then 7–8 with papers (12) and benchmarks (13). |
-| Coding / voice specialist | Cover shared 1–6 as needed; then 9 or 10 and a matching project. |
-
-Skip based on demonstrated skills, not job title: implement the exercise, explain the counterexample and pass the relevant exit check. Numbers are stable lesson IDs, not teaching order. First pass: intuition and code. Second pass: derivation and research.
-
-### Quickstart
-
-```bash
-git clone https://github.com/chenhuiyu/agent-engineering-from-scratch.git
-cd agent-engineering-from-scratch
-python -m textbook.zero
-python scripts/check.py
-python scripts/check.py 02-http-pagination --exercise
-python -m textbook.run_research
-```
-
-Exercise mode intentionally fails before the student implements the starter. If Python or the terminal is unfamiliar, start with Part 0. No API key or GPU is required for core labs.
-
-<a name="part-0"></a>
-
-## Part 0 · Zero experience and prerequisites
-
-**Learn:** Install Python, run your first program, read a failing test and learn only the math and systems concepts you need.
-
-**Prerequisites:** None; no programming, calculus, ML or agent experience assumed.
-
-**Skip if:** You can run Python, use functions, lists, dictionaries, loops and exceptions, and explain HTTP requests. Skip individual primers you already understand.
-
-**Exit check:** Write a function counting message roles and interpret a failing assertion.
-
-**Start here:** [Zero-experience onboarding](textbook/START.md) · [First Python program](textbook/zero.py) · [Unit tests](textbook/test_zero.py)
-
-### Fourteen foundational readings
-
-Longer readings to use before the corresponding labs. Each explains concepts, worked examples, boundary cases and additional exercises, split into parts of under 150 lines — start with part 1, which lists all parts.
-
-![LLM foundations: prediction is the whole trick; the rest is scaffolding](docs/diagrams/mermaid/foundations-03-llm.svg)
-
-| Reading | What it covers |
-|---|---|
-| [Python foundations, part 1](docs/foundations/01-python.md) | From a request to a reliable function: data structures, types, validation and authorization points for lessons 1–3. |
-| [Python foundations, part 2](docs/foundations/01-python-part-2.md) | Aliasing traps: mutable default arguments and shared history lists that silently grow. |
-| [Python foundations, part 3](docs/foundations/01-python-part-3.md) | Deterministic tests as contracts: inject dependencies instead of live API calls. |
-| [HTTP, APIs, databases and async I/O, part 1](docs/foundations/02-http.md) | Methods, status codes and pagination for lessons 2–3, with idempotency and tenant isolation returning later. |
-| [HTTP, APIs, databases and async I/O, part 2](docs/foundations/02-http-part-2.md) | Retry only transient failures; a timeout does not prove a write failed; backoff with jitter. |
-| [HTTP, APIs, databases and async I/O, part 3](docs/foundations/02-http-part-3.md) | Rows, primary keys, indexes and transactions; parameterized queries, never string interpolation. |
-| [LLM foundations, part 1](docs/foundations/03-llm.md) | An LLM predicts the next piece of text; everything else is scaffolding around that prediction. |
-| [LLM foundations, part 2](docs/foundations/03-llm-part-2.md) | Scaled dot-product attention, KV cache and context windows — and why a window is not a database. |
-| [LLM foundations, part 3](docs/foundations/03-llm-part-3.md) | Prompting plus context engineering: change one variable at a time against fixed eval cases. |
-| [Retrieval, embeddings, RAG and memory foundations, part 1](docs/foundations/04-retrieval.md) | Retrieve, then generate from evidence: RAG, and memory as retrieval over time. |
-| [Retrieval, embeddings, RAG and memory foundations, part 2](docs/foundations/04-retrieval-part-2.md) | Ingestion to grounded answer: BM25, dense, hybrid, RRF, rerankers and ANN trade-offs. |
-| [Retrieval, embeddings, RAG and memory foundations, part 3](docs/foundations/04-retrieval-part-3.md) | Recall, MRR and nDCG, groundedness, abstention without evidence, retrieval ACLs before ranking. |
-| [Production foundations, part 1](docs/foundations/05-production.md) | "Production" means it keeps running for real users when things go wrong — and you can prove it. |
-| [Production foundations, part 2](docs/foundations/05-production-part-2.md) | SLIs, SLOs and latency percentiles; baseline first, synthetic demos prove nothing. |
-
-### Five plain-language primers
-
-Plain-language on-ramps for the prerequisites each foundations reading assumes. One idea at a time, each with a tiny example. If a concept already feels obvious, skip it — the foundations page is where the course really starts.
-
-![The building blocks of a program: variables, functions, lists and dicts, JSON, errors and tests](docs/diagrams/mermaid/basics-python-basics-1.svg)
-
-| Page | What it covers |
-|---|---|
-| [Python basics](docs/basics/python-basics.md) | The on-ramp to Python foundations: one idea at a time, each with a tiny runnable example. |
-| [HTTP basics](docs/basics/http-basics.md) | The on-ramp to HTTP foundations: requests, responses and status codes. |
-| [LLM basics](docs/basics/llm-basics.md) | Tokens, probability distributions and sampling, with no assumed background. |
-| [Retrieval basics](docs/basics/retrieval-basics.md) | Vectors, embeddings and similarity, with no assumed background. |
-| [Production basics](docs/basics/production-basics.md) | Latency, throughput, percentiles and SLOs, in plain language. |
-
-[↑ Contents](#contents)
-
-<a name="part-1"></a>
-
-## Part 1 · Programming and systems foundations
-
-**Learn:** Write reliable Python API clients, use async I/O and update state atomically.
-
-**Prerequisites:** Part 0 or equivalent.
-
-**Skip if:** Can implement cursor pagination, bounded async workers and a conditional SQL update with failure tests.
-
-**Exit check:** Build a paginated client with cycle detection and bounded retries.
-
-![Programming and systems foundations](docs/diagrams/localized/01-python-data.svg)
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [01. Python for agent engineers](lessons/01-python-data/README.md) | Structured messages, typed records, JSON and error handling: the Python an agent runtime is built from. | [Exercise](lessons/01-python-data/exercise.py) · [Solution](lessons/01-python-data/solution.py) · [Tests](lessons/01-python-data/test_lab.py) · [Deep dive](lessons/01-python-data/DEEP_DIVE.md) · [Textbook](lessons/01-python-data/TEXTBOOK.md) |
-| [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/README.md) | Methods, status codes and cursor pagination for reliable API clients. | [Exercise](lessons/02-http-pagination/exercise.py) · [Solution](lessons/02-http-pagination/solution.py) · [Tests](lessons/02-http-pagination/test_lab.py) · [Deep dive](lessons/02-http-pagination/DEEP_DIVE.md) · [Textbook](lessons/02-http-pagination/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/research.ipynb) · [Research code](lessons/02-http-pagination/research.py) |
-| [03. Async I/O and bounded concurrency](lessons/03-async-resilience/README.md) | asyncio, semaphores and timeouts without stalling the event loop. | [Exercise](lessons/03-async-resilience/exercise.py) · [Solution](lessons/03-async-resilience/solution.py) · [Tests](lessons/03-async-resilience/test_lab.py) · [Deep dive](lessons/03-async-resilience/DEEP_DIVE.md) · [Textbook](lessons/03-async-resilience/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) |
-| [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/README.md) | One commit or rollback for decision plus budget debit; conditional UPDATEs and operation IDs. | [Exercise](lessons/39-sql-transactions/exercise.py) · [Solution](lessons/39-sql-transactions/solution.py) · [Tests](lessons/39-sql-transactions/test_lab.py) · [Deep dive](lessons/39-sql-transactions/DEEP_DIVE.md) · [Textbook](lessons/39-sql-transactions/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
-
-<a name="part-2"></a>
-
-## Part 2 · LLM foundations and application engineering
-
-**Learn:** Understand tokens, probabilities, autoregression, stable sampling, structured outputs and streaming.
-
-**Prerequisites:** Part 1; math concepts are introduced as needed.
-
-**Skip if:** MLE/NLP readers can test out of familiar tokenization, NLL and sampling; review streaming, retry and validation if unfamiliar.
-
-**Exit check:** Explain why valid JSON is not necessarily correct; assemble split events safely.
-
-![LLM foundations and application engineering](docs/diagrams/localized/04-llm-foundations.svg)
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [04. LLMs, tokens and structured outputs](lessons/04-llm-foundations/README.md) | Autoregressive prediction, tokenization and schema-constrained outputs. | [Exercise](lessons/04-llm-foundations/exercise.py) · [Solution](lessons/04-llm-foundations/solution.py) · [Tests](lessons/04-llm-foundations/test_lab.py) · [Deep dive](lessons/04-llm-foundations/DEEP_DIVE.md) · [Textbook](lessons/04-llm-foundations/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) |
-| [65. Byte-pair encoding: one merge step](lessons/65-bpe/README.md) | L1  \|  ('a','b') with count 3 and ('a','c') with count 1 choose ('a','b'); replace non-overlapping occurrences left to right. | [Exercise](lessons/65-bpe/exercise.py) · [Solution](lessons/65-bpe/solution.py) · [Tests](lessons/65-bpe/test_lab.py) · [Deep dive](lessons/65-bpe/DEEP_DIVE.md) · [Textbook](lessons/65-bpe/TEXTBOOK.md) |
-| [66. Masked sequence negative log-likelihood](lessons/66-masked-nll/README.md) | L1  \|  [1000,1000] for either target gives log(2); a masked position contributes no loss. | [Exercise](lessons/66-masked-nll/exercise.py) · [Solution](lessons/66-masked-nll/solution.py) · [Tests](lessons/66-masked-nll/test_lab.py) · [Deep dive](lessons/66-masked-nll/DEEP_DIVE.md) · [Textbook](lessons/66-masked-nll/TEXTBOOK.md) |
-| [67. Entropy, cross-entropy and KL divergence](lessons/67-information-theory/README.md) | L1  \|  For p=[.5,.5], H=log2; KL(p \|  \| p)=0; KL([1,0] \|  \| [0,1])=∞. | [Exercise](lessons/67-information-theory/exercise.py) · [Solution](lessons/67-information-theory/solution.py) · [Tests](lessons/67-information-theory/test_lab.py) · [Deep dive](lessons/67-information-theory/DEEP_DIVE.md) · [Textbook](lessons/67-information-theory/TEXTBOOK.md) |
-| [18. Numerical stability and sampling](lessons/18-sampling/README.md) | Stable softmax, temperature and nucleus sampling. | [Exercise](lessons/18-sampling/exercise.py) · [Solution](lessons/18-sampling/solution.py) · [Tests](lessons/18-sampling/test_lab.py) · [Deep dive](lessons/18-sampling/DEEP_DIVE.md) · [Textbook](lessons/18-sampling/TEXTBOOK.md) |
-| [64. Finite-language constrained decoding](lessons/64-constrained-decoding/README.md) | L2  \|  Allowed sequences [1,2] and [1,3]; prefix [1] allows {2,3}, complete [1,2] allows EOS. | [Exercise](lessons/64-constrained-decoding/exercise.py) · [Solution](lessons/64-constrained-decoding/solution.py) · [Tests](lessons/64-constrained-decoding/test_lab.py) · [Deep dive](lessons/64-constrained-decoding/DEEP_DIVE.md) · [Textbook](lessons/64-constrained-decoding/TEXTBOOK.md) |
-| [19. Streaming responses and event assembly](lessons/19-streaming/README.md) | Buffering partial chunks into complete events with an explicit done signal. | [Exercise](lessons/19-streaming/exercise.py) · [Solution](lessons/19-streaming/solution.py) · [Tests](lessons/19-streaming/test_lab.py) · [Deep dive](lessons/19-streaming/DEEP_DIVE.md) · [Textbook](lessons/19-streaming/TEXTBOOK.md) |
-| [69. Streaming stop-sequence detection](lessons/69-stop-sequences/README.md) | L1  \|  Stop [2,3]; chunks [1,2] then [3,4] emit only [1]. | [Exercise](lessons/69-stop-sequences/exercise.py) · [Solution](lessons/69-stop-sequences/solution.py) · [Tests](lessons/69-stop-sequences/test_lab.py) · [Deep dive](lessons/69-stop-sequences/DEEP_DIVE.md) · [Textbook](lessons/69-stop-sequences/TEXTBOOK.md) |
-| [20. Deadlines, retries and jitter](lessons/20-retry/README.md) | Classified retries, exponential backoff with jitter under one monotonic deadline. | [Exercise](lessons/20-retry/exercise.py) · [Solution](lessons/20-retry/solution.py) · [Tests](lessons/20-retry/test_lab.py) · [Deep dive](lessons/20-retry/DEEP_DIVE.md) · [Textbook](lessons/20-retry/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
+[Offline projects](projects/README.md) · [Paper index](papers/README.md) · [Paper guide and replication scope](docs/PAPER_LONGFORM_STATUS.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 <a name="part-3"></a>
+
+<details>
+<summary><strong>Part 3 · Agent runtime, tools and reasoning</strong></summary>
 
 ## Part 3 · Agent runtime, tools and reasoning
 
@@ -324,7 +74,12 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
+</details>
+
 <a name="part-4"></a>
+
+<details>
+<summary><strong>Part 4 · Context engineering, RAG and memory</strong></summary>
 
 ## Part 4 · Context engineering, RAG and memory
 
@@ -362,7 +117,12 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
+</details>
+
 <a name="part-5"></a>
+
+<details>
+<summary><strong>Part 5 · Harness, distributed systems and security</strong></summary>
 
 ## Part 5 · Harness, distributed systems and security
 
@@ -401,7 +161,12 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
+</details>
+
 <a name="part-6"></a>
+
+<details>
+<summary><strong>Part 6 · Evaluation science and release engineering</strong></summary>
 
 ## Part 6 · Evaluation science and release engineering
 
@@ -430,101 +195,12 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
-<a name="part-7"></a>
-
-## Part 7 · Agent RL and post-training
-
-**Learn:** Derive value updates, policy gradients, PPO, DPO, GRPO, RLOO and reward audits.
-
-**Prerequisites:** Parts 2 and 6; basic derivatives.
-
-**Skip if:** Optional for API/application/FDE work without policy training; RL researchers can test out of known objectives.
-
-**Exit check:** Reproduce a small policy-gradient experiment and distinguish component experiments from full LLM training.
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [70. MDP value iteration and Bellman optimality](lessons/70-value-iteration/README.md) | L5  \|  A state with self-loop reward 1 and γ=.5 has V=2; a terminal with no actions has 0. | [Exercise](lessons/70-value-iteration/exercise.py) · [Solution](lessons/70-value-iteration/solution.py) · [Tests](lessons/70-value-iteration/test_lab.py) · [Deep dive](lessons/70-value-iteration/DEEP_DIVE.md) · [Textbook](lessons/70-value-iteration/TEXTBOOK.md) |
-| [47. Discounted returns and terminal masks](lessons/47-discounted-returns/README.md) | L5  \|  For rewards [1,2,3], done=[False,True,False], γ=.5 and bootstrap=4, returns are [2,2,5]. | [Exercise](lessons/47-discounted-returns/exercise.py) · [Solution](lessons/47-discounted-returns/solution.py) · [Tests](lessons/47-discounted-returns/test_lab.py) · [Deep dive](lessons/47-discounted-returns/DEEP_DIVE.md) · [Textbook](lessons/47-discounted-returns/TEXTBOOK.md) |
-| [71. Tabular Q-learning update](lessons/71-q-learning/README.md) | L5  \|  old=2, r=1, next max=4, γ=.5, α=.1 → 2.1; terminal → 1.9. | [Exercise](lessons/71-q-learning/exercise.py) · [Solution](lessons/71-q-learning/solution.py) · [Tests](lessons/71-q-learning/test_lab.py) · [Deep dive](lessons/71-q-learning/DEEP_DIVE.md) · [Textbook](lessons/71-q-learning/TEXTBOOK.md) |
-| [52. REINFORCE on a verifiable bandit](lessons/52-reinforce-bandit/README.md) | L5  \|  Reward is 1 for action 1, else 0. Exact gradient is p(1−p); repeated updates should increase p. | [Exercise](lessons/52-reinforce-bandit/exercise.py) · [Solution](lessons/52-reinforce-bandit/solution.py) · [Tests](lessons/52-reinforce-bandit/test_lab.py) · [Deep dive](lessons/52-reinforce-bandit/DEEP_DIVE.md) · [Textbook](lessons/52-reinforce-bandit/TEXTBOOK.md) |
-| [48. Generalized advantage estimation](lessons/48-gae/README.md) | L5  \|  Rewards [1,2], values [.5,1,9], done [False,True], γ=.9 give δ=[1.4,1]. λ=.5 gives [1.85,1]. | [Exercise](lessons/48-gae/exercise.py) · [Solution](lessons/48-gae/solution.py) · [Tests](lessons/48-gae/test_lab.py) · [Deep dive](lessons/48-gae/DEEP_DIVE.md) · [Textbook](lessons/48-gae/TEXTBOOK.md) |
-| [49. PPO clipped surrogate](lessons/49-ppo-objective/README.md) | L5  \|  At ratio 1.5, A=2 and ε=.2, surrogate=2.4; at ratio .5, A=-2, surrogate=-1.6. | [Exercise](lessons/49-ppo-objective/exercise.py) · [Solution](lessons/49-ppo-objective/solution.py) · [Tests](lessons/49-ppo-objective/test_lab.py) · [Deep dive](lessons/49-ppo-objective/DEEP_DIVE.md) · [Textbook](lessons/49-ppo-objective/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/49-ppo-objective/research.ipynb) · [Research code](lessons/49-ppo-objective/research.py) |
-| [50. Direct preference optimization loss](lessons/50-dpo-loss/README.md) | L5  \|  Identical policy/reference margins give loss log(2). A large positive preference margin approaches zero loss. | [Exercise](lessons/50-dpo-loss/exercise.py) · [Solution](lessons/50-dpo-loss/solution.py) · [Tests](lessons/50-dpo-loss/test_lab.py) · [Deep dive](lessons/50-dpo-loss/DEEP_DIVE.md) · [Textbook](lessons/50-dpo-loss/TEXTBOOK.md) |
-| [51. GRPO group-relative advantages](lessons/51-grpo-advantages/README.md) | L5  \|  For [0,2] the normalized values approach [-1,1]. For [3,3] both are zero. | [Exercise](lessons/51-grpo-advantages/exercise.py) · [Solution](lessons/51-grpo-advantages/solution.py) · [Tests](lessons/51-grpo-advantages/test_lab.py) · [Deep dive](lessons/51-grpo-advantages/DEEP_DIVE.md) · [Textbook](lessons/51-grpo-advantages/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/51-grpo-advantages/research.ipynb) · [Research code](lessons/51-grpo-advantages/research.py) |
-| [72. Leave-one-out reward baselines](lessons/72-rloo/README.md) | L5  \|  Rewards [0,1,2] give [-1.5,0,1.5]. K=1 is undefined. | [Exercise](lessons/72-rloo/exercise.py) · [Solution](lessons/72-rloo/solution.py) · [Tests](lessons/72-rloo/test_lab.py) · [Deep dive](lessons/72-rloo/DEEP_DIVE.md) · [Textbook](lessons/72-rloo/TEXTBOOK.md) |
-| [73. Reward hacking and proxy auditing](lessons/73-reward-audit/README.md) | L5  \|  Two format-perfect answers with one incorrect yield mean reward 1, correctness .5 and high-reward failure fraction .5. | [Exercise](lessons/73-reward-audit/exercise.py) · [Solution](lessons/73-reward-audit/solution.py) · [Tests](lessons/73-reward-audit/test_lab.py) · [Deep dive](lessons/73-reward-audit/DEEP_DIVE.md) · [Textbook](lessons/73-reward-audit/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
-
-<a name="part-8"></a>
-
-## Part 8 · LLM inference optimization
-
-**Learn:** Derive online attention, KV memory, prefix caching, speculative sampling, batching and latency metrics.
-
-**Prerequisites:** Parts 2 and 5.
-
-**Skip if:** Optional for API-only developers; infra engineers may test out of known mechanisms, including simulation-versus-hardware distinctions.
-
-**Exit check:** Verify distribution preservation and KV geometry; explain throughput/latency tradeoffs.
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [54. Online softmax and tiled attention](lessons/54-online-attention/README.md) | L5  \|  Scores [1000,1000] with values [2,4] yield 3 without overflow; adding score 1001 must rescale prior terms. | [Exercise](lessons/54-online-attention/exercise.py) · [Solution](lessons/54-online-attention/solution.py) · [Tests](lessons/54-online-attention/test_lab.py) · [Deep dive](lessons/54-online-attention/DEEP_DIVE.md) · [Textbook](lessons/54-online-attention/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/54-online-attention/research.ipynb) · [Research code](lessons/54-online-attention/research.py) |
-| [55. KV cache memory and page fragmentation](lessons/55-kv-memory/README.md) | L5  \|  32 layers, 8 KV heads, head dim 128, bf16: 131072 bytes/token. Lengths [17,32] with block 16 allocate 64 slots, waste 15. | [Exercise](lessons/55-kv-memory/exercise.py) · [Solution](lessons/55-kv-memory/solution.py) · [Tests](lessons/55-kv-memory/test_lab.py) · [Deep dive](lessons/55-kv-memory/DEEP_DIVE.md) · [Textbook](lessons/55-kv-memory/TEXTBOOK.md) |
-| [56. Prefix reuse and cache isolation](lessons/56-prefix-cache/README.md) | L5  \|  Cache (tenant-A, model-v1, [1,2,3]); [1,2,4] reuses two tokens only if the cache includes that prefix, same tenant and model. | [Exercise](lessons/56-prefix-cache/exercise.py) · [Solution](lessons/56-prefix-cache/solution.py) · [Tests](lessons/56-prefix-cache/test_lab.py) · [Deep dive](lessons/56-prefix-cache/DEEP_DIVE.md) · [Textbook](lessons/56-prefix-cache/TEXTBOOK.md) |
-| [57. Speculative sampling distribution correction](lessons/57-speculative-sampling/README.md) | L5  \|  p=[.8,.2], q=[.5,.5]: accepted mass [.5,.2], rejection .3, residual [.3,0]. | [Exercise](lessons/57-speculative-sampling/exercise.py) · [Solution](lessons/57-speculative-sampling/solution.py) · [Tests](lessons/57-speculative-sampling/test_lab.py) · [Deep dive](lessons/57-speculative-sampling/DEEP_DIVE.md) · [Textbook](lessons/57-speculative-sampling/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/57-speculative-sampling/research.ipynb) · [Research code](lessons/57-speculative-sampling/research.py) |
-| [58. Continuous batching scheduling](lessons/58-continuous-batching/README.md) | L5  \|  For lengths [1,5,1,1], capacity 2, static finish [1,5,6,6]; continuous [1,5,2,3]. | [Exercise](lessons/58-continuous-batching/exercise.py) · [Solution](lessons/58-continuous-batching/solution.py) · [Tests](lessons/58-continuous-batching/test_lab.py) · [Deep dive](lessons/58-continuous-batching/DEEP_DIVE.md) · [Textbook](lessons/58-continuous-batching/TEXTBOOK.md) |
-| [98. TTFT, inter-token latency and throughput](lessons/98-stream-latency/README.md) | L5  \|  start=0, token times [.5,.7,1.] → TTFT .5, gaps [.2,.3], mean .25, throughput 3/s. | [Exercise](lessons/98-stream-latency/exercise.py) · [Solution](lessons/98-stream-latency/solution.py) · [Tests](lessons/98-stream-latency/test_lab.py) · [Deep dive](lessons/98-stream-latency/DEEP_DIVE.md) · [Textbook](lessons/98-stream-latency/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
-
-<a name="part-9"></a>
-
-## Part 9 · Coding agents and repository engineering
-
-**Learn:** Index symbols and dependencies, retrieve code context, guard patches and select tests.
-
-**Prerequisites:** Parts 1,3,5; context budgeting from 4.
-
-**Skip if:** Optional outside coding agents; software tooling experts may test out of AST and graph basics, but verify stale edit and sandbox checks.
-
-**Exit check:** Build a repository agent that rejects stale patches and escaped paths, tests changes before publication.
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [59. Python AST symbol indexing](lessons/59-ast-index/README.md) | L3  \|  class A with method run has symbols A and A.run; nested def helper under run becomes A.run.helper. | [Exercise](lessons/59-ast-index/exercise.py) · [Solution](lessons/59-ast-index/solution.py) · [Tests](lessons/59-ast-index/test_lab.py) · [Deep dive](lessons/59-ast-index/DEEP_DIVE.md) · [Textbook](lessons/59-ast-index/TEXTBOOK.md) |
-| [60. Bounded repository context windows](lessons/60-file-windows/README.md) | L3  \|  Lines 4–10 with max_lines=3 returns lines 4–6 and marks truncated. | [Exercise](lessons/60-file-windows/exercise.py) · [Solution](lessons/60-file-windows/solution.py) · [Tests](lessons/60-file-windows/test_lab.py) · [Deep dive](lessons/60-file-windows/DEEP_DIVE.md) · [Textbook](lessons/60-file-windows/TEXTBOOK.md) |
-| [61. Guarded edits and optimistic concurrency](lessons/61-guarded-edits/README.md) | L4  \|  If the hash is from 'x=1' but content is now 'x=2', the edit must fail even when another matching fragment exists. | [Exercise](lessons/61-guarded-edits/exercise.py) · [Solution](lessons/61-guarded-edits/solution.py) · [Tests](lessons/61-guarded-edits/test_lab.py) · [Deep dive](lessons/61-guarded-edits/DEEP_DIVE.md) · [Textbook](lessons/61-guarded-edits/TEXTBOOK.md) |
-| [89. Static import dependency extraction](lessons/89-import-graph/README.md) | L3  \|  import a.b, c; from .utils import f; from .. import x → {'a.b','c','.utils','..'}. | [Exercise](lessons/89-import-graph/exercise.py) · [Solution](lessons/89-import-graph/solution.py) · [Tests](lessons/89-import-graph/test_lab.py) · [Deep dive](lessons/89-import-graph/DEEP_DIVE.md) · [Textbook](lessons/89-import-graph/TEXTBOOK.md) |
-| [90. Reverse dependency change-impact analysis](lessons/90-change-impact/README.md) | L3  \|  A→B,B→C and D independent; change C affects {A,B,C}. | [Exercise](lessons/90-change-impact/exercise.py) · [Solution](lessons/90-change-impact/solution.py) · [Tests](lessons/90-change-impact/test_lab.py) · [Deep dive](lessons/90-change-impact/DEEP_DIVE.md) · [Textbook](lessons/90-change-impact/TEXTBOOK.md) |
-| [91. Exact line-hunk patch application](lessons/91-line-hunks/README.md) | L4  \|  ['a','b','c'], replace line 2 ['b']→['B','B2'], line 3 ['c']→[] yields ['a','B','B2']. | [Exercise](lessons/91-line-hunks/exercise.py) · [Solution](lessons/91-line-hunks/solution.py) · [Tests](lessons/91-line-hunks/test_lab.py) · [Deep dive](lessons/91-line-hunks/DEEP_DIVE.md) · [Textbook](lessons/91-line-hunks/TEXTBOOK.md) |
-| [92. Repository path containment and symlinks](lessons/92-path-boundary/README.md) | L4  \|  root /repo, relative src/a.py passes; ../secret and link outside root reject. | [Exercise](lessons/92-path-boundary/exercise.py) · [Solution](lessons/92-path-boundary/solution.py) · [Tests](lessons/92-path-boundary/test_lab.py) · [Deep dive](lessons/92-path-boundary/DEEP_DIVE.md) · [Textbook](lessons/92-path-boundary/TEXTBOOK.md) |
-| [93. Regression test selection from coverage](lessons/93-test-selection/README.md) | L4  \|  t1 covers a,b costs 2; t2 covers c costs 1; budget 3 covers a,b,c. | [Exercise](lessons/93-test-selection/exercise.py) · [Solution](lessons/93-test-selection/solution.py) · [Tests](lessons/93-test-selection/test_lab.py) · [Deep dive](lessons/93-test-selection/DEEP_DIVE.md) · [Textbook](lessons/93-test-selection/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
-
-<a name="part-10"></a>
-
-## Part 10 · Multimodal and voice agents
-
-**Learn:** Align timestamped evidence and detect conversational turns from streams.
-
-**Prerequisites:** Parts 2–3 and 5.
-
-**Skip if:** Optional for text-only systems; speech engineers may test out of interval/VAD basics.
-
-**Exit check:** Measure endpoint delay and turn split/merge errors; distinguish acoustic activity from semantic completion.
-
-| Lesson | What you learn | Practice and deeper study |
-|---|---|---|
-| [99. Multimodal timestamp alignment](lessons/99-temporal-alignment/README.md) | L5  \|  Window [2,5), evidence [1,3) overlaps 1, [5,7) overlaps 0. | [Exercise](lessons/99-temporal-alignment/exercise.py) · [Solution](lessons/99-temporal-alignment/solution.py) · [Tests](lessons/99-temporal-alignment/test_lab.py) · [Deep dive](lessons/99-temporal-alignment/DEEP_DIVE.md) · [Textbook](lessons/99-temporal-alignment/TEXTBOOK.md) |
-| [100. Voice agent turn segmentation with hysteresis](lessons/100-vad-turns/README.md) | L5  \|  Frames [0,1,1,0,1,0,0], onset=2, offset=2 → interval [1,5). | [Exercise](lessons/100-vad-turns/exercise.py) · [Solution](lessons/100-vad-turns/solution.py) · [Tests](lessons/100-vad-turns/test_lab.py) · [Deep dive](lessons/100-vad-turns/DEEP_DIVE.md) · [Textbook](lessons/100-vad-turns/TEXTBOOK.md) |
-
-[↑ Contents](#contents)
+</details>
 
 <a name="part-11"></a>
+
+<details>
+<summary><strong>Part 11 · End-to-end projects and capstones</strong></summary>
 
 ## Part 11 · End-to-end projects and capstones
 
@@ -555,7 +231,159 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
+</details>
+
+<a name="part-2"></a>
+
+<details>
+<summary><strong>Part 2 · LLM foundations and application engineering</strong></summary>
+
+## Part 2 · LLM foundations and application engineering
+
+**Learn:** Understand tokens, probabilities, autoregression, stable sampling, structured outputs and streaming.
+
+**Prerequisites:** Part 1; math concepts are introduced as needed.
+
+**Skip if:** MLE/NLP readers can test out of familiar tokenization, NLL and sampling; review streaming, retry and validation if unfamiliar.
+
+**Exit check:** Explain why valid JSON is not necessarily correct; assemble split events safely.
+
+![LLM foundations and application engineering](docs/diagrams/localized/04-llm-foundations.svg)
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [04. LLMs, tokens and structured outputs](lessons/04-llm-foundations/README.md) | Autoregressive prediction, tokenization and schema-constrained outputs. | [Exercise](lessons/04-llm-foundations/exercise.py) · [Solution](lessons/04-llm-foundations/solution.py) · [Tests](lessons/04-llm-foundations/test_lab.py) · [Deep dive](lessons/04-llm-foundations/DEEP_DIVE.md) · [Textbook](lessons/04-llm-foundations/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/04-llm-foundations/notebook.ipynb) |
+| [65. Byte-pair encoding: one merge step](lessons/65-bpe/README.md) | L1  \|  ('a','b') with count 3 and ('a','c') with count 1 choose ('a','b'); replace non-overlapping occurrences left to right. | [Exercise](lessons/65-bpe/exercise.py) · [Solution](lessons/65-bpe/solution.py) · [Tests](lessons/65-bpe/test_lab.py) · [Deep dive](lessons/65-bpe/DEEP_DIVE.md) · [Textbook](lessons/65-bpe/TEXTBOOK.md) |
+| [66. Masked sequence negative log-likelihood](lessons/66-masked-nll/README.md) | L1  \|  [1000,1000] for either target gives log(2); a masked position contributes no loss. | [Exercise](lessons/66-masked-nll/exercise.py) · [Solution](lessons/66-masked-nll/solution.py) · [Tests](lessons/66-masked-nll/test_lab.py) · [Deep dive](lessons/66-masked-nll/DEEP_DIVE.md) · [Textbook](lessons/66-masked-nll/TEXTBOOK.md) |
+| [67. Entropy, cross-entropy and KL divergence](lessons/67-information-theory/README.md) | L1  \|  For p=[.5,.5], H=log2; KL(p \|  \| p)=0; KL([1,0] \|  \| [0,1])=∞. | [Exercise](lessons/67-information-theory/exercise.py) · [Solution](lessons/67-information-theory/solution.py) · [Tests](lessons/67-information-theory/test_lab.py) · [Deep dive](lessons/67-information-theory/DEEP_DIVE.md) · [Textbook](lessons/67-information-theory/TEXTBOOK.md) |
+| [18. Numerical stability and sampling](lessons/18-sampling/README.md) | Stable softmax, temperature and nucleus sampling. | [Exercise](lessons/18-sampling/exercise.py) · [Solution](lessons/18-sampling/solution.py) · [Tests](lessons/18-sampling/test_lab.py) · [Deep dive](lessons/18-sampling/DEEP_DIVE.md) · [Textbook](lessons/18-sampling/TEXTBOOK.md) |
+| [64. Finite-language constrained decoding](lessons/64-constrained-decoding/README.md) | L2  \|  Allowed sequences [1,2] and [1,3]; prefix [1] allows {2,3}, complete [1,2] allows EOS. | [Exercise](lessons/64-constrained-decoding/exercise.py) · [Solution](lessons/64-constrained-decoding/solution.py) · [Tests](lessons/64-constrained-decoding/test_lab.py) · [Deep dive](lessons/64-constrained-decoding/DEEP_DIVE.md) · [Textbook](lessons/64-constrained-decoding/TEXTBOOK.md) |
+| [19. Streaming responses and event assembly](lessons/19-streaming/README.md) | Buffering partial chunks into complete events with an explicit done signal. | [Exercise](lessons/19-streaming/exercise.py) · [Solution](lessons/19-streaming/solution.py) · [Tests](lessons/19-streaming/test_lab.py) · [Deep dive](lessons/19-streaming/DEEP_DIVE.md) · [Textbook](lessons/19-streaming/TEXTBOOK.md) |
+| [69. Streaming stop-sequence detection](lessons/69-stop-sequences/README.md) | L1  \|  Stop [2,3]; chunks [1,2] then [3,4] emit only [1]. | [Exercise](lessons/69-stop-sequences/exercise.py) · [Solution](lessons/69-stop-sequences/solution.py) · [Tests](lessons/69-stop-sequences/test_lab.py) · [Deep dive](lessons/69-stop-sequences/DEEP_DIVE.md) · [Textbook](lessons/69-stop-sequences/TEXTBOOK.md) |
+| [20. Deadlines, retries and jitter](lessons/20-retry/README.md) | Classified retries, exponential backoff with jitter under one monotonic deadline. | [Exercise](lessons/20-retry/exercise.py) · [Solution](lessons/20-retry/solution.py) · [Tests](lessons/20-retry/test_lab.py) · [Deep dive](lessons/20-retry/DEEP_DIVE.md) · [Textbook](lessons/20-retry/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
+<a name="part-7"></a>
+
+<details>
+<summary><strong>Part 7 · Agent RL and post-training</strong></summary>
+
+## Part 7 · Agent RL and post-training
+
+**Learn:** Derive value updates, policy gradients, PPO, DPO, GRPO, RLOO and reward audits.
+
+**Prerequisites:** Parts 2 and 6; basic derivatives.
+
+**Skip if:** Optional for API/application/FDE work without policy training; RL researchers can test out of known objectives.
+
+**Exit check:** Reproduce a small policy-gradient experiment and distinguish component experiments from full LLM training.
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [70. MDP value iteration and Bellman optimality](lessons/70-value-iteration/README.md) | L5  \|  A state with self-loop reward 1 and γ=.5 has V=2; a terminal with no actions has 0. | [Exercise](lessons/70-value-iteration/exercise.py) · [Solution](lessons/70-value-iteration/solution.py) · [Tests](lessons/70-value-iteration/test_lab.py) · [Deep dive](lessons/70-value-iteration/DEEP_DIVE.md) · [Textbook](lessons/70-value-iteration/TEXTBOOK.md) |
+| [47. Discounted returns and terminal masks](lessons/47-discounted-returns/README.md) | L5  \|  For rewards [1,2,3], done=[False,True,False], γ=.5 and bootstrap=4, returns are [2,2,5]. | [Exercise](lessons/47-discounted-returns/exercise.py) · [Solution](lessons/47-discounted-returns/solution.py) · [Tests](lessons/47-discounted-returns/test_lab.py) · [Deep dive](lessons/47-discounted-returns/DEEP_DIVE.md) · [Textbook](lessons/47-discounted-returns/TEXTBOOK.md) |
+| [71. Tabular Q-learning update](lessons/71-q-learning/README.md) | L5  \|  old=2, r=1, next max=4, γ=.5, α=.1 → 2.1; terminal → 1.9. | [Exercise](lessons/71-q-learning/exercise.py) · [Solution](lessons/71-q-learning/solution.py) · [Tests](lessons/71-q-learning/test_lab.py) · [Deep dive](lessons/71-q-learning/DEEP_DIVE.md) · [Textbook](lessons/71-q-learning/TEXTBOOK.md) |
+| [52. REINFORCE on a verifiable bandit](lessons/52-reinforce-bandit/README.md) | L5  \|  Reward is 1 for action 1, else 0. Exact gradient is p(1−p); repeated updates should increase p. | [Exercise](lessons/52-reinforce-bandit/exercise.py) · [Solution](lessons/52-reinforce-bandit/solution.py) · [Tests](lessons/52-reinforce-bandit/test_lab.py) · [Deep dive](lessons/52-reinforce-bandit/DEEP_DIVE.md) · [Textbook](lessons/52-reinforce-bandit/TEXTBOOK.md) |
+| [48. Generalized advantage estimation](lessons/48-gae/README.md) | L5  \|  Rewards [1,2], values [.5,1,9], done [False,True], γ=.9 give δ=[1.4,1]. λ=.5 gives [1.85,1]. | [Exercise](lessons/48-gae/exercise.py) · [Solution](lessons/48-gae/solution.py) · [Tests](lessons/48-gae/test_lab.py) · [Deep dive](lessons/48-gae/DEEP_DIVE.md) · [Textbook](lessons/48-gae/TEXTBOOK.md) |
+| [49. PPO clipped surrogate](lessons/49-ppo-objective/README.md) | L5  \|  At ratio 1.5, A=2 and ε=.2, surrogate=2.4; at ratio .5, A=-2, surrogate=-1.6. | [Exercise](lessons/49-ppo-objective/exercise.py) · [Solution](lessons/49-ppo-objective/solution.py) · [Tests](lessons/49-ppo-objective/test_lab.py) · [Deep dive](lessons/49-ppo-objective/DEEP_DIVE.md) · [Textbook](lessons/49-ppo-objective/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/49-ppo-objective/research.ipynb) · [Research code](lessons/49-ppo-objective/research.py) |
+| [50. Direct preference optimization loss](lessons/50-dpo-loss/README.md) | L5  \|  Identical policy/reference margins give loss log(2). A large positive preference margin approaches zero loss. | [Exercise](lessons/50-dpo-loss/exercise.py) · [Solution](lessons/50-dpo-loss/solution.py) · [Tests](lessons/50-dpo-loss/test_lab.py) · [Deep dive](lessons/50-dpo-loss/DEEP_DIVE.md) · [Textbook](lessons/50-dpo-loss/TEXTBOOK.md) |
+| [51. GRPO group-relative advantages](lessons/51-grpo-advantages/README.md) | L5  \|  For [0,2] the normalized values approach [-1,1]. For [3,3] both are zero. | [Exercise](lessons/51-grpo-advantages/exercise.py) · [Solution](lessons/51-grpo-advantages/solution.py) · [Tests](lessons/51-grpo-advantages/test_lab.py) · [Deep dive](lessons/51-grpo-advantages/DEEP_DIVE.md) · [Textbook](lessons/51-grpo-advantages/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/51-grpo-advantages/research.ipynb) · [Research code](lessons/51-grpo-advantages/research.py) |
+| [72. Leave-one-out reward baselines](lessons/72-rloo/README.md) | L5  \|  Rewards [0,1,2] give [-1.5,0,1.5]. K=1 is undefined. | [Exercise](lessons/72-rloo/exercise.py) · [Solution](lessons/72-rloo/solution.py) · [Tests](lessons/72-rloo/test_lab.py) · [Deep dive](lessons/72-rloo/DEEP_DIVE.md) · [Textbook](lessons/72-rloo/TEXTBOOK.md) |
+| [73. Reward hacking and proxy auditing](lessons/73-reward-audit/README.md) | L5  \|  Two format-perfect answers with one incorrect yield mean reward 1, correctness .5 and high-reward failure fraction .5. | [Exercise](lessons/73-reward-audit/exercise.py) · [Solution](lessons/73-reward-audit/solution.py) · [Tests](lessons/73-reward-audit/test_lab.py) · [Deep dive](lessons/73-reward-audit/DEEP_DIVE.md) · [Textbook](lessons/73-reward-audit/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
+<a name="part-8"></a>
+
+<details>
+<summary><strong>Part 8 · LLM inference optimization</strong></summary>
+
+## Part 8 · LLM inference optimization
+
+**Learn:** Derive online attention, KV memory, prefix caching, speculative sampling, batching and latency metrics.
+
+**Prerequisites:** Parts 2 and 5.
+
+**Skip if:** Optional for API-only developers; infra engineers may test out of known mechanisms, including simulation-versus-hardware distinctions.
+
+**Exit check:** Verify distribution preservation and KV geometry; explain throughput/latency tradeoffs.
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [54. Online softmax and tiled attention](lessons/54-online-attention/README.md) | L5  \|  Scores [1000,1000] with values [2,4] yield 3 without overflow; adding score 1001 must rescale prior terms. | [Exercise](lessons/54-online-attention/exercise.py) · [Solution](lessons/54-online-attention/solution.py) · [Tests](lessons/54-online-attention/test_lab.py) · [Deep dive](lessons/54-online-attention/DEEP_DIVE.md) · [Textbook](lessons/54-online-attention/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/54-online-attention/research.ipynb) · [Research code](lessons/54-online-attention/research.py) |
+| [55. KV cache memory and page fragmentation](lessons/55-kv-memory/README.md) | L5  \|  32 layers, 8 KV heads, head dim 128, bf16: 131072 bytes/token. Lengths [17,32] with block 16 allocate 64 slots, waste 15. | [Exercise](lessons/55-kv-memory/exercise.py) · [Solution](lessons/55-kv-memory/solution.py) · [Tests](lessons/55-kv-memory/test_lab.py) · [Deep dive](lessons/55-kv-memory/DEEP_DIVE.md) · [Textbook](lessons/55-kv-memory/TEXTBOOK.md) |
+| [56. Prefix reuse and cache isolation](lessons/56-prefix-cache/README.md) | L5  \|  Cache (tenant-A, model-v1, [1,2,3]); [1,2,4] reuses two tokens only if the cache includes that prefix, same tenant and model. | [Exercise](lessons/56-prefix-cache/exercise.py) · [Solution](lessons/56-prefix-cache/solution.py) · [Tests](lessons/56-prefix-cache/test_lab.py) · [Deep dive](lessons/56-prefix-cache/DEEP_DIVE.md) · [Textbook](lessons/56-prefix-cache/TEXTBOOK.md) |
+| [57. Speculative sampling distribution correction](lessons/57-speculative-sampling/README.md) | L5  \|  p=[.8,.2], q=[.5,.5]: accepted mass [.5,.2], rejection .3, residual [.3,0]. | [Exercise](lessons/57-speculative-sampling/exercise.py) · [Solution](lessons/57-speculative-sampling/solution.py) · [Tests](lessons/57-speculative-sampling/test_lab.py) · [Deep dive](lessons/57-speculative-sampling/DEEP_DIVE.md) · [Textbook](lessons/57-speculative-sampling/TEXTBOOK.md) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/57-speculative-sampling/research.ipynb) · [Research code](lessons/57-speculative-sampling/research.py) |
+| [58. Continuous batching scheduling](lessons/58-continuous-batching/README.md) | L5  \|  For lengths [1,5,1,1], capacity 2, static finish [1,5,6,6]; continuous [1,5,2,3]. | [Exercise](lessons/58-continuous-batching/exercise.py) · [Solution](lessons/58-continuous-batching/solution.py) · [Tests](lessons/58-continuous-batching/test_lab.py) · [Deep dive](lessons/58-continuous-batching/DEEP_DIVE.md) · [Textbook](lessons/58-continuous-batching/TEXTBOOK.md) |
+| [98. TTFT, inter-token latency and throughput](lessons/98-stream-latency/README.md) | L5  \|  start=0, token times [.5,.7,1.] → TTFT .5, gaps [.2,.3], mean .25, throughput 3/s. | [Exercise](lessons/98-stream-latency/exercise.py) · [Solution](lessons/98-stream-latency/solution.py) · [Tests](lessons/98-stream-latency/test_lab.py) · [Deep dive](lessons/98-stream-latency/DEEP_DIVE.md) · [Textbook](lessons/98-stream-latency/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
+<a name="part-9"></a>
+
+<details>
+<summary><strong>Part 9 · Coding agents and repository engineering</strong></summary>
+
+## Part 9 · Coding agents and repository engineering
+
+**Learn:** Index symbols and dependencies, retrieve code context, guard patches and select tests.
+
+**Prerequisites:** Parts 1,3,5; context budgeting from 4.
+
+**Skip if:** Optional outside coding agents; software tooling experts may test out of AST and graph basics, but verify stale edit and sandbox checks.
+
+**Exit check:** Build a repository agent that rejects stale patches and escaped paths, tests changes before publication.
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [59. Python AST symbol indexing](lessons/59-ast-index/README.md) | L3  \|  class A with method run has symbols A and A.run; nested def helper under run becomes A.run.helper. | [Exercise](lessons/59-ast-index/exercise.py) · [Solution](lessons/59-ast-index/solution.py) · [Tests](lessons/59-ast-index/test_lab.py) · [Deep dive](lessons/59-ast-index/DEEP_DIVE.md) · [Textbook](lessons/59-ast-index/TEXTBOOK.md) |
+| [60. Bounded repository context windows](lessons/60-file-windows/README.md) | L3  \|  Lines 4–10 with max_lines=3 returns lines 4–6 and marks truncated. | [Exercise](lessons/60-file-windows/exercise.py) · [Solution](lessons/60-file-windows/solution.py) · [Tests](lessons/60-file-windows/test_lab.py) · [Deep dive](lessons/60-file-windows/DEEP_DIVE.md) · [Textbook](lessons/60-file-windows/TEXTBOOK.md) |
+| [61. Guarded edits and optimistic concurrency](lessons/61-guarded-edits/README.md) | L4  \|  If the hash is from 'x=1' but content is now 'x=2', the edit must fail even when another matching fragment exists. | [Exercise](lessons/61-guarded-edits/exercise.py) · [Solution](lessons/61-guarded-edits/solution.py) · [Tests](lessons/61-guarded-edits/test_lab.py) · [Deep dive](lessons/61-guarded-edits/DEEP_DIVE.md) · [Textbook](lessons/61-guarded-edits/TEXTBOOK.md) |
+| [89. Static import dependency extraction](lessons/89-import-graph/README.md) | L3  \|  import a.b, c; from .utils import f; from .. import x → {'a.b','c','.utils','..'}. | [Exercise](lessons/89-import-graph/exercise.py) · [Solution](lessons/89-import-graph/solution.py) · [Tests](lessons/89-import-graph/test_lab.py) · [Deep dive](lessons/89-import-graph/DEEP_DIVE.md) · [Textbook](lessons/89-import-graph/TEXTBOOK.md) |
+| [90. Reverse dependency change-impact analysis](lessons/90-change-impact/README.md) | L3  \|  A→B,B→C and D independent; change C affects {A,B,C}. | [Exercise](lessons/90-change-impact/exercise.py) · [Solution](lessons/90-change-impact/solution.py) · [Tests](lessons/90-change-impact/test_lab.py) · [Deep dive](lessons/90-change-impact/DEEP_DIVE.md) · [Textbook](lessons/90-change-impact/TEXTBOOK.md) |
+| [91. Exact line-hunk patch application](lessons/91-line-hunks/README.md) | L4  \|  ['a','b','c'], replace line 2 ['b']→['B','B2'], line 3 ['c']→[] yields ['a','B','B2']. | [Exercise](lessons/91-line-hunks/exercise.py) · [Solution](lessons/91-line-hunks/solution.py) · [Tests](lessons/91-line-hunks/test_lab.py) · [Deep dive](lessons/91-line-hunks/DEEP_DIVE.md) · [Textbook](lessons/91-line-hunks/TEXTBOOK.md) |
+| [92. Repository path containment and symlinks](lessons/92-path-boundary/README.md) | L4  \|  root /repo, relative src/a.py passes; ../secret and link outside root reject. | [Exercise](lessons/92-path-boundary/exercise.py) · [Solution](lessons/92-path-boundary/solution.py) · [Tests](lessons/92-path-boundary/test_lab.py) · [Deep dive](lessons/92-path-boundary/DEEP_DIVE.md) · [Textbook](lessons/92-path-boundary/TEXTBOOK.md) |
+| [93. Regression test selection from coverage](lessons/93-test-selection/README.md) | L4  \|  t1 covers a,b costs 2; t2 covers c costs 1; budget 3 covers a,b,c. | [Exercise](lessons/93-test-selection/exercise.py) · [Solution](lessons/93-test-selection/solution.py) · [Tests](lessons/93-test-selection/test_lab.py) · [Deep dive](lessons/93-test-selection/DEEP_DIVE.md) · [Textbook](lessons/93-test-selection/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
+<a name="part-10"></a>
+
+<details>
+<summary><strong>Part 10 · Multimodal and voice agents</strong></summary>
+
+## Part 10 · Multimodal and voice agents
+
+**Learn:** Align timestamped evidence and detect conversational turns from streams.
+
+**Prerequisites:** Parts 2–3 and 5.
+
+**Skip if:** Optional for text-only systems; speech engineers may test out of interval/VAD basics.
+
+**Exit check:** Measure endpoint delay and turn split/merge errors; distinguish acoustic activity from semantic completion.
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [99. Multimodal timestamp alignment](lessons/99-temporal-alignment/README.md) | L5  \|  Window [2,5), evidence [1,3) overlaps 1, [5,7) overlaps 0. | [Exercise](lessons/99-temporal-alignment/exercise.py) · [Solution](lessons/99-temporal-alignment/solution.py) · [Tests](lessons/99-temporal-alignment/test_lab.py) · [Deep dive](lessons/99-temporal-alignment/DEEP_DIVE.md) · [Textbook](lessons/99-temporal-alignment/TEXTBOOK.md) |
+| [100. Voice agent turn segmentation with hysteresis](lessons/100-vad-turns/README.md) | L5  \|  Frames [0,1,1,0,1,0,0], onset=2, offset=2 → interval [1,5). | [Exercise](lessons/100-vad-turns/exercise.py) · [Solution](lessons/100-vad-turns/solution.py) · [Tests](lessons/100-vad-turns/test_lab.py) · [Deep dive](lessons/100-vad-turns/DEEP_DIVE.md) · [Textbook](lessons/100-vad-turns/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
 <a name="part-12"></a>
+
+<details>
+<summary><strong>Part 12 · 50 classic papers: reading and reproduction</strong></summary>
 
 ## Part 12 · 50 classic papers: reading and reproduction
 
@@ -654,7 +482,12 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 [↑ Contents](#contents)
 
+</details>
+
 <a name="part-13"></a>
+
+<details>
+<summary><strong>Part 13 · Benchmarks and reproducible research</strong></summary>
 
 ## Part 13 · Benchmarks and reproducible research
 
@@ -676,7 +509,12 @@ Future unrun protocols: SWE-bench, AgentBench, AgentDojo (see benchmark protocol
 
 [↑ Contents](#contents)
 
+</details>
+
 <a name="part-14"></a>
+
+<details>
+<summary><strong>Part 14 · Interview, architecture defense and further learning</strong></summary>
 
 ## Part 14 · Interview, architecture defense and further learning
 
@@ -730,3 +568,98 @@ SciFact uses a real public dataset; other offline examples use synthetic fixture
 [All 100 deep dives (alternative index)](docs/DEEP_DIVES.md) · [12 textbook chapters (alternative index)](textbook/README.md) · [Advanced algorithms index](docs/ADVANCED.md) · [Mastery index](docs/MASTERY.md) · [Foundation readings index](docs/foundations/README.md)
 
 [↑ Contents](#contents)
+
+</details>
+
+<a name="part-1"></a>
+
+<details>
+<summary><strong>Part 1 · Programming and systems foundations</strong></summary>
+
+## Part 1 · Programming and systems foundations
+
+**Learn:** Write reliable Python API clients, use async I/O and update state atomically.
+
+**Prerequisites:** Part 0 or equivalent.
+
+**Skip if:** Can implement cursor pagination, bounded async workers and a conditional SQL update with failure tests.
+
+**Exit check:** Build a paginated client with cycle detection and bounded retries.
+
+![Programming and systems foundations](docs/diagrams/localized/01-python-data.svg)
+
+| Lesson | What you learn | Practice and deeper study |
+|---|---|---|
+| [01. Python for agent engineers](lessons/01-python-data/README.md) | Structured messages, typed records, JSON and error handling: the Python an agent runtime is built from. | [Exercise](lessons/01-python-data/exercise.py) · [Solution](lessons/01-python-data/solution.py) · [Tests](lessons/01-python-data/test_lab.py) · [Deep dive](lessons/01-python-data/DEEP_DIVE.md) · [Textbook](lessons/01-python-data/TEXTBOOK.md) |
+| [02. HTTP, APIs and cursor pagination](lessons/02-http-pagination/README.md) | Methods, status codes and cursor pagination for reliable API clients. | [Exercise](lessons/02-http-pagination/exercise.py) · [Solution](lessons/02-http-pagination/solution.py) · [Tests](lessons/02-http-pagination/test_lab.py) · [Deep dive](lessons/02-http-pagination/DEEP_DIVE.md) · [Textbook](lessons/02-http-pagination/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/notebook.ipynb) · [📓 Research Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/02-http-pagination/research.ipynb) · [Research code](lessons/02-http-pagination/research.py) |
+| [03. Async I/O and bounded concurrency](lessons/03-async-resilience/README.md) | asyncio, semaphores and timeouts without stalling the event loop. | [Exercise](lessons/03-async-resilience/exercise.py) · [Solution](lessons/03-async-resilience/solution.py) · [Tests](lessons/03-async-resilience/test_lab.py) · [Deep dive](lessons/03-async-resilience/DEEP_DIVE.md) · [Textbook](lessons/03-async-resilience/TEXTBOOK.md) · [📓 Core Colab](https://colab.research.google.com/github/chenhuiyu/agent-engineering-from-scratch/blob/main/lessons/03-async-resilience/notebook.ipynb) |
+| [39. SQL transactions and atomic state changes](lessons/39-sql-transactions/README.md) | One commit or rollback for decision plus budget debit; conditional UPDATEs and operation IDs. | [Exercise](lessons/39-sql-transactions/exercise.py) · [Solution](lessons/39-sql-transactions/solution.py) · [Tests](lessons/39-sql-transactions/test_lab.py) · [Deep dive](lessons/39-sql-transactions/DEEP_DIVE.md) · [Textbook](lessons/39-sql-transactions/TEXTBOOK.md) |
+
+[↑ Contents](#contents)
+
+</details>
+
+<a name="part-0"></a>
+
+<details>
+<summary><strong>Part 0 · Zero experience and prerequisites</strong></summary>
+
+## Part 0 · Zero experience and prerequisites
+
+**Learn:** Install Python, run your first program, read a failing test and learn only the math and systems concepts you need.
+
+**Prerequisites:** None; no programming, calculus, ML or agent experience assumed.
+
+**Skip if:** You can run Python, use functions, lists, dictionaries, loops and exceptions, and explain HTTP requests. Skip individual primers you already understand.
+
+**Exit check:** Write a function counting message roles and interpret a failing assertion.
+
+**Start here:** [Zero-experience onboarding](textbook/START.md) · [First Python program](textbook/zero.py) · [Unit tests](textbook/test_zero.py)
+
+### Fourteen foundational readings
+
+Longer readings to use before the corresponding labs. Each explains concepts, worked examples, boundary cases and additional exercises, split into parts of under 150 lines — start with part 1, which lists all parts.
+
+![LLM foundations: prediction is the whole trick; the rest is scaffolding](docs/diagrams/mermaid/foundations-03-llm.svg)
+
+| Reading | What it covers |
+|---|---|
+| [Python foundations, part 1](docs/foundations/01-python.md) | From a request to a reliable function: data structures, types, validation and authorization points for lessons 1–3. |
+| [Python foundations, part 2](docs/foundations/01-python-part-2.md) | Aliasing traps: mutable default arguments and shared history lists that silently grow. |
+| [Python foundations, part 3](docs/foundations/01-python-part-3.md) | Deterministic tests as contracts: inject dependencies instead of live API calls. |
+| [HTTP, APIs, databases and async I/O, part 1](docs/foundations/02-http.md) | Methods, status codes and pagination for lessons 2–3, with idempotency and tenant isolation returning later. |
+| [HTTP, APIs, databases and async I/O, part 2](docs/foundations/02-http-part-2.md) | Retry only transient failures; a timeout does not prove a write failed; backoff with jitter. |
+| [HTTP, APIs, databases and async I/O, part 3](docs/foundations/02-http-part-3.md) | Rows, primary keys, indexes and transactions; parameterized queries, never string interpolation. |
+| [LLM foundations, part 1](docs/foundations/03-llm.md) | An LLM predicts the next piece of text; everything else is scaffolding around that prediction. |
+| [LLM foundations, part 2](docs/foundations/03-llm-part-2.md) | Scaled dot-product attention, KV cache and context windows — and why a window is not a database. |
+| [LLM foundations, part 3](docs/foundations/03-llm-part-3.md) | Prompting plus context engineering: change one variable at a time against fixed eval cases. |
+| [Retrieval, embeddings, RAG and memory foundations, part 1](docs/foundations/04-retrieval.md) | Retrieve, then generate from evidence: RAG, and memory as retrieval over time. |
+| [Retrieval, embeddings, RAG and memory foundations, part 2](docs/foundations/04-retrieval-part-2.md) | Ingestion to grounded answer: BM25, dense, hybrid, RRF, rerankers and ANN trade-offs. |
+| [Retrieval, embeddings, RAG and memory foundations, part 3](docs/foundations/04-retrieval-part-3.md) | Recall, MRR and nDCG, groundedness, abstention without evidence, retrieval ACLs before ranking. |
+| [Production foundations, part 1](docs/foundations/05-production.md) | "Production" means it keeps running for real users when things go wrong — and you can prove it. |
+| [Production foundations, part 2](docs/foundations/05-production-part-2.md) | SLIs, SLOs and latency percentiles; baseline first, synthetic demos prove nothing. |
+
+### Five plain-language primers
+
+Plain-language on-ramps for the prerequisites each foundations reading assumes. One idea at a time, each with a tiny example. If a concept already feels obvious, skip it — the foundations page is where the course really starts.
+
+![The building blocks of a program: variables, functions, lists and dicts, JSON, errors and tests](docs/diagrams/mermaid/basics-python-basics-1.svg)
+
+| Page | What it covers |
+|---|---|
+| [Python basics](docs/basics/python-basics.md) | The on-ramp to Python foundations: one idea at a time, each with a tiny runnable example. |
+| [HTTP basics](docs/basics/http-basics.md) | The on-ramp to HTTP foundations: requests, responses and status codes. |
+| [LLM basics](docs/basics/llm-basics.md) | Tokens, probability distributions and sampling, with no assumed background. |
+| [Retrieval basics](docs/basics/retrieval-basics.md) | Vectors, embeddings and similarity, with no assumed background. |
+| [Production basics](docs/basics/production-basics.md) | Latency, throughput, percentiles and SLOs, in plain language. |
+
+[↑ Contents](#contents)
+
+</details>
+
+<details>
+<summary>Editorial and maintenance notes</summary>
+
+[Editorial status](docs/EDITORIAL_STATUS.md) · [Tutorial style](docs/TUTORIAL_STYLE.md) · [Visual standards](docs/VISUAL_STYLE.md)
+
+</details>
