@@ -9,9 +9,22 @@ orders = []
 for suffix in ("", ".zh-CN"):
     page = root / f"README{suffix}.md"
     s = page.read_text(encoding="utf-8")
-    ids = re.findall(r"^\| \[[^\]]+\]\(lessons/(\d+-[^/]+)/README(?:\.zh-CN)?\.md\)", s, re.M)
+    rows = list(re.finditer(
+        r"^\| \[([AS]?\d{2})\. [^\]]+\]\(lessons/(\d+-[^/]+)/README(?:\.zh-CN)?\.md\)",
+        s, re.M,
+    ))
+    ids = [m[2] for m in rows]
     assert set(ids) == lessons and len(ids) == len(lessons), page
-    orders.append(ids)
+    orders.append([(m[1], m[2]) for m in rows])
+
+    supplement = s.index('<a name="supplement"></a>')
+    electives = s.index('<a name="part-7"></a>')
+    assert supplement < electives, page
+    for prefix, start, stop in (("", 0, supplement), ("S", supplement, electives),
+                                ("A", electives, len(s))):
+        codes = [m[1] for m in rows if start <= m.start() < stop]
+        assert codes and codes == [f"{prefix}{i:02}" for i in range(1, len(codes) + 1)], (page, prefix)
+    assert rows[0][2] == "06-agent-loop" and rows[1][2] == "05-tool-calling", page
     for i in range(15):
         assert f'<a name="part-{i}"></a>' in s, (page, i)
     for lesson in lessons:
