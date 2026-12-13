@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–09, especially retrieval (Lesson 09)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working fact store and a concrete sense of why scope matters more than recency. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working fact store and a concrete sense of why scope matters more than recency. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -32,11 +34,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [10. Worked exercises with full solutions](#chapter-section-10)
 - [11. Summary and next step](#chapter-section-11)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A preference that followed her home
+
+Two users set their language preference. If one deletes it, will the other lose theirs too?
+
+![Three-panel example: A saves a preference — A / lang → Chinese — The key includes both user and field. / B saves a preference — B / lang → English — Same field; different record. / A deletes the setting — A missing; B still has English — Only A's record is deleted.](../../docs/diagrams/textbook/10-mobile-example.svg)
+**Figure 10.1.** Only A's record is deleted.
 
 Imagine a user who chats with your assistant in English. One afternoon she starts a session and says, "Just for this session, answer in Chinese." The assistant switches to Chinese. The session ends. The next morning she opens a new session and says nothing about language. What should the assistant use?
 
@@ -94,7 +102,7 @@ Let us watch a single preference go through five events. A user sets a language,
 
 ![Three-stage filter: record, filter eligibility, retrieve](../../docs/diagrams/textbook/10-concept.svg)
 
-**Figure 10.1.** Scope and deletion are eligibility rules, not ranking scores. A fact is retrieved only if it is in scope, unexpired, and not deleted.
+**Figure 10.2.** Scope and deletion are eligibility rules, not ranking scores. A fact is retrieved only if it is in scope, unexpired, and not deleted.
 
 Walk through it slowly, because every later section refers back to this timeline.
 
@@ -226,11 +234,11 @@ where $\mathrm{correct}$ is the number of queries answered correctly, $\mathrm{t
 
 ![Worked timeline: permanent value, session override, correction, delete](../../docs/diagrams/textbook/10-worked.svg)
 
-**Figure 10.2.** Session overrides must not change permanent preferences; deletion removes eligible earlier values. The worked timeline has four events; the policy is judged on five queries.
+**Figure 10.3.** Session overrides must not change permanent preferences; deletion removes eligible earlier values. The worked timeline has four events; the policy is judged on five queries.
 
 ![Accuracy bars: latest-only 0.8, scoped 1.0](../../docs/diagrams/textbook/10-quantitative.svg)
 
-**Figure 10.3.** Five deterministic queries, not a live model memory benchmark. Latest-only scores 0.8; scoped scores 1.0. The single error is the session override leaking into a new session.
+**Figure 10.4.** Five deterministic queries, not a live model memory benchmark. Latest-only scores 0.8; scoped scores 1.0. The single error is the session override leaking into a new session.
 
 Three things in this table deserve attention.
 
@@ -280,7 +288,7 @@ where $t_{\mathrm{now}}$ is the current time, $t_{\mathrm{expiry}}$ is the time 
 
 ![Four sticky notes and the ghost of the old value](../../docs/diagrams/textbook/10-sticky-timeline.svg)
 
-**Figure 10.4.** Permanent fact, session override, correction, delete — and a late copy of the old value bounces off the trash can: the tombstone outranks it.
+**Figure 10.5.** Permanent fact, session override, correction, delete — and a late copy of the old value bounces off the trash can: the tombstone outranks it.
 
 Notice the pattern across this section. Each fix moves a decision from a convention to a check: scope moves from "the writer remembers" to "the key contains the tenant and user"; ordering moves from "writes arrive in order" to "the revision decides"; deletion moves from "the row is gone" to "the tombstone says it is gone". A memory system that depends on everyone remembering the rules will eventually be betrayed by someone who forgot them. A memory system that enforces the rules in its data structures will not.
 

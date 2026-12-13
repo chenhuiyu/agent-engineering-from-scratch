@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 16 and 28, especially security boundaries (Lesson 16) and the transactional outbox (Lesson 28)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a checker that accepts exactly one action, once, before expiry, and a concrete sense of what a stolen or replayed approval can and cannot do. Second pass: Sections 5–9, then build the extension from the deep dive and change one binding at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the nonce set will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A yes that meant something else
+
+Approval expires at 10:00 and works once. Compare a replay at 09:59 with holding the original approval unused until exactly 10:00.
+
+![Three-panel example: First use before expiry — 09:59 → accepted — Assume actor and arguments match / Repeat before expiry — 09:59 → rejected — The nonce was already consumed / Alternate timeline — 10:00 first use → rejected — At the deadline, it is already expired](../../docs/diagrams/textbook/29-mobile-example.svg)
+**Figure 29.1.** At the deadline, it is already expired.
 
 Imagine you run a small online shop. A customer asks your agent to change the delivery address of order A to 12 Orchard Road. The new address is a real change to a real order, so the agent asks a human for approval. The human reads the request, checks it, and says yes. The agent changes the address of order A to 12 Orchard Road. Everyone is happy.
 
@@ -89,7 +97,7 @@ One more distinction, because it prevents a common confusion later: the approval
 Let us watch a single approval go through the whole path. A human approves actor `a` changing order `1`, with nonce `n` and expiry `10`. The current time is `1`. Five presentations are attempted, in order, and here is the whole run, measured by running the reference code:
 
 ![Five tickets checked by a bouncer at a velvet rope](../../docs/diagrams/textbook/29-bouncer.svg)
-**Figure 29.1.** Five tickets at the rope: only the exact match walks in. Each of the other four is wrong in exactly one detail — name, order, date, already used — and a failed check never consumes the nonce.
+**Figure 29.2.** Five tickets at the rope: only the exact match walks in. Each of the other four is wrong in exactly one detail — name, order, date, already used — and a failed check never consumes the nonce.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -221,7 +229,7 @@ Now the representation question. Python dictionary comparison ignores key order:
 As numbers they may or may not be equal — in Python, `1.00 == 1` is `True`, but in a system with typed money, 1.00 dollars and 1 cent are different amounts, and a checker that canonicalizes one to the other has just approved a hundredfold change. The deep dive's counterexample is exactly this: an approval for 100 cents cannot approve 100 dollars, and sorting JSON keys preserves object semantics while converting `1.00` to `1` can change a contract.
 
 ![Two slips reading 100 cents and 100 dollars with a red X between them](../../docs/diagrams/textbook/29-cents-dollars.svg)
-**Figure 29.2.** 100 cents is not 100 dollars. Canonicalization must only merge representations the contract documents as equivalent; the unit is part of the amount, and normalizing it away approves a hundredfold change.
+**Figure 29.3.** 100 cents is not 100 dollars. Canonicalization must only merge representations the contract documents as equivalent; the unit is part of the amount, and normalizing it away approves a hundredfold change.
 
 The rule is: canonicalize only documented equivalent representations. Key order in a dictionary is documented as irrelevant, so ignoring it is safe. Number formatting is not documented as irrelevant unless the contract says so, so normalizing it is unsafe. When in doubt, do not canonicalize — reject, and ask for a new approval. A rejected approval costs a human a few seconds. A wrongly canonicalized approval costs whatever the action costs.
 
@@ -276,7 +284,7 @@ Now the other side of the same coin. The nonce space is large only if the nonce 
 The lesson is not "nonces are safe"; it is "random nonces of sufficient length are safe," and the length is doing the work.
 
 ![A huge jar labeled 2^128 with one amber grain, and a tiny thimble labeled 2^32](../../docs/diagrams/textbook/29-jar-scale.svg)
-**Figure 29.3.** One amber grain in a jar of $2^{128}$ takes about $1.1 \times 10^{22}$ years — ten billion trillion years — to find blindfolded at a billion guesses a second; the same grain in a $2^{32}$ thimble takes about four seconds. Randomness and length do the work.
+**Figure 29.4.** One amber grain in a jar of $2^{128}$ takes about $1.1 \times 10^{22}$ years — ten billion trillion years — to find blindfolded at a billion guesses a second; the same grain in a $2^{32}$ thimble takes about four seconds. Randomness and length do the work.
 
 Next, the lifetime of an approval. Let $W$ be the validity window, $W = expires - issued$, where $issued$ is the time the approval was created and $expires$ is its expiry. Here $W$ is the window length in seconds. An approval with $issued = 0$ and $expires = 10$ has $W = 10 - 0 = 10$ seconds of life.
 

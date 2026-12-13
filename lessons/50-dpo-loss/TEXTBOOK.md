@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 49, especially the clipped objective (Lesson 49)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed the DPO loss by hand and in code, and you will know exactly why the reference policy is in the formula. Second pass: Sections 5–9, then run the comparison in the extension design in Section 12 and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 takes four log-probabilities and one $\beta$. Read them in that order and the margin will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a preference
+
+The reference already favors the chosen answer by a log-probability gap of 2. The trained model shows the same gap. Is the relative preference stronger?
+
+![Three-panel example: Reference model — Chosen − rejected = 2 — It already favors the chosen answer / Current model — Chosen − rejected = 2 — Its log-probability gap is unchanged / Relative margin — 2 − 2 = 0 — Loss is ln 2, not zero](../../docs/diagrams/textbook/50-mobile-example.svg)
+**Figure 50.1.** Loss is ln 2, not zero.
 
 Imagine you run a chatbot, and a user asks it a question. The chatbot gives two different answers — one helpful and concise, one rambling and slightly wrong. A human reader looks at both and says: "this one, not that one." That judgement is a preference, and it is the cheapest, most abundant signal in alignment work. People are far better at comparing two answers than at assigning an absolute score to one.
 
@@ -54,7 +62,7 @@ The mechanism that computes the loss is one short function, and it fits in six l
 
 ![Two answer cards, chosen short and tidy with a check and rejected long and rambling with a cross, over a tipped scale held by a reference anchor](../../docs/diagrams/textbook/50-dpo-preference.svg)
 
-**Figure 50.1.** Two answers to the same question: the chosen one is short and tidy, the rejected one long and rambling; the scale tips toward the chosen card while the reference anchor holds it down.
+**Figure 50.2.** Two answers to the same question: the chosen one is short and tidy, the rejected one long and rambling; the scale tips toward the chosen card while the reference anchor holds it down.
 
 <a name="chapter-section-2"></a>
 
@@ -303,7 +311,7 @@ The two columns agree to six decimal places at every probe, because the finite d
 
 ![Three dominoes: a pair of answers, a crossed-out Z, and a downhill loss slope](../../docs/diagrams/textbook/50-dpo-dominoes.svg)
 
-**Figure 50.2.** A pair of answers, a Z that cancels, and a downhill loss: steep where the margin is negative, flat where it is positive.
+**Figure 50.3.** A pair of answers, a Z that cancels, and a downhill loss: steep where the margin is negative, flat where it is positive.
 
 <a name="chapter-section-7"></a>
 
@@ -377,7 +385,7 @@ Section 5 already said a loss near zero does not mean the model is aligned. The 
 
 ![A thermometer labelled beta with arrows to an anchored policy balloon and to a steep loss slide](../../docs/diagrams/textbook/50-dpo-beta.svg)
 
-**Figure 50.3.** Beta is one knob with two jobs: it tightens the anchor chain holding the policy to the reference post, and it steepens the loss slope.
+**Figure 50.4.** Beta is one knob with two jobs: it tightens the anchor chain holding the policy to the reference post, and it steepens the loss slope.
 
 <a name="chapter-section-9"></a>
 

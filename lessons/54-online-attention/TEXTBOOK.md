@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–05, 18 (sampling), and basic linear algebra — vectors, dot products, and what a weighted average is
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a streaming attention routine that cannot overflow, and a worked example you computed by hand. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time.
 
 The block merge in Section 5 is the idea that real GPU attention kernels are built on, so read it after the single-stream recurrence feels obvious. The mathematics in Sections 4 and 5 is the reason the code looks the way it does. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [10. Worked exercises with full solutions](#chapter-section-10)
 - [11. Summary and next step](#chapter-section-11)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A weighted average that explodes
+
+If two attention blocks each return an average, can you average those two values for the global output?
+
+![Three-panel example: Short block — One value: 0 — Equal scores give this block weight 1 / Long block — Three values: 4 each — Equal scores give this block weight 3 / Merge sums before dividing — Output: 12 / 4 = 3 — Averaging block outputs would give 2](../../docs/diagrams/textbook/54-mobile-example.svg)
+**Figure 54.1.** Averaging block outputs would give 2.
 
 Imagine you are grading essays. Three readers score the same essay, and you trust them differently, so you take a weighted average of their scores. The weights must add up to one, and a reader you trust twice as much should count twice as much. That is all attention is, at its core: a weighted average where the weights come from scores.
 
@@ -98,7 +106,7 @@ Waiting for all of them means storing all of them, which is exactly the memory c
 
 ![Three steps: find block maximum, rescale sums, merge and divide](../../docs/diagrams/textbook/54-concept.svg)
 
-**Figure 54.1.** Find the block maximum, rescale the old sums onto the new scale, then merge and divide. Each step keeps every exponential argument at most zero.
+**Figure 54.2.** Find the block maximum, rescale the old sums onto the new scale, then merge and divide. Each step keeps every exponential argument at most zero.
 
 <a name="chapter-section-3"></a>
 
@@ -128,13 +136,13 @@ Here $o$ is the output (the attention result), $w_1$ and $w_2$ are the weights f
 
 ![Three steps: scores 1000 and 999, shifted to 0 and -1, output about 2.538](../../docs/diagrams/textbook/54-worked.svg)
 
-**Figure 54.2.** Scores 1000 and 999, shifted to 0 and $-1$, with weights 1 and $\exp(-1)$, produce output $2.538$.
+**Figure 54.3.** Scores 1000 and 999, shifted to 0 and $-1$, with weights 1 and $\exp(-1)$, produce output $2.538$.
 
 Now the twist that motivates the rest of the chapter. Suppose a third score arrives, $s_3 = 1001$, with value $v_3 = 3$. The maximum changes from 1000 to 1001. Every shifted exponential computed so far is now on the wrong scale: they were shifted by 1000, but the correct shift is 1001. Do you throw them away and start over? No. You rescale them, and rescaling is cheap. That is Section 4.
 
 ![Score bars with a new tallest bar 1001 striding in, a big arrow squashing the old bars, and a fresh block dropping on top](../../docs/diagrams/textbook/54-new-max.svg)
 
-**Figure 54.3.** A new tallest score, 1001, arrives: the old sums are rescaled down instead of recomputed, and a fresh block drops on top.
+**Figure 54.4.** A new tallest score, 1001, arrives: the old sums are rescaled down instead of recomputed, and a fresh block drops on top.
 
 <a name="chapter-section-4"></a>
 
@@ -271,7 +279,7 @@ Floating point is the caveat. In exact arithmetic the order is irrelevant; in 64
 
 ![Two roads into one pot labelled (m, z, u): A to B to C in a line, and A and B joined first then merged with C](../../docs/diagrams/textbook/54-any-order.svg)
 
-**Figure 54.4.** Two merge orders, one pot (m, z, u): A → B → C in a line, or A and B joined first and then merged with C.
+**Figure 54.5.** Two merge orders, one pot (m, z, u): A → B → C in a line, or A and B joined first and then merged with C.
 
 <a name="chapter-section-6"></a>
 
@@ -302,7 +310,7 @@ The largest error anywhere is $1.11 \times 10^{-16}$, which is one unit in the l
 
 ![Normalized softmax weights for the two-token example: 0.731 and 0.269](../../docs/diagrams/textbook/54-quantitative.svg)
 
-**Figure 54.5.** Normalized weights for the worked example: $0.731$ and $0.269$. Analytic two-token weights, not GPU speed or memory measurements.
+**Figure 54.6.** Normalized weights for the worked example: $0.731$ and $0.269$. Analytic two-token weights, not GPU speed or memory measurements.
 
 Read the figure carefully: it shows the *weights*, not a speedup. The two bars are $w_1 \approx 0.731$ and $w_2 \approx 0.269$, the normalized weights from Section 3. The experiment's claim is about correctness — tiled attention equals dense attention — and nothing in this chapter measures GPU speed. A bar chart of weights is not a benchmark, and the caption says so explicitly.
 

@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 03 and 06, especially async resilience and the agent loop
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a retry delay by hand and in code, and you will know exactly when the answer is "do not wait at all". Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the cap will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The service that fails on Tuesdays
+
+A 503 produces a 0.5 s retry delay, and only 0.5 s remains before the deadline. Should the retry be scheduled?
+
+![Three-panel example: Calculate the backoff cap — Attempt 1: cap is 1 s — Zero-based attempt; the base is 0.5 s. / Draw a jittered delay — u = 0.5 → wait 0.5 s — Sample between zero and the cap. / Compare with time remaining — 0.5 s remains → no retry — No time is left after the sleep.](../../docs/diagrams/textbook/20-mobile-example.svg)
+**Figure 20.1.** No time is left after the sleep.
 
 Imagine you run a small online shop. A customer places an order, and your program calls the payment service. The call fails. The network dropped, or the service was restarting, or a load balancer sent the request to a machine that was halfway through a deploy. Nothing about the order is wrong. The failure is transient: it will probably succeed if you try again in a moment.
 
@@ -80,7 +88,7 @@ Jitter is randomization of the wait. Full jitter draws the actual wait uniformly
 
 ![A crowd of clients retrying at once crashes into one small server, while the same clients with dice-drawn waits spread out over time](../../docs/diagrams/textbook/20-stampede-jitter.svg)
 
-**Figure 20.1.** A crowd of clients retrying at once crashes into one small server, while the same clients with dice-drawn waits spread out over time.
+**Figure 20.2.** A crowd of clients retrying at once crashes into one small server, while the same clients with dice-drawn waits spread out over time.
 
 ### deadline
 
@@ -257,7 +265,7 @@ Read the invariant column as a list of promises. Each one is a property you can 
 
 ![Retry timeline ending in a DEADLINE hourglass, with a fourth attempt crossed out](../../docs/diagrams/textbook/20-deadline-timeline.svg)
 
-**Figure 20.2.** Three attempts fit before the DEADLINE hourglass, spaced further apart with different jitter draws (×0.3, ×0.8); the fourth attempt falls past the hourglass and is crossed out.
+**Figure 20.3.** Three attempts fit before the DEADLINE hourglass, spaced further apart with different jitter draws (×0.3, ×0.8); the fourth attempt falls past the hourglass and is crossed out.
 
 Now the arithmetic of the timeline, because it is the second piece in the chapter and it is what the deadline must survive. Under full jitter, the wait before attempt $i$ is uniform on the interval from $0$ to $d_i$. Its expected value is $d_i / 2$, and its variance is $d_i^2 / 12$.
 
@@ -333,7 +341,7 @@ Four retry policies sit on the same spectrum, and choosing between them is easie
 
 ![Four retry policies on one timeline ending at a shared DEADLINE hourglass: no retry, fixed delay, exponential backoff, full jitter](../../docs/diagrams/textbook/20-four-policies.svg)
 
-**Figure 20.3.** Four retry policies on one timeline: no retry stops after one dot, fixed delay spaces evenly, exponential backoff widens the gaps, and full jitter widens them with dice-drawn draws; all four end at the shared DEADLINE hourglass.
+**Figure 20.4.** Four retry policies on one timeline: no retry stops after one dot, fixed delay spaces evenly, exponential backoff widens the gaps, and full jitter widens them with dice-drawn draws; all four end at the shared DEADLINE hourglass.
 
 These four compose in practice: classify first, then choose a policy for the transient cases. The rule for choosing is simple, and it is worth memorizing:
 

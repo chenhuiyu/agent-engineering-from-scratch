@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–02, especially Python data structures; Lesson 07 (workflows and planning) helps but is not required
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a finish time by hand and in code, and you will know exactly which line of the code detects a cycle. Second pass: Sections 5–9, then change one variable at a time — a duration, a dependency, the number of workers — and watch the finish time move or stay put.
 
 The mathematics in Section 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the recurrence will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The renovation that could not be hurried
+
+Two parallel pipelines take 9 and 6 seconds. Will speeding up the shorter one deliver the report sooner?
+
+![Three-panel example: Two parallel chains — A: 4 + 5 s; B: 6 s — The report waits for both chains. / Speed up the shorter chain — B falls to 3 s — A still holds the finish time at 9 s. / Speed up the longer chain — A falls to 7 s — The finish time drops to 7 s.](../../docs/diagrams/textbook/79-mobile-example.svg)
+**Figure 79.1.** The finish time drops to 7 s.
 
 Imagine you are renovating a kitchen. There are four jobs: demolish the old cabinets, which takes 2 days; order the new cabinets, which takes 4 days; install the plumbing, which takes 3 days; and fit the new cabinets, which takes 3 days. The fitting cannot start until both the demolition and the ordering are done. The total work is $2 + 4 + 3 + 3 = 12$ days. How long does the renovation take?
 
@@ -83,7 +91,7 @@ Notice what is missing from these definitions. There is no mention of workers, c
 One more distinction, because it prevents a common confusion later: the earliest finish is about **time**, not about **order**. A topological order says which tasks come before which; the earliest finish says when each task can complete. Two tasks can be unordered — neither depends on the other — and still have different earliest finishes, because their durations differ. Order is a constraint. Time is a computation.
 
 ![Dependency graph: c waits for a and b](../../docs/diagrams/textbook/79-dag-chain.svg)
-**Figure 79.1.** The lab project as a dependency graph: c waits for both a and b, and the purple chain order → fit is the critical path, finishing on day 7.
+**Figure 79.2.** The lab project as a dependency graph: c waits for both a and b, and the purple chain order → fit is the critical path, finishing on day 7.
 
 <a name="chapter-section-3"></a>
 
@@ -118,7 +126,7 @@ Second, **the makespan is 7, not 9**. The total work is 9, but two time units of
 Third, **the slack is visible in the table, even though the code does not compute it**. Task a finishes at 2 and is needed at 4: the gap of 2 is its slack. The code returns only earliest finishes, and slack is derived from them by hand in Section 8. That separation is deliberate: the code computes the bound, and the analysis derives the consequences. Do not confuse the two, or you will think the code knows more than it does.
 
 ![Timeline: slack and the critical path](../../docs/diagrams/textbook/79-timeline-slack.svg)
-**Figure 79.2.** The same project on a timeline: a finishes at day 2 with slack 2, while b then c form the critical path of length 7.
+**Figure 79.3.** The same project on a timeline: a finishes at day 2 with slack 2, while b then c form the critical path of length 7.
 
 <a name="chapter-section-4"></a>
 
@@ -206,7 +214,7 @@ With one worker, it finishes at 9. The makespan jumps from 7 to 9 the moment the
 > **Common mistake.** Quoting the makespan as the delivery date. The makespan assumes unlimited workers, exact durations, and no failures. A real delivery date needs a worker count, a buffer for uncertain durations, and a plan for what happens when a task fails. The bound is the starting point of that conversation, not the end of it.
 
 ![One worker: day 9, not day 7](../../docs/diagrams/textbook/79-one-worker.svg)
-**Figure 79.3.** Two workers finish on day 7; one worker finishes on day 9. The makespan of 7 assumes unlimited workers.
+**Figure 79.4.** Two workers finish on day 7; one worker finishes on day 9. The makespan of 7 assumes unlimited workers.
 
 <a name="chapter-section-6"></a>
 
@@ -340,7 +348,7 @@ These four compose. A planner can run critical-path analysis to find the bottlen
 The common failure is the reverse: quoting the critical-path makespan as a delivery date before checking the worker count, and then discovering on the day that the schedule needed two workers and only one showed up. A bound is not a promise. The schedule is the promise, and the schedule needs workers.
 
 ![Four scheduling methods](../../docs/diagrams/textbook/79-four-methods.svg)
-**Figure 79.4.** Four ways to schedule the same work: serial, critical path, list schedule, and PERT with uncertain durations.
+**Figure 79.5.** Four ways to schedule the same work: serial, critical path, list schedule, and PERT with uncertain durations.
 
 <a name="chapter-section-11"></a>
 

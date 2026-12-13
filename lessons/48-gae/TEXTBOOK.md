@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 47, especially discounted returns (Lesson 47)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed an advantage by hand and in code, and you will know exactly what $\lambda$ does to it. Second pass: Sections 5–9, then run the comparison in the extension design in Section 12 and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 scans backwards with a decaying weight. Read them in that order and the recursion will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a judge
+
+The terminal step gives reward 3 and current value 1, but the next array entry says value 10. What does the terminal flag do to GAE?
+
+![Three-panel example: Current and next values — Reward 3; V=1, V′=10 — This step ends the episode / Apply terminal mask — Future value is zeroed out — It also cuts off future advantages / Advantage at this step — A = 3 − 1 = 2 — The array entry 10 doesn't inflate it](../../docs/diagrams/textbook/48-mobile-example.svg)
+**Figure 48.1.** The array entry 10 doesn't inflate it.
 
 Imagine you coach a chess player. After every move, you want to tell them whether that move was good — not whether they eventually won the game, but whether *that move* helped. The final result is too coarse: a player can win despite a bad move, and lose despite a brilliant one. What you need is a judgement per move, made while the game is still going.
 
@@ -54,7 +62,7 @@ The mechanism that computes it is one short function, and it fits in eleven line
 
 ![Chess coach pointing at three moves, each with a surprise bubble, and a lambda slider](../../docs/diagrams/textbook/48-chess-coach.svg)
 
-**Figure 48.1.** The coach judges one surprise per move (+, −, +); the λ slider runs from a single surprise (λ = 0) to the whole row (λ = 1).
+**Figure 48.2.** The coach judges one surprise per move (+, −, +); the λ slider runs from a single surprise (λ = 0) to the whole row (λ = 1).
 
 <a name="chapter-section-2"></a>
 
@@ -264,7 +272,7 @@ Here the values are all zero, so each residual is just its reward, and the advan
 
 ![Balance scale weighing the value guess against the sampled reward road](../../docs/diagrams/textbook/48-bias-variance-scale.svg)
 
-**Figure 48.2.** λ is a dial between the value guess (tight cloud: biased, low variance) and the sampled rewards (spread cloud: unbiased, high variance); λ = 0 trusts the guess, λ = 1 trusts the data.
+**Figure 48.3.** λ is a dial between the value guess (tight cloud: biased, low variance) and the sampled rewards (spread cloud: unbiased, high variance); λ = 0 trusts the guess, λ = 1 trusts the data.
 
 <a name="chapter-section-7"></a>
 
@@ -328,7 +336,7 @@ On the worked example: Lesson 47's function gives $G = [2.8, 2]$ for rewards $[1
 
 ![Value signposts V0 to V3 with cancelling arrow pairs, leaving V0 and the rewards](../../docs/diagrams/textbook/48-telescoping.svg)
 
-**Figure 48.3.** Every intermediate value appears once positive and once negative and cancels, leaving only V0 and the rewards: at λ = 1, advantage = return − value (A = G − V).
+**Figure 48.4.** Every intermediate value appears once positive and once negative and cancels, leaving only V0 and the rewards: at λ = 1, advantage = return − value (A = G − V).
 
 <a name="chapter-section-9"></a>
 

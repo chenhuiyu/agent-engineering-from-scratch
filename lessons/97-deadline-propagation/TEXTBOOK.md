@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 20, especially the agent loop (Lesson 06) and retries (Lesson 20)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working deadline calculation and a concrete sense of what "remaining" means. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 takes a minimum. Read them in that order and the minimum will feel earned rather than arbitrary.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working deadline calculation and a concrete sense of what "remaining" means. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 takes a minimum. Read them in that order and the minimum will feel earned rather than arbitrary.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a deadline
+
+A task has 100 ms end to end and the caller used 80. Can the next service still use its own 50 ms timeout?
+
+![Three-panel example: Keep the original deadline — 100 ms global budget — Don't restart the clock at each hop. / Compute the next cap — min(50, 100−80) = 20 ms — The local limit can only tighten it. / The deadline has passed — 0 ms remaining — Do not start the next call.](../../docs/diagrams/textbook/97-mobile-example.svg)
+**Figure 97.1.** Do not start the next call.
 
 Imagine you run a travel assistant, and a user asks it to plan a trip. The assistant calls a flight service, then a hotel service, then a car service, one after another. Each service is given a timeout of five seconds: if it does not answer in five seconds, the call fails and the assistant moves on. That sounds careful. Each call is bounded, so the whole task must be bounded too.
 
@@ -90,7 +98,7 @@ Let us watch a single task go through the deadline calculation. The deadline is 
 
 ![Race against the deadline](../../docs/diagrams/textbook/97-timeline-flag.svg)
 
-**Figure 97.1.** One deadline, six calls. Each call gets the smaller of its local limit and the time left.
+**Figure 97.2.** One deadline, six calls. Each call gets the smaller of its local limit and the time left.
 
 Walk through the table slowly, because every later section refers back to these rows. Every number below is the actual output of [solution.py](solution.py), not a prediction.
 
@@ -228,7 +236,7 @@ Here $W_{\text{shared}}$ is the worst total wait with a shared deadline and $D$ 
 
 ![Two budgets](../../docs/diagrams/textbook/97-two-budgets.svg)
 
-**Figure 97.2.** Five fresh timeouts stack past the user's patience. One shared deadline fits under it.
+**Figure 97.3.** Five fresh timeouts stack past the user's patience. One shared deadline fits under it.
 
 There is a second argument, and it is about retries. Under per-call timeouts, a retry is a new budget: a call that times out at $5$ seconds and is retried with a fresh $5$ seconds has spent $10$ seconds on one logical operation, and a second retry makes it $15$.
 
@@ -301,7 +309,7 @@ Here $R$ is the child's timeout in seconds, $1$ is the local cap, $2$ is the dea
 The numbers are decimal arithmetic; the floating-point computation returns $0.5000000000000001$, and Section 5 already said the dust does not matter for a timeout. What matters is the structure: the minimum caps the call, and the reserve is subtracted after it.
 
 ![Number line staircase](../../docs/diagrams/textbook/97-number-line.svg)
-**Figure 97.3.** Five steps climb the number line from 0 to 10 and stop exactly at the flag: each step is only as tall as the time its call has left.
+**Figure 97.4.** Five steps climb the number line from 0 to 10 and stop exactly at the flag: each step is only as tall as the time its call has left.
 
 <a name="chapter-section-9"></a>
 

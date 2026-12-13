@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 2–4 hours with the exercises · **Prerequisites:** Lessons 37 and 98, especially grounding (Lesson 37) and stream latency (Lesson 98)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have aligned evidence to a time window by hand and in code, and you will know exactly why a touching boundary does not count. Second pass: Sections 5–9, then rerun the lab with your own windows and watch which evidence appears and disappears when you widen the window by one second.
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. Three clocks, one meeting
+
+A video window spans 10 to 14 s. An event ends exactly at 10 s. Does it overlap enough to be included?
+
+![Three-panel example: Window and clip A — Window (10,14); A (8,12) — A overlaps the window by two seconds. / Clip B just touches — B (7,10) meets the boundary — Zero overlap: leave it out. / Check the premise — Put both on the same clock — High precision doesn't align clocks.](../../docs/diagrams/textbook/99-mobile-example.svg)
+**Figure 99.1.** High precision doesn't align clocks.
 
 Imagine you are building an agent that answers questions about a recorded meeting. A user asks: "What did we decide about the launch date?" Your agent has three sources. The audio transcript says the launch was discussed at 12:03. A video frame shows a slide titled "Launch: March" stamped 12:04. The event log records a poll closing at 12:03. Three sources, three timestamps, one question — and the timestamps do not agree with each other.
 
@@ -92,7 +100,7 @@ Let us align evidence to a window by hand. The window is $[2, 5)$ — from secon
 
 ![Window 2 to 5 with three candidate bars](../../docs/diagrams/textbook/99-window-edges.svg)
 
-**Figure 99.1.** The window is 2 to 5. A bar from 1 to 3 overlaps its left edge, a bar from 5 to 7 only touches its right edge, and only the bar from 2 to 5 matches exactly.
+**Figure 99.2.** The window is 2 to 5. A bar from 1 to 3 overlaps its left edge, a bar from 5 to 7 only touches its right edge, and only the bar from 2 to 5 matches exactly.
 
 Event `c` spans $[2, 5)$, exactly the window. Its overlap is $\min(5, 5) - \max(2, 2) = 5 - 2 = 3$ seconds. It covers the whole window. Event `a` spans $[1, 3)$. Its overlap is $\min(5, 3) - \max(2, 1) = 3 - 2 = 1$ second. It covers only the first second of the window.
 
@@ -217,7 +225,7 @@ Here the recording is shifted one second earlier, because a clock that runs behi
 
 ![The same event on an audio clock and a video clock, one second apart](../../docs/diagrams/textbook/99-two-clocks.svg)
 
-**Figure 99.2.** The same event sits at different positions on the audio clock and the video clock, one second apart. Align the clocks before aligning the events.
+**Figure 99.3.** The same event sits at different positions on the audio clock and the video clock, one second apart. Align the clocks before aligning the events.
 
 That is the central failure of this chapter, and it is worth stating plainly: **no overlap formula can detect a clock offset**. The formula measures shared time under the assumption that the times are comparable. When they are not, the output is wrong in a way that looks exactly like a right answer. The only defense is outside the function: calibrate the clocks, record the calibration, and carry the uncertainty into the result.
 
@@ -253,7 +261,7 @@ Sum of overlaps, union coverage, and IoU are three different numbers, and they a
 
 ![Window 1 to 3 and event 2 to 5: overlap 1, union 4, IoU 1/4](../../docs/diagrams/textbook/99-iou.svg)
 
-**Figure 99.3.** The window is 1 to 3 and the event is 2 to 5: they overlap by 1 and together span 4, so IoU is 1/4.
+**Figure 99.4.** The window is 1 to 3 and the event is 2 to 5: they overlap by 1 and together span 4, so IoU is 1/4.
 
 <a name="chapter-section-8"></a>
 
@@ -305,7 +313,7 @@ For $L = 3$ and $\delta = 1$, that is $2 / 5 = 0.4$: forty percent of the widene
 
 ![An event touches the window edge but lands inside the tolerance band](../../docs/diagrams/textbook/99-tolerance.svg)
 
-**Figure 99.4.** The event touches the window’s edge but lands inside the tolerance band, so it still counts as aligned.
+**Figure 99.5.** The event touches the window’s edge but lands inside the tolerance band, so it still counts as aligned.
 
 The honest way to use tolerance is to report it. State the original window, the tolerance, and the widened window, and mark which results came from the widened part. An answer that says "event `b` overlaps the widened window by 1 second" is honest. An answer that says "event `b` overlaps the window" without mentioning the widening is not.
 

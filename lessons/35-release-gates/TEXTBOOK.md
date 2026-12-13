@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 13–14 and 17, especially harness engineering, evaluation, and production reliability
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working release gate and a concrete sense of which decisions it makes. Second pass: Sections 5–9, then change one threshold at a time and watch which decisions flip.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 checks violations before quality, and sample size before either. Read them in that order and the ordering will feel earned rather than bureaucratic.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The release that looked good
+
+Two canaries have only 40 requests each. One has no violations; the other has one. Should both wait for more evidence before acting?
+
+![Three-panel example: Shared setup — 40 requests; minimum 100 — Quality and latency are acceptable / No violations — Hold — Not enough evidence to promote / One violation — Roll back — A safety violation overrides sample size](../../docs/diagrams/textbook/35-mobile-example.svg)
+**Figure 35.1.** A safety violation overrides sample size.
 
 Imagine your team built a new model. On the evaluation set, its mean score is two points higher than the old model. Two points, on a task your users care about, after weeks of work. The team is excited. The dashboard is green. Someone says the words every release manager dreads hearing: "Let's just ship it."
 
@@ -119,7 +127,7 @@ Third, **the boundaries are exact, and exactness is the point**. Quality $0.88$ 
 Across all seventeen measured cases, the gate promotes $9$, holds $3$, and rolls back $5$. The full grid is in Section 4, and Section 8 explains why the hold cases are not indecision but the gate doing its job.
 
 ![Traffic light with PROMOTE, HOLD and ROLLBACK lamps; engineer with 0.95 and 1 violation at a fork](../../docs/diagrams/textbook/35-traffic-light.svg)
-**Figure 35.1.** Quality 0.95 with 1 violation: the gate lights ROLLBACK, not PROMOTE — the violation check comes first and is absolute.
+**Figure 35.2.** Quality 0.95 with 1 violation: the gate lights ROLLBACK, not PROMOTE — the violation check comes first and is absolute.
 
 <a name="chapter-section-4"></a>
 
@@ -220,7 +228,7 @@ Run the numbers. With $n = 100$ observations and zero failures, the rule of thre
 With $n = 1000$, the bound tightens to $0.003$, exact $0.00299$. With $n = 10000$, it is $0.0003$. The bound shrinks in proportion to the sample, which is why the gate's minimum sample matters: **a small sample does not prove safety; it proves that you have not looked hard enough to see the danger**.
 
 ![Three sample jars labelled n = 100, 1000, 10000, each showing zero red marbles, with a magnifier over each revealing the hidden true failure rate 0.03, 0.003, 0.0003](../../docs/diagrams/textbook/35-three-jars.svg)
-**Figure 35.2.** Three sample jars, n = 100, 1000, 10000, each with zero red marbles; the magnifier over each reveals the hidden true failure-rate bound: 0.03, 0.003, 0.0003.
+**Figure 35.3.** Three sample jars, n = 100, 1000, 10000, each with zero red marbles; the magnifier over each reveals the hidden true failure-rate bound: 0.03, 0.003, 0.0003.
 
 The detection arithmetic makes the same point from the other side. Suppose the true failure rate is $0.001$ — one in a thousand requests. How many observations do you need for a 95% chance of seeing at least one failure? The measured answer is $2995$. With only $1000$ observations, the chance of seeing zero failures is about $0.368$ — more than one time in three, the canary misses it entirely.
 
@@ -282,7 +290,7 @@ This is why repeated peeking inflates false alarms, and why the fix is not to ch
 What both designs share is the principle from Section 1: **the decision procedure is fixed before the data arrives**. A gate that is checked whenever someone feels nervous is a gate whose false-alarm rate is whatever the team's anxiety produced that week.
 
 ![A row of doors labelled 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them and a shared budget jar draining under each door](../../docs/diagrams/textbook/35-peeking-doors.svg)
-**Figure 35.3.** A row of doors: 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them; the shared budget jar under each door drains a little more; the opposite arrow shows detection demanding a bigger sample for rarer failures.
+**Figure 35.4.** A row of doors: 1 look, 5 looks, 20 looks, with false-alarm chances 0.05, 0.226, 0.642 above them; the shared budget jar under each door drains a little more; the opposite arrow shows detection demanding a bigger sample for rarer failures.
 
 Now the detection side. Section 6 showed that zero failures in $n$ observations bounds the true rate at about $3/n$. The same arithmetic answers the planning question: how large must $n$ be to see a failure of a given rate? For a true rate of $0.001$, the measured sample for a 95% chance of at least one event is $2995$.
 

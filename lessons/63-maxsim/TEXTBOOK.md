@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 90–180 minutes with the exercises · **Prerequisites:** Lesson 09, especially retrieval
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a MaxSim score by hand and in code, and you will know exactly where the maximum and the sum each do their work. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the two operations will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs two clues
+
+A query asks about battery and water resistance. What happens when MaxSim scores each clue against its best document token?
+
+![Three-panel example: Query token 1 — Battery: best match 0.9 — Take the max over document tokens / Query token 2 — Water resistance: best 0.2 — This clue finds its own best evidence / Sum the scores — 0.9 + 0.2 = 1.1 — Two matches of 0.7 each score 1.4](../../docs/diagrams/textbook/63-mobile-example.svg)
+**Figure 63.1.** Two matches of 0.7 each score 1.4.
 
 Imagine you build a help chatbot for a small company. A customer asks: "How do I reset the office router, and what is the default password after the reset?" That question contains two clues. One lives in a paragraph about the reset button. The other lives in a paragraph about default passwords, three pages later in the same manual. A good retriever must find a document that contains both clues, in different places.
 
@@ -83,7 +91,7 @@ MaxSim is the score obtained by taking, for each query token, the largest dot pr
 Late interaction is the design that keeps token vectors separate until scoring time, and only then lets query tokens and document tokens interact. Here "late" means the interaction happens at scoring time, not at encoding time. The opposite design is pooling, which compresses each side into one vector before any comparison happens. MaxSim is one scoring rule for late interaction; pooling uses a single dot product instead.
 
 ![Two towers of token vectors kept apart, arrows crossing only at scoring time, next to a pooling funnel crushing each side into one vector first](../../docs/diagrams/textbook/63-two-towers.svg)
-**Figure 63.1.** Two towers of token vectors kept apart, arrows crossing only at scoring time, next to a pooling funnel crushing each side into one vector first.
+**Figure 63.2.** Two towers of token vectors kept apart, arrows crossing only at scoring time, next to a pooling funnel crushing each side into one vector first.
 
 Notice what is missing from these definitions. There is no mention of how the token vectors are produced — no encoder, no training, no particular model. That is deliberate. MaxSim is a scoring kernel: it takes vectors as given and returns a number. Where the vectors come from is a separate chapter, and the kernel's properties do not depend on the answer.
 
@@ -240,7 +248,7 @@ The pattern across the four is one sentence: the maximum asks "is there a good m
 > **Key idea.** The maximum is existential: it asks whether a match exists. The sum is additive: it counts how many clues found one. Together they score a checklist, not a direction. If you remember one paragraph from this chapter, remember that one.
 
 ![Two query tokens as magnifying glasses pointing to their best-matching document tokens, with a third token crossed out](../../docs/diagrams/textbook/63-maxsim-hunt.svg)
-**Figure 63.2.** Each query token finds its own best-matching document token; the third document token is ignored by both. The maximum asks whether a match exists; the sum counts how many clues found one.
+**Figure 63.3.** Each query token finds its own best-matching document token; the third document token is ignored by both. The maximum asks whether a match exists; the sum counts how many clues found one.
 
 <a name="chapter-section-7"></a>
 
@@ -299,7 +307,7 @@ The two versions rank documents identically within one query, because dividing b
 Even if the extra tokens are random, the maximum over more candidates is larger on average. This is the document-length bias: MaxSim favors long documents, all else equal. The bias is not a bug in the implementation — it is a property of the maximum — and the defenses are to cap the document length, to penalize length explicitly, or to compare documents of similar length. State which defense you use, because the raw score will not tell you it was needed.
 
 ![A short document with 10 tokens and a long one with 1000 tokens; each query token's arrow picks its best match, and the long document's best-match bar is taller](../../docs/diagrams/textbook/63-doc-length.svg)
-**Figure 63.3.** A short document with 10 tokens and a long one with 1000: each query token's arrow picks its best match, and the long document's best-match bar is taller — more chances, higher maximum.
+**Figure 63.4.** A short document with 10 tokens and a long one with 1000: each query token's arrow picks its best match, and the long document's best-match bar is taller — more chances, higher maximum.
 
 **Scale.** Without normalization, the dot product $\mathbf{q}_i \cdot \mathbf{d}_j$ grows with the lengths of both vectors. Take the unnormalized query tokens $[2, 0]$ and $[0, 3]$ against the identical document tokens: the dot products are $2 \times 2 + 0 \times 0 = 4$ and $0 \times 0 + 3 \times 3 = 9$, and the score is $4 + 9 = 13$.
 

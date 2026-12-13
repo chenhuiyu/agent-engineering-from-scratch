@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 42, especially the agent loop (Lesson 06) and authority boundaries (Lesson 42)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working URL gate and a concrete sense of which look-alike URLs it must reject. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the exact-match rule will feel earned rather than arbitrary.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working URL gate and a concrete sense of which look-alike URLs it must reject. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the exact-match rule will feel earned rather than arbitrary.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a gate
+
+A tool may contact only an approved service. Is an approved hostname enough if the scheme or port changes?
+
+![Three-panel example: Parse the destination — Inspect scheme, host and port — The same host may serve other endpoints. / Matches policy — HTTPS, approved host, port 443 — Pass the outbound check. / Fails policy — Same host, unapproved port — Reject before sending traffic.](../../docs/diagrams/textbook/95-mobile-example.svg)
+**Figure 95.1.** Reject before sending traffic.
 
 Imagine you run a travel assistant. A user asks it to check a flight price, and the assistant calls a tool that fetches a web page. The tool takes a URL, and the URL comes from the model. Most of the time the model proposes the right address: the airline's own price page. The tool fetches it, the assistant reads the price, and everyone is happy.
 
@@ -92,7 +100,7 @@ Let us watch a single tool proposal go through the gate. The approved list has o
 
 ![The gate as a nightclub door](../../docs/diagrams/textbook/95-bouncer-door.svg)
 
-**Figure 95.1.** One approved host, eight proposals, one admission. Each rejection has its own reason, and the gate must get all seven right.
+**Figure 95.2.** One approved host, eight proposals, one admission. Each rejection has its own reason, and the gate must get all seven right.
 
 Walk through the table slowly, because every later section refers back to these rows.
 
@@ -234,7 +242,7 @@ The substring rule is worse in the same way and in one more way: it admits the p
 
 ![The fence: exact vs prefix](../../docs/diagrams/textbook/95-fence-line.svg)
 
-**Figure 95.2.** The exact rule fences one host. The prefix rule fences an endless street of look-alikes, because every suffix is admitted for free.
+**Figure 95.3.** The exact rule fences one host. The prefix rule fences an endless street of look-alikes, because every suffix is admitted for free.
 
 There is a second argument, and it is about who gets to decide. With the exact rule, the operator decides the admitted set by writing the allowlist. With a prefix rule, the operator decides the first few characters and the attacker decides the rest. The decision about which hosts are safe has been split between the operator and the attacker, and the attacker holds the larger share. A security rule that lets the attacker finish writing the policy is not a policy.
 
@@ -297,7 +305,7 @@ The allowed ones were the plain URL, the explicit port 443, the explicit port 44
 The denied ones were the wrong scheme, the longer host, the credentials, the wrong port, the unparsable port, the trailing dot, the backslash, the non-ASCII letter, the control characters, and the percent-encoded delimiters. Read the two lists and notice the pattern: **the gate admits spellings of the approved origin and denies everything that changes the origin or hides it**. That is the whole mechanism, stated as a count.
 
 ![Counting exercise: 1 or 0](../../docs/diagrams/textbook/95-counting-hosts.svg)
-**Figure 95.3.** One approved origin, however it is spelled, counts as 1; anything that changes the origin counts as 0.
+**Figure 95.4.** One approved origin, however it is spelled, counts as 1; anything that changes the origin counts as 0.
 
 <a name="chapter-section-9"></a>
 

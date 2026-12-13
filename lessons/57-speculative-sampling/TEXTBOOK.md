@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–05, 18 (sampling), and basic probability — what a distribution is, what it means to sample from one, and what conditional probability means
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-9)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed the correction by hand and verified it with code. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time.
 
 The proof in Section 4 is the reason the engineering in Sections 7 and 8 exists. Read it before the cost model, or the cost model will look like a speedup claim instead of what it is: a hypothesis with assumptions attached.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -33,11 +35,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [9. Worked exercises with full solutions](#chapter-section-9)
 - [10. Summary and next step](#chapter-section-10)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A draft that is too eager
+
+What happens at the two extremes: the draft exactly matches the target, or proposes only tokens the target never emits?
+
+![Three-panel example: Exact match — p = q — Every draft proposal is accepted / Partial overlap — p = (½,½), q = (1,0) — Accept half; on rejection emit token 2 / Disjoint supports — p = (0,1), q = (1,0) — Reject every draft, emit the target token](../../docs/diagrams/textbook/57-mobile-example.svg)
+**Figure 57.1.** Reject every draft, emit the target token.
 
 Imagine you run a translation agency. A junior translator drafts translations quickly and cheaply. A senior translator is accurate but slow and expensive. You would like the junior's speed with the senior's quality, so you try an obvious scheme: let the junior draft, let the senior check, and keep whatever the senior approves.
 
@@ -98,7 +106,7 @@ Here $\alpha$ is the total acceptance probability defined above, and $\mathrm{TV
 
 ![Three steps: draw from q, accept with min(1, p/q), sample the residual](../../docs/diagrams/textbook/57-concept.svg)
 
-**Figure 57.1.** Draw from the draft $q$, accept with probability $\min(1, p/q)$, and on rejection sample from the residual. The correction preserves the target despite the draft's mismatch.
+**Figure 57.2.** Draw from the draft $q$, accept with probability $\min(1, p/q)$, and on rejection sample from the residual. The correction preserves the target despite the draft's mismatch.
 
 <a name="chapter-section-3"></a>
 
@@ -122,13 +130,13 @@ Compute it: $p - q = [0.8 - 0.5, 0.2 - 0.5] = [0.3, -0.3]$. The positive part is
 
 ![Three steps: accepted mass .5 and .2, rejected mass .3, final mass .8 and .2](../../docs/diagrams/textbook/57-worked.svg)
 
-**Figure 57.2.** With $p = [0.8, 0.2]$ and $q = [0.5, 0.5]$: accepted mass $0.5$ and $0.2$, rejected mass $0.3$, final mass $0.8$ and $0.2$.
+**Figure 57.3.** With $p = [0.8, 0.2]$ and $q = [0.5, 0.5]$: accepted mass $0.5$ and $0.2$, rejected mass $0.3$, final mass $0.8$ and $0.2$.
 
 Now the comparison that makes the correction's value concrete. Without the correction — sampling from the draft and accepting everything — token 0 would appear with probability 0.5 instead of 0.8, an absolute error of 0.3. With the correction, the error is exactly zero. The correction does not reduce the draft's bias. It eliminates it.
 
 ![Two cups: accepted mass plus repair reaching the target line](../../docs/diagrams/textbook/57-cups.svg)
 
-**Figure 57.3.** Accepted mass pours in first, then the residual repair on top, until each cup reaches its dashed target line p(x): 0.5 + 0.3 = 0.8 for token 0, 0.2 + 0 = 0.2 for token 1.
+**Figure 57.4.** Accepted mass pours in first, then the residual repair on top, until each cup reaches its dashed target line p(x): 0.5 + 0.3 = 0.8 for token 0, 0.2 + 0 = 0.2 for token 1.
 
 <a name="chapter-section-4"></a>
 
@@ -203,7 +211,7 @@ Final: token 0 arises only through rejection, with probability $R \times r(0) = 
 
 ![Theoretical acceptance for the four drafts: 1, 0.7, 0.4, 0.2](../../docs/diagrams/textbook/57-quantitative.svg)
 
-**Figure 57.4.** Expected acceptance $\sum_x \min(p(x), q(x)) = 1 - \mathrm{TV}(p, q)$ for the four drafts. This is acceptance, not hardware speedup.
+**Figure 57.5.** Expected acceptance $\sum_x \min(p(x), q(x)) = 1 - \mathrm{TV}(p, q)$ for the four drafts. This is acceptance, not hardware speedup.
 
 Read the figure carefully: it shows the *expected acceptance* for the four drafts — $1$, $0.7$, $0.4$, $0.2$ — falling as the draft moves away from the target. It is a chart of $\alpha = 1 - \mathrm{TV}(p, q)$, not a benchmark. Nothing in this chapter measures wall-clock speedup, and the caption says so. Acceptance is a probability; speedup is a property of an engine, and Section 7 explains why the two are not the same number.
 
@@ -317,7 +325,7 @@ The $2.31$ above is arithmetic on a model, not a benchmark. A real speedup claim
 
 ![Three baskets collecting tokens as the draft gets longer](../../docs/diagrams/textbook/57-baskets.svg)
 
-**Figure 57.5.** As the draft gets longer (γ = 2 → 4 → 8), the α = 0.7 basket fills fast and then stops at E[T] ≈ 3.20, the α = 0.4 basket fills halfway (E[T] ≈ 1.67), and the α = 0.2 basket holds barely one token (E[T] ≈ 1.25).
+**Figure 57.6.** As the draft gets longer (γ = 2 → 4 → 8), the α = 0.7 basket fills fast and then stops at E[T] ≈ 3.20, the α = 0.4 basket fills halfway (E[T] ≈ 1.67), and the α = 0.2 basket holds barely one token (E[T] ≈ 1.25).
 
 <a name="chapter-section-8"></a>
 

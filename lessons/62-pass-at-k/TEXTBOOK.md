@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 45–46, especially grouped evaluation splits (Lesson 46)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed pass@k by hand and in code, and you will know why the naive formula gives the wrong answer. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the product formula will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs counting
+
+Exactly one of six candidates is correct. What are the odds of finding it in four draws without replacement?
+
+![Three-panel example: Take one — pass@1 = 1/6 — Each candidate is equally likely / Take four — pass@4 = 4/6 — The one correct item must be in the subset / Take all six — pass@6 = 1 — Guaranteed only if a correct item exists](../../docs/diagrams/textbook/62-mobile-example.svg)
+**Figure 62.1.** Guaranteed only if a correct item exists.
 
 Imagine you ask a model to write a function that sorts a list of dates. You do not ask once. You ask five times, with a little randomness each time, and you get five different programs. You run the tests. Two of the five pass. Three fail.
 
@@ -106,7 +114,7 @@ Now compute the same answer with the formula. The number of all-wrong pairs is $
 The product form gives the same answer a third way, and it is the form the code uses. The probability that the first draw is incorrect is $3/5$, because 3 of the 5 samples are wrong. After drawing one wrong sample, 2 wrong samples remain out of 4, so the probability that the second draw is also incorrect is $2/4$. Multiply: $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20} = 0.3$. So the probability of no correct sample is $0.3$, and $\text{pass@2} = 1 - 0.3 = 0.7$.
 
 ![Five slips A to E with A and B correct, and ten pairs of which seven hold a correct slip](../../docs/diagrams/textbook/62-counting-pairs.svg)
-**Figure 62.1.** A and B are correct, C, D, E are not. Of the ten pairs, seven hold at least one correct slip and three hold two crosses: pass@2 = 7/10 = 0.7.
+**Figure 62.2.** A and B are correct, C, D, E are not. Of the ten pairs, seven hold at least one correct slip and three hold two crosses: pass@2 = 7/10 = 0.7.
 
 Now vary $k$ and watch the estimate grow. Same pool, $n = 5$, $c = 2$:
 
@@ -248,7 +256,7 @@ Here $\binom{n-c}{k}$ counts the all-wrong $k$-subsets and $\binom{n}{k}$ counts
 For $n = 100$, $c = 30$, $k = 5$, the binomials are $12{,}103{,}014$ and $75{,}287{,}520$ — manageable, but for $n = 10{,}000$ they have dozens of digits, and the product form never needs them.
 
 ![Two hats: with replacement the same wrong slip is drawn and put back; without replacement slips stay out in a row](../../docs/diagrams/textbook/62-two-hats.svg)
-**Figure 62.2.** With replacement, the same wrong slip can be drawn again, so pass@2 is only 0.64; without replacement each slip stays out, and pass@2 is 0.7.
+**Figure 62.3.** With replacement, the same wrong slip can be drawn again, so pass@2 is only 0.64; without replacement each slip stays out, and pass@2 is 0.7.
 
 Now the comparison that makes the difference concrete. Fix the pool at $n = 5$, $c = 2$ and compute both formulas as $k$ grows. The table in Section 3 already showed this: the unbiased estimate reaches $1.0$ at $k = 4$, while the naive formula is still at $0.8704$ and only reaches $0.92224$ at $k = 5$.
 
@@ -323,7 +331,7 @@ The second mathematical question is aggregation: how do you combine pass@k acros
 The alternative — pooling all completions across problems into one $n$ and one $c$ — is wrong, because it weights easy problems with many correct samples more heavily than hard ones, and it produces a number that is not an unbiased estimate of anything in particular. A benchmark that reports "pass@k $= 0.62$" without saying macro average is hiding the aggregation choice, and the choice changes the number.
 
 ![Five buckets, one per problem, averaging to 0.7; a giant pooled bucket crossed out](../../docs/diagrams/textbook/62-average-buckets.svg)
-**Figure 62.3.** Each problem contributes one pass@k number (0.4, 0.7, 0.9, 1.0, 0.5); the macro average is 0.7. Pooling all slips into one bucket is wrong.
+**Figure 62.4.** Each problem contributes one pass@k number (0.4, 0.7, 0.9, 1.0, 0.5); the macro average is 0.7. Pooling all slips into one bucket is wrong.
 
 <a name="chapter-section-9"></a>
 

@@ -4,11 +4,13 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 (agent loop), 31 (rate limit)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working budget ledger and a concrete sense of what it reserves and what it refuses. Second pass: Sections 5–9, then work the two-worker race in Section 6 by hand before you believe it. The mathematics in Section 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the invariant will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working budget ledger and a concrete sense of what it reserves and what it refuses. Second pass: Sections 5–9, then work the two-worker race in Section 6 by hand before you believe it. The mathematics in Section 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the invariant will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a ledger
+
+The budget is 100 cents. A request reserves 70 but costs only 20. When can another worker reserve 60 without overspending?
+
+![Three-panel example: While reserved — Spent 0; reserved 70 — Only 30 free: reject a reserve of 60 / Settle actual usage — Spent 20; reserved 0 — The unused 50 becomes available / New request — Reserve 60 → accepted — Total committed is 80, within the cap](../../docs/diagrams/textbook/32-mobile-example.svg)
+**Figure 32.1.** Total committed is 80, within the cap.
 
 Imagine your agent has ten dollars to spend on a task. It splits the work between two workers, and each worker checks the balance before starting: ten dollars left, a call costs at most six. Both see enough money. Both start. Both finish, and each actually costs five dollars. The task spent ten dollars, which is exactly the budget — but only by luck.
 
@@ -92,7 +100,7 @@ Let us watch a single budget handle a short rush of reservations. The budget has
 
 ![Cost budgets and reservations](../../docs/diagrams/textbook/32-budget.svg)
 
-**Figure 32.1.** Spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
+**Figure 32.2.** Spend is tracked against a cap as work runs — near the cap the system degrades, at the cap it stops.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -102,7 +110,7 @@ Worker `a` finishes and settles with an actual cost of 30. The spent total becom
 
 ![Worked example: reserve 60, reject, settle, retry](../../docs/diagrams/textbook/32-budget-2.svg)
 
-**Figure 32.2.** Settling the first reservation at 30 frees 30 units, so the second reservation then succeeds.
+**Figure 32.3.** Settling the first reservation at 30 frees 30 units, so the second reservation then succeeds.
 
 | Step | Action | Spent | Pending | Available | Result |
 |---:|---|---:|---:|---:|---|
@@ -233,11 +241,11 @@ When the first worker settles at an actual cost of 40, the spent total becomes 4
 
 ![Budget rejections and the float-money trap](../../docs/diagrams/textbook/32-budget-3.svg)
 
-**Figure 32.3.** Duplicate keys, over-reservation actuals, and invalid costs are rejected; money uses integer minor units or Decimal, never binary float.
+**Figure 32.4.** Duplicate keys, over-reservation actuals, and invalid costs are rejected; money uses integer minor units or Decimal, never binary float.
 
 ![Two workers reaching into the same cookie jar](../../docs/diagrams/textbook/32-cookie-jar.svg)
 
-**Figure 32.4.** Each worker checks the spent total (0), sees 0 + 70 ≤ 100 and starts — together they commit 140 against a limit of 100, and the ledger never saw either commitment.
+**Figure 32.5.** Each worker checks the spent total (0), sees 0 + 70 ≤ 100 and starts — together they commit 140 against a limit of 100, and the ledger never saw either commitment.
 
 ### Three patterns, one experiment
 
@@ -253,7 +261,7 @@ Check-then-run is the cheapest and the leakiest. Post-hoc billing is not a contr
 
 ![Three doors: check then run, reserve then run, bill later](../../docs/diagrams/textbook/32-three-doors.svg)
 
-**Figure 32.5.** Check-then-run overspends by 40 and finds out later; reserve-then-run makes one worker wait and never overspends; post-hoc billing only measures the damage at invoice time.
+**Figure 32.6.** Check-then-run overspends by 40 and finds out later; reserve-then-run makes one worker wait and never overspends; post-hoc billing only measures the damage at invoice time.
 
 Reserve-then-run is not always the answer. If the worst-case cost is wildly larger than the typical cost — say, a reservation of 1,000 for work that usually costs 10 — then reservations strangle the budget: only one worker can ever start, even though ten could fit. The fix is a better worst case, not a weaker ledger: measure the actual distribution, reserve a high percentile plus a margin, and reconcile overruns explicitly.
 
@@ -293,7 +301,7 @@ Here $\sum P$ is the sum of all pending reservations, $m$ is the worst-case cost
 
 ![A shopkeeper's ledger with spent, reserved and free columns](../../docs/diagrams/textbook/32-ledger.svg)
 
-**Figure 32.6.** The ledger records spent, reserved and free against the limit of 100; a refused reservation records nothing, a settlement releases m − a, and a settled key can never be reused.
+**Figure 32.7.** The ledger records spent, reserved and free against the limit of 100; a refused reservation records nothing, a settlement releases m − a, and a settled key can never be reused.
 
 A ledger is a small automaton with a conserved quantity. The invariant from Section 8 — spent plus reserved never exceeds the limit — is a property of every reachable state, not just of the happy path. That is why the ledger is cheap to reason about: its state is one cap, one total, one dictionary, and one set, and its transitions are checked before they happen.
 

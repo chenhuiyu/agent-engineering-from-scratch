@@ -4,13 +4,15 @@
 
 **级别：** L3 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 1 课和第 59 课，尤其是 Python 语法（第 1 课）和 AST 索引（第 59 课）
 
+**直达：** [跑代码](#chapter-section-4) · [看边界](#chapter-section-5) · [做练习](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>展开本章目录与阅读建议</summary>
+
 **本章怎么读。** 第一遍：读第 1–4 节，然后做 [exercise.py](exercise.py) 里的实验。读完这一遍，你能从真实源文件里抽出真正的 import 图，并且清楚提取器看得到哪些 import 形式、看不到哪些。
 
 第二遍：读第 5–9 节，再按 [DEEP_DIVE.zh-CN.md](DEEP_DIVE.zh-CN.md) 里的扩展一步步改一个变量。第 7、8 节的数学是第 4 节代码长成这样的原因。按这个顺序读，那组名字会显得顺理成章，而不是凭空出现。
-
-<!-- book-navigation:start -->
-
-## 本章导航
 
 新手：按第一遍顺序阅读，再做编程练习；已有基础：直接进入第二遍，按需回查概念。
 
@@ -36,11 +38,17 @@
 - [12. 带完整解答的手算练习](#chapter-section-12)
 - [13. 小结与下一步](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. 一个需要地图的问题
+
+代码里同时有真实的导入、注释和字符串。扫到单词 import 就能绘制依赖图吗？
+
+![三格示例：读取语法节点 — import core — 这是声明的依赖边。 / 忽略普通文字 — 注释或字符串里的 import — 文字不是导入节点。 / 静态图有盲区 — 运行时才选模块名 — 不能只靠静态图证明没有依赖。](../../docs/diagrams/textbook/89-mobile-example.zh-CN.svg)
+**图 89.1.** 不能只靠静态图证明没有依赖。
 
 想象你在维护一个会改大型仓库的 coding agent。用户让它改某一个文件里的某一个函数，它照做了：重写函数、跑这个文件的测试、报告成功。第二天早上，另一个团队的服务开始出故障。没人改过他们的代码。原因是你的 agent 改的那个函数，在三层模块之外被出故障的服务 import 了——而 agent 从来没有看那么远。
 
@@ -107,7 +115,7 @@ from .. import x
 这看起来很怪，它也确实怪：单独的 `..` 不是一个完整的模块名。它忠实记录了语句写的内容，而把它解析成真正的包是后面的步骤，需要知道导入文件属于哪个包。第 6 节会手工算出这个解析。
 
 ![Three import lines pointing to four recorded names, f crossed out](../../docs/diagrams/textbook/89-import-names.zh-CN.svg)
-**图 89.1.** 三行 import 记录了四个名字：`a.b`、`c`、`.utils` 和 `..`。被 import 的名字 `f` 不是模块。
+**图 89.2.** 三行 import 记录了四个名字：`a.b`、`c`、`.utils` 和 `..`。被 import 的名字 `f` 不是模块。
 
 完整结果是集合 `{"a.b", "c", ".utils", ".."}`，三条语句得到四个名字。下面用一张表给出同样的结果，附上节点类型和每个名字背后的算术：
 
@@ -239,7 +247,7 @@ $\ell - 1$ 是人们最容易算错的部分：一个点号的意思是“这个
 从 `pkg.sub` 去掉 $\ell - 1 = 1$ 个组成部分，得到 `pkg`；加上 `util`，得到 `pkg.util`。名字 `x` 是从 `pkg.util` 里 import 出来的东西——它可能是子模块 `pkg.util.x`，也可能是 `pkg.util` 里的属性 `x`，单凭语句定不下来。
 
 ![A staircase of pkg, sub, mod with dots climbing one step](../../docs/diagrams/textbook/89-relative-dots.zh-CN.svg)
-**图 89.2.** 文件是 `pkg.sub.mod`。一个点留在 `pkg.sub`，两个点往上爬一级到 `pkg`，`from ..util import x` 解析为 `pkg.util`。
+**图 89.3.** 文件是 `pkg.sub.mod`。一个点留在 `pkg.sub`，两个点往上爬一级到 `pkg`，`from ..util import x` 解析为 `pkg.util`。
 
 对照同一个文件检查其他层级。`from .utils import f` 的层级是 $\ell = 1$，模块是 `utils`：从 `pkg.sub` 去掉 $1 - 1 = 0$ 个组成部分，加上 `utils`，得到 `pkg.sub.utils`。
 
@@ -313,7 +321,7 @@ $$R = P_{[\ell]} + m$$
 最后一行是错误情形：层级 3 对上深度为 2 的包，要求去掉 2 个组成部分，什么都不剩，所以没有祖先可以接上 `deep`。一个悄悄把 `deep` 当作顶层模块返回的解析器是在编造名字，而算术正是阻止它的东西。
 
 ![A crank machine resolving pkg.sub, jamming at level 3](../../docs/diagrams/textbook/89-resolution-machine.zh-CN.svg)
-**图 89.3.** 解析器是一台机器：点号转动摇柄，从 $P$ 上打掉 $\ell-1$ 个组成部分，再接上 $m$。层级 3 对 `pkg.sub` 打掉两个，什么都不剩，机器卡住了。
+**图 89.4.** 解析器是一台机器：点号转动摇柄，从 $P$ 上打掉 $\ell-1$ 个组成部分，再接上 $m$。层级 3 对 `pkg.sub` 打掉两个，什么都不剩，机器卡住了。
 
 现在诚实地说出保证。这个公式解析相对导入得到绝对名字，是以**已知**导入文件自己的名字为前提的。它不保证解析后的名字存在，不保证它命名了这个仓库里的某个文件，也不保证它命名的是子模块而不是属性。存在与否是文件系统的问题，子模块还是属性的问题需要包的布局。本章的提取器甚至不尝试解析，因为一段光秃秃的源代码字符串不带文件名——而一个猜文件名的函数就是在猜答案。
 

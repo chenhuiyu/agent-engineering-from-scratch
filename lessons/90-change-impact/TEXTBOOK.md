@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 89, especially the import graph (Lesson 89)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a real impact set by hand and in code, and you will know exactly why the answer includes the changed module itself. Second pass: Sections 5–9, then work through the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the reverse edges will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a backwards map
+
+The UI imports a service, and the service imports storage. Which owners may be affected by a storage change?
+
+![Three-panel example: Read the import edges — UI → service → storage — Arrows point to dependencies. / Walk backwards from storage — Storage → service → UI — Both downstream owners may be affected. / Separate module — Formatter has no path — No path in this graph is not proof.](../../docs/diagrams/textbook/90-mobile-example.svg)
+**Figure 90.1.** No path in this graph is not proof.
 
 Imagine you change one function in the deepest module of a service — a small utility that formats dates, say. You run the tests for that module, they pass, and you ship. An hour later, the billing page breaks. Nobody changed the billing page. What happened is that the billing page imports a report module, the report module imports a pricing module, and the pricing module imports your date utility. Your change travelled up that chain, through three modules you never opened, and broke something you never tested.
 
@@ -97,7 +105,7 @@ Let us compute an impact set by hand for a small graph, then check the answer ag
 Read it as edges: $A \to B$, $B \to C$, $C \to B$, and $D$ imports nothing. Here $D$ is the independent module: it neither imports nor is imported by anything in this graph. The change is $S = \{C\}$: module $C$ changed, and nothing else did.
 
 ![Four boxes A, B, C, D with forward edges and teal reverse arrows climbing from C up to B and A](../../docs/diagrams/textbook/90-reverse-arrows.svg)
-**Figure 90.1.** Forward edges run A → B → C → B, with D alone. Changing C (shaded teal) sends reverse arrows up to B and then to A, so the impact set is {A, B, C}.
+**Figure 90.2.** Forward edges run A → B → C → B, with D alone. Changing C (shaded teal) sends reverse arrows up to B and then to A, so the impact set is {A, B, C}.
 
 Walk through the traversal slowly, because every later section refers back to this example.
 
@@ -249,7 +257,7 @@ Read it as edges: $app \to api$, $app \to db$, $api \to db$, $api \to util$, $db
 But the impact set of changing `util` is all five modules: `util` itself, then $api$ and $db$, then $app$ (which imports both), then $cli$ (which imports $app$). Two direct dependents, five affected modules. The direct count understates the impact by more than half, and that gap is the whole reason the traversal exists: "who imports this directly?" is the wrong question, and "who can reach this?" is the right one.
 
 ![Five boxes stacked from util at the bottom to cli at the top, with reverse arrows climbing from util to every box](../../docs/diagrams/textbook/90-layer-stack.svg)
-**Figure 90.2.** util sits at the bottom (amber); forward import arrows point down, reverse arrows climb up from util to every box. db and api are direct dependents (one ring); app and cli are transitive (two rings). Two direct dependents, five affected modules.
+**Figure 90.3.** util sits at the bottom (amber); forward import arrows point down, reverse arrows climb up from util to every box. db and api are direct dependents (one ring); app and cli are transitive (two rings). Two direct dependents, five affected modules.
 
 Now scale the same shape up. In a layered service, a utility at the bottom is imported, directly or indirectly, by almost everything above it. Change it, and the impact set is nearly the whole repository — and an impact set that is the whole repository saves no test time at all.
 
@@ -306,7 +314,7 @@ Now condense the graph: replace each SCC with a single node, and draw an edge be
 Here a DAG is a directed graph with no directed cycle, and the condensation is acyclic because any cycle in it would merge its nodes into a single SCC by definition. The condensation of the Section 3 graph has three nodes — $\{A\}$, $\{B, C\}$, $\{D\}$ — with one edge from $\{A\}$ to $\{B, C\}$, because $A$ imports $B$.
 
 ![B and C inside an SCC blob with A above and D aside, and below the condensed graph as a straight line of three dots](../../docs/diagrams/textbook/90-scc-condense.svg)
-**Figure 90.3.** B and C form one SCC (they reach each other), A points into it, D stands alone. Condensing turns the SCC into a single dot, and the graph becomes a straight line with no loops.
+**Figure 90.4.** B and C form one SCC (they reach each other), A points into it, D stands alone. Condensing turns the SCC into a single dot, and the graph becomes a straight line with no loops.
 
 The impact set respects the condensation exactly. If a changed module sits in an SCC, the whole SCC is affected, because every module in the SCC can reach the changed one. And the impact set of a condensed node is the set of condensed nodes that can reach it in the DAG — which is the same reachability problem, but on a smaller graph with no cycles.
 

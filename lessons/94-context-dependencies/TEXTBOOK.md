@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 08, especially context engineering
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working packer and a concrete sense of why a snippet's price is not its own cost. Second pass: Sections 5–9, then extend the lab with one new dependency graph of your own.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the closure rule will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A snippet that points at nothing
+
+Two snippets cost two units each and share a three-unit prerequisite. Can both fit in a seven-unit context?
+
+![Three-panel example: Pack the first snippet — Body 2 + prerequisite 3 = 5 — Include the shared prerequisite. / Add the second snippet — Marginal cost is only 2 — The common prerequisite is already paid. / Check the total — 5 + 2 = 7, just fits — Pricing them separately would count ten.](../../docs/diagrams/textbook/94-mobile-example.svg)
+**Figure 94.1.** Pricing them separately would count ten.
 
 Imagine you build an agent that answers questions about a codebase. For each question, it picks the most useful snippets — a function here, a test there — and packs them into the model's context window until the token budget runs out. One day it picks a beautiful snippet: a function that solves exactly the user's problem, short and clear, high value per token.
 
@@ -226,7 +234,7 @@ The sorter promises two items and delivers one — or, if the caller trusts the 
 The marginal closure density fixes both errors at once. It prices `A` at its closure: value 8 over added cost 7, density $8/7 \approx 1.14$. After `A` and `C` are packed, it prices `B` at its marginal closure $\{B\}$: value 8 over added cost 4, density $8/4 = 2.0$, because `C` is already paid for. The second item is cheaper than the first, and the densities say so — but only because they are computed against the selected set, not against the item alone.
 
 ![Gift boxes A and B on a shared base C costing 3; a hand lifts A and the base follows](../../docs/diagrams/textbook/94-context-shared-base.svg)
-**Figure 94.1.** A and B each need C, which costs 3. Lift A and C comes with it — the base is paid once, and the second box rides free.
+**Figure 94.2.** A and B each need C, which costs 3. Lift A and C comes with it — the base is paid once, and the second box rides free.
 
 > **Key idea.** Independent sorting prices the text. Marginal closure density prices the use. A snippet's value is only available with its prerequisites, so the only honest price is the price of everything that arrives together. Sort the closures, not the items.
 
@@ -283,7 +291,7 @@ But exact search does not scale. A graph with $n$ items has $2^n$ subsets to che
 For $n = 30$, it is $2^{30} = 1073741824$ subsets — over a billion, no longer feasible on every packing. The exact optimum is an exponential search, and the greedy rule is the polynomial replacement. That trade is the reason greedy exists, and the next paragraph measures what the trade costs.
 
 ![Eight subsets of A, B, C; three crossed out as missing C, five checked](../../docs/diagrams/textbook/94-context-subsets.svg)
-**Figure 94.2.** Eight subsets of {A, B, C}, but only five are closed: the three that pack A or B without C are infeasible. The closure constraint cuts the search space from 8 to 5.
+**Figure 94.3.** Eight subsets of {A, B, C}, but only five are closed: the three that pack A or B without C are infeasible. The closure constraint cuts the search space from 8 to 5.
 
 The greedy rule can lose to the optimum, and the loss is measurable. Take four items: `A` costs 2 and is worth 3 and needs `P`, `B` costs 4 and is worth 5 and needs `P`, `C` costs 4 and is worth 5 and needs `P`, and `P` costs 1 and is worth 0.
 
@@ -334,7 +342,7 @@ Use it when some items are not optional, which is most real packing tasks: the u
 These four compose in layers, not in competition: mandatory items first, greedy closure for the remaining budget, exact search as the oracle on small cases. The rule for choosing is simple, and it is worth memorizing:
 
 ![Nested boxes: mandatory first, greedy closure, exact oracle](../../docs/diagrams/textbook/94-context-nested.svg)
-**Figure 94.3.** Three layers, not three rivals: mandatory items first, greedy closure for the rest, and the exact oracle innermost — it only fits small graphs.
+**Figure 94.4.** Three layers, not three rivals: mandatory items first, greedy closure for the rest, and the exact oracle innermost — it only fits small graphs.
 
 > **Key idea.** Pack the mandatory closures first, then spend the remaining budget greedily by marginal density, and measure the greedy gap against the exact optimum on small graphs. A packing is a bet that the unpacked items were not needed; the oracle is where the bet is priced.
 

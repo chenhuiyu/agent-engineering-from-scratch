@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 47–48, especially discounted returns (Lesson 47)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run value iteration by hand and in code, and you will know exactly why the discount factor decides whether the answer is finite at all. Second pass: Sections 5–9, which prove the convergence, derive the error bound, and count the cost.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a plan
+
+One path pays 3 now; the other pays 5 next step. Does the same action win after you change the discount?
+
+![Three-panel example: Immediate payoff — Receive 3 now — No extra value after termination / Delayed payoff — Receive 5 next step — At this state it is worth 5γ / Try two discounts — γ=0.5: pick 3 —  0.9: pick 5;Delayed values are 2.5 and 4.5](../../docs/diagrams/textbook/70-mobile-example.svg)
+**Figure 70.1.**  0.9: pick 5;Delayed values are 2.5 and 4.5.
 
 Imagine a delivery robot in a small warehouse. It stands at a shelf, and it must choose: go left toward the loading dock, or go right toward the packing station. Going left usually earns a small reward quickly. Going right earns nothing now, but it puts the robot next to a shelf where a big reward waits on the next step. Which move is better?
 
@@ -90,7 +98,7 @@ Let us compute value iteration by hand for the smallest interesting MDP: one sta
 
 ![One state looping on itself with reward 1, values climbing toward 2](../../docs/diagrams/textbook/70-self-loop.svg)
 
-**Figure 70.1.** One state looping on itself with reward 1: the values climb 0, 1, 1.5, 1.75 toward 2.
+**Figure 70.2.** One state looping on itself with reward 1: the values climb 0, 1, 1.5, 1.75 toward 2.
 
 **Case 1 — discount $\gamma = 0.5$.** The Bellman equation is $V = 1 + 0.5 V$, where $V$ is the value of $s$, $1$ is the reward each step, and $0.5$ is the discount factor. Solving gives $V = 2$: the true value is $2$. The iterates from zero are $V_0 = 0$, $V_1 = 1$, $V_2 = 1.5$, $V_3 = 1.75$.
 
@@ -213,7 +221,7 @@ Define the Bellman operator $T$ by $T(V)(s) = \max_a \sum_{s'} P(s'|s, a)[r + \g
 
 ![Two value hills squeezed narrower by the discount factor toward the fixed point](../../docs/diagrams/textbook/70-contraction.svg)
 
-**Figure 70.2.** Each sweep multiplies the gap between value landscapes by the discount factor γ, squeezing them toward the fixed point.
+**Figure 70.3.** Each sweep multiplies the gap between value landscapes by the discount factor γ, squeezing them toward the fixed point.
 
 **The contraction.** Take two value functions $V$ and $W$. For any state $s$, the difference $T(V)(s) - T(W)(s)$ is a difference of two maxima, and a difference of maxima is at most the maximum of the differences: $|\max_a f(a) - \max_a g(a)| \leq \max_a |f(a) - g(a)|$. Here $f$ and $g$ are the action values under $V$ and $W$.
 
@@ -277,7 +285,7 @@ With $R_{\max} = 1$ and $\gamma = 0.99$, the values can reach $100$ while the pe
 
 ![One hundred coins shrinking to a short bar worth 1/(1 − γ)](../../docs/diagrams/textbook/70-discount-tail.svg)
 
-**Figure 70.3.** A hundred coins of future reward shrink under discounting to a short bar worth 1/(1 − γ).
+**Figure 70.4.** A hundred coins of future reward shrink under discounting to a short bar worth 1/(1 − γ).
 
 <a name="chapter-section-9"></a>
 

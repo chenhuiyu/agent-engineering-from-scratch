@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–02, especially Python data structures; Lesson 74 (the UCB bandit) helps but is not required
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run a search that learns from its own samples, and you will know exactly which line of the code decides between exploring and exploiting. Second pass: Sections 5–9, then change one variable at a time — the step budget, the seed, the rewards — and watch the visit counts move.
 
 The mathematics in Section 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the square root will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. Two doors, no map
+
+Plan A succeeded in its only trial. B has had eight trials. Should tree search trust the highest average alone?
+
+![Three-panel example: Early evidence — A: 1 trial; B: 8 trials — A's mean rests on one sample. / Select the next trial — Mean plus exploration bonus — At equal means, try the less tested arm. / Back up the result — Update visits and total reward — Update this path, not other branches.](../../docs/diagrams/textbook/78-mobile-example.svg)
+**Figure 78.1.** Update this path, not other branches.
 
 Imagine you are playing a game you have never seen before. It is your turn, and there are two moves. One leads somewhere good, the other somewhere bad, and you cannot tell which is which by looking. You cannot search the whole game tree: it is far too big. You cannot ask an expert: there is none. All you can do is try moves, see what happens, and try again.
 
@@ -83,7 +91,7 @@ A rollout is a random play from a node down to a leaf, used when the search reac
 Notice what is missing from these definitions. There is no mention of games, boards, or opponents. That is deliberate. MCTS is a sampling idea, not a game idea. The nodes could be game positions, tool-call states, or plan prefixes. The definitions work for all of them, and the lab uses a deterministic single-player tree so that nothing distracts from the numbers.
 
 ![Tree with two branches: A visited twice, B visited 190 times](../../docs/diagrams/textbook/78-mcts-visits.svg)
-**Figure 78.1.** A has 2 visits, B has 190: the search understands B far better than A, because visit counts are its memory of where it has looked.
+**Figure 78.2.** A has 2 visits, B has 190: the search understands B far better than A, because visit counts are its memory of where it has looked.
 
 <a name="chapter-section-3"></a>
 
@@ -131,7 +139,7 @@ Second, **step 6 is the whole algorithm in miniature**. A losing branch gets rev
 Third, **the path grows longer as the search learns**. Steps 1 and 2 stop at depth 1, because the rollout leaf is not added to the path. From step 3 on, the path includes Y or X, because selection descends through visited children and expands the unvisited grandchild. The path is the search's trail of decisions, and its length shows how deep the search has committed.
 
 ![Ten footprints: eight toward B at 0.9, two toward A at 0.1, step 6 circled](../../docs/diagrams/textbook/78-mcts-footprints.svg)
-**Figure 78.2.** Ten steps of the trace: eight end at B (reward 0.9), two at A (0.1). Step 6 revisits the losing branch — not because it looks good, but because it has been visited too rarely to be sure.
+**Figure 78.3.** Ten steps of the trace: eight end at B (reward 0.9), two at A (0.1). Step 6 revisits the losing branch — not because it looks good, but because it has been visited too rarely to be sure.
 
 <a name="chapter-section-4"></a>
 
@@ -262,7 +270,7 @@ Random rollouts from the good branch would mostly sample the bad-looking prefix 
 > **Common mistake.** Treating the seed as a guarantee. A fixed seed guarantees the same result, not a good result. If your conclusion changes when you change the seed, the conclusion was never supported by the evidence — it was supported by one particular random draw. Sweep the seeds, as Section 6 does, and report the range.
 
 ![A coin flips above a two-branch tree; one branch circled in red, notebook empty](../../docs/diagrams/textbook/78-mcts-coin-flip.svg)
-**Figure 78.3.** One step is a coin flip: the search tries one unseen child at random and reports whatever it finds. The notebook is empty because one sample teaches nothing about the tree.
+**Figure 78.4.** One step is a coin flip: the search tries one unseen child at random and reports whatever it finds. The notebook is empty because one sample teaches nothing about the tree.
 
 <a name="chapter-section-6"></a>
 
@@ -393,7 +401,7 @@ These four compose. A planner can run exhaustive search on a small subtree and M
 > **Key idea.** Start with exhaustive search when the tree is small enough to enumerate. Add sampling only when enumeration is impossible, and add UCB only when you need the sampling to adapt — to spend more where the doubt is greatest. Add randomness only when you have measured what it costs.
 
 ![Four panels comparing how Exhaustive, Greedy, Epsilon and MCTS spend samples](../../docs/diagrams/textbook/78-mcts-four-strategies.svg)
-**Figure 78.4.** Four ways to spend samples on the same tree: exhaustive dots every leaf, greedy dots one per branch then commits, epsilon-greedy scatters a few strays, and MCTS piles samples where the doubt is greatest.
+**Figure 78.5.** Four ways to spend samples on the same tree: exhaustive dots every leaf, greedy dots one per branch then commits, epsilon-greedy scatters a few strays, and MCTS piles samples where the doubt is greatest.
 
 <a name="chapter-section-11"></a>
 

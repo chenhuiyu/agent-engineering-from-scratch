@@ -4,11 +4,13 @@
 
 **Level:** Foundation · **Suggested time:** 90–120 minutes with the exercises · **Prerequisites:** Lessons 01–02, especially message contracts (Lesson 01) and HTTP requests (Lesson 02)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working bounded client and a concrete sense of what it guarantees. Second pass: Sections 5–9, then implement the fixed-worker extension from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working bounded client and a concrete sense of what it guarantees. Second pass: Sections 5–9, then implement the fixed-worker extension from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. Ten APIs, two seconds, one waiting customer
+
+Three API calls share two concurrency slots. Does call C's timeout begin while A and B are still using both slots?
+
+![Three-panel example: Both slots in use — A and B run — C waits; its timer hasn't started. / A returns — A frees a slot; C starts — C's timer starts once it has the slot. / A request times out — B exceeds its own timeout — The lab cancels unfinished requests.](../../docs/diagrams/textbook/03-mobile-example.svg)
+**Figure 3.1.** The lab cancels unfinished requests.
 
 Imagine your retrieval agent must call ten independent APIs: an order service, a shipping service, a returns policy, and seven more. Each call waits about 200 milliseconds for the other service to answer. The CPU work in your program is tiny. Almost all of the time is waiting.
 
@@ -50,7 +58,7 @@ But there is a catch, and it is the whole chapter. Ten calls at once is fine. A 
 
 ![Ten calls serial vs overlapped](../../docs/diagrams/textbook/03-serial-vs-parallel.svg)
 
-**Figure 3.1.** Ten calls run one after another take 2 seconds; overlapped in one shared wait they take 200 ms — the same work, a tenth of the waiting.
+**Figure 3.2.** Ten calls run one after another take 2 seconds; overlapped in one shared wait they take 200 ms — the same work, a tenth of the waiting.
 
 The rest of this chapter is the engineering that makes it hold: how an event loop overlaps waiting without threads, how a semaphore bounds active work, how timeouts and cancellation clean up, and what it costs when the bound is in the wrong place. The client you build here is sixteen lines long. It is also the first piece of resilience engineering in the course, and every later chapter — retries, backpressure, budgets — reuses the distinctions it draws.
 
@@ -213,7 +221,7 @@ If neither is supported, report the effect as unknown and reconcile — never gu
 
 ![Refund reply lost in a storm cloud](../../docs/diagrams/textbook/03-lost-reply.svg)
 
-**Figure 3.2.** The refund was paid on the server, but the reply was lost on the way back — the client cannot tell from the timeout alone whether the write happened.
+**Figure 3.3.** The refund was paid on the server, but the reply was lost on the way back — the client cannot tell from the timeout alone whether the write happened.
 
 > **Common mistake.** Treating `gather` as a cleanup mechanism. `gather` collects results and propagates the first exception. It does not cancel the surviving tasks when one fails, and it does not wait for them. The `finally` block in `fetch_all` exists precisely because `gather` does not do that job. If you remove the `finally` block, a single timeout leaves every other task running in the background, and the program's exit becomes the only thing that stops them.
 
@@ -231,7 +239,7 @@ Measured with 20,000 tasks waiting on a semaphore, the traced memory peaks at 17
 
 ![Semaphore doorway and bounded-queue waiting room](../../docs/diagrams/textbook/03-semaphore-queue.svg)
 
-**Figure 3.3.** The semaphore lets three tasks through at a time while the crowd waits behind it; the bounded queue holds six and turns the rest away — both the active work and the waiting work have a size.
+**Figure 3.4.** The semaphore lets three tasks through at a time while the crowd waits behind it; the bounded queue holds six and turns the rest away — both the active work and the waiting work have a size.
 
 The fix is to bound the waiting work as well as the active work. A bounded queue with fixed workers does both: a producer puts jobs into a queue of fixed size, and `limit` workers take one job at a time. When the queue is full, the producer waits — it cannot create more waiting work than the queue holds. The number of live task objects stays near `limit` plus the queue size, no matter how large the input is.
 

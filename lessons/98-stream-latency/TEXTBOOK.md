@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 2–4 hours with the exercises · **Prerequisites:** Lessons 19 and 58, especially streaming (Lesson 19) and continuous batching (Lesson 58)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have measured time to first token, mean inter-token latency, and throughput by hand and in code. Second pass: Sections 5–9, then rerun the lab with your own traces and watch which number moves when you change one thing.
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A blank screen, then words
+
+Two replies emit their first token at 200 ms, but one feels stuck. Which timing metric distinguishes them?
+
+![Three-panel example: Stream A token times — 200, 350, 500 ms — First: 200 ms; mean gap: 150 ms. / Stream B token times — 200, 210, 500 ms — Same first-token time and mean gap. / Inspect the longest gap — A: 150 ms; B: 290 ms — The mean hides a long stall.](../../docs/diagrams/textbook/98-mobile-example.svg)
+**Figure 98.1.** The mean hides a long stall.
 
 Imagine you ask two chatbots the same question. The first one thinks for eight seconds, then dumps a whole paragraph on your screen at once. The second one shows its first word after half a second, then the rest flows in, word by word. Both took the same eight seconds to finish. Which one felt faster?
 
@@ -91,7 +99,7 @@ One more distinction, because it prevents the most common confusion in this chap
 Let us measure one run by hand. The request starts at $t_0 = 0$ seconds, and three tokens arrive at $0.5$, $0.7$, and $1.0$ seconds. Here $t_0 = 0$ is the request start, and $0.5$, $0.7$, $1.0$ are the token timestamps. Take it slowly, because every later section refers back to these numbers.
 
 ![A horizontal timeline with a start flag at 0, three word bubbles at 0.5, 0.7 and 1.0 seconds, a TTFT bracket from 0 to 0.5, and gap brackets 0.2 and 0.3](../../docs/diagrams/textbook/98-timeline.svg)
-**Figure 98.1.** Three tokens at 0.5, 0.7 and 1.0 s: TTFT is 0.5 s, the gaps are 0.2 and 0.3 s, the elapsed time is 1.0 s.
+**Figure 98.2.** Three tokens at 0.5, 0.7 and 1.0 s: TTFT is 0.5 s, the gaps are 0.2 and 0.3 s, the elapsed time is 1.0 s.
 
 The first token arrives at $0.5$, so the time to first token is $F = 0.5 - 0 = 0.5$ seconds. The user stared at a blank screen for half a second. The gaps are $g_1 = 0.7 - 0.5 = 0.2$ seconds and $g_2 = 1.0 - 0.7 = 0.3$ seconds.
 
@@ -214,7 +222,7 @@ latency(0, [0.1, 0.11, 0.12, 5.0])
 The TTFT is $0.1$ seconds — an excellent first impression. The mean gap is about $1.63$ seconds. The throughput is $0.8$ tokens per second. Now look at the actual gaps: $0.01$, $0.01$, and $4.88$ seconds. The mean gap of $1.63$ seconds describes none of them. The median gap is $0.01$ seconds, which describes the typical gap but hides the stall completely. The user experience was three instant words, then a $4.88$-second freeze. Neither the mean nor the median says that. Only the list of gaps says that.
 
 ![Three word bubbles bunched at the left of a timeline, a long empty stretch with an orange THE STALL starburst, and one lonely bubble at the far right](../../docs/diagrams/textbook/98-the-stall.svg)
-**Figure 98.2.** Three tokens arrive almost at once, then a 4.88 s freeze. The mean gap of 1.63 s describes none of the three real gaps (0.01, 0.01, 4.88 s).
+**Figure 98.3.** Three tokens arrive almost at once, then a 4.88 s freeze. The mean gap of 1.63 s describes none of the three real gaps (0.01, 0.01, 4.88 s).
 
 The same trap appears across runs, not just inside one run. Take ten requests with TTFTs, in seconds, of $0.3$, $0.4$, $0.5$, $0.5$, $0.6$, $0.7$, $0.9$, $1.2$, $1.5$, and $2.0$. The mean is $0.86$ seconds. The median, by the nearest-rank method, is the 5th value in sorted order, $0.6$ seconds.
 
@@ -255,7 +263,7 @@ The identity also shows what halving the TTFT buys. Take the worked case and cut
 Anyone promising that a faster first token doubles throughput has forgotten the second term. And anyone promising that smoother gaps fix a slow first token has forgotten the first term. Both terms are always there, and the identity keeps them honest.
 
 ![A bar split into a short orange TTFT segment and a longer black gaps segment, the whole bar labeled elapsed time T, with T = F + (n - 1) x mean gap underneath](../../docs/diagrams/textbook/98-elapsed-bar.svg)
-**Figure 98.3.** Elapsed time splits into TTFT plus the gaps: T = F + (n − 1) × mean gap. For the worked case, 1.0 = 0.5 + 2 × 0.25.
+**Figure 98.4.** Elapsed time splits into TTFT plus the gaps: T = F + (n − 1) × mean gap. For the worked case, 1.0 = 0.5 + 2 × 0.25.
 
 <a name="chapter-section-8"></a>
 

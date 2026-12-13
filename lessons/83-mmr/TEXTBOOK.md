@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 09 (RAG retrieval), 22 (BM25), 23 (hybrid retrieval)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run maximal marginal relevance by hand on five documents and watched the second pick change when the trade-off knob moves. Second pass: Sections 5–9, then try the research assignment in the [core lesson](README.md).
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists: the greedy rule is a local decision, and the formulas show exactly where a local decision stops being the right global one.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. Three documents, one fact, and a missing answer
+
+Retrieval picks a good help article first. Should the next slot go to its duplicate or a less relevant complement?
+
+![Three-panel example: Pick A first — Relevance 1.0 — No redundancy penalty on the first pick. / Score near-duplicate B — Relevance 0.9, similarity 0.9 — With equal weights, score is 0. / Score complementary C — Relevance 0.6, similarity 0.2 — Score is 0.20, so select C.](../../docs/diagrams/textbook/83-mobile-example.svg)
+**Figure 83.1.** Score is 0.20, so select C.
 
 Imagine you run a retrieval agent that answers questions from a company handbook. A user asks: "How many days of annual leave can I carry over, and what happens to the rest?" The retriever returns its top three passages. All three say the same thing: the carry-over limit is five days.
 
@@ -129,7 +137,7 @@ Pick **e** with $0.10$. The final selection is $[\text{a}, \text{c}, \text{e}]$.
 
 ![Five document cards, pick a, then c, then e; b the copy is crossed out](../../docs/diagrams/textbook/83-market-picks.svg)
 
-**Figure 83.1.** Pick a first, then c, then e. b is a copy of a, so it is crossed out — diversity beats duplication.
+**Figure 83.2.** Pick a first, then c, then e. b is a copy of a, so it is crossed out — diversity beats duplication.
 
 Now move the knob and watch the selection change. These are the actual outputs of the reference implementation on the same five documents with $k = 3$:
 
@@ -280,7 +288,7 @@ At $\lambda = 1.0$ the scores are $0.9$ for b and $0.7$ for c, so b wins — mat
 
 ![Two lines crossing at λ ≈ 0.818; c wins on the left, b wins on the right](../../docs/diagrams/textbook/83-crossing-lines.svg)
 
-**Figure 83.2.** The steep line b starts low and the shallow line c starts high; they cross at λ ≈ 0.818, and the winner flips there.
+**Figure 83.3.** The steep line b starts low and the shallow line c starts high; they cross at λ ≈ 0.818, and the winner flips there.
 
 There is a practical consequence. The selection changes only at crossover points, so the number of distinct selections as $\lambda$ moves from $0$ to $1$ is small — bounded by the number of candidate pairs, not by the number of $\lambda$ values you could try. Sweeping $\lambda$ in steps of $0.01$ gives 101 runs, but most of them produce identical selections.
 
@@ -322,7 +330,7 @@ The reference implementation in this chapter uses the naive form, because it is 
 
 ![Greedy picks a first, then stuck between b and c; the best pair is {b, c}](../../docs/diagrams/textbook/83-team-picks.svg)
 
-**Figure 83.3.** Greedy picks a first, then must choose between b and c — but the best pair, {b, c} at 0.99, never includes a.
+**Figure 83.4.** Greedy picks a first, then must choose between b and c — but the best pair, {b, c} at 0.99, never includes a.
 
 <a name="chapter-section-9"></a>
 

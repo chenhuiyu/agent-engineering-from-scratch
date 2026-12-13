@@ -4,11 +4,13 @@
 
 **Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 81 (memory TTL), especially expiry and stale reads
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working ranker and a concrete sense of what a score really is. Second pass: Sections 5–9, then replay the experiment in Section 6 yourself and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the half-life will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working ranker and a concrete sense of what a score really is. Second pass: Sections 5–9, then replay the experiment in Section 6 yourself and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the half-life will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a ranking
+
+An old memory matches well; a fresh memory matches less. Can relevance alone pick the best memory?
+
+![Three-panel example: Choose weights — Half relevance, half recency — Importance has weight zero here. / Old memory — Relevance 1.0; recency 0.25 — Score: 0.625. / Fresh memory — Relevance 0.6; recency 1.0 — Score: 0.80, so it wins here.](../../docs/diagrams/textbook/82-mobile-example.svg)
+**Figure 82.1.** Score: 0.80, so it wins here.
 
 Imagine your agent has remembered a hundred things about a project: decisions, dates, preferences, corrections, stray remarks. A user asks, "What did we decide about the launch date?" The agent cannot hand over all hundred memories — there is no room, and most of them are irrelevant. It must choose a few. Which few?
 
@@ -97,7 +105,7 @@ The ranker returns `["new", "old"]`: the newer memory wins, 2.5 against 2.0, on 
 With $w_t = 0$ both scores are $1 + 0.5 + 0 = 1.5$, a tie, and the tie is broken by identifier: `"new"` comes before `"old"` alphabetically. Section 5 returns to that tie-break, because it is not the rule most people expect.
 
 ![Two memory cards: only the age differs](../../docs/diagrams/textbook/82-two-cards.svg)
-**Figure 82.1.** Old and new differ only in age: the half-empty recency bar is the whole 0.5-point gap.
+**Figure 82.2.** Old and new differ only in age: the half-empty recency bar is the whole 0.5-point gap.
 
 | Memory | $r$ | $i$ | age | Decay $2^{-\text{age}/10}$ | Score |
 |---|---|---|---|---|---|
@@ -204,7 +212,7 @@ So far the argument for the weighted score has been a story about one old decisi
 The experiment fixes the hard case from Section 3: an old memory with relevance $r = 0.9$ and age 30, and a new memory with relevance $r = 0.7$ and age 0. Both have importance 0.5, and the weights are $[1, 1, 1]$. The only variable is the half-life $T$. Each number below is a real run of the code, not a prediction.
 
 ![Old and new scores cross](../../docs/diagrams/textbook/82-crossing-curves.svg)
-**Figure 82.2.** As the half-life grows, the old memory’s score climbs past the new one’s; they cross at a half-life of about 93.
+**Figure 82.3.** As the half-life grows, the old memory’s score climbs past the new one’s; they cross at a half-life of about 93.
 
 | Half-life $T$ | Old score | New score | Winner |
 |---:|---:|---:|---|
@@ -293,7 +301,7 @@ Here $w_t$ is the recency weight, $T$ is the half-life, $\text{age}$ is the memo
 A fresh memory loses score quickly; an old memory has almost nothing left to lose. That is why the flip in Section 6 happens where it does: the old memory's score is still climbing steeply with the half-life at $T = 30$, and nearly flat by $T = 100$.
 
 ![Exponential decay vs a straight line](../../docs/diagrams/textbook/82-decay-halving.svg)
-**Figure 82.3.** Exponential decay halves every half-life and never reaches zero; a straight line hits zero at 2T and then goes negative.
+**Figure 82.4.** Exponential decay halves every half-life and never reaches zero; a straight line hits zero at 2T and then goes negative.
 
 The honest summary of the mathematics is one paragraph: the score is the weighted sum $S = w_r r + w_i i + w_t 2^{-\text{age}/T}$, the decay halves every half-life and never reaches zero, the flip between two memories is a computable inequality in the weights or the half-life, and the sensitivity of the score to age is greatest when the memory is fresh. Everything else is engineering around this core, and Section 9 lists the largest gap.
 

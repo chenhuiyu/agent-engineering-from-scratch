@@ -1,5 +1,6 @@
 {
   "05-tool-calling": [
+    "05-mobile-example",
     "05-authority",
     "05-gates",
     "05-results",
@@ -7,6 +8,7 @@
     "05-toolbox-clipboard"
   ],
   "06-agent-loop": [
+    "06-mobile-example",
     "06-loop-trace",
     "06-failure",
     "06-detectors",
@@ -15,13 +17,14 @@
     "06-copy-cost"
   ],
   "02-http-pagination": [
-    "02-concept",
     "02-worked",
+    "02-concept",
     "02-retry-same-cursor",
     "02-quantitative",
     "02-snapshot-photo"
   ],
   "08-context-engineering": [
+    "08-mobile-example",
     "08-concept",
     "08-budget",
     "08-worked",
@@ -30,6 +33,7 @@
     "08-packaging-overhead"
   ],
   "09-rag-retrieval": [
+    "09-mobile-example",
     "09-evidence",
     "09-concept",
     "09-cosine",
@@ -38,12 +42,14 @@
     "09-hybrid-funnel"
   ],
   "10-memory": [
+    "10-mobile-example",
     "10-concept",
     "10-worked",
     "10-quantitative",
     "10-sticky-timeline"
   ],
   "13-harness": [
+    "13-mobile-example",
     "13-concept",
     "13-worked",
     "13-quantitative",
@@ -51,6 +57,7 @@
     "13-outbox-twice"
   ],
   "33-paired-evals": [
+    "33-mobile-example",
     "33-concept",
     "33-worked",
     "33-paired-bags",
@@ -59,6 +66,7 @@
     "33-resample-people"
   ],
   "49-ppo-objective": [
+    "49-mobile-example",
     "49-concept",
     "49-worked",
     "49-tug-of-war",
@@ -66,6 +74,7 @@
     "49-kl-cups"
   ],
   "51-grpo-advantages": [
+    "51-mobile-example",
     "51-concept",
     "51-worked",
     "51-same-star",
@@ -73,6 +82,7 @@
     "51-pie-slices"
   ],
   "54-online-attention": [
+    "54-mobile-example",
     "54-concept",
     "54-worked",
     "54-new-max",
@@ -80,6 +90,7 @@
     "54-quantitative"
   ],
   "57-speculative-sampling": [
+    "57-mobile-example",
     "57-concept",
     "57-worked",
     "57-cups",
@@ -87,81 +98,97 @@
     "57-baskets"
   ],
   "01-python-data": [
+    "01-mobile-example",
     "01-json-twins",
     "01-validation-gates",
     "01-alias-copy"
   ],
   "03-async-resilience": [
+    "03-mobile-example",
     "03-serial-vs-parallel",
     "03-lost-reply",
     "03-semaphore-queue"
   ],
   "11-mcp": [
+    "11-mobile-example",
     "11-request-ids",
     "11-out-of-order",
     "11-nested-boxes"
   ],
   "15-observability": [
+    "15-mobile-example",
     "15-waterfall",
     "15-span-tree",
     "15-three-instruments"
   ],
   "16-security": [
+    "16-mobile-example",
     "16-gatekeeper",
     "16-five-tickets",
     "16-defense-layers"
   ],
   "17-production": [
+    "17-mobile-example",
     "17-circuit-breaker",
     "17-retry-storm",
     "17-breaker-bars"
   ],
   "18-sampling": [
+    "18-mobile-example",
     "18-nucleus",
     "18-temperature-hills",
     "18-four-dials"
   ],
   "19-streaming": [
+    "19-mobile-example",
     "19-chunks-to-lines",
     "19-conveyor-lines",
     "19-line-limit"
   ],
   "20-retry": [
+    "20-mobile-example",
     "20-stampede-jitter",
     "20-deadline-timeline",
     "20-four-policies"
   ],
   "24-retrieval-metrics": [
+    "24-mobile-example",
     "24-qrels-table",
     "24-dcg-stairs",
     "24-four-punishments"
   ],
   "25-memory-versioning": [
+    "25-mobile-example",
     "25-tombstone",
     "25-stale-envelope",
     "25-four-doors"
   ],
   "26-compaction": [
+    "26-mobile-example",
     "26-evidence-string",
     "26-three-funnels",
     "26-funnel"
   ],
   "27-checkpoint": [
+    "27-mobile-example",
     "27-reconcile-call",
     "27-four-moments",
     "27-checkpoint-conveyor"
   ],
   "28-outbox": [
+    "28-mobile-example",
     "28-postman",
     "28-geometric",
     "28-van"
   ],
   "30-tenant-isolation": [
+    "30-mobile-example",
     "30-librarian",
     "30-funnels",
     "30-lockers"
   ],
   "32-budget": [
+    "32-mobile-example",
     "32-budget",
     "32-budget-2",
     "32-budget-3",
@@ -170,354 +197,422 @@
     "32-ledger"
   ],
   "34-trace-evals": [
+    "34-mobile-example",
     "34-three-failures",
     "34-six-cards",
     "34-ticket-window"
   ],
   "35-release-gates": [
+    "35-mobile-example",
     "35-traffic-light",
     "35-three-jars",
     "35-peeking-doors"
   ],
   "36-model-routing": [
+    "36-mobile-example",
     "36-routing-cards",
     "36-cascade-cost",
     "36-staircase",
     "36-checks-grid"
   ],
   "37-grounding": [
+    "37-mobile-example",
     "37-claim-cards",
     "37-three-doors",
     "37-span-check"
   ],
   "40-deterministic-replay": [
+    "40-mobile-example",
     "40-replay-vs-rerun",
     "40-conveyor",
     "40-stock",
     "40-accordion"
   ],
   "41-fencing-tokens": [
+    "41-mobile-example",
     "41-sleeping-writer",
     "41-lease-timeline",
     "41-blind-window",
     "41-staircase"
   ],
   "42-authority-boundaries": [
+    "42-mobile-example",
     "42-gatekeeper",
     "42-scoreboard",
     "42-lattice"
   ],
   "44-trace-sampling": [
+    "44-mobile-example",
     "44-funnel",
     "44-balance",
     "44-slot-machine"
   ],
   "45-calibration-abstention": [
+    "45-mobile-example",
     "45-threshold-gate",
     "45-risk-staircase",
     "45-brier-u",
     "45-cost-scale"
   ],
   "47-discounted-returns": [
+    "47-mobile-example",
     "47-shrinking-coins",
     "47-gamma-horizons",
     "47-backward-scan"
   ],
   "50-dpo-loss": [
+    "50-mobile-example",
     "50-dpo-preference",
     "50-dpo-dominoes",
     "50-dpo-beta"
   ],
   "63-maxsim": [
+    "63-mobile-example",
     "63-two-towers",
     "63-maxsim-hunt",
     "63-doc-length"
   ],
   "68-cosine-geometry": [
+    "68-mobile-example",
     "68-dot-vs-cosine",
     "68-scale-flip",
     "68-three-pairs"
   ],
   "86-mcnemar": [
+    "86-mobile-example",
     "86-paired-table",
     "86-equal-delta",
     "86-coin-split",
     "86-tiny-evidence"
   ],
   "87-error-budget": [
+    "87-mobile-example",
     "87-fuel-tank",
     "87-burn-duration",
     "87-hourglasses",
     "87-noisy-phones"
   ],
   "52-reinforce-bandit": [
+    "52-mobile-example",
     "52-slot-machine",
     "52-two-dice",
     "52-balance-scale"
   ],
   "53-beam-search": [
+    "53-mobile-example",
     "53-beam-tree",
     "53-two-roads",
     "53-domino-logs"
   ],
   "55-kv-memory": [
+    "55-mobile-example",
     "55-waste-last-page",
     "55-page-size-waste",
     "55-kv-glass"
   ],
   "60-file-windows": [
+    "60-mobile-example",
     "60-cap-window",
     "60-three-designs",
     "60-number-line"
   ],
   "61-guarded-edits": [
+    "61-mobile-example",
     "61-fingerprint-digest",
     "61-line-vs-file-hash",
     "61-retry-curve"
   ],
   "62-pass-at-k": [
+    "62-mobile-example",
     "62-counting-pairs",
     "62-two-hats",
     "62-average-buckets"
   ],
   "66-masked-nll": [
+    "66-mobile-example",
     "66-masked-mean",
     "66-gradient-buckets",
     "66-logsumexp-bound"
   ],
   "69-stop-sequences": [
+    "69-mobile-example",
     "69-conveyor-gate",
     "69-buffer-box",
     "69-cost-coins"
   ],
   "71-q-learning": [
+    "71-mobile-example",
     "71-one-step",
     "71-two-paths",
     "71-staircase"
   ],
   "72-rloo": [
+    "72-mobile-example",
     "72-scorecards",
     "72-target",
     "72-dice"
   ],
   "73-reward-audit": [
+    "73-mobile-example",
     "73-marking-homework",
     "73-best-of-n",
     "73-funnel-certainty"
   ],
   "76-best-of-n": [
+    "76-mobile-example",
     "76-budget-doors",
     "76-oracle-floor",
     "76-noise-wins"
   ],
   "77-a-star": [
+    "77-mobile-example",
     "77-courier-crossroads",
     "77-trace-heap",
     "77-overestimate",
     "77-four-searches"
   ],
   "79-critical-path": [
+    "79-mobile-example",
     "79-dag-chain",
     "79-timeline-slack",
     "79-one-worker",
     "79-four-methods"
   ],
   "80-weighted-lru": [
+    "80-mobile-example",
     "80-eviction-jar",
     "80-three-jars",
     "80-eviction-regret"
   ],
   "82-memory-ranking": [
+    "82-mobile-example",
     "82-two-cards",
     "82-crossing-curves",
     "82-decay-halving"
   ],
   "85-ece": [
+    "85-mobile-example",
     "85-calibration-gap",
     "85-bin-split",
     "85-two-diagrams"
   ],
   "89-import-graph": [
+    "89-mobile-example",
     "89-import-names",
     "89-relative-dots",
     "89-resolution-machine"
   ],
   "98-stream-latency": [
+    "98-mobile-example",
     "98-timeline",
     "98-the-stall",
     "98-elapsed-bar"
   ],
   "100-vad-turns": [
+    "100-mobile-example",
     "100-turn-frames",
     "100-pause-threshold",
     "100-state-machine",
     "100-endpoint-delay"
   ],
   "07-workflows-planning": [
+    "07-mobile-example",
     "07-refund-plan",
     "07-serial-parallel",
     "07-layers"
   ],
   "14-evaluation": [
+    "14-mobile-example",
     "14-shop-counter",
     "14-paired-runners",
     "14-three-evaluators"
   ],
   "39-sql-transactions": [
+    "39-mobile-example",
     "39-atomic-commit",
     "39-ledger-four-calls",
     "39-lost-update",
     "39-balance-scale"
   ],
   "43-memory-lineage": [
+    "43-mobile-example",
     "43-iceberg",
     "43-impact-graph",
     "43-river-delta"
   ],
   "46-grouped-eval-splits": [
+    "46-mobile-example",
     "46-grouped-wall",
     "46-grouped-links",
     "46-grouped-spread",
     "46-grouped-giant"
   ],
   "48-gae": [
+    "48-mobile-example",
     "48-chess-coach",
     "48-bias-variance-scale",
     "48-telescoping"
   ],
   "88-fair-queue": [
+    "88-mobile-example",
     "88-piggy-banks",
     "88-equal-work",
     "88-staircase-jump"
   ],
   "56-prefix-cache": [
+    "56-mobile-example",
     "56-shared-trunk",
     "56-two-buckets",
     "56-prune-tree"
   ],
   "58-continuous-batching": [
+    "58-mobile-example",
     "58-static-vs-continuous",
     "58-same-schedule",
     "58-aging"
   ],
   "59-ast-index": [
+    "59-mobile-example",
     "59-qualified-tree",
     "59-name-only",
     "59-file-bar"
   ],
   "64-constrained-decoding": [
+    "64-mobile-example",
     "64-renormalize",
     "64-guardrail",
     "64-scan-vs-trie"
   ],
   "65-bpe": [
+    "65-mobile-example",
     "65-overlap-merge",
     "65-packing",
     "65-rescan"
   ],
   "67-information-theory": [
+    "67-mobile-example",
     "67-info-bars",
     "67-info-log-tangent",
     "67-info-entropy-hill"
   ],
   "70-value-iteration": [
+    "70-mobile-example",
     "70-self-loop",
     "70-contraction",
     "70-discount-tail"
   ],
   "74-ucb": [
+    "74-mobile-example",
     "74-two-machines",
     "74-regret-stairs",
     "74-funnel"
   ],
   "75-self-consistency": [
+    "75-mobile-example",
     "75-ballot-count",
     "75-majority-coins",
     "75-shared-mistake"
   ],
   "78-mcts": [
+    "78-mobile-example",
     "78-mcts-visits",
     "78-mcts-footprints",
     "78-mcts-coin-flip",
     "78-mcts-four-strategies"
   ],
   "81-memory-ttl": [
+    "81-mobile-example",
     "81-ttl-timeline",
     "81-ttl-staircase",
     "81-ttl-states"
   ],
   "83-mmr": [
+    "83-mobile-example",
     "83-market-picks",
     "83-crossing-lines",
     "83-team-picks"
   ],
   "84-evidence-cover": [
+    "84-mobile-example",
     "84-lunchbox",
     "84-shared-token",
     "84-market-scale"
   ],
   "90-change-impact": [
+    "90-mobile-example",
     "90-reverse-arrows",
     "90-layer-stack",
     "90-scc-condense"
   ],
   "91-line-hunks": [
+    "91-mobile-example",
     "91-descending-hunks",
     "91-shift-bug",
     "91-offset"
   ],
   "92-path-boundary": [
+    "92-mobile-example",
     "92-prefix-trap",
     "92-depth-stairs",
     "92-defense-cake"
   ],
   "93-test-selection": [
+    "93-mobile-example",
     "93-market-stall",
     "93-cheap-trap",
     "93-relay-race"
   ],
   "94-context-dependencies": [
+    "94-mobile-example",
     "94-context-shared-base",
     "94-context-subsets",
     "94-context-nested"
   ],
   "95-egress-policy": [
+    "95-mobile-example",
     "95-bouncer-door",
     "95-fence-line",
     "95-counting-hosts"
   ],
   "96-saga": [
+    "96-mobile-example",
     "96-forward-back",
     "96-block-tower",
     "96-staircase-cost"
   ],
   "97-deadline-propagation": [
+    "97-mobile-example",
     "97-timeline-flag",
     "97-two-budgets",
     "97-number-line"
   ],
   "99-temporal-alignment": [
+    "99-mobile-example",
     "99-window-edges",
     "99-two-clocks",
     "99-iou",
     "99-tolerance"
   ],
   "29-approval": [
+    "29-mobile-example",
     "29-bouncer",
     "29-cents-dollars",
     "29-jar-scale"
   ],
   "12-multi-agent": [
+    "12-mobile-example",
     "12-handoff-chain",
     "12-token-cost",
     "12-pattern-tree"
   ],
   "04-llm-foundations": [
+    "04-mobile-example",
     "04-tokenizer-scissors",
     "04-validation-sieves",
     "04-temperature-bars"
   ],
   "21-chunking": [
+    "21-mobile-example",
     "21-window-stride",
     "21-worked-example",
     "21-tradeoffs",
@@ -525,6 +620,7 @@
     "21-count-windows"
   ],
   "22-bm25": [
+    "22-mobile-example",
     "22-rarity",
     "22-worked-example",
     "22-vs-dense",
@@ -532,6 +628,7 @@
     "22-saturation-math"
   ],
   "23-hybrid": [
+    "23-mobile-example",
     "23-candidate-set",
     "23-worked-example",
     "23-hybrid-pipeline",
@@ -539,6 +636,7 @@
     "23-threshold"
   ],
   "38-backpressure": [
+    "38-blocking-trace",
     "38-bounded-queue",
     "38-three-workers",
     "38-three-choices",
@@ -547,6 +645,7 @@
     "38-littles-law"
   ],
   "31-rate-limit": [
+    "31-mobile-example",
     "31-bucket-flow",
     "31-worked-trace",
     "31-fixed-window-burst",

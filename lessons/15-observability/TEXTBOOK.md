@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 14, especially the agent loop and evaluation
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have summarized a real set of spans by hand and in code, and you will know exactly why a percentile is not an average. Second pass: Sections 5–9, then design the trace experiment in Section 12, Q4, and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 5 and 7 exists. Read them in that order and the critical path will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The agent took nine seconds. Where did they go?
+
+Nineteen calls take 10 ms and one takes 1,000 ms. Does this lab's p95 expose the one slow call?
+
+![Three-panel example: Sort call durations — 19 × 10 ms; 1 × 1,000 ms — A single long wait sits in the tail. / Apply nearest-rank p95 — Item 19 → 10 ms — ceil(0.95 × 20) = 19. / Inspect the rest of the tail — Maximum → 1,000 ms — One percentile doesn't tell the whole story.](../../docs/diagrams/textbook/15-mobile-example.svg)
+**Figure 15.1.** One percentile doesn't tell the whole story.
 
 Imagine you run the shop from Lesson 14. A customer asks where order A100 is. Your agent answers correctly, but it takes nine seconds, and the customer has already opened a second chat window to complain about the wait. Nine seconds is not a catastrophe. It is a question: where did the nine seconds go?
 
@@ -112,7 +120,7 @@ The third line is the invalid-duration rule: a duration of $-1$ milliseconds is 
 
 ![Waterfall of one request with p50 at 10 ms and p95 at 19 ms](../../docs/diagrams/textbook/15-waterfall.svg)
 
-**Figure 15.1.** One request's waterfall: two long bars overlap in time, one short red bar is the failed span; the ruler reads p50 10 ms and p95 19 ms, the 19th of 20 sorted durations.
+**Figure 15.2.** One request's waterfall: two long bars overlap in time, one short red bar is the failed span; the ruler reads p50 10 ms and p95 19 ms, the 19th of 20 sorted durations.
 
 Now the worked examples that make percentiles concrete. Run `summarize` on the integers $1$ through $100$:
 
@@ -268,7 +276,7 @@ That is a deliberate teaching choice, and the stretch assignment in the lesson a
 
 ![Span family tree: request 1000 ms, two overlapping 800 ms children, one orphan](../../docs/diagrams/textbook/15-span-tree.svg)
 
-**Figure 15.2.** A request of 1000 ms contains two overlapping 800 ms children; the orphan span's dashed line points at a parent that never arrived.
+**Figure 15.3.** A request of 1000 ms contains two overlapping 800 ms children; the orphan span's dashed line points at a parent that never arrived.
 
 The tree also gives you the vocabulary for the four slow-agent causes from Section 1. Many sequential tool calls are a deep chain: each child waits for the previous one, and the critical path is the whole chain. A slow provider is one fat bar on the critical path. Retries are repeated siblings under the same parent, each one adding its duration to the parent's.
 
@@ -341,7 +349,7 @@ Three kinds of observability sit on the same spectrum, and choosing between them
 **Traces** answer "in what order, and how long?" They connect spans into a tree for one request, and the tree shows the critical path, the parallel work, and the attribution. Their strength is diagnosis: a trace says which span is on the critical path and which one is not. Their weakness is cost and incompleteness: traces are the most expensive instrument to store, and a trace with a missing span misleads in exactly the way Section 5 warned about. Use traces to diagnose what the metrics noticed.
 
 ![Three panels: a gauge with the p95 needle for metrics, a span tree with the critical path highlighted for traces, and a magnifying glass over one log line, chained by arrows: metric notices, trace diagnoses, log explains](../../docs/diagrams/textbook/15-three-instruments.svg)
-**Figure 15.3.** Three instruments, one chain: the metric's gauge notices the rising p95, the trace's span tree diagnoses the slow span on the critical path, the log's magnifying glass explains the error in one line. Section 10.
+**Figure 15.4.** Three instruments, one chain: the metric's gauge notices the rising p95, the trace's span tree diagnoses the slow span on the critical path, the log's magnifying glass explains the error in one line. Section 10.
 
 These three compose. A metric alerts on a rising p95, a trace shows the slow span on the critical path, and a log shows the error message inside that span. The rule for choosing is simple, and it is worth memorizing:
 

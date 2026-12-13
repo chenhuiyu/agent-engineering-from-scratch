@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 51–52, especially GRPO advantages (Lesson 51) and REINFORCE (Lesson 52)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed leave-one-out advantages by hand, run them in code, and seen why including your own reward in the baseline shrinks the gradient. Second pass: Sections 5–9, then follow the research protocol in [the deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the scaling factor will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a group
+
+Three completions score 5, 2, and 2. How does including the top completion in its own baseline change its advantage?
+
+![Three-panel example: Current sample — Reward 5 — Compute this sample's advantage / Leave-one-out baseline — Baseline: (2+2)/2 = 2 — Advantage is 5−2 = 3 / Include its own reward — Group mean: 3 — Advantage shrinks to 2](../../docs/diagrams/textbook/72-mobile-example.svg)
+**Figure 72.1.** Advantage shrinks to 2.
 
 Imagine you ask a language model to answer one question four times, and you score the four answers: $0$, $1$, $2$, and $2$. The first answer was wrong, the second was partly right, and the last two were good. You want to train the model to produce more answers like the good ones and fewer like the wrong one. How do you turn four scores into a learning signal?
 
@@ -91,7 +99,7 @@ One more distinction, because it prevents a common confusion later: RLOO is a **
 Let us compute the advantages by hand for two groups. The first is the lab's test case: rewards $[0, 1, 2]$, so $G = 3$. The second is the deep dive's counterexample: rewards $[1, 0, 0]$. Work both slowly, because every later section refers back to these numbers.
 
 ![Four students holding scorecards 0, 1, 2, 2 while the teacher covers the graded student’s own card](../../docs/diagrams/textbook/72-scorecards.svg)
-**Figure 72.1.** Four students hold scorecards 0, 1, 2, 2. Each student’s baseline comes from the other three cards only — the teacher covers the student’s own card while grading.
+**Figure 72.2.** Four students hold scorecards 0, 1, 2, 2. Each student’s baseline comes from the other three cards only — the teacher covers the student’s own card while grading.
 
 **Group one: $[0, 1, 2]$.** The total is $0 + 1 + 2 = 3$. For sample $1$, with reward $0$, the baseline is the mean of the others: $b_1 = \frac{1 + 2}{2} = 1.5$, so the advantage is $A_1 = 0 - 1.5 = -1.5$. For sample $2$, with reward $1$, the baseline is $b_2 = \frac{0 + 2}{2} = 1$, so $A_2 = 1 - 1 = 0$.
 
@@ -227,7 +235,7 @@ At $G = 4$ the gradient shrinks by $25\%$; at $G = 2$ it shrinks by $50\%$, and 
 With the RLOO baseline, the mean is $0.2488$ — unbiased, matching the exact $0.25$ within sampling error — and the variance is $0.01055$, lower than no baseline's $0.01585$ but higher than the inclusive mean's $0.00593$. RLOO sits between the two: it keeps the unbiasedness of no baseline and captures part of the variance reduction of centering. That is the trade it offers. It does not give you the lowest variance. It gives you the lowest variance among the unbiased options.
 
 ![Three arrows on three targets: no baseline lands on target but wobbles widely, the inclusive mean lands tight but low, RLOO lands on target with a medium wobble](../../docs/diagrams/textbook/72-target.svg)
-**Figure 72.2.** No baseline is unbiased but wobbles widely; the inclusive mean is tight but off-center (biased); RLOO is on target with a medium wobble. Bias is where the arrow points, variance is how much it wobbles.
+**Figure 72.3.** No baseline is unbiased but wobbles widely; the inclusive mean is tight but off-center (biased); RLOO is on target with a medium wobble. Bias is where the arrow points, variance is how much it wobbles.
 
 Now the group-size effect, because it reverses the story at small $G$. At $G = 2$, the same experiment gives: no baseline, mean $0.2516$ and variance $0.03153$; inclusive mean, mean $0.1239$ and variance $0.01562$; RLOO, mean $0.2477$ and variance $0.06249$. RLOO is still unbiased, but its variance is now *double* the no-baseline variance.
 
@@ -296,7 +304,7 @@ $$\mathbb{E}\left[ (r_i - b_i) \nabla_\theta \log \pi(a_i) \right] = \mathbb{E}[
 Here $r_i$ is the reward of sample $i$, $b_i$ is its leave-one-out baseline, $a_i$ is its sampled action, and $J(\theta)$ is the expected reward. That is the general unbiasedness proof. Section 7 was the Bernoulli special case; this is the same argument with the policy left general.
 
 ![Four dice in four separate boxes rolling on their own, arrows feeding the fourth box’s baseline, and four chained dice sharing one roll under a big red X](../../docs/diagrams/textbook/72-dice.svg)
-**Figure 72.3.** Four independent rolls: each baseline is built from the other three boxes. Chain the dice to one shared roll and the independence — and the unbiasedness — is gone.
+**Figure 72.4.** Four independent rolls: each baseline is built from the other three boxes. Chain the dice to one shared roll and the independence — and the unbiasedness — is gone.
 
 The independence assumption is doing all the work, so it deserves a second look. "Independent given the prompt" means the completions are sampled independently from the same policy, with no shared randomness. In practice, groups often share something: a retrieved document, a sampled prefix, a temperature setting, a decoding seed.
 

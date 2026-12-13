@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–04 and Lesson 19, especially streaming (Lesson 19)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a stop sequence across a chunk boundary by hand and in code, and you will know exactly which tokens may be emitted and which must be held back.
 
 Second pass: Sections 5–9, then enumerate every chunk split of a short stream and check that the answer never changes. The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the buffer will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a clean ending
+
+The stop pattern is [2, 3]. You receive 2 and then 4. When is it safe to release 2 to the caller?
+
+![Three-panel example: Possible pattern start — Read 2 — Hold it instead of emitting it / Next token mismatches — Then read 4 — The two tokens are not a stop / Release the safe tokens — Emit 2, 4 — Had 3 arrived, neither would be emitted](../../docs/diagrams/textbook/69-mobile-example.svg)
+**Figure 69.1.** Had 3 arrived, neither would be emitted.
 
 Imagine you stream a model's answer to a user, token by token, as it arrives. The model is supposed to stop after the answer, and the stop signal is a fixed sequence of tokens — say `END`, or in this chapter's token IDs, the sequence $[2, 3]$. The problem is that the tokens do not arrive in one piece.
 
@@ -136,7 +144,7 @@ No. So the buffer is resolved from the front: emit the first $2$, leaving the bu
 A matcher that discarded the whole buffer on a mismatch would have thrown away the second $2$ — and with it, the stop. A matcher that searched each chunk for $[2, 3]$ as a contiguous block would have found it here, but it would have missed the cross-chunk case above. Only the buffer handles both.
 
 ![Checkpoint on a conveyor belt](../../docs/diagrams/textbook/69-conveyor-gate.svg)
-**Figure 69.1.** The gate holds token 2 as a possible stop, lets 1 through, and stops at 3 — token 4 is never read.
+**Figure 69.2.** The gate holds token 2 as a possible stop, lets 1 through, and stops at 3 — token 4 is never read.
 
 ### The character run, worked by hand
 
@@ -256,7 +264,7 @@ There is a second consequence worth stating plainly. The bound is also a latency
 For a stop of length $3$, the user sees everything except possibly the last $2$ tokens, which arrive as soon as the next token resolves them. Streaming stays streaming: the delay is constant, not proportional to the stream.
 
 ![The buffer: two tokens wide](../../docs/diagrams/textbook/69-buffer-box.svg)
-**Figure 69.2.** The buffer never holds more than |S| − 1 tokens: a narrow gate the whole stream passes through.
+**Figure 69.3.** The buffer never holds more than |S| − 1 tokens: a narrow gate the whole stream passes through.
 
 One more consequence deserves a line of its own. The invariant is what makes the `while` loop correct, and the `while` loop is what maintains the invariant — the two are the same fact viewed from two sides. If you ever modify the matcher, preserve the invariant first and the code second: any change that lets the buffer hold a non-prefix of $S$ has broken the matcher, even if every test still passes, because the next token will be judged against a buffer that means nothing.
 
@@ -333,7 +341,7 @@ For $K = 1{,}000$ chunks of $c = 10$ tokens and $|S| = 4$, that is roughly $4 \t
 There is a second cost, and it is paid by the caller rather than the matcher. The matcher returns as soon as the stop completes, which means the caller must be prepared to stop reading — to cancel the generator, close the connection, or abandon the remaining chunks. A caller that keeps reading after the matcher returns has defeated the no-read-after-stop guarantee from the other side: the tokens were not consumed by the matcher, but they were still produced, and producing them may have cost a model call. The guarantee is a contract with two sides, and the caller's side is to stop asking.
 
 ![Two piles of coins: quadratic vs linear](../../docs/diagrams/textbook/69-cost-coins.svg)
-**Figure 69.3.** Rescanning after every chunk grows quadratically; one buffer pass grows linearly.
+**Figure 69.4.** Rescanning after every chunk grows quadratically; one buffer pass grows linearly.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-token cost, repeated across a stream, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — a bounded buffer instead of a rescan, a failure table instead of a front-pop loop. That is what streaming engineering is.
 

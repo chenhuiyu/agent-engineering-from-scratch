@@ -4,11 +4,13 @@
 
 **级别：** 进阶 · **建议用时：** 含练习 3–5 小时 · **前置知识：** 第 6–11 课，尤其是 Agent 循环（第 6 课）和工作流（第 7 课）
 
-**本章怎么读。** 第一遍读 1–4 节，然后做 [exercise.py](exercise.py) 里的实验。读完这一遍，你会亲手把一个任务路由给专家，也会确切知道一次交接带走了什么。第二遍读 5–9 节，然后在 worked example 里一次只改一个东西，重新测一遍。7、8 两节的数学，是 4、5 两节那些工程做法存在的原因。按这个顺序读，公式会像是推导出来的，而不是从天上掉下来的。
+**直达：** [跑代码](#chapter-section-4) · [看边界](#chapter-section-5) · [做练习](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>展开本章目录与阅读建议</summary>
 
-## 本章导航
+**本章怎么读。** 第一遍读 1–4 节，然后做 [exercise.py](exercise.py) 里的实验。读完这一遍，你会亲手把一个任务路由给专家，也会确切知道一次交接带走了什么。第二遍读 5–9 节，然后在 worked example 里一次只改一个东西，重新测一遍。7、8 两节的数学，是 4、5 两节那些工程做法存在的原因。按这个顺序读，公式会像是推导出来的，而不是从天上掉下来的。
 
 新手：按第一遍顺序阅读，再做编程练习；已有基础：直接进入第二遍，按需回查概念。
 
@@ -34,11 +36,17 @@
 - [12. 带完整解答的练习](#chapter-section-12)
 - [13. 小结与下一步](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. 一个需要路由器的团队
+
+路由员把问题交给账单助手，账单助手又退回来。还剩交接预算，是不是就能继续？
+
+![三格示例：首次交接 — Router → Billing — 记录已访问 Router。 / 对方退回 — Billing → Router — Router 已经处理过。 / 循环守卫 — 直接报错 — 不是等预算耗尽才停止。](../../docs/diagrams/textbook/12-mobile-example.zh-CN.svg)
+**图 12.1.** 不是等预算耗尽才停止。
 
 想象你负责一家小网店的客服团队。一个 Agent 处理一切：账单问题、物流问题、退款问题、生气的顾客、有耐心的顾客。一开始管用，后来就不管用了。Agent 的提示词背着每个领域的知识和每个领域的工具，每上一条新产品线就长一点。它把账单政策和物流政策搞混。它很慢，因为每个问题都要为整个提示词付钱。它出错时，没人能说清是它哪部分知识错了，因为一切都住在同一个地方。
 
@@ -101,7 +109,7 @@ handoff("router", {"router": lambda: {"next": "billing"},
 运行时顺着指针走：检查 `"billing"`，标记为已访问，调用它的 handler。handler 返回 `{"answer": "ok"}`。运行时立即返回 `"ok"`。两跳，一个答案，不再交接。
 
 ![router 交给 billing，billing 立即回答 ok；4 跳预算中用了 2 跳](../../docs/diagrams/textbook/12-handoff-chain.zh-CN.svg)
-**图 12.1.** router 交给 billing，billing 立即返回 `"ok"`。预算 4 跳中用了 2 跳；已访问集合每跳加一个名字，答案一到就立即返回，不再交接。
+**图 12.2.** router 交给 billing，billing 立即返回 `"ok"`。预算 4 跳中用了 2 跳；已访问集合每跳加一个名字，答案一到就立即返回，不再交接。
 
 | 步骤 | 当前 Agent | 之前已访问 | handler 返回 | 结果 |
 |---|---|---|---|---|
@@ -287,7 +295,7 @@ $$P_{\text{chain}} = p^k$$
 $p = 0.90$、 $k = 4$ 时，是 $0.90^4 \approx 0.66$。 $p = 0.95$、 $k = 8$ 时，是 $0.95^8 \approx 0.66$。每次交接都是一次新的失败机会，这就是跳数预算之所以是安全机制、不只是成本控制的原因：它既限定账单，也限定指数。
 
 ![一个 Agent 5k token，三个 Agent 15k token，分成 router 和两个 specialist](../../docs/diagrams/textbook/12-token-cost.zh-CN.svg)
-**图 12.2.** 一个 Agent 花 5k token；三个 Agent 合成前花 15k token，即 3 ×（4k 输入 + 1k 输出），分成 router 和两个 specialist 三段。多出来的高度是重复的上下文，不是多出来的工作。
+**图 12.3.** 一个 Agent 花 5k token；三个 Agent 合成前花 15k token，即 3 ×（4k 输入 + 1k 输出），分成 router 和两个 specialist 三段。多出来的高度是重复的上下文，不是多出来的工作。
 
 现在说假定，因为假定和公式本身一样重要。token 求和假定了每个 Agent 的输入是独立的，这是悲观的情况：共享上下文的 Agent 每个都要付一次钱，求和把每个副本都数进去了。链的公式假定了各跳是独立的，这在错误的方向上是乐观的：共享模型、提示词或上下文的 Agent 倾向于一起犯同样的错误，所以它们的错误是相关的而不是独立的，链失败的频率比 $p^k$ 预测的更高。
 
@@ -330,7 +338,7 @@ $p = 0.90$、 $k = 4$ 时，是 $0.90^4 \approx 0.66$。 $p = 0.95$、 $k = 8$ �
 这四个可以组合。路由器可以交接给编排器，编排器可以扇出给 worker，监督者可以仲裁扇出的提议。
 
 ![一个任务分出 router、orchestrator、fan-out、supervisor 四种结构](../../docs/diagrams/textbook/12-pattern-tree.zh-CN.svg)
-**图 12.3.** 一个任务分出四种结构：router 委派给一位专家，orchestrator 拆分与合并，fan-out 收集多个提议，supervisor 仲裁分歧。先用一个 Agent，只有任务确实需要时才加一种结构。
+**图 12.4.** 一个任务分出四种结构：router 委派给一位专家，orchestrator 拆分与合并，fan-out 收集多个提议，supervisor 仲裁分歧。先用一个 Agent，只有任务确实需要时才加一种结构。
 
 选择的规则很简单，值得背下来：
 

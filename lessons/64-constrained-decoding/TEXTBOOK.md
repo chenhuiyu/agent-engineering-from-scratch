@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–04, especially LLM foundations (Lesson 04)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed an allowed-next set by hand and in code, and you will know exactly when a generation is already doomed. Second pass: Sections 5–9, then follow the research protocol in [the deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the mask will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a guardrail
+
+The only valid answers are CAT FOOD and CAT LITTER. Should the decoder allow CALL after producing CAT?
+
+![Three-panel example: Keep an extendable prefix — CAT — FOOD and LITTER can complete it / Mask invalid successors — CAT CALL — No allowed answer starts this way / Stop at a valid endpoint — CAT FOOD — A complete answer may end](../../docs/diagrams/textbook/64-mobile-example.svg)
+**Figure 64.1.** A complete answer may end.
 
 Imagine you ask a chatbot to call a tool, and it must answer with JSON: `{"action": "lookup", "order": "A100"}`. The model writes `{"action": "lookup", "order": "A100"` — and then keeps going. It adds a chatty sentence. It forgets the closing brace. Your parser chokes, the tool never runs, and the user gets an error for a task the model basically understood.
 
@@ -127,7 +135,7 @@ Now put probabilities on the tokens. Suppose after prefix $[1]$ the model assign
 The normalizer is the total allowed mass: $Z = 0.3 + 0.1 = 0.4$. Here $Z = 0.4$ means 40% of the model's probability sits on tokens that can still lead to a valid output, and 60% sits on token $1$, which cannot. The constrained probabilities are $p'(2) = 0.3 / 0.4 = 0.75$ and $p'(3) = 0.1 / 0.4 = 0.25$. Token $1$ gets $p'(1) = 0$. Check the sum: $0.75 + 0.25 = 1$. The distribution is a distribution again.
 
 ![Renormalization: 0.6, 0.3, 0.1 become 0.75, 0.25](../../docs/diagrams/textbook/64-renormalize.svg)
-**Figure 64.1.** Banning token 1 (probability 0.6) leaves 0.3 and 0.1; dividing by the allowed mass 0.4 gives 0.75 and 0.25, which sum to 1 again.
+**Figure 64.2.** Banning token 1 (probability 0.6) leaves 0.3 and 0.1; dividing by the allowed mass 0.4 gives 0.75 and 0.25, which sum to 1 again.
 
 Notice what renormalization does and does not do. It preserves the *relative* odds of the allowed tokens: $0.3 / 0.1 = 3$, and $0.75 / 0.25 = 3$. Token $2$ was three times as likely as token $3$ before masking, and it is still three times as likely after. What changes is the absolute scale: both probabilities grow, because the disallowed mass is redistributed proportionally. Masking without renormalization would leave a distribution that sums to $0.4$, which no sampler can use.
 
@@ -241,7 +249,7 @@ The reason is the chain rule: the probability of a full sequence $s = (s_1, \ldo
 So the masked sampler draws $s$ with probability $p(s) / p(L)$, which is the conditional distribution $p(s \mid s \in L)$. Masking is not an approximation of conditioning. For a finite language, it is conditioning, computed one step at a time.
 
 ![The mask is a guardrail, not a flowchart](../../docs/diagrams/textbook/64-guardrail.svg)
-**Figure 64.2.** The mask is a guardrail: the left path is a dead end after one step, while the fenced path keeps every step extendable all the way to the finish flag.
+**Figure 64.3.** The mask is a guardrail: the left path is a dead end after one step, while the fenced path keeps every step extendable all the way to the finish flag.
 
 That equivalence is the reason the mask must be applied **before** sampling, not after. If you sample first and mask second, you have already committed to a token that may be outside the language, and the conditional distribution is gone — you are left with rejection, retry, and repair. If you mask first, the sampler never sees the disallowed tokens at all, and the output distribution is exactly the conditioned one. The order of two operations — mask, then sample — is the whole technique.
 
@@ -320,7 +328,7 @@ A batch of $B$ sequences needs $B$ masks per step. The masks are small — a set
 Sparse is not an optimization here. It is the difference between a mask that costs more than the model and a mask that costs almost nothing.
 
 ![Scan cost vs trie cost](../../docs/diagrams/textbook/64-scan-vs-trie.svg)
-**Figure 64.3.** Scan cost is a tall pile that grows with language size and steps; trie cost stays low after a single build payment. The numbers are the worked example in the text (N = 10,000, L̄ = 20, H = 20), not a benchmark.
+**Figure 64.4.** Scan cost is a tall pile that grows with language size and steps; trie cost stays low after a single build payment. The numbers are the worked example in the text (N = 10,000, L̄ = 20, H = 20), not a benchmark.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-step cost, repeated across a horizon and a language, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — a trie instead of a scan, a sparse mask instead of a dense one. That is what constrained decoding engineering is.
 

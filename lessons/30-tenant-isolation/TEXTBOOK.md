@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 09 and 16, especially retrieval (Lesson 09) and security boundaries (Lesson 16)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a retriever that returns only its own tenant's documents or explicitly public ones, and a concrete sense of what a filter in the wrong place can and cannot leak.
 
 Second pass: Sections 5–9, then build the multi-tenant cache extension from the deep dive and change one scope at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the prefilter will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A private document that scored 99
+
+A belongs to your tenant; B and C belong to others but score higher. If the user asks for the top two hits, what can the search return?
+
+![Three-panel example: Candidate scores — B: .99  C: .91  A: .65 — Relevance is not authorization / Enforce isolation first — Only A: .65 remains — B and C never enter ranking / Top-two request — Return (A) — Do not fill the gap with private material](../../docs/diagrams/textbook/30-mobile-example.svg)
+**Figure 30.1.** Do not fill the gap with private material.
 
 Imagine you run a retrieval service shared by many customers. Each customer is a tenant: a company with its own documents, its own users, and its own secrets. Tenant A asks a question. The retriever searches all documents, ranks them by relevance, and returns the top few. Among them is a document belonging to tenant B, a contract with salary figures, and it matches tenant A's question almost perfectly — a relevance score of 99 out of 100. Tenant A's own best document scores 1.
 
@@ -92,7 +100,7 @@ Let us watch a single query go through the whole path. Tenant `a` asks for the t
 
 ![Librarian hands the allowed books to reader A while the locked book stays on the shelf](../../docs/diagrams/textbook/30-librarian.svg)
 
-**Figure 30.1.** The librarian hands the books the reader is allowed to see — mine (score 1) and public (score 2) — to reader A, while the locked book B only (score 99) stays on the shelf. The lock decides, not the score.
+**Figure 30.2.** The librarian hands the books the reader is allowed to see — mine (score 1) and public (score 2) — to reader A, while the locked book B only (score 99) stays on the shelf. The lock decides, not the score.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -217,7 +225,7 @@ Same store, same query, same top-5 request: the prefilter finds everything the t
 
 ![Two funnels: filter first finds a1, rank first clogs and finds nothing](../../docs/diagrams/textbook/30-funnels.svg)
 
-**Figure 30.2.** Filter first: five marbles pour through and a1 drops out. Rank first: the same five marbles clog the funnel and nothing comes out — recall 0.
+**Figure 30.3.** Filter first: five marbles pour through and a1 drops out. Rank first: the same five marbles clog the funnel and nothing comes out — recall 0.
 
 Now the assumptions, because they matter as much as the formulas. The recall arithmetic assumed the relevance set is known — in the lab it is, because the fixtures are tiny and hand-built. In production, relevance is judged, not given, and a recall of 1 on a frozen fixture is not a recall of 1 on live traffic.
 
@@ -275,7 +283,7 @@ That is the price of isolation in the cache, and it is linear in $T$ — ten ten
 
 ![Lockers A, B, C hold their own papers; the shared shelf spills papers](../../docs/diagrams/textbook/30-lockers.svg)
 
-**Figure 30.3.** Lockers A, B, and C each hold their own papers; the open shelf labeled shared spills papers that belong to no one in particular. A shared shelf is a leak with a hit rate.
+**Figure 30.4.** Lockers A, B, and C each hold their own papers; the open shelf labeled shared spills papers that belong to no one in particular. A shared shelf is a leak with a hit rate.
 
 Now the assumptions. The arithmetic assumed the scan is a single pass and the sort dominates only when $M$ is large. Real systems violate both: the store is indexed, so the scan is not a scan at all but an index lookup scoped by tenant — which is faster, not slower — and the ranking is approximate, not exact, so the sort cost is not the real cost.
 

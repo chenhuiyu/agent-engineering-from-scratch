@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 49 and 66, especially the PPO objective (Lesson 49) and masked NLL (Lesson 66)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed entropy and KL divergence by hand and in code, and you will know exactly why KL is not symmetric. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the infinity in the code will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a measure of surprise
+
+A model assigns zero probability to a real event. Why can reversing KL turn infinity into a finite value?
+
+![Three-panel example: True distribution — P = (½, ½) — Either outcome can occur / Model distribution — Q = (1, 0) — It assigns zero to outcome two / Reverse the direction — KL(P∥Q) = infinity — Reverse KL is finite: ln 2](../../docs/diagrams/textbook/67-mobile-example.svg)
+**Figure 67.1.** Reverse KL is finite: ln 2.
 
 Imagine two weather forecasters. The first one always says there is a 50 percent chance of rain. The second one says there is a 90 percent chance of rain today and a 10 percent chance tomorrow. On a day when it rains, which forecaster was better? The first one assigned probability $0.5$ to the rain. The second one assigned probability $0.9$. The second one was more confident, and it was right, so it deserves the better score.
 
@@ -95,7 +103,7 @@ One more distinction, because it prevents a common confusion later: **entropy is
 Let us compute everything by hand for one pair of distributions. Take $p = [0.5, 0.5]$ and $q = [0.9, 0.1]$. Here $p$ is the true distribution — a fair coin — and $q$ is the model's distribution, which is confident that the first outcome will happen. Work each quantity slowly, because every later section refers back to these numbers.
 
 ![Two bar charts: p splits 0.5 and 0.5, q splits 0.9 and 0.1](../../docs/diagrams/textbook/67-info-bars.svg)
-**Figure 67.1.** p is the fair truth, 0.5 and 0.5; q is confident, 0.9 and 0.1. The arrow marks the gap: where the truth says 0.5, q says 0.9.
+**Figure 67.2.** p is the fair truth, 0.5 and 0.5; q is confident, 0.9 and 0.1. The arrow marks the gap: where the truth says 0.5, q says 0.9.
 
 **Entropy of $p$.** $H(p) = -(0.5 \log 0.5 + 0.5 \log 0.5) = -\log 0.5 = \log 2 \approx 0.6931$ nats. In bits, that is exactly $1$ bit: a fair coin carries one bit of uncertainty. This is the same $\log 2$ from Lesson 66, and it is no coincidence. The loss of a uniform model over two items is the entropy of the uniform distribution over two items.
 
@@ -225,7 +233,7 @@ The proof rests on one inequality about the logarithm: for every positive $x$, $
 You can verify it numerically: at $x = 0.5$, $\log 0.5 \approx -0.6931$ and $0.5 - 1 = -0.5$, and $-0.6931 \leq -0.5$. At $x = 2$, $\log 2 \approx 0.6931$ and $2 - 1 = 1$, and $0.6931 \leq 1$.
 
 ![The log x curve below its tangent x minus 1, with the gap shaded](../../docs/diagrams/textbook/67-info-log-tangent.svg)
-**Figure 67.2.** log x sits below its tangent x − 1, touching only at x = 1. The shaded slack between them is exactly the gap that makes KL divergence non-negative.
+**Figure 67.3.** log x sits below its tangent x − 1, touching only at x = 1. The shaded slack between them is exactly the gap that makes KL divergence non-negative.
 
 Now write the KL divergence with a minus sign in front, so the inequality can be applied:
 
@@ -279,7 +287,7 @@ The price grows fast as $q$ becomes confident about the wrong thing, because the
 The forward KL punishes a model that assigns tiny probability to a real event; the reverse KL punishes it far less. That asymmetry is the reason the training direction matters, and Section 10 works through what each direction optimizes.
 
 ![Entropy hill peaking at 0.5 with a thermometer and four temperature dots](../../docs/diagrams/textbook/67-info-entropy-hill.svg)
-**Figure 67.3.** Entropy peaks at p = 0.5 (log 2 ≈ 0.693 nats) and falls to 0 at certainty. The four temperatures climb the hill: T = 0.5 near the cold bottom, T = 10 near the hot peak.
+**Figure 67.4.** Entropy peaks at p = 0.5 (log 2 ≈ 0.693 nats) and falls to 0 at certainty. The four temperatures climb the hill: T = 0.5 near the cold bottom, T = 10 near the hot peak.
 
 Three quantities from this section are worth carrying into every training run. The entropy of the model's distribution says how uncertain it is. The KL divergence from the data distribution says how wrong it is. And the temperature says how much of the uncertainty is a choice rather than a property of the data. A model with low entropy can be right or wrong; a model with high KL is wrong whatever its entropy. Measure both, and do not let one stand in for the other.
 

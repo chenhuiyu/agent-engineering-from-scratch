@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–08, especially context engineering (Lesson 08)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working retriever and a concrete sense of what cosine similarity actually measures. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 4 and 7 is the reason the engineering in Sections 5, 6 and 8 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-11)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working retriever and a concrete sense of what cosine similarity actually measures. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 4 and 7 is the reason the engineering in Sections 5, 6 and 8 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -33,11 +35,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [11. Worked exercises with full solutions](#chapter-section-11)
 - [12. Summary and next step](#chapter-section-12)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question with a stale answer
+
+A retriever compares short and long vectors. Does a larger dot product always mean a closer match?
+
+![Three-panel example: Query direction — (1, 0) — Compare direction, not vector length. / A is aligned — (2, 0) → cosine 1 — Only dot product 2, but same direction. / B points away — (3, 4) → cosine 0.6 — Its dot product is larger; it ranks lower.](../../docs/diagrams/textbook/09-mobile-example.svg)
+**Figure 9.1.** Its dot product is larger; it ranks lower.
 
 Imagine you run a small online shop. Your return policy used to allow returns within sixty days. Yesterday, the company changed it to thirty days, and the new rule is written in the returns manual on your internal drive.
 
@@ -93,7 +101,7 @@ Notice the first two definitions. Retrieval and generation are separate jobs, an
 
 ![Two failure cards and one grounded answer: retrieval fails with only the shipping policy found, generation fails by writing 60 days despite finding 30 days, and the grounded answer says 30 days with source A](../../docs/diagrams/textbook/09-evidence.svg)
 
-**Figure 9.1.** Same question, two different failures. Retrieval fails when only the shipping paragraph is found — the honest answer is to abstain. Generation fails when the retriever found "30 days" and the model still writes "60 days". The grounded answer cites its source.
+**Figure 9.2.** Same question, two different failures. Retrieval fails when only the shipping paragraph is found — the honest answer is to abstain. Generation fails when the retriever found "30 days" and the model still writes "60 days". The grounded answer cites its source.
 
 > **Common mistake.** Judging a RAG system by whether its final answers look right. A right-looking answer can be right for the wrong reason — the model guessed from memory while the retriever failed silently. Judge retrieval and generation separately, or you will fix the wrong half of the system.
 
@@ -107,7 +115,7 @@ Let us watch a single question go through the whole pipeline. A customer asks: "
 
 ![RAG pipeline in three steps: retrieve the top two documents, pack source spans with their IDs, and verify each claim against the spans](../../docs/diagrams/textbook/09-concept.svg)
 
-**Figure 9.2.** Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.
+**Figure 9.3.** Retrieval and generation can fail independently. Evidence is retrieved first, packed with its sources, and only then used to generate an answer.
 
 Walk through it slowly, because every later section refers back to this pipeline.
 
@@ -159,7 +167,7 @@ By cosine, a and b tie — identical direction gives identical cosine, whatever 
 
 ![Four arrows from one dot: q pointing right, a and b pointing up-right with b twice as long as a, c pointing straight up; cosine values 0.707, 0.707, and 0](../../docs/diagrams/textbook/09-cosine.svg)
 
-**Figure 9.3.** Four vectors from one origin: q points right, a and b point up-right with b twice as long as a, and c points straight up. Cosine is 0.707 for both a and b and 0 for c — cosine measures direction, not length.
+**Figure 9.4.** Four vectors from one origin: q points right, a and b point up-right with b twice as long as a, and c points straight up. Cosine is 0.707 for both a and b and 0 for c — cosine measures direction, not length.
 
 That difference is the whole point. The dot product confuses "pointing the same way" with "being long". Cosine separates them: it measures direction only, and ignores magnitude entirely. Which one you want depends on what your embedding model was trained to mean. Some models are trained so that the dot product is the right score; others are trained so that cosine is. There is no universally best metric — the metric is part of the contract with the embedding model, and using the wrong one silently degrades ranking.
 
@@ -294,11 +302,11 @@ Only k = 2 with the rewrite reaches 1.0. The lesson generalizes: the k you choos
 
 ![One synonym fixes one query: without the rewrite, reimbursement matches nothing and the retriever returns document a; rewriting it to refund retrieves document c](../../docs/diagrams/textbook/09-worked.svg)
 
-**Figure 9.4.** A handcrafted alias maps reimbursement to refund; it is not a trained embedding. The alias fixes exactly the query it was written for.
+**Figure 9.5.** A handcrafted alias maps reimbursement to refund; it is not a trained embedding. The alias fixes exactly the query it was written for.
 
 ![Bar chart of all-evidence coverage for four synthetic queries: 0.5 with no rewrite, 0.75 with the rewrite at k=1, and 1.0 with the rewrite at k=2](../../docs/diagrams/textbook/09-quantitative.svg)
 
-**Figure 9.5.** Four synthetic queries; one requires two sources, so k = 1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k = 1, and 1.0 with the rewrite at k = 2.
+**Figure 9.6.** Four synthetic queries; one requires two sources, so k = 1 cannot cover all facts. All-evidence coverage is 0.5 without the rewrite, 0.75 with the rewrite at k = 1, and 1.0 with the rewrite at k = 2.
 
 > **Key idea.** A synonym rewrite is a handcrafted patch, not a learned retriever. It works on the four queries it was written for and says nothing about the fifth query, which will use a synonym nobody wrote down. The real fix is a dense retriever that learns relatedness from data — and the real danger is tuning the patch on the same questions you use to evaluate it. Never tune synonyms, thresholds, or weights on the test questions.
 
@@ -360,7 +368,7 @@ A reranker then reads the fused candidates — usually the top 20 or 50 — and 
 
 ![One question splits into two roads — a magnifying glass for exact word matching and a fishing net for meaning matching — both pouring into a funnel, then a judge's gavel picking the best](../../docs/diagrams/textbook/09-hybrid-funnel.svg)
 
-**Figure 9.6.** Lexical retrieval (exact words) and dense retrieval (meaning) both pour into the fusion funnel, and the reranker picks the best — but it cannot rescue a document that never arrived in the pool.
+**Figure 9.7.** Lexical retrieval (exact words) and dense retrieval (meaning) both pour into the fusion funnel, and the reranker picks the best — but it cannot rescue a document that never arrived in the pool.
 
 The full online sequence, in order, is: trusted identity, then access-control filtering, then query representation, then candidate retrieval, then fusion and reranking, then evidence packing, then generation, then citation and support checks. The order matters at both ends. Identity and filtering come first, because a document the user may not see must never reach the model. Citation and support checks come last, because a fluent answer with no supporting span is a claim, not a result.
 

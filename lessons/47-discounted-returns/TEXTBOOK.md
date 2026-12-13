@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 18, especially sampling (Lesson 18)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a discounted return by hand and in code, and you will know exactly what a terminal flag does to it. Second pass: Sections 5–9, then run the comparison in the extension design in Section 12 and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 scans backwards. Read them in that order and the reverse loop will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a discount
+
+An episode ends with a reward of 2; the next episode starts with 9. Should the return of the first episode include any of the 9?
+
+![Three-panel example: Next episode reward — Next step: 9 — It belongs to a different episode / This step is terminal — Reward 2, done = true — The future term is masked out / Return at this step — G = 2 — Adjacent records don't share a return](../../docs/diagrams/textbook/47-mobile-example.svg)
+**Figure 47.1.** Adjacent records don't share a return.
 
 Imagine you run a small delivery robot in a warehouse. It picks up a parcel, carries it across the floor, and drops it at the right shelf. Every time it does something useful, it gets a small reward: a point for picking up the parcel, a point for each metre it moves in the right direction, ten points for a correct delivery.
 
@@ -64,7 +72,7 @@ The mechanism that computes it is one short function, and it fits in nine lines.
 
 ![A delivery robot on a winding path with three reward coins shrinking with distance and a stop flag at the end](../../docs/diagrams/textbook/47-shrinking-coins.svg)
 
-**Figure 47.1.** A reward right next to the robot is worth its full value; further away it shrinks with distance, and the episode ends at the flag. A return is the discounted sum of everything that happens after a decision.
+**Figure 47.2.** A reward right next to the robot is worth its full value; further away it shrinks with distance, and the episode ends at the flag. A return is the discounted sum of everything that happens after a decision.
 
 <a name="chapter-section-2"></a>
 
@@ -265,7 +273,7 @@ In continuing tasks with no terminal state, there is no undiscounted return to c
 
 ![Three timelines for gamma 0.5, 0.9 and 0.99 with reward coins shrinking along each line](../../docs/diagrams/textbook/47-gamma-horizons.svg)
 
-**Figure 47.2.** The effective horizon is 1/(1 − γ): 2 steps for γ = 0.5, 10 for γ = 0.9, 100 for γ = 0.99. Turning γ from 0.9 to 0.99 makes the agent ten times more patient, not ten percent.
+**Figure 47.3.** The effective horizon is 1/(1 − γ): 2 steps for γ = 0.5, 10 for γ = 0.9, 100 for γ = 0.99. Turning γ from 0.9 to 0.99 makes the agent ten times more patient, not ten percent.
 
 <a name="chapter-section-7"></a>
 
@@ -337,7 +345,7 @@ Section 5 already said the bootstrap is load-bearing inside its segment; the exp
 
 ![A row of reward coins with values folding backwards, and the naive suffix sums beside the backward scan](../../docs/diagrams/textbook/47-backward-scan.svg)
 
-**Figure 47.3.** Each coin's value flows left into the return before it, multiplied by γ at each hop. The naive method adds up every suffix separately (O(T²)); the backward scan does one hop per step (O(T)).
+**Figure 47.4.** Each coin's value flows left into the return before it, multiplied by γ at each hop. The naive method adds up every suffix separately (O(T²)); the backward scan does one hop per step (O(T)).
 
 <a name="chapter-section-9"></a>
 

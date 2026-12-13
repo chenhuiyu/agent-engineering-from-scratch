@@ -4,11 +4,13 @@
 
 **Level:** L5 · **Suggested time:** 60–120 minutes with the exercises · **Prerequisites:** Lessons 06 (the agent loop) and 13 (harness engineering)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working bootstrap and a concrete sense of what a confidence interval can and cannot say. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 7 and 9 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-11)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working bootstrap and a concrete sense of what a confidence interval can and cannot say. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 7 and 9 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -33,11 +35,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [11. Worked exercises with full solutions](#chapter-section-11)
 - [12. Summary and next step](#chapter-section-12)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs pairing
+
+Both agents pass seven of ten tasks. Does that mean they pass the same seven? Align results by task before comparing versions.
+
+![Three-panel example: Matching outcomes — 6 both pass; 2 both fail — Eight outcomes did not change / Changed outcomes — 1 improvement; 1 regression — The changes cancel each other / Headline score — 7/10 → 7/10 — A zero gain can hide a regression](../../docs/diagrams/textbook/33-mobile-example.svg)
+**Figure 33.1.** A zero gain can hide a regression.
 
 Imagine you changed one line in a prompt. You run the old agent and the new agent on 100 questions. The old one solves 80. The new one solves 82. Is the new one better?
 
@@ -51,7 +59,7 @@ This chapter is about the discipline that separates "the number went up" from "t
 
 ![Freeze tasks, pair results, resample pairs](../../docs/diagrams/textbook/33-concept.svg)
 
-**Figure 33.1.** Freeze the task set, run both versions on the same tasks, pair the results per task, and resample the pairs. Each step protects the comparison from a different kind of self-deception.
+**Figure 33.2.** Freeze the task set, run both versions on the same tasks, pair the results per task, and resample the pairs. Each step protects the comparison from a different kind of self-deception.
 
 <a name="chapter-section-2"></a>
 
@@ -114,7 +122,7 @@ Four numbers do all the work:
 
 ![Both succeed 77, 5 improved and 3 regressed, both fail 15](../../docs/diagrams/textbook/33-worked.svg)
 
-**Figure 33.2.** The 100 tasks split into four groups. Only the 8 discordant tasks — 5 wins and 3 losses — carry information about the difference. The other 92 measure difficulty, not improvement.
+**Figure 33.3.** The 100 tasks split into four groups. Only the 8 discordant tasks — 5 wins and 3 losses — carry information about the difference. The other 92 measure difficulty, not improvement.
 
 Now compute delta. Each task contributes a difference $d_i = B_i - A_i$, where $B_i$ is the new version's score on task $i$ (1 for correct, 0 for wrong) and $A_i$ is the old version's score on the same task: $+1$ for a win, $-1$ for a loss, 0 for the other 92 tasks. The sum is 5 − 3 = 2. Divide by 100 tasks:
 
@@ -186,7 +194,7 @@ Each draw computes one mean difference, `statistics.mean(new[b] - old[a] for a, 
 
 ![One bag pairs, two bags break the pairing](../../docs/diagrams/textbook/33-paired-bags.svg)
 
-**Figure 33.3.** Drawing both scores from one bag keeps task 7's old score paired with task 7's new score; drawing from two bags compares old task 7 against new task 41, and the pairing is destroyed.
+**Figure 33.4.** Drawing both scores from one bag keeps task 7's old score paired with task 7's new score; drawing from two bags compares old task 7 against new task 41, and the pairing is destroyed.
 
 `experiment` builds the fixture from Section 3. Look at how `new` is constructed: `[1]*77 + [0]*3 + [1]*5 + [0]*15`. The four blocks are the four cells of the table — 77 both succeed, 3 only old, 5 only new, 15 both fail — laid out in the same order as `old = [1]*80 + [0]*20`.
 
@@ -259,11 +267,11 @@ Both intervals contain zero. That is the most important fact in the output, and 
 
 ![Paired bootstrap hill is half as wide](../../docs/diagrams/textbook/33-bootstrap-hills.svg)
 
-**Figure 33.4.** The paired bootstrap piles 2,000 deltas into a narrow hill, 0.02 with interval [−0.03, 0.08]; the independent bootstrap spreads the same dots twice as wide.
+**Figure 33.5.** The paired bootstrap piles 2,000 deltas into a narrow hill, 0.02 with interval [−0.03, 0.08]; the independent bootstrap spreads the same dots twice as wide.
 
 ![Old accuracy 0.80, new accuracy 0.82](../../docs/diagrams/textbook/33-quantitative.svg)
 
-**Figure 33.5.** The two marginal accuracies, 0.80 and 0.82, as bars. The gap between them is the delta, 0.02 — but the bars alone cannot show the wins, the losses, or the width of the interval around the gap.
+**Figure 33.6.** The two marginal accuracies, 0.80 and 0.82, as bars. The gap between them is the delta, 0.02 — but the bars alone cannot show the wins, the losses, or the width of the interval around the gap.
 
 There is a second way to see the same uncertainty, and it is worth knowing because it explains *why* the interval has the width it does. The per-task differences $d_i$ have a standard deviation $\sigma_d$, and the standard error of their mean is
 
@@ -340,7 +348,7 @@ Same 5 wins, honest interval, width 0.08. The difference between the two calls i
 
 ![Resample the person, not the balloon](../../docs/diagrams/textbook/33-resample-people.svg)
 
-**Figure 33.6.** Each person holds five same-coloured balloons — their paraphrases. Plucking single balloons tears the bunches apart; grabbing whole people keeps every bunch intact. Resample the cluster, not the item.
+**Figure 33.7.** Each person holds five same-coloured balloons — their paraphrases. Plucking single balloons tears the bunches apart; grabbing whole people keeps every bunch intact. Resample the cluster, not the item.
 
 **Repeated tuning on the same set.** Every time you look at the test set, change something, and look again, the test set stops being a neutral judge. The best-looking change after twenty tries is partly the change and partly the luck of those particular tasks. The interval does not know about the nineteen tries that came before it, so it reports the certainty of one comparison, not twenty.
 

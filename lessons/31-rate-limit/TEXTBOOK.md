@@ -4,11 +4,13 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 (agent loop), 20 (retry), 32 (budget)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working token bucket and a concrete sense of what it admits and what it refuses. Second pass: Sections 5–9, then work the boundary-burst comparison in Section 6 by hand before you believe it. The mathematics in Section 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the bound will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working token bucket and a concrete sense of what it admits and what it refuses. Second pass: Sections 5–9, then work the boundary-burst comparison in Section 6 by hand before you believe it. The mathematics in Section 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the bound will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a gate
+
+A token bucket holds four tokens and refills one per second. After 20 seconds idle from empty, can a request costing five tokens pass?
+
+![Three-panel example: Refill while idle — 0 → min(4, 20) = 4 — The capacity caps the refill / Large request — Cost 5 → rejected — Its cost exceeds bucket capacity / Smaller request follows — Cost 4 → admitted — Rejection did not spend any tokens](../../docs/diagrams/textbook/31-mobile-example.svg)
+**Figure 31.1.** Rejection did not spend any tokens.
 
 Imagine your agent has just finished a long research task. It called a model API two hundred times in four minutes, and every call succeeded. Then the provider replies with a bill, a warning, and a threat: the account is throttled for the next hour. The agent did nothing wrong by its own lights. It asked for what it needed, when it needed it. But the provider has a rule — no more than a certain number of requests per minute — and the agent never knew the rule existed.
 
@@ -87,7 +95,7 @@ One more distinction, because it prevents a common confusion later: a **rate lim
 Let us watch a single bucket handle a short rush of requests. The bucket has capacity $C = 3$ and refill rate $r = 2$ tokens per second. It starts full, with 3 tokens. Here is the whole run, measured from the reference implementation in [solution.py](solution.py):
 
 ![Token bucket and admission control](../../docs/diagrams/textbook/31-bucket-flow.svg)
-**Figure 31.1.** A request is admitted only while tokens remain; when the bucket is empty, the excess is denied instead of queuing forever.
+**Figure 31.2.** A request is admitted only while tokens remain; when the bucket is empty, the excess is denied instead of queuing forever.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -212,10 +220,10 @@ Consider the boundary. A fixed window with $C = 5$ per second allows 5 requests 
 The bucket has no seam. Its admission over any interval is bounded by the same formula everywhere, which Section 8 derives. Measured on the reference implementation with $C = 5$ and $r = 2$: five requests at $t = 0.999$ and five more at $t = 1.001$ admit only 5 in total, because the refill over 0.002 seconds is $2 \times 0.002 = 0.004$ tokens — not enough for even one more unit request. The fixed window admits 10; the bucket admits 5.
 
 ![Worked trace: capacity 3, rate 2 per second](../../docs/diagrams/textbook/31-worked-trace.svg)
-**Figure 31.2.** Capacity 3, rate 2/s: consume 3 at $t = 0$, reject at $t = 0$, consume 1 at $t = 0.5$. The bucket refills continuously, so there is no boundary to straddle.
+**Figure 31.3.** Capacity 3, rate 2/s: consume 3 at $t = 0$, reject at $t = 0$, consume 1 at $t = 0.5$. The bucket refills continuously, so there is no boundary to straddle.
 
 ![Two windows, ten requests: the fixed-window seam](../../docs/diagrams/textbook/31-fixed-window-burst.svg)
-**Figure 31.3.** Five requests at t = 0.999s and five more at t = 1.001s: ten in 0.002 seconds through the fixed window's seam, but the bucket admits only 5.
+**Figure 31.4.** Five requests at t = 0.999s and five more at t = 1.001s: ten in 0.002 seconds through the fixed window's seam, but the bucket admits only 5.
 
 ### Three gates, one experiment
 
@@ -230,7 +238,7 @@ The comparison above is a single measurement, not a proof. But it is enough to r
 The fixed window is the cheapest and the leakiest. The sliding window closes the seam too, but it must remember every recent request, so its memory grows with the rate. The bucket closes the seam with two numbers — a token count and a timestamp — and constant memory. That is the engineering trade: the bucket is the cheapest gate that has no boundary seam.
 
 ![Three gates: fixed window, token bucket, sliding window](../../docs/diagrams/textbook/31-three-gates.svg)
-**Figure 31.4.** The fixed window has a gap, the token bucket catches drops one by one, and the sliding window remembers every timestamp. The bucket seals the seam with two numbers: a token count and a timestamp.
+**Figure 31.5.** The fixed window has a gap, the token bucket catches drops one by one, and the sliding window remembers every timestamp. The bucket seals the seam with two numbers: a token count and a timestamp.
 
 The bucket is not always the answer. If the provider's rule is literally "at most $C$ requests per calendar second," then a fixed window matches the rule exactly, and the bucket's smoother behavior is over-engineering. If the rule is about fairness across tenants, a per-tenant bucket with a shared pool is a different design again. Match the gate to the rule that is actually enforced. The bucket is the right default when the rule is a rate and the burst matters.
 
@@ -264,7 +272,7 @@ A state machine describes categories of state and the transitions allowed betwee
 Here $b'$ is the token count after refilling to $t_{now}$, that is, $b' = \min(C, b + r(t_{now} - t_{last}))$. Read the invariant column as a list of promises. Each one is a property you can write a test for. "Never go negative" is a test: admit requests until the bucket is empty, then check the count is 0 and not below. "Spend nothing" is a test: refuse a request, then check the count is unchanged. "Never exceed capacity" is a test: idle for 100 seconds, then check the count is exactly $C$. The state machine turns good intentions into checkable facts.
 
 ![The bucket, the tap and the lid C](../../docs/diagrams/textbook/31-bucket-cap.svg)
-**Figure 31.5.** Tokens drip in from above, a hand takes them out, and the lid C stops the bucket from overflowing: never more than C, never less than zero.
+**Figure 31.6.** Tokens drip in from above, a hand takes them out, and the lid C stops the bucket from overflowing: never more than C, never less than zero.
 
 A bucket is a small automaton with a continuous clock. The refill rule is a function of elapsed time, so the state at any moment is determined by the last update and the current time — there is no hidden timer, no background process, no thread. That is why the bucket is cheap: its state is two numbers, its update is one multiplication, and its memory never grows.
 
@@ -293,7 +301,7 @@ Work it out for numbers you can feel. Take $C = 5$ and $r = 2$ tokens per second
 Over $\Delta t = 0.002$ seconds, the bound is $5 + 2 \times 0.002 = 5.004$, so at most 5 unit requests can be admitted — which is the Section 6 measurement. Over a long interval, the $C$ term stops mattering and the rate dominates: over 1,000 seconds, the bound is $5 + 2{,}000 = 2{,}005$, which is essentially 2 per second.
 
 ![Admitted cost against interval length](../../docs/diagrams/textbook/31-bound-line.svg)
-**Figure 31.6.** The bound $C + r\Delta t$ for $C = 5$, $r = 2$: a burst of 5 is possible at once, then admission grows at 2 per second. The fixed window's double burst at a boundary breaks this bound.
+**Figure 31.7.** The bound $C + r\Delta t$ for $C = 5$, $r = 2$: a burst of 5 is possible at once, then admission grows at 2 per second. The fixed window's double burst at a boundary breaks this bound.
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed the clock never goes backwards, the costs are honest, and a single bucket sees every request. Real systems violate all three. Clocks jump, and the code rejects backwards time rather than trusting it. Costs are declared by the caller, and a wrong declaration breaks the bound silently — Lesson 32 exists to check declarations.
 

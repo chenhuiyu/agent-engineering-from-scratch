@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06–10, especially tool calling (Lesson 05) and the agent loop (Lesson 06)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have built and validated a protocol envelope by hand and you will know exactly which replies to trust. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have built and validated a protocol envelope by hand and you will know exactly which replies to trust. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs an envelope
+
+Two MCP requests are in flight and their replies arrive in reverse. Why not hand the first reply to the oldest waiter?
+
+![Three-panel example: Send both requests — A: id 7; B: id 8 — Use IDs to correlate calls and replies. / First response arrives — id 8 → deliver to B — B's response arrived first. / Looks like the same ID — String “7” ≠ number 7 — The lab matches ID types too.](../../docs/diagrams/textbook/11-mobile-example.svg)
+**Figure 11.1.** The lab matches ID types too.
 
 Imagine you run a small online shop, and your agent needs tools that live on other people's servers: a file server that holds invoices, a database server that holds orders, a search server that holds the product catalog. Each server is built by a different team, in a different language, with a different idea of what a "tool call" looks like.
 
@@ -105,7 +113,7 @@ The ids are the thread that ties each reply to its request: when the reply to th
 
 ![Host and server boxes with two requests out, tools/list id 1 and tools/call id 42, and two results back with the same ids](../../docs/diagrams/textbook/11-request-ids.svg)
 
-**Figure 11.1.** Two requests go out — tools/list with id 1, tools/call with id 42 — and each reply comes back carrying the same id. The id is what ties a reply to its request.
+**Figure 11.2.** Two requests go out — tools/list with id 1, tools/call with id 42 — and each reply comes back carrying the same id. The id is what ties a reply to its request.
 
 Now the reply. The server answers the second request, and the host validates it before using it:
 
@@ -239,7 +247,7 @@ The first call raises. The second returns the result. The reply with id `11` ans
 
 ![Request envelopes 10 and 11 on the left; reply 11 arrives first on the right and matches request 11, not request 10](../../docs/diagrams/textbook/11-out-of-order.svg)
 
-**Figure 11.2.** Reply 11 arrives first, but it answers request 11, not request 10. Arrival order is not identity — only the id says which request a reply answers.
+**Figure 11.3.** Reply 11 arrives first, but it answers request 11, not request 10. Arrival order is not identity — only the id says which request a reply answers.
 
 The deeper question is what the client does with a reply that arrives after its request is already gone. The request timed out, or the caller cancelled it, and then the reply shows up — valid envelope, correct id, real result. The reply is not wrong. It is late. The envelope cannot answer what to do with it, because the id matches and the version matches, and still the client must not apply the result to a request that no longer exists.
 
@@ -342,7 +350,7 @@ These three compose. An envelope lives inside a client. A client speaks a protoc
 
 ![Three nested boxes labelled protocol, client and envelope, with trust and authorization outside all of them](../../docs/diagrams/textbook/11-nested-boxes.svg)
 
-**Figure 11.3.** The envelope lives inside the client, the client inside the protocol. Trust and authorization live outside all three: a successful handshake is not trust, and discovery is not permission.
+**Figure 11.4.** The envelope lives inside the client, the client inside the protocol. Trust and authorization live outside all three: a successful handshake is not trust, and discovery is not permission.
 
 The rule for choosing is simple, and it is worth memorizing:
 

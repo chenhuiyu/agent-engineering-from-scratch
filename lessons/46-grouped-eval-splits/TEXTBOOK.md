@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 33, paired evals, especially the idea that an evaluation is only as honest as its split
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have split a grouped dataset by hand and in code, and you will know exactly which groups landed where. Second pass: Sections 5–9, then re-run the worked example with a different seed and a different test fraction and watch what changes and what does not.
 
 The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a wall, not a shuffle
+
+A ticket has an original, a paraphrase and an update on different rows. How can a split stop variants of one case leaking across partitions?
+
+![Three-panel example: One underlying ticket — Original, paraphrase, update — Give all three the same group ID / Split by row — Original in train; rewrite in test — The same case leaks across the split / Split by group — All three share a partition — Shuffling rows does not break the group](../../docs/diagrams/textbook/46-mobile-example.svg)
+**Figure 46.1.** Shuffling rows does not break the group.
 
 Imagine you build a support agent and evaluate it on a thousand past tickets. You shuffle the tickets, hold out 30% for testing, and report 94% accuracy. Your team celebrates. Then someone deploys the agent, and on genuinely new tickets it scores 71%. Nothing was mismeasured in the ordinary sense. The test set was clean, the labels were right, the code was correct. What happened is subtler: the shuffle was the bug.
 
@@ -124,7 +132,7 @@ The assignment is identical. The hash depends on the seed and the group ID only,
 
 ![Ten boxes in four colour clusters split by a brick wall into train and test sides](../../docs/diagrams/textbook/46-grouped-wall.svg)
 
-**Figure 46.1.** Ten boxes in four groups: whole clusters sit entirely on the train side or the test side, and the cluster straddling the wall is marked with a red X.
+**Figure 46.2.** Ten boxes in four groups: whole clusters sit entirely on the train side or the test side, and the cluster straddling the wall is marked with a red X.
 
 <a name="chapter-section-4"></a>
 
@@ -236,7 +244,7 @@ When they conflict, document the intended deployment question first, then choose
 
 ![Three circles A1, A2, B1 linked by a solid line and a dashed line inside one loop](../../docs/diagrams/textbook/46-grouped-links.svg)
 
-**Figure 46.2.** A1 and A2 share a ticket, A2 and B1 share an article, so all three rows are one component and must sit on the same side.
+**Figure 46.3.** A1 and A2 share a ticket, A2 and B1 share an article, so all three rows are one component and must sit on the same side.
 
 <a name="chapter-section-7"></a>
 
@@ -286,7 +294,7 @@ Collisions are not a practical concern at any scale this course operates at; the
 
 ![A bell curve of test-group counts with mean 30, figures at 25 and 35, and one lonely figure at 20](../../docs/diagrams/textbook/46-grouped-spread.svg)
 
-**Figure 46.3.** Test-group counts spread around a mean of 30; counts at 25 and 35 are ordinary luck, while 20 is unusual enough to check the groups.
+**Figure 46.4.** Test-group counts spread around a mean of 30; counts at 25 and 35 are ordinary luck, while 20 is unusual enough to check the groups.
 
 Now the assumptions, because they matter as much as the derivation. The binomial argument assumed the buckets are independent uniform draws. A cryptographic hash is not a random number generator, but its output bits are designed to be indistinguishable from uniform, and no test in this course will ever distinguish them.
 
@@ -314,7 +322,7 @@ Notice the pattern across Sections 8 and 9. Both are the same kind of argument: 
 
 ![A pie with one giant 50-row slice and ten 1-row slivers, the giant slice on the train plate](../../docs/diagrams/textbook/46-grouped-giant.svg)
 
-**Figure 46.4.** One giant group of 50 rows and ten groups of 1 row each: the giant slice fills the train plate and leaves the test plate almost empty.
+**Figure 46.5.** One giant group of 50 rows and ten groups of 1 row each: the giant slice fills the train plate and leaves the test plate almost empty.
 
 <a name="chapter-section-10"></a>
 

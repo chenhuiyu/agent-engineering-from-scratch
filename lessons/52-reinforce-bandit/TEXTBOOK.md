@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 47–48, especially discounted returns (Lesson 47)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a policy update by hand, run it in code, and seen a baseline change what the update does. Second pass: Sections 5–9, then run the research experiment in [component benchmark](../../benchmarks/components.py) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the estimator will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a single sample
+
+A lever loses this round even though it is better in expectation. What does one sampled update actually tell you?
+
+![Three-panel example: Sample the better lever — Win: reward 1 — Increase its selection tendency / A random loss — Loss: reward 0 — Without a baseline, this update is zero / Average over rounds — Expected update — One update is not the long-run direction](../../docs/diagrams/textbook/52-mobile-example.svg)
+**Figure 52.1.** One update is not the long-run direction.
 
 Imagine you run a small website with one advertising slot. Each visitor sees one of two ads: ad A or ad B. If the visitor clicks, you earn a reward of $1$; if not, you earn $0$. You do not know which ad is better. You cannot ask the visitor. All you can do is show an ad, watch what happens, and adjust.
 
@@ -93,7 +101,7 @@ One more distinction, because it prevents a common confusion later: the estimato
 Let us trace the training by hand for the first few steps. Fix the learning rate at $0.1$, the baseline at $b = 0$, and the seed at $1$. Here the learning rate $0.1$ is the step size of each update, $b = 0$ means no baseline is subtracted, and the seed $1$ fixes the random draws. The random draws from `random.Random(1)` begin $0.134364$, $0.847434$, $0.763775$, $0.255069$, $0.495435$. Each draw is compared with the current $p$: if the draw is below $p$, the action is $1$; otherwise it is $0$.
 
 ![Slot machine](../../docs/diagrams/textbook/52-slot-machine.svg)
-**Figure 52.1.** Lever 1 pays and lever 0 does not; every win creeps θ upward a little — step 1 moves θ from 0 to 0.05.
+**Figure 52.2.** Lever 1 pays and lever 0 does not; every win creeps θ upward a little — step 1 moves θ from 0 to 0.05.
 
 **Step 1.** The logit starts at $\theta = 0$, so $p = \sigma(0) = 0.5$. Here $\theta = 0$ is the starting logit and $p = 0.5$ means the policy is a fair coin. The first draw is $0.134364$, which is below $0.5$, so the action is $a = 1$ and the reward is $r = 1$.
 
@@ -247,7 +255,7 @@ With $b = 0$, the estimator is $0.5$ half the time and $0$ half the time. Its me
 With $b = 0.5$, the estimator is $0.25$ every single time. Both actions produce the same number: for $a = 1$, $(1 - 0.5)(1 - 0.5) = 0.25$; for $a = 0$, $(0 - 0.5)(0 - 0.5) = 0.25$. The variance is exactly zero. Every sample is the exact gradient. This is not an approximation and not a lucky seed — it is arithmetic, and Section 7 proves it holds for every $p$ at the baseline $b = 1 - p$.
 
 ![Two dice on a scale](../../docs/diagrams/textbook/52-two-dice.svg)
-**Figure 52.2.** Baseline b = 0 wobbles between 0.5 and 0; baseline b = 0.5 is 0.25 every time — and both average exactly 0.25.
+**Figure 52.3.** Baseline b = 0 wobbles between 0.5 and 0; baseline b = 0.5 is 0.25 every time — and both average exactly 0.25.
 
 That zero variance is a special case, and it would be dishonest to present it as the general story. It happens because the reward here is deterministic: $r = a$ has no noise of its own, so a well-chosen constant can cancel the sampling noise exactly. With a noisy reward — a click that sometimes fails, a conversion that sometimes never arrives — no constant baseline can remove all the variance.
 
@@ -324,7 +332,7 @@ For the Bernoulli policy, the score function is $a - p$. Derive it: $\pi(1) = p 
 Here $p$ is the probability of action $1$ and $\theta$ is the logit. Both cases are $a - p$: when $a = 1$ the score is $1 - p$, and when $a = 0$ it is $-p$. The code computes exactly this as `(a - p)`.
 
 ![Balance scale](../../docs/diagrams/textbook/52-balance-scale.svg)
-**Figure 52.3.** One sampled action against the exact gradient p(1 − p): the scale balances on average but wobbles on every single sample.
+**Figure 52.4.** One sampled action against the exact gradient p(1 − p): the scale balances on average but wobbles on every single sample.
 
 Now the baseline, in general. The score function has mean zero under the policy:
 

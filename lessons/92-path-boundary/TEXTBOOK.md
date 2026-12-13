@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 42, especially authority boundaries
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working containment check and a concrete sense of which paths it rejects. Second pass: Sections 5–9, then extend the lab with one new boundary case of your own. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the canonical check will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working containment check and a concrete sense of which paths it rejects. Second pass: Sections 5–9, then extend the lab with one new boundary case of your own. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the canonical check will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A tool that read the wrong file
+
+A tool may read only inside the project. How can it check where an innocent-looking name actually leads?
+
+![Three-panel example: Resolve the authorized root — Use the canonical project path — Compare path components, not prefixes. / An ordinary target — Resolved path stays inside — Pass the containment check. / An out-of-root target — Resolved path lands outside — Deny the read.](../../docs/diagrams/textbook/92-mobile-example.svg)
+**Figure 92.1.** Deny the read.
 
 Imagine you build a coding assistant. A user asks it to read a file in their project, and the assistant calls a file-reading tool with a path the model suggested. Most of the time the path is ordinary: `src/a.py`, `README.md`, `tests/test_lab.py`. The tool opens the file, returns the contents, and everyone is happy.
 
@@ -220,7 +228,7 @@ The dots case fails the string check in the opposite direction. The candidate `.
 The symlink case fails the string check for a third reason: the redirect is not in the text at all. The candidate `link/outside` contains no dots, no sibling name, nothing suspicious. The string check allows it. But the filesystem says `/repo/link` points to `/tmp`, so the real location is `/tmp/outside`. No amount of text analysis can discover that, because the information lives on disk, not in the string. Only resolution reads the disk.
 
 ![Two houses /repo and /repo2, and a symlink trapdoor into /tmp](../../docs/diagrams/textbook/92-prefix-trap.svg)
-**Figure 92.1.** The string check lets /repo2/a through because its first five characters are /repo, and a symlink silently drops the reader from /repo into /tmp.
+**Figure 92.2.** The string check lets /repo2/a through because its first five characters are /repo, and a symlink silently drops the reader from /repo into /tmp.
 
 > **Key idea.** A string check answers a question about spelling. Containment is a question about the filesystem. The two questions have different answers whenever a name shares a prefix, a component says "go up", or a symlink says "go elsewhere". Resolve first, and the three failure modes collapse into one comparison.
 
@@ -275,7 +283,7 @@ Now count the work the check does. Resolving a path visits each component once, 
 These are measured times on one machine, not a benchmark: they include the filesystem lookups that resolution performs, and they will differ on other machines and other filesystems. But the shape is the point: the cost grows with depth, roughly linearly, and even a 50-component path resolves in under a millisecond. A containment check is cheap compared to opening the file it authorizes, let alone compared to calling a model. There is no performance reason to skip it.
 
 ![Staircase of depth 1, 3 and 10 with dots escaping each house](../../docs/diagrams/textbook/92-depth-stairs.svg)
-**Figure 92.2.** Deeper paths cost more to resolve (depth 1, 3, 10), but depth only slows the escape; it never blocks it.
+**Figure 92.3.** Deeper paths cost more to resolve (depth 1, 3, 10), but depth only slows the escape; it never blocks it.
 
 The counting also bounds the attacker's options in a useful way. A candidate that stays inside the root can have any number of `..` components, as long as it never climbs above the root: `src/../src/a.py` is fine, and `a/b/../../c` is fine. The check does not count dots. It resolves them and compares the result. That is why the check is one comparison instead of a dot-counting rule: counting dots is a heuristic about the text, and resolution is the fact about the location.
 
@@ -322,7 +330,7 @@ Its weakness is cost and complexity: mounts and descriptors are platform-specifi
 These three compose in layers, not in competition: the canonical check is the rule, and the sandbox is the enforcement. The rule says which locations are allowed. The enforcement makes sure the rule cannot be bypassed between the check and the open. The rule for choosing is simple, and it is worth memorizing:
 
 ![Three cake layers: cracked string check, canonical check fence, sandbox dome](../../docs/diagrams/textbook/92-defense-cake.svg)
-**Figure 92.3.** The string check cracks, the canonical check fences, and the sandbox domes the whole cake: the rule names the boundary, enforcement makes it hold.
+**Figure 92.4.** The string check cracks, the canonical check fences, and the sandbox domes the whole cake: the rule names the boundary, enforcement makes it hold.
 
 > **Key idea.** Start with the canonical check, and open the path it returns at once. Add descriptor-relative opens or an isolated mount when the threat model includes an attacker who can change the filesystem between the check and the open. Never substitute a string check for the canonical check to save time.
 

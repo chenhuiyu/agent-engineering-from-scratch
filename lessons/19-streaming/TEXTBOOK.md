@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 02 and 04, especially network framing and model outputs
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have assembled a streamed response from split bytes by hand and in code, and you will know exactly why decoding each chunk on its own fails. Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the buffer will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The first word arrives before the sentence exists
+
+The network splits one JSON line across two chunks. Can the first chunk go straight to the JSON parser?
+
+![Three-panel example: First fragment arrives — Only part of the line — Buffer it until a newline arrives. / The rest of the line arrives — Complete delta plus newline — Decode JSON and append its text. / Check for done — Complete only with done — A closed connection isn't enough.](../../docs/diagrams/textbook/19-mobile-example.svg)
+**Figure 19.1.** A closed connection isn't enough.
 
 Imagine you run a small chatbot. A user asks a question, and the model starts answering. In the old design, the program waits until the whole answer is ready, and only then shows anything. The user stares at a blank screen for seconds. In the new design, the program shows each piece as soon as it arrives: the first word appears quickly, then the next, then the next. The answer feels fast, even if the total time is the same.
 
@@ -73,7 +81,7 @@ A chunk is one delivery of bytes from the transport: one item of the `chunks` li
 A frame is one complete line of the stream, ending with a newline byte. In this lab, a frame is one line of newline-delimited JSON, called NDJSON. The frame is the unit that can be parsed. Anything shorter than a frame is a partial record, and parsing it is an error, not an optimization.
 
 ![A byte stream cut into uneven chunks that reassemble into complete lines only at newline boundaries, with a half-finished line sitting in a buffer box labelled not yet a frame](../../docs/diagrams/textbook/19-chunks-to-lines.svg)
-**Figure 19.1.** Uneven chunks, whole lines: the stream is cut into five uneven chunks, lines form only where a newline lands, and the half-finished tail sits in the buffer — not yet a frame. Section 2.
+**Figure 19.2.** Uneven chunks, whole lines: the stream is cut into five uneven chunks, lines form only where a newline lands, and the half-finished tail sits in the buffer — not yet a frame. Section 2.
 
 ### event
 
@@ -275,7 +283,7 @@ The assembler has four states, and every event in the code maps to exactly one t
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Buffer holds a partial line, at most `max_line` bytes" is a test: feed a sender that never sends a newline and check that the function rejects it instead of growing forever. "No event is decoded twice" is a test: feed a stream with two identical delta lines and check that both appear in the output, each exactly once. "No further event is accepted after done" is a test the lab already contains. "Incomplete is an error, never a partial success" is a test the lab already contains too. The state machine turns good intentions into checkable facts.
 
 ![A conveyor belt carrying puzzle pieces labelled with bytes, a worker picking up whole lines, and a green DONE flag](../../docs/diagrams/textbook/19-conveyor-lines.svg)
-**Figure 19.2.** The worker picks up a piece only when it is a whole line; a half-piece stays on the belt, and a piece arriving after DONE is rejected. A delta is not done — DONE is done.
+**Figure 19.3.** The worker picks up a piece only when it is a whole line; a half-piece stays on the belt, and a piece arriving after DONE is rejected. A delta is not done — DONE is done.
 
 A second property of the machine deserves a second look: it is deterministic in the bytes, not in the chunks. The same byte sequence always produces the same output, whatever the chunking. That is chunk-invariance, and it is the property Section 8 proves. It matters because the network is allowed to re-chunk a stream at any time: a proxy can split a chunk, a buffer can merge two, and the receiver must not care. If your implementation's output depends on where the chunk boundaries fell, the implementation is wrong.
 
@@ -310,7 +318,7 @@ Finally, the boundary arithmetic, because it is the third piece and it is the on
 The test checks a coarser version of the same boundary with `max_line = 3`. The two checks together pin the comparison down: it is a strict greater-than, not a greater-than-or-equal. If your implementation uses the wrong comparison, one of the two checks fails, and the failure tells you exactly which direction the boundary is off in.
 
 ![A ruler of 33 bytes with a split mark between byte 17 and byte 18, one side labelled max_line = 18 accepts and the other max_line = 17 rejects, with a strict greater-than sign on the boundary](../../docs/diagrams/textbook/19-line-limit.svg)
-**Figure 19.3.** A ruler of 33 bytes, split between byte 17 and byte 18: max_line = 18 accepts, max_line = 17 rejects — the check is a strict >, not ≥. Section 8.
+**Figure 19.4.** A ruler of 33 bytes, split between byte 17 and byte 18: max_line = 18 accepts, max_line = 17 rejects — the check is a strict >, not ≥. Section 8.
 
 The honest summary of the mathematics is one paragraph: the output is a function of the byte sequence alone, because the buffer drains at fixed newline positions; the buffer is bounded by `max_line` and the output grows only with the answer; the work is linear in the bytes; and a line is accepted when its length is at most the limit. Everything else — SSE framing, tool-call accumulation, backpressure — is engineering built on these four facts.
 

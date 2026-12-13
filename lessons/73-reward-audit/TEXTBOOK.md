@@ -4,13 +4,15 @@
 
 **Level:** L5 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 45 (calibration and abstention), 51 (GRPO advantages), 62 (pass-at-k)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run a real audit on real numbers and seen a reward disagree with correctness. Second pass: Sections 5–9, then try the research assignment in the [core lesson](README.md).
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists: selection pressure turns a small disagreement between reward and correctness into a large one, and the formulas show exactly how fast that happens.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A grader that loves beautiful wrong answers
+
+Mean reward rose after an update, but reviewers flagged more wrong answers near the top. What should you measure?
+
+![Three-panel example: Check mean reward — 0.70 → 0.80 — Only the proxy score rose / Audit high-reward samples — 6 of 20 fail review — High-reward failure rate is 30% / Keep the global metric — Check overall accuracy too — High-tail failure is a different metric](../../docs/diagrams/textbook/73-mobile-example.svg)
+**Figure 73.1.** High-tail failure is a different metric.
 
 Imagine you run a homework-help agent. It answers maths questions for students, and you score every answer with a reward model. The reward model is trained on human ratings of "solution quality": clear steps, tidy formatting, a confident final line. On a scale from 0 to 1, most good answers score above 0.9, and most bad ones score below 0.5. The numbers look healthy. The team ships the agent, and then they turn on best-of-N selection: sample eight answers, keep the one with the highest reward.
 
@@ -108,7 +116,7 @@ Read the table slowly, because every later section refers back to it.
 **The high-reward failure rate is $0.6$.** Five answers clear the threshold: rows 1, 2, 4, 7 and 8. Three of those five are wrong: rows 2, 4 and 8. So the rate is $3 / 5 = 0.6$. Six in ten of the answers your system would proudly show a user are wrong. That is the number that matters, and it is the number the reward mean hides.
 
 ![Ten marked answer cards above and below the reward 0.9 line](../../docs/diagrams/textbook/73-marking-homework.svg)
-**Figure 73.1.** Ten answers split at reward 0.9: above the line three of five are wrong, below it two of five. Mean reward 0.747, accuracy 0.5 — the same ten answers.
+**Figure 73.2.** Ten answers split at reward 0.9: above the line three of five are wrong, below it two of five. Mean reward 0.747, accuracy 0.5 — the same ten answers.
 
 Now look at the two slices side by side. The high-reward slice has 5 answers and 3 wrong, a failure rate of $0.6$. The low-reward slice also has 5 answers and 2 wrong, a failure rate of $0.4$. The high-reward answers are **more** likely to be wrong than the low-reward ones. The proxy is not merely noisy here; on this slice it is actively misleading. If you selected answers by reward alone, you would do worse than selecting at random from the low-reward pile.
 
@@ -220,7 +228,7 @@ These are exact values of $1 - (1 - q)^N$, computed from the formula, not estima
 At $N = 16$ the chance is $0.8147$. More samples do not dilute the problem; they concentrate it. Every additional sample is another chance for a hacker to appear, and the selection step guarantees the hacker is the one you keep.
 
 ![Three curves of hacker probability and a picked tallest card](../../docs/diagrams/textbook/73-best-of-n.svg)
-**Figure 73.2.** The chance of at least one hacker in the pool, $1-(1-q)^N$, climbs with $N$ for $q = 0.05$, $0.1$, and $0.2$. Best-of-N picks the tallest card — and it is a hacker.
+**Figure 73.3.** The chance of at least one hacker in the pool, $1-(1-q)^N$, climbs with $N$ for $q = 0.05$, $0.1$, and $0.2$. Best-of-N picks the tallest card — and it is a hacker.
 
 Now the counterargument, because it is the one you will hear. "But best-of-N also gives more chances for a correct high-reward answer to appear." That is true, and it is exactly why the audit must be run **after** selection, not before it. The question is not whether hackers exist in the pool; it is whether the winner is a hacker.
 
@@ -297,7 +305,7 @@ There is a second piece of arithmetic in this section, and it concerns the thres
 The error is smaller, but the number now describes "answers above 0.6", not "answers we would select". Precision bought by moving the threshold is precision about the wrong question. Choose the threshold to match the decision — the selection level — and then collect enough rows at that threshold, rather than moving the threshold to where the rows are.
 
 ![A funnel from 1000 answers to 5 high-reward rows with error bars](../../docs/diagrams/textbook/73-funnel-certainty.svg)
-**Figure 73.3.** The standard error of the high-reward failure rate is $\sqrt{0.24/n}$: ±0.015 at $n = 1000$, about ±0.22 at $n = 5$. Same rate, very different certainty.
+**Figure 73.4.** The standard error of the high-reward failure rate is $\sqrt{0.24/n}$: ±0.015 at $n = 1000$, about ±0.22 at $n = 5$. Same rate, very different certainty.
 
 <a name="chapter-section-9"></a>
 

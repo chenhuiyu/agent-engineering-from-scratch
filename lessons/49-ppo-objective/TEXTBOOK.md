@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 47–48, especially advantage estimation (Lesson 48)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed the clipped objective by hand and in code, and you will know exactly which sign combination trips people up. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the `min` will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a leash
+
+A bad action's new probability is 0.6 times the old one. Advantage is −1 and the clip range is [0.8, 1.2]. Does lowering the ratio further help?
+
+![Three-panel example: Unclipped term — 0.6 × (−1) = −0.6 — Looks better as the ratio falls / Clipped term — 0.8 × (−1) = −0.8 — The low side stops at 0.8 / PPO surrogate — min(−0.6, −0.8) = −0.8 — This term gives no extra improvement](../../docs/diagrams/textbook/49-mobile-example.svg)
+**Figure 49.1.** This term gives no extra improvement.
 
 Imagine you train a chatbot to answer customer questions. It is doing fine. Then you run one more training update — one batch of examples, one gradient step — and the chatbot comes back broken. It now answers every question with the same sentence, or it refuses everything, or it repeats the user's words back at them. Nothing in the training data asked for that. The update itself did the damage.
 
@@ -56,7 +64,7 @@ The mechanism that does this is one line of mathematics, and it fits in a single
 
 ![Three-step pipeline from old action probability to clipped surrogate](../../docs/diagrams/textbook/49-concept.svg)
 
-**Figure 49.1.** Old and new action probabilities become a ratio, the ratio meets the signed advantage, and the clipped surrogate comes out. The figure shows the pipeline; the sign of the advantage decides which end of the clip matters.
+**Figure 49.2.** Old and new action probabilities become a ratio, the ratio meets the signed advantage, and the clipped surrogate comes out. The figure shows the pipeline; the sign of the advantage decides which end of the clip matters.
 
 <a name="chapter-section-2"></a>
 
@@ -100,7 +108,7 @@ Let us compute the objective by hand for four cases. Fix the clip width at $\var
 
 ![Three worked cases with signed advantages](../../docs/diagrams/textbook/49-worked.svg)
 
-**Figure 49.2.** Three worked cases: a good action pushed too far, a bad action pushed too far, and a bad action pushed away. The numbers below are computed by hand, not quoted from the figure.
+**Figure 49.3.** Three worked cases: a good action pushed too far, a bad action pushed too far, and a bad action pushed away. The numbers below are computed by hand, not quoted from the figure.
 
 **Case 1 — a good action pushed too far.** The ratio is $r = 1.5$ and the advantage is $A = 2$. Here $r = 1.5$ means the new policy is 1.5 times as likely to take this action, and $A = 2$ means the action was good, so raising its probability is desirable.
 
@@ -277,7 +285,7 @@ Put both halves together and the pattern is one sentence:
 
 ![A tug-of-war with a good action and a bad action, a leash tight only on the side pulling the right way, and STOP signs](../../docs/diagrams/textbook/49-tug-of-war.svg)
 
-**Figure 49.3.** The clip binds only on the side the optimizer wants to move toward: a good action's incentive is capped at r = 1 + ε, a bad action's at r = 1 − ε. Moves in the wrong direction are never capped.
+**Figure 49.4.** The clip binds only on the side the optimizer wants to move toward: a good action's incentive is capped at r = 1 + ε, a bad action's at r = 1 − ε. Moves in the wrong direction are never capped.
 
 The four-quadrant summary, for $\varepsilon = 0.2$:
 
@@ -299,7 +307,7 @@ The piecewise form from Section 6 is a shape, and the shape is worth seeing. The
 
 ![Surrogate objective against ratio for both advantage signs](../../docs/diagrams/textbook/49-quantitative.svg)
 
-**Figure 49.4.** Analytical curves for $\varepsilon = 0.2$ and $A = \pm 1$, computed by the research code over $r = 0.1$ to $2.0$. The positive curve rises with slope $1$ and goes flat at $r = 1.2$; the negative curve falls with slope $-1$ and goes flat at $r = 0.8$. These are curves of the objective function, not a training experiment.
+**Figure 49.5.** Analytical curves for $\varepsilon = 0.2$ and $A = \pm 1$, computed by the research code over $r = 0.1$ to $2.0$. The positive curve rises with slope $1$ and goes flat at $r = 1.2$; the negative curve falls with slope $-1$ and goes flat at $r = 0.8$. These are curves of the objective function, not a training experiment.
 
 Read the two curves and notice three things.
 
@@ -353,7 +361,7 @@ The value $0.227$ nats is large — for comparison, moving a fair coin from $0.5
 
 ![Three cups of water showing old and new levels for three actions, with an exclamation mark over KL about 0.227 nats](../../docs/diagrams/textbook/49-kl-cups.svg)
 
-**Figure 49.5.** The sampled action's ratio stays inside the clip (0.5 → 0.6), yet the distribution as a whole moves 0.227 nats — the clip watches one action, the KL divergence watches the whole distribution.
+**Figure 49.6.** The sampled action's ratio stays inside the clip (0.5 → 0.6), yet the distribution as a whole moves 0.227 nats — the clip watches one action, the KL divergence watches the whole distribution.
 
 That is why the original PPO paper describes clipping as a heuristic, not a trust region. The older method TRPO enforced a real constraint: it maximized the unclipped surrogate subject to a KL divergence limit, $D_{\text{KL}}(\pi_{\text{old}} \| \pi_{\text{new}}) \leq \delta$, where $\delta$ is a small KL budget. Here $D_{\text{KL}}$ is the KL divergence, $\pi_{\text{old}}$ is the old policy, $\pi_{\text{new}}$ is the new policy, and $\delta$ is the maximum allowed divergence.
 

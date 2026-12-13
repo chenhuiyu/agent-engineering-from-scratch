@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 2–4 hours with the exercises · **Prerequisites:** Lessons 98 and 99, especially stream latency (Lesson 98) and temporal alignment (Lesson 99)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have segmented a stream of speech and silence into turns by hand and in code, and you will know exactly why one quiet frame never ends a turn.
 
 Second pass: Sections 5–9, then rerun the lab with your own frame patterns and watch which turns split and which merge when you change the thresholds by one. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The pause that ended the conversation
+
+One false positive should not start a turn, and one silent frame should not cut it off. How do two thresholds help?
+
+![Three-panel example: Ignore an isolated positive — Frame 0: 1; frame 1: 0 — Two voiced frames are required to start. / Confirm the start — Frames 2 and 3 are both voiced — Backdate the start to frame 2. / Wait for enough silence — Frames 4 and 5 are both quiet — Last voiced frame is 3; return (2,4).](../../docs/diagrams/textbook/100-mobile-example.svg)
+**Figure 100.1.** Last voiced frame is 3; return [2,4).
 
 Imagine you are talking to a voice agent. You say "Book a flight to—" and you pause, half a second, while you remember the date. The agent jumps in: "Sorry, I didn't catch that. Could you repeat?" You were not done. You were thinking. The agent ended your turn because it heard silence and mistook it for completion.
 
@@ -89,7 +97,7 @@ One more distinction, because it prevents the most common confusion in this chap
 Let us segment one stream by hand. Seven frames arrive, with flags $[0, 1, 1, 0, 1, 0, 0]$, and the thresholds are onset $N = 2$ and offset $M = 2$. Here a flag of $1$ means speech and $0$ means silence, and the thresholds mean two consecutive speech frames to start and two consecutive silence frames to end. Trace it frame by frame, because every later section refers back to this trace.
 
 ![Seven frames with flags 0, 1, 1, 0, 1, 0, 0; the turn runs frames 1 to 4](../../docs/diagrams/textbook/100-turn-frames.svg)
-**Figure 100.1.** Seven frames with flags [0,1,1,0,1,0,0]: the turn runs frames 1–4, backdated to the first speech frame, and closes only after two quiet frames.
+**Figure 100.2.** Seven frames with flags [0,1,1,0,1,0,0]: the turn runs frames 1–4, backdated to the first speech frame, and closes only after two quiet frames.
 
 Frame 0 is silence. Nothing is active, so nothing happens. Frame 1 is speech: the active count rises to $1$, which is below the onset threshold of $2$, so the turn has not started yet. Frame 2 is speech: the active count rises to $2$, which meets the threshold, so the turn starts — and it starts at frame $1$, the first speech frame, not at frame $2$.
 
@@ -251,7 +259,7 @@ segments([1, 1, 1] + [0] * 12 + [1, 1, 1] + [0] * 10, 3, 10)
 Two turns. The twelve-frame pause reached the offset threshold, so the first turn closed at frame $3$ and the second opened at frame $15$. Somewhere between $120$ and $240$ milliseconds of silence, the detector changes its mind about whether the user was thinking or finished — and that boundary is the offset threshold, expressed in milliseconds.
 
 ![A 120 ms pause is bridged into one turn; a 240 ms pause splits into two](../../docs/diagrams/textbook/100-pause-threshold.svg)
-**Figure 100.2.** A 120 ms pause is bridged into one turn; a 240 ms pause crosses the offset threshold of 10 frames and splits into two.
+**Figure 100.3.** A 120 ms pause is bridged into one turn; a 240 ms pause crosses the offset threshold of 10 frames and splits into two.
 
 The trade-off is now visible. A larger offset bridges longer pauses, so a thinking user is never cut off — but it also delays every answer, because the system must wait the full $M$ frames of silence before it knows the turn is over. A smaller offset answers faster, but it splits turns at every natural pause, and the agent interrupts the user mid-thought.
 
@@ -281,7 +289,7 @@ The detector has four states. **IDLE** means no turn is open and no speech run i
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "Do not emit yet" is a test: feed one speech frame with onset $2$ and check that nothing is returned. "Backdate the start" is a test: feed $[0, 1, 1, 0, 1, 0, 0]$ and check that the segment starts at $1$, not $2$. "Reset the quiet count" is a test: feed a silence, then a speech frame, then two silences, and check that the turn survives. The state machine turns good intentions into checkable facts.
 
 ![Turn detector state machine: IDLE, ARMING, ACTIVE, CLOSING](../../docs/diagrams/textbook/100-state-machine.svg)
-**Figure 100.3.** Four states: speech arms the detector, N frames confirm the turn, silence starts the close, and M quiet frames emit the segment.
+**Figure 100.4.** Four states: speech arms the detector, N frames confirm the turn, silence starts the close, and M quiet frames emit the segment.
 
 Production needs a few more states than this chapter's detector. A turn can be interrupted by the user speaking over the agent's own voice — **barge-in** — and the detector must cancel the agent's output rather than queueing behind it. And the stream-closed ending needs its own state, because a turn closed by the end of the stream was not confirmed by silence, and downstream code should treat it differently from a turn closed by $M$ quiet frames.
 
@@ -318,7 +326,7 @@ That is the exchange rate for the onset side, and it is why raising $N$ is the c
 The same reasoning does not apply cleanly to the offset side, and the asymmetry is worth stating. A false split needs $M$ consecutive speech frames misclassified as silence, which has probability $p^M$ under the same independence assumption — but real misclassifications are not independent: a cough, a breath, or a quiet syllable produces a run of misclassified frames, not isolated ones. Correlated errors defeat the $p^M$ arithmetic, which is why offset tuning is done by measuring split rates on real recordings, not by computing powers of $p$.
 
 ![Onset delay 40 ms and endpoint delay 200 ms on a speech timeline](../../docs/diagrams/textbook/100-endpoint-delay.svg)
-**Figure 100.4.** Onset costs one confirmation (40 ms); the endpoint wait (200 ms) is paid on every turn before the answer can begin.
+**Figure 100.5.** Onset costs one confirmation (40 ms); the endpoint wait (200 ms) is paid on every turn before the answer can begin.
 
 <a name="chapter-section-9"></a>
 

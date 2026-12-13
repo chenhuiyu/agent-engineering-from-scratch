@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 90–180 minutes · **Prerequisites:** Lessons 06 and 38, especially the agent loop and backpressure
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working deficit round-robin scheduler and a concrete sense of what "fair" actually measures. Second pass: Sections 5–9, then trace the five-round example from Section 6 by hand and change one cost at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A queue where one tenant eats everything
+
+One tenant has a two-credit job, another has one-credit jobs. Can the large job ever run on a one-credit quantum?
+
+![Three-panel example: Round one — A saves 1; B spends 1 — A's job doesn't fit, so keep its credit. / Round two — A reaches 2; B gains 1 — A's larger job can now run. / Compare fairness — Each spent two credits — Job counts differ; cost is equal.](../../docs/diagrams/textbook/88-mobile-example.svg)
+**Figure 88.1.** Job counts differ; cost is equal.
 
 Imagine you run an agent platform. Two tenants share one worker. Tenant A submits one job that costs 10 work units — a long document to summarize. Tenant B submits ten jobs that cost 1 unit each — ten short lookups. The worker takes jobs in arrival order, first in, first out.
 
@@ -124,7 +132,7 @@ Third, **the output order is the execution order, not a promise about time**. Th
 
 ![Two piggy banks, A and B, collecting one coin per round](../../docs/diagrams/textbook/88-piggy-banks.svg)
 
-**Figure 88.1.** Each round a coin (Q = 1) drops into each bank: B empties every round with a small job (cost 1), A fills for three rounds and then runs one big job (cost 3) — same coins, different spending.
+**Figure 88.2.** Each round a coin (Q = 1) drops into each bank: B empties every round with a small job (cost 1), A fills for three rounds and then runs one big job (cost 3) — same coins, different spending.
 
 Now consider the unhappy version of the same run. Suppose the cost estimates are wrong: A's job was estimated at 3 but actually costs 30. The scheduler gave A 3 units of work in its turn, believing that was fair — but A actually consumed 30 units of the worker, ten times its share. The schedule was fair in estimated work and unfair in real work. Fairness is only as accurate as the cost estimates, and Section 5 is entirely about these failures.
 
@@ -296,7 +304,7 @@ The scheduler lives in order: it decides which job runs next. The worker lives i
 
 ![A balance scale with 10 units of work on each pan, and a clock](../../docs/diagrams/textbook/88-equal-work.svg)
 
-**Figure 88.2.** The scale balances — 10 units of work each — but the clock does not: A waited 5 rounds while B waited 0. Equal work, unequal waiting.
+**Figure 88.3.** The scale balances — 10 units of work each — but the clock does not: A waited 5 rounds while B waited 0. Equal work, unequal waiting.
 
 Production needs a few more invariants than this chapter's scheduler. A tenant's credit needs an upper bound, so that a tenant returning after a long absence cannot spend a hoarded balance all at once — the lab's reset handles the empty case, but a tenant that stays backlogged for a long time can accumulate without limit.
 
@@ -352,7 +360,7 @@ Memory is simpler. The scheduler holds one deque per tenant, one credit number p
 
 ![A staircase of rounds 1 to 5 and a jump over a huge staircase](../../docs/diagrams/textbook/88-staircase-jump.svg)
 
-**Figure 88.3.** One coin drops into A's bank on each of rounds 1–5, with a big job (cost 10) at the top; the jump covers 1,000,000 rounds in one step, leaping over the staircase the million-cost job would need.
+**Figure 88.4.** One coin drops into A's bank on each of rounds 1–5, with a big job (cost 10) at the top; the jump covers 1,000,000 rounds in one step, leaping over the staircase the million-cost job would need.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost or wait, repeated across many jobs or many tenants, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — credit instead of turns, shares and waits measured separately, a jump that skips the rounds where nothing can run. That is what agent engineering is.
 

@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 07, especially workflows and planning
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a beam search by hand, run it in code, and watched width $1$ lose to width $2$ on the same tree. Second pass: Sections 5–9, then run the research experiment in [component benchmark](../../benchmarks/components.py) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the pruning will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs more than one guess
+
+Two prefixes differ by one point. Is it worth keeping the runner-up? Follow both branches to the end.
+
+![Three-panel example: Rank the first step — A scores 6, B scores 5 — Beam width 1 immediately drops B / Extend the two branches — A adds 1, B adds 4 — A pruned branch cannot come back / Compare beam widths — Width 1: 7, width 2: 9 — Prefix rank need not be final rank](../../docs/diagrams/textbook/53-mobile-example.svg)
+**Figure 53.1.** Prefix rank need not be final rank.
 
 Imagine you are writing a sentence one word at a time, and you must choose each word before seeing the next. The first word looks obvious: "The" is the most likely start. The second word looks obvious too. But by the fourth word, the sentence has painted itself into a corner — the obvious choices led to a dead end, and the good sentence started with a slightly less likely first word that you already discarded.
 
@@ -89,7 +97,7 @@ One more distinction, because it prevents a common confusion later: beam search 
 Let us trace the search by hand on the tree from the lab. The tree is `{"S": [("A", 4), ("B", 3)], "A": [("X", 0)], "B": [("Y", 10)]}`, where each entry maps a node to a list of `(next node, weight)` pairs. Here `"S"` is the start node, the step to `"A"` is worth $4$, the step to `"B"` is worth $3$, the step from `"A"` to `"X"` is worth $0$, and the step from `"B"` to `"Y"` is worth $10$. The depth is $2$, so a complete hypothesis has three nodes.
 
 ![The tall first step loses: branch A starts at 4 but ends in a twig worth 0, branch B starts at 3 but ends in a green apple worth 10](../../docs/diagrams/textbook/53-beam-tree.svg)
-**Figure 53.1.** The tree from Section 3: A looks better at the first step (4 vs 3), but its only completion is worth 0, while B’s completion is worth 10. Width 1 returns 4; the optimum is 13.
+**Figure 53.2.** The tree from Section 3: A looks better at the first step (4 vs 3), but its only completion is worth 0, while B’s completion is worth 10. Width 1 returns 4; the optimum is 13.
 
 **Width 1 — greedy.** The beam starts as `[(0, ("S",))]`: one hypothesis, score $0$, path `("S",)`. At depth $1$, expansion produces two candidates: $(4, (\text{"S"}, \text{"A"}))$ and $(3, (\text{"S"}, \text{"B"}))$. Here $4$ is the score of the path through `"A"` and $3$ is the score of the path through `"B"`.
 
@@ -213,7 +221,7 @@ Here the first step to `"A"` is worth $9$ and to `"B"` is worth $8$ — a differ
 The ratio is the point: a small early advantage can hide a large later loss, and the beam width is the only thing standing between the two.
 
 ![Two roads from a start sign: the wide smooth road ends at a brick wall, the narrow bumpy road reaches a green treasure chest](../../docs/diagrams/textbook/53-two-roads.svg)
-**Figure 53.2.** The same failure as two roads: the wide, smooth road ends at a brick wall, the narrow, bumpy road reaches the treasure. Width 1 stops at the wall; width 2 walks on.
+**Figure 53.3.** The same failure as two roads: the wide, smooth road ends at a brick wall, the narrow, bumpy road reaches the treasure. Width 1 stops at the wall; width 2 walks on.
 
 Now the same failure in the language the deep dive uses — probabilities instead of additive scores. The first token has probabilities $A = 0.6$ and $B = 0.4$. The best completion under $A$ has probability $0.5$; under $B$ it is $1.0$. The whole-sequence probabilities are $0.6 \times 0.5 = 0.3$ for the $A$ path and $0.4 \times 1.0 = 0.4$ for the $B$ path.
 
@@ -279,7 +287,7 @@ Check the probability example from Section 6 in log space. The $A$ path has prob
 Here $\log$ is the natural logarithm. The $B$ path wins in both forms, as it must — the logarithm is monotonic, so it preserves the ranking. The addition is not an approximation. It is the same comparison, computed safely.
 
 ![Dominoes labeled with probabilities 0.6, 0.5, 0.4 multiply into a speck, and the same dominoes relabeled as logs -0.51, -0.69, -0.92 add into a readable total](../../docs/diagrams/textbook/53-domino-logs.svg)
-**Figure 53.3.** Probabilities multiply into a speck (0.6 × 0.5 × 0.4 = 0.12) while log-probabilities add into a readable total (−0.51 − 0.69 − 0.92 = −2.12). Same comparison, computed safely.
+**Figure 53.4.** Probabilities multiply into a speck (0.6 × 0.5 × 0.4 = 0.12) while log-probabilities add into a readable total (−0.51 − 0.69 − 0.92 = −2.12). Same comparison, computed safely.
 
 Now the complication: length. A sum of negative log-probabilities always gets smaller — more negative — as the sequence gets longer. Every token adds a negative term, so longer sequences score lower than shorter ones, even when the longer sequence is better. That biases the search toward short sequences, and toward ending early. Length normalization corrects it by dividing by the length:
 

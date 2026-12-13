@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 52 and 71, especially the bandit problem (Lesson 52) and Q-learning (Lesson 71)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a UCB index by hand and in code, and you will know exactly why an arm with a lower average can still be the right choice.
 
 Second pass: Sections 5–9, which explain the failure modes, the logarithmic regret argument, the nonstationary trap, and the cost of counting. The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a choice
+
+An ad has only a few impressions. How can an exploration bonus put it ahead of an ad with a better observed mean?
+
+![Three-panel example: Well-sampled arm — Mean 0.60 + bonus 0.05 — Index score: 0.65 / Less-sampled arm — Mean 0.50 + bonus 0.20 — Index score: 0.70, selected now / Get more observations — More pulls reduce the bonus — Selection is not proof of superiority](../../docs/diagrams/textbook/74-mobile-example.svg)
+**Figure 74.1.** Selection is not proof of superiority.
 
 Imagine you run a small website, and you have two headlines for the same article. Headline A has been shown 90 times and clicked 54 times. Headline B has been shown 10 times and clicked 5 times. Which headline do you show next?
 
@@ -93,7 +101,7 @@ That number is not a claim about the arm's true mean — it is a score that adds
 Let us compute UCB indices by hand for the two headlines from Section 1, then for the lab's test cases, so every number can be checked against the code.
 
 ![Two slot machines: busy A with a small bonus balloon and dusty B with a huge bonus balloon](../../docs/diagrams/textbook/74-two-machines.svg)
-**Figure 74.1.** A has the higher mean (0.6 from 90 pulls) but a small bonus (0.32); B has the lower mean (0.5 from 10 pulls) but a huge bonus (0.96). UCB picks B.
+**Figure 74.2.** A has the higher mean (0.6 from 90 pulls) but a small bonus (0.32); B has the lower mean (0.5 from 10 pulls) but a huge bonus (0.96). UCB picks B.
 
 **Case 1 — the two headlines.** Arm A has mean $0.6$ from $n_A = 90$ pulls; arm B has mean $0.5$ from $n_B = 10$ pulls; the total is $t = 100$. Here $\bar{r}$ is the empirical mean, $n$ is the pull count, and $t$ is the total pulls. The bonus for A is $\sqrt{2 \ln 100 / 90} = \sqrt{9.210 / 90} \approx 0.320$, so its index is $0.6 + 0.320 = 0.920$.
 
@@ -217,7 +225,7 @@ The theory in Section 6 assumes independent, identically distributed rewards. Re
 So far we have used the bonus formula. Now let us derive where it comes from, because the derivation is where the logarithm stops looking like a magic constant.
 
 ![A UCB staircase flattening into a logarithmic curve beside a greedy staircase climbing a straight steep line](../../docs/diagrams/textbook/74-regret-stairs.svg)
-**Figure 74.2.** UCB regret climbs steeply at first, then flattens into a logarithmic curve; greedy regret keeps climbing a straight steep line. The flag marks where they separate.
+**Figure 74.3.** UCB regret climbs steeply at first, then flattens into a logarithmic curve; greedy regret keeps climbing a straight steep line. The flag marks where they separate.
 
 Start with Hoeffding's inequality, the concentration bound for bounded rewards. If an arm's true mean is $\mu_i$ and its empirical mean after $n_i$ pulls is $\bar{r}_i$, then the probability that the empirical mean overestimates the truth by more than $\epsilon$ is at most $\exp(-2 n_i \epsilon^2)$: $P(\bar{r}_i - \mu_i \geq \epsilon) \leq \exp(-2 n_i \epsilon^2)$.
 
@@ -284,7 +292,7 @@ Now the honest limit. Hoeffding's inequality needs independent rewards, and the 
 The value $2$ is the standard UCB1 choice, and this chapter's code uses it exactly. Anyone who tells you the bonus is "just a heuristic" is half right: the shape is forced by the inequality, but the constant is a choice, and different choices trade exploration against regret differently.
 
 ![A funnel narrowing around a wobbly empirical mean line, from one sample at the wide mouth to a hundred at the narrow neck](../../docs/diagrams/textbook/74-funnel.svg)
-**Figure 74.3.** The wobbly red line is the empirical mean; the funnel narrows as samples pile up at the bottom, from 1 sample at the wide mouth to 100 at the narrow neck. The interval shrinks like 1/√n.
+**Figure 74.4.** The wobbly red line is the empirical mean; the funnel narrows as samples pile up at the bottom, from 1 sample at the wide mouth to 100 at the narrow neck. The interval shrinks like 1/√n.
 
 <a name="chapter-section-9"></a>
 

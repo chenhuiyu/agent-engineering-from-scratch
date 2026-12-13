@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 01, especially Python data types and function calls
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working debit that cannot half-happen, and a concrete sense of what a transaction actually guarantees. Second pass: Sections 5–9, then try the advanced assignment in the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the `BEGIN IMMEDIATE` will feel earned rather than ritual.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a transaction
+
+A debit of 12 arrives when the balance is 10. If it leaves no operation record, what happens when the same ID is retried after a top-up?
+
+![Three-panel example: Insufficient funds — Balance 10; debit 12 rejected — Rollback; no operation row is written / Retry after top-up — Balance 20 → 8 — This attempt commits the first debit / Replay after success — Same ID: balance stays at 8 — A successful operation isn't charged twice](../../docs/diagrams/textbook/39-mobile-example.svg)
+**Figure 39.1.** A successful operation isn't charged twice.
 
 Imagine your agent has a budget wallet. It starts the day with 10 credits. A task costs 7 credits. The agent does the work, and then it must do two things: deduct 7 from the wallet, and record that the deduction happened, so that a retry does not charge the user twice.
 
@@ -54,7 +62,7 @@ The mechanism that does this is one SQL statement — `BEGIN IMMEDIATE` — plus
 
 ![Wallet, two changes, one commit; a crash rolls back to 10 coins](../../docs/diagrams/textbook/39-atomic-commit.svg)
 
-**Figure 39.1.** Two changes, one commit: deduct 7 and record the deduction commit together, and a crash between them rolls everything back to 10 coins.
+**Figure 39.2.** Two changes, one commit: deduct 7 and record the deduction commit together, and a crash between them rolls everything back to 10 coins.
 
 <a name="chapter-section-2"></a>
 
@@ -121,7 +129,7 @@ The first debit of 2 succeeds, leaving 8. The second debit, which hits the faili
 
 ![Ledger of the four calls: one debit, one replay, one conflict, one never written](../../docs/diagrams/textbook/39-ledger-four-calls.svg)
 
-**Figure 39.2.** The four calls of Section 3: a debits once, its replay charges nothing, the conflicting 8 is refused, and b is never written.
+**Figure 39.3.** The four calls of Section 3: a debits once, its replay charges nothing, the conflicting 8 is refused, and b is never written.
 
 <a name="chapter-section-4"></a>
 
@@ -254,7 +262,7 @@ The second debit returns `False` instead of silently overwriting the first. The 
 
 ![Two writers both read 10 and both write 3; behind one lock, B sees 3 and stops](../../docs/diagrams/textbook/39-lost-update.svg)
 
-**Figure 39.3.** Without a lock both writers read 10 and both write 3, losing one debit; behind one lock, B waits, sees 3, and stops.
+**Figure 39.4.** Without a lock both writers read 10 and both write 3, losing one debit; behind one lock, B waits, sees 3, and stops.
 
 The waiting itself is measurable. With the second connection's timeout set to 0.05 seconds, its `BEGIN IMMEDIATE` fails after 0.051 seconds with `OperationalError: database is locked`. That is the cost of serialization made visible: a writer that cannot get the lock within its timeout fails loudly instead of waiting forever.
 
@@ -335,7 +343,7 @@ It says the books balance. It does not say the external effect the debit was pay
 
 ![Balance scale: opening balance minus current balance equals the sum of recorded operations](../../docs/diagrams/textbook/39-balance-scale.svg)
 
-**Figure 39.4.** After every call, opening balance minus current balance equals the sum of recorded operations; the scale stays level.
+**Figure 39.5.** After every call, opening balance minus current balance equals the sum of recorded operations; the scale stays level.
 
 The lost-update experiment from Section 6 is the counterexample that shows what the invariant looks like when it breaks. Two naive debits of 7 from 10 left a final balance of 3 with two recorded operations: $B_0 - B = 10 - 3 = 7$, but $\sum O = 7 + 7 = 14$.
 

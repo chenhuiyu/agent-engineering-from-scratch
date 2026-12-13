@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–05, especially tool calling (Lesson 05)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working loop and a concrete sense of what can go wrong. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working loop and a concrete sense of what can go wrong. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a loop
+
+Looking up an order takes one tool call, but delivering its status needs a second decision. What if the budget is one?
+
+![Three-panel example: Model proposes a lookup — Decisions left: 0 — The runtime calls the tool. / Tool returns an observation — Order shipped — An observation isn't a final answer. / Budget exhausted — Task incomplete — A second decision would finish it.](../../docs/diagrams/textbook/06-mobile-example.svg)
+**Figure 6.1.** A second decision would finish it.
 
 Imagine you run a small online shop. A customer writes in: "Where is my order A100?" That is a straightforward question. A program can answer it: look up the order, return the status. One input, one fixed path, one answer.
 
@@ -91,7 +99,7 @@ One more distinction, because it prevents a common confusion later: a **workflow
 Let us watch a single task go through the loop. A user asks where order A100 is. The runtime allows at most three model decisions. Here is the whole run:
 
 ![Six-step order lookup trace](../../docs/diagrams/textbook/06-loop-trace.svg)
-**Figure 6.1.** Read steps 1–6: order lookup uses two model decisions and one tool invocation. Purple denotes model, blue tool, teal task/observation, green successful termination.
+**Figure 6.2.** Read steps 1–6: order lookup uses two model decisions and one tool invocation. Purple denotes model, blue tool, teal task/observation, green successful termination.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -181,7 +189,7 @@ assert answer == "Order shipped"
 assert len(events) == 1
 ```
 
-Trace it by hand before you run it. The first call sees an empty history and proposes the lookup. The tool returns `"shipped"`, and one event is recorded. The second call sees one event and returns a final answer: `"Order " + "shipped"`. The loop returns `"Order shipped"` with one event. Two decisions, one tool call, one unused decision — exactly the trace in Figure 6.1.
+Trace it by hand before you run it. The first call sees an empty history and proposes the lookup. The tool returns `"shipped"`, and one event is recorded. The second call sees one event and returns a final answer: `"Order " + "shipped"`. The loop returns `"Order shipped"` with one event. Two decisions, one tool call, one unused decision — exactly the trace in Figure 6.2.
 
 The assertions are not decoration. They are the contract, written as checks: the answer is the string you expect, and exactly one tool call happened. When you write your own implementation in [exercise.py](exercise.py), these are the kinds of checks that will tell you whether it works. Run them with `python scripts/check.py 06-agent-loop --exercise`.
 
@@ -230,7 +238,7 @@ Now consider the same first two observations, but the job never finishes: `pendi
 The actions are identical in both cases. The difference lives entirely in the observations. Any detector that looks only at action names cannot tell them apart — and that is the first lesson of this section.
 
 ![Contrast legitimate polling with unchanged observations](../../docs/diagrams/textbook/06-failure.svg)
-**Figure 6.2.** Align three polls: the action-only detector stops after two — the third would be ready — while the action-plus-observation detector waits and succeeds. Outcomes assume the progress detector and enough remaining decisions; a slower legitimate task can still be stopped falsely.
+**Figure 6.3.** Align three polls: the action-only detector stops after two — the third would be ready — while the action-plus-observation detector waits and succeeds. Outcomes assume the progress detector and enough remaining decisions; a slower legitimate task can still be stopped falsely.
 
 ### Three detectors, one experiment
 
@@ -253,7 +261,7 @@ The action-only detector fails on the easy case. It stops the eventually-ready j
 The progress detector does better. It tolerates two identical observations and stops the permanently pending job after three. The eventually-ready job succeeds in three calls; the never-ready job stops in three instead of burning all eight. On these two fixtures, it is strictly better than the other two options.
 
 ![Three detectors on two deterministic fixtures](../../docs/diagrams/textbook/06-detectors.svg)
-**Figure 6.3.** Actual tool-call counts and outcomes from research.py on two deterministic fixtures. A eventually becomes ready; B never does. Budget-only is still bounded at eight; action-only falsely stops A; progress-aware preserves A and stops B earlier. Bar length is call count, not live-model latency or benchmark accuracy.
+**Figure 6.4.** Actual tool-call counts and outcomes from research.py on two deterministic fixtures. A eventually becomes ready; B never does. Budget-only is still bounded at eight; action-only falsely stops A; progress-aware preserves A and stops B earlier. Bar length is call count, not live-model latency or benchmark accuracy.
 
 ### The counterexample that breaks the progress detector
 
@@ -301,7 +309,7 @@ A state machine describes categories of state and the transitions allowed betwee
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "No subsequent tool action" is a test: propose a final answer, then check that the tool was never called. "Do not execute it" is a test: propose a malformed action, then check that nothing happened. "Do not claim task success" is a test: exhaust the budget, then check that the result is an error and not a cheerful message. The state machine turns good intentions into checkable facts.
 
 ![Crossroads: four exits from the loop](../../docs/diagrams/textbook/06-crossroads.svg)
-**Figure 6.4.** The loop at a crossroads: the finish flag is SUCCESS, the stop sign INVALID_ACTION, the empty gauge BUDGET_EXHAUSTED, the question mark UNKNOWN_EFFECT. Only one of the four exits is success.
+**Figure 6.5.** The loop at a crossroads: the finish flag is SUCCESS, the stop sign INVALID_ACTION, the empty gauge BUDGET_EXHAUSTED, the question mark UNKNOWN_EFFECT. Only one of the four exits is success.
 
 A policy $\pi(a|s)$ describes the probability of each action given the state. Here $\pi$ is the policy, $a$ is an action, $s$ is the state, and $|$ reads as "given": $\pi(a|s)$ is the probability of choosing action $a$ when the state is $s$. That notation is worth a moment, because it draws the boundary between the two halves of the system precisely.
 
@@ -330,7 +338,7 @@ Work it out for numbers you can feel. Take $p = 0.95$, a step that is right nine
 At $p = 0.90$ and $H = 20$, it is $0.90^{20} \approx 0.12$. At $p = 0.99$ — a step that fails once in a hundred — twenty steps still leave $0.99^{20} \approx 0.82$.
 
 ![All-step correctness against horizon length](../../docs/diagrams/textbook/06-reliability.svg)
-**Figure 6.5.** Analytical curves $p^H$ for $p=.90$, $.95$ and $.99$. The horizontal axis is steps, the vertical axis all-step correctness. Independence and necessity of every step are teaching assumptions.
+**Figure 6.6.** Analytical curves $p^H$ for $p=.90$, $.95$ and $.99$. The horizontal axis is steps, the vertical axis all-step correctness. Independence and necessity of every step are teaching assumptions.
 
 Look at the curves and notice two things. First, they fall fast and then flatten: most of the damage is done in the early steps, which is why cutting a horizon from twenty steps to ten is worth more than improving any single step by a point or two. Second, the gap between the curves is enormous at $H = 20$ — $0.99^{20} \approx 0.82$ against $0.95^{20} \approx 0.358$ against $0.90^{20} \approx 0.12$ — which is why per-step reliability is worth investing in, even though it never removes the exponential.
 
@@ -351,7 +359,7 @@ Look again at the code. Every iteration hands the policy a deep copy of the enti
 That sum has a closed form. The numbers 0 through $H-1$ add up to $\frac{H(H-1)}{2}$, so the total copy work is roughly $\frac{bH^2}{2}$, or $O(bH^2)$ in the usual notation. The history retained at the end is only $bH$ — linear. But the work done copying it along the way is quadratic. For $H = 20$, that is $\frac{H(H-1)}{2} = \frac{20 \times 19}{2} = 190$ event-copies to retain 20 events. The loop does almost ten times more copying than storing.
 
 ![Cumulative copies against retained events](../../docs/diagrams/textbook/06-copy-cost.svg)
-**Figure 6.6.** Analytical quadratic cumulative copies versus linear retained events. Assumes fixed event size and one append per step; it is not measured memory peak or API cost.
+**Figure 6.7.** Analytical quadratic cumulative copies versus linear retained events. Assumes fixed event size and one append per step; it is not measured memory peak or API cost.
 
 The same quadratic growth appears in a second place, and it is more expensive. When the policy is a real model, the runtime typically resends the full history with every decision. The model's input grows with every step, so the total input tokens across a run also grow quadratically in the number of steps. Copying is cheap; model input is not. A long loop with full history is a loop that pays more and more for each decision it makes.
 

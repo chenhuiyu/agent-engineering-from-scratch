@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 40, especially deterministic replay and event ordering
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working lease and a sink that rejects stale writes, and a concrete sense of what a token actually proves. Second pass: Sections 5–9, then try the advanced assignment in the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the `highest` check will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a fence
+
+Worker A has token 7 and B has token 8, but the sink has only seen 7. When does it start rejecting late writes from A?
+
+![Three-panel example: Sink has only seen 7 — Token 7 may still be accepted — The sink can't see the lease update / New worker writes — Token 8 raises the high-water mark — The next comparison starts at 8 / Old worker arrives late — Token 7 → rejected — 7 is lower than the recorded 8](../../docs/diagrams/textbook/41-mobile-example.svg)
+**Figure 41.1.** 7 is lower than the recorded 8.
 
 Imagine two workers, A and B, sharing one downstream resource — a database row, a file, a payment queue. Only one of them should be writing at a time, so a coordinator hands out leases: a lease is permission to work for a bounded time. Worker A acquires a lease at time 0 with a time-to-live of 5. A is the owner until time 5.
 
@@ -58,7 +66,7 @@ The mechanism that does this is two small classes — a lease coordinator that c
 
 ![A asleep under a big Zzz while B writes with token 2 and the sink stops A's late write with token 1](../../docs/diagrams/textbook/41-sleeping-writer.svg)
 
-**Figure 41.1.** A sleeps through its lease while B writes with token 2; the sink stops A's late write with token 1. The check happens at the resource, not in the worker.
+**Figure 41.2.** A sleeps through its lease while B writes with token 2; the sink stops A's late write with token 1. The check happens at the resource, not in the worker.
 
 <a name="chapter-section-2"></a>
 
@@ -125,7 +133,7 @@ Now consider the unhappy version of the same run, the one the tests in [test_lab
 
 ![Number line 0 to 10 with lease bars for token 1 and token 2, a None flag at time 4, and the sink's memory highest = 2](../../docs/diagrams/textbook/41-lease-timeline.svg)
 
-**Figure 41.2.** Token 1 covers 0 to 5, token 2 covers 5 to 10, and a second acquire at time 4 is refused. The sink remembers only one number: the highest token it has accepted.
+**Figure 41.3.** Token 1 covers 0 to 5, token 2 covers 5 to 10, and a second acquire at time 4 is refused. The sink remembers only one number: the highest token it has accepted.
 
 <a name="chapter-section-4"></a>
 
@@ -250,7 +258,7 @@ If A wakes up at time 7 and writes with token 1, the sink accepts it. The token 
 
 ![Timeline 0 to 10 with a shaded window between 5 and 8 where the sink cannot see token 2](../../docs/diagrams/textbook/41-blind-window.svg)
 
-**Figure 41.3.** B gets token 2 at 5 but its first write lands only at 8; between 5 and 8 the sink cannot see token 2, so A's late write with token 1 slips through. Fencing works only after a newer token has landed.
+**Figure 41.4.** B gets token 2 at 5 but its first write lands only at 8; between 5 and 8 the sink cannot see token 2, so A's late write with token 1 slips through. Fencing works only after a newer token has landed.
 
 The vulnerable window is the interval between B acquiring its token and B's first write reaching the sink. Its length is not fixed by the protocol: it is the time B spends working before its first write, plus the network delay, plus any queueing at the sink. In the example above it is $8 - 5 = 3$ time units, where 8 is the time B's first write lands and 5 is the time B acquired its token.
 
@@ -334,7 +342,7 @@ Here $l_n$ is the largest time seen after $n$ calls, $now_{n+1}$ is the time of 
 
 ![Staircase of tokens 1 to 5 with the highest accepted never going down and token 1 bouncing off step 2](../../docs/diagrams/textbook/41-staircase.svg)
 
-**Figure 41.4.** Tokens climb 1, 2, 3, 4, 5, and the highest accepted never goes down; token 1 bounces off step 2. Once the sink has accepted token k, no smaller token is ever accepted again.
+**Figure 41.5.** Tokens climb 1, 2, 3, 4, 5, and the highest accepted never goes down; token 1 bounces off step 2. Once the sink has accepted token k, no smaller token is ever accepted again.
 
 The vulnerable window from Section 6 can also be written as arithmetic, and the formula shows what controls it. If B acquires token 2 at time $t_a$ and its first write reaches the sink at time $t_w$, then the window is:
 

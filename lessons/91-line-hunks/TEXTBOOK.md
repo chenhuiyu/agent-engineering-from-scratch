@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 61, especially guarded edits (Lesson 61)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have applied a real patch by hand and in code, and you will know exactly why the hunks are applied in descending order. Second pass: Sections 5–9, then work through the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the descending order will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs exact coordinates
+
+A patch expands line 2 to two lines and changes line 4. What happens if the upper hunk is applied first?
+
+![Three-panel example: Validate the original — Both old line ranges match — Check every hunk against the original. / Apply from bottom up — Edit line 4, then expand line 2 — A lower edit can't move an upper hunk. / The source has moved — Old text differs: reject all — Don't guess at a nearby patch location.](../../docs/diagrams/textbook/91-mobile-example.svg)
+**Figure 91.1.** Don't guess at a nearby patch location.
 
 Imagine your coding agent has decided what to change: replace the second line of a file with two new lines, and delete the third line. It writes the change down as a patch and hands it to the tool that applies patches. The tool applies the first hunk, the file grows by one line, and then it applies the second hunk — at the line number the patch named.
 
@@ -105,7 +113,7 @@ Walk through it slowly, because every later section refers back to this example.
 First, validate both hunks against the original file. The first hunk starts at line 1 and expects `["b"]`: the file's line 1 is `"b"`, so it matches. The second hunk starts at line 3 and expects `["d"]`: the file's line 3 is `"d"`, so it matches. Both hunks are valid, and neither overlaps the other: the first covers the span $[1, 2)$, the second covers $[3, 4)$, and the two spans share no line. Validation passes, and nothing has changed yet — that is the point of validating first.
 
 ![Applying hunks in descending order: a, B1, B2, c, D](../../docs/diagrams/textbook/91-descending-hunks.svg)
-**Figure 91.1.** Hunk 1 brackets line b and hunk 2 brackets line d; applied in descending order, bottom-up, the result is a, B1, B2, c, D.
+**Figure 91.2.** Hunk 1 brackets line b and hunk 2 brackets line d; applied in descending order, bottom-up, the result is a, B1, B2, c, D.
 
 Now apply the hunks in descending order of starting line: the hunk at line 3 first, then the hunk at line 1. Applying the line-3 hunk replaces `"d"` with `"D"`, and the file becomes `["a", "b", "c", "D"]`. Then applying the line-1 hunk replaces `"b"` with `["B1", "B2"]`, and the file becomes `["a", "B1", "B2", "c", "D"]`.
 
@@ -259,7 +267,7 @@ The second hunk still names line 3, but line 3 is now `"c"`, not `"d"`. The slic
 This is the measured output of the naive loop on the machine that ran this chapter's checks, not a hypothetical.
 
 ![The shift bug: hunk 2 lands on c instead of d](../../docs/diagrams/textbook/91-shift-bug.svg)
-**Figure 91.2.** Hunk 1 pushes c and d down one step, so hunk 2's stale coordinate lands on c instead of d; the wrong result is a, B1, B2, D, d, and c is lost. This is the measured output of the naive loop, not a hypothetical.
+**Figure 91.3.** Hunk 1 pushes c and d down one step, so hunk 2's stale coordinate lands on c instead of d; the wrong result is a, B1, B2, D, d, and c is lost. This is the measured output of the naive loop, not a hypothetical.
 
 The arithmetic behind the failure is one line. After applying the hunks above index $i$, the line that used to be at $i$ is now at $i + \Delta$, where $\Delta$ is the total growth of the hunks above it. Here $\Delta$ is the shift, $i$ is the original index, and the growth of one hunk is $|new| - |old|$, the number of new lines minus the number of old lines.
 
@@ -314,7 +322,7 @@ It says that a line moves by the total growth of everything above it, and by not
 Work it out for the Section 3 example. The line `"d"` sits at $i = 3$. The hunk above it is the line-1 hunk, with $\Delta = 1$, so after that hunk is applied, `"d"` sits at $i' = 3 + 1 = 4$. The second hunk names $s = 3$, and $3 \neq 4$, so the coordinate is stale by exactly $\Delta = 1$.
 
 ![The offset: d moves 3 to 4, or stays put](../../docs/diagrams/textbook/91-offset.svg)
-**Figure 91.3.** On a number line from 0 to 5, line d sits at 3; when the hunk above grows, a +1 shift pushes it to 4, but when the bottom hunk is applied first, d never moves.
+**Figure 91.4.** On a number line from 0 to 5, line d sits at 3; when the hunk above grows, a +1 shift pushes it to 4, but when the bottom hunk is applied first, d never moves.
 
 The span arithmetic is the other half of the story. Two hunks with spans $[s_1, e_1)$ and $[s_2, e_2)$, where $e_j = s_j + |old_j|$ is the end of hunk $j$'s span, overlap exactly when $s_1 < e_2$ and $s_2 < e_1$ — when each one starts before the other ends.
 

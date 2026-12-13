@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 48–49, especially advantage estimation (Lesson 48) and the PPO objective (Lesson 49)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed group-relative advantages by hand and in code, and you will know exactly when a group teaches the policy nothing at all. Second pass: Sections 5–9, then run the research experiment in [research.py](research.py) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 divides by the standard deviation. Read them in that order and the normalization will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question with four answers
+
+Three answers to one prompt all score 1. Why does this perfect group supply no relative learning signal?
+
+![Three-panel example: All correct — Rewards: 1, 1, 1 — Each reward equals the group mean / All wrong — Rewards: 0, 0, 0 — Relative advantages are again zero / Mixed rewards — Rewards: 1, 0, 0 — The correct answer has positive advantage](../../docs/diagrams/textbook/51-mobile-example.svg)
+**Figure 51.1.** The correct answer has positive advantage.
 
 Imagine you are a math tutor, and a student hands you four attempts at the same problem. Three are wrong and one is right. You want the student to do more of whatever produced the right attempt and less of whatever produced the wrong ones. That is the whole training problem, stated without any machinery.
 
@@ -54,7 +62,7 @@ The mechanism is three lines of arithmetic — a mean, a standard deviation, and
 
 ![Three-step pipeline from sampled responses to relative advantages](../../docs/diagrams/textbook/51-concept.svg)
 
-**Figure 51.1.** Sample several responses to the same prompt, compute the group's mean and standard deviation, and normalize each reward into a relative advantage. The figure shows the pipeline; the group, not a separate value model, supplies the baseline.
+**Figure 51.2.** Sample several responses to the same prompt, compute the group's mean and standard deviation, and normalize each reward into a relative advantage. The figure shows the pipeline; the group, not a separate value model, supplies the baseline.
 
 <a name="chapter-section-2"></a>
 
@@ -96,7 +104,7 @@ Let us compute the advantages by hand for one group. Take four completions of th
 
 ![Three worked facts about the group 0, 0, 0, 1](../../docs/diagrams/textbook/51-worked.svg)
 
-**Figure 51.2.** Three facts about the running example: the rewards, the mean and standard deviation, and the one positive advantage. The numbers below are computed by hand, not quoted from the figure.
+**Figure 51.3.** Three facts about the running example: the rewards, the mean and standard deviation, and the one positive advantage. The numbers below are computed by hand, not quoted from the figure.
 
 **Step 1 — the mean.** Add the rewards and divide by the group size: $\mu = \frac{0 + 0 + 0 + 1}{4} = \frac{1}{4} = 0.25$. Here $\mu$ is the group mean, $G = 4$ is the group size, and the rewards are $0, 0, 0, 1$. The mean says an average attempt at this prompt scored $0.25$.
 
@@ -259,7 +267,7 @@ Put both halves together and the pattern is one sentence:
 
 ![Two race lanes: a win by a mile and a win by a nose get the same gold star](../../docs/diagrams/textbook/51-same-star.svg)
 
-**Figure 51.3.** One runner wins by a mile, another by a nose, and both receive the same giant gold star: after standardization, a 1-point win and a 0.01-point win produce identical advantages.
+**Figure 51.4.** One runner wins by a mile, another by a nose, and both receive the same giant gold star: after standardization, a 1-point win and a 0.01-point win produce identical advantages.
 
 The standardized advantages have one more property worth knowing, because it explains why the gradients stay well-behaved. The advantages in a group always have (approximately) standard deviation $1$: $\text{std}(A) \approx 1$, where $A$ is the list of advantages and $\text{std}$ is the standard deviation. That follows directly from the construction — dividing centered rewards by their own standard deviation produces values whose spread is $1$ by definition.
 
@@ -273,7 +281,7 @@ The research experiment from Section 4 produces a table, and the table is worth 
 
 ![Zero-signal group fraction against group size](../../docs/diagrams/textbook/51-quantitative.svg)
 
-**Figure 51.4.** Analytic $p^G+(1-p)^G$ under independent Bernoulli rewards, not LLM training uplift. Here $p$ is the probability that one sampled completion earns reward $1$, and $G$ is the number of completions in the group. The two curves are the formula's values: for $p = 0.5$ the zero-signal fraction falls fast with $G$, while for $p = 0.1$ or $p = 0.9$ it falls slowly, because most groups are all wrong or all right.
+**Figure 51.5.** Analytic $p^G+(1-p)^G$ under independent Bernoulli rewards, not LLM training uplift. Here $p$ is the probability that one sampled completion earns reward $1$, and $G$ is the number of completions in the group. The two curves are the formula's values: for $p = 0.5$ the zero-signal fraction falls fast with $G$, while for $p = 0.1$ or $p = 0.9$ it falls slowly, because most groups are all wrong or all right.
 
 Read the figure and the table together, and notice three things.
 
@@ -367,7 +375,7 @@ The trade-off tilts with difficulty: on medium prompts, small groups win on coun
 
 ![One pie cut two ways: many small slices earn six stars, a few big slices earn two](../../docs/diagrams/textbook/51-pie-slices.svg)
 
-**Figure 51.5.** The same pie cut two ways: many small slices earn six stars, a few big slices earn two, where each star marks a slice that teaches something. With a fixed budget, small groups produce more informative groups.
+**Figure 51.6.** The same pie cut two ways: many small slices earn six stars, a few big slices earn two, where each star marks a slice that teaches something. With a fixed budget, small groups produce more informative groups.
 
 The practical conclusion is not "always use small groups" or "always use large groups". It is that group size is a budget allocation decision, and it should be made with both numbers in front of you: the informative fraction $1 - p^G - (1-p)^G$ and the group count $\frac{B}{G}$. Here $p$ is the per-completion success probability, $G$ is the group size, and $B$ is the total rollout budget.
 

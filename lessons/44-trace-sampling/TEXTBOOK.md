@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 15, especially observability (Lesson 15); Lesson 18, sampling
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a weighted error rate by hand and in code, and you will know exactly which number on the dashboard is wrong. Second pass: Sections 5–9, then run the research experiment in the deep dive and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the division by $p$ will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a weight
+
+Four errors are sampled: two with inclusion probability 1 and two with probability .25. There were 100 requests. What is the estimated error rate?
+
+![Three-panel example: Always kept — 2 ÷ 1 = 2 — Each sampled error counts once / Sparsely kept — 2 ÷ .25 = 8 — Each sampled error represents four / Population estimate — (2 + 8) ÷ 100 = 10% — Divide by total requests, not sample size](../../docs/diagrams/textbook/44-mobile-example.svg)
+**Figure 44.1.** Divide by total requests, not sample size.
 
 Imagine you run the observability system for a web service. A thousand requests arrive every minute, and you cannot afford to store all of their traces, so you sample: you keep every trace that ends in an error, and you keep one in ten of the traces that succeed. That is a sensible policy. Storage drops by nearly ninety percent, and the dashboard still shows the error rate. Except the dashboard is lying.
 
@@ -92,7 +100,7 @@ One more distinction, because it prevents a common confusion later: **head sampl
 
 ![Funnel: 1000 requests in, 118 sampled out; dashboard shouts 17% errors, truth is 2%](../../docs/diagrams/textbook/44-funnel.svg)
 
-**Figure 44.1.** A thousand requests pour in (20 errors); only 118 come out (20 red, 98 gray), so the dashboard reads 17% errors while the truth is 2%.
+**Figure 44.2.** A thousand requests pour in (20 errors); only 118 come out (20 red, 98 gray), so the dashboard reads 17% errors while the truth is 2%.
 
 <a name="chapter-section-3"></a>
 
@@ -140,7 +148,7 @@ Third, notice what the estimator needs and what it does not need. It needs the p
 
 ![Balance scale: twenty red errors times 1 balance ninety-eight gray successes times 10](../../docs/diagrams/textbook/44-balance.svg)
 
-**Figure 44.2.** Twenty red errors weighted ×1 balance ninety-eight gray successes weighted ×10: 20 out of 1000 = 2%.
+**Figure 44.3.** Twenty red errors weighted ×1 balance ninety-eight gray successes weighted ×10: 20 out of 1000 = 2%.
 
 <a name="chapter-section-4"></a>
 
@@ -274,7 +282,7 @@ Real sampling violates the independence assumption whenever the policy is adapti
 
 ![Slot machine: a coin in for p = 1 pays one coin out, for p = 0.1 pays ten coins out](../../docs/diagrams/textbook/44-slot-machine.svg)
 
-**Figure 44.3.** Each sampled trace is a coin in; a trace kept with p = 1 pays out one coin, a trace kept with p = 0.1 pays out ten — each coin stands for 1/p coins.
+**Figure 44.4.** Each sampled trace is a coin in; a trace kept with p = 1 pays out one coin, a trace kept with p = 0.1 pays out ten — each coin stands for 1/p coins.
 
 <a name="chapter-section-7"></a>
 

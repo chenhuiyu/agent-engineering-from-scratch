@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 55, especially KV memory accounting (Lesson 55)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have built a cache that reuses a shared prefix and proved, with tests, that it never leaks across tenants. Second pass: Sections 5–9, then change one variable at a time in [solution.py](solution.py): the namespace, the prefix length, the number of stored entries.
 
 The mathematics in Sections 8 and 9 is why the cache key in Section 4 includes the namespace. Read them in that order and the key will feel earned rather than paranoid.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a shortcut
+
+Two requests contain the same token IDs, but the model version changed. Why can't they share a prefix entry?
+
+![Three-panel example: Initial request — v1: (1, 2, 3) — Prefill and cache the prefix / Same version, new suffix — v1: (1, 2, 4) — Reuse cached prefix (1, 2) if available / Different version — v2: (1, 2, 3) — Matching IDs do not permit reuse](../../docs/diagrams/textbook/56-mobile-example.svg)
+**Figure 56.1.** Matching IDs do not permit reuse.
 
 Imagine you run the same chat service as the last chapter. One hundred customers arrive in the same hour, and every one starts with the same message: a two-thousand-token system prompt describing your shop, its policies, and its tone — followed by a short question of their own. Your server processes the system prompt, then the question, then generates the answer.
 
@@ -114,7 +122,7 @@ Second, **the namespace is checked before the tokens matter**. Requests 2 and 3 
 Third, **the cache in this chapter stores token tuples, not KV tensors**. The number it returns — 2, 0, 3 — is a count of tokens whose prefill work is skipped, in an idealized accounting. A real engine stores the keys and values themselves, and the skipped work is real compute. The counting is the same in both cases, which is why a ten-line cache over token tuples can teach the real mechanism. Section 9 returns to what the idealization leaves out.
 
 ![One shared-prefix trunk splitting into two branches, guarded by the namespace padlock](../../docs/diagrams/textbook/56-shared-trunk.svg)
-**Figure 56.1.** The trunk is the shared prefix [1, 2]; branches 3 and 4 grow different leaves. The red padlock is namespace (A, v1): same tokens under a different namespace share nothing.
+**Figure 56.2.** The trunk is the shared prefix [1, 2]; branches 3 and 4 grow different leaves. The red padlock is namespace (A, v1): same tokens under a different namespace share nothing.
 
 Now scale the same idea up, because the small numbers hide how much is at stake. A two-thousand-token system prompt shared by one hundred requests is $100 \times 2000 = 200000$ tokens of prefill without a cache, and 2000 tokens with a perfect one — the first request pays for the prompt, and the other ninety-nine pay nothing for it.
 
@@ -217,7 +225,7 @@ Count it two ways. By request, one of the two requests hit, so the hit rate is $
 Now the counterexample that breaks the naive reading. A dashboard reports a 50% hit rate, and the team concludes the cache is saving half the prefill work. It is saving 1%, because the hitting request is a hundred times shorter than the missing one. The hit rate counts requests; the savings count tokens. When requests have wildly different lengths — and in production they always do — the two numbers diverge, and the divergence can be as large as the length ratio.
 
 ![A tall bucket for the 50% request hit rate beside a nearly empty bucket for the 1% token saving](../../docs/diagrams/textbook/56-two-buckets.svg)
-**Figure 56.2.** One of two requests hit (50%), but only 10 of 1010 tokens were saved (1%). Hit rate counts requests; savings count tokens.
+**Figure 56.3.** One of two requests hit (50%), but only 10 of 1010 tokens were saved (1%). Hit rate counts requests; savings count tokens.
 
 Here is the same confusion in the other direction. Two requests share a 1,000-token prefix, with suffixes of 20 and 30 tokens. The second request is 1,030 tokens long and reuses 1,000 of them, so its saved fraction is $1000 / 1030 \approx 0.971$, or 97.1% of its own prefill.
 
@@ -309,7 +317,7 @@ Third, the eviction. A production cache has a byte budget, and when it is full s
 The defense is pinning — a request actively using a prefix holds a reference count on it, and eviction may not remove a pinned entry — and admission: a prefix is stored only when long enough, or requested often enough, to be worth the space. Both are policies layered on the matching logic, and neither changes what a match means.
 
 ![A cache tree with LRU scissors about to cut the branch untouched longest, while the pinned branch is safe](../../docs/diagrams/textbook/56-prune-tree.svg)
-**Figure 56.3.** The trunk is the shared stem; each leaf is a different suffix. LRU cuts the branch untouched longest; the padlocked branch is pinned and safe.
+**Figure 56.4.** The trunk is the shared stem; each leaf is a different suffix. LRU cuts the branch untouched longest; the padlocked branch is pinned and safe.
 
 Notice the pattern across Sections 8 and 9. Both are the same argument: a small per-unit quantity — a shared prefix, a lookup step, a cached token — multiplied across a dimension — requests, entries, memory — becomes a structural problem. The response is the same in both cases: do not just try harder. Change the structure — a tree instead of a scan, a budget instead of unbounded growth, pinning instead of blind eviction, and a measurement in tokens instead of requests. That is what caching engineering is.
 

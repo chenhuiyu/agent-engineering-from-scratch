@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 829" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">首次提交 — op7：+5 → 余额 5 — 事务内记录操作和改余额。 / 同一请求重试 — op7：+5 → 余额还是 5 — 读到旧记录，不再发积分。 / 请求内容变了 — op7：+8 → 冲突 — 同一个操作号不能换金额。</desc>
+<rect width="1200" height="829" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="269" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">首次提交</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">op7：+5 → 余额 5</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">事务内记录操作和改余额。</text>
+<rect x="28" y="305" width="1144" height="269" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="364" r="29" fill="#9A5707"/>
+<text x="81" y="376" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="375" font-size="44" font-weight="700" fill="#9A5707">同一请求重试</text>
+<text x="136" y="428" font-size="49" font-weight="700" fill="#111111">op7：+5 → 余额还是 5</text>
+<text x="136" y="488" font-size="42" font-weight="400" fill="#111111">读到旧记录，不再发积分。</text>
+<rect x="28" y="594" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="653" r="29" fill="#087C78"/>
+<text x="81" y="665" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="664" font-size="44" font-weight="700" fill="#087C78">请求内容变了</text>
+<text x="136" y="717" font-size="49" font-weight="700" fill="#111111">op7：+8 → 冲突</text>
+<text x="136" y="777" font-size="42" font-weight="400" fill="#111111">同一个操作号不能换金额。</text>
+</g>
+</svg>

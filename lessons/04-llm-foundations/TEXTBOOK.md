@@ -4,11 +4,13 @@
 
 **Level:** Foundation · **Suggested time:** 120–150 minutes with the exercises · **Prerequisites:** Lessons 01–03, especially message contracts (Lesson 01) and bounded clients (Lesson 03)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working model-output validator and a concrete sense of what it can and cannot prove. Second pass: Sections 5–9, then run the temperature experiment from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working model-output validator and a concrete sense of what it can and cannot prove. Second pass: Sections 5–9, then run the temperature experiment from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question, a guess, and a refund that never happened
+
+A triage model emits JSON for a router. When can valid JSON still be unusable for the task?
+
+![Three-panel example: Valid intent and score — shipping / 0.8 — Known class and in-range score. / Unknown intent — refund / 0.9 — A high score can't add a new class. / Not a numeric score — billing / true — A boolean isn't a confidence value.](../../docs/diagrams/textbook/04-mobile-example.svg)
+**Figure 4.1.** A boolean isn't a confidence value.
 
 Imagine your triage bot reads a customer message: "Where is my refund?" It must decide whether the question is about billing, shipping, or something else, and hand that decision to the runtime as structured data:
 
@@ -126,7 +134,7 @@ First, **tokens are not words**. `"unbelievable!"` becomes five tokens, and `"A1
 Second, **the same characters cost different amounts in different languages**. Measured with GPT-2, an English sentence of 66 characters takes 15 tokens, while a Chinese sentence of 33 characters takes 63 tokens — roughly 0.23 tokens per English character against 1.9 tokens per Chinese character. A 14-character Chinese sentence, "你好，请问我的订单到哪里了？", takes 31 tokens. Any budget that counts characters is mispricing Chinese text by nearly an order of magnitude. Count tokens with the actual tokenizer, or do not count at all.
 
 ![Scissors cutting "unbelievable!" into five pieces and a Chinese sentence into 31 tiny pieces](../../docs/diagrams/textbook/04-tokenizer-scissors.svg)
-**Figure 4.1.** Tokenization cuts text into pieces, and the price is per piece, not per character. "unbelievable!" costs 5 GPT-2 tokens; the 14-character Chinese sentence costs 31, because GPT-2 cuts each Chinese character into about 2–3 byte-level tokens. Counts measured with the GPT-2 tokenizer.
+**Figure 4.2.** Tokenization cuts text into pieces, and the price is per piece, not per character. "unbelievable!" costs 5 GPT-2 tokens; the 14-character Chinese sentence costs 31, because GPT-2 cuts each Chinese character into about 2–3 byte-level tokens. Counts measured with the GPT-2 tokenizer.
 
 Third, **the JSON wrapper costs tokens too**. The message `{"role":"user","content":"Where is my order?"}` is 13 tokens, of which only 5 are the question itself. The other 8 are structure: braces, quotes, field names, punctuation. Structured output is not free, and its cost grows with the schema.
 
@@ -283,7 +291,7 @@ Consider the four layers of correctness. Each layer asks a different question, a
 | Authority | Is the action permitted? | Refund without approval | Authorization, separately |
 
 ![Four stacked sieves with a JSON ball caught in the third and a key beside the fourth](../../docs/diagrams/textbook/04-validation-sieves.svg)
-**Figure 4.2.** Four layers of correctness, each catching its own failure: syntax and schema are checked by the decoder and the validator, semantics needs labeled evaluation, and authority needs a separate permission check — the key. A ball that passes the first two sieves can still be caught by the third.
+**Figure 4.3.** Four layers of correctness, each catching its own failure: syntax and schema are checked by the decoder and the validator, semantics needs labeled evaluation, and authority needs a separate permission check — the key. A ball that passes the first two sieves can still be caught by the third.
 
 Read the last column as a list of evidence. The decoder proves syntax. The validator proves schema. Nothing in this chapter proves semantics — that needs labeled data, an independent judge, and a measured accuracy. And nothing in this chapter proves authority — that needs a permission check against the actor, the action, and the current state. **Each layer's evidence comes from outside the layer.** A validator cannot prove semantics by reading the JSON more carefully, and a confidence number cannot prove authority by being larger.
 
@@ -352,7 +360,7 @@ At $T = 0.5$, the top token holds 86.7% of the probability. At $T = 2.0$, it hol
 Temperature is a knob on concentration, not on correctness. A low temperature does not guarantee factual accuracy; it may consistently reproduce the same mistake.
 
 ![Three bar charts for the same three tokens at cold, warm, and hot temperatures, melting flat](../../docs/diagrams/textbook/04-temperature-bars.svg)
-**Figure 4.3.** The same three tokens (logits [2, 1, 0]) at T = 0.5, 1.0, 2.0. The top token falls from 86.7% to 66.5% to 50.6% as the bars melt flat. Values computed analytically from the softmax formula in Section 8, not measured from a live model.
+**Figure 4.4.** The same three tokens (logits [2, 1, 0]) at T = 0.5, 1.0, 2.0. The top token falls from 86.7% to 66.5% to 50.6% as the bars melt flat. Values computed analytically from the softmax formula in Section 8, not measured from a live model.
 
 For the deep dive's two-logit example, logits $[2, 0]$ give a first-token probability of 0.881 at $T = 1$ and 0.731 at $T = 2$ — measured as $0.8807970779778823$ and $0.7310585786300049$. The same pair of numbers, the same formula, the same direction: hotter means flatter.
 

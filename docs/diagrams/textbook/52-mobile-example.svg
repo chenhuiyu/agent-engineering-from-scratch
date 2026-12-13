@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">A worked example in three panels</title>
+<desc id="desc">Sample the better lever — Win: reward 1 — Increase its selection tendency / A random loss — Loss: reward 0 — Without a baseline, this update is zero / Average over rounds — Expected update — One update is not the long-run direction</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">Sample the better lever</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">Win: reward 1</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">Increase its selection tendency</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">A random loss</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">Loss: reward 0</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">Without a baseline, this update is zero</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">Average over rounds</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">Expected update</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">One update is not the long-run direction</text>
+</g>
+</svg>

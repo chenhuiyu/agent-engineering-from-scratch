@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 25, especially memory versioning (Lesson 25); Lesson 10, memory
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working impact-set computation and a concrete sense of what a deletion leaves behind. Second pass: Sections 5–9, then run the research experiment in the deep dive and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the breadth-first search will feel earned rather than incidental.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a graph
+
+A summary is built from messages A and B. If A is deleted, which must go: the old summary, message B, or both?
+
+![Three-panel example: Delete one source — Delete message A — Follow its outgoing dependency edges / Shared derivative — Old summary used A and B — It is affected and cannot stay as is / Independent source — Keep original message B — Rebuild from B if a summary is needed](../../docs/diagrams/textbook/43-mobile-example.svg)
+**Figure 43.1.** Rebuild from B if a summary is needed.
 
 Imagine you run a personal assistant that remembers things for its user. One day the user says: "Delete everything I told you about my trip to Lisbon." That sounds like one deletion. The assistant finds the raw message — "I went to Lisbon in March" — and deletes that row from the message store. Done, it reports. The user is satisfied, and the deletion is not done at all.
 
@@ -86,7 +94,7 @@ One more distinction, because it prevents a common confusion later: **logical in
 
 ![Iceberg: the deleted message above the water, its derivatives below](../../docs/diagrams/textbook/43-iceberg.svg)
 
-**Figure 43.1.** Deleting the message removes only the tip: the fact, summary, vector, and cache derived from it remain underwater.
+**Figure 43.2.** Deleting the message removes only the tip: the fact, summary, vector, and cache derived from it remain underwater.
 
 <a name="chapter-section-3"></a>
 
@@ -141,7 +149,7 @@ Now consider the other deletions on the same graph, all computed by running the 
 
 ![Impact graph: deleting m1 loses five nodes, m2 and s2 survive](../../docs/diagrams/textbook/43-impact-graph.svg)
 
-**Figure 43.2.** The impact set of deleting m1 is five nodes (green rings); m2 and s2 are unrelated and survive (gray).
+**Figure 43.3.** The impact set of deleting m1 is five nodes (green rings); m2 and s2 are unrelated and survive (gray).
 
 <a name="chapter-section-4"></a>
 
@@ -276,7 +284,7 @@ The reverse direction is a different question, and it is worth naming so the two
 
 ![River delta: flood spreads from one source, one dry island never derived from it](../../docs/diagrams/textbook/43-river-delta.svg)
 
-**Figure 43.3.** The flood spreads from one source through every channel to the sea; the dry island was never derived from the source.
+**Figure 43.4.** The flood spreads from one source through every channel to the sea; the dry island was never derived from the source.
 
 Now the guarantee, stated without code: **the impact set is exactly the set of nodes reachable from the targets by following edges forward, and the search returns that set and nothing else.** Two directions, both provable from the code. Soundness: every node the search returns was reached by following edges from a target, so everything returned is genuinely affected.
 

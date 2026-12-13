@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 25 (memory versioning), especially explicit conflicts
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working time-aware memory and a concrete sense of what "expired" really means. Second pass: Sections 5–9, then replay the experiment in Section 6 yourself and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the half-open interval will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs an expiry date
+
+A quote is cached at second 100 for 30 seconds. Do reads at 129 and 130 return the same result?
+
+![Three-panel example: Cache the quote — Expires at 130 — Usable only before expiry. / Read at second 129 — Quote is returned — The quote has not expired yet. / Read at second 130 — The quote expires; miss — Fetch again; don't rely on the old quote.](../../docs/diagrams/textbook/81-mobile-example.svg)
+**Figure 81.1.** Fetch again; don't rely on the old quote.
 
 Imagine your agent remembers that the on-call engineer this week is Priya. On Monday it pages Priya, and that is correct. On Friday the rota changes and the on-call engineer is now Mateo — but nobody tells the agent. On Saturday the agent pages Priya again, at 3 a.m., about an outage she no longer owns. The memory was correct when it was written. It is wrong now. Nothing in the memory says so.
 
@@ -93,7 +101,7 @@ Read at $t = 14.9$. The read time satisfies $10 \leq 14.9 < 15$, so the read is 
 Read at $t = 15$. Now $t \geq w + \tau$, so the read is expired and returns `None`. There is no instant at which the fact is both valid and expired. The boundary is a single point, and the half-open interval puts that point on the expired side.
 
 ![Timeline 10 to 16: valid until 15, expired after; flag at 15, magnifier at 14.999](../../docs/diagrams/textbook/81-ttl-timeline.svg)
-**Figure 81.1.** The fact is valid on [10, 15): a read at 14.999 still returns it, but at 15 the interval has closed. The boundary is a single point, and it belongs to the expired side.
+**Figure 81.2.** The fact is valid on [10, 15): a read at 14.999 still returns it, but at 15 the interval has closed. The boundary is a single point, and it belongs to the expired side.
 
 | Time $t$ | $t < 15$? | Result |
 |---|---|---|
@@ -219,7 +227,7 @@ The experiment simulates 60 reads, one per second from $t = 0$ to $t = 59$. The 
 Four memories are compared: no TTL (the fact is put once at $t = 0$ and never refreshed), TTL 5, TTL 10, and TTL 25. Each number below is a real run of the code, not a prediction.
 
 ![Truth staircase v0, v1, v2; no-TTL memory stuck at v0; TTL memory drops to gaps](../../docs/diagrams/textbook/81-ttl-staircase.svg)
-**Figure 81.2.** Truth steps up every 20 seconds (v0, v1, v2). A memory with no TTL stays stuck at v0; a memory with a TTL misses and refetches every time its TTL runs out.
+**Figure 81.3.** Truth steps up every 20 seconds (v0, v1, v2). A memory with no TTL stays stuck at v0; a memory with a TTL misses and refetches every time its TTL runs out.
 
 | Memory | Fresh reads / 60 | Misses / 60 | Stale reads / 60 |
 |---|---:|---:|---:|
@@ -269,7 +277,7 @@ The state machine also makes the half-open interval visible as a design decision
 It excludes its end because a fact must stop being readable at the instant its TTL runs out — including the end would grant one extra instant of trust that was never purchased. Both endpoints are load-bearing, and the test in Section 3 checks both: a read at 10 returns the value, and a read at 15 returns `None`.
 
 ![Three states: VALID, EXPIRED, REJECTED](../../docs/diagrams/textbook/81-ttl-states.svg)
-**Figure 81.3.** Three states, three promises: a valid read returns the value, an expired read returns None while the row stays stored, and a backwards clock changes nothing.
+**Figure 81.4.** Three states, three promises: a valid read returns the value, an expired read returns None while the row stays stored, and a backwards clock changes nothing.
 
 A second property of the machine is worth naming, because it is easy to miss: **the clock advances on reads, not just on writes.** A `get` at time 10 sets $L = 10$, and a later `put` at time 9 is rejected. That means the read path can make a future write illegal, which surprises people who think of reads as side-effect-free.
 

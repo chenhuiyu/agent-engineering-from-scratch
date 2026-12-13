@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 18 and 65, especially sampling (Lesson 18) and tokenization (Lesson 65)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a masked mean loss by hand and in code, and you will know exactly which positions the mean counts and which it ignores. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the mask will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a mask
+
+A chat example has two user tokens and two assistant tokens. What should the mean loss divide by if only replies are trained?
+
+![Three-panel example: User tokens — Mask: 0, 0 — Neither loss nor count / Assistant tokens — Losses: 0.2, 0.8 — Together they contribute 1.0 / Average over kept tokens — 1.0 / 2 = 0.5 — Dividing by 4 understates loss](../../docs/diagrams/textbook/66-mobile-example.svg)
+**Figure 66.1.** Dividing by 4 understates loss.
 
 Imagine you train a chatbot on conversations. Each training example is a prompt followed by an answer: the user asks a question, the assistant replies. You want the model to learn to produce the answer. You do not want it to learn to produce the prompt — the prompt is the input, not the target. But the model reads the whole sequence, prompt and answer together, in one pass. How do you teach it to pay attention to the answer and ignore the prompt when the loss is computed?
 
@@ -97,7 +105,7 @@ Let us compute the loss by hand for one small batch. Take three positions with a
 Wait — position 0 has three logits, so its vocabulary size is $3$, while position 1 has two. In a real batch every row has the same vocabulary size; this table is deliberately ragged so that each row can be checked on its own. Read each row as its own tiny example, and the batch as three separate computations that happen to sit side by side.
 
 ![Three rows of token boxes; the first two glow amber and drop coins into a jar labeled MEAN, the third is crossed out and its coins fall on the floor](../../docs/diagrams/textbook/66-masked-mean.svg)
-**Figure 66.1.** Only the two kept positions pay into the mean; the masked position contributes no loss, no gradient, and no place in the denominator.
+**Figure 66.2.** Only the two kept positions pay into the mean; the masked position contributes no loss, no gradient, and no place in the denominator.
 
 **Position 0.** The logits are $[2, 1, 0]$ and the target is $0$. The softmax probabilities are proportional to $\exp(2)$, $\exp(1)$, and $\exp(0)$, which are about $7.389$, $2.718$, and $1$. Their sum is about $11.107$, so the probabilities are about $0.665$, $0.245$, and $0.090$. The target probability is $p_0 \approx 0.665$, and the loss is $-\log(0.665) \approx 0.4076$. Work it as a logsumexp instead: $\log(\exp(2) + \exp(1) + \exp(0)) \approx 2.4076$, minus the target logit $2$, gives $0.4076$. Both routes agree, as they must.
 
@@ -228,7 +236,7 @@ Here $p_j$ is the softmax probability of item $j$, $y$ is the target token, and 
 If it assigns probability $0.665$ to the target, the gradient at the target is $0.665 - 1 = -0.335$, pushing that logit up, and the gradient at every other item is its probability, pushing those logits down.
 
 ![Three buckets labeled with softmax probabilities 0.67, 0.24, 0.09; an amber arrow pushes the first up, small arrows push the others down, with a target star on the first](../../docs/diagrams/textbook/66-gradient-buckets.svg)
-**Figure 66.2.** The gradient is p minus one-hot: the target logit (p = 0.67) is pushed up by 0.335, the others are pushed down by their probabilities.
+**Figure 66.3.** The gradient is p minus one-hot: the target logit (p = 0.67) is pushed up by 0.335, the others are pushed down by their probabilities.
 
 Check it by hand on the row from Section 3. Logits $[2, 1, 0]$, target $0$: the softmax is about $[0.665, 0.245, 0.090]$, so the analytic gradient is $[-0.335, 0.245, 0.090]$. A central finite-difference check with step $h = 10^{-6}$ gives $[-0.33476, 0.24473, 0.09003]$, matching the analytic values to about $10^{-7}$. The gradient is real, it is checkable, and it is the reason the loss works: every training step moves probability from the wrong items toward the target, in proportion to how wrong the model currently is.
 
@@ -292,7 +300,7 @@ What the identity does not do is equally important. It does not change the value
 And it does not make the loss meaningful when the logits are garbage: a `NaN` logit still poisons the sum, which is why the validation in Section 4 rejects non-finite logits before the arithmetic.
 
 ![A tall bar for the biggest logit with a dashed line at its top labeled max; a cloud of tiny exponentials below, and a bracket showing the logsumexp squeezed between max and max plus log V](../../docs/diagrams/textbook/66-logsumexp-bound.svg)
-**Figure 66.3.** The logsumexp sits between max and max + log V; shifting by the max keeps every exponential at most 1, so nothing overflows.
+**Figure 66.4.** The logsumexp sits between max and max + log V; shifting by the max keeps every exponential at most 1, so nothing overflows.
 
 The second piece of mathematics in this chapter is the cross-entropy identity, which connects this chapter to the next one. The expected NLL under a true distribution $p$ is the cross-entropy $H(p, q) = -\sum_j p_j \log q_j$, where $p_j$ is the true probability of item $j$ and $q_j$ is the model's probability.
 

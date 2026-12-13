@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 33, paired evals, especially the idea that the same cases judged twice carry more information than two separate samples
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have built a paired table by hand and in code, and you will know exactly which cells the test reads and which it ignores. Second pass: Sections 5–9, then re-run the worked example with your own tables and change one cell at a time.
 
 The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs the same cases twice
+
+On 20 shared cases, the new model gets four more right. Is that enough to rule out chance?
+
+![Three-panel example: Set aside agreements — 14 paired outcomes agree — Both correct or wrong tells no difference. / Count only flips — Old only: 1; new only: 5 — Test a fair split among these six pairs. / Run the exact test — Two-sided p ≈ 0.219 — Not significant at the 0.05 threshold.](../../docs/diagrams/textbook/86-mobile-example.svg)
+**Figure 86.1.** Not significant at the 0.05 threshold.
 
 Imagine you ship a new version of your support agent. The old version answered 90 out of 100 test questions correctly. The new version answers 96 out of 100. Six points better — is that real, or is it luck? Your first instinct might be to treat the two scores as two separate samples and run a two-proportion test. That instinct is wrong, and the reason is the structure of the data: the two versions answered the *same* hundred questions.
 
@@ -124,7 +132,7 @@ Third, **zero disagreements is p-value 1.0, and it means nothing**. The test in 
 
 ![2x2 paired table: the test reads only the off-diagonal cells](../../docs/diagrams/textbook/86-paired-table.svg)
 
-**Figure 86.1.** Only the disagreements count: the test reads the off-diagonal cells (b = 2, c = 8) and ignores the diagonal (88 both right, 2 both wrong).
+**Figure 86.2.** Only the disagreements count: the test reads the off-diagonal cells (b = 2, c = 8) and ignores the diagonal (88 both right, 2 both wrong).
 
 <a name="chapter-section-4"></a>
 
@@ -254,7 +262,7 @@ This is why the chapter insists on reporting $b$, $c$, and $N$ alongside the p-v
 
 ![Two balance scales: 2 vs 8 and 20 vs 26](../../docs/diagrams/textbook/86-equal-delta.svg)
 
-**Figure 86.2.** Both scales tip by the same proportion — delta 0.06 in each — but 10 disagreements give p = 0.109 while 46 give p = 0.461: equal effect, unequal evidence.
+**Figure 86.3.** Both scales tip by the same proportion — delta 0.06 in each — but 10 disagreements give p = 0.109 while 46 give p = 0.461: equal effect, unequal evidence.
 
 <a name="chapter-section-7"></a>
 
@@ -302,7 +310,7 @@ The p-value is $2 \times 21700 / 2^{20} = 43400/1048576 \approx 0.0414$. For the
 
 ![Ten coins: two heads, eight tails](../../docs/diagrams/textbook/86-coin-split.svg)
 
-**Figure 86.3.** A fair coin lands 2 vs 8 (or more lopsided) 10.9% of the time: p = 0.109, not significant at 0.05.
+**Figure 86.4.** A fair coin lands 2 vs 8 (or more lopsided) 10.9% of the time: p = 0.109, not significant at 0.05.
 
 The word "exact" deserves a precise meaning, because it is often misread. The test is exact in the sense that its p-value is computed from the binomial distribution itself, with no normal approximation and no continuity correction. It is not exact in the sense of being assumption-free: it assumes the pairs are independent and the null coin is fair, and if either assumption fails, the exactness is exactness about the wrong model.
 
@@ -338,7 +346,7 @@ Notice the pattern across Sections 8 and 9. Both are the same kind of argument: 
 
 ![A huge pile of coins with a tiny handful lifted out](../../docs/diagrams/textbook/86-tiny-evidence.svg)
 
-**Figure 86.4.** A thousand cases hold only 4 disagreements, and all the evidence lives in those four: the concordant pile contributes nothing.
+**Figure 86.5.** A thousand cases hold only 4 disagreements, and all the evidence lives in those four: the concordant pile contributes nothing.
 
 <a name="chapter-section-10"></a>
 

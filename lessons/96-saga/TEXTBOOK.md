@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 28, especially the agent loop (Lesson 06) and the outbox pattern (Lesson 28)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working saga and a concrete sense of what "compensated" means. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 compensates in reverse order. Read them in that order and the reverse order will feel earned rather than arbitrary.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working saga and a concrete sense of what "compensated" means. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 compensates in reverse order. Read them in that order and the reverse order will feel earned rather than arbitrary.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs an undo
+
+Room and equipment reservations succeeded, but confirmation failed. Can they be rolled back like a database transaction?
+
+![Three-panel example: Two actions committed — Reserve room, then equipment — External state has already changed. / Confirmation fails — Release equipment, then room — Run compensations in reverse order. / Compensation can fail — Equipment release fails — Reconcile; don't claim full recovery.](../../docs/diagrams/textbook/96-mobile-example.svg)
+**Figure 96.1.** Reconcile; don't claim full recovery.
 
 Imagine you run a travel assistant, and a user asks it to book a trip. The assistant does the work in steps. First it reserves a seat on the flight. Then it reserves the funds on the user's card. Then it issues the ticket. Three steps, three different services, and each step commits: the seat is held, the money is held, and then the ticket exists. When all three succeed, the user has a trip, and the story ends happily.
 
@@ -92,7 +100,7 @@ Let us watch a single booking go through the saga. Three steps: reserve a seat, 
 
 ![Three steps forward with undo loops underneath, and the backward walk](../../docs/diagrams/textbook/96-forward-back.svg)
 
-**Figure 96.1.** Three steps forward, three undo loops waiting underneath. The backward walk uses the loops in reverse order.
+**Figure 96.2.** Three steps forward, three undo loops waiting underneath. The backward walk uses the loops in reverse order.
 
 The happy run is short. Each step executes, each step completes, and the saga reports `finished`:
 
@@ -259,7 +267,7 @@ The rule is therefore: **compensate in the reverse of the dependency order**. In
 
 ![Undo a tower from the top down; pulling the bottom block first topples it](../../docs/diagrams/textbook/96-block-tower.svg)
 
-**Figure 96.2.** Undo a tower from the top down. Pulling the bottom block first is how towers fall.
+**Figure 96.3.** Undo a tower from the top down. Pulling the bottom block first is how towers fall.
 
 There is a second argument, and it is about what the code can guarantee. The `done` list is in forward order, and `reversed(done)` is the only order the code can produce without extra information. The saga does not know the dependency graph — it knows only the order the steps ran in.
 
@@ -335,7 +343,7 @@ A compensation that does not satisfy it — a refund that pays twice — is a bu
 
 ![A staircase of three steps: a failure costs 1, 3, or 5 actions](../../docs/diagrams/textbook/96-staircase-cost.svg)
 
-**Figure 96.3.** A failure at step 1 costs 1 action, at step 2 costs 3, at step 3 costs 5 — two more for each step later.
+**Figure 96.4.** A failure at step 1 costs 1 action, at step 2 costs 3, at step 3 costs 5 — two more for each step later.
 
 <a name="chapter-section-9"></a>
 

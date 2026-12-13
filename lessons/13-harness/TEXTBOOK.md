@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–12, especially the agent loop (Lesson 06) and multi-agent systems (Lesson 12)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working idempotent operation and a concrete sense of what a checkpoint can and cannot prove. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working idempotent operation and a concrete sense of what a checkpoint can and cannot prove. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The mathematics in Section 6 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -32,11 +34,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [10. Worked exercises with full solutions](#chapter-section-10)
 - [11. Summary and next step](#chapter-section-11)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The payment that may have happened twice
+
+A points award commits but its reply is lost. How can a retry avoid granting points twice?
+
+![Three-panel example: First commit — op7: +5 → balance 5 — Record the operation and balance together. / Retry the same request — op7: +5 → balance stays 5 — Find the prior record; don't credit again. / Same ID, different request — op7: +8 → conflict — An operation ID can't change its amount.](../../docs/diagrams/textbook/13-mobile-example.svg)
+**Figure 13.1.** An operation ID can't change its amount.
 
 Imagine you order a concert ticket. You press pay. The screen freezes. The browser crashes before it shows any confirmation. Did the payment go through?
 
@@ -94,7 +102,7 @@ Let us watch a single operation go through the whole harness. A client wants to 
 
 ![External effect count](../../docs/diagrams/textbook/13-concept.svg)
 
-**Figure 13.1.** A local checkpoint cannot prove the external effect occurred. Intent is persisted before the call; the receipt is stored before the acknowledgment.
+**Figure 13.2.** A local checkpoint cannot prove the external effect occurred. Intent is persisted before the call; the receipt is stored before the acknowledgment.
 
 Walk through it slowly, because every later section refers back to this sequence.
 
@@ -108,7 +116,7 @@ Now consider the three places a crash can land, because the crash point decides 
 
 ![External effect count](../../docs/diagrams/textbook/13-worked.svg)
 
-**Figure 13.2.** The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication. A crash before the effect is safe; a crash after the acknowledgment is safe; a crash between them is the case that needs a key.
+**Figure 13.3.** The ambiguous window is between effect and acknowledgment. Stable IDs support service-side deduplication. A crash before the effect is safe; a crash after the acknowledgment is safe; a crash between them is the case that needs a key.
 
 **Before the effect.** The intent is persisted, the service was never called, nothing happened. On restart, the harness retries with the same key k. The service sees a new key, applies the effect once, stores the receipt. One effect, one receipt, correct outcome.
 
@@ -221,7 +229,7 @@ Every cell also reports `done: true` — the restart always completes the operat
 
 ![External effect count](../../docs/diagrams/textbook/13-quantitative.svg)
 
-**Figure 13.3.** Fake service counts after a crash between effect and acknowledgment; no real payments. A new key on retry applies the effect twice; the same key applies it once.
+**Figure 13.4.** Fake service counts after a crash between effect and acknowledgment; no real payments. A new key on retry applies the effect twice; the same key applies it once.
 
 Three things in this table deserve attention.
 
@@ -259,7 +267,7 @@ Under the same-key policy, the count stays at 1 whatever c is, because the servi
 
 ![Crash landing between two safe grounds](../../docs/diagrams/textbook/13-crash-gap.svg)
 
-**Figure 13.4.** A crash before the effect is safe and a crash after the acknowledgment is safe; the crash that lands in between leaves the outcome unknown.
+**Figure 13.5.** A crash before the effect is safe and a crash after the acknowledgment is safe; the crash that lands in between leaves the outcome unknown.
 
 There is a second piece of arithmetic in this chapter, quieter than the first, about what checkpoints cost. A checkpoint records the events of a run, and the record grows with the run. If each event takes s bytes on average and the run has E events, the checkpoint size is
 
@@ -287,7 +295,7 @@ The outbox moves the duplicate problem from the producer to the consumer; it doe
 
 ![Outbox: send twice, arrive once](../../docs/diagrams/textbook/13-outbox-twice.svg)
 
-**Figure 13.5.** The intent is written to the outbox first, then a worker delivers it — a crash after delivery but before the mark means the letter is sent twice and arrives once.
+**Figure 13.6.** The intent is written to the outbox first, then a worker delivers it — a crash after delivery but before the mark means the letter is sent twice and arrives once.
 
 Reconciliation is the other half of the pattern, and it is what you do when the outbox cannot help — when the remote system has no idempotency key and no receipt to return. The rule is simple and strict: do not retry blindly. Query the authoritative source first. Ask the payment service for the status of the operation by its stable identifier.
 

@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–04, especially LLM foundations (Lesson 04)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have counted weighted pairs by hand and in code, and you will know exactly why an overlapping pair merges only once per pass. Second pass: Sections 5–9, then change one variable at a time in the merge chain and watch the vocabulary grow.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the tie-break will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a vocabulary
+
+A word appears three times in training. Should the byte pairs inside it be counted only once?
+
+![Three-panel example: Count the common word — ab occurs 3 times — Add three counts for (a,b) / Count the rarer word — ac occurs once — Add one count for (a,c) / Apply one merge — Merge (a,b) first — ac contains no matching pair](../../docs/diagrams/textbook/65-mobile-example.svg)
+**Figure 65.1.** ac contains no matching pair.
 
 Imagine you build a language model and you must decide what its tokens are. Characters are the obvious choice: 26 letters, a handful of punctuation marks, and every word is just a string of characters. But characters make sequences very long. The word `newest` is six characters, six tokens, six steps of generation for one word. And characters know nothing about the structure of words: the fact that `new` and `est` are meaningful pieces is invisible to them.
 
@@ -118,7 +126,7 @@ But the merge produces `("aa", "a")`, not `("aaa",)`. Here is why. The scan move
 The two occurrences of the pair overlap — they share the middle `a` — and one `a` cannot be merged twice in the same pass. The pair count said $2$; the number of merges performed is $1$.
 
 ![Three a tiles: the first two merge, the second pair is blocked](../../docs/diagrams/textbook/65-overlap-merge.svg)
-**Figure 65.1.** In (a, a, a) the pair (a, a) occurs twice, but the middle a is spent by the first merge, so only one merge happens.
+**Figure 65.2.** In (a, a, a) the pair (a, a) occurs twice, but the middle a is spent by the first merge, so only one merge happens.
 
 That gap between the count and the merges is the most important detail in this chapter. The count measures how often the pair occurs; the merge measures how often it can be replaced without overlapping. For a pair like `("a", "b")` in `("a", "b", "a", "b")`, the occurrences do not overlap, so both merge: the word becomes `("ab", "ab")`. For `("a", "a")` in `("a", "a", "a")`, they do overlap, so only one merges. Section 6 derives the general rule.
 
@@ -260,7 +268,7 @@ There is a second consequence worth stating plainly. The number of merges in a w
 The pair count has no such bound: in `("a", "a", "a", "a")`, the pair `("a", "a")` occurs $3$ times, but at most $2$ merges happen. The count and the merge count diverge exactly when occurrences overlap, and the divergence grows with repetition — which is why the most repetitive words in a corpus are the ones where the distinction matters most.
 
 ![Four a tiles packed into two merges; a merge over tiles 2-3 is forbidden](../../docs/diagrams/textbook/65-packing.svg)
-**Figure 65.2.** Four a's pack at most two merges: positions 1–2 and 3–4. A merge covering 2–3 would reuse a tile and is forbidden.
+**Figure 65.3.** Four a's pack at most two merges: positions 1–2 and 3–4. A merge covering 2–3 would reuse a tile and is forbidden.
 
 One more consequence deserves a line of its own. The merge is deterministic given the winning pair: the same word always merges the same way, because the scan always moves left to right and always jumps two after a merge. There is no choice to make during the scan, and therefore no randomness to control.
 
@@ -339,7 +347,7 @@ For $M = 10{,}000$ merges and a word of $k = 20$ characters, that is $200{,}000$
 The cache is the reason a tokenizer can be fast in practice while its worst-case analysis looks slow — most text is made of words the tokenizer has already seen.
 
 ![A tall stack rescanned every step and a short stack updated only where changed, both yielding the same merge list](../../docs/diagrams/textbook/65-rescan.svg)
-**Figure 65.3.** Rescanning the whole corpus every step and updating only the changed words produce the identical merge list; the second just does less work.
+**Figure 65.4.** Rescanning the whole corpus every step and updating only the changed words produce the identical merge list; the second just does less work.
 
 Notice the pattern across Sections 8 and 9. Both are the same kind of argument: a small per-step cost, repeated across merges and a corpus, becomes a structural problem. The response is also the same in both cases: do not just try harder. Change the structure — incremental counts instead of rescans, a cache instead of a replay. That is what tokenizer engineering is.
 

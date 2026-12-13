@@ -4,11 +4,13 @@
 
 **Level:** L3 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 (agent loop) and 13 (harness engineering), especially durable state
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working versioned store and a concrete sense of what a silent overwrite costs. Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the version check will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working versioned store and a concrete sense of what a silent overwrite costs. Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the version check will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. Two assistants, one preference, zero warnings
+
+Two editors read preference version 4 and change the same setting. Can the later write overwrite the first one?
+
+![Three-panel example: Read the same version — Editors A and B see v4 — Each keeps the expected version. / A submits first — Expected v4; current v4 → v5 — Write only when versions match. / B submits later — Expected v4; current v5 → conflict — Reload before deciding how to merge.](../../docs/diagrams/textbook/25-mobile-example.svg)
+**Figure 25.1.** Reload before deciding how to merge.
 
 Imagine you run a personal assistant that remembers things about you. In one conversation you tell it you prefer replies in English. In another conversation, on a different device, you tell it you prefer Chinese. Two copies of the assistant are now holding two different facts about the same preference, and sooner or later both will try to save what they learned.
 
@@ -80,7 +88,7 @@ A tombstone is a durable marker that says "this fact was deleted at version $v$"
 
 ![A v1 tombstone in the store: the late v2 write bounces off, the fresh v4 write passes](../../docs/diagrams/textbook/25-tombstone.svg)
 
-**Figure 25.1.** A v1 tombstone stands in the store on a sorting line: the late v2 write bounces off it, while the fresh v4 write passes.
+**Figure 25.2.** A v1 tombstone stands in the store on a sorting line: the late v2 write bounces off it, while the fresh v4 write passes.
 
 Notice what is missing from these definitions. There is no mention of a database, a lock, a transaction, or a distributed system. That is deliberate. Versioning is a data idea, not an infrastructure idea. You can understand all of it with a Python dictionary standing in for the store, no server, no account, no network. That is exactly what this chapter does.
 
@@ -250,7 +258,7 @@ $$\text{apply}(e) \iff r(e) > v$$
 Here $r(e)$ is the event's revision and $v$ is the current stored version. An event from a stream is applied exactly when its revision is strictly greater than the current version. Notice the difference from the acceptance rule: the store's `update` demands equality, because the writer computed its change against a specific version; the stream reducer demands strict greater-than, because events arrive with revisions already assigned and may be duplicates or delayed.
 
 ![Late v2 envelope bounces, v4 passes](../../docs/diagrams/textbook/25-stale-envelope.svg)
-**Figure 25.2.** Versions v1, v2, v3 on the timeline: the late v2 envelope bounces off the wall marked stale: 2 < 3, while the fresh v4 passes — the tombstone at v3 is a version too.
+**Figure 25.3.** Versions v1, v2, v3 on the timeline: the late v2 envelope bounces off the wall marked stale: 2 < 3, while the fresh v4 passes — the tombstone at v3 is a version too.
 
 A state machine with three states captures the lifecycle: `ABSENT` ($v = 0$, never written), `PRESENT` ($v \geq 1$, holding a value), and `DELETED` (a tombstone at version $v \geq 1$). The transitions are:
 
@@ -332,7 +340,7 @@ The version check is one of four ways to resolve a conflict, and choosing betwee
 
 ![Four doors: compare-and-set, last-writer-wins, merge, reject](../../docs/diagrams/textbook/25-four-doors.svg)
 
-**Figure 25.3.** Four doors for one conflict: compare-and-set opens only on a version match, last-writer-wins lets the late writer overwrite silently, merge splits one field into two, and reject hands the conflict back to a person.
+**Figure 25.4.** Four doors for one conflict: compare-and-set opens only on a version match, last-writer-wins lets the late writer overwrite silently, merge splits one field into two, and reject hands the conflict back to a person.
 
 | Strategy | Silent loss? | Retries? | Needs field knowledge? | Best when |
 |---|---|---|---|---|

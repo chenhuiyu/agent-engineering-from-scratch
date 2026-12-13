@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 55, especially KV memory accounting (Lesson 55)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have scheduled the same four requests two ways and measured, in ticks, what the second way saves. Second pass: Sections 5–9, then change one variable at a time in [solution.py](solution.py): the lengths, the capacity, the order.
 
 The mathematics in Sections 8 and 9 is the reason the heap in Section 4 always picks the earliest-free slot. Read them in that order and the heap will feel earned rather than clever.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a free slot
+
+One of two requests has finished while the other is still decoding. When can a queued request join?
+
+![Three-panel example: First decode tick — A needs 3 steps, B needs 1 — B finishes after this tick / Static batching — Only A runs next — C waits for A to finish / Continuous batching — A and C run next — C enters the vacated slot](../../docs/diagrams/textbook/58-mobile-example.svg)
+**Figure 58.1.** C enters the vacated slot.
 
 Imagine you run the same chat service as the last two chapters. Four requests arrive at once: one needs a single token — a yes-or-no answer — one needs five tokens, a short paragraph, and two more need one token each. Your server has two slots: it can run two requests at the same time, and every active request produces one token per tick.
 
@@ -115,7 +123,7 @@ Second, **the gain concentrates in the short requests that arrive after a long o
 Third, **the makespan improves by only one tick, from 6 to 5**. The mean improves by much more than the makespan, because the mean counts every request's waiting and the makespan counts only the last one. A scheduler reporting only the makespan would call this a small win; one reporting the mean would call it a large one. Both numbers are correct, and Section 8 explains which to use for which decision.
 
 ![Static vs continuous batching: the empty slot gets filled](../../docs/diagrams/textbook/58-static-vs-continuous.svg)
-**Figure 58.1.** Static batching leaves slot 1 empty from tick 1 to tick 5; continuous batching fills the gap with short requests at ticks 1 and 2. The long request in slot 2 is unaffected.
+**Figure 58.2.** Static batching leaves slot 1 empty from tick 1 to tick 5; continuous batching fills the gap with short requests at ticks 1 and 2. The long request in slot 2 is unaffected.
 
 Scale the same idea up: make the long request 8 tokens instead of 5 — lengths `[1, 8, 1, 1]`, capacity 2. Static batching gives `[1, 8, 9, 9]`: mean $(1 + 8 + 9 + 9) / 4 = 27 / 4 = 6.75$ ticks. Continuous batching gives `[1, 8, 2, 3]`: mean $(1 + 8 + 2 + 3) / 4 = 14 / 4 = 3.5$ ticks.
 
@@ -220,7 +228,7 @@ So far continuous batching has looked like a free win. It is not, and the cases 
 Continuous batching helps the requests waiting behind a long one. A long request with nothing behind it is just a long request, and no scheduler can shorten it.
 
 ![Static and continuous: an identical schedule](../../docs/diagrams/textbook/58-same-schedule.svg)
-**Figure 58.2.** With one slot, or with capacity above the workload, static and continuous batching produce identical schedules — there is no idle slot for continuous batching to fill.
+**Figure 58.3.** With one slot, or with capacity above the workload, static and continuous batching produce identical schedules — there is no idle slot for continuous batching to fill.
 
 Now the counterexample that breaks the naive rule "continuous is always at least as good." It is, in this model — every request finishes no later under continuous batching than under static batching, and the makespan never grows. That claim was checked by brute force over 20,000 random workloads: zero violations.
 
@@ -304,7 +312,7 @@ Third, the memory. Every active request holds KV cache, and Lesson 55 priced it:
 Preemption is the scheduler's admission failure made visible, expensive in exactly the way a tick model cannot show: the preempted request's work is lost or moved, and its completion time jumps by more than any tick count in this chapter.
 
 ![Aging: short jobs wait behind a long one](../../docs/diagrams/textbook/58-aging.svg)
-**Figure 58.3.** A 100-token request holds slot 1 while 1-token requests queue; the first squeezes into the freed slot 2, and aging promotes the request that has waited longest to the front of the queue.
+**Figure 58.4.** A 100-token request holds slot 1 while 1-token requests queue; the first squeezes into the freed slot 2, and aging promotes the request that has waited longest to the front of the queue.
 
 Notice the pattern across Sections 8 and 9. Both are the same argument: a small per-unit cost — a tick of waiting, a token of prefill, a page of KV cache — multiplied across a dimension — requests, iterations, memory — becomes a structural problem. The response is the same in both cases: do not just try harder.
 

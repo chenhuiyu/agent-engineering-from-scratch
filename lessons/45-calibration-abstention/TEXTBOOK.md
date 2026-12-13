@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 36, model routing, especially the idea that a confidence number can steer a decision
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have scored a set of confidences by hand and in code, and you will know exactly what a threshold accepts and what it refuses. Second pass: Sections 5–9, then re-run the worked example with your own numbers and change one variable at a time.
 
 The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a number, not a feeling
+
+The highest confidence among three predictions is .9. At a threshold of .95, should the accepted-case error rate be zero or undefined?
+
+![Three-panel example: Raw scores — .9, .7, .4 — No score reaches .95 / Coverage — 0/3 = 0 — Nothing is answered automatically / Error on accepted cases — Undefined, not 0% — There are no accepted cases to divide by](../../docs/diagrams/textbook/45-mobile-example.svg)
+**Figure 45.1.** There are no accepted cases to divide by.
 
 Imagine you run a support agent that answers customer questions. It drafts an answer, and before sending it, it reports a number: "I am 90% confident this answer is correct." Your routing rule is simple: if the confidence is high, send the answer; if it is low, escalate to a human.
 
@@ -125,7 +133,7 @@ Third, **at $\tau = 0.95$ the risk is undefined, not zero**. Nothing was accepte
 
 ![Threshold gate sliding along the confidence line from 0 to 1](../../docs/diagrams/textbook/45-threshold-gate.svg)
 
-**Figure 45.1.** The threshold gate slides along the confidence line: at τ ≈ 0.7 the cases at 0.2 and 0.6 are refused, while 0.8 (wrong) and 0.9 are answered. Sliding the gate right shrinks the answered bucket without removing the mistake.
+**Figure 45.2.** The threshold gate slides along the confidence line: at τ ≈ 0.7 the cases at 0.2 and 0.6 are refused, while 0.8 (wrong) and 0.9 are answered. Sliding the gate right shrinks the answered bucket without removing the mistake.
 
 <a name="chapter-section-4"></a>
 
@@ -255,7 +263,7 @@ This is why the risk–coverage curve is the right picture to draw, and why Sect
 
 ![Two staircases: good ranking falls steeply, bad ranking stays flat then jumps](../../docs/diagrams/textbook/45-risk-staircase.svg)
 
-**Figure 45.2.** With good ranking, risk falls steeply as coverage falls; with bad ranking, risk stays flat and then jumps, because the threshold drops right answers and keeps the wrong one.
+**Figure 45.3.** With good ranking, risk falls steeply as coverage falls; with bad ranking, risk stays flat and then jumps, because the threshold drops right answers and keeps the wrong one.
 
 <a name="chapter-section-7"></a>
 
@@ -309,7 +317,7 @@ The exaggeration costs 0.04 in expectation — the price of claiming 0.9 when th
 
 ![U-shaped expected Brier score, lowest at honest p = q = 0.7](../../docs/diagrams/textbook/45-brier-u.svg)
 
-**Figure 45.3.** The expected Brier score is a U in the reported probability p, lowest at honest p = q = 0.7 (score 0.21); exaggerating to p = 0.9 costs 0.25, a penalty of 0.04.
+**Figure 45.4.** The expected Brier score is a U in the reported probability p, lowest at honest p = q = 0.7 (score 0.21); exaggerating to p = 0.9 costs 0.25, a penalty of 0.04.
 
 There is also a classical decomposition that separates the Brier score into three interpretable parts. Group the predictions into bins by their reported probability — all the cases reported at about 0.8 in one bin, all at about 0.6 in another — and let each bin $k$ hold $n_k$ cases with mean reported probability $\bar{p}_k$ and observed correct fraction $\bar{o}_k$. Then the Brier score decomposes, up to binning, into reliability minus resolution plus uncertainty:
 
@@ -347,7 +355,7 @@ Notice the pattern across Sections 8 and 9. Both are the same kind of argument: 
 
 ![Balance scale weighing the cost of a wrong answer against the cost of an escalation](../../docs/diagrams/textbook/45-cost-scale.svg)
 
-**Figure 45.4.** The threshold is a price: the cost of one wrong answer (Ce) on the left pan against the cost of one escalation (Ca) on the right, with the threshold gate at the pivot.
+**Figure 45.5.** The threshold is a price: the cost of one wrong answer (Ce) on the left pan against the cost of one escalation (Ca) on the right, with the threshold gate at the pivot.
 
 <a name="chapter-section-10"></a>
 

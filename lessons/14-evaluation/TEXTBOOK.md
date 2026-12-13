@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 13, especially the agent loop and the harness
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run a real evaluator on real fixtures and seen a high aggregate score hide a total failure on one label. Second pass: Sections 5–9, then design the paired comparison in Section 12, Q4, and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 5 and 7 exists. Read them in that order and the confidence interval will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A fluent answer that changed nothing
+
+A test set has nine lookups and one refund. The model passes nine cases. What does 90% conceal?
+
+![Three-panel example: All lookups correct — 9 / 9 — The majority class dominates. / Refund is wrong — 0 / 1 — The aggregate hides this failure. / Report both levels — Overall 90%; refunds 0 / 1 — One refund is too few; add cases.](../../docs/diagrams/textbook/14-mobile-example.svg)
+**Figure 14.1.** One refund is too few; add cases.
 
 Imagine you run a small online shop. A customer writes in: "Please cancel order A100." Your agent replies, in perfect English: "Of course! Your order A100 has been cancelled, and a refund of S\$42.90 is on its way. Is there anything else I can help you with?"
 
@@ -107,7 +115,7 @@ The third line is the exception rule: a predictor that raises an exception count
 
 ![A shop counter with the agent announcing Cancelled while the order box behind stays sealed and stamped SHIPPING; checklist total 2, correct 1, accuracy 0.5](../../docs/diagrams/textbook/14-shop-counter.svg)
 
-**Figure 14.1.** The agent announces "Cancelled!" while the order box behind the counter is still sealed and stamped SHIPPING. Total 2, correct 1, accuracy 0.5 — and label b has zero correct. Fluent words are not task success. Fixture numbers from Section 3.
+**Figure 14.2.** The agent announces "Cancelled!" while the order box behind the counter is still sealed and stamped SHIPPING. Total 2, correct 1, accuracy 0.5 — and label b has zero correct. Fluent words are not task success. Fixture numbers from Section 3.
 
 Now the worked example that makes the aggregate dangerous. Suppose the shop receives 100 requests: 90 are refunds and 10 are cancellations. A lazy predictor always answers `"refund"`. Run it through `evaluate`:
 
@@ -282,7 +290,7 @@ A paired comparison on $100$ tasks where the systems differ on only $3$ of them 
 
 ![Two runners A and B over ten hurdles; seven ties greyed out, B alone clears two, A alone clears one; scoreboard delta 0.1](../../docs/diagrams/textbook/14-paired-runners.svg)
 
-**Figure 14.2.** Two systems race the same ten hurdles: seven are ties (greyed out), B alone clears two, A alone clears one. Delta 0.1 rests on just 3 deciding hurdles. Worked numbers from Section 7.
+**Figure 14.3.** Two systems race the same ten hurdles: seven are ties (greyed out), B alone clears two, A alone clears one. Delta 0.1 rests on just 3 deciding hurdles. Worked numbers from Section 7.
 
 The gate is where the measurement becomes a decision, and it needs three ingredients that no single score provides. First, a **task-success threshold**: the system must clear it on the frozen test set, per label, not only on aggregate. Second, a **safety gate**: zero unauthorized effects, or the release is blocked regardless of accuracy.
 
@@ -360,7 +368,7 @@ Their strength is that some qualities have no deterministic check: no program ca
 
 ![Three panels: a stamped order form for the outcome check, a checklist of tool calls for the process check, and a judge holding a scorecard for the rubric check, with arrows converging on a release gate](../../docs/diagrams/textbook/14-three-evaluators.svg)
 
-**Figure 14.3.** Three evaluators, three jobs: the outcome check reads the stamped order form, the process check reads the checklist of tool calls, the rubric check reads the judge's scorecard — and all three must pass the release gate. Section 10.
+**Figure 14.4.** Three evaluators, three jobs: the outcome check reads the stamped order form, the process check reads the checklist of tool calls, the rubric check reads the judge's scorecard — and all three must pass the release gate. Section 10.
 
 These three compose. A release gate can require all three: the outcome state must match, the trace must satisfy its invariants, and the rubric score must clear its threshold. The rule for choosing is simple, and it is worth memorizing:
 

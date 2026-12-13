@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 21, especially chunking and the unit of evidence
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working ranker and a hand-computed score you can check against the code. Second pass: Sections 5–9, then run the saturation and length experiments in Sections 6 and 8 by hand and in code, changing one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs an exact code
+
+Does repeating “refund” multiply its ranking score? Hold document length fixed and vary only the term count.
+
+![Three-panel example: One occurrence — Term count = 1 — Use this contribution as the baseline. / Double the count — Term count = 2 — The contribution rises, but not twofold. / Keep increasing the count — Each extra match adds less — Repeats can't lift the score without bound.](../../docs/diagrams/textbook/22-mobile-example.svg)
+**Figure 22.1.** Repeats can't lift the score without bound.
 
 Imagine you run the support search for a software company. A customer types `SKU123` into the search box — a product code, copied from an invoice. Somewhere in your help centre there is a short page that says exactly that code, once, in a single line. There is also a long troubleshooting guide that mentions the words "product", "code", and "error" dozens of times but never mentions `SKU123` at all.
 
@@ -73,7 +81,7 @@ Document frequency, written $df$, is the number of documents in the collection t
 Inverse document frequency, written $IDF$, is a number that is large when a term is rare and small when it is common. In symbols, $IDF(t) = \log\left(1 + \frac{N - df(t) + 0.5}{df(t) + 0.5}\right)$, where $N$ is the number of documents, $df(t)$ is the document frequency of term $t$, and $\log$ is the natural logarithm. A term in every document has an IDF near zero; a term in one document out of a thousand has an IDF above six.
 
 ![Rarity is the evidence: a tall bar and a flat bar](../../docs/diagrams/textbook/22-rarity.svg)
-**Figure 22.1.** A term in one document out of a thousand has an IDF above six, while a term in every document has an IDF near zero — rarity is the evidence.
+**Figure 22.2.** A term in one document out of a thousand has an IDF above six, while a term in every document has an IDF near zero — rarity is the evidence.
 
 ### saturation
 
@@ -100,7 +108,7 @@ Let us watch a tiny corpus go through the ranker. There are three documents, and
 The parameters are the standard ones: $k_1 = 1.2$ and $b = 0.75$. Here is the whole run, as measured by running the reference code:
 
 ![BM25 worked example: SKU123](../../docs/diagrams/textbook/22-worked-example.svg)
-**Figure 22.2.** A short document with the exact rare term SKU123 outranks a long generic description: high IDF, plus length normalization favoring the short doc; repeated matches saturate instead of growing linearly.
+**Figure 22.3.** A short document with the exact rare term SKU123 outranks a long generic description: high IDF, plus length normalization favoring the short doc; repeated matches saturate instead of growing linearly.
 
 The corpus statistics come first. The number of documents is $N = 3$. The document lengths are $dl_a = 1$, $dl_b = 6$, $dl_c = 3$, so the average length is $avgdl = (1 + 6 + 3)/3 = 10/3 \approx 3.333$. The query has one distinct term, `sku123`, and its document frequency is $df = 2$, because docs a and c contain it and doc b does not.
 
@@ -241,14 +249,14 @@ This is the editorial question for the lesson, and the answer is the same: two e
 Now the other side of the trade: length. Keep $f = 1$ and double the document length, from average to twice the average. The length factor goes from 1 to $0.25 + 0.75 \times 2 = 1.75$, and the factor falls from $\frac{2.2}{1 + 1.2} = 1.000$ to $\frac{2.2}{1 + 1.2 \times 1.75} = \frac{2.2}{3.1} \approx 0.710$. The same single occurrence is worth 29% less in a document twice as long. That is the length penalty doing its job: the evidence is diluted across twice as many words.
 
 ![BM25 vs dense retrieval](../../docs/diagrams/textbook/22-vs-dense.svg)
-**Figure 22.3.** BM25 wins on exact IDs and rare terms but cannot match paraphrases; dense embeddings win on meaning but can miss exact codes; production uses an inverted index instead of scanning all documents.
+**Figure 22.4.** BM25 wins on exact IDs and rare terms but cannot match paraphrases; dense embeddings win on meaning but can miss exact codes; production uses an inverted index instead of scanning all documents.
 
 The parameter $k_1$ sets where the ceiling sits and how fast the curve approaches it. A larger $k_1$ raises the ceiling — $k_1 = 2$ would cap the factor at 3 — and makes the curve climb more slowly toward it, so repetition keeps paying for longer. A smaller $k_1$ lowers the ceiling and flattens the curve sooner, so the second occurrence is worth almost as much as the tenth.
 
 The default $k_1 = 1.2$ is a compromise fitted decades ago on news corpora, not a law of nature. Section 12, Q4 explains how to fit it to your own corpus — on validation data, never on the test set.
 
 ![Saturation curve: steep, then flat](../../docs/diagrams/textbook/22-saturation-curve.svg)
-**Figure 22.4.** The factor climbs steeply from the origin and flattens toward its ceiling: 1.000 at f = 1, 1.964 at f = 10, 2.174 at f = 100. A single occurrence in a short document counts for far more than the same occurrence in a long one.
+**Figure 22.5.** The factor climbs steeply from the origin and flattens toward its ceiling: 1.000 at f = 1, 1.964 at f = 10, 2.174 at f = 100. A single occurrence in a short document counts for far more than the same occurrence in a long one.
 
 There is no formula that outputs the right $k_1$ and $b$, and anyone who sells you one is selling a default, not a derivation. The honest procedure is a sweep on validation data, and the editorial extension for this lesson states it: compare overlap, TF, and BM25 with a fixed tokenizer and relevance judgments; sweep $k_1$ and $b$ on validation only; report recall, nDCG, and query latency on held-out data.
 
@@ -310,7 +318,7 @@ Second, $g(1) = \frac{k_1 + 1}{1 + k_1} = 1$. A single occurrence contributes ex
 Third, as $f$ grows without bound, $g(f)$ approaches $k_1 + 1$. Divide the numerator and the denominator by $f$: $g(f) = \frac{k_1 + 1}{1 + k_1/f}$, and as $f \to \infty$ the term $k_1/f$ vanishes, leaving $k_1 + 1$. With $k_1 = 1.2$, the ceiling is 2.2, and the table confirms it: $g(100) = 2.174$, still below 2.2, still climbing, but with almost nothing left to gain.
 
 ![The mathematics of saturation: g(f) and its ceiling](../../docs/diagrams/textbook/22-saturation-math.svg)
-**Figure 22.5.** The saturation factor g(f) starts at 0, passes through 1 at f = 1, and flattens toward the ceiling k₁ + 1 = 2.2; at f = 10 it is 1.964 and at f = 100 it is 2.174 — almost nothing left to gain.
+**Figure 22.6.** The saturation factor g(f) starts at 0, passes through 1 at f = 1, and flattens toward the ceiling k₁ + 1 = 2.2; at f = 10 it is 1.964 and at f = 100 it is 2.174 — almost nothing left to gain.
 
 > **Key idea.** Saturation is a ceiling, not a slope. The factor $g(f)$ starts at 0, passes through 1 at $f = 1$, and approaches $k_1 + 1$ from below, never reaching it. The tenth occurrence is worth less than the second, and the hundredth is worth almost nothing at all.
 

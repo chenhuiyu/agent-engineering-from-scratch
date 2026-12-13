@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">候选与相关分 — B: .99  C: .91  A: .65 — 分数不是访问权限 / 先做隔离 — 只剩 A: .65 — B 和 C 不进入排序 / 请求前两名 — 返回 [A] — 没有第二条也不拿别家的补</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">候选与相关分</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">B: .99  C: .91  A: .65</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">分数不是访问权限</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">先做隔离</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">只剩 A: .65</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">B 和 C 不进入排序</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">请求前两名</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">返回 [A]</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">没有第二条也不拿别家的补</text>
+</g>
+</svg>

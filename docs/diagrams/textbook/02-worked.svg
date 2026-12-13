@@ -1,51 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1050" role="img" aria-labelledby="title desc">
-<title id="title">What each strategy collects after 5 is inserted</title>
-<desc id="desc">Insert 5 after fetching [10,20]: offset collects [10,20,20,30,40] with 1 duplicate; keyset and snapshot collect [10,20,30,40] and both miss 5.</desc>
-<rect width="1200" height="1050" fill="#FFFFFF"/>
-<g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<text x="70" y="70" font-size="30" font-weight="400" fill="#111111">The list is [10, 20, 30, 40]. Then 5 arrives.</text>
-<text x="70" y="128" font-size="46" font-weight="700" fill="#111111">One insert.</text>
-<text x="70" y="182" font-size="46" font-weight="700" fill="#111111">Three stories.</text>
-<text x="70" y="246" font-size="27" font-weight="400" fill="#536579">After the first page [10, 20], 5 is inserted at the front.</text>
-<text x="70" y="342" font-size="33" font-weight="700" fill="#B4233A">1. Offset</text>
-<text x="512" y="288" font-size="24" font-weight="700" fill="#B4233A" text-anchor="middle">x2</text>
-<rect x="300" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="300" width="72" height="64" rx="10" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
-<text x="512" y="342" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">20</text>
-<rect x="564" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="652" y="300" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="688" y="342" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<text x="750" y="342" font-size="27" font-weight="700" fill="#B4233A">20 twice, 1 duplicate</text>
-<text x="70" y="522" font-size="33" font-weight="700" fill="#9A5707">2. Keyset</text>
-<rect x="300" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="512" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="564" y="480" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="522" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<line x1="750" y1="480" x2="750" y2="544" stroke="#B4233A" stroke-width="4" stroke-dasharray="7 7"/>
-<rect x="770" y="480" width="72" height="64" rx="10" fill="#FCE9EB" stroke="#B4233A" stroke-width="5"/>
-<line x1="777" y1="487" x2="835" y2="537" stroke="#B4233A" stroke-width="4"/>
-<line x1="835" y1="487" x2="777" y2="537" stroke="#B4233A" stroke-width="4"/>
-<text x="806" y="522" font-size="30" font-weight="700" fill="#B4233A" text-anchor="middle">5</text>
-<text x="855" y="522" font-size="26" font-weight="700" fill="#B4233A">5 is behind the boundary</text>
-<text x="70" y="702" font-size="33" font-weight="700" fill="#177245">3. Snapshot</text>
-<rect x="300" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="336" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">10</text>
-<rect x="388" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="424" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">20</text>
-<rect x="476" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="512" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-<rect x="564" y="660" width="72" height="64" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-<text x="600" y="702" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">40</text>
-<text x="750" y="702" font-size="27" font-weight="700" fill="#177245">the original four, exactly</text>
-<text x="70" y="950" font-size="34" font-weight="700" fill="#111111">Offset repeats. Keyset is blind</text>
-<text x="70" y="998" font-size="34" font-weight="700" fill="#111111">behind its boundary.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+<title id="title">One insertion, three pagination outcomes</title>
+<desc id="desc">Order 5 arrives at the front after reading orders 10 and 20.</desc>
+<rect width="1200" height="735" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif">
+<rect x="35" y="15" width="1130" height="215" rx="30" fill="#FCE9EB" stroke="#B4233A" stroke-width="4"/>
+<text x="74" y="72" font-size="44" font-weight="700" fill="#B4233A">01  Offset: count positions</text>
+<text x="74" y="140" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 20 · 30 ｜ 40</text>
+<text x="74" y="199" font-size="43" fill="#111111">Reads 20 twice and never sees 5.</text>
+<rect x="35" y="255" width="1130" height="215" rx="30" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<text x="74" y="312" font-size="44" font-weight="700" fill="#245FBB">02  Keyset: remember the last key</text>
+<text x="74" y="380" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 30 · 40</text>
+<text x="74" y="439" font-size="43" fill="#111111">Continues after 20, missing the new 5.</text>
+<rect x="35" y="495" width="1130" height="215" rx="30" fill="#E1F4E6" stroke="#177245" stroke-width="4"/>
+<text x="74" y="552" font-size="44" font-weight="700" fill="#177245">03  Snapshot: keep the same view</text>
+<text x="74" y="620" font-size="53" font-weight="700" fill="#111111">10 · 20 ｜ 30 · 40</text>
+<text x="74" y="679" font-size="43" fill="#111111">Reads the old list in full; it never included 5.</text>
 </g>
 </svg>

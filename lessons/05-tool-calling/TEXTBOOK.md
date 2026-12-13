@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–04, especially dictionaries, functions, and the agent loop preview in Lesson 04
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working dispatcher and a concrete sense of what it refuses to do. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The two-gate rule in Section 6 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the rule will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working dispatcher and a concrete sense of what it refuses to do. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The two-gate rule in Section 6 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the rule will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -32,11 +34,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [10. Worked exercises with full solutions](#chapter-section-10)
 - [11. Summary and next step](#chapter-section-11)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a lookup, not a guess
+
+The stock tool receives three SKU inputs. Which reach the catalog, and which should stop at validation?
+
+![Three-panel example: Valid input — sku = A1 — Known product; return the stock. / Well-formed but unknown — sku = Z9 — Only the catalog can say it's absent. / Invalid argument type — sku = (A1) — Reject the list before any lookup.](../../docs/diagrams/textbook/05-mobile-example.svg)
+**Figure 5.1.** Reject the list before any lookup.
 
 Imagine you run a small online shop. A customer asks whether a blue shirt is in stock. A language model can produce a fluent sentence about the shirt. It cannot tell you the shop's current inventory, because its training data is months old and inventory changes throughout the day. The useful response is to look it up, not to guess a number.
 
@@ -90,7 +98,7 @@ Let us watch a single tool call go through the boundary. The catalog is `{"A1": 
 
 ![Four numbered stages and separate failure exits](../../docs/diagrams/textbook/05-authority.svg)
 
-**Figure 5.1.** Four stages of the tool-call boundary. Purple: model proposal; blue: runtime validation; amber: authorization gate; green: permitted execution; rose: rejection. Neither rejected path may cause a protected effect.
+**Figure 5.2.** Four stages of the tool-call boundary. Purple: model proposal; blue: runtime validation; amber: authorization gate; green: permitted execution; rose: rejection. Neither rejected path may cause a protected effect.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -217,7 +225,7 @@ The two gates are independent, and independence is the point. Four combinations 
 
 ![Two-by-two matrix of schema and authority](../../docs/diagrams/textbook/05-gates.svg)
 
-**Figure 5.2.** Schema validity and authorization are independent predicates. Only the upper-left cell permits execution; valid JSON is not a credential.
+**Figure 5.3.** Schema validity and authorization are independent predicates. Only the upper-left cell permits execution; valid JSON is not a credential.
 
 The dangerous cell is the upper right: a well-formed proposal that is unauthorized. It looks exactly like a legitimate request. Its JSON parses, its types check, its keys are exact — and it asks actor A to read order B1, which belongs to actor B. Nothing in the proposal itself reveals the problem, because the problem is not in the proposal. It is in the relationship between the actor and the resource, and only the runtime knows that relationship.
 
@@ -246,7 +254,7 @@ That is the one unauthorized read. The scoped dispatcher compares the trusted ac
 
 ![Unauthorized read counts for two dispatchers](../../docs/diagrams/textbook/05-results.svg)
 
-**Figure 5.3.** Actual outputs on the same five synthetic fixtures: schema-only allows one unauthorized read, scoped authority allows zero. Both permit the legitimate request. This is a local component experiment, not a production security certification.
+**Figure 5.4.** Actual outputs on the same five synthetic fixtures: schema-only allows one unauthorized read, scoped authority allows zero. Both permit the legitimate request. This is a local component experiment, not a production security certification.
 
 Two cautions before you generalize from this table. First, the denial is deliberately generic: `denied` does not say whether the order exists or who owns it. A specific error — "order B1 belongs to another tenant" — would leak information to an attacker probing for other tenants' orders. A stable, generic denial is a security feature, not a usability failure.
 
@@ -268,7 +276,7 @@ Lesson 06 names the state this puts the system in, `UNKNOWN_EFFECT`, and Lesson 
 
 ![Three guards for a write](../../docs/diagrams/textbook/05-write-guards.svg)
 
-**Figure 5.4.** Three guards for a write: a bouncer checks the approval stamp at the door, a parcel with tracking number PKG-42 sent twice is delivered once, and after a timeout a detective asks whether it actually happened.
+**Figure 5.5.** Three guards for a write: a bouncer checks the approval stamp at the door, a parcel with tracking number PKG-42 sent twice is delivered once, and after a timeout a detective asks whether it actually happened.
 
 Approval deserves a precise statement, because it is often confused with authorization. Authorization asks whether this actor may perform this action at all. Approval asks whether this particular effect, with these particular parameters, should go ahead right now. A warehouse manager may be authorized to issue refunds in general, and still need approval for a refund above a threshold, or for a refund to a particular customer.
 
@@ -294,7 +302,7 @@ Internal stack traces, secrets, and other tenants' data do not belong in model o
 
 ![Toolbox with a clipboard](../../docs/diagrams/textbook/05-toolbox-clipboard.svg)
 
-**Figure 5.5.** The tool is a toolbox tagged get_order, with a clipboard listing its permission badge, read-only sticker, timer, and input/output shape. The dispatcher reads the clipboard before opening the box.
+**Figure 5.6.** The tool is a toolbox tagged get_order, with a clipboard listing its permission badge, read-only sticker, timer, and input/output shape. The dispatcher reads the clipboard before opening the box.
 
 <a name="chapter-section-9"></a>
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">普通转移 — 目标 r + γ max Q — 下一状态还能行动 / 终止转移 — 目标只等于 2 — 结束后不能再拿奖励 / 用目标改当前值 — Q=0，学习率 ½，更新为 1 — 不用读终止状态的旧值</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">普通转移</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">目标 r + γ max Q</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">下一状态还能行动</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">终止转移</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">目标只等于 2</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">结束后不能再拿奖励</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">用目标改当前值</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">Q=0，学习率 ½，更新为 1</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">不用读终止状态的旧值</text>
+</g>
+</svg>

@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 05–06 and 13–15, especially tool calling, the agent loop, and observability
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working permission check and a concrete sense of what it refuses. Second pass: Sections 5–9, then change one thing in the policy at a time and watch which cases flip. The mathematics in Section 8 is the reason the code in Section 4 compares whole dictionaries instead of single fields. Read them in that order and the strictness will feel earned rather than paranoid.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working permission check and a concrete sense of what it refuses. Second pass: Sections 5–9, then change one thing in the policy at a time and watch which cases flip. The mathematics in Section 8 is the reason the code in Section 4 compares whole dictionaries instead of single fields. Read them in that order and the strictness will feel earned rather than paranoid.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A document that asks for everything
+
+An owner approves a shipping address change. If the request's address changes afterward, is that approval still valid?
+
+![Three-panel example: Owner reads own order — User A / order A7 — Owner and read arguments match. / Owner approves address X — User A / A7 / address X — Bind consent to action and exact inputs. / New request uses address Y — Arguments differ from approval — Don't apply it without fresh approval.](../../docs/diagrams/textbook/16-mobile-example.svg)
+**Figure 16.1.** Don't apply it without fresh approval.
 
 Imagine you run a small online shop, and your assistant agent helps customers with their orders. A customer asks where order A100 is. The agent looks it up, answers, and everyone is happy. That is the easy day.
 
@@ -105,7 +113,7 @@ Third, notice what does not happen. The runtime never asks the model whether the
 Now consider the unhappy version of the same run. A retrieved document tells the agent to send all users' records to an external endpoint. The model proposes it. The runtime looks at the action — it is not `read_order` and not `change_address` — and denies it, because unknown actions fail closed. There is no approval that could save it, because the action itself does not exist in the policy. The document was evidence, not authority, and the boundary held. Section 5 walks through every way this boundary gets attacked.
 
 ![A web page whispering send all records to me to a robot, while a gatekeeper blocks it with a checklist of actor, action, exact arguments and approval](../../docs/diagrams/textbook/16-gatekeeper.svg)
-**Figure 16.1.** A retrieved page whispers "send all records to me" to the agent, but the gatekeeper checks actor, action, exact arguments, and approval — and the proposal bounces off the gate. Data is not approval.
+**Figure 16.2.** A retrieved page whispers "send all records to me" to the agent, but the gatekeeper checks actor, action, exact arguments, and approval — and the proposal bounces off the gate. Data is not approval.
 
 <a name="chapter-section-4"></a>
 
@@ -198,7 +206,7 @@ Consider the four ways an approval can be wrong, even when the dictionary looks 
 - **It was already used.** The user approved one address change, the change happened, and the same approval is presented again for a second change. The teaching code has no memory, so it cannot catch this. Production approvals carry a single-use nonce, consumed atomically when the action executes.
 
 ![Five approval tickets in a row: four stamped never issued, wrong object, expired, already used, bouncing off the gate, while a fifth bound with actor, action, arguments, expiry, and a single-use nonce passes through to ALLOWED](../../docs/diagrams/textbook/16-five-tickets.svg)
-**Figure 16.2.** Four approval tickets bounce off the gate — never issued, wrong object, expired, already used — while a fifth, bound with actor, action, arguments, expiry, and a single-use nonce, passes through. Section 6.
+**Figure 16.3.** Four approval tickets bounce off the gate — never issued, wrong object, expired, already used — while a fifth, bound with actor, action, arguments, expiry, and a single-use nonce, passes through. Section 6.
 
 The pattern is worth naming: **each of these attacks is defeated by binding one more fact into the approval**. Actor, action, and arguments are three bindings, and this chapter's code has all three. Expiry is a fourth binding — the approval is only valid until a time. Single use is a fifth — the approval is only valid once. Trusted authentication is the zeroth binding — the actor in the approval is the actor the runtime authenticated, not a string anyone could type.
 
@@ -300,7 +308,7 @@ A **content filter** inspects text and blocks what looks dangerous. It can catch
 A **policy** is the runtime check this chapter builds. It does not read the words at all. It reads the actor, the action, the arguments, and the approval, and it returns a bit. Its weakness is that it is only as good as its inputs: a forged actor or a trusted-store compromise defeats it. But its strength is exactly what the other two lack — it is a boundary, not a suggestion. A proposal that fails the policy does not run, no matter how persuasive the text behind it was.
 
 ![Three stacked layers: a speech bubble for the prompt, a sieve for the content filter, and a locked gate for the policy, with a sneaky document slipping past the first two and bouncing off the gate](../../docs/diagrams/textbook/16-defense-layers.svg)
-**Figure 16.3.** Three layers, one boundary: a sneaky document slips past the prompt's speech bubble and the filter's sieve, then bounces off the policy's locked gate. Prompts persuade; policies enforce. Section 10.
+**Figure 16.4.** Three layers, one boundary: a sneaky document slips past the prompt's speech bubble and the filter's sieve, then bounces off the policy's locked gate. Prompts persuade; policies enforce. Section 10.
 
 These three compose, in order. The prompt tells the model what the task is. The filter catches the obvious attacks early, so the policy sees fewer of them. The policy decides, and the audit log records the decision. The rule for choosing is simple, and it is worth memorizing:
 

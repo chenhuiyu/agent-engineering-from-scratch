@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 60–120 minutes with the exercises · **Prerequisites:** Lesson 09, especially retrieval
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed recall, reciprocal rank, and nDCG by hand and in code, and you will know exactly which of the three catches which failure. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the discount will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a score
+
+Two result lists both cover evidence A and B, but one puts the stronger item later. Which metric sees the difference?
+
+![Three-panel example: Grade both items — A = 3; B = 1 — Both are relevant, but A helps more. / Check coverage first — Both lists have recall 1 — Both first results are relevant too. / Then check rank order — nDCG is higher for (A,B) — Reward putting stronger evidence first.](../../docs/diagrams/textbook/24-mobile-example.svg)
+**Figure 24.1.** Reward putting stronger evidence first.
 
 Imagine you build a help chatbot for a small company. A customer asks how to reset the office router. Your retrieval step returns three documents, in this order: a page about resetting the office printer, a page about resetting the router, and a page about the office holiday schedule. The router page is there, in second place. Is that a good retrieval?
 
@@ -82,7 +90,7 @@ Qrels, short for query relevance judgments, are the stored table of relevance gr
 
 ![A small qrels table with grades 0 to 3, compared against a ranked list](../../docs/diagrams/textbook/24-qrels-table.svg)
 
-**Figure 24.1.** A small qrels table lists, per query, which documents are relevant and how relevant, grades 0–3; an arrow leads to a ranked list, and the metric only compares the ranking against the table.
+**Figure 24.2.** A small qrels table lists, per query, which documents are relevant and how relevant, grades 0–3; an arrow leads to a ranked list, and the metric only compares the ranking against the table.
 
 Notice what is missing from these definitions. There is no mention of embeddings, vector search, or any particular retriever. That is deliberate. These metrics are retriever-agnostic: they score any ranking, from keyword search to a neural retriever, by the same rules. That is what makes them a fair yardstick for comparing systems.
 
@@ -253,7 +261,7 @@ Put both halves together and the formula reads as a story: each rank contributes
 
 ![A staircase of three steps: the tall top step holds a gold star for a perfect answer with gain 7, the middle step is half as tall for a highly relevant page with gain 3, the bottom step is small for a merely relevant page with gain 1; a curved arrow swoops down showing discounts 1.0, 0.63, 0.5](../../docs/diagrams/textbook/24-dcg-stairs.svg)
 
-**Figure 24.2.** nDCG as a staircase: the perfect answer at rank 1 has gain 7 and discount 1.0, a highly relevant page gain 3 and discount 0.63, a merely relevant page gain 1 and discount 0.5. Exponential gain makes one perfect answer beat three mediocre ones.
+**Figure 24.3.** nDCG as a staircase: the perfect answer at rank 1 has gain 7 and discount 1.0, a highly relevant page gain 3 and discount 0.63, a merely relevant page gain 1 and discount 0.5. Exponential gain makes one perfect answer beat three mediocre ones.
 
 <a name="chapter-section-7"></a>
 
@@ -359,7 +367,7 @@ Its weakness is that it depends on the most choices — the gain, the discount, 
 
 ![Four panels: recall misses a relevant doc, precision lets junk in, reciprocal rank buries the first hit, nDCG puts the perfect doc at the bottom](../../docs/diagrams/textbook/24-four-punishments.svg)
 
-**Figure 24.3.** Four metrics side by side, each punishing one sin: recall misses a relevant doc outside the returned set, precision lets junk in, reciprocal rank buries the first hit at rank 4, and nDCG puts the perfect doc at the bottom of the stairs.
+**Figure 24.4.** Four metrics side by side, each punishing one sin: recall misses a relevant doc outside the returned set, precision lets junk in, reciprocal rank buries the first hit at rank 4, and nDCG puts the perfect doc at the bottom of the stairs.
 
 | Metric | Punishes | Blind to | Best when |
 |---|---|---|---|

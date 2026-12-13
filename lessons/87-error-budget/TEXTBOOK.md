@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 15, observability, especially the idea that a service is measured by what its users experience
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed an error budget by hand and in code, and you will know exactly what a burn rate of 2 means. Second pass: Sections 5–9, then re-run the worked example with your own windows and thresholds and change one variable at a time.
 
 The mathematics in Section 8 is the reason the engineering in Sections 6 and 7 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a budget, not a pager
+
+An SLO of 99.9% sees 20 failures in 10,000 calls. How much error budget is left?
+
+![Three-panel example: Compute allowed failures — 10,000 × 0.001 = 10 — The window allows ten failures. / Compare observed failures — 20 observed; −10 remaining — The budget is already overspent by ten. / Express the burn rate — Burn rate = 20 / 10 = 2 — Spending at twice the sustainable rate.](../../docs/diagrams/textbook/87-mobile-example.svg)
+**Figure 87.1.** Spending at twice the sustainable rate.
 
 Imagine you run a support agent that serves a million requests a month. Your service-level objective says 99.9% of requests must succeed. One Tuesday the pager fires at 3 a.m.: the error rate has spiked to 1%. Your first instinct is to roll back immediately, wake the team, and stop the bleeding.
 
@@ -135,7 +143,7 @@ Third, **at zero requests the burn rate is undefined, not zero**. With no traffi
 
 ![Error budget as a fuel tank](../../docs/diagrams/textbook/87-fuel-tank.svg)
 
-**Figure 87.1.** A monthly error budget drains like fuel: 10 failures is a small dip, 500 is half spent, and −10 means the window spent ten more failures than the SLO allows.
+**Figure 87.2.** A monthly error budget drains like fuel: 10 failures is a small dip, 500 is half spent, and −10 means the window spent ten more failures than the SLO allows.
 
 <a name="chapter-section-4"></a>
 
@@ -250,7 +258,7 @@ This is why the chapter insists on reporting the window with the burn rate, and 
 
 ![Duration matters more than height](../../docs/diagrams/textbook/87-burn-duration.svg)
 
-**Figure 87.2.** Burn 10 for one hour costs 1.4% of a 30-day budget and barely moves the needle; burn 2 for seven days costs 46.7% and drains the gauge to half. Duration, not height, is the damage.
+**Figure 87.3.** Burn 10 for one hour costs 1.4% of a 30-day budget and barely moves the needle; burn 2 for seven days costs 46.7% and drains the gauge to half. Duration, not height, is the damage.
 
 <a name="chapter-section-7"></a>
 
@@ -304,7 +312,7 @@ When traffic falls, the reverse holds. The formula is exact under its assumption
 
 ![Hourglasses: speed drains a fixed budget](../../docs/diagrams/textbook/87-hourglasses.svg)
 
-**Figure 87.3.** At burn 1 the sand falls at the granted rate and lasts the whole window; at burn 10 it falls ten times faster and the hourglass is empty in 3 days.
+**Figure 87.4.** At burn 1 the sand falls at the granted rate and lasts the whole window; at burn 10 it falls ten times faster and the hourglass is empty in 3 days.
 
 There is also a useful boundary worth memorizing. The fastest detection the multi-window pattern allows is bounded by the short window: a 1-hour window cannot detect a spike faster than an hour, however severe. And the slowest burn worth paging on is bounded by the budget: a burn rate of 1.1 sustained for a full 30-day window consumes 110% of the budget, so even a barely-over-1 burn exhausts the budget if it never stops.
 
@@ -332,7 +340,7 @@ Notice the pattern across Sections 8 and 9. Both are the same kind of argument: 
 
 ![Noise drowns signal: three ringing phones](../../docs/diagrams/textbook/87-noisy-phones.svg)
 
-**Figure 87.4.** Three phones ring burn 10, each on only 10 requests — a single failure each — while the real incident, burn 2 for 7 days, goes unanswered. A ratio with a tiny denominator is noise.
+**Figure 87.5.** Three phones ring burn 10, each on only 10 requests — a single failure each — while the real incident, burn 2 for 7 days, goes unanswered. A ratio with a tiny denominator is noise.
 
 <a name="chapter-section-10"></a>
 

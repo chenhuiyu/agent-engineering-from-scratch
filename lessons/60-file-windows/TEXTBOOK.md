@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 09 and 59, especially symbol indexing (Lesson 59)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have read an exact line range from a file and you will know why the range endpoints are the whole design. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the truncation flag will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a boundary
+
+You ask for lines 98–105 of a 100-line file with a two-line cap. What is missing because of the cap rather than EOF?
+
+![Three-panel example: Clamp to the file — Available range: 98–100 — Lines 101–105 don't exist / Apply cap of two — Return lines 98 and 99 — The cap omits line 100 / Raise cap to three — Return lines 98–100 — Nothing available was cut by the cap](../../docs/diagrams/textbook/60-mobile-example.svg)
+**Figure 60.1.** Nothing available was cut by the cap.
 
 Imagine your agent has found the definition it needs to change. Lesson 59's index says the function spans lines 10–20 of a 4,000-line file. The agent opens the file to read it — and reads all 4,000 lines. It needed 11. It paid for 4,000. The next step, the edit, needs the same 11 lines again, and the agent reads all 4,000 again. By the third read, the agent has spent twelve thousand lines of context on a function that occupies eleven.
 
@@ -117,7 +125,7 @@ Now consider the unhappy version of the same read. Suppose the range is 10–20,
 An agent that ignores the flag will reason about the signature as if it had seen the whole definition — and it will be wrong, because the body is where the behavior lives. The flag is the only thing standing between that agent and a confident mistake. Section 6 is entirely about why the flag must be returned and checked, and what happens when it is not.
 
 ![A vertical strip of boxes 10 through 20: cap 5 returns 10-14 and flags TRUNCATED = True, cap 11 returns all 11 and truncated = False](../../docs/diagrams/textbook/60-cap-window.svg)
-**Figure 60.1.** A cap of 5 on lines 10–20 returns lines 10–14 and sets truncated to True; a cap of 11 returns all eleven lines and the flag is False.
+**Figure 60.2.** A cap of 5 on lines 10–20 returns lines 10–14 and sets truncated to True; a cap of 11 returns all eleven lines and the flag is False.
 
 <a name="chapter-section-4"></a>
 
@@ -225,7 +233,7 @@ The third alternative is to raise an exception when the cap binds: refuse to ret
 The flag is the fourth alternative, and it is the only one that is both cheap and honest. It caps the cost, it reports the omission, and it leaves the decision to the caller: read the next window, widen the cap, or proceed with what was seen. The caller is the only party that knows whether the missing lines matter, so the caller is the only party that should decide.
 
 ![Three designs side by side: a silent cap that looks complete, a raise that returns nothing, and a flag that says the window was cut](../../docs/diagrams/textbook/60-three-designs.svg)
-**Figure 60.2.** Three designs for a bounded read: cap silently and the caller cannot tell a partial read from a complete one; raise and nothing is returned; flag the cut and the caller decides.
+**Figure 60.3.** Three designs for a bounded read: cap silently and the caller cannot tell a partial read from a complete one; raise and nothing is returned; flag the cut and the caller decides.
 
 There is a second reason, quieter than the first. The flag makes the window **composable**: a caller that needs the whole range can loop — read a window, check the flag, read the next window starting where the last one ended — until the flag is `False`. Each iteration is bounded, each flag is checked, and the loop terminates exactly when the range is exhausted.
 
@@ -292,7 +300,7 @@ Now the cost model. Suppose the agent makes $R$ window reads with cap $M$. Each 
 With it, the cost of reading is bounded by the number of reads times the cap, and the agent can budget its context before it reads anything. If the windows overlap, merging from Section 7 lowers the actual cost below the bound; the bound is the worst case, and the merge is the optimization.
 
 ![A number line from 1 to 30 with a bracket over 10-20, and two shorter brackets: cap 5 over 10-14, truncated, and cap 11 over 10-20, complete](../../docs/diagrams/textbook/60-number-line.svg)
-**Figure 60.3.** The range 10–20 holds 11 lines of a 30-line file. A cap of 5 returns 5 lines and the window is truncated; a cap of 11 returns all 11 and it is complete.
+**Figure 60.4.** The range 10–20 holds 11 lines of a 30-line file. A cap of 5 returns 5 lines and the window is truncated; a cap of 11 returns all 11 and it is complete.
 
 There is one more piece of arithmetic, and it is the one that justifies the whole chapter. A whole-file read of the 4,000-line file from Section 1 costs 4,000 lines. A 5-line window costs 5 lines, which is $\frac{5}{4000} = 0.00125$ of the file — 0.125 percent. Three such windows cost 15 lines, or 0.375 percent.
 

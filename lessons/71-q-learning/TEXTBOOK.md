@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 47 and 70, especially discounted returns (Lesson 47) and value iteration (Lesson 70)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed one Q-learning update by hand and in code, and you will know exactly why the target uses the best next action rather than the action actually taken.
 
 Second pass: Sections 5–9, which explain the failure modes, the off-policy idea, the overestimation bias, and the cost of learning one transition at a time. The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs learning
+
+The last move pays 2, but the stored next-state row still has old Q values. Should the update target use them?
+
+![Three-panel example: Nonterminal transition — Target: r + γ max Q — Another action is still possible / Terminal transition — Target is 2 — No future reward after termination / Update the current value — Q=0, rate ½ → Q=1 — Ignore stale terminal Q values](../../docs/diagrams/textbook/71-mobile-example.svg)
+**Figure 71.1.** Ignore stale terminal Q values.
 
 Imagine the same delivery robot from Lesson 70, but this time the warehouse map is gone. Nobody gave the robot the transition probabilities. It does not know that going left succeeds nine times out of ten and slips the tenth time. It only knows what it has tried: it went left, it earned a reward, it ended up somewhere. How can it learn the value of going left from that?
 
@@ -89,7 +97,7 @@ One more distinction, because it prevents a common confusion later: the **target
 Let us compute one Q-learning update by hand, twice: once for an ordinary transition and once for a terminal transition. The numbers come from the lab tests, so you can check every step against the code.
 
 ![Robot taking one Q-learning step](../../docs/diagrams/textbook/71-one-step.svg)
-**Figure 71.1.** One step from s to s′ with reward r = 1: the best next action is worth 4, so Q nudges from 2 toward the target y = 3, landing at 2.1.
+**Figure 71.2.** One step from s to s′ with reward r = 1: the best next action is worth 4, so Q nudges from 2 toward the target y = 3, landing at 2.1.
 
 **Case 1 — an ordinary transition.** The old estimate is $Q = 2$, the observed reward is $r = 1$, the next state's action values are $[4, 3]$, the discount is $\gamma = 0.5$, and the learning rate is $\alpha = 0.1$. Here $Q$ is the old estimate, $r$ is the reward, $\gamma$ is the discount factor, and $\alpha$ is the learning rate.
 
@@ -221,7 +229,7 @@ Coverage is a property of the data, not of the update, and no update rule can fi
 So far we have used the `max` in the target. Now let us derive what it means, because the derivation is where the off-policy idea stops looking like a trick.
 
 ![Greedy road versus walked road](../../docs/diagrams/textbook/71-two-paths.svg)
-**Figure 71.2.** The greedy road is worth 4, the road actually walked is worth 3 — and the learned value follows the crowned road, not the walked one.
+**Figure 71.3.** The greedy road is worth 4, the road actually walked is worth 3 — and the learned value follows the crowned road, not the walked one.
 
 Start with the Bellman optimality equation from Lesson 70: $Q^*(s, a) = \mathbb{E}[r + \gamma \max_{a'} Q^*(s', a')]$, where $Q^*$ is the optimal action-value function, $s$ is the state, $a$ is the action, $r$ is the reward, $\gamma$ is the discount factor, $s'$ is the next state, $a'$ ranges over the actions in $s'$, and $\mathbb{E}$ is the expectation over the environment's randomness.
 
@@ -278,7 +286,7 @@ That combination, deep Q-learning, works in practice only with extra machinery: 
 A teaching update on one transition is the beginning of that design, not the end of it.
 
 ![Staircase of estimates](../../docs/diagrams/textbook/71-staircase.svg)
-**Figure 71.3.** Wobbly estimates climb toward the true value while the learning rate α shrinks with every step.
+**Figure 71.4.** Wobbly estimates climb toward the true value while the learning rate α shrinks with every step.
 
 <a name="chapter-section-9"></a>
 

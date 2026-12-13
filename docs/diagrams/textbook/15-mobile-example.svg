@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 779" role="img" aria-labelledby="title desc">
+<title id="title">A worked example in three panels</title>
+<desc id="desc">Sort call durations — 19 × 10 ms; 1 × 1,000 ms — A single long wait sits in the tail. / Apply nearest-rank p95 — Item 19 → 10 ms — ceil(0.95 × 20) = 19. / Inspect the rest of the tail — Maximum → 1,000 ms — One percentile doesn&#x27;t tell the whole story.</desc>
+<rect width="1200" height="779" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">Sort call durations</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">19 × 10 ms; 1 × 1,000 ms</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">A single long wait sits in the tail.</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">Apply nearest-rank p95</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">Item 19 → 10 ms</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">ceil(0.95 × 20) = 19.</text>
+<rect x="28" y="494" width="1144" height="269" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">Inspect the rest of the tail</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">Maximum → 1,000 ms</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">One percentile doesn&#x27;t tell the whole</text>
+<text x="136" y="727" font-size="42" font-weight="400" fill="#111111">story.</text>
+</g>
+</svg>

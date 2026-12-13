@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">A worked example in three panels</title>
+<desc id="desc">Lower-confidence bin — 4 cases: 0.50 versus 0.50 — This bin contributes zero gap. / Higher-confidence bin — 6 cases: 0.90 versus 0.50 — The gap in this bin is 0.40. / Weight by sample count — ECE = 0.6 × 0.40 = 0.24 — Don&#x27;t weight the two bins equally.</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">Lower-confidence bin</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">4 cases: 0.50 versus 0.50</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">This bin contributes zero gap.</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">Higher-confidence bin</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">6 cases: 0.90 versus 0.50</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">The gap in this bin is 0.40.</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">Weight by sample count</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">ECE = 0.6 × 0.40 = 0.24</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">Don&#x27;t weight the two bins equally.</text>
+</g>
+</svg>

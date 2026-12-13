@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 27, especially checkpoints and recovery
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working replay that rebuilds a finished task from three recorded events, and a concrete sense of what "deterministic" actually promises. Second pass: Sections 5–9, then try the advanced assignment in the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the sequence check will feel earned rather than pedantic.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a replay
+
+The log has event 1, then jumps to 3. Should replay apply event 3 anyway, or stop? What does the missing sequence number tell you?
+
+![Three-panel example: Valid first event — Event 1: started — The workflow enters running state / Gap in the log — Next event is number 3 — The missing event might change state / Replay decision — Reject the gap — Recover records, not new tool calls](../../docs/diagrams/textbook/40-mobile-example.svg)
+**Figure 40.1.** Recover records, not new tool calls.
 
 Imagine your agent is halfway through a task when the process crashes. It looked up an order, found it, and was about to send the customer a confirmation. The machine restarts. What should the agent do?
 
@@ -56,7 +64,7 @@ The mechanism that does this is a pure function — a reducer that folds one eve
 
 ![Crashed robot: re-run loops back to a second tool call, replay rebuilds from three recorded events](../../docs/diagrams/textbook/40-replay-vs-rerun.svg)
 
-**Figure 40.1.** Re-running calls the tool again and may get a different answer; replaying rebuilds the same state from three recorded events.
+**Figure 40.2.** Re-running calls the tool again and may get a different answer; replaying rebuilds the same state from three recorded events.
 
 <a name="chapter-section-2"></a>
 
@@ -117,7 +125,7 @@ Now consider the unhappy version of the same run, the one the tests in [test_lab
 
 ![Conveyor belt folding three events into states, and a second belt rejecting an out-of-order card](../../docs/diagrams/textbook/40-conveyor.svg)
 
-**Figure 40.2.** Three events fold the state new → running → running with one result → finished; a card numbered 2 arriving first is rejected and the state is untouched.
+**Figure 40.3.** Three events fold the state new → running → running with one result → finished; a card numbered 2 arriving first is rejected and the state is untouched.
 
 <a name="chapter-section-4"></a>
 
@@ -226,7 +234,7 @@ The model is the same problem in a different costume. A language model asked the
 
 ![Warehouse shelf with stock 3 yesterday and 0 today; agent holds the recorded stock = 3](../../docs/diagrams/textbook/40-stock.svg)
 
-**Figure 40.3.** The agent holds the recorded stock = 3 while a fresh tool call returns 0: a new execution, not a replay.
+**Figure 40.4.** The agent holds the recorded stock = 3 while a fresh tool call returns 0: a new execution, not a replay.
 
 There is a second reason, quieter than the first but just as load-bearing: replay is cheap and safe in a way re-execution is not. Replaying 10,002 events took 1.84 milliseconds in the measurement in Section 9, and it touched no network, spent no money, and could not double-charge a customer.
 
@@ -296,7 +304,7 @@ The final state is 6. The arithmetic is trivial, and that is the point: the fold
 
 ![Accordion strip folding add 3, add 5, subtract 2 into totals 0, 3, 8, 6](../../docs/diagrams/textbook/40-accordion.svg)
 
-**Figure 40.4.** Events add 3, add 5, subtract 2 fold to running totals 0, 3, 8, 6; binary-search the prefixes to find where the total first went wrong.
+**Figure 40.5.** Events add 3, add 5, subtract 2 fold to running totals 0, 3, 8, 6; binary-search the prefixes to find where the total first went wrong.
 
 The determinism theorem has a sharp edge, and it is worth naming: it says nothing about whether the events are true. A history that records `stock = 3` when the warehouse actually had 0 replays deterministically to a wrong decision. Determinism is a property of the function from history to state. Truth is a property of the function from the world to history, and that function is the writer's job, not the replay's. Anyone who tells you "deterministic replay means correct recovery" is confusing the two functions.
 

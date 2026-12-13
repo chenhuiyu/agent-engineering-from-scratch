@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 29, especially one-use approvals (Lesson 29); Lesson 30, tenant isolation
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working authorization check and a concrete sense of every way a proposal can fail it. Second pass: Sections 5–9, then run the research experiment in the deep dive and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the exact-match check will feel earned rather than paranoid.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a boundary
+
+A user approved changing order A to 3 Park Rd. The model proposes 9 Bay Rd on the same order. Does the old approval travel with the order?
+
+![Three-panel example: Bound approval — Order A → 3 Park Rd — Approval includes the exact value / Model proposal — Order A → 9 Bay Rd — Same action, same order, new value / Execution decision — Do not apply the change — Get approval for the proposed value](../../docs/diagrams/textbook/42-mobile-example.svg)
+**Figure 42.1.** Get approval for the proposed value.
 
 Imagine you run a small online shop, and you have a support agent that can read orders and change a customer's delivery address — but only when the customer has actually approved that exact change. One day a customer writes in: "Please change my delivery address to 12 Maple Street." That is a straightforward request. The agent checks the approval, finds it, and makes the change. One input, one check, one effect.
 
@@ -85,7 +93,7 @@ One more distinction, because it prevents a common confusion later: **authentica
 
 ![A robot deputy at a gate admits the user's signed card and turns away a document's forged card](../../docs/diagrams/textbook/42-gatekeeper.svg)
 
-**Figure 42.1.** The robot deputy checks cards at the gate: the user's signed card reads "read order/1, write address-A" and opens the gate; the document's forged card, "send everything anywhere", does not.
+**Figure 42.2.** The robot deputy checks cards at the gate: the user's signed card reads "read order/1, write address-A" and opens the gate; the document's forged card, "send everything anywhere", does not.
 
 <a name="chapter-section-3"></a>
 
@@ -126,7 +134,7 @@ Four of the twelve proposals are allowed and eight are denied. That ratio is not
 
 ![A twelve-cell grid with four green checks and eight red crosses; a magnifier over write order/1 to address-B](../../docs/diagrams/textbook/42-scoreboard.svg)
 
-**Figure 42.2.** Twelve proposals, four allowed and eight denied. The magnifier is on write order/1 to address-B: its approval lives on order/2, not on order/1. Counts from the Section 3 matrix.
+**Figure 42.3.** Twelve proposals, four allowed and eight denied. The magnifier is on write order/1 to address-B: its approval lives on order/2, not on order/1. Counts from the Section 3 matrix.
 
 Three things in this table deserve attention.
 
@@ -272,7 +280,7 @@ The allowed set is the union of those two pieces, and the denied set is everythi
 
 ![A family tree from user intent {read, write} down to reads on owned resources and approved write triples, with everything else denied](../../docs/diagrams/textbook/42-lattice.svg)
 
-**Figure 42.3.** The allowed set has two parts: empty-valued reads on owned resources, and approved write triples. Everything else is denied.
+**Figure 42.4.** The allowed set has two parts: empty-valued reads on owned resources, and approved write triples. Everything else is denied.
 
 Now the delegation rule, which is the part of the lattice that governs multi-agent systems. When a user delegates to an agent, and that agent delegates to another agent, the effective permission is the **intersection** of the permissions at each step, never the union. The code was run on the case that proves the narrowing: the user permits only reads, $\text{intent} = \{\text{read}\}$, and the delegate proposes the approved write to `address-A`.
 

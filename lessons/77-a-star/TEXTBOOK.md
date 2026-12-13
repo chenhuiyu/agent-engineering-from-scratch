@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–02, especially Python data structures; Lesson 53 (beam search) helps but is not required
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have traced a shortest path by hand and in code, and you will know exactly which line of the code protects optimality. Second pass: Sections 5–9, then change one variable at a time — the heuristic, the edge weights, the graph — and watch optimality survive or break.
 
 The mathematics in Section 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the proof will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A courier who guesses well
+
+The direct path costs 5; going via A costs 4. Can a bad heuristic make A* stop too soon?
+
+![Three-panel example: Two routes — Direct: 5; via A: 2 + 2 — The route via A is shorter. / An admissible estimate — h(A) = 2, f(A) = 4 — Expand A first; find cost 4. / An overestimate — h(A) = 4, f(A) = 6 — The goal pops first; A* returns 5.](../../docs/diagrams/textbook/77-mobile-example.svg)
+**Figure 77.1.** The goal pops first; A* returns 5.
 
 Imagine a courier crossing a city to deliver one parcel. She has a map, the streets have known travel times, and she wants the fastest route. One way to find it is to explore outward from the start in all directions, always extending the shortest known partial route first. That works, and it is called Dijkstra's algorithm.
 
@@ -83,7 +91,7 @@ The open list is a priority queue of nodes waiting to be expanded, ordered by $f
 Notice what is missing from these definitions. There is no mention of grids, maps, or robots. That is deliberate. A* is a search idea, not a geography idea. The nodes could be street corners, tool-call states, or positions in a puzzle. The definitions work for all of them, and the lab uses an abstract four-node graph so that nothing distracts from the numbers.
 
 ![Courier at a crossroads: Dijkstra loops in a circle, A* leans toward the flag, signpost reads f = g + h](../../docs/diagrams/textbook/77-courier-crossroads.svg)
-**Figure 77.1.** Dijkstra spreads in a circle; A* leans toward the goal because f = g + h ranks the most promising route first.
+**Figure 77.2.** Dijkstra spreads in a circle; A* leans toward the goal because f = g + h ranks the most promising route first.
 
 <a name="chapter-section-3"></a>
 
@@ -121,7 +129,7 @@ Second, **the $f$ values along the optimal path never decrease**: 0, then 3, the
 Third, **the goal is returned when it is popped, not when it is first pushed**. In this run the two moments happen to give the same answer, but they are different rules, and Section 7 shows a graph where returning on push gives cost 10 instead of the true optimum 2. The pop rule is load-bearing. Remember it.
 
 ![Four nodes S, B, A, G with edge costs and a heap topped by B f=3; an orange arrow traces S to B to A to G](../../docs/diagrams/textbook/77-trace-heap.svg)
-**Figure 77.2.** The heap hands out B first (f = 3); the cheaper route through B reaches A with g = 2, and the goal pops with cost 3.
+**Figure 77.3.** The heap hands out B first (f = 3); the cheaper route through B reaches A with g = 2, and the goal pops with cost 3.
 
 <a name="chapter-section-4"></a>
 
@@ -234,7 +242,7 @@ G pops and returns cost 3. The overestimate delayed A's expansion but could not 
 > **Common mistake.** Testing a heuristic on one graph and declaring it admissible. Admissibility is a claim about every node in every graph the search will ever see: $h(n) \leq h^*(n)$ for all $n$. One passing test proves nothing about the next graph. Prove the bound from the structure of the problem — for example, a straight-line distance can never exceed a road distance — or do not claim it at all.
 
 ![Nodes S, B, A, G with B crossed out in red and a price tag h(B) = 10; a red arrow takes the long way S to A to G, cost 5, wrong answer](../../docs/diagrams/textbook/77-overestimate.svg)
-**Figure 77.3.** With h(B) = 10, B is never expanded, so the search returns the cost-5 route S, A, G instead of the cost-3 optimum.
+**Figure 77.4.** With h(B) = 10, B is never expanded, so the search returns the cost-5 route S, A, G instead of the cost-3 optimum.
 
 <a name="chapter-section-6"></a>
 
@@ -361,7 +369,7 @@ These four compose. A planner can run greedy search to find a first feasible rou
 > **Key idea.** Start with Dijkstra when you have no trustworthy guess. Add a heuristic only when you can prove it never overestimates, or when you have measured the optimality gap and decided it is acceptable. Add greediness only when speed matters more than the answer being right.
 
 ![Four panels: BFS a neat circle, Dijkstra a bigger circle, Greedy a narrow dart toward a flag, A* a teardrop leaning toward a flag](../../docs/diagrams/textbook/77-four-searches.svg)
-**Figure 77.4.** Breadth-first and Dijkstra spread in circles; greedy darts at the goal and A* leans toward it while staying optimal.
+**Figure 77.5.** Breadth-first and Dijkstra spread in circles; greedy darts at the goal and A* leans toward it while staying optimal.
 
 <a name="chapter-section-11"></a>
 

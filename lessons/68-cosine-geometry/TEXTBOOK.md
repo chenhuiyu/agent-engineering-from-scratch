@@ -4,13 +4,15 @@
 
 **Level:** L1 · **Suggested time:** 90–180 minutes with the exercises · **Prerequisites:** Lesson 09, especially retrieval
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed cosine similarity by hand and in code, and you will know exactly what the division by the norms removes. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 scales before it divides. Read them in that order and the scaling will feel earned rather than fussy.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs an angle
+
+A vector index receives an all-zero embedding. Is it orthogonal to the query, so cosine should naturally be zero?
+
+![Three-panel example: Valid perpendicular vectors — (1,0) and (0,1) — Dot product zero, both norms nonzero / Compare with the zero vector — (1,0) and (0,0) — Zero denominator; no direction / Handle explicitly — Reject or define a convention — A fallback is not geometric cosine](../../docs/diagrams/textbook/68-mobile-example.svg)
+**Figure 68.1.** A fallback is not geometric cosine.
 
 Imagine you build a help chatbot for a small company. A customer asks how to reset the office router. Your retriever turns the question into an arrow — a list of numbers pointing in some direction — and turns every document into an arrow too. Then it asks: which document arrow points most nearly the same way as the question arrow?
 
@@ -83,7 +91,7 @@ A unit vector is a vector whose L2 norm is $1$. Any nonzero vector $\mathbf{u}$ 
 Cosine similarity is the dot product of two vectors divided by the product of their L2 norms. In symbols, $\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2}$, where $\mathbf{u} \cdot \mathbf{v}$ is the dot product and $\|\mathbf{u}\|_2$ and $\|\mathbf{v}\|_2$ are the two norms. Here $\cos(\mathbf{u}, \mathbf{v})$ is the cosine of the angle between the two arrows, and it always lies between $-1$ and $1$. The angle itself is $\theta = \arccos(\cos(\mathbf{u}, \mathbf{v}))$, where $\theta$ is the angle and $\arccos$ is the inverse cosine.
 
 ![A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45 degrees](../../docs/diagrams/textbook/68-dot-vs-cosine.svg)
-**Figure 68.1.** A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45°.
+**Figure 68.2.** A long arrow and a short arrow pointing the same way give different dot products, q·a = 1 and q·b = 2; divided by their lengths, both cosines are 0.7071 at 45°.
 
 Notice what is missing from these definitions. There is no mention of how the vectors are produced — no encoder, no training, no particular model. That is deliberate. Cosine similarity is a geometric operation: it takes vectors as given and returns a number. Where the vectors come from is a separate chapter, and the geometry does not depend on the answer.
 
@@ -246,7 +254,7 @@ And two vectors can have cosine $0$ while sharing most of their entries, if the 
 
 ![Two arrows from one dot, short u and three-times-longer 3u, plus a flipped arrow -u](../../docs/diagrams/textbook/68-scale-flip.svg)
 
-**Figure 68.2.** Stretching u to 3u leaves the angle — and the cosine — unchanged, while flipping it to −u flips the sign of the cosine. Cosine sees direction, not length.
+**Figure 68.3.** Stretching u to 3u leaves the angle — and the cosine — unchanged, while flipping it to −u flips the sign of the cosine. Cosine sees direction, not length.
 
 <a name="chapter-section-7"></a>
 
@@ -294,7 +302,7 @@ Now the equality case. The cosine equals $1$ exactly when the dot product equals
 Pair 1 is the example: $[6, 8] = 2 \times [3, 4]$, with $c = 2$, and the cosine is exactly $1$. The cosine equals $-1$ exactly when $\mathbf{v} = c\mathbf{u}$ for some $c < 0$: the vectors are negative multiples, pointing in opposite directions. And the cosine equals $0$ exactly when the dot product is $0$: the vectors are perpendicular, sharing no component.
 
 ![Three pairs of arrows from the same dot: same direction with cos = 1, opposite ways with cos = −1, right angle with cos = 0](../../docs/diagrams/textbook/68-three-pairs.svg)
-**Figure 68.3.** Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.
+**Figure 68.4.** Three pairs of arrows from the same dot: one pair pointing the same way, cos = 1; one pair pointing opposite ways, cos = −1; one pair at a right angle, cos = 0.
 
 One more derivation, because it connects the cosine to something you already know. The law of cosines for a triangle with sides $\|\mathbf{u}\|_2$, $\|\mathbf{v}\|_2$, and $\|\mathbf{u} - \mathbf{v}\|_2$ says:
 

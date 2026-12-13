@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 06 (agent loop) and 08 (context engineering), especially the quadratic cost of full history
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working compactor and a concrete sense of what it keeps and what it drops. Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the reverse scan will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The instruction that disappeared
+
+An order moves from pending to shipped. The user also said not to notify anyone. Which part of the history must survive compaction?
+
+![Three-panel example: Pinned constraint — Do not send a notification — Not an overwritable status / Same-key status — Pending → shipped — Keep the newest unpinned status / Compact history — Constraint + shipped — Fewer records, same promise](../../docs/diagrams/textbook/26-mobile-example.svg)
+**Figure 26.1.** Fewer records, same promise.
 
 Imagine an agent helping a user book a flight. Early in the conversation the user says, very clearly: "Never submit anything without my approval." Then the conversation goes on. Ten more messages arrive — small talk, a change of dates, a question about luggage, a joke about the airline food. The history grows long, the context budget runs out, and the runtime compacts the old turns into a short summary so the agent can keep working.
 
@@ -87,7 +95,7 @@ Compaction is a map from a history to a smaller history that preserves what late
 Evidence is a reference to the original event an assertion came from: an event ID, a source, a timestamp. A compacted history that keeps conclusions but drops their evidence lets a later decision trust a claim nobody can check. Keeping evidence IDs is what makes a compacted history auditable.
 
 ![Conclusion card order-status v12 tied to event #14, auditable, next to the identical card with its string cut, unauditable](../../docs/diagrams/textbook/26-evidence-string.svg)
-**Figure 26.1.** Conclusion card order-status v12 tied to its original event #14: auditable. The identical card with its string cut is unauditable.
+**Figure 26.2.** Conclusion card order-status v12 tied to its original event #14: auditable. The identical card with its string cut is unauditable.
 
 Notice what is missing from these definitions. There is no mention of a model, a summarizer, or a token counter. That is deliberate. Compaction is a data idea, not a model idea. You can understand all of it with a list of dictionaries standing in for the history, no model, no API key, no account. That is exactly what this chapter does.
 
@@ -234,7 +242,7 @@ Work through the three candidate designs, because the comparison is the lesson.
 **Structured state plus summary.** Keep the constraint as a separate trusted field — `requires_approval: true`, with the source event ID — and let the summary shorten only the narrative. The summary may say "prepare submission" and the agent still cannot submit, because the action path checks the structured field, not the prose. The narrative is lossy; the obligation is lossless.
 
 ![Three funnels: FIFO drops the oldest events, a free summary lets the never-submit condition evaporate, structured state carries the constraint as a pinned tag with its source event ID](../../docs/diagrams/textbook/26-three-funnels.svg)
-**Figure 26.2.** Three funnels side by side: FIFO drops the oldest events out the bottom, a free summary lets the never-submit condition evaporate, structured state carries the constraint through as a pinned tag with its source event ID.
+**Figure 26.3.** Three funnels side by side: FIFO drops the oldest events out the bottom, a free summary lets the never-submit condition evaporate, structured state carries the constraint through as a pinned tag with its source event ID.
 
 > **Key idea.** Separate what must be true from what is merely narrative. Constraints, pending effects, and verified facts live in structured fields with source IDs. Prose is for background. An action may read the prose for context, but it must never take permission from it.
 
@@ -271,7 +279,7 @@ Here $\rho$ is the compression ratio, $T$ is the token cost of the full history,
 Rearranged, the condition says the required ratio is $\rho \leq \frac{B}{T}$: a history of $T = 100{,}000$ tokens against a budget of $B = 20{,}000$ tokens needs $\rho \leq 0.2$, and if the pinned and unkeyed events alone already exceed $20{,}000$ tokens, the task is infeasible as stated.
 
 ![Nineteen event boxes squeezed through a funnel into six: two pinned, two blank, two keyed, with a never submit without approval tag on a pinned box](../../docs/diagrams/textbook/26-funnel.svg)
-**Figure 26.3.** Nineteen events enter the funnel; six come out — two pinned, two unkeyed, two latest-per-key — and the pinned "never submit without approval" constraint rides through untouched. Counts from the Section 7 longer history (P = 2, U = 2, D = 2).
+**Figure 26.4.** Nineteen events enter the funnel; six come out — two pinned, two unkeyed, two latest-per-key — and the pinned "never submit without approval" constraint rides through untouched. Counts from the Section 7 longer history (P = 2, U = 2, D = 2).
 
 A state machine with three outcomes captures the fate of each event: `KEEP` (pinned or unkeyed, or latest for its key), `DROP` (superseded by a newer event with the same key), and `NEVER` (the event was never eligible for keeping — there is no such outcome in this design, and that absence is the point: the rule keeps by default and drops only on a positive reason). The invariants are:
 

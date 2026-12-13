@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 04–05, especially model outputs and tool calling
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed a stable distribution by hand and in code, and you will know exactly why the naive version overflows. Second pass: Sections 5–9, then run the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the subtraction of the maximum will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A model that is sure, and a program that crashes
+
+Two tokens have logits 0 and 2. If temperature doubles, does the favored token change? What about its probability?
+
+![Three-panel example: Baseline temperature — T = 1: higher logit ≈ 88% — The logit gap is 2. / Double the temperature — T = 2: higher logit ≈ 73% — The effective logit gap shrinks to 1. / Compare the outcomes — Same rank; flatter distribution — The higher logit gets less probability.](../../docs/diagrams/textbook/18-mobile-example.svg)
+**Figure 18.1.** The higher logit gets less probability.
 
 Imagine you run a small chatbot. A user asks a question, and the model answers one token at a time. At each step the model produces a score for every possible next token. The scores are just numbers. One token scores `1000`, another scores `1001`. The second token is slightly ahead, and the program must turn those two scores into probabilities: how likely is each token to be picked next?
 
@@ -87,7 +95,7 @@ Greedy decoding always picks the candidate with the largest logit, which is the 
 Nucleus sampling, also called top-p sampling, keeps the smallest set of most likely candidates whose probabilities add up to at least $p$, and samples from that set after renormalizing. Here $p$ is a threshold between zero and one, such as $p = 0.8$. Top-k sampling is the simpler cousin: it keeps a fixed number $k$ of most likely candidates, whatever their probabilities add up to.
 
 ![Three probability bars of heights 0.6, 0.3, and 0.1 with a bracket gathering the first two, whose mass 0.9 clears p = 0.8, and the third bar crossed out](../../docs/diagrams/textbook/18-nucleus.svg)
-**Figure 18.1.** Three bars, one cut by mass: the bracket gathers the first two, mass 0.9, which clears p = 0.8 — keep them, renormalize to [2/3, 1/3]; the third bar, 0.1, is crossed out. Section 2.
+**Figure 18.2.** Three bars, one cut by mass: the bracket gathers the first two, mass 0.9, which clears p = 0.8 — keep them, renormalize to [2/3, 1/3]; the third bar, 0.1, is crossed out. Section 2.
 
 Notice what is missing from these definitions. There is no mention of a particular model, a particular vocabulary, or a particular generation trick. That is deliberate. Sampling is an operation on numbers, not on models. You can understand all of it with three logits and a calculator, no GPU, no API key, no account. That is exactly what this chapter does.
 
@@ -241,7 +249,7 @@ Read the odds form alongside it. The odds in favour of the leading token are $\f
 For the gap $g = 2$, the odds are $\exp(4) \approx 54.5982$ at $T = 0.5$, $\exp(2) \approx 7.3891$ at $T = 1$, $\exp(1) \approx 2.7183$ at $T = 2$, and $\exp(0.2) \approx 1.2214$ at $T = 10$. Those four numbers are the same four probabilities from Section 3, expressed as odds: $0.9820$, $0.8808$, $0.7311$, and $0.5498$.
 
 ![Steep hill at low temperature piles marbles on the top token; gentle hill at high temperature spreads them](../../docs/diagrams/textbook/18-temperature-hills.svg)
-**Figure 18.2.** At low T the marbles pile on the top token (9 on A, 1 on B, 0 on C); at high T they spread across all three (4, 3, 3). Temperature divides the log-odds; it never reorders the tokens.
+**Figure 18.3.** At low T the marbles pile on the top token (9 on A, 1 on B, 0 on C); at high T they spread across all three (4, 3, 3). Temperature divides the log-odds; it never reorders the tokens.
 
 Now think about what the distribution is, as a point. A distribution over three outcomes is a point in a triangle: each corner is certainty in one outcome, the centre is the uniform distribution, and every distribution is somewhere in between. Softmax maps logits to a point in that triangle.
 
@@ -330,7 +338,7 @@ Four selection rules sit on the same spectrum, and choosing between them is easi
 The worked examples in Section 8 — `[0.6, 0.3, 0.1]` with $p = 0.8$ giving $[\frac{2}{3}, \frac{1}{3}]$, and `[0.5, 0.3, 0.2]` with $p = 0.75$ giving $[0.625, 0.375]$ — are the specification, and the extension asks you to implement it.
 
 ![Four dials in a row: greedy with one arrow pinned to the top token, temperature with a fan spread wide, top-k with a fence cutting at a fixed count, and top-p with a fence cutting at a mass threshold, with a pipeline arrow showing temperature first, then truncation, then the draw](../../docs/diagrams/textbook/18-four-dials.svg)
-**Figure 18.3.** Four dials: greedy pins one arrow to the top token, temperature fans the whole spread, top-k fences at a fixed count, top-p fences at a mass threshold — and the pipeline runs temperature first, then truncation, then the draw. Section 10.
+**Figure 18.4.** Four dials: greedy pins one arrow to the top token, temperature fans the whole spread, top-k fences at a fixed count, top-p fences at a mass threshold — and the pipeline runs temperature first, then truncation, then the draw. Section 10.
 
 These four compose in practice: temperature reshapes the distribution first, and then top-k or top-p truncates it, and then a draw is made. The rule for choosing is simple, and it is worth memorizing:
 

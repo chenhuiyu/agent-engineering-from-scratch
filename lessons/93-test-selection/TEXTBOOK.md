@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 14 and 90, especially evaluation and change impact
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working selector and a concrete sense of which tests it picks first. Second pass: Sections 5–9, then extend the lab with one new test case of your own. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the density rule will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working selector and a concrete sense of which tests it picks first. Second pass: Sections 5–9, then extend the lab with one new test case of your own. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the density rule will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A suite that takes too long to run
+
+With a six-minute budget, selecting the test with best coverage per minute can leave coverage on the table. When?
+
+![Three-panel example: Compare the candidates — Fast: 2 min covers AB — One item covered per minute. / Greedy chooses fast — Long: 6 min covers ABCDE — Under one item per minute. / Check remaining budget — 4 min left; long test won't fit — The long test alone covers three more.](../../docs/diagrams/textbook/93-mobile-example.svg)
+**Figure 93.1.** The long test alone covers three more.
 
 Imagine you maintain a service with a regression suite that takes forty minutes to run. A developer changes three functions and wants to know, before merging, whether the change broke anything. Running the whole suite takes forty minutes. The developer has five. What do you run?
 
@@ -218,7 +226,7 @@ The most-coverage rule wastes a budget it could have spent, because it never ask
 Density is the rule that asks both questions at once: how much new coverage, and at what price. It dominates cheapest-first when a cheap test duplicates coverage, and it dominates most-coverage when the widest test does not fit. That is why the code computes a ratio, not a single number.
 
 ![A market stall with three baskets labeled cheap, big, and wide; cheap holds 1 apple at cost 1, big and wide each hold 3 apples at cost 3, so all three tie at 1.0 apples per coin, and the tie-break by name picks big](../../docs/diagrams/textbook/93-market-stall.svg)
-**Figure 93.1.** Density prices coverage: cheap 1 apple for 1 coin, big 3 for 3, wide 3 for 3 — all three tie at 1.0 apples per coin, and the name tie-break picks big.
+**Figure 93.2.** Density prices coverage: cheap 1 apple for 1 coin, big 3 for 3, wide 3 for 3 — all three tie at 1.0 apples per coin, and the name tie-break picks big.
 
 > **Key idea.** Density is the only one of the three rules that prices coverage. Cheapest-first ignores how much a test covers, most-coverage ignores what it costs, and both fail on inputs where the other half of the ratio matters. Density fails too — Section 8 proves it — but it fails later, on harder inputs, and for a more interesting reason.
 
@@ -275,7 +283,7 @@ Here $N$ is the number of changed units, $1$ is the units greedy covers, and $N$
 Make $N$ larger and the ratio gets worse without limit: density-greedy alone has no constant-factor guarantee, and the proof is a construction you can run, not an abstract bound.
 
 ![A tiny basket with one apple labeled cheap, cost 1, next to a huge basket with a hundred apples labeled big, cost 200; a hand grabs the tiny basket first while the huge basket sits untouched under a 1/100 label](../../docs/diagrams/textbook/93-cheap-trap.svg)
-**Figure 93.2.** With N = 100 and budget 200, greedy takes cheap first and covers 1 of 100 units; big alone would have covered all 100 for the same budget.
+**Figure 93.3.** With N = 100 and budget 200, greedy takes cheap first and covers 1 of 100 units; big alone would have covered all 100 for the same budget.
 
 The honest repair is also worth stating, because it is cheap. The standard fix in the literature is to compute two selections — the density-greedy selection and the best single test that fits the budget — and keep whichever covers more. That comparison is what restores a constant-factor guarantee. Notice that the code in this chapter does not do it: [solution.py](solution.py) returns the greedy selection alone, with no singleton comparison.
 
@@ -320,7 +328,7 @@ A **sampled selector** runs a random subset of the suite, or the tests that fail
 These four compose in layers, not in competition: greedy selection for fast feedback, risk-weighted selection when the stakes are uneven, run-all at the gate. The rule for choosing is simple, and it is worth memorizing:
 
 ![A relay race: greedy selection sprints a short leg, mandatory tests carry a heavy shield, and the full suite runs the final long leg to a finish flag labeled release gate](../../docs/diagrams/textbook/93-relay-race.svg)
-**Figure 93.3.** Greedy selection sprints the short leg, mandatory tests carry the shield, and the full suite runs the final leg to the release gate.
+**Figure 93.4.** Greedy selection sprints the short leg, mandatory tests carry the shield, and the full suite runs the final leg to the release gate.
 
 > **Key idea.** Select greedily for speed, mandate the critical tests before the greedy rule spends anything, and run everything at the gate. A selection is a bet that the unrun tests would have passed; the gate is where the bet is settled.
 

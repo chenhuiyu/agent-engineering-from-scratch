@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 60–120 min with the exercises · **Prerequisites:** Lessons 13 and 27, especially harness state (Lesson 13) and checkpoints (Lesson 27)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a consumer that applies each event exactly once, and a concrete sense of what a crash in the middle can and cannot break. Second pass: Sections 5–9, then build the relay-and-crash extension from the deep dive and change one failure point at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the deduplication table will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A refund that was paid twice
+
+Event e1 adds three units and is delivered twice. Event e2 adds three once. What breaks if you deduplicate by number of units?
+
+![Three-panel example: First delivery — e1: add 3 units — Stock goes from 0 to 3 / Redelivery — e1: stock stays at 3 — The same event cannot post twice / Different event — e2: add 3 units — Same amount, different ID: stock is 6](../../docs/diagrams/textbook/28-mobile-example.svg)
+**Figure 28.1.** Same amount, different ID: stock is 6.
 
 Imagine you run a small online shop. A customer returns a faulty headset, and your agent refunds S\$10 to her wallet. Two things must happen: the wallet balance must go up by S\$10, and a message must go out saying the refund happened, so the notification service can email her. Both, or the customer is confused. Neither is an option either, because then nothing happened at all. But exactly one of them is the worst outcome of all.
 
@@ -92,7 +100,7 @@ Let us watch a single refund go through the whole path. A relay delivers event `
 
 ![Postman delivers the same envelope twice; the piggy bank credits it once](../../docs/diagrams/textbook/28-postman.svg)
 
-**Figure 28.1.** The same envelope e1 is delivered twice but credited once (+10, then nothing); e2 credits +5. Balance: 0 → 10 → 10 → 15.
+**Figure 28.2.** The same envelope e1 is delivered twice but credited once (+10, then nothing); e2 credits +5. Balance: 0 → 10 → 10 → 15.
 
 Walk through it slowly, because every later section refers back to this trace.
 
@@ -217,11 +225,11 @@ The balance is still correct in every case — $E = 1$ regardless — but the wa
 
 ![Hand-drawn curve of expected deliveries against crash probability](../../docs/diagrams/textbook/28-geometric.svg)
 
-**Figure 28.2.** Expected deliveries E[N] = 1/(1 − c) against crash probability c, with the three hand-computed points c = 0.1 → 1.11, c = 0.5 → 2, c = 0.9 → 10.
+**Figure 28.3.** Expected deliveries E[N] = 1/(1 − c) against crash probability c, with the three hand-computed points c = 0.1 → 1.11, c = 0.5 → 2, c = 0.9 → 10.
 
 ![Delivery van loops around a house dropping the same parcel three times; inside, one tick mark](../../docs/diagrams/textbook/28-van.svg)
 
-**Figure 28.3.** The van delivers the same parcel three times (counter 1, 2, 3) but the house opens it once: D counts deliveries, E counts effects.
+**Figure 28.4.** The van delivers the same parcel three times (counter 1, 2, 3) but the house opens it once: D counts deliveries, E counts effects.
 
 Now the assumptions, because they matter as much as the formula. The derivation assumed each attempt crashes independently with the same probability $c$, and that a crash after sending is the only failure. Real relays violate both. Crashes cluster — a broker outage makes many consecutive attempts fail — and a relay can also crash before sending, which costs a retry but no duplicate.
 

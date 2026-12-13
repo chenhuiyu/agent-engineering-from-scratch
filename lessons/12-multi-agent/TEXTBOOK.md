@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06–11, especially the agent loop (Lesson 06) and workflows (Lesson 07)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have routed a task through specialists by hand and you will know exactly what a handoff carries. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have routed a task through specialists by hand and you will know exactly what a handoff carries. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 7 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A team that needs a router
+
+A router hands a question to billing, then billing hands it back. Should the system continue if hop budget remains?
+
+![Three-panel example: First handoff — Router → Billing — Record Router as visited. / Billing sends it back — Billing → Router — Router has already handled this task. / Cycle guard — Fail immediately — Don't wait for the hop budget to run out.](../../docs/diagrams/textbook/12-mobile-example.svg)
+**Figure 12.1.** Don't wait for the hop budget to run out.
 
 Imagine you run the support team for a small online shop. One agent handles everything: billing questions, shipping questions, refund questions, angry customers, patient ones. It works, until it does not. The agent's prompt carries the knowledge for every domain and the tools for every domain, and it gets longer with every new product line.
 
@@ -99,7 +107,7 @@ Walk through it slowly, because every later section refers back to this trace.
 The runtime starts with the name `"router"` and an empty visited set. It checks the name: it is a string, it has not been visited, and it has a handler. It marks `"router"` visited and calls its handler. The handler returns `{"next": "billing"}` — not an answer, but a pointer to the next agent. The runtime follows the pointer: it checks `"billing"`, marks it visited, calls its handler. The handler returns `{"answer": "ok"}`. The runtime returns `"ok"` immediately. Two hops, one answer, no further handoff.
 
 ![Router hands to billing, which answers ok at once; two hops of four](../../docs/diagrams/textbook/12-handoff-chain.svg)
-**Figure 12.1.** Router hands to billing, billing returns `"ok"` at once. Two hops used of the budget of four; the visited set grows by one per hop, and the answer exits immediately with no further handoff.
+**Figure 12.2.** Router hands to billing, billing returns `"ok"` at once. Two hops used of the budget of four; the visited set grows by one per hop, and the answer exits immediately with no further handoff.
 
 | Step | Current agent | Visited before | Handler returns | Result |
 |---|---|---|---|---|
@@ -277,7 +285,7 @@ Here $P_{\text{chain}}$ is the probability that every hop in the chain succeeds.
 At $p = 0.95$ and $k = 8$, it is $0.95^8 \approx 0.66$. Every handoff is another chance to fail, which is why the hop budget is a safety feature and not just a cost control: it bounds the exponent as well as the bill.
 
 ![One agent at 5k tokens beside three agents at 15k tokens, split into router and two specialists](../../docs/diagrams/textbook/12-token-cost.svg)
-**Figure 12.2.** One agent costs 5k tokens; three agents cost 15k tokens before synthesis, 3 × (4k input + 1k output), split into router and two specialists. The extra height is duplicated context, not extra work.
+**Figure 12.3.** One agent costs 5k tokens; three agents cost 15k tokens before synthesis, 3 × (4k input + 1k output), split into router and two specialists. The extra height is duplicated context, not extra work.
 
 Now the assumptions, because they matter as much as the formulas. The token sum assumes each agent's input is independent, which is the pessimistic case: agents that share a context pay for it once each, and the sum counts every copy. The chain formula assumes the hops are independent, which is also optimistic in the wrong direction: agents that share a model, a prompt, or a context tend to make the same mistake together, so their errors are correlated rather than independent, and the chain fails more often than $p^k$ predicts.
 
@@ -320,7 +328,7 @@ A **supervisor** arbitrates between agents. It fits when disagreement is expecte
 These four compose. A router can hand off to an orchestrator. An orchestrator can fan out to workers. A supervisor can arbitrate the fan-out's proposals.
 
 ![One task branches to router, orchestrator, fan-out, and supervisor](../../docs/diagrams/textbook/12-pattern-tree.svg)
-**Figure 12.3.** One task branches to four patterns: router delegates to one specialist, orchestrator splits and combines, fan-out collects many proposals, supervisor arbitrates disagreement. Start with one agent and add a shape only when the task needs it.
+**Figure 12.4.** One task branches to four patterns: router delegates to one specialist, orchestrator splits and combines, fan-out collects many proposals, supervisor arbitrates disagreement. Start with one agent and add a shape only when the task needs it.
 
 The rule for choosing is simple, and it is worth memorizing:
 

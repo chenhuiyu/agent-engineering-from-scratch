@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 59–60, especially file windows (Lesson 60)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have applied a guarded edit and you will know exactly which two checks protect it. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the hash will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have applied a guarded edit and you will know exactly which two checks protect it. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the hash will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a proof
+
+A colleague changes only a comment after your editor reads a file. Should your patch still apply if its target line is untouched?
+
+![Three-panel example: Read the old file — Save the whole-file digest — The patch is based on this read / Someone saves first — A comment changes the digest — The file changed despite the same target line / Reject the stale edit — Read again and re-check — Do not overwrite unreviewed changes](../../docs/diagrams/textbook/61-mobile-example.svg)
+**Figure 61.1.** Do not overwrite unreviewed changes.
 
 Imagine your agent reads a file and sees `x=1` on line 1. It decides the line should read `x=2`, and it writes the change. Meanwhile, a collaborator has edited the same file: they changed a different line, `y=1`, to `y=2`. The agent's write is a whole-file overwrite based on the version it read — the version where `y` was still 1.
 
@@ -125,7 +133,7 @@ The agent must re-read, see `x=2`, and decide again. Suppose instead the file co
 The empty string is treated as absent — `first = -1` — and the edit raises the same error. In every case, the refusal is the correct outcome: a refused edit can be retried, and a wrong edit cannot be unmade.
 
 ![Two file cards whose digests differ in 60 of 64 characters](../../docs/diagrams/textbook/61-fingerprint-digest.svg)
-**Figure 61.1.** Changing one character, `x=1` to `x=2`, changes 60 of the 64 digest characters. That avalanche is what makes the digest a proof rather than a summary.
+**Figure 61.2.** Changing one character, `x=1` to `x=2`, changes 60 of the 64 digest characters. That avalanche is what makes the digest a proof rather than a summary.
 
 <a name="chapter-section-4"></a>
 
@@ -233,7 +241,7 @@ The whole-file hash catches it. The digest of the file changed when line 5 chang
 But that smarter system is a merge, not a guard, and it is a separate operation with its own rules. The guard's job is to refuse when it cannot prove the file is unchanged, and a line-only hash cannot prove that. The whole-file hash can.
 
 ![A line-only hash allows the edit; a whole-file hash refuses it](../../docs/diagrams/textbook/61-line-vs-file-hash.svg)
-**Figure 61.2.** A line-only hash sees line 1 unchanged and allows the edit, destroying the collaborator's change to line 5. A whole-file hash refuses, because something changed.
+**Figure 61.3.** A line-only hash sees line 1 unchanged and allows the edit, destroying the collaborator's change to line 5. A whole-file hash refuses, because something changed.
 
 There is a second reason, quieter than the first. The whole-file hash makes the guard **independent of the edit**. The caller does not need to decide which lines matter, which lines the edit touches, or which lines a collaborator might have touched. It hashes the file, compares one string, and the answer is yes or no.
 
@@ -294,7 +302,7 @@ The cost side of the arithmetic is the hash. Hashing is linear in the file size:
 The substring searches are linear in the worst case as well, and the string construction copies the file once. The whole operation is $O(n)$, where $n$ is the file size in bytes and $O(n)$ means the cost grows in proportion to $n$. That linearity is the reason the guard is affordable: it costs one pass over the file, and one pass over a file the agent was going to read anyway is not a cost worth arguing about.
 
 ![Expected attempts 1/(1-q) bending upward with conflict probability](../../docs/diagrams/textbook/61-retry-curve.svg)
-**Figure 61.3.** Expected attempts $1/(1-q)$: 1.11 at $q = 0.1$, 2 at $q = 0.5$, 10 at $q = 0.9$. Past the steep part, a lock beats optimism.
+**Figure 61.4.** Expected attempts $1/(1-q)$: 1.11 at $q = 0.1$, 2 at $q = 0.5$, 10 at $q = 0.9$. Past the steep part, a lock beats optimism.
 
 There is a second cost, quieter than the first: the cost of a refused edit. A refusal is cheap in computation — one hash, no write — and expensive in time, because the caller must re-read, re-decide, and retry. That cost is paid in the caller's reasoning, not in the function's runtime, which is why it does not show up in a timing measurement.
 

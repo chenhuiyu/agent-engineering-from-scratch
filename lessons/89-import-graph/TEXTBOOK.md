@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01 and 59, especially Python syntax (Lesson 01) and the AST index (Lesson 59)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have extracted a real import graph from real source files and you will know exactly which import forms the extractor sees and which it misses. Second pass: Sections 5–9, then work through the extension in [DEEP_DIVE.md](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the set of names will feel earned rather than arbitrary.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a map
+
+A file contains a real import, a comment, and a string. Can searching for the word import build its dependency graph?
+
+![Three-panel example: Read the syntax tree — import core — This is a declared dependency edge. / Ignore ordinary text — The word import in a string — Text alone creates no import edge. / Know the static limit — Module chosen at runtime — A static graph can't rule out dependence.](../../docs/diagrams/textbook/89-mobile-example.svg)
+**Figure 89.1.** A static graph can't rule out dependence.
 
 Imagine you maintain a coding agent that edits a large repository. A user asks it to change one function in one file, and the agent does exactly that: it rewrites the function, runs the tests for that file, and reports success. The next morning, a different team's service starts failing. Nobody changed their code. What happened is that the function your agent edited was imported, three modules away, by the failing service — and the agent never looked that far.
 
@@ -109,7 +117,7 @@ The third line is `from .. import x`. It is an `ast.ImportFrom` node with level 
 That looks odd, and it is odd: `..` on its own is not a complete module name. It is a faithful record of what the statement says, and resolving it to a real package is a later step that needs to know which package the importing file belongs to. Section 6 works that resolution out by hand.
 
 ![Three import lines pointing to four recorded names, f crossed out](../../docs/diagrams/textbook/89-import-names.svg)
-**Figure 89.1.** Three import lines record four names: `a.b`, `c`, `.utils`, and `..`. The imported name `f` is not a module.
+**Figure 89.2.** Three import lines record four names: `a.b`, `c`, `.utils`, and `..`. The imported name `f` is not a module.
 
 The full result is the set `{"a.b", "c", ".utils", ".."}`. Four names from three statements. Here is the same result as a table, with the node type and the arithmetic behind each name:
 
@@ -239,7 +247,7 @@ Work it out for the example in [DEEP_DIVE.md](DEEP_DIVE.md). The file is `pkg.su
 The name `x` is what is imported from `pkg.util` — it may be a submodule `pkg.util.x` or an attribute `x` inside `pkg.util`, and the statement alone cannot tell you which.
 
 ![A staircase of pkg, sub, mod with dots climbing one step](../../docs/diagrams/textbook/89-relative-dots.svg)
-**Figure 89.2.** The file is `pkg.sub.mod`. One dot stays in `pkg.sub`; two dots climb one step to `pkg`, and `from ..util import x` resolves to `pkg.util`.
+**Figure 89.3.** The file is `pkg.sub.mod`. One dot stays in `pkg.sub`; two dots climb one step to `pkg`, and `from ..util import x` resolves to `pkg.util`.
 
 Check the other levels against the same file. `from .utils import f` has level $\ell = 1$ and module `utils`: remove $1 - 1 = 0$ components from `pkg.sub`, append `utils`, and you get `pkg.sub.utils`. `from .. import x` has level $\ell = 2$ and no module: remove one component from `pkg.sub` to get `pkg`, append nothing, and you get `pkg` itself. `from ...deep import y` would have level $\ell = 3$: remove $3 - 1 = 2$ components from `pkg.sub`, which leaves nothing — and that is a real error in a real package, because the import climbs past the top of the package. The arithmetic catches it: you cannot remove more components than the package has.
 
@@ -311,7 +319,7 @@ Work it out for the three levels against `pkg.sub.mod`, where $P = $ `pkg.sub` a
 The last row is the error case: level 3 against a package of depth 2 asks to remove 2 components and leaves nothing, so there is no ancestor to append `deep` to. A resolver that silently returned `deep` as a top-level module would be inventing a name, and the arithmetic is what stops it.
 
 ![A crank machine resolving pkg.sub, jamming at level 3](../../docs/diagrams/textbook/89-resolution-machine.svg)
-**Figure 89.3.** The resolver is a machine: the dots turn a crank that knocks $\ell-1$ components off $P$, then appends $m$. Level 3 against `pkg.sub` knocks off two and leaves nothing, so the machine jams.
+**Figure 89.4.** The resolver is a machine: the dots turn a crank that knocks $\ell-1$ components off $P$, then appends $m$. Level 3 against `pkg.sub` knocks off two and leaves nothing, so the machine jams.
 
 Now the guarantee, stated honestly. The formula resolves a relative import to an absolute name **given** the importing file's own name. It does not guarantee that the resolved name exists, that it names a file in this repository, or that it names a submodule rather than an attribute. Existence is a file-system question, and the submodule-or-attribute question needs the package layout.
 

@@ -4,11 +4,13 @@
 
 **Level:** L3 · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 06 and 09, especially the agent loop and retrieval
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working claim checker and a concrete sense of what "grounded" actually guarantees. Second pass: Sections 5–9, then build the six-claim fixture from Section 8 and change one claim at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working claim checker and a concrete sense of what "grounded" actually guarantees. Second pass: Sections 5–9, then build the six-claim fixture from Section 8 and change one claim at a time. The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. An answer that cites the wrong document
+
+The source says returns are allowed at the customer's expense. The answer adds free shipping. What should a claim-level check keep?
+
+![Three-panel example: Source text — Returns allowed at buyer cost — The source makes two distinct claims / First claim — Returns allowed → supported — The text actually says this / Second claim — Free shipping → contradicted — A citation is not proof of support](../../docs/diagrams/textbook/37-mobile-example.svg)
+**Figure 37.1.** A citation is not proof of support.
 
 Imagine you run a support agent for an online shop. A customer asks: "What is the return window?" The agent answers: "The return window is 30 days, and shipping is free." It cites the returns policy. The first half is right. The second half is wrong — the policy says shipping is not free — but the answer looks fully sourced, because there is a citation sitting at the end of the sentence.
 
@@ -126,7 +134,7 @@ Third, **the checker never repairs**. When `('a', '10 days')` fails, the functio
 
 ![One answer sentence split into two claim cards: "30 days" with a blue checkmark pointing to Doc A, and "free shipping" with a red X pointing at empty space, with a speech bubble saying "abstain here"](../../docs/diagrams/textbook/37-claim-cards.svg)
 
-**Figure 37.1.** One answer, two claims: "30 days" is supported by Doc A, while "free shipping" points at nothing — abstain there. One unsupported claim fails the whole answer.
+**Figure 37.2.** One answer, two claims: "30 days" is supported by Doc A, while "free shipping" points at nothing — abstain there. One unsupported claim fails the whole answer.
 
 Now consider the subtler version of the same run. Suppose the claim is `('a', '30 day')` — a substring of the real quote, missing the final `s`. The checker returns `True`, because `'30 day' in 'Policy: 30 days'` is true. A substring match cannot tell a complete quote from a truncated one. That is a real limitation of the lab, and Section 5 is entirely about these edges.
 
@@ -251,7 +259,7 @@ The checker lives in verdicts: it classifies claims against evidence. The answer
 
 ![Three doors labeled SUPPORTED, CONTRADICTED, and INSUFFICIENT: behind the first the claim "30 days" with a blue checkmark, behind the second the same claim with a red X, behind the third an empty room with a question mark and an "abstain" sign](../../docs/diagrams/textbook/37-three-doors.svg)
 
-**Figure 37.2.** The same claim behind three doors: supported is stated with its citation, contradicted is corrected, not stated, and insufficient means abstain.
+**Figure 37.3.** The same claim behind three doors: supported is stated with its citation, contradicted is corrected, not stated, and insufficient means abstain.
 
 Production needs a few more distinctions than this chapter's checker. A claim can be **partially supported**: the evidence supports the number but not the unit, or the date but not the condition. A claim can be supported by one version and contradicted by another, which needs an authority rule, not a recency rule.
 
@@ -336,7 +344,7 @@ The same shape appears in a second place, and it is worth naming. An answer with
 
 ![A tiny document labeled "span, 200 chars" with a magnifying glass and a blue checkmark, and a huge book labeled "whole book, 1,000,000 chars" with a tired stick figure pushing it uphill; an arrow points from the book to the span](../../docs/diagrams/textbook/37-span-check.svg)
 
-**Figure 37.3.** Check the quote against the 200-character span, not the 1,000,000-character book: the same quote, 5,000× less work. Retrieve the span first, then check.
+**Figure 37.4.** Check the quote against the 200-character span, not the 1,000,000-character book: the same quote, 5,000× less work. Retrieve the span first, then check.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost or error, repeated across many claims, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — check the quote instead of counting the citation, report precision and recall separately, check spans instead of whole documents. That is what agent engineering is.
 

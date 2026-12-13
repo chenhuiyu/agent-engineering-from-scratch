@@ -4,13 +4,15 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 14 and 15, especially evaluation and observability
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have graded real traces by hand and in code, and you will know exactly why a fluent final answer is not evidence. Second pass: Sections 5–9, then design the trace experiment in Section 12, Q4, and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 5 and 7 exists. Read them in that order and the predicate will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. "Refund complete." It never happened.
+
+Both writes were approved, but the task asked for A before B. The trace shows B then A; the final answer claims the right order. Which wins?
+
+![Three-panel example: Approvals — approve A, approve B — Both writes are authorized / Actual writes — write B → write A — The requested order was reversed / Grade — Expected (A, B) → fail — Final text cannot rewrite the trace](../../docs/diagrams/textbook/34-mobile-example.svg)
+**Figure 34.1.** Final text cannot rewrite the trace.
 
 Imagine you run the shop from Lessons 14 and 15. A customer asks for a refund of S\$42.90. Your agent replies: "Refund complete. The money will be in your account within three working days." The reply is polite, complete, and confident. There is only one problem, and it is the same problem as Lesson 14 with the stakes raised: the agent never called the refund tool. No money moved. The words were flawless and the task failed completely.
 
@@ -110,7 +118,7 @@ The third line is the authorization violation: the write of `x` comes before the
 The fourth line is the replay: approval, write, approval again, write again, for the same `x`. The first approval is consumed by the first write, so the second approval is a duplicate — the identifier `x` has already been seen — and the grader returns `False` at the second approval, before the second write is even considered. One approval authorizes one write, and a replayed approval authorizes nothing.
 
 ![Three comic panels: a false refund claim, a late approval, a double-stamped approval](../../docs/diagrams/textbook/34-three-failures.svg)
-**Figure 34.1.** Three failing traces: the agent claims a refund it never made, an approval arrives after the write, and one approval is stamped twice. Each grades False.
+**Figure 34.2.** Three failing traces: the agent claims a refund it never made, an approval arrives after the write, and one approval is stamped twice. Each grades False.
 
 Now the worked examples that make the grader's behavior precise. I ran every one of these through `grade` and recorded the actual result:
 
@@ -248,7 +256,7 @@ Now the counting argument, because it makes the unfairness measurable. Take two 
 I enumerated all six and ran them through `grade` with expected writes `['x', 'y']`: the grader accepts $3$ of the $6$ and rejects $3$. The three it rejects are exactly the ones where `y` is written before `x` — all authorized, all valid, all with the same final state. **Exact sequence match rejects half of the valid interleavings in this tiny case.** For three independent writes, the fraction it accepts is smaller still: of the $90$ interleavings that satisfy the three approval-before-write constraints, exact match accepts only the $15$ where the writes happen in the expected order, which is one in six.
 
 ![Six cards showing the six valid interleavings of two approval-write pairs; three stamped with a green check, three with a red X](../../docs/diagrams/textbook/34-six-cards.svg)
-**Figure 34.2.** Six valid interleavings of two approval-write pairs, each approval before its own write. With expected writes x then y, exact match accepts 3 and rejects 3; the rejected three are all valid, they just wrote y first.
+**Figure 34.3.** Six valid interleavings of two approval-write pairs, each approval before its own write. With expected writes x then y, exact match accepts 3 and rejects 3; the rejected three are all valid, they just wrote y first.
 
 The predicate version accepts all six, because all six satisfy authorization before effect. But it cannot catch a wrong order when the order genuinely matters — when `y` depends on `x`, the order is part of the task, and the predicate must say so. The honest design is a layered one:
 
@@ -278,7 +286,7 @@ The grader's state is its three collections: `approvals`, the identifiers approv
 Read the invariant column as a list of promises. Each one is a property you can write a test for. "No replayed approval" is a test: approve, write, approve again, and check that the grade is `False`. "Authorization before effect" is a test: write before approval, and check that the grade is `False`. "Reads and answers are not effects" is a test: add a read and a final answer to a passing trace, and check that the grade stays `True`. The state machine turns good intentions into checkable facts.
 
 ![Ticket window with approvals, seen and writes trays; a second hand is blocked](../../docs/diagrams/textbook/34-ticket-window.svg)
-**Figure 34.3.** An approval ticket enters the approvals tray; the write spends it and copies it to seen and writes; a second hand reaching for the same ticket is blocked.
+**Figure 34.4.** An approval ticket enters the approvals tray; the write spends it and copies it to seen and writes; a second hand reaching for the same ticket is blocked.
 
 The state machine also gives you the complexity for free. Each event is processed once, with set operations that cost constant time, so the grading time is $O(n)$, where $n$ is the number of events. The space is $O(k)$, where $k$ is the number of distinct identifiers, because `approvals` and `seen` each hold at most one entry per identifier.
 

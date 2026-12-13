@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 05 and 09, especially tool calling (Lesson 05) and retrieval (Lesson 09)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have indexed a real file by its definitions and you will know exactly why a text search is not an index. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the qualified name will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs structure
+
+Searching for a function name finds comments, calls, and declarations. How do you jump to the method's actual definition?
+
+![Three-panel example: Comment — # def parse(...) — Text, not a definition node / Call site — obj.parse(...) — A call node isn't a declaration / Method declaration — Parser.parse — Index its qualified name and line span](../../docs/diagrams/textbook/59-mobile-example.svg)
+**Figure 59.1.** Index its qualified name and line span.
 
 Imagine your agent is asked to fix a bug in the retry logic. It searches the codebase for the word `retry`. The search returns forty matches. Some are the function that implements retries. Some are comments that mention retries. Some are strings inside error messages. Some are a variable named `retry_count` in a file that has nothing to do with the bug. The agent reads them one by one, burning context on every false lead, and it still has not found the definition it needs to change.
 
@@ -129,7 +137,7 @@ A name-only index stores one entry per short name, so the second `f` overwrites 
 Here $1$ and $2$ are the start and end lines of `A`, $2$ and $2$ are the start and end lines of `A.f`, and so on. The qualification is not decoration. It is the difference between an index that loses definitions and one that keeps them.
 
 ![Qualified-name tree](../../docs/diagrams/textbook/59-qualified-tree.svg)
-**Figure 59.1.** Nesting is a tree: A contains run, run contains helper, and each qualified name carries its line span.
+**Figure 59.2.** Nesting is a tree: A contains run, run contains helper, and each qualified name carries its line span.
 
 <a name="chapter-section-4"></a>
 
@@ -243,7 +251,7 @@ Consider the agent's real query. It does not ask "show me every `f` in the codeb
 The qualified name is the answer to a different, better question: "which definition, in which scope?" The scope stack is the mechanism that makes the answer cheap. Each push and pop costs one list operation, and the qualified name is built by joining the stack — a handful of string operations per definition. There is no second pass, no post-processing, no resolution step. The qualification is free at index time and it removes an entire class of wrong edits at query time.
 
 ![Name-only versus qualified names](../../docs/diagrams/textbook/59-name-only.svg)
-**Figure 59.2.** One name, f, points at two places; A.f and B.f each point at exactly one.
+**Figure 59.3.** One name, f, points at two places; A.f and B.f each point at exactly one.
 
 There is a second reason, quieter than the first. A nested definition can shadow a global name without replacing it. A module defines a top-level `helper`, and a method defines its own local `helper`. A name-only index sees one `helper` and cannot say which one the code at a given call site means.
 
@@ -302,7 +310,7 @@ The index itself has a cost, and it is linear. Parsing is roughly linear in the 
 Lookup in a dictionary built from the list is $O(1)$ on average — constant time, independent of how many definitions the file has — against $O(N)$ for a linear scan of $N$ lines. That is the whole complexity story: $O(N)$ to build, $O(D)$ to store, $O(1)$ to query.
 
 ![Whole file versus one definition](../../docs/diagrams/textbook/59-file-bar.svg)
-**Figure 59.3.** A 4,000-line file against a 2-line definition: reading the span is 0.05% of the file.
+**Figure 59.4.** A 4,000-line file against a 2-line definition: reading the span is 0.05% of the file.
 
 There is a second cost, quieter than the first: staleness. An index built from yesterday's file points at yesterday's lines. If the file changed since, the span may cover the wrong code, or a definition the index lists may no longer exist. The fix is to bind the index to the content it was built from — a hash of the file, the mechanism of Lesson 61 — and to rebuild when the hash changes.
 

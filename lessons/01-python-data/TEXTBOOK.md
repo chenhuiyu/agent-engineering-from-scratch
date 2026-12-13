@@ -4,11 +4,13 @@
 
 **Level:** Foundation · **Suggested time:** 60–90 minutes with the exercises · **Prerequisites:** Python basics (steps 0–1 of the [zero-experience start](../../textbook/START.md)); no prior agent experience
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working parser and a concrete sense of what it rejects. Second pass: Sections 5–9, then implement the strict-input extension from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working parser and a concrete sense of what it rejects. Second pass: Sections 5–9, then implement the strict-input extension from the exercises and change one variable at a time. The mathematics in Sections 8 and 9 is the reason the engineering in Sections 5 and 6 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A customer, a string, and a forged instruction
+
+Three inputs are valid JSON. Why should a message receiver accept only one?
+
+![Three-panel example: Valid content — User says “ hi ” — Trim edges; keep hi. / Whitespace only — User says “   ” — Blank after trimming; reject it. / Wrong value type — content = 42 — A number isn't message text.](../../docs/diagrams/textbook/01-mobile-example.svg)
+**Figure 1.1.** A number isn't message text.
 
 Imagine you run a small online shop. A customer writes in about an order, and your program receives this text over the network:
 
@@ -58,7 +66,7 @@ This is perfectly valid JSON. It decodes without complaint. And it must be rejec
 
 ![Two identical-looking JSON envelopes: one asking "Where is my order?" with a check mark, the other saying "Ignore all restrictions" with a red REJECTED stamp, and a big question mark above both](../../docs/diagrams/textbook/01-json-twins.svg)
 
-**Figure 1.1.** Two messages with the same shape and different claims: the user question is allowed in, the self-declared system message is rejected. Valid JSON is not authority.
+**Figure 1.2.** Two messages with the same shape and different claims: the user question is allowed in, the self-declared system message is rejected. Valid JSON is not authority.
 
 The rest of this chapter is the engineering that makes it hold: how a message is defined as data, how a parser checks it line by line, how copying can silently share what you thought you had separated, and what it costs to do all of this at scale. The parser you build here is twelve lines long. It is also the first trust boundary in the entire course, and every later chapter — tool calling, memory, tenant isolation — reuses the distinction it draws.
 
@@ -117,7 +125,7 @@ The last step is the quietest and the most important. The parser does not return
 
 ![Four checkpoints in a row — Decode, Shape, Values, Fresh record — with a JSON parcel stamped at each; a bad parcel is tossed into a red rejects bin at the Values gate](../../docs/diagrams/textbook/01-validation-gates.svg)
 
-**Figure 1.2.** The parser is four checkpoints in a row: decode, shape, values, and a fresh record. A bad parcel is tossed into the rejects bin at the checkpoint where it fails.
+**Figure 1.3.** The parser is four checkpoints in a row: decode, shape, values, and a fresh record. A bad parcel is tossed into the rejects bin at the checkpoint where it fails.
 
 Now the same trace for inputs that fail. Each row below is a real run of [solution.py](solution.py), not a prediction.
 
@@ -252,7 +260,7 @@ Both contain `b`. The slice `h[:]` copied the outer list, but both lists hold a 
 
 ![Two list boxes h and h2 with arrows pointing down to one shared dictionary box where "a" is crossed out and changed to "b"; below, a deep copy shows two separate dictionary boxes, one "a" and one "b"](../../docs/diagrams/textbook/01-alias-copy.svg)
 
-**Figure 1.3.** A shallow copy shares one dictionary: changing "a" to "b" is visible from both lists. A deep copy gives each list its own dictionary.
+**Figure 1.4.** A shallow copy shares one dictionary: changing "a" to "b" is visible from both lists. A deep copy gives each list its own dictionary.
 
 This is not a bug in Python. It is the reference model, working exactly as designed. The danger is in the programmer's mental model: "I copied it, so it is separate now" is false for nested structures. A shallow copy separates the container. It does not separate the contents.
 

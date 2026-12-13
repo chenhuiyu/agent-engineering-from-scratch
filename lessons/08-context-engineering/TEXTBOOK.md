@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 01–07, especially the agent loop (Lesson 06) and tool calling (Lesson 05)
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working packer and a concrete sense of what it leaves out. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The knapsack in Section 5 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the optimization will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-10)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working packer and a concrete sense of what it leaves out. Second pass: Sections 5–8, then run the research experiment in [research.py](research.py) and change one variable at a time. The knapsack in Section 5 is the reason the engineering in Sections 4 and 7 exists. Read them in that order and the optimization will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -32,11 +34,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [10. Worked exercises with full solutions](#chapter-section-10)
 - [11. Summary and next step](#chapter-section-11)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A suitcase that decides what the model can see
+
+A ticket has mandatory instructions and two optional snippets. With four tokens left, what if the highest-priority snippet won't fit?
+
+![Three-panel example: Pack required text first — Budget 10; used 6 — Only four tokens remain. / Try the top priority — Snippet A costs 5 — Skip it; it doesn't fit. / Try a shorter snippet — Snippet B costs 4 — B fits without evicting instructions.](../../docs/diagrams/textbook/08-mobile-example.svg)
+**Figure 8.1.** B fits without evicting instructions.
 
 Imagine you are a support agent, and a customer asks whether they can return a pair of shoes. You could send the model the entire returns manual, all of the customer's chat history, every tool schema, and the full order database. Or you could send only the relevant policy section, the order state, and the mandatory constraints. The first packet is complete. The second is useful.
 
@@ -82,7 +90,7 @@ One more distinction, because it prevents a common confusion later: **relevance 
 
 ![Teaching utility](../../docs/diagrams/textbook/08-concept.svg)
 
-**Figure 8.1.** Subtract mandatory input and output reserve before ranking optional evidence.
+**Figure 8.2.** Subtract mandatory input and output reserve before ranking optional evidence.
 
 <a name="chapter-section-3"></a>
 
@@ -94,7 +102,7 @@ The subtraction happens first, before any optional item is considered. That orde
 
 ![A 16-unit context window split into 4 units of instructions, 10 of evidence, and 2 reserved for output; instructions first, output reserve second, evidence last](../../docs/diagrams/textbook/08-budget.svg)
 
-**Figure 8.2.** A 16-unit window: 4 units of mandatory instructions, 10 for evidence, 2 reserved for the answer. Instructions go in first, the output reserve second, and evidence last — whatever fits in the 10 that remain.
+**Figure 8.3.** A 16-unit window: 4 units of mandatory instructions, 10 for evidence, 2 reserved for the answer. Instructions go in first, the output reserve second, and evidence last — whatever fits in the 10 that remain.
 
 Three optional items compete for those 10 units. Item A costs 6 and has utility 12. Item B costs 5 and has utility 9. Item C costs 5 and has utility 9. Costs and utilities are teaching numbers, invented to make the arithmetic visible — not measurements of how much a real model would improve.
 
@@ -191,7 +199,7 @@ The base case is $D[0, b] = 0$ for every capacity $b$, because with no items the
 
 ![Teaching utility](../../docs/diagrams/textbook/08-worked.svg)
 
-**Figure 8.3.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
+**Figure 8.4.** Budget 10: greedy picks A, exact chooses B+C. Descending DP prevents item reuse.
 
 Here is the full table for the Section 3 example, with items A $(6, 12)$, B $(5, 9)$, and C $(5, 9)$, where each pair is (cost, utility). Read it row by row: each row adds one item to the choice set, and each column is a capacity.
 
@@ -235,7 +243,7 @@ The two numbers together are the honest summary: **greedy is usually nearly righ
 
 ![Teaching utility](../../docs/diagrams/textbook/08-quantitative.svg)
 
-**Figure 8.4.** Artificial utility under an identical budget, not model answer accuracy.
+**Figure 8.5.** Artificial utility under an identical budget, not model answer accuracy.
 
 Three cautions before you generalize from this table. First, the utilities are invented numbers, not measured answer accuracy. A gap of 1.09 in teaching utility says nothing about how much a real model's answers would improve. The experiment measures the packing rule, not the model. Second, the instances are small — 12 items, budget 20 — because the exact solver needs to run on every one.
 
@@ -261,7 +269,7 @@ And never silently truncate a mandatory instruction to make room for optional ev
 
 ![A suitcase with two shirts inside: shirt B drags a rope tied to shirt A, and a budget bar below shows A costing 2 units and B costing 3 out of 10](../../docs/diagrams/textbook/08-dependency-suitcase.svg)
 
-**Figure 8.5.** Picking B drags A in on a rope: selecting an item forces its prerequisites in too, and the prerequisites consume budget — A costs 2, B costs 3, out of 10.
+**Figure 8.6.** Picking B drags A in on a rope: selecting an item forces its prerequisites in too, and the prerequisites consume budget — A costs 2, B costs 3, out of 10.
 
 > **Key idea.** The knapsack tells you how to pack independent items with additive values. Real context is a set of facts with dependencies, versions, and permissions. Use the knapsack to measure your heuristic against a small-instance oracle, and use fact coverage, dependency closure, and authorization filtering to decide what actually goes into the packet. The optimization is the instrument, not the decision.
 
@@ -285,7 +293,7 @@ Measure the gap, measure the latency, and let the task owner decide the trade-of
 
 ![A suitcase burst open: a small folded shirt takes one corner while labels, zippers, and compartments fill the rest; a ruler below shows the packaging bar twice as long as the clothes bar](../../docs/diagrams/textbook/08-packaging-overhead.svg)
 
-**Figure 8.6.** The suitcase burst open: the clothes take one small corner, while labels, zippers, and compartments — the packaging itself — take twice the room. Budget the serialized size, not the raw text.
+**Figure 8.7.** The suitcase burst open: the clothes take one small corner, while labels, zippers, and compartments — the packaging itself — take twice the room. Budget the serialized size, not the raw text.
 
 <a name="chapter-section-9"></a>
 

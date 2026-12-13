@@ -4,13 +4,15 @@
 
 **Level:** L3 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lessons 37 (grounding), 83 (MMR)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have run budgeted evidence coverage by hand on three documents and watched the greedy rule spend its budget on the wrong document. Second pass: Sections 5–9, then try the research assignment in the [core lesson](README.md).
 
 The mathematics in Sections 7 and 8 is the reason the engineering in Sections 5 and 6 exists: the greedy rule is a local decision about ratios, and the formulas show exactly where a good ratio stops being a good choice.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A fluent answer with nothing behind it
+
+An answer needs price and warranty. The budget buys one source. Can the answer report both facts as verified?
+
+![Three-panel example: Required facts — Price P and warranty W — Each fact needs its own evidence. / The budget is one — A covers P; B covers W — Each costs one; pick A first. / Report the gap — P covered; W missing — A price citation cannot prove a warranty.](../../docs/diagrams/textbook/84-mobile-example.svg)
+**Figure 84.1.** A price citation cannot prove a warranty.
 
 Imagine you run a research agent that answers multi-hop questions with citations. A user asks: "Which drug was approved first, and by which agency, and in which year?" The agent answers fluently: the drug, the agency, the year, each with a citation marker. The answer reads like a sourced fact.
 
@@ -101,7 +109,7 @@ The budget is $3$. The rule at each step: among the candidates that fit in the r
 The result is $([\text{a}, \text{b}], \emptyset)$: documents a and b selected, no facts uncovered, total cost $2 + 1 = 3$, exactly the budget. Document c was never selected, and that is correct: c covers only $x$, which a already covered, so c's marginal gain was zero from the moment a was picked. A document that adds nothing is worth nothing, whatever its density was at the start.
 
 ![Packing the lunchbox](../../docs/diagrams/textbook/84-lunchbox.svg)
-**Figure 84.1.** Cards a and b cover x, y and z for cost 2 + 1 = 3; card c covers only x, which a already covered, so it adds 0 new facts.
+**Figure 84.2.** Cards a and b cover x, y and z for cost 2 + 1 = 3; card c covers only x, which a already covered, so it adds 0 new facts.
 
 Now run the same documents at other budgets. These are the actual outputs of the reference implementation:
 
@@ -259,7 +267,7 @@ That one-directional movement has a practical consequence: the selector never ne
 The problem is not that their densities fell; it is that the budget fell, from $4$ to $1$, and they no longer fit. The density rule tracks the value of documents, not the affordability of combinations. A pair of documents that is jointly affordable and jointly valuable is invisible to a rule that looks at one document at a time.
 
 ![Sharing the fact y](../../docs/diagrams/textbook/84-shared-token.svg)
-**Figure 84.2.** D takes the shared fact y from E, and E's density halves from 1.0 to 0.5 per unit — same document, half the value.
+**Figure 84.3.** D takes the shared fact y from E, and E's density halves from 1.0 to 0.5 per unit — same document, half the value.
 
 There is a second shape worth seeing, and it is about the budget rather than the gain. The budget falls by the cost of each pick, paid in full whether the document covers five new facts or one. In step 2 of the main example, b costs $1$ and covers one new fact, $z$ — a density of $1.0$, the same as a's first-step density.
 
@@ -288,7 +296,7 @@ Third, the cost of the greedy rule itself. Each round scans all remaining candid
 For a production system with thousands of candidates and large fact sets, the intersections dominate, and the standard optimisation is to maintain the marginal gains incrementally — the same caching idea as Lesson 83 — rather than recomputing every intersection every round. The greedy rule is cheap; the set arithmetic is where the time goes.
 
 ![Market scale](../../docs/diagrams/textbook/84-market-scale.svg)
-**Figure 84.3.** Greedy takes X first: 5 facts for cost 3. Y and Z together cover 6 facts for cost 4 — the best single buy is not the best set.
+**Figure 84.4.** Greedy takes X first: 5 facts for cost 3. Y and Z together cover 6 facts for cost 4 — the best single buy is not the best set.
 
 <a name="chapter-section-9"></a>
 

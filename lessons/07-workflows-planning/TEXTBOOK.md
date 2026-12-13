@@ -4,11 +4,13 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lesson 06, especially the agent loop
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working scheduler and a concrete sense of what a plan can and cannot guarantee. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 6 and 7 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working scheduler and a concrete sense of what a plan can and cannot guarantee. Second pass: Sections 5–9, then change one thing at a time in the worked examples and re-measure. The mathematics in Sections 6 and 7 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A refund that needs an order
+
+A refund workflow has two ready steps, Order and Stock. Why can't the notification go out immediately?
+
+![Three-panel example: Two steps ready — Order and Stock — Use a stable order for ready tasks. / A dependency remains — Order done; Stock pending — Notify still isn't ready. / Both prerequisites done — Notify is ready — The notification can now be sent.](../../docs/diagrams/textbook/07-mobile-example.svg)
+**Figure 7.1.** The notification can now be sent.
 
 A customer writes in: "I want a refund for order A100." Answering that request is not one step. It is several, and they have an order of their own.
 
@@ -104,7 +112,7 @@ Read it as prerequisites: `notify` needs `decide`; `decide` needs `policy`; `pol
 
 ![Refund plan dependency graph](../../docs/diagrams/textbook/07-refund-plan.svg)
 
-**Figure 7.1.** The refund plan as a dependency graph: fetch_order and fetch_profile are independent, and everything else is a chain — policy, then decide, then notify.
+**Figure 7.2.** The refund plan as a dependency graph: fetch_order and fetch_profile are independent, and everything else is a chain — policy, then decide, then notify.
 
 Run it through the reference scheduler and the result is a list of five names:
 
@@ -251,7 +259,7 @@ The critical path dominates, and the second worker is idle for much of the run: 
 
 ![Serial 10 s vs parallel 8 s timelines](../../docs/diagrams/textbook/07-serial-parallel.svg)
 
-**Figure 7.2.** A, B, and C take 2, 5, and 3 seconds: serial they cost 10 seconds, in parallel 8 — the saving is capped by the critical path, and A leaves an idle waiting gap.
+**Figure 7.3.** A, B, and C take 2, 5, and 3 seconds: serial they cost 10 seconds, in parallel 8 — the saving is capped by the critical path, and A leaves an idle waiting gap.
 
 Look at the numbers and notice two things. First, **the critical path is a property of the plan, not of the workforce**. If the critical path is long, the fix is to shorten the plan — split a slow step, remove an unnecessary dependency — not to add workers. Second, **failure changes the arithmetic**.
 
@@ -359,7 +367,7 @@ A **harness** is everything around the plan and the loop: durable state, recover
 
 ![Harness, workflow, agent loop, planner layers](../../docs/diagrams/textbook/07-layers.svg)
 
-**Figure 7.3.** The harness holds up the workflow and the agent loop, while the planner drops a plan down into the workflow — the plan flows down, never up.
+**Figure 7.4.** The harness holds up the workflow and the agent loop, while the planner drops a plan down into the workflow — the plan flows down, never up.
 
 The decision rule, restated for this chapter:
 

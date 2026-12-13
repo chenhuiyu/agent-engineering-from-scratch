@@ -4,13 +4,15 @@
 
 **Level:** L4 · **Suggested time:** 90–180 min with the exercises · **Prerequisites:** Lesson 56 (prefix cache), especially caching basics
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working byte-budgeted cache and a concrete sense of what "full" really means. Second pass: Sections 5–9, then replay the experiment in Section 6 yourself and change one variable at a time.
 
 The mathematics in Sections 7 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the byte accounting will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a byte budget
+
+A cache has two bytes free and gets a five-byte value. Can counting entries tell you what to evict?
+
+![Three-panel example: A 10-byte cache — A: 2, B: 2, C: 4 — A is oldest; C is most recent. / Insert D: 5 bytes — Evict A, then B — Evicting A alone leaves one byte short. / A value exceeds capacity — E: 11 bytes — Reject E; keep C and D.](../../docs/diagrams/textbook/80-mobile-example.svg)
+**Figure 80.1.** Reject E; keep C and D.
 
 Imagine you run an agent that keeps tool results in memory so it does not have to call the same tool twice. The cache holds at most 100 entries. That sounds like a sensible limit. Then one afternoon the agent caches a 5-megabyte web page, then a 3-megabyte image, then a dozen more large results, and the process runs out of memory and dies. The cache held fewer than 100 entries the whole time. The limit was obeyed. The process still died.
 
@@ -95,7 +103,7 @@ Now read `a`. The `get` returns `b"aa"` and makes `a` the most recent entry. Not
 Now put `c` with the three-byte value `b"ccc"`. The new size would be $5 + 3 = 8$, which exceeds the capacity $C = 5$. The cache must evict. It removes the least recently used entry, `b`, which frees 3 bytes: $S = 5 - 3 = 2$. Now $2 + 3 = 5 \leq 5$, so `c` is stored. The final state is `a` (2 bytes) and `c` (3 bytes), size $S = 5$.
 
 ![A jar marked capacity 5 holding boxes a (2 bytes) and b (3 bytes); a hand pulls b out so a bigger box c (3 bytes) can drop in, and the jar ends exactly full](../../docs/diagrams/textbook/80-eviction-jar.svg)
-**Figure 80.1.** Evicting b (3 bytes) frees exactly the room c (3 bytes) needs, so the cache ends at 2 + 3 = 5 bytes: full, not overflowing.
+**Figure 80.2.** Evicting b (3 bytes) frees exactly the room c (3 bytes) needs, so the cache ends at 2 + 3 = 5 bytes: full, not overflowing.
 
 | Step | Operation | Cache after (least recent first) | Size $S$ | Evicted |
 |---|---|---|---:|---|
@@ -212,7 +220,7 @@ The experiment replays one fixed 99-request trace against three caches. The trac
 The three caches are: byte LRU with capacity 10 bytes, count LRU with 5 entries, and count LRU with 3 entries. Each number below is a real run of the code, not a prediction.
 
 ![Three jars: a byte jar labeled 10 bytes holding an 8-byte block plus a small block, a count jar labeled 5 entries bursting over the rim, and a count jar labeled 3 entries holding three small blocks](../../docs/diagrams/textbook/80-three-jars.svg)
-**Figure 80.2.** On the same 99-request trace the byte cache peaks at 10 bytes while the 5-entry count cache peaks at 16; only the byte rim is an honest limit.
+**Figure 80.3.** On the same 99-request trace the byte cache peaks at 10 bytes while the 5-entry count cache peaks at 16; only the byte rim is an honest limit.
 
 | Cache | Hits / 99 | Hit rate | Byte-hits / 228 | Evictions | Peak bytes held |
 |---|---|---:|---:|---:|---:|
@@ -284,7 +292,7 @@ The evicted entries then had to be re-fetched, and each re-fetch cost a miss. Ca
 The trade was barely positive on this trace, and it would have been negative if `g` had been requested once instead of five times. A cache that admits every entry that fits is a cache that lets one cold, large entry destroy many hot, small ones. That is the case for an admission policy, and Section 10 compares the options.
 
 ![A balance scale: one big block g, 8 bytes, 4 hits against three small blocks a, b, c, 3 misses to re-fetch; the scale tips only slightly toward g under a big question mark](../../docs/diagrams/textbook/80-eviction-regret.svg)
-**Figure 80.3.** Admitting g earned 4 hits but cost 3 misses to re-fetch a, b, and c — a barely positive trade that recency alone cannot see.
+**Figure 80.4.** Admitting g earned 4 hits but cost 3 misses to re-fetch a, b, and c — a barely positive trade that recency alone cannot see.
 
 The honest summary of the mathematics is one paragraph: the byte budget is the invariant $S \leq C$, the hit rates $H$ and $H_b$ measure different things and both must be reported, eviction is $O(1)$ amortized because each entry is evicted at most once, and admission has a regret — the hits destroyed by the entries it evicts — that recency alone cannot see. Everything else is engineering around this core, and Section 9 lists the largest gap.
 

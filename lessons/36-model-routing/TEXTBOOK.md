@@ -4,13 +4,15 @@
 
 **Level:** L5 · **Suggested time:** 60–120 minutes · **Prerequisites:** Lessons 06 and 32, especially the agent loop and budgets
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working Pareto frontier and a concrete sense of what "cheapest model that can do it" actually costs. Second pass: Sections 5–9, then sweep a threshold on paper and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the engineering in Sections 4 and 5 exists. Read them in that order and the formulas will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A bill that needs a router
+
+A small model costs 2; a large one costs 8. If 80% of calls escalate after trying small, is the cascade cheaper than always using large?
+
+![Three-panel example: Try small, then escalate — 2 + 0.8 × 8 = 8.4 — A cheap first step can cost more / Always use large — 8 — Saves 0.4 versus this cascade / Break-even point — 75% escalation — Below 75%, the cascade costs less](../../docs/diagrams/textbook/36-mobile-example.svg)
+**Figure 36.1.** Below 75%, the cascade costs less.
 
 Imagine you run a customer-support agent. Every incoming question goes to your strongest model. It answers well. It also costs 8 units per question, and you get ten thousand questions a day. That is 80,000 units a day, and the bill arrives every month like a second rent payment.
 
@@ -127,7 +135,7 @@ Small wins that ratio by a wide margin. But the ratio alone would pick small for
 
 ![Four model cards; medium beats waste on all three numbers, waste crossed out, the other three circled as the frontier](../../docs/diagrams/textbook/36-routing-cards.svg)
 
-**Figure 36.1.** Four models, three numbers each: medium beats waste on quality, cost, and latency at once, so waste leaves the frontier and the other three stay.
+**Figure 36.2.** Four models, three numbers each: medium beats waste on quality, cost, and latency at once, so waste leaves the frontier and the other three stay.
 
 Now consider the unhappy version of the same run. Suppose the quality numbers are wrong. The small model's $0.80$ was measured on easy questions, but the live traffic is harder, and its real quality is $0.60$. The frontier does not know that. It trusts the numbers it is given. A frontier computed from stale or unrepresentative measurements is a confident-looking wrong answer, and Section 5 is entirely about these failures.
 
@@ -225,7 +233,7 @@ The deep dive's counterexample makes the same point with different numbers: $c =
 
 ![Cost versus escalation rate: cascade line from 1 rising with slope 5, crossing always-large at e = 0.8](../../docs/diagrams/textbook/36-cascade-cost.svg)
 
-**Figure 36.2.** Cascade cost E = 1 + 5e rises from always-cheap and meets always-large at e = 0.8; past that point the cascade costs more than using the large model for everything. Synthetic teaching numbers from Section 6 (c = 1, C = 5), not measurements.
+**Figure 36.3.** Cascade cost E = 1 + 5e rises from always-cheap and meets always-large at e = 0.8; past that point the cascade costs more than using the large model for everything. Synthetic teaching numbers from Section 6 (c = 1, C = 5), not measurements.
 The chart would show the cascade line starting at 1 and rising with slope $C = 5$; it meets always-large when $e = 0.8$.
 
 Now ask when the cascade stops being worth it. The cascade beats always-large when $E < C$, which is $c + eC < C$, which rearranges to $e < 1 - c/C$. Call that breakeven rate $e^*$:
@@ -262,7 +270,7 @@ From medium to large, quality rises by $0.93 - 0.88 = 0.05$ while cost rises by 
 
 ![Cost-quality scatter with a staircase through small, medium and large; waste below in the dominated region](../../docs/diagrams/textbook/36-staircase.svg)
 
-**Figure 36.3.** Cost against quality: the staircase runs through small, medium, and large, and waste sits below it in the dominated region. The first step costs 25 per unit of quality, the second 100 — quality gets pricier as you climb. Teaching numbers from Section 7.
+**Figure 36.4.** Cost against quality: the staircase runs through small, medium, and large, and waste sits below it in the dominated region. The first step costs 25 per unit of quality, the second 100 — quality gets pricier as you climb. Teaching numbers from Section 7.
 
 Latency adds a third axis, and the staircase becomes a surface. The lab's dominance test already works in three dimensions — that is why it checks all three numbers — but a three-dimensional frontier cannot be drawn on a page. The practical way to read it is to fix one axis: for example, list the frontier among options whose latency is under $500$ ms, which in the Section 3 table leaves small and medium only, since large takes $1500$ ms and waste takes $900$ ms. A latency budget is a filter on the frontier, not a fourth objective.
 
@@ -332,7 +340,7 @@ The fix is the same as for the frontier: prune first, route second. Use the fron
 
 ![A 4 by 4 dot grid labelled 4 options, 16 checks beside a dense grid labelled 1000 options, 1,000,000 checks](../../docs/diagrams/textbook/36-checks-grid.svg)
 
-**Figure 36.4.** Dominance checks grow with n²: 4 options need 16 checks, 1000 options need 1,000,000. Measure less, prune first.
+**Figure 36.5.** Dominance checks grow with n²: 4 options need 16 checks, 1000 options need 1,000,000. Measure less, prune first.
 
 Notice the pattern across Sections 6, 8, and 9. All three are the same kind of argument: a small per-unit cost, repeated across many tasks or many options, becomes a structural problem. The response is also the same in all three cases: do not just try harder. Change the structure — fewer options on the frontier, a threshold chosen on validation data, a cascade that only pays the expensive price when it must. That is what agent engineering is.
 

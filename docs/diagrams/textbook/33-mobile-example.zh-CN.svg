@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 729" role="img" aria-labelledby="title desc">
+<title id="title">三步看懂这个例子</title>
+<desc id="desc">同题配对 — 6 题双过，2 题双败 — 这 8 道题没有变化 / 变化的两题 — 1 题进步，1 题退步 — 两种变动相互抵消 / 整体结果 — 7/10 → 7/10 — 净变化零不等于没有退步</desc>
+<rect width="1200" height="729" fill="#FFFFFF"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="28" y="16" width="1144" height="219" rx="24" fill="#E5F0FE" stroke="#245FBB" stroke-width="4"/>
+<circle cx="81" cy="75" r="29" fill="#245FBB"/>
+<text x="81" y="87" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">1</text>
+<text x="136" y="86" font-size="44" font-weight="700" fill="#245FBB">同题配对</text>
+<text x="136" y="139" font-size="49" font-weight="700" fill="#111111">6 题双过，2 题双败</text>
+<text x="136" y="199" font-size="42" font-weight="400" fill="#111111">这 8 道题没有变化</text>
+<rect x="28" y="255" width="1144" height="219" rx="24" fill="#FFF0D6" stroke="#9A5707" stroke-width="4"/>
+<circle cx="81" cy="314" r="29" fill="#9A5707"/>
+<text x="81" y="326" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">2</text>
+<text x="136" y="325" font-size="44" font-weight="700" fill="#9A5707">变化的两题</text>
+<text x="136" y="378" font-size="49" font-weight="700" fill="#111111">1 题进步，1 题退步</text>
+<text x="136" y="438" font-size="42" font-weight="400" fill="#111111">两种变动相互抵消</text>
+<rect x="28" y="494" width="1144" height="219" rx="24" fill="#DDF5F1" stroke="#087C78" stroke-width="4"/>
+<circle cx="81" cy="553" r="29" fill="#087C78"/>
+<text x="81" y="565" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">3</text>
+<text x="136" y="564" font-size="44" font-weight="700" fill="#087C78">整体结果</text>
+<text x="136" y="617" font-size="49" font-weight="700" fill="#111111">7/10 → 7/10</text>
+<text x="136" y="677" font-size="42" font-weight="400" fill="#111111">净变化零不等于没有退步</text>
+</g>
+</svg>

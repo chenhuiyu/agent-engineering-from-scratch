@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 62 and 75, especially pass@k (Lesson 62) and self-consistency (Lesson 75)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have selected from a scored list by hand and in code, and you will know why the budget caps what the selector ever sees. Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the winner's curse will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a judge
+
+Candidate A is right but scores 0.70. Will sampling two more answers necessarily improve the result?
+
+![Three-panel example: One candidate — A: right, score 0.70 — The selector can only choose A. / Two more candidates — B: wrong, 0.95; C: right, 0.65 — B gets the highest score. / The result worsens — A loses to B — More samples do not ensure correctness.](../../docs/diagrams/textbook/76-mobile-example.svg)
+**Figure 76.1.** More samples do not ensure correctness.
 
 Imagine you ask a model to write four different versions of an email, and you ask a second model — a verifier — to score each one from 0 to 1. The scores come back: 0.2, 0.9, 0.7, 0.85. You ship the one that scored 0.9. That is best-of-N: generate $N$ candidates, score them all, and keep the highest score.
 
@@ -99,7 +107,7 @@ With a budget of 1, the selector considers only the first candidate. It sees `("
 With a budget of 2, the selector considers both. It sees `("a", 0.2)` first and holds it as the best. Then it sees `("b", 0.9)`, which is strictly greater than $0.2$, so the best becomes `("b", 0.9)`. It returns `("b", 0.9)`. Same candidates, same scores, different budget, different answer.
 
 ![Two doors, budget 1 and budget 2: the second door reveals the winning candidate](../../docs/diagrams/textbook/76-budget-doors.svg)
-**Figure 76.1.** With budget 1 only candidate a (0.2) is ever seen; with budget 2, b (0.9) appears and wins. Same scores, different budget, different answer.
+**Figure 76.2.** With budget 1 only candidate a (0.2) is ever seen; with budget 2, b (0.9) appears and wins. Same scores, different budget, different answer.
 
 Now the details that make this example worth studying. The first detail is the tie rule. With `[("a", 1), ("b", 1)]` and a budget of 2, both candidates score $1$, and the selector returns `("a", 1)` — the first one. The comparison is strict: a new candidate replaces the best only when its score is strictly greater. An equal score never displaces the incumbent. That is why the winner is deterministic, and why the earliest maximum wins.
 
@@ -218,7 +226,7 @@ Work it out for numbers you can feel. Take $p = 0.3$ and $N = 4$. The oracle suc
 The ceiling is high. Now consider a verifier that always selects the first candidate. It succeeds with probability $0.3$ — the same as a single sample. The gap between the oracle and the first-candidate selector is $0.7599 - 0.3 = 0.4599$. That gap is the whole game: it is everything a verifier could possibly recover, and no verifier can recover more than it.
 
 ![The oracle judge and the first-candidate judge, 0.4599 apart](../../docs/diagrams/textbook/76-oracle-floor.svg)
-**Figure 76.2.** The oracle finds a correct candidate whenever one exists (0.7599); picking the first candidate scores 0.3. The 0.4599 gap is everything a verifier could recover.
+**Figure 76.3.** The oracle finds a correct candidate whenever one exists (0.7599); picking the first candidate scores 0.3. The 0.4599 gap is everything a verifier could recover.
 
 Now watch the oracle ceiling grow with $N$, for $p = 0.3$:
 
@@ -300,7 +308,7 @@ Regret is measured offline, with labels, on a frozen pool — never in productio
 Report regret alongside the selected accuracy, or the selection number is uninterpretable: a selected accuracy of $0.6$ is excellent when the oracle is $0.62$ and terrible when the oracle is $0.94$.
 
 ![Noisy scores on top, true quality below; the tallest score wins with quality 0](../../docs/diagrams/textbook/76-noise-wins.svg)
-**Figure 76.3.** The tallest noisy score (1.7) sits over a candidate of quality 0 and wins, while the highest-quality candidate scores modestly. Selection amplifies the verifier's noise.
+**Figure 76.4.** The tallest noisy score (1.7) sits over a candidate of quality 0 and wins, while the highest-quality candidate scores modestly. Selection amplifies the verifier's noise.
 
 <a name="chapter-section-9"></a>
 

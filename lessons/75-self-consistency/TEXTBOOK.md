@@ -4,13 +4,15 @@
 
 **Level:** Core · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 18 and 62, especially sampling (Lesson 18) and pass@k (Lesson 62)
 
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
+
+<!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
+
 **How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have counted a vote by hand and in code, and you will know why the support is divided by all samples rather than by the votes cast.
 
 Second pass: Sections 5–9, then read the [deep dive](DEEP_DIVE.md) and change one variable at a time. The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the majority formula will feel earned rather than imposed.
-
-<!-- book-navigation:start -->
-
-## Chapter map
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -36,11 +38,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. A question that needs a vote
+
+Five completions look different, but three express the same answer. What must happen before you count votes?
+
+![Three-panel example: Extract and normalize — “4”, “ 4 ”, “4” → 4 — Avoid splitting equivalent votes / Abstain on invalid output — Three votes for 4, one for 5 — One sample could not be parsed / Keep the original denominator — 4 wins with support 3/5 — Support does not guarantee correctness](../../docs/diagrams/textbook/75-mobile-example.svg)
+**Figure 75.1.** Support does not guarantee correctness.
 
 Imagine you ask a model a question with a definite answer: "A shop sells 3 notebooks for 12 dollars. How much does one notebook cost?" The model reasons it out and answers "4". You ask again, with a little randomness. This time the reasoning takes a different path — it divides differently, checks its work differently — and it answers "4" again. A third time: "6". A fourth time: "4". A fifth time: it refuses to answer at all.
 
@@ -103,7 +111,7 @@ Second, count. The answer `"2"` has 2 votes. The answer `"3"` has 1 vote. The ab
 Third, pick the winner. `"2"` has the most votes, so the winner is `"2"`. Its support is $2/4 = 0.5$: two votes out of four samples. The abstention count is 1. The function returns `("2", 0.5, 1)`: the winner, the support, and the abstentions, in that order.
 
 ![Counting ballots: 2 gets 2 votes, 3 gets 1, 1 abstains](../../docs/diagrams/textbook/75-ballot-count.svg)
-**Figure 75.1.** Four samples normalize to two votes for "2", one for "3", and one abstention; the winner is "2" with support 2/4 = 0.5.
+**Figure 75.2.** Four samples normalize to two votes for "2", one for "3", and one abstention; the winner is "2" with support 2/4 = 0.5.
 
 Now the details that make this example worth studying. The support is $0.5$, not $2/3$. The denominator is 4, the total number of samples, not 3, the number of votes cast. The abstention dilutes the support, and that is deliberate: a winner that convinced only half the samples is less trustworthy than a winner that convinced all of them, and the support number should show that. If the abstention were silently dropped, the support would read $2/3 \approx 0.667$, and the report would overstate the agreement.
 
@@ -237,7 +245,7 @@ Work it out for numbers you can feel. Take $p = 0.7$ and $n = 3$. The majority i
 Take $p = 0.6$ and $n = 5$. The majority needs 3, 4, or 5 correct: $P = \binom{5}{3} 0.6^3 0.4^2 + \binom{5}{4} 0.6^4 0.4 + \binom{5}{5} 0.6^5 = 0.3456 + 0.2592 + 0.07776 = 0.68256$. A single sample is right 60 percent of the time; the majority of five is right 68.256 percent of the time. The vote bought $0.08256$.
 
 ![Majority vote: 3 heads of 5 vs 2 heads of 5](../../docs/diagrams/textbook/75-majority-coins.svg)
-**Figure 75.2.** Five coins with three heads give a correct majority; the same five coins with two heads give a wrong one. At p = 0.6 and n = 5 the majority is right 68.3% of the time (binomial tail, independent samples assumed).
+**Figure 75.3.** Five coins with three heads give a correct majority; the same five coins with two heads give a wrong one. At p = 0.6 and n = 5 the majority is right 68.3% of the time (binomial tail, independent samples assumed).
 
 Now the same table for a model that is worse than chance. Take $p = 0.4$ and $n = 5$: the majority is correct with probability $0.31744$. A single sample is right 40 percent of the time, and the majority of five is right only 31.744 percent of the time.
 
@@ -303,7 +311,7 @@ The second mathematical question is plurality versus majority in the multiclass 
 A plurality of $0.4$ against two rivals at $0.4$ and $0.2$ is a tie broken by alphabet, not a consensus. When the answer space is large — free-form text, code, long explanations — the plurality can be small, the ties frequent, and the support the only number that says how much the win meant. Report it, always.
 
 ![Shared mistakes vs independent paths](../../docs/diagrams/textbook/75-shared-mistake.svg)
-**Figure 75.3.** Five paths from the same wrong fork, each with its own excuse, all reach the same wrong house; five paths from different forks reach different houses, one of them correct. Correlated errors vote as one, not five.
+**Figure 75.4.** Five paths from the same wrong fork, each with its own excuse, all reach the same wrong house; five paths from different forks reach different houses, one of them correct. Correlated errors vote as one, not five.
 
 <a name="chapter-section-9"></a>
 

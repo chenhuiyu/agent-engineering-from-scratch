@@ -4,11 +4,13 @@
 
 **Level:** Advanced · **Suggested time:** 3–5 hours with the exercises · **Prerequisites:** Lessons 06 and 13–15, especially the agent loop, harness engineering, and observability
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working circuit breaker and a concrete sense of when it opens. Second pass: Sections 5–9, then change one parameter at a time and watch which behavior flips. The mathematics in Sections 6 and 8 is the reason the code in Section 4 counts consecutive failures instead of total failures. Read them in that order and the threshold will feel earned rather than arbitrary.
+**Jump to:** [Run the code](#chapter-section-4) · [Failure cases](#chapter-section-5) · [Exercises](#chapter-section-12)
 
 <!-- book-navigation:start -->
+<details>
+<summary>Show chapter contents and reading guide</summary>
 
-## Chapter map
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have a working circuit breaker and a concrete sense of when it opens. Second pass: Sections 5–9, then change one parameter at a time and watch which behavior flips. The mathematics in Sections 6 and 8 is the reason the code in Section 4 counts consecutive failures instead of total failures. Read them in that order and the threshold will feel earned rather than arbitrary.
 
 New to the topic? Read the first pass and try the coding exercise. Already familiar? Jump to the second pass and revisit concepts as needed.
 
@@ -34,11 +36,17 @@ New to the topic? Read the first pass and try the coding exercise. Already famil
 - [12. Worked exercises with full solutions](#chapter-section-12)
 - [13. Summary and next step](#chapter-section-13)
 
+</details>
 <!-- book-navigation:end -->
 
 <a name="chapter-section-1"></a>
 
 ## 1. The day the downstream died
+
+Inventory times out twice. With a ten-second breaker cooldown, when can the next call actually reach inventory?
+
+![Three-panel example: Second failure — t = 0: breaker opens — Record when it opened. / Still cooling down — t = 9: no upstream call — Fast-fail before making a request. / At the cooldown boundary — t = 10: a call is allowed — Success clears failures and closes it.](../../docs/diagrams/textbook/17-mobile-example.svg)
+**Figure 17.1.** Success clears failures and closes it.
 
 Imagine your agent is live, serving real users, and it depends on a payment service to confirm orders. One Tuesday afternoon, the payment service goes down. Not slowly, not partially — down. Every call to it fails.
 
@@ -114,7 +122,7 @@ Now consider the longer version of the same run. A sustained outage, one request
 
 ![Circuit breaker: switch at OFF, a short queue, one scout probing the sleeping server](../../docs/diagrams/textbook/17-circuit-breaker.svg)
 
-**Figure 17.1.** With the switch at OFF, refused calls fail fast, the queue stays a short line, and a single scout probes the sleeping server.
+**Figure 17.2.** With the switch at OFF, refused calls fail fast, the queue stays a short line, and a single scout probes the sleeping server.
 
 <a name="chapter-section-4"></a>
 
@@ -239,7 +247,7 @@ Now add one retry per request. The effective arrival rate doubles to $240$ reque
 This is the arithmetic of overload, and it is why Section 8 says to measure goodput rather than throughput.
 
 ![Three stacked layers, each tripling the attempts so one user request fans out into 27 downstream calls, next to a queue bar that grows from 600 waiting requests to 4200 when one retry per request is added](../../docs/diagrams/textbook/17-retry-storm.svg)
-**Figure 17.2.** Three layers, each tripling: one request becomes 3 attempts at the agent, 9 at the tool client, 27 at the load balancer — and the queue after 30 seconds grows from 600 waiting to 4200 with one retry per request. Section 6.
+**Figure 17.3.** Three layers, each tripling: one request becomes 3 attempts at the agent, 9 at the tool client, 27 at the load balancer — and the queue after 30 seconds grows from 600 waiting to 4200 with one retry per request. Section 6.
 
 > **Key idea.** A retry is a bet that the next attempt will meet a healthier world than the last one. During an outage, that bet is wrong, and every layer that makes it multiplies the load on the thing that is already broken. Retries need a breaker the way a car needs brakes: not because braking is the point, but because going faster into a wall is not a plan.
 
@@ -297,7 +305,7 @@ $$\frac{7}{60} \approx 0.117$$
 Here $7$ is the number of downstream calls with the breaker, $60$ is the number without it, and $0.117$ is the fraction: about one call in nine gets through, and eight in nine are refused at the gate. The seven that get through are two initial failures and five probes, one per cooldown window. Each probe is a real question — "are you back yet?" — and each refusal is load the downstream never had to carry.
 
 ![Two bars side by side: 60 failed calls without a breaker and 7 calls with one, two failures plus five probes, with eight of nine arrows bouncing off the gate](../../docs/diagrams/textbook/17-breaker-bars.svg)
-**Figure 17.3.** Sixty failed calls without a breaker, seven with one — two failures plus five probes — and eight of nine arrows bounce off the gate, load the dying service never has to carry. Section 8.
+**Figure 17.4.** Sixty failed calls without a breaker, seven with one — two failures plus five probes — and eight of nine arrows bounce off the gate, load the dying service never has to carry. Section 8.
 
 The same arithmetic explains recovery. When the downstream comes back, the breaker learns only at probe times. In the measured run, the downstream recovers at time $25$, and the first successful call happens at time $31$ — six units later, because the probe grid is fixed at $11$, $21$, and $31$.
 
