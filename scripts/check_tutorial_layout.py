@@ -54,15 +54,21 @@ def inspect(path, zh, chapter):
 
 verified = 0
 pending = []
+errors = []
 for lesson in ids:
     en = ROOT/"lessons"/lesson/"TEXTBOOK.md"
     zh = ROOT/"lessons"/lesson/"TEXTBOOK.zh-CN.md"
     assert en.exists() and zh.exists(), lesson
     num=int(lesson.split("-",1)[0])
-    a=inspect(en,False,num)
-    b=inspect(zh,True,num)
-    assert a==b,(lesson,"locale structure differs")
-    verified += 1
+    try:
+        a=inspect(en,False,num)
+        b=inspect(zh,True,num)
+        assert a==b,(lesson,"locale structure differs")
+        verified += 1
+    except (AssertionError, FileNotFoundError, SyntaxError) as exc:
+        errors.append(str(exc))
+        print("CHECK_FAILURE", lesson, exc)
+assert not errors, f"{len(errors)} chapters failed textbook validation"
 print(f"Verified {verified} migrated tutorials in both languages: sections, reference code, links and figure numbering.")
 if pending:
     print(f"Pending: {len(pending)} lesson(s) without TEXTBOOK.md yet: {', '.join(pending)}.")

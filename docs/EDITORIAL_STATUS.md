@@ -42,3 +42,8 @@ This is complete first-pass editorial coverage, **not** certification that every
 The main lessons 01–04 have been individually rewritten as full navigable tutorials (eight Markdown pages), replacing the duplicate editorial appendix with integrated examples, three or more localized figures per page, detailed implementation commentary, and worked exercises. The new [tutorial writing standard](TUTORIAL_STYLE.md) and manifest record the exact scope. The other 96 main lessons have not yet been migrated to this layout standard; previously expanded pages still retain their work.
 
 第 01–04 课已按新标准重写为长篇双语教程，不再追加重复补充教材。其余 96 课尚未纳入此次版式迁移；此前已完成的长文继续保留。开放扩展代码与真实模型实验未全部实测，自动检查不是人工排版验收。
+
+
+## Book layout V2 (verified)
+
+All 100 chapters and 200 bilingual textbook pages have been structurally edited without deleting their technical content. The [publication run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/49042630811) verified all 1,000 localized question/solution blocks, 710 localized textbook figures, reference-code AST equivalence, local links and both homepages. Six chapters' missing research links were repaired to the actual shared benchmark or explicitly labeled research protocols. The V4 visual assets remain unchanged. See [paper long-form scope](PAPER_LONGFORM_STATUS.md) for the four full paper guides and 46 remaining reading cards. Manual render and technical-content review remain separate from CI.

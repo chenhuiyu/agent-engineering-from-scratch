@@ -10,7 +10,7 @@
 <details>
 <summary>Show chapter contents and reading guide</summary>
 
-**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed an allowed-next set by hand and in code, and you will know exactly when a generation is already doomed. Second pass: Sections 5–9, then try the experiment described in this chapter, changing one variable at a time.
+**How to read this chapter.** First pass: Sections 1–4, then do the lab in [exercise.py](exercise.py). By the end of that pass you will have computed an allowed-next set by hand and in code, and you will know exactly when a generation is already doomed. Second pass: Sections 5–9, then follow the research protocol in [the deep dive](DEEP_DIVE.md) and change one variable at a time.
 
 The mathematics in Sections 6 and 8 is the reason the code in Section 4 looks the way it does. Read them in that order and the mask will feel earned rather than arbitrary.
 

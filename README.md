@@ -12,7 +12,7 @@ For readers with zero programming or agent experience, with deeper mathematics a
 
 - **Lesson page** — click the lesson title in the catalog below. It is a short landing page: what you will learn, how to run the lab, and links. The teaching content is not here.
 - **Full textbook chapter** — click **[Textbook]** in the same catalog row. That is the complete book-style chapter: motivation, concepts built step by step, worked examples, math with every symbol explained, and exercises with full solutions. English: `TEXTBOOK.md`. Chinese: `TEXTBOOK.zh-CN.md`.
-- Only rows with a **[Textbook]** link have the full chapter so far; the rest are being written. The full chapters so far:
+- All 100 lessons now have complete bilingual textbook files. The full chapter index:
 
 - [1. Python for agent engineers](lessons/01-python-data/TEXTBOOK.md) · [中文](lessons/01-python-data/TEXTBOOK.zh-CN.md)
 - [2. HTTP, APIs and cursor pagination](lessons/02-http-pagination/TEXTBOOK.md) · [中文](lessons/02-http-pagination/TEXTBOOK.zh-CN.md)
@@ -137,7 +137,9 @@ graph LR
 
 [Editorial and acceptance status](docs/EDITORIAL_STATUS.md): the first bilingual editorial pass for 100 main lessons, 100 deep dives and 50 paper guides is published. Full long-form depth, research replication and visual review are tracked separately.
 
-[Long-form tutorial style](docs/TUTORIAL_STYLE.md) · Lessons 01–04 have been rewritten in the new navigable tutorial format; remaining lessons retain their current material.
+[Long-form paper guides](docs/PAPER_LONGFORM_STATUS.md) · Transformer, ReAct, RAG and PPO have long-form guides; the remaining papers retain reading cards and replication plans.
+
+[Long-form tutorial style](docs/TUTORIAL_STYLE.md) · All 100 textbook chapters are published with tiered navigation and refined concept and exercise presentation.
 
 [Visual standard](docs/VISUAL_STYLE.md) · All 12 existing textbook chapters now include numbered bilingual figures (38 concepts/examples/charts, 76 localized SVGs). 30 high-visibility legacy diagrams have also been individually redesigned in both languages; 231 legacy topics and full manual visual review remain.
 

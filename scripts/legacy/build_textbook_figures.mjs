@@ -1,3 +1,5 @@
+// Historical source only: execution disabled to protect canonical V4 assets.
+throw new Error('Historical renderer: do not execute against current artwork');
 // Deterministic, dependency-free vector figures. Node 18+.
 import fs from 'node:fs';
 import path from 'node:path';

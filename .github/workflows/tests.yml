@@ -19,12 +19,13 @@ jobs:
 
       - run: python scripts/check_deep_dives.py
       - run: python scripts/publish_editorial.py --check
+      - run: python scripts/edit_textbook_layout.py --check
       - run: python scripts/check_tutorial_layout.py
+      - run: python scripts/check_paper_examples.py
       - run: python scripts/migrate_legacy_visuals.py --check
       - run: python scripts/check_homepage.py
       - run: python scripts/render_textbook_samples.py --check
       - run: python scripts/render_book_examples.py --check
-      - run: python scripts/edit_textbook_layout.py --check
       - run: python scripts/check_visuals.py
       - run: python scripts/build_localized_diagrams.py --check
 
