@@ -1,0 +1,282 @@
+[
+  {
+    "id": "02",
+    "code": "assert 50 + 4*20 == 130; assert dict([('red','Y'),('blue','X')])['red'] == 'Y'",
+    "motivation": [
+      "A model receives a new task at inference: classify product names into two arbitrary symbols. Fine-tuning would need training examples and an update to the parameters; few-shot prompting changes only the sequence on which a fixed model is conditioned. GPT-3 compares zero-shot instructions, one demonstration and several demonstrations while studying scale. This is a protocol for adaptation, not a separate learned classifier attached to the model.",
+      "假设部署后的模型要把商品名映射到两个没有天然意义的标签。微调需要训练数据与参数更新；few-shot 只改变固定模型所看到的序列。GPT-3 比较零样本指令、单示例和多个示例，并研究规模效应。这里的适配是一种推理协议，而不是给模型接上另一个已训练分类器。"
+    ],
+    "mechanism": [
+      "Construct a prompt with the task instruction, ordered input-output demonstrations and a query with the answer slot empty. The same autoregressive distribution then generates an answer. A demonstration conveys the label mapping, formatting and examples of the desired decision boundary; these contributions can be separated experimentally by shuffling labels, replacing content or changing example order.",
+      "将任务指令、按顺序排列的输入输出示例以及留空答案的查询拼成 Prompt。同一自回归分布继续生成。示例提供标签映射、输出格式及决策边界的具体样本；通过打乱标签、替换内容和改变顺序，可以实验性地区分这些作用。"
+    ],
+    "math": [
+      "For a fixed parameter vector $\\theta$, the prediction is $p_\\theta(y\\mid D,x)$, where $D$ contains demonstrations and $x$ is the query. The supervised counterpart would instead optimize $\\theta$ on labeled data. For two candidate completions, compare their summed token log probabilities under the same prefix; different token lengths may complicate interpretation.",
+      "参数 $\\theta$ 固定时预测为 $p_\\theta(y\\mid D,x)$，其中 $D$ 是示例、$x$ 是查询。监督训练则会利用标注数据优化 $\\theta$。比较两个候选答案时，可以累加同一前缀下各 token 的对数概率；候选长度不同会使比较含义变复杂。"
+    ],
+    "limits": [
+      "Do not attribute every few-shot improvement to a new rule learned in context. A model may exploit label priors, familiar examples or formatting. To isolate rule induction, use unfamiliar label names, balanced demonstrations and a disjoint test set. Prompt length is also a cost; an advantage at a larger token budget is not a cost-matched advantage.",
+      "不应把每个 few-shot 增益都归因于上下文规则学习。模型可能利用标签先验、熟悉样例或格式。隔离规则归纳时使用陌生标签名、平衡示例、独立测试集。Prompt 长度也是成本；额外 token 下的优势不等于等成本优势。"
+    ],
+    "question": [
+      "Four demonstrations cost 20 tokens each; the instruction and query cost 50. Compare input costs of zero-shot and four-shot. If accuracy rises from 60 to 66 out of 100, what should be reported?",
+      "四个示例各占 20 token，指令和查询共 50 token。零样本与四样本的输入成本各是多少？100 题正确数从 60 到 66 时如何报告？"
+    ],
+    "answer": [
+      "Input counts are 50 and 130, an extra 80 tokens or 2.6 times the input length. Accuracy rises six percentage points; report paired successes and regressions, not only the net count, along with actual output tokens and repeated prompt-order runs. These are teaching numbers.",
+      "输入分别 50 和 130，多 80 token，即 2.6 倍。准确率上升 6 个百分点；需报告配对改善与退步，而不仅净差，还要记录输出 token 和不同示例顺序的重复结果。这些是教学数值。"
+    ]
+  },
+  {
+    "id": "03",
+    "code": "from math import exp, log; assert abs(-log(1/(1+exp(-2)))-0.126928)<1e-6; assert 2.5-.8*.2 > 3-.8*1.2",
+    "motivation": [
+      "A pretrained model can continue text fluently without behaving as a useful assistant. InstructGPT separates imitation of demonstrations from preference learning and policy optimization. This separation matters: the desired behavior is not fully specified by next-token prediction on general text, while collecting a ranking between two responses can be easier than writing a perfect response.",
+      "预训练模型可以流畅续写，却未必表现为有用助手。InstructGPT 将示范模仿、偏好学习和策略优化分开。这很重要：通用文本的下一 token 预测不能完整描述助手行为，而对两个回答排序有时比写出完美回答容易。"
+    ],
+    "mechanism": [
+      "First train a supervised policy on human demonstrations. Generate candidate outputs for prompts and collect human comparisons; train a reward model on those rankings. Optimize the policy using PPO with a penalty for moving away from a reference policy. The original work also investigates mixing pretraining gradients to mitigate regressions. These stages use different data and objectives; a reward-model score is not an environment reward oracle.",
+      "先用人类示范训练监督策略。对 Prompt 生成候选回答并收集人类比较，用排序训练奖励模型。再利用 PPO 优化策略，同时惩罚偏离参考策略。原工作也研究混合预训练梯度以缓解能力退化。各阶段使用不同数据与目标；奖励模型分数不是环境奖励的真值。"
+    ],
+    "math": [
+      "The pairwise Bradley–Terry loss is $-\\log \\sigma(r_\\phi(x,y_w)-r_\\phi(x,y_l))$. If the preferred answer scores 2 and the other 0, preference probability is about .881 and loss about .127. A conceptual policy objective is expected reward minus $\\beta D_{KL}(\\pi\\Vert\\pi_{ref})$; implementation may estimate the penalty from sampled tokens.",
+      "Bradley–Terry 成对损失为 $-\\log \\sigma(r_\\phi(x,y_w)-r_\\phi(x,y_l))$。偏好回答得 2、另一个得 0，偏好概率约 .881、损失约 .127。概念策略目标是期望奖励减去 $\\beta D_{KL}(\\pi\\Vert\\pi_{ref})$；实现可从采样 token 估计惩罚。"
+    ],
+    "limits": [
+      "A reward model trained on one annotator population can misjudge another. More optimization can increase predicted reward while reducing factuality or diversity. The reference penalty can limit deviations but cannot prove alignment. Evaluate held-out human preferences, factual correctness, instruction following and regressions separately; do not use the training reward as sole evidence.",
+      "在某一标注人群训练的奖励模型可能误判另一人群。更多优化可能提高预测奖励却降低事实性或多样性。参考惩罚能限制偏移但不能证明对齐。分别评估留出人类偏好、事实正确、指令遵循和能力退化；不能仅以训练奖励作证。"
+    ],
+    "question": [
+      "Policy A has reward 3 and KL 1.2; B has reward 2.5 and KL .2. At penalty weight .8 which is better under the toy objective?",
+      "A 的奖励 3、KL 1.2；B 的奖励 2.5、KL .2。惩罚权重 .8 时玩具目标选谁？"
+    ],
+    "answer": [
+      "A=2.04, B=2.34, so B wins this objective. Changing the penalty changes the ranking; neither toy value establishes actual preference quality. The independent evaluation is still required.",
+      "A=2.04，B=2.34，故 B 胜。改变惩罚会改变排名；玩具数值不能证明真实偏好质量，仍需独立评价。"
+    ]
+  },
+  {
+    "id": "04",
+    "code": "assert 3*4-2 == 4*3-2 == 10; assert 12/3 != 3/12",
+    "motivation": [
+      "An arithmetic question may require several dependent transformations. A direct-answer prompt asks the model to jump from question to result; a chain-of-thought demonstration instead shows intermediate problem-solving steps in its output format. The paper studies this prompting approach with large models on arithmetic, commonsense and symbolic reasoning. It does not grant access to a model's private computation or prove that its explanation is faithful.",
+      "算术题可能需要多步依赖变换。直接回答 Prompt 要模型从题目跳到结果；CoT 示例则展示输出格式中的中间解题步骤。原论文在大模型上研究算术、常识和符号推理中的这种提示方式。它并不提供模型私有计算的访问，也不证明解释一定忠实。"
+    ],
+    "mechanism": [
+      "Consider a shopping problem: three packs of four items, with two removed. Represent quantities and units explicitly, compute 3×4, subtract 2, then verify the result against the original question. The demonstration can teach this output structure. A separate evaluator should extract the final answer and verify externally observable intermediate artifacts when needed.",
+      "以购物题为例：三包、每包四件、拿走两件。先表示数量和单位，计算 3×4，再减 2，最后对照原题验证。示例可教模型这种输出结构。独立评价器应提取最终答案，并在必要时验证外部可观察的中间产物。"
+    ],
+    "math": [
+      "The autoregressive probability of a displayed intermediate sequence $z$ and answer $y$ factors as $p(z,y\\mid x)=p(z\\mid x)p(y\\mid x,z)$. A direct answer and a worked answer have different output spaces and token costs. This identity does not imply that longer $z$ improves $p(y)$; model-generated steps can be incorrect or redundant.",
+      "展示的中间序列 $z$ 与答案 $y$ 的自回归概率可分解为 $p(z,y\\mid x)=p(z\\mid x)p(y\\mid x,z)$。直接答案与带过程答案有不同输出空间和 token 成本。该恒等式不意味着更长的 $z$ 会改善 $p(y)$；生成步骤可出错或冗余。"
+    ],
+    "limits": [
+      "Compare direct prompting, worked examples and a budget-matched alternative. Use the same arithmetic data and answer normalizer. More generated tokens can be a confounder, and polished explanations can be wrong. Test compositional generalization by holding out operation combinations, rather than merely holding out numbers.",
+      "比较直接提示、带过程示例及等预算替代方案。使用同一算术数据与答案规范化器。额外生成 token 是混杂因素，漂亮解释也可能错误。测试组合泛化时应留出运算组合，而非只留出数字。"
+    ],
+    "question": [
+      "A solution computes 3×4−2=10, but says the input contains four packs of three. Does a correct final answer validate the intermediate interpretation?",
+      "解答计算 3×4−2=10，却解释为四包每包三件。正确终值能否验证中间理解？"
+    ],
+    "answer": [
+      "No. Multiplication happens to commute here, so the numerical output passes despite an incorrect interpretation. Use a noncommuting counterexample or an independently checked representation of quantities. Final-answer and derivation validity are separate measurements.",
+      "不能。乘法恰好可交换，数值通过但题意理解错误。使用不可交换的反例，或者独立检查数量表示。最终答案正确与推导有效是两个不同指标。"
+    ]
+  },
+  {
+    "id": "05",
+    "code": "from math import comb; p=.7; assert abs(sum(comb(3,k)*p**k*(1-p)**(3-k) for k in (2,3))-.784)<1e-12",
+    "motivation": [
+      "One greedy completion commits to a single path. Self-consistency samples multiple candidate solutions and votes over the extracted final answers. The key is marginalizing over different generated paths rather than evaluating every token sequence by its own probability. A diverse sample can correct some unstable errors, but repeated wrong answers can also dominate.",
+      "单次贪心生成只走一条路径。Self-consistency 多次采样候选解并对提取的最终答案投票。核心是对不同生成路径聚合，而不是只按某条 token 序列概率选择。多样化样本能纠正部分不稳定错误，但重复的错误也会占多数。"
+    ],
+    "mechanism": [
+      "The pipeline has four separate stages: generate under a chosen sampling distribution; extract an answer from each completion; canonicalize equivalent answers such as 1/2 and 0.5; aggregate counts and resolve ties. The final answer distribution is approximated by empirical frequencies. A verifier is optional and would change the method into a different selection procedure.",
+      "流程分四步：按采样分布生成；从每条回答提取答案；将 1/2 和 0.5 等等价答案规范化；聚合计数并处理平票。经验频率近似最终答案分布。若加入验证器，就变成另一种选择机制。"
+    ],
+    "math": [
+      "Under independent binary correctness with probability $p$ and odd sample count $n$, majority accuracy is $\\sum_{j=(n+1)/2}^{n}{n\\choose j}p^j(1-p)^{n-j}$. At $p=.7,n=3$, the value is .784. The assumptions matter: answers from the same model may share errors, and multiclass plurality has a different distribution.",
+      "独立二元正确率 $p$、奇数样本数 $n$ 下，多数正确率为 $\\sum_{j=(n+1)/2}^{n}{n\\choose j}p^j(1-p)^{n-j}$。$p=.7,n=3$ 时为 .784。假设很重要：同模型回答会共享错误，多类相对多数具有不同分布。"
+    ],
+    "limits": [
+      "Voting is not a certificate. If all samples rely on the same false fact, five votes do not make it true. Record ties, parse failures and answer diversity. Compare against a single longer completion or a verification-based baseline at a similar total token budget. The oracle that picks a correct sample is an upper bound for selection, not a deployable algorithm.",
+      "投票不是正确性证明。如果所有样本依赖同一个错误事实，五票也不能使它正确。记录平票、解析失败与答案多样性。与等总 token 的单次长回答或验证器基线对照。能选中正确样本的 Oracle 是选择上界，而非可部署算法。"
+    ],
+    "question": [
+      "Five completions yield answers A,A,B,B,C. Is there a strict majority? What should a deterministic aggregator do?",
+      "五次回答是 A,A,B,B,C。是否有严格多数？确定性聚合器应怎样做？"
+    ],
+    "answer": [
+      "No answer has more than half the votes; A and B tie for plurality. Predeclare abstention, deterministic tie break, or another bounded sample. Do not choose the correct one after inspecting the hidden label. Report the tie policy as part of evaluation.",
+      "没有超过一半的答案；A 和 B 并列相对多数。预先规定拒答、确定性破平或额外有界采样。不能看隐藏标签后选对的那一个。将平票策略写入评价协议。"
+    ]
+  },
+  {
+    "id": "07",
+    "code": "assert min(2,1.3)-1.1 < .4; assert min(2,1.3)-.6 > .4",
+    "motivation": [
+      "A language model can often say what calculation is needed yet produce the wrong result. Toolformer asks whether a model can learn to insert useful API calls into ordinary text using largely self-supervised training data. The distinctive contribution is how training annotations are generated and filtered, not merely the existence of a calculator function.",
+      "语言模型可能知道需要什么计算，却给出错误结果。Toolformer 研究模型能否通过主要由自监督产生的数据学会在普通文本中插入有用 API 调用。独特贡献是训练标注的生成和筛选，而不只是存在一个计算器函数。"
+    ],
+    "mechanism": [
+      "For each API, a few demonstrations guide the model to propose candidate call positions and arguments. Execute candidates in a controlled environment, then compare prediction loss on following text with the API result, without the call and with the call but no result. Retain annotations only when the result improves the weighted future-token loss enough. Fine-tune on the resulting augmented corpus.",
+      "每种 API 使用少量示例引导模型提出候选调用位置与参数。在受控环境执行候选，再比较有 API 结果、无调用、只有调用无结果时后续文本的预测损失。仅保留结果充分改善加权后续 token 损失的标注，再用扩充语料微调。"
+    ],
+    "math": [
+      "For suffix tokens $x_t$, use weighted NLL $L=-\\sum_t w_t\\log p(x_t\\mid prefix,x_{<t})$. A simplified filter keeps the result when $\\min(L_{none},L_{call})-L_{result}>\\tau$. This explicitly compares the value of the tool response with the value of merely adding a call string.",
+      "对后缀 token $x_t$，使用加权负对数似然 $L=-\\sum_t w_t\\log p(x_t\\mid prefix,x_{<t})$。简化筛选在 $\\min(L_{none},L_{call})-L_{result}>\\tau$ 时保留结果。它区分工具响应的作用与仅插入调用字符串的作用。"
+    ],
+    "limits": [
+      "The filter can reward leakage, noisy information or accidental hints. A tool call can be helpful for language modeling yet inappropriate in a product. Separate training-time utility from inference-time schema, scope, authorization, cost and effect handling. The original paper does not provide a general solution for multi-step transactional tool workflows.",
+      "筛选可能奖励泄漏、噪声信息或偶然提示。某个调用对语言建模有益却不一定适合产品。训练效用与推理时结构、范围、权限、成本及副作用处理应分离。原论文并未解决通用多步事务工具工作流。"
+    ],
+    "question": [
+      "For three losses 2.0 (none), 1.3 (call only), 1.1 (result), does the call pass a .4 threshold? Why compare with the call-only baseline?",
+      "三种损失 2.0（无调用）、1.3（只有调用）、1.1（有结果），阈值 .4 时通过吗？为何还比较仅调用？"
+    ],
+    "answer": [
+      "Improvement over the better baseline is .2, so reject. Comparing only with no call would falsely attribute .9 improvement to the result. The extra baseline isolates incremental response utility.",
+      "相对更好基线仅改善 .2，拒绝。只比较无调用会把 .9 改善错误归于响应；额外基线隔离响应的增量效用。"
+    ]
+  },
+  {
+    "id": "08",
+    "code": "assert (8-3)/20 == .25",
+    "motivation": [
+      "An agent fails an attempt because it missed a constraint, then receives feedback. Reflexion converts that feedback into a textual lesson available on subsequent attempts. Its use of verbal reinforcement is not a parameter update, and improvement depends on a useful feedback signal plus a task on which the lesson applies.",
+      "Agent 因遗漏约束而失败，随后获得反馈。Reflexion 将反馈转成下次尝试可访问的文字经验。语言式强化并非参数更新，改善依赖有效反馈及经验适用的任务。"
+    ],
+    "mechanism": [
+      "Distinguish the actor that generates actions, the evaluator that produces feedback and the self-reflection module that summarizes the previous experience. Store the reflection in episodic memory and include relevant prior lessons in the next actor context. The feedback can be binary or richer depending on the environment; the reflection itself remains a fallible model artifact.",
+      "区分产生动作的 Actor、提供反馈的 Evaluator、总结前次经历的反思模块。将反思存入情景记忆，下轮将相关经验放进 Actor 上下文。反馈可按环境为二元或更丰富，但反思本身仍是可能错误的模型产物。"
+    ],
+    "math": [
+      "Represent memory as records $(task, observation, reflection, time)$ and policy as $a_t\\sim\\pi_\\theta(\\cdot\\mid h_t,M)$, where $h_t$ is the current history and $M$ is retrieved memory. A simple per-attempt evaluation is $\\Delta=success_{after}-success_{before}$, but averaged over paired tasks and equal attempts.",
+      "将记忆表示为记录 $(task, observation, reflection, time)$，策略为 $a_t\\sim\\pi_\\theta(\\cdot\\mid h_t,M)$，其中 $h_t$ 是当前历史、$M$ 是检索记忆。单任务变化可为 $\\Delta=success_{after}-success_{before}$，但需在配对任务与相同尝试次数上平均。"
+    ],
+    "limits": [
+      "The lesson may encode a spurious cause. A failure due to a transient timeout might be summarized as a bad tool choice, degrading future runs. Version and scope the record; keep factual feedback separate from inference. Compare raw feedback, synthesized reflection and no memory; separate retries on the same task from generalization to new tasks.",
+      "经验可能记录伪因果。一次瞬态超时可能被总结为工具选择错误，反而降低后续表现。记录版本与适用范围，分离事实反馈和推测。比较原反馈、合成反思、无记忆；区分同题重试和新题泛化。"
+    ],
+    "question": [
+      "Twenty tasks: 8 fail→pass, 3 pass→fail, 5 pass→pass, 4 fail→fail. What is the paired net change?",
+      "20 题中 8 题失败转成功、3 题成功转失败、5 题一直成功、4 题一直失败。配对净变化是多少？"
+    ],
+    "answer": [
+      "Initial success 8/20, final 13/20, net +5/20=25 percentage points. The three regressions matter. Report them and the extra attempt/token costs, rather than claiming memory is uniformly beneficial.",
+      "初始 8/20，最终 13/20，净增 5/20=25 个百分点。三次退步也重要，要报告其原因及额外尝试和 token 成本，不能声称记忆普遍有益。"
+    ]
+  },
+  {
+    "id": "09",
+    "code": "scores=[.7,.9,.85]; assert max(range(len(scores)),key=scores.__getitem__)==1",
+    "motivation": [
+      "Suppose a model drafts an email that violates a length requirement. Another generation can critique and revise it. Self-Refine demonstrates an iterative use of model feedback without additional supervised training for each task. The same model can fill the generation, feedback and revision roles, which is convenient but creates correlated failure modes.",
+      "假设模型写的邮件违反长度限制，另一次生成可以给反馈并修订。Self-Refine 展示无需针对各任务额外监督训练的迭代反馈方式。同一模型可承担生成、反馈与修订角色，方便却可能产生相关失败。"
+    ],
+    "mechanism": [
+      "Start with an initial answer; produce specific feedback about its deficiencies; condition a new answer on the prior output and feedback; stop by a predeclared condition. For engineering use retain the original and each revision as separate candidates. An independent checker can reject malformed outputs and a user-defined criterion can prevent needless changes.",
+      "从初始答案开始；针对缺陷生成具体反馈；根据原输出与反馈产生新版；按预定条件停止。工程中应保留原稿及各版本为独立候选。独立检查器可拒绝格式错误，用户定义的准则可避免无意义修改。"
+    ],
+    "math": [
+      "Let $y_{i+1}=R(x,y_i,F(x,y_i))$. There is no general guarantee that $J(y_{i+1})\\ge J(y_i)$ for an external quality measure $J$. A best verified candidate is $\\arg\\max_{0\\le j\\le i} J(y_j)$, provided the checker is actually available and reliable.",
+      "令 $y_{i+1}=R(x,y_i,F(x,y_i))$。对外部质量指标 $J$，并无一般保证 $J(y_{i+1})\\ge J(y_i)$。若检查器确实可用且可靠，已验证最佳候选为 $\\arg\\max_{0\\le j\\le i} J(y_j)$。"
+    ],
+    "limits": [
+      "Distinguish self-feedback from an independent execution test. A revision may improve style but break a factual claim or invalidate JSON. A noisy judge can reward verbose rewrites; selecting the maximum among many noisy scores amplifies that issue. Compare fixed rounds and verified early stopping with cost-matched single generation.",
+      "区分自反馈与独立执行测试。修订可改善风格却破坏事实或 JSON。带噪评价器可能奖励冗长改写，多次取最大分会放大问题。应比较固定轮数、验证早停及等成本单次生成。"
+    ],
+    "question": [
+      "The initial answer scores .7. Two revisions score .9 and .85, each costing 400 tokens. What should be retained and what does the third score show?",
+      "初稿 .7，两次修订 .9、.85，每次耗 400 token。应保留哪版？第三个分数说明什么？"
+    ],
+    "answer": [
+      "If these are reliable external scores, keep the .9 revision. The second revision regresses by .05 despite extra cost. Report 800 extra tokens and the regression, and test whether a predeclared early-stop rule would have avoided it.",
+      "若为可靠外部评分，保留 .9 的版本。第二次修订额外耗成本却退步 .05。报告 800 额外 token 和退步，并测试预定早停规则能否避免。"
+    ]
+  },
+  {
+    "id": "10",
+    "code": "assert sum(3**i for i in range(5))==121; assert 3+3*6==21",
+    "motivation": [
+      "A puzzle has several partial solutions; a locally promising step may make the goal impossible. Tree of Thoughts frames deliberate generation as search over meaningful intermediate text states. Instead of committing to one chain, a solver generates alternatives, evaluates them and expands selected branches. The original work illustrates this on tasks such as arithmetic puzzles, writing and crosswords.",
+      "谜题有多个部分解，局部看似好的步骤可能让目标不可达。Tree of Thoughts 将有意识生成描述为在有意义中间文本状态上的搜索。求解器不只承诺一条链，而是生成备选、评价并扩展选中的分支。原工作在算术谜题、写作和填字等任务上展示。"
+    ],
+    "mechanism": [
+      "Define a thought as a unit of progress appropriate for the task, such as applying one arithmetic operation. A generator proposes successor states; a value or voting prompt evaluates them; a search rule selects states for expansion. Breadth-first and depth-first exploration have different memory and backtracking characteristics. Invalid state transitions should be filtered by a deterministic rule when possible.",
+      "将 thought 定义为适合任务的进展单位，例如一次算术操作。生成器提出后继状态，价值或投票 Prompt 评价，再由搜索策略决定扩展。宽搜与深搜的内存和回溯特性不同。有确定规则时应过滤非法状态转移。"
+    ],
+    "math": [
+      "For branching factor $b$ and depth $h$, a complete tree may contain $\\sum_{i=0}^h b^i$ nodes. With beam width $w$, expanding all $b$ successors of each retained state costs roughly $O(hwb)$ candidate evaluations, ignoring duplicates. A learned score is not automatically admissible and beam search can prune the only solution.",
+      "分支因子 $b$、深度 $h$ 时，完整树可含 $\\sum_{i=0}^h b^i$ 节点。束宽 $w$ 时每层展开保留状态的全部 $b$ 后继，候选评价约 $O(hwb)$（忽略重复）。学习评分不自动满足可采纳条件，束搜可能裁掉唯一解。"
+    ],
+    "limits": [
+      "More search is not free. Compare expansions, generation tokens and evaluator calls, not merely depth. Equivalent arithmetic states should be canonicalized; otherwise search may spend budget on duplicates. Separate candidate generator recall from evaluator selection quality by checking against an exact solver on finite tasks.",
+      "更多搜索并非免费。比较扩展数、生成 token 和评价调用，而不只是深度。等价算术状态应规范化，否则预算可能浪费在重复状态。有限任务可用精确求解器区分候选召回与评价选择质量。"
+    ],
+    "question": [
+      "A complete tree has branching factor 3 and depth 4. How many nodes including root? How many successor candidates can width-2 search evaluate at most?",
+      "完整树分支 3、深度 4，含根多少节点？宽 2 搜索最多评价多少后继候选？"
+    ],
+    "answer": [
+      "Full tree 1+3+9+27+81=121. Width-2 evaluates 3 at the first expansion and at most 6 at each of the next three, total 21. It may miss a solution the full tree finds.",
+      "全树 121。宽 2 第一轮评价 3，后续三轮各至多 6，共 21；可能错过全树能找到的解。"
+    ]
+  },
+  {
+    "id": "11",
+    "code": "from math import log,sqrt; assert abs(sum([.2,.6,1,.2])/4-.5)<1e-12; assert .6+sqrt(2*log(100)/10)>.8+sqrt(2*log(100)/90)",
+    "motivation": [
+      "When an agent can inspect a simulated environment, search should incorporate both model proposals and actual observations. LATS combines language-model reasoning, acting, evaluation and reflection with a tree-search procedure inspired by MCTS. Its nodes are task histories or states rather than isolated responses; exploration can allocate more trials to uncertain branches.",
+      "Agent 可检查模拟环境时，搜索应结合模型提议和实际观察。LATS 将语言模型推理、行动、评价、反思与 MCTS 式树搜索结合。节点是任务历史或状态而非孤立回答；探索可给不确定分支更多试验。"
+    ],
+    "mechanism": [
+      "Selection chooses a branch using estimated value and visit counts. Expansion proposes new actions; a simulator or environment returns observations. Evaluation estimates quality or uses task feedback, and backup updates statistics on ancestors. Reflection can feed observed failures back into subsequent proposals. State restoration is crucial if branches operate on mutable environments.",
+      "Selection 根据估计价值和访问数选分支；Expansion 提出新动作，模拟器或环境返回观察；Evaluation 估值或使用任务反馈，Backup 更新祖先统计。反思可将已观察失败反馈给后续提议。可变环境中的分支必须能正确恢复状态。"
+    ],
+    "math": [
+      "An illustrative UCT score is $\\bar v_i+c\\sqrt{\\ln N/n_i}$, where $\\bar v_i$ is mean backed-up value, $n_i$ child visits, $N$ parent visits, $c$ exploration strength. Unvisited children need an explicit policy. Backing up a mean uses cumulative return divided by visits, not the maximum of all observed rewards.",
+      "示例 UCT 分数为 $\\bar v_i+c\\sqrt{\\ln N/n_i}$，其中 $\\bar v_i$ 是平均回传价值、$n_i$ 子节点访问数、$N$ 父节点访问数、$c$ 探索强度。未访问节点需显式策略。平均回传用累计回报除访问数，不是历史最大奖励。"
+    ],
+    "limits": [
+      "Exploration is meaningful only when the state can be replayed or cloned. A real irreversible tool operation must not be executed speculatively as though it were a simulated branch. Compare against greedy, beam and random exploration at matched environment/model calls, using terminal task reward independent of the search score.",
+      "只有状态可重放或克隆时探索才有意义。不能把真实不可逆工具操作当模拟分支随意执行。等环境与模型调用预算比较贪心、束搜、随机探索；终态任务奖励应独立于搜索分数。"
+    ],
+    "question": [
+      "A child has three backed-up rewards .2,.6,1.0. What is its mean? After observing .2 again, how does mean change?",
+      "子节点三次回传 .2、.6、1.0，均值多少？再观察 .2 后变为多少？"
+    ],
+    "answer": [
+      "The old mean is .6; new total 2.0 over four visits gives .5. Keeping only the maximum would report 1.0 and hide variability. Whether the return is appropriate depends on the environment's task definition.",
+      "原均值 .6，新累计 2.0 除 4 得 .5。仅保最大值会报告 1.0 并掩盖波动。回报是否合适还取决于任务定义。"
+    ]
+  },
+  {
+    "id": "12",
+    "code": "from itertools import accumulate; assert list(accumulate([.3,.7,.6,.8,.4],max))==[.3,.7,.7,.8,.8]",
+    "motivation": [
+      "Traditional optimization updates numeric parameters using a defined search or gradient rule. OPRO instead supplies a language model with earlier candidate solutions and objective values, asking it to propose improved solutions in text. The paper investigates mathematical optimization examples and prompt optimization, where the objective is evaluated outside the proposing model.",
+      "传统优化用定义好的搜索或梯度规则更新数值参数。OPRO 则给语言模型提供历史候选解与目标值，让它用文字提出更好的解。原论文研究数学优化示例与 Prompt 优化，其中目标由提议模型之外的评价过程计算。"
+    ],
+    "mechanism": [
+      "An optimizer loop starts from several candidate solutions, evaluates each with a fixed objective, formats a meta-prompt containing the history and scores, samples proposals, and evaluates them. Retain a bounded archive and deduplicate candidates. In prompt optimization the candidate is an instruction string; the evaluation dataset and task model jointly define the objective.",
+      "优化循环从若干候选解开始，用固定目标评价；将历史及分数组织为 meta-prompt，采样新候选并评价。保留有界档案、对候选去重。在 Prompt 优化中，候选是指令字符串，评价数据和任务模型共同定义目标。"
+    ],
+    "math": [
+      "For maximizing a deterministic objective $f$, an archive score $b_t=\\max_{i\\le t}f(x_i)$ is nondecreasing if earlier candidates remain eligible. That property belongs to the archive, not the model's proposal quality. If $f$ estimates validation accuracy from finite samples, maximizing it can select noise.",
+      "最大化确定性目标 $f$ 时，若早期候选始终可用，档案分数 $b_t=\\max_{i\\le t}f(x_i)$ 单调不降。这个性质属于档案，而非模型提议质量。如果 $f$ 是有限样本的验证准确率估计，最大化可能选中噪声。"
+    ],
+    "limits": [
+      "Do not compare 100 model-generated proposals against one random sample. Match number of objective evaluations and report model overhead. Avoid repeatedly examining the held-out test set, which turns it into tuning data. A history sorted by score may improve search, but it can also anchor the optimizer to a narrow region.",
+      "不应拿 100 个模型提议与一个随机样本比较。匹配目标评价次数并报告模型开销。避免反复查看留出测试集，否则它会变调参数据。按分数排序的历史可能改善搜索，也可能让优化器局限在狭窄区域。"
+    ],
+    "question": [
+      "Candidate scores arrive .3,.7,.6,.8,.4. Write the best-so-far curve and explain why the next proposal need not improve.",
+      "候选分数依次 .3、.7、.6、.8、.4。写最佳历史曲线，并解释下一候选为何不一定改善。"
+    ],
+    "answer": [
+      "The curve is .3,.7,.7,.8,.8. Retention makes the archive monotone; individual proposals need not be. Measure final test performance of the selected candidate separately from this validation curve.",
+      "曲线 .3、.7、.7、.8、.8。保留机制使档案单调，个别候选不必单调。选出候选的最终测试表现需和验证曲线分开评价。"
+    ]
+  }
+]
