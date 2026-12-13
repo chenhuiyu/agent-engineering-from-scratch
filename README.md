@@ -559,7 +559,7 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 ## Part 12 · 50 classic papers: reading and reproduction
 
-**Learn:** Study primary research using bilingual reading cards, assumptions, limitations and reproduction plans. Full replications of all 50 papers have not been run.
+**Learn:** Study primary research using bilingual expanded study guides with assumptions, limitations and reproduction plans. Full replications of all 50 papers have not been run.
 
 **Prerequisites:** Complete the corresponding topic part first.
 
@@ -571,86 +571,86 @@ Plain-language on-ramps for the prerequisites each foundations reading assumes. 
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [01. Attention Is All You Need](papers/01.md) | Foundation | Protocol authored |
-| [02. Language Models are Few-Shot Learners](papers/02.md) | Foundation | Protocol authored |
-| [03. Training language models to follow instructions with human feedback](papers/03.md) | RL | Protocol authored |
+| [01. Attention Is All You Need](papers/01.md) | Foundation | Study guide published |
+| [02. Language Models are Few-Shot Learners](papers/02.md) | Foundation | Study guide published |
+| [03. Training language models to follow instructions with human feedback](papers/03.md) | RL | Study guide published |
 
 ### Agent reasoning and tools (recommended Part 3)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [04. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](papers/04.md) | Reasoning | Protocol authored |
-| [05. Self-Consistency Improves Chain of Thought Reasoning in Language Models](papers/05.md) | Reasoning | Protocol authored |
-| [06. ReAct: Synergizing Reasoning and Acting in Language Models](papers/06.md) | Agent | Protocol authored |
-| [07. Toolformer: Language Models Can Teach Themselves to Use Tools](papers/07.md) | Agent | Protocol authored |
-| [08. Reflexion: Language Agents with Verbal Reinforcement Learning](papers/08.md) | Agent | Protocol authored |
-| [09. Self-Refine: Iterative Refinement with Self-Feedback](papers/09.md) | Agent | Protocol authored |
-| [10. Tree of Thoughts: Deliberate Problem Solving with Large Language Models](papers/10.md) | Reasoning | Protocol authored |
-| [11. Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models](papers/11.md) | Reasoning | Protocol authored |
-| [12. Large Language Models as Optimizers](papers/12.md) | Reasoning | Protocol authored |
+| [04. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](papers/04.md) | Reasoning | Study guide published |
+| [05. Self-Consistency Improves Chain of Thought Reasoning in Language Models](papers/05.md) | Reasoning | Study guide published |
+| [06. ReAct: Synergizing Reasoning and Acting in Language Models](papers/06.md) | Agent | Study guide published |
+| [07. Toolformer: Language Models Can Teach Themselves to Use Tools](papers/07.md) | Agent | Study guide published |
+| [08. Reflexion: Language Agents with Verbal Reinforcement Learning](papers/08.md) | Agent | Study guide published |
+| [09. Self-Refine: Iterative Refinement with Self-Feedback](papers/09.md) | Agent | Study guide published |
+| [10. Tree of Thoughts: Deliberate Problem Solving with Large Language Models](papers/10.md) | Reasoning | Study guide published |
+| [11. Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models](papers/11.md) | Reasoning | Study guide published |
+| [12. Large Language Models as Optimizers](papers/12.md) | Reasoning | Study guide published |
 
 ### Memory and retrieval (recommended Part 4)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [13. Generative Agents: Interactive Simulacra of Human Behavior](papers/13.md) | Memory | Protocol authored |
-| [14. MemGPT: Towards LLMs as Operating Systems](papers/14.md) | Memory | Protocol authored |
-| [15. Lost in the Middle: How Language Models Use Long Contexts](papers/15.md) | Memory | Protocol authored |
-| [16. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](papers/16.md) | Retrieval | Protocol authored |
-| [17. Dense Passage Retrieval for Open-Domain Question Answering](papers/17.md) | Retrieval | Protocol authored |
-| [18. BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models](papers/18.md) | Retrieval | Protocol authored |
-| [19. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](papers/19.md) | Retrieval | Protocol authored |
-| [20. HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels](papers/20.md) | Retrieval | Protocol authored |
-| [21. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](papers/21.md) | Retrieval | Protocol authored |
-| [22. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](papers/22.md) | Retrieval | Protocol authored |
-| [23. Retrieval-Augmented Generation for Large Language Models: A Survey](papers/23.md) | Retrieval | Protocol authored |
+| [13. Generative Agents: Interactive Simulacra of Human Behavior](papers/13.md) | Memory | Study guide published |
+| [14. MemGPT: Towards LLMs as Operating Systems](papers/14.md) | Memory | Study guide published |
+| [15. Lost in the Middle: How Language Models Use Long Contexts](papers/15.md) | Memory | Study guide published |
+| [16. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](papers/16.md) | Retrieval | Study guide published |
+| [17. Dense Passage Retrieval for Open-Domain Question Answering](papers/17.md) | Retrieval | Study guide published |
+| [18. BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models](papers/18.md) | Retrieval | Study guide published |
+| [19. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](papers/19.md) | Retrieval | Study guide published |
+| [20. HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels](papers/20.md) | Retrieval | Study guide published |
+| [21. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](papers/21.md) | Retrieval | Study guide published |
+| [22. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](papers/22.md) | Retrieval | Study guide published |
+| [23. Retrieval-Augmented Generation for Large Language Models: A Survey](papers/23.md) | Retrieval | Study guide published |
 
 ### Post-training and RL (recommended Part 7)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [24. Proximal Policy Optimization Algorithms](papers/24.md) | RL | Protocol authored |
-| [25. Trust Region Policy Optimization](papers/25.md) | RL | Protocol authored |
-| [26. Policy Gradient Methods for Reinforcement Learning with Function Approximation](papers/26.md) | RL | Protocol authored |
-| [27. High-Dimensional Continuous Control Using Generalized Advantage Estimation](papers/27.md) | RL | Protocol authored |
-| [28. Direct Preference Optimization: Your Language Model is Secretly a Reward Model](papers/28.md) | RL | Protocol authored |
-| [29. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](papers/29.md) | RL | Protocol authored |
-| [30. Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](papers/30.md) | RL | Protocol authored |
-| [31. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](papers/31.md) | RL | Protocol authored |
+| [24. Proximal Policy Optimization Algorithms](papers/24.md) | RL | Study guide published |
+| [25. Trust Region Policy Optimization](papers/25.md) | RL | Study guide published |
+| [26. Policy Gradient Methods for Reinforcement Learning with Function Approximation](papers/26.md) | RL | Study guide published |
+| [27. High-Dimensional Continuous Control Using Generalized Advantage Estimation](papers/27.md) | RL | Study guide published |
+| [28. Direct Preference Optimization: Your Language Model is Secretly a Reward Model](papers/28.md) | RL | Study guide published |
+| [29. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](papers/29.md) | RL | Study guide published |
+| [30. Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](papers/30.md) | RL | Study guide published |
+| [31. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](papers/31.md) | RL | Study guide published |
 
 ### Inference systems (recommended Part 8)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [32. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](papers/32.md) | Inference | Protocol authored |
-| [33. FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](papers/33.md) | Inference | Protocol authored |
-| [34. Efficient Memory Management for Large Language Model Serving with PagedAttention](papers/34.md) | Inference | Protocol authored |
-| [35. Fast Inference from Transformers via Speculative Decoding](papers/35.md) | Inference | Protocol authored |
-| [36. Accelerating Large Language Model Decoding with Speculative Sampling](papers/36.md) | Inference | Protocol authored |
-| [37. Orca: A Distributed Serving System for Transformer-Based Generative Models](papers/37.md) | Inference | Protocol authored |
-| [38. SGLang: Efficient Execution of Structured Language Model Programs](papers/38.md) | Inference | Protocol authored |
-| [39. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](papers/39.md) | Inference | Protocol authored |
+| [32. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](papers/32.md) | Inference | Study guide published |
+| [33. FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](papers/33.md) | Inference | Study guide published |
+| [34. Efficient Memory Management for Large Language Model Serving with PagedAttention](papers/34.md) | Inference | Study guide published |
+| [35. Fast Inference from Transformers via Speculative Decoding](papers/35.md) | Inference | Study guide published |
+| [36. Accelerating Large Language Model Decoding with Speculative Sampling](papers/36.md) | Inference | Study guide published |
+| [37. Orca: A Distributed Serving System for Transformer-Based Generative Models](papers/37.md) | Inference | Study guide published |
+| [38. SGLang: Efficient Execution of Structured Language Model Programs](papers/38.md) | Inference | Study guide published |
+| [39. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](papers/39.md) | Inference | Study guide published |
 
 ### Coding agents (recommended Part 9)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [40. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](papers/40.md) | Coding | Protocol authored |
-| [41. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](papers/41.md) | Coding | Protocol authored |
-| [42. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](papers/42.md) | Coding | Protocol authored |
-| [43. Evaluating Large Language Models Trained on Code](papers/43.md) | Coding | Protocol authored |
+| [40. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](papers/40.md) | Coding | Study guide published |
+| [41. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](papers/41.md) | Coding | Study guide published |
+| [42. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](papers/42.md) | Coding | Study guide published |
+| [43. Evaluating Large Language Models Trained on Code](papers/43.md) | Coding | Study guide published |
 
 ### Agent evaluation and safety (recommended Part 5,6)
 
 | Paper / reading card | Field | Status |
 |---|---|---|
-| [44. AgentBench: Evaluating LLMs as Agents](papers/44.md) | Benchmark | Protocol authored |
-| [45. WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](papers/45.md) | Benchmark | Protocol authored |
-| [46. WebArena: A Realistic Web Environment for Building Autonomous Agents](papers/46.md) | Benchmark | Protocol authored |
-| [47. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](papers/47.md) | Benchmark | Protocol authored |
-| [48. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](papers/48.md) | Benchmark | Protocol authored |
-| [49. GAIA: a benchmark for General AI Assistants](papers/49.md) | Benchmark | Protocol authored |
-| [50. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](papers/50.md) | Security | Protocol authored |
+| [44. AgentBench: Evaluating LLMs as Agents](papers/44.md) | Benchmark | Study guide published |
+| [45. WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](papers/45.md) | Benchmark | Study guide published |
+| [46. WebArena: A Realistic Web Environment for Building Autonomous Agents](papers/46.md) | Benchmark | Study guide published |
+| [47. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](papers/47.md) | Benchmark | Study guide published |
+| [48. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](papers/48.md) | Benchmark | Study guide published |
+| [49. GAIA: a benchmark for General AI Assistants](papers/49.md) | Benchmark | Study guide published |
+| [50. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](papers/50.md) | Security | Study guide published |
 
 [↑ Contents](#contents)
 

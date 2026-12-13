@@ -559,7 +559,7 @@ python -m textbook.run_research
 
 ## Part 12 · 50 篇经典论文阅读与复现
 
-**学什么：** 通过双语阅读卡理解原始研究、假设、失效模式与复现方案。已撰写研读及复现计划，不代表 50 篇均已完整复现。
+**学什么：** 通过双语精读教程理解原始研究、假设、失效模式与复现方案。已撰写研读及复现计划，不代表 50 篇均已完整复现。
 
 **前置知识：** 先学习对应主题部分。
 
@@ -569,88 +569,88 @@ python -m textbook.run_research
 
 ### LLM 基础与指令微调（建议先修 Part 2）
 
-| 论文 / 阅读卡 | 领域 | 状态 |
+| 论文 / 精读 | 领域 | 状态 |
 |---|---|---|
-| [01. Attention Is All You Need](papers/01.zh-CN.md) | Foundation | 方案已写 |
-| [02. Language Models are Few-Shot Learners](papers/02.zh-CN.md) | Foundation | 方案已写 |
-| [03. Training language models to follow instructions with human feedback](papers/03.zh-CN.md) | RL | 方案已写 |
+| [01. Attention Is All You Need](papers/01.zh-CN.md) | Foundation | 精读已发布 |
+| [02. Language Models are Few-Shot Learners](papers/02.zh-CN.md) | Foundation | 精读已发布 |
+| [03. Training language models to follow instructions with human feedback](papers/03.zh-CN.md) | RL | 精读已发布 |
 
 ### Agent 推理与工具（建议先修 Part 3）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [04. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](papers/04.zh-CN.md) | Reasoning | 方案已写 |
-| [05. Self-Consistency Improves Chain of Thought Reasoning in Language Models](papers/05.zh-CN.md) | Reasoning | 方案已写 |
-| [06. ReAct: Synergizing Reasoning and Acting in Language Models](papers/06.zh-CN.md) | Agent | 方案已写 |
-| [07. Toolformer: Language Models Can Teach Themselves to Use Tools](papers/07.zh-CN.md) | Agent | 方案已写 |
-| [08. Reflexion: Language Agents with Verbal Reinforcement Learning](papers/08.zh-CN.md) | Agent | 方案已写 |
-| [09. Self-Refine: Iterative Refinement with Self-Feedback](papers/09.zh-CN.md) | Agent | 方案已写 |
-| [10. Tree of Thoughts: Deliberate Problem Solving with Large Language Models](papers/10.zh-CN.md) | Reasoning | 方案已写 |
-| [11. Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models](papers/11.zh-CN.md) | Reasoning | 方案已写 |
-| [12. Large Language Models as Optimizers](papers/12.zh-CN.md) | Reasoning | 方案已写 |
+| [04. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](papers/04.zh-CN.md) | Reasoning | 精读已发布 |
+| [05. Self-Consistency Improves Chain of Thought Reasoning in Language Models](papers/05.zh-CN.md) | Reasoning | 精读已发布 |
+| [06. ReAct: Synergizing Reasoning and Acting in Language Models](papers/06.zh-CN.md) | Agent | 精读已发布 |
+| [07. Toolformer: Language Models Can Teach Themselves to Use Tools](papers/07.zh-CN.md) | Agent | 精读已发布 |
+| [08. Reflexion: Language Agents with Verbal Reinforcement Learning](papers/08.zh-CN.md) | Agent | 精读已发布 |
+| [09. Self-Refine: Iterative Refinement with Self-Feedback](papers/09.zh-CN.md) | Agent | 精读已发布 |
+| [10. Tree of Thoughts: Deliberate Problem Solving with Large Language Models](papers/10.zh-CN.md) | Reasoning | 精读已发布 |
+| [11. Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models](papers/11.zh-CN.md) | Reasoning | 精读已发布 |
+| [12. Large Language Models as Optimizers](papers/12.zh-CN.md) | Reasoning | 精读已发布 |
 
 ### 记忆与检索（建议先修 Part 4）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [13. Generative Agents: Interactive Simulacra of Human Behavior](papers/13.zh-CN.md) | Memory | 方案已写 |
-| [14. MemGPT: Towards LLMs as Operating Systems](papers/14.zh-CN.md) | Memory | 方案已写 |
-| [15. Lost in the Middle: How Language Models Use Long Contexts](papers/15.zh-CN.md) | Memory | 方案已写 |
-| [16. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](papers/16.zh-CN.md) | Retrieval | 方案已写 |
-| [17. Dense Passage Retrieval for Open-Domain Question Answering](papers/17.zh-CN.md) | Retrieval | 方案已写 |
-| [18. BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models](papers/18.zh-CN.md) | Retrieval | 方案已写 |
-| [19. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](papers/19.zh-CN.md) | Retrieval | 方案已写 |
-| [20. HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels](papers/20.zh-CN.md) | Retrieval | 方案已写 |
-| [21. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](papers/21.zh-CN.md) | Retrieval | 方案已写 |
-| [22. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](papers/22.zh-CN.md) | Retrieval | 方案已写 |
-| [23. Retrieval-Augmented Generation for Large Language Models: A Survey](papers/23.zh-CN.md) | Retrieval | 方案已写 |
+| [13. Generative Agents: Interactive Simulacra of Human Behavior](papers/13.zh-CN.md) | Memory | 精读已发布 |
+| [14. MemGPT: Towards LLMs as Operating Systems](papers/14.zh-CN.md) | Memory | 精读已发布 |
+| [15. Lost in the Middle: How Language Models Use Long Contexts](papers/15.zh-CN.md) | Memory | 精读已发布 |
+| [16. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](papers/16.zh-CN.md) | Retrieval | 精读已发布 |
+| [17. Dense Passage Retrieval for Open-Domain Question Answering](papers/17.zh-CN.md) | Retrieval | 精读已发布 |
+| [18. BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models](papers/18.zh-CN.md) | Retrieval | 精读已发布 |
+| [19. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](papers/19.zh-CN.md) | Retrieval | 精读已发布 |
+| [20. HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels](papers/20.zh-CN.md) | Retrieval | 精读已发布 |
+| [21. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](papers/21.zh-CN.md) | Retrieval | 精读已发布 |
+| [22. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](papers/22.zh-CN.md) | Retrieval | 精读已发布 |
+| [23. Retrieval-Augmented Generation for Large Language Models: A Survey](papers/23.zh-CN.md) | Retrieval | 精读已发布 |
 
 ### 后训练与强化学习（建议先修 Part 7）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [24. Proximal Policy Optimization Algorithms](papers/24.zh-CN.md) | RL | 方案已写 |
-| [25. Trust Region Policy Optimization](papers/25.zh-CN.md) | RL | 方案已写 |
-| [26. Policy Gradient Methods for Reinforcement Learning with Function Approximation](papers/26.zh-CN.md) | RL | 方案已写 |
-| [27. High-Dimensional Continuous Control Using Generalized Advantage Estimation](papers/27.zh-CN.md) | RL | 方案已写 |
-| [28. Direct Preference Optimization: Your Language Model is Secretly a Reward Model](papers/28.zh-CN.md) | RL | 方案已写 |
-| [29. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](papers/29.zh-CN.md) | RL | 方案已写 |
-| [30. Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](papers/30.zh-CN.md) | RL | 方案已写 |
-| [31. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](papers/31.zh-CN.md) | RL | 方案已写 |
+| [24. Proximal Policy Optimization Algorithms](papers/24.zh-CN.md) | RL | 精读已发布 |
+| [25. Trust Region Policy Optimization](papers/25.zh-CN.md) | RL | 精读已发布 |
+| [26. Policy Gradient Methods for Reinforcement Learning with Function Approximation](papers/26.zh-CN.md) | RL | 精读已发布 |
+| [27. High-Dimensional Continuous Control Using Generalized Advantage Estimation](papers/27.zh-CN.md) | RL | 精读已发布 |
+| [28. Direct Preference Optimization: Your Language Model is Secretly a Reward Model](papers/28.zh-CN.md) | RL | 精读已发布 |
+| [29. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](papers/29.zh-CN.md) | RL | 精读已发布 |
+| [30. Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](papers/30.zh-CN.md) | RL | 精读已发布 |
+| [31. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](papers/31.zh-CN.md) | RL | 精读已发布 |
 
 ### 推理系统（建议先修 Part 8）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [32. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](papers/32.zh-CN.md) | Inference | 方案已写 |
-| [33. FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](papers/33.zh-CN.md) | Inference | 方案已写 |
-| [34. Efficient Memory Management for Large Language Model Serving with PagedAttention](papers/34.zh-CN.md) | Inference | 方案已写 |
-| [35. Fast Inference from Transformers via Speculative Decoding](papers/35.zh-CN.md) | Inference | 方案已写 |
-| [36. Accelerating Large Language Model Decoding with Speculative Sampling](papers/36.zh-CN.md) | Inference | 方案已写 |
-| [37. Orca: A Distributed Serving System for Transformer-Based Generative Models](papers/37.zh-CN.md) | Inference | 方案已写 |
-| [38. SGLang: Efficient Execution of Structured Language Model Programs](papers/38.zh-CN.md) | Inference | 方案已写 |
-| [39. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](papers/39.zh-CN.md) | Inference | 方案已写 |
+| [32. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](papers/32.zh-CN.md) | Inference | 精读已发布 |
+| [33. FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](papers/33.zh-CN.md) | Inference | 精读已发布 |
+| [34. Efficient Memory Management for Large Language Model Serving with PagedAttention](papers/34.zh-CN.md) | Inference | 精读已发布 |
+| [35. Fast Inference from Transformers via Speculative Decoding](papers/35.zh-CN.md) | Inference | 精读已发布 |
+| [36. Accelerating Large Language Model Decoding with Speculative Sampling](papers/36.zh-CN.md) | Inference | 精读已发布 |
+| [37. Orca: A Distributed Serving System for Transformer-Based Generative Models](papers/37.zh-CN.md) | Inference | 精读已发布 |
+| [38. SGLang: Efficient Execution of Structured Language Model Programs](papers/38.zh-CN.md) | Inference | 精读已发布 |
+| [39. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](papers/39.zh-CN.md) | Inference | 精读已发布 |
 
 ### Coding Agent（建议先修 Part 9）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [40. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](papers/40.zh-CN.md) | Coding | 方案已写 |
-| [41. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](papers/41.zh-CN.md) | Coding | 方案已写 |
-| [42. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](papers/42.zh-CN.md) | Coding | 方案已写 |
-| [43. Evaluating Large Language Models Trained on Code](papers/43.zh-CN.md) | Coding | 方案已写 |
+| [40. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](papers/40.zh-CN.md) | Coding | 精读已发布 |
+| [41. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](papers/41.zh-CN.md) | Coding | 精读已发布 |
+| [42. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](papers/42.zh-CN.md) | Coding | 精读已发布 |
+| [43. Evaluating Large Language Models Trained on Code](papers/43.zh-CN.md) | Coding | 精读已发布 |
 
 ### Agent 评估与安全（建议先修 Part 5,6）
 
 | 论文 / 阅读卡 | 领域 | 状态 |
 |---|---|---|
-| [44. AgentBench: Evaluating LLMs as Agents](papers/44.zh-CN.md) | Benchmark | 方案已写 |
-| [45. WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](papers/45.zh-CN.md) | Benchmark | 方案已写 |
-| [46. WebArena: A Realistic Web Environment for Building Autonomous Agents](papers/46.zh-CN.md) | Benchmark | 方案已写 |
-| [47. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](papers/47.zh-CN.md) | Benchmark | 方案已写 |
-| [48. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](papers/48.zh-CN.md) | Benchmark | 方案已写 |
-| [49. GAIA: a benchmark for General AI Assistants](papers/49.zh-CN.md) | Benchmark | 方案已写 |
-| [50. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](papers/50.zh-CN.md) | Security | 方案已写 |
+| [44. AgentBench: Evaluating LLMs as Agents](papers/44.zh-CN.md) | Benchmark | 精读已发布 |
+| [45. WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](papers/45.zh-CN.md) | Benchmark | 精读已发布 |
+| [46. WebArena: A Realistic Web Environment for Building Autonomous Agents](papers/46.zh-CN.md) | Benchmark | 精读已发布 |
+| [47. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](papers/47.zh-CN.md) | Benchmark | 精读已发布 |
+| [48. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](papers/48.zh-CN.md) | Benchmark | 精读已发布 |
+| [49. GAIA: a benchmark for General AI Assistants](papers/49.zh-CN.md) | Benchmark | 精读已发布 |
+| [50. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](papers/50.zh-CN.md) | Security | 精读已发布 |
 
 [↑ 返回总目录](#contents)
 
