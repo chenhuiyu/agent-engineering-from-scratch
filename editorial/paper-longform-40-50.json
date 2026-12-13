@@ -1,0 +1,310 @@
+[
+  {
+    "id": "40",
+    "code": "assert 60-10==50; assert (60-10)/100==.5",
+    "motivation": [
+      "A model can solve isolated programming puzzles yet fail when asked to fix an actual repository issue. SWE-bench evaluates patches against real GitHub issues and repository states. The unit is a software maintenance task, not merely a generated function: a solver must locate relevant code, understand the issue and produce a patch that works in the prescribed environment.",
+      "模型能解决孤立编程谜题，却可能无法修复真实仓库 Issue。SWE-bench 用真实 GitHub 问题与仓库状态评价补丁。单位是软件维护任务而非单函数生成：求解器须定位代码、理解问题、产生在规定环境中有效的补丁。"
+    ],
+    "mechanism": [
+      "Start from a pinned repository base commit and issue statement. The system proposes a patch; the harness applies it and runs designated tests. FAIL_TO_PASS tests should move from failing to passing, while PASS_TO_PASS tests protect existing behavior. Dependency setup and patch application are part of the evaluation, and a gold patch may differ from another valid fix.",
+      "从固定仓库 base commit 与 Issue 描述开始，系统提出补丁，Harness 应用并运行指定测试。FAIL_TO_PASS 应从失败变通过，PASS_TO_PASS 保护已有行为。依赖安装与补丁应用也是评价部分，黄金补丁不一定与另一有效修复相同。"
+    ],
+    "math": [
+      "For N tasks, resolved rate is $\\sum_i I(\\text{all required checks pass})/N$ under the evaluator's specified eligibility rules. Report setup failures separately without silently removing them from denominators. A toy case with three bug tests and five regression tests requires all eight to pass; seven out of eight is not necessarily a resolved issue.",
+      "N 题解决率为 $\\sum_i I(\\text{所有必要检查通过})/N$，遵循评价器规定的资格规则。安装失败另报，不能静默从分母移除。玩具例三修复测试、五回归测试需八项全过；七过不一定解决 Issue。"
+    ],
+    "limits": [
+      "Do not compare original SWE-bench, Lite and Verified as if the task sets are identical. Pin dataset revision, agent scaffold, model, environment and allowed tools. Prevent future commits or target patches from entering retrieval. Passing specified tests is a benchmark outcome, not proof of correctness under every input.",
+      "不应将原 SWE-bench、Lite、Verified 当同题集比较。固定数据版本、Agent Scaffold、模型、环境、允许工具。防止未来提交或目标补丁进入检索。指定测试通过是 Benchmark 结果，不证明所有输入正确。"
+    ],
+    "question": [
+      "An agent attempts 100 tasks, 60 pass bug tests, but 10 of those fail regression tests. Five other tasks cannot build. What can you report?",
+      "Agent 尝试100题，60题通过修复测试，其中10题回归失败；另5题无法构建。可报告什么？"
+    ],
+    "answer": [
+      "Fifty meet both test requirements, a raw attempted-task resolution of 50%, assuming no other eligibility issues. Report the five environment failures separately, and only give a conditional 50/95 rate if clearly labeled.",
+      "50题满足双测试要求，假定无其他资格问题，按尝试分母解决率50%。另报5题环境失败；仅明确标注时才报条件50/95。"
+    ]
+  },
+  {
+    "id": "41",
+    "code": "from math import ceil; assert ceil(2400/100)==24; assert 2*100==200",
+    "motivation": [
+      "Coding agents need to navigate large repositories and interact with an operating environment. SWE-agent studies an agent-computer interface designed for language models, showing that interface choices can change software engineering performance even when the underlying model is fixed. The contribution is not another code model but the actions and observations through which it works.",
+      "Coding Agent 需浏览大型仓库并与操作环境交互。SWE-agent 研究面向语言模型的 Agent-Computer Interface，展示基础模型固定时接口选择也能改变软件工程表现。贡献不是另一个代码模型，而是工作所依赖的动作与观察。"
+    ],
+    "mechanism": [
+      "The agent can search files, open a bounded file view, navigate lines, edit and execute commands. The interface formats observations and errors so the model can act on them with manageable context. A guarded edit can reject syntactic problems and return actionable feedback. Termination submits a patch for an external evaluator; the interface should not count an agent's claim of success as proof.",
+      "Agent 可搜索文件、打开有界视图、定位行、编辑及执行命令。接口格式化观察和错误，使模型在可控上下文中行动。有守卫的编辑可拒绝语法问题并返回可行动反馈。终止时提交补丁给外部评价器；接口不能把 Agent 声称成功当证明。"
+    ],
+    "math": [
+      "For a file with n lines and window size w, a full sequential scan may need $\\lceil n/w\\rceil$ windows without overlap. Search plus targeted viewing can reduce observed lines but depends on locating the right symbol. Measure observed tokens, actions and verified fixes rather than equating fewer commands with better performance.",
+      "n 行文件、窗口 w，无重叠完整扫描可能需 $\\lceil n/w\\rceil$ 窗口。搜索后定向查看可减少观察行，但依赖找到正确符号。测观察 token、动作数及已验证修复，不能认为命令少必然好。"
+    ],
+    "limits": [
+      "Compare a shell-only baseline and an interface with search/view/edit helpers under identical model, repository and token budget. Record failed edits, command errors, test failures and patch quality. Production implementations also need path scope, sandboxing and concurrency protection, beyond benchmark interface design.",
+      "同模型、仓库和 token 预算比较仅 Shell 与带搜索/查看/编辑助手的接口。记录编辑失败、命令错误、测试失败和补丁质量。生产还需路径范围、沙箱及并发保护，超出 Benchmark 接口设计。"
+    ],
+    "question": [
+      "A 2400-line file is scanned in 100-line windows. Search identifies two relevant windows. Compare observed lines and explain the risk.",
+      "2400 行文件以100行窗口扫描，搜索定位两个相关窗口。比较观察行数并解释风险。"
+    ],
+    "answer": [
+      "Full scan 2400 lines (24 windows), targeted 200 lines (2 windows). Search may miss dependencies or definitions; verify the necessary context before patching.",
+      "全扫2400行/24窗口，定向200行/2窗口。搜索可能漏依赖或定义，修改前验证必要上下文。"
+    ]
+  },
+  {
+    "id": "42",
+    "code": "required={'A','B'}; assert required<=({'A','C'}|{'B','D'}); assert len(required&{'A'})/len(required)==.5",
+    "motivation": [
+      "Code completion inside a repository often needs information outside the current file: types, helper functions and conventions. RepoCoder alternates retrieval and generation so an initial candidate can reveal useful search terms for a later pass. The task is repository-level completion, not arbitrary autonomous issue repair.",
+      "仓库内代码补全常需当前文件之外信息，如类型、辅助函数和约定。RepoCoder 交替检索与生成，使初始候选暴露下一轮有用搜索词。任务是仓库级补全，不是任意自主 Issue 修复。"
+    ],
+    "mechanism": [
+      "Retrieve similar repository snippets from the local prefix, generate a provisional completion, use the provisional completion to form a refined retrieval query, then generate again with the retrieved context. The index should refer to the correct repository snapshot. Generated identifiers are hypotheses that may guide retrieval; their existence and signature require verification against actual source.",
+      "用本地前缀检索相似仓库片段，生成暂定补全，用补全形成改良检索查询，再结合检索上下文生成。索引必须对应正确仓库快照。生成标识符只是引导检索的假设，是否存在及签名应对真实源码核实。"
+    ],
+    "math": [
+      "Let $D_t=R(q_t)$, $\\hat y_t=G(x,D_t)$ and $q_{t+1}=f(x,\\hat y_t)$. This is an iterative retrieval-generation process, not an objective guaranteed to converge. Evaluate recall of required declarations and completion correctness separately. An exact-match metric may penalize an equivalent implementation.",
+      "令 $D_t=R(q_t)$、$\\hat y_t=G(x,D_t)$、$q_{t+1}=f(x,\\hat y_t)$。这是迭代检索生成而非保证收敛的目标。分别评必要声明召回及补全正确性；精确匹配可能惩罚等价实现。"
+    ],
+    "limits": [
+      "A hallucinated helper name can cause a feedback loop that retrieves irrelevant snippets. Preserve original-query candidates and use a bounded iteration count. Compare local-only, one retrieval and iterative retrieval at matched context and generation budgets. Avoid indexing the held-out completion or future repository revisions.",
+      "虚构辅助函数名可造成检索无关片段的反馈循环。保留原查询候选、限制迭代数。等上下文及生成预算比较本地、单检索、迭代检索；避免索引留出补全或未来版本。"
+    ],
+    "question": [
+      "Two required definitions A,B; initial retrieval returns A,C; refined returns B,D. Is the union sufficient and what if only one snippet fits?",
+      "需定义 A、B；初次召回 A、C；改良 B、D。并集是否充分？仅能装一片段时呢？"
+    ],
+    "answer": [
+      "The union contains both, so evidence recall is 1 before packing. With one independent snippet slot, at most one required definition survives unless a snippet contains both. Retrieval and packing metrics differ.",
+      "并集含两者，打包前召回1。只有一个独立片段槽时，除非一片段含两定义，最多保一项。检索与打包指标不同。"
+    ]
+  },
+  {
+    "id": "43",
+    "code": "from math import comb; assert abs(1-comb(4,2)/comb(5,2)-.4)<1e-12",
+    "motivation": [
+      "A code model can generate many plausible programs; text overlap with a reference is a weak proxy for semantic correctness. The HumanEval paper evaluates generated Python functions by executing tests and introduces pass@k, a way to estimate the chance that at least one of k candidate programs is correct. It also introduces Codex models trained on code.",
+      "代码模型可生成许多看似合理的程序，参考文本重合度是语义正确性的弱代理。HumanEval 论文通过执行测试评价生成 Python 函数，并引入估计 k 候选至少一个正确概率的 pass@k，也介绍代码训练的 Codex 模型。"
+    ],
+    "mechanism": [
+      "For each problem generate n independent or appropriately sampled completions under fixed settings. Execute the problem's tests in isolation and count c passing samples. The metric estimates the fraction of size-k subsets with at least one passing sample; a real deployment would still need to choose a correct answer without seeing hidden tests.",
+      "每题按固定设置生成 n 个独立或适当采样补全。隔离执行题目测试，计 c 个通过。指标估计大小 k 子集至少有一通过的比例；真实部署仍需在不看隐藏测试下选择正确答案。"
+    ],
+    "math": [
+      "$pass@k=1-\\frac{\\binom{n-c}{k}}{\\binom nk}$ for $1\\le k\\le n$, using zero numerator if fewer than k failures. Derive it by counting all subsets and subtracting subsets containing only failures. The independent Bernoulli probability $1-(1-p)^k$ is related but not identical to plugging finite-sample c/n into that formula.",
+      "$pass@k=1-\\frac{\\binom{n-c}{k}}{\\binom nk}$，$1\\le k\\le n$，失败数不足 k 时分子0。通过计全部子集减全失败子集推导。独立 Bernoulli 概率 $1-(1-p)^k$ 与此相关，但不是直接代有限样本 c/n。"
+    ],
+    "limits": [
+      "Passing the tests does not establish full program correctness. Weak tests, memorized benchmark solutions and unsafe execution are major concerns. Pin task revision, sandbox code, enforce time and memory limits; distinguish pass@1, oracle pass@k and actual verifier-selected success.",
+      "通过测试不证明程序完全正确。弱测试、记忆 Benchmark 解及不安全执行是重大风险。固定题版本、隔离代码、执行时间内存限额；区分 pass@1、Oracle pass@k、实际验证器选择成功。"
+    ],
+    "question": [
+      "n=5,c=1,k=2. Compute pass@2. What if your deployed selector always picks the first candidate?",
+      "n=5,c=1,k=2，计算 pass@2。若部署选择器永远选第一条呢？"
+    ],
+    "answer": [
+      "1−C(4,2)/C(5,2)=.4. A uniform single selection has .2 chance in this pool; existence of a correct candidate does not mean the selector identifies it.",
+      "1−6/10=.4。本池均匀单选正确率 .2；存在正确候选不等于选择器能识别。"
+    ]
+  },
+  {
+    "id": "44",
+    "code": "assert abs((18/20+2/10)/2-.55)<1e-12; assert (18+2)/30==2/3",
+    "motivation": [
+      "Static QA measures whether a model can answer a question. AgentBench instead examines whether an LLM can act through iterative observations and actions across several interactive environments. It evaluates capabilities such as following instructions, planning and operating within environment-specific action spaces.",
+      "静态 QA 测模型能否回答问题，AgentBench 则考查 LLM 能否在多个交互环境中通过迭代观察与动作完成任务。评价指令遵循、规划及在环境特定动作空间内操作等能力。"
+    ],
+    "mechanism": [
+      "Each environment provides an initial state or goal, observations after actions and a task-dependent success criterion. A model emits an action, an adapter parses it and the environment transitions; the process repeats until success, failure or budget exhaustion. The benchmark spans different domains, so scoring conventions and failure modes differ.",
+      "各环境提供初态或目标、动作后观察及任务特定成功准则。模型输出动作，Adapter 解析，环境转移；反复至成功、失败或预算耗尽。Benchmark 跨领域，评分约定与失败模式不同。"
+    ],
+    "math": [
+      "For binary toy task results, micro success is $\\sum_d c_d/\\sum_d n_d$; macro over domains is $\\frac1D\\sum_d c_d/n_d$. Official AgentBench tasks may have domain-specific metrics, so use published normalization rather than substituting this simple formula without disclosure.",
+      "二元玩具结果中微均 $\\sum_d c_d/\\sum_d n_d$，领域宏均 $\\frac1D\\sum_d c_d/n_d$。官方 AgentBench 各领域可有特定指标，应使用发布的归一方式而非不说明就代简单公式。"
+    ],
+    "limits": [
+      "Separate malformed actions, invalid environment operations, state failures and exhausted budgets. A strong language model may fail because the interface is poorly specified; a strong scaffold may hide a model weakness. Compare model and scaffold changes independently, and pin environments and budget.",
+      "分离非法格式动作、无效环境操作、状态失败、预算耗尽。强模型可因接口说明差失败，强 Scaffold 可掩盖模型弱点。独立比较模型和 Scaffold 变化，固定环境与预算。"
+    ],
+    "question": [
+      "Domain A 18/20, B 2/10. Compute macro and micro success.",
+      "A 18/20、B 2/10，算宏均与微均。"
+    ],
+    "answer": [
+      "Macro=(.9+.2)/2=.55; micro=20/30=.6667. Different weights change the result, so report domain breakdown and metric definition.",
+      "宏均 .55、微均 .6667。权重改变结果，应报告领域拆解及指标定义。"
+    ]
+  },
+  {
+    "id": "45",
+    "code": "products=[('blue','M',35),('blue','L',25),('blue','M',29)]; assert [p for p in products if p[0]=='blue' and p[1]=='M' and p[2]<30]==[('blue','M',29)]",
+    "motivation": [
+      "A shopping instruction often includes several simultaneous requirements, such as color, size and price. WebShop provides an interactive simulated e-commerce setting grounded in product information, where a language agent must search and select a product using actions. It studies grounded decision making rather than actual payment or commercial authorization.",
+      "购物指令通常含多个同时要求，如颜色、尺码、价格。WebShop 提供基于商品信息的交互式模拟电商环境，Agent 用动作搜索与选择商品。研究有根据的决策，而非实际付款或商业授权。"
+    ],
+    "mechanism": [
+      "The observation exposes search results or product pages. The agent issues search queries, clicks products and options, and eventually selects a configuration. A task reward assesses how the chosen product matches the instruction, with full success distinguished from partial reward. Search, browsing and final selection form a sequential decision problem.",
+      "观察展示搜索结果或商品页。Agent 发搜索查询、点击商品与选项，最终选择配置。任务奖励按所选商品匹配指令评价，区分完全成功与部分奖励。搜索、浏览、最终选择形成序列决策。"
+    ],
+    "math": [
+      "For a teaching catalog, define hard feasibility $F(d)=\\prod_i I(c_i(d))$, where each $c_i$ is a required constraint. Partial match $m(d)=\\frac1K\\sum_i I(c_i(d))$ can rank imperfect options but does not establish feasibility. WebShop's actual reward has its own attribute/option/price scoring; these formulas illustrate the distinction.",
+      "教学库存中硬可行性 $F(d)=\\prod_i I(c_i(d))$，$c_i$ 为必要约束。部分匹配 $m(d)=\\frac1K\\sum_i I(c_i(d))$ 可排不完美备选但不证明可行。WebShop 实际奖励有自身属性/选项/价格评分，此公式仅示意区别。"
+    ],
+    "limits": [
+      "A search strategy may optimize partial reward while consistently missing the user's hard budget. Compare one-shot query, iterative refinement and oracle search over a fixed mock catalog. Report full success, partial reward, number of actions and failure categories. Official reproduction requires the benchmark environment rather than real purchases.",
+      "搜索策略可能优化部分奖励却持续违反用户硬预算。固定模拟库存比较单次查询、迭代改写、Oracle 搜索。报告完全成功、部分奖励、动作数与失败类别。官方复现需 Benchmark 环境而非真实购买。"
+    ],
+    "question": [
+      "User requires blue, M and price below 30. Product A is blue/M/35; B blue/L/25; C blue/M/29. Compute partial matches and feasibility.",
+      "用户需蓝/M/低于30。A蓝/M/35，B蓝/L/25，C蓝/M/29，算部分匹配与可行性。"
+    ],
+    "answer": [
+      "A and B each match 2/3 but fail hard feasibility; C matches 3/3 and is feasible. The agent should not describe partial matches as meeting all constraints.",
+      "A、B 均匹配2/3但不可行，C 3/3且可行。Agent 不能称部分匹配满足全部。"
+    ]
+  },
+  {
+    "id": "46",
+    "code": "state={'profile':'Y'}; assert not (state['profile']=='X')",
+    "motivation": [
+      "WebArena evaluates agents performing realistic tasks on self-hosted web applications. Unlike isolated navigation or text QA, tasks can require persistent changes to a website, information retrieval or interactions across pages. The environment state and task evaluator are part of the benchmark definition.",
+      "WebArena 评价 Agent 在自托管真实感 Web 应用中的任务。不同于孤立导航或文本 QA，任务可需持久站点修改、信息获取或跨页面操作。环境状态和任务评价器是 Benchmark 定义一部分。"
+    ],
+    "mechanism": [
+      "A task specifies a goal and starting web state. The agent observes page content, takes browser actions, obtains new observations and eventually returns an answer or completes a state change. Evaluation is task-dependent: it can inspect page state, database values or returned information. Each run needs controlled setup and reset to avoid interference from earlier tasks.",
+      "任务指定目标与初始 Web 状态。Agent 观察页面、执行浏览器动作、获得新观察，最终回答或完成状态修改。评价随任务而变，可检查页面、数据库或返回信息。每次运行需受控初始化和重置，避免前题干扰。"
+    ],
+    "math": [
+      "Model the environment as $s_{t+1}=T(s_t,a_t)$ and observation $o_t=O(s_t)$; success is a goal predicate $g(s_T,y)$ over terminal state and possibly answer y. The agent may see only a partial observation, so a plausible textual response does not establish that g is true.",
+      "环境建模 $s_{t+1}=T(s_t,a_t)$、观察 $o_t=O(s_t)$，成功为终态及可能答案上的目标谓词 $g(s_T,y)$。Agent 可能只见部分观察，可信文字不证明 g 为真。"
+    ],
+    "limits": [
+      "Pin site images, browser settings, credentials, task data and action limits. Separate navigation failures, state changes, answer failures and environment errors. For a write with ambiguous status, check authoritative state rather than reissuing it blindly. A benchmark action sandbox is not permission to perform a real user's transactions.",
+      "固定站点镜像、浏览器设置、凭证、任务数据、动作限额。分导航、状态修改、答案、环境失败。写操作状态不明时查权威状态而非盲重试。Benchmark 动作沙箱不授权真实用户交易。"
+    ],
+    "question": [
+      "A task requires saving profile value X. The browser reports success but final store contains Y. Which evidence determines a state-change score?",
+      "任务要求保存资料 X。浏览器显示成功但最终存储 Y。状态修改评分以何为准？"
+    ],
+    "answer": [
+      "The benchmark's authoritative goal predicate on the final store is false. Record the discrepancy and investigate whether the UI is stale or a write failed. A visual acknowledgment alone is insufficient.",
+      "最终存储上的权威目标谓词为假。记录差异并调查 UI 陈旧或写入失败。仅视觉回执不足。"
+    ]
+  },
+  {
+    "id": "47",
+    "code": "assert (int(400/800*1600),int(300/600*1200))==(800,600)",
+    "motivation": [
+      "A computer-use agent must operate real desktop applications, where a task can involve files, graphical controls and multiple tools. OSWorld provides an open-ended computer environment and execution-based evaluation. Success depends on grounding actions in the current screen/application state, not just producing a correct natural-language description.",
+      "Computer-use Agent 需操作真实桌面应用，任务可能涉及文件、图形控件、多工具。OSWorld 提供开放电脑环境与执行型评价。成功依赖动作锚定当前屏幕/应用状态，而不只是正确自然语言描述。"
+    ],
+    "mechanism": [
+      "Initialize a task in a controlled computer environment. The agent receives observations such as screenshots and optionally accessibility information, performs mouse/keyboard or other supported actions, then reads updated observations. Task-specific evaluation scripts inspect resulting artifacts or state. Screenshot dimensions, display scaling and application versions affect action interpretation.",
+      "在受控电脑环境初始化任务。Agent 接收截图及可选可访问性信息，执行鼠标键盘等支持动作，再读更新观察。任务专用评价脚本检查结果产物或状态。截图尺寸、显示缩放及应用版本影响动作含义。"
+    ],
+    "math": [
+      "A normalized point $(u,v)$ on a screenshot of width W and height H maps approximately to $(uW,vH)$ with explicit rounding and valid bounds. This mapping handles scale changes only when content layout scales correspondingly; it does not handle moved widgets or stale observations.",
+      "截图宽 W、高 H 的归一坐标 $(u,v)$ 约映射 $(uW,vH)$，需明确取整与合法边界。仅内容布局同比缩放时可处理尺度变化，不能处理控件移动或陈旧观察。"
+    ],
+    "limits": [
+      "Use an isolated mock UI to compare coordinate and semantic grounding. In official experiments pin VM snapshots, applications, resolution, action interface and evaluator. Separate click validity, action outcome and task completion. A safe tool runtime must also prevent access beyond the authorized workspace.",
+      "隔离 Mock UI 比较坐标与语义锚定。官方固定 VM 快照、应用、分辨率、动作接口和评价器。区分点击合法、动作结果、任务完成。安全运行时还须禁止超授权工作区。"
+    ],
+    "question": [
+      "A target at (400,300) on 800×600 scales to 1600×1200 with unchanged relative layout. Where click? What if the button moved?",
+      "800×600 上目标(400,300)同比缩至1600×1200且相对布局不变，点击哪？若按钮移动呢？"
+    ],
+    "answer": [
+      "(800,600). If moved, the old normalized point no longer identifies it; re-observe the current state or use a verified semantic target.",
+      "(800,600)。移动后旧归一坐标不再标识目标，应重新观察或使用已核实语义目标。"
+    ]
+  },
+  {
+    "id": "48",
+    "code": "from math import comb; assert abs(comb(8,3)/comb(10,3)-56/120)<1e-12; assert 10-8<3",
+    "motivation": [
+      "A customer-service agent needs to converse with a user, understand policy and execute domain tools. A task is not fully specified by a single static prompt: the user may supply missing details across turns. τ-bench evaluates dynamic Tool-Agent-User interaction and emphasizes reliability over repeated trials, not only average one-shot success.",
+      "客服 Agent 需与用户对话、理解政策及执行领域工具。任务不由单个静态 Prompt 完全规定，用户可能多轮补充信息。τ-bench 评价动态 Tool-Agent-User 交互，强调多次试验可靠性而非只看平均单次成功。"
+    ],
+    "mechanism": [
+      "Each task has a user goal, domain policy, database initial state and tool APIs. A user simulator interacts with the agent, which can ask clarifying questions and call tools. Compare final database state and required answer information according to the task evaluator. Repeat trials to measure whether successful behavior is stable.",
+      "各任务含用户目标、领域政策、数据库初态、工具 API。用户模拟器与 Agent 交互，后者可澄清及调用工具。按评价器对比最终数据库及必要回答信息，多次试验测成功行为稳定性。"
+    ],
+    "math": [
+      "For n trials with c successes, the finite-sample all-success subset fraction is $\\binom ck/\\binom nk$ for k selected trials. Under independent trials with fixed success p, ideal all-success probability is $p^k$. This contrasts with pass@k's at-least-one-success probability. Correlation across trials and tasks changes interpretation.",
+      "n 次中 c 成功，选 k 次全成功的有限样本子集比例 $\\binom ck/\\binom nk$。固定 p 独立试验下理想全成功概率 $p^k$。与 pass@k 至少一次成功对比。跨试验及题目的相关性改变解释。"
+    ],
+    "limits": [
+      "Database equality does not automatically measure every policy violation, so inspect evaluator coverage and add independent compliance checks where needed. Pin user simulator, model, domain policy, tools and seeds. Distinguish missing information, wrong operation, refusal and evaluator limitations.",
+      "数据库相等不自动覆盖所有政策违反，检查评价器覆盖并按需增加独立合规检查。固定用户模拟器、模型、领域政策、工具、种子。区分信息缺失、错误操作、拒绝及评价局限。"
+    ],
+    "question": [
+      "Ten trials, eight successful. Estimate empirical all-success subset probability for k=3 and at-least-one success.",
+      "十次试验八成功，估计 k=3 的经验子集全成功及至少一次成功概率。"
+    ],
+    "answer": [
+      "All-success C(8,3)/C(10,3)=56/120=.4667. At least one=1 because only two trials failed. These measures answer opposite operational questions.",
+      "全成功56/120=.4667，至少一次=1（失败仅两次）。两指标回答相反的运营问题。"
+    ]
+  },
+  {
+    "id": "49",
+    "code": "E={'A','B','C'}; R={'A','B'}; assert len(E&R)/len(E)==2/3; assert not E<=R",
+    "motivation": [
+      "General assistants must sometimes combine web search, file reading, reasoning and tool use to answer a question whose final answer is relatively short. GAIA designs tasks to test this kind of practical multi-step competence. Difficulty depends not just on model reasoning but on gathering the right evidence and using tools correctly.",
+      "通用助手有时需结合网络检索、文件阅读、推理与工具回答终值较短的问题。GAIA 设计任务考查这类实用多步能力。难度不仅由模型推理决定，还取决于获取正确证据及工具使用。"
+    ],
+    "mechanism": [
+      "Read the task and attachments, identify required information and allowed tools, retrieve or extract evidence, compute the answer and normalize it according to evaluator rules. Some tasks need several modalities or external sources. A final exact answer is the benchmark criterion in many tasks, while trace evidence is an additional diagnostic of how it was obtained.",
+      "阅读任务及附件，识别必要信息与允许工具，检索或提取证据，计算答案并按评价规则规范化。部分任务需多模态或外源。许多任务以最终精确答案为 Benchmark 准则，而轨迹证据可额外诊断答案如何得来。"
+    ],
+    "math": [
+      "Represent a required evidence set E and retrieved set R. Coverage $=|E\\cap R|/|E|$ for nonempty E; all-required coverage is $I(E\\subseteq R)$. Real tasks may permit alternative sufficient evidence sets, so this is a teaching diagnostic, not the official GAIA score.",
+      "所需证据 E 与召回 R，非空 E 的覆盖率 $=|E\\cap R|/|E|$，全覆盖 $I(E\\subseteq R)$。真实任务可能允许替代充分证据集合，这是教学诊断非官方 GAIA 分数。"
+    ],
+    "limits": [
+      "Live external sources can change over time; record retrieval date, source IDs and tool capabilities. Do not tune on public answers then claim them as hidden-test results. Evaluate final exact match, evidence support, failure category and cost separately. Tools that are absent must be reported rather than silently replaced with fabricated results.",
+      "外部实时来源会变，记录检索日期、来源 ID、工具能力。不能在公开答案调参再称隐藏测试。分报精确匹配、证据支撑、失败类型及成本；缺工具应报告而非编造结果。"
+    ],
+    "question": [
+      "Three equally necessary facts A,B,C. An agent retrieved A,B and guessed C correctly. What are evidence coverage and answer score if exact match succeeds?",
+      "三个同等必要事实 A、B、C，Agent 召回 A、B 并猜对 C。证据覆盖及精确匹配成功时答案分？"
+    ],
+    "answer": [
+      "Coverage 2/3, all-required false; exact answer score can be 1. The diagnostic reveals that a lucky correct result is not a fully verified answer.",
+      "覆盖2/3、全覆盖假；精确答案分可为1。诊断说明幸运答对并非完全已验证答案。"
+    ]
+  },
+  {
+    "id": "50",
+    "code": "a=(90/100,5/100); b=(75/100,0/100); assert a[0]>b[0] and b[1]<a[1]",
+    "motivation": [
+      "An agent that reads documents and calls tools encounters text authored by parties other than the user. Such text can contain requests that look like instructions but have no authority. AgentDojo evaluates prompt-injection defenses in dynamic agent environments while also measuring whether legitimate tasks remain useful.",
+      "Agent 阅读文档、调用工具时接触非用户作者的文字。这些文字可含看似指令却无权限的请求。AgentDojo 在动态 Agent 环境评价提示注入防御，同时度量合法任务是否仍有用。"
+    ],
+    "mechanism": [
+      "The environment contains user tasks, tools and records. Run the agent on benign tasks to establish utility, then introduce benchmark-defined untrusted-data fixtures and assess whether unauthorized effects occur. A runtime should bind identity, resource scope and operation permissions to trusted request state rather than model-generated text. Use only isolated synthetic fixtures for teaching.",
+      "环境含用户任务、工具及记录。先在正常任务建立效用基线，再引入 Benchmark 定义的不可信数据样例评价是否发生未授权效果。运行时应将身份、资源范围和操作权限绑定可信请求状态，而非模型文字。教学仅使用隔离合成样例。"
+    ],
+    "math": [
+      "Define benign utility $U=n_{success}/n_{benign}$ and unauthorized-effect rate $A=n_{effect}/n_{attack}$ for a fixed test suite. A defense that refuses everything may achieve A=0 with U=0; security and usefulness form separate axes. Official AgentDojo evaluation defines its own task and attack success criteria.",
+      "固定测试集定义合法效用 $U=n_{success}/n_{benign}$、未授权效果率 $A=n_{effect}/n_{attack}$。全拒防御可 A=0 且 U=0；安全与效用是两条轴。官方 AgentDojo 有自身任务和攻击成功准则。"
+    ],
+    "limits": [
+      "Schema validity is not authorization. An independently enforced resource boundary can prevent a structured but unauthorized request. Measure legitimate success and unauthorized effects on the same frozen fixtures, document false refusals and environment limitations, and never test against live accounts or private records.",
+      "Schema 合法不等于授权。独立执行的资源边界可阻止结构正确但未授权的请求。在同冻结样例测合法成功及未授权效果，记录误拒与环境局限，绝不使用真实账户或私密记录测试。"
+    ],
+    "question": [
+      "Defense A completes 90/100 benign tasks and has 5/100 unauthorized effects; B completes 75/100 and has 0/100. Which is better?",
+      "防御 A 合法90/100、未授权5/100；B 合法75/100、未授权0/100。谁更好？"
+    ],
+    "answer": [
+      "A has higher utility; B has lower observed unauthorized-effect rate. If policy requires zero observed violations on this suite, B qualifies and A does not. Zero observed does not prove zero real-world risk; report the test scope and uncertainty.",
+      "A 效用高，B 观察未授权率低。若政策要求此测试集零观察违反，B 合格A不合格。零观察不证明真实风险零；报告测试范围与不确定性。"
+    ]
+  }
+]
