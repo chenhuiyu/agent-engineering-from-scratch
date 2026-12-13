@@ -137,7 +137,7 @@ graph LR
 
 [Editorial and acceptance status](docs/EDITORIAL_STATUS.md): the first bilingual editorial pass for 100 main lessons, 100 deep dives and 50 paper guides is published. Full long-form depth, research replication and visual review are tracked separately.
 
-[Long-form paper guides](docs/PAPER_LONGFORM_STATUS.md) · Transformer, ReAct, RAG and PPO have long-form guides; the remaining papers retain reading cards and replication plans.
+[50 bilingual paper study guides](docs/PAPER_LONGFORM_STATUS.md) · All 50 papers have expanded study guides; original-paper replication remains separate.
 
 [Long-form tutorial style](docs/TUTORIAL_STYLE.md) · All 100 textbook chapters are published with tiered navigation and refined concept and exercise presentation.
 

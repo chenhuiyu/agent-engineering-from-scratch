@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/edit_textbook_layout.py --check
       - run: python scripts/check_tutorial_layout.py
       - run: python scripts/check_paper_examples.py
+      - run: python scripts/publish_paper_longform.py --check
       - run: python scripts/migrate_legacy_visuals.py --check
       - run: python scripts/check_homepage.py
       - run: python scripts/render_textbook_samples.py --check

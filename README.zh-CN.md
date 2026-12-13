@@ -137,7 +137,7 @@ graph LR
 
 [编辑与验收说明](docs/EDITORIAL_STATUS.md)：100 门主讲义、100 门进阶研读及 50 篇论文的双语第一轮编辑已发布。长篇扩写、完整研究复现及逐图人工验收分别追踪。
 
-[论文长篇精读进度](docs/PAPER_LONGFORM_STATUS.md) · Transformer、ReAct、RAG、PPO 已有长篇精读；其余保留精读卡片与复现方案。
+[50 篇双语论文精读](docs/PAPER_LONGFORM_STATUS.md) · 全部论文已发布扩展精读、习题解析及复现方案；原论文完整复现另行追踪。
 
 [长篇教程与排版规范](docs/TUTORIAL_STYLE.md) · 100 章长篇教材已经发布，分层导航、术语小节及习题展示统一优化。
 

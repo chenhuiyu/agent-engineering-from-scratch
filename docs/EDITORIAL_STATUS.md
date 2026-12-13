@@ -47,3 +47,8 @@ The main lessons 01–04 have been individually rewritten as full navigable tuto
 ## Book layout V2 (verified)
 
 All 100 chapters and 200 bilingual textbook pages have been structurally edited without deleting their technical content. The [publication run](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/49042630811) verified all 1,000 localized question/solution blocks, 710 localized textbook figures, reference-code AST equivalence, local links and both homepages. Six chapters' missing research links were repaired to the actual shared benchmark or explicitly labeled research protocols. The V4 visual assets remain unchanged. See [paper long-form scope](PAPER_LONGFORM_STATUS.md) for the four full paper guides and 46 remaining reading cards. Manual render and technical-content review remain separate from CI.
+
+
+## Paper guide publication (verified)
+
+All 50 bilingual paper guides are published. The 46 newly expanded pairs were validated and published by [run 49051982959](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/runs/49051982959). The first 4 longer guides were preserved. New content includes 92 executable teaching checks and 276 references to existing localized teaching figures, not new original-paper experimental figures. Read [the exact scope and limitations](PAPER_LONGFORM_STATUS.md).
