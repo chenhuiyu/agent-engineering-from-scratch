@@ -33,6 +33,16 @@ python -m projects.demo durable
 
 Look for `"status": "finished"` and inspect the `trace`: the agent checks progress before extracting and validating. The [recovery tests](projects/durable/README.md) verify that a restart skips completed local steps. This offline demo does not call a live model or guarantee exactly-once calls to external APIs.
 
+![A practical first session   /   Agent Engineering](docs/workflow-overview.svg)
+
+### A 30-minute recovery exercise
+
+| Time | Task | Observable result |
+| --- | --- | --- |
+| 5 min | Read [Agent Loop](lessons/06-agent-loop/TEXTBOOK.md) | Identify the stop condition and tool boundary |
+| 10 min | Run `python -m projects.demo durable` from the repository root | Find the final status and trace |
+| 15 min | Open the [recovery walkthrough](projects/durable/README.md) | Explain which completed work the local restart skips and which external side effects still need protection |
+
 <a name="contents"></a>
 
 ## Core track · Start at 01
