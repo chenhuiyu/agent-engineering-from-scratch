@@ -1,5 +1,60 @@
 # Contributing
 
+Thanks for helping make **Agent Engineering from Scratch** clearer, more correct, and
+more useful. This is a bilingual (English / 简体中文), exercise-driven course, and the
+most valuable contributions are often small: a confusing paragraph fixed, a broken link
+repaired, a translation that finally reads naturally.
+
+## Ways to help (easiest first)
+
+1. **Star and share** — if the course helped you, a ⭐ helps other engineers find it.
+2. **Fix a typo, broken link, or awkward translation** — one-file PRs are perfect first
+   contributions. If you edit a chapter in one language, note in the PR whether the other
+   language needs the same fix.
+3. **Report a confusing chapter** — open an issue naming the chapter, what you expected,
+   where you got stuck, and (if code is involved) the exact command and output. "I got
+   lost at step 3" is genuinely useful signal for a course.
+4. **Improve an exercise or test** — a sharper failure case, a missing edge case, or a
+   clearer hint. Keep tests deterministic and offline.
+5. **Propose a new lesson or paper guide** — open an issue first with the concept, target
+   learner, and a concrete failure case it teaches. See the maintainer standards below
+   for what a complete lesson includes.
+
+## Making a pull request
+
+1. Fork the repo and create a branch (`fix/lesson-02-typo`, `feat/paper-guide-51`, …).
+   The repo is large; `git clone --depth 1 --filter=blob:none <your-fork>` downloads
+   files on demand.
+2. Make the smallest change that fixes the problem. Keep core code on the Python
+   standard library, offline, and free of API keys or credentials.
+3. Run the checks before submitting:
+   - `python scripts/check.py` — general repository checks.
+   - `python scripts/check_homepage.py` — required if you touched either root README
+     (both homepages are complete, synchronized indexes of all 100 chapters).
+4. Open the PR with: what changed, why, and how you verified it (command + result).
+   For content changes, quote the before/after sentence so review is fast.
+
+## Ground rules
+
+- **No fabricated results.** Never claim benchmark numbers you did not measure; label
+  simulations as simulations.
+- **No secrets or private data.** No credentials, company-confidential content, or
+  private datasets — in code, issues, or screenshots.
+- **Live APIs are opt-in.** Any exercise calling a paid API must say so, explain possible
+  charges, and never print secrets.
+- **Bilingual parity.** English and Chinese chapters teach the same concepts; they do not
+  need to match sentence by sentence, but neither may silently drop content.
+- **Be kind and specific.** Critique the text and the code, assume good faith, and
+  remember many readers are learning in their second language.
+
+---
+
+## Maintainer standards
+
+The sections below are the detailed authoring standards for lessons, textbook chapters,
+homepage navigation, and visuals. Small fixes do not need to re-read all of them — but
+new lessons are reviewed against them.
+
 Open an issue with the concept, target learner and concrete failure case. A lesson PR should include a concise conceptual explanation, primary sources, a runnable example, a starter exercise, reference implementation and deterministic acceptance tests. Do not include company-confidential content, credentials or private datasets. Keep core dependencies in the standard library where possible. Run `python scripts/check.py` before submitting. Live API exercises must be opt-in, explain possible charges and never print secrets. Avoid claiming unmeasured benchmark results.
 
 
