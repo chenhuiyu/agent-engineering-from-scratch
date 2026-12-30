@@ -1,5 +1,7 @@
 # Agent Engineering from Scratch
 
+[![CI](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml/badge.svg)](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml) [![License](https://img.shields.io/github/license/chenhuiyu/agent-engineering-from-scratch)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/chenhuiyu/agent-engineering-from-scratch)](https://github.com/chenhuiyu/agent-engineering-from-scratch/commits) [![Stars](https://img.shields.io/github/stars/chenhuiyu/agent-engineering-from-scratch?style=flat)](https://github.com/chenhuiyu/agent-engineering-from-scratch/stargazers)
+
 **English** · [简体中文](README.zh-CN.md)
 
 ![Hands-on agent engineering: from tool calls to recovery and regression testing](docs/diagrams/home/agent-field-guide.en.svg)
