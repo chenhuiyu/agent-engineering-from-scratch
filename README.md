@@ -1,47 +1,164 @@
 # Agent Engineering from Scratch
 
-[![CI](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml/badge.svg)](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml) [![License](https://img.shields.io/github/license/chenhuiyu/agent-engineering-from-scratch)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/chenhuiyu/agent-engineering-from-scratch)](https://github.com/chenhuiyu/agent-engineering-from-scratch/commits) [![Stars](https://img.shields.io/github/stars/chenhuiyu/agent-engineering-from-scratch?style=flat)](https://github.com/chenhuiyu/agent-engineering-from-scratch/stargazers)
+[![CI](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml/badge.svg)](https://github.com/chenhuiyu/agent-engineering-from-scratch/actions/workflows/benchmark.yml)
+[![License: MIT](https://img.shields.io/github/license/chenhuiyu/agent-engineering-from-scratch)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/chenhuiyu/agent-engineering-from-scratch?style=social)](https://github.com/chenhuiyu/agent-engineering-from-scratch/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/chenhuiyu/agent-engineering-from-scratch)](https://github.com/chenhuiyu/agent-engineering-from-scratch/commits)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Bilingual EN / 中文](https://img.shields.io/badge/language-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-orange)](README.zh-CN.md)
 
 **English** · [简体中文](README.zh-CN.md)
 
 ![Hands-on agent engineering: from tool calls to recovery and regression testing](docs/diagrams/home/agent-field-guide.en.svg)
 
-**Start with the agent loop. Build agents that call tools, recover from failures, and can be evaluated, without an agent framework.**
+## Build AI agents from first principles — no framework hiding the mechanics
 
-[**Start at 01 →**](lessons/06-agent-loop/TEXTBOOK.md)　·　[Run the offline demo](#quickstart)　·　[Core track](#contents)　·　[Supplementary topics](#supplement)
+Most agent tutorials teach you an API: import a framework, wire up a chain, hope it works.
+This course teaches you the **engineering underneath**: the agent loop, typed tool calling,
+context budgeting, RAG, memory, MCP, multi-agent handoffs, checkpointing and recovery,
+evaluation, guardrails, and release gates — each mechanism built by hand in plain Python,
+with a runnable exercise, a reference solution, and deterministic tests.
 
-`100 bilingual chapters`　`12 offline projects`　`50 paper guides`
+**[▶ Start Lesson 01: The Agent Loop](lessons/06-agent-loop/TEXTBOOK.md)** ·
+[Run the offline demo](#quickstart) ·
+[Course map](#course-map) ·
+[Watch the videos](#watch) ·
+[中文版](README.zh-CN.md)
 
-## How to read this course
+| 100 bilingual chapters | 12 offline projects | 50 paper guides | 60 interview questions | 14 video lessons |
+|---|---|---|---|---|
+| 61 core + 13 supplementary + 26 specialist, every chapter in English **and** 简体中文 | Runnable agents: support, research, memory, coding, SRE triage… | ReAct, RAG, SWE-bench, AgentBench, τ-bench… | Coding, system design, troubleshooting, FDE scenarios | Watch, then build the same mechanism yourself |
 
-- **Read the textbook:** the complete textbook is 100 bilingual chapters — one `TEXTBOOK.md` per lesson. [Start at 01 →](lessons/06-agent-loop/TEXTBOOK.md) and read in numbered order; every lesson page links its own textbook chapter.
-- **Core first:** work through the [core track](#contents) (01–61) in order, then use the [supplementary topics](#supplement) (S01–S13) as needed, and the [specialist tracks](#specialist-tracks) (A01–A26) as electives.
-- **Skip what you know:** every section lists what you'll learn, what you can skip, and an exit check.
-- **Videos:** 14 lessons have a video version — look for 🎥 Video in the lesson tables below.
+> **No API key. No GPU. No framework to install.** Core labs run offline on the Python
+> standard library (3.11+), so every chapter is reproducible — and every claim is testable.
+> If this course saves you a weekend of framework archaeology, a ⭐ star helps other
+> engineers find it.
+
+## Why "from scratch"?
+
+- **Frameworks hide the failure modes.** Infinite loops, unvalidated tool arguments, context
+  overflow, duplicated side effects after a restart, evals that grade themselves — you meet
+  each one here first, in ~100 lines you fully understand, before it pages you in production.
+- **Mechanisms transfer; APIs churn.** Tool contracts, idempotency keys, fencing tokens,
+  pass@k, KV-cache budgeting: these survive every framework rewrite and every model release.
+- **Every chapter is falsifiable.** Predict the output, run the exercise, break it with the
+  included failure case, then check the exit criteria. No hand-waving, no unmeasured benchmarks:
+  simulated results are labelled as simulated.
+
+This is a course, not a production framework: the projects are teaching baselines with
+synthetic fixtures. What you take away is the ability to build — and debug — the real thing.
+
+## Who is this for?
+
+| You are… | Start here |
+|---|---|
+| A backend / full-stack engineer moving into AI or agent roles | [Core track 01–61](#contents), in order |
+| An MLE / AI engineer who has used LangChain-style frameworks and wants the internals, reliability, and evaluation depth | Core track, skipping what you can already implement; then the [specialist tracks](#part-7) |
+| Preparing for Agent Engineer / FDE / AI Engineer interviews | Core track + the [60-question interview bank](docs/INTERVIEW.md) |
+| New to programming or to LLMs | [Zero-experience primer](#part-0) and [supplementary topics S01–S13](#supplement) first |
+| Going deep on RL post-training, inference systems, coding agents, or voice agents | [Specialist tracks A01–A26](#part-7) |
+| A 中文读者 who prefers learning in Chinese | [简体中文版 README](README.zh-CN.md) — all 100 chapters are bilingual |
+
+**Probably not for you if** you want a copy-paste production framework, GPU fine-tuning
+recipes for frontier models, or prompt-engineering tricks without the systems underneath.
+
+<a name="course-map"></a>
+
+## Course map
+
+Every chapter ships a bilingual textbook page, a starter exercise, a reference solution,
+tests, and a deep dive. Work the core in order; treat the rest as electives.
+
+| Track | Chapters | What you'll be able to do | Jump in |
+|---|---|---|---|
+| **01 · Agent Runtime** | 01–12 | Build the agent loop with hard stop conditions; validate typed tool calls; plan with workflows/DAGs; connect MCP tools; route multi-agent handoffs; search with beam search, UCB, MCTS, A\* | [Part 01](#part-3) |
+| **02 · Context, Retrieval & Memory** | 13–31 | Budget context under token limits; build embeddings, BM25 + hybrid RAG; ground answers with evidence; version, expire, and correct long-term memory | [Part 02](#part-4) |
+| **03 · Reliability, Safety & Observability** | 32–51 | Checkpoint and resume without repeating side effects; idempotency, outbox, saga, fencing tokens; approvals, tenant isolation, rate limits, budgets; trace and sample production runs | [Part 03](#part-5) |
+| **04 · Evaluation, Routing & Release** | 52–61 | Write regression evals that catch real breakage; paired tests and McNemar; calibrate abstention; route models by cost/quality; ship behind release gates with error budgets | [Part 04](#part-6) |
+| **Supplementary** | S01–S13 | Python, HTTP, async, SQL, plus LLM foundations: tokens, sampling, structured outputs, streaming | [Supplement](#supplement) |
+| **A · RL & Post-training** | A01–A10 | Derive value iteration, GAE, PPO, DPO, GRPO, RLOO; audit reward hacking | [Track A](#part-7) |
+| **B · Inference & Performance** | A11–A16 | Online softmax and tiled attention, KV-cache memory, prefix caching, speculative sampling, continuous batching, TTFT/throughput | [Track B](#part-8) |
+| **C · Coding Agents** | A17–A24 | AST indexing, guarded edits, pass@k, test selection, change-impact analysis | [Track C](#part-9) |
+| **D · Multimodal & Voice** | A25–A26 | Timestamp alignment and voice turn segmentation with hysteresis | [Track D](#part-10) |
+| **Projects & capstones** | 12 projects | Assemble the mechanisms into tested offline agents: customer support, evidence-first research, durable workflows, coding, incident triage… | [Projects](#part-11) |
+| **Paper guides** | 50 papers | Guided readings from ReAct and RAG to SWE-bench, WebArena, and AgentDojo | [Papers](#part-12) |
+| **Interviews** | 60 questions | Coding, system design, troubleshooting, and FDE scenarios with answer outlines | [Interviews](#part-14) |
 
 <a name="quickstart"></a>
 
-## Run an agent
+## Quick start: run an agent in 2 minutes
 
-Already cloned? Run the last line from the repo root. Python 3.11+; **no API key or GPU required**.
+Python 3.11+; **no API key or GPU required**. The repo is large (diagrams and notebooks),
+so a blobless clone downloads files on demand instead of all ~177 MB up front:
 
 ```bash
-git clone --depth 1 https://github.com/chenhuiyu/agent-engineering-from-scratch.git
+git clone --depth 1 --filter=blob:none https://github.com/chenhuiyu/agent-engineering-from-scratch.git
 cd agent-engineering-from-scratch
 python -m projects.demo durable
 ```
 
-Look for `"status": "finished"` and inspect the `trace`: the agent checks progress before extracting and validating. The [recovery tests](projects/durable/README.md) verify that a restart skips completed local steps. This offline demo does not call a live model or guarantee exactly-once calls to external APIs.
+Look for `"status": "finished"` and inspect the `trace`: the agent checks progress before
+extracting and validating. The [recovery tests](projects/durable/README.md) verify that a
+restart skips completed local steps. This offline demo does not call a live model or
+guarantee exactly-once calls to external APIs.
 
-![A practical first session   /   Agent Engineering](docs/workflow-overview.svg)
+![A practical first session / Agent Engineering](docs/workflow-overview.svg)
 
-### A 30-minute recovery exercise
+### A 30-minute first session
 
 | Time | Task | Observable result |
 | --- | --- | --- |
-| 5 min | Read [Agent Loop](lessons/06-agent-loop/TEXTBOOK.md) | Identify the stop condition and tool boundary |
+| 5 min | Read [Lesson 01: The agent loop](lessons/06-agent-loop/TEXTBOOK.md) | Identify the stop condition and tool boundary |
 | 10 min | Run `python -m projects.demo durable` from the repository root | Find the final status and trace |
 | 15 min | Open the [recovery walkthrough](projects/durable/README.md) | Explain which completed work the local restart skips and which external side effects still need protection |
+
+<a name="watch"></a>
+
+## Watch: video lessons
+
+14 chapters have a video walkthrough — watch first, then build the mechanism yourself.
+(The same 🎥 links appear in the chapter tables below.)
+
+| # | Lesson | Video |
+|---|---|---|
+| S01 | Python for agent engineers | [▶ Watch](https://youtu.be/P1ys5O4Ucok) |
+| S02 | HTTP, APIs and cursor pagination | [▶ Watch](https://youtu.be/cg_er-0fbJI) |
+| S03 | Async I/O and bounded concurrency | [▶ Watch](https://youtu.be/HRXeOrx6duc) |
+| S05 | LLMs, tokens and structured outputs | [▶ Watch](https://youtu.be/FOeOODcWH-A) |
+| 01 | The agent loop: observe, act, stop | [▶ Watch](https://youtu.be/65fmHKoK0rQ) |
+| 02 | Tool calling and typed contracts | [▶ Watch](https://youtu.be/Op2r7pjmtGQ) |
+| 03 | Workflows, routing and planning | [▶ Watch](https://youtu.be/sFsxA7Yyjt0) |
+| 04 | MCP and interoperability | [▶ Watch](https://youtu.be/pRnZz-cpvqo) |
+| 05 | Multi-agent routing and handoffs | [▶ Watch](https://youtu.be/0ij8IPyfYz4) |
+| 06 | Bounded beam search and planning | [▶ Watch](https://youtu.be/c9asbJSOJTQ) |
+| 07 | Upper confidence bound for exploration | [▶ Watch](https://youtu.be/_2U2Kf9i31I) |
+| 13 | Context engineering and budgeting | [▶ Watch](https://youtu.be/NVH81PeNrSM) |
+| 15 | Embeddings, retrieval and RAG | [▶ Watch](https://youtu.be/oH2OL51Ltfs) |
+| 21 | Session and long-term memory | [▶ Watch](https://youtu.be/39zLCCpFnxg) |
+
+## How to read this course
+
+- **Read the textbook:** the complete textbook is 100 bilingual chapters — one `TEXTBOOK.md`
+  per lesson. [Start at 01 →](lessons/06-agent-loop/TEXTBOOK.md) and read in numbered order;
+  every lesson page links its own textbook chapter.
+- **Core first:** work through the [core track](#contents) (01–61) in order, then use the
+  [supplementary topics](#supplement) (S01–S13) as needed, and the
+  [specialist tracks](#part-7) (A01–A26) as electives.
+- **Skip what you know:** every section lists what you'll learn, what you can skip, and an
+  exit check — use the exit check, not your confidence, to decide.
+- **Build, don't just read:** each chapter's exercise is the point. The solution and tests
+  are there so you can verify, not so you can skip.
+
+## Contributing
+
+Found a confusing chapter, a broken link, or a translation that reads awkwardly?
+That's a valuable contribution — see [CONTRIBUTING.md](CONTRIBUTING.md) for the friendly
+on-ramp (typos and translation fixes very welcome) and the maintainer standards for
+new lessons. And if the course helped you, **star the repo** so the next engineer
+searching "how do agents actually work" finds it too. ⭐
+
+---
 
 <a name="contents"></a>
 
