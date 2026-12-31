@@ -2,6 +2,10 @@
 
 [English](README.md) · **简体中文**
 
+**工具已经执行成功，Agent 却在保存结果前崩溃。重试会不会执行两次？**
+
+带着这个问题读三课。先看 [01 的循环](lessons/06-agent-loop/TEXTBOOK.zh-CN.md)，找出工具结果回到模型的位置。再看 [32 的重试保护](lessons/13-harness/README.zh-CN.md) 和 [33 的检查点](lessons/27-checkpoint/README.zh-CN.md)。画两条时间线，分别记录外部工具已经做了什么、Agent 已经保存了什么。两条线之间的空白就是需要处理的故障窗口。
+
 ![Agent 工程实战：从工具调用到故障恢复和回归评估](docs/diagrams/home/agent-field-guide.zh-CN.svg)
 
 **不用框架，从 Agent Loop 开始，做出能调用工具、能恢复、能评估的 Agent。**
