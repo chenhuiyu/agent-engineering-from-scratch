@@ -775,3 +775,7 @@ SciFact uses a real public dataset; other offline examples use synthetic fixture
 [Editorial status](docs/EDITORIAL_STATUS.md) · [Tutorial style](docs/TUTORIAL_STYLE.md) · [Visual standards](docs/VISUAL_STYLE.md)
 
 </details>
+
+---
+
+[Project map · 项目地图](https://github.com/chenhuiyu/chenhuiyu.github.io#项目地图--project-map) · [Shared support memory](https://github.com/chenhuiyu/support-memory) · [Research briefs](https://github.com/chenhuiyu/crewline)
