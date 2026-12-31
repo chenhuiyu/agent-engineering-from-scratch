@@ -12,10 +12,13 @@
 
 ![Hands-on agent engineering: from tool calls to recovery and regression testing](docs/diagrams/home/agent-field-guide.en.svg)
 
-## Build AI agents from first principles — no framework hiding the mechanics
+## Build and debug an agent in plain Python
 
-Most agent tutorials teach you an API: import a framework, wire up a chain, hope it works.
-This course teaches you the **engineering underneath**: the agent loop, typed tool calling,
+**A tool succeeds. The process crashes before the agent records the result. What happens on retry?**
+
+Follow this failure through three lessons. [01 · Agent loop](lessons/06-agent-loop/TEXTBOOK.md) shows where the result returns to the model. [32 · Harness](lessons/13-harness/README.md) covers duplicate protection. [33 · Checkpoints](lessons/27-checkpoint/README.md) explains how work resumes. Before reading the solution, sketch what the tool and the agent each know at the moment of failure.
+
+The course covers the agent loop, typed tool calling,
 context budgeting, RAG, memory, MCP, multi-agent handoffs, checkpointing and recovery,
 evaluation, guardrails, and release gates — each mechanism built by hand in plain Python,
 with a runnable exercise, a reference solution, and deterministic tests.
